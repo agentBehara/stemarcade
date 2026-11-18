@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEM Arcade — Physics: Learn the Laws by Playing</title>
+<meta name="description" content="52 physics games that teach Newton's laws, energy, sound, light, electricity, heat and modern physics by playing. Points, medals and leaderboards. In English, Spanish, Hindi, Telugu, Tamil, Gujarati, Kannada and Malayalam.">
+<meta name="theme-color" content="#060a1c">
+<meta property="og:title" content="STEM Arcade — Physics: Learn the Laws by Playing">
+<meta property="og:description" content="52 game missions, one for each law of physics. Win the game, learn the law.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&family=Noto+Sans+Malayalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fdf6e9;--ink:#2b2340;--muted:#6b6280;--card:#fff;--accent:#e8573f;--accent2:#2f8f6b;--gold:#f2b632;--line:#eadfcb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,'Noto Sans','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Gujarati','Noto Sans Kannada','Noto Sans Malayalam',system-ui,sans-serif}
+  h1,.gtitle,.cat,.gcard .t,.card h2,.btn,.gbtn,.cbtn,.back,.badge,.total,.learned .h,.ctl label .val{font-family:'Baloo 2','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Gujarati','Noto Sans Kannada','Noto Sans Malayalam',cursive!important}
+  .toolbar{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .toolbar select,.toolbar button{font:700 15px Nunito,'Noto Sans',sans-serif;border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;color:var(--ink);cursor:pointer}
+  .toolbar button.on{background:#2b2340;color:#fff;border-color:#2b2340}
+  .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:6px;vertical-align:-2px}
+  .eq i{width:3px;background:currentColor;height:4px}
+  .on .eq i{animation:eq .8s infinite ease-in-out}.on .eq i:nth-child(2){animation-delay:.2s}.on .eq i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:14px}}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px}
+  h1{font-family:"Baloo 2",cursive;font-weight:800;margin:0;font-size:34px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:15px}
+  /* home */
+  .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .total{font:800 18px "Baloo 2";background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 14px}
+  .total b{color:var(--gold)}
+  .cat{margin:20px 0 8px;font:800 20px "Baloo 2";display:flex;align-items:center;gap:8px}
+  .cat small{font:600 13px Nunito;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .gcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .1s,border-color .1s;position:relative}
+  .gcard:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .gcard .ic{font-size:30px;line-height:1}
+  .gcard .t{font:800 18px "Baloo 2";margin-top:4px}
+  .gcard .l{font-size:13px;color:var(--muted);font-weight:700}
+  .gcard .st{position:absolute;top:10px;right:12px;color:var(--gold);font-size:15px;letter-spacing:1px}
+  .gcard .st .off{color:#e6e0d4}
+  /* game */
+  #game{display:none}
+  .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .back{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font:800 15px "Baloo 2";cursor:pointer;color:var(--ink)}
+  .gtitle{font:800 26px "Baloo 2";margin:0}
+  .glaw{font-size:13px;color:var(--muted);font-weight:700}
+  .mission{margin:10px 0;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;gap:12px;align-items:flex-start}
+  .mission .badge{font:800 12px "Baloo 2";background:var(--ink);color:#fff;border-radius:10px;padding:4px 10px;white-space:nowrap}
+  .mission p{margin:0;font-size:15px;line-height:1.45}
+  .stage{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--ink);background:#bfe6ff;touch-action:manipulation}
+  canvas{display:block;width:100%;height:auto}
+  .toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:800 36px "Baloo 2";color:#fff;pointer-events:none;opacity:0;transition:opacity .2s;text-align:center;white-space:nowrap}
+  .toast.show{opacity:1}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:stretch}
+  .ctl{flex:1 1 220px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 14px}
+  .ctl label{display:flex;justify-content:space-between;font-weight:800;font-size:14px;gap:8px}
+  .ctl label .val{font:800 19px "Baloo 2";color:var(--accent);white-space:nowrap}
+  input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .gbtn{background:var(--accent);color:#fff;border:none;border-radius:14px;padding:12px 20px;font:800 18px "Baloo 2";cursor:pointer;box-shadow:0 4px 0 #a83a28;user-select:none;-webkit-user-select:none;touch-action:none}
+  .gbtn.sec{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+  .gbtn.hold{background:#5b4bc4;box-shadow:0 4px 0 #3b2f8a}
+  .gbtn:active,.gbtn.down{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .panel{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14.5px;line-height:1.5}
+  .panel h3{margin:0 0 6px;font:800 17px "Baloo 2"}
+  .readout{font-variant-numeric:tabular-nums}
+  .readout .k{color:var(--muted)}
+  .hidden{display:none!important}
+  .modal{position:absolute;inset:0;background:rgba(20,15,35,.55);display:none;align-items:center;justify-content:center;padding:14px}
+  .modal.show{display:flex}
+  .card{background:#fff;border-radius:20px;max-width:540px;width:100%;padding:18px 22px;animation:pop .25s ease-out;max-height:100%;overflow:auto}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  .card .stars{font-size:34px;color:var(--gold);letter-spacing:4px;text-align:center}
+  .card h2{font:800 26px "Baloo 2";margin:2px 0;text-align:center}
+  .learned{background:#eefaf4;border:2px dashed var(--accent2);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:14.5px;line-height:1.5}
+  .learned .h{color:var(--accent2);font:800 16px "Baloo 2"}
+  .formula{font:700 19px ui-monospace,monospace;text-align:center;background:#fff8e6;border-radius:10px;padding:8px;margin:8px 0}
+  .chapter{font-size:12.5px;color:var(--muted)}
+  .cbtns{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .cbtn{border:none;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2";cursor:pointer}
+  .cbtn.p{background:var(--accent2);color:#fff}.cbtn.g{background:#eee;color:var(--ink)}
+  /* score */
+  .total{min-width:280px;text-align:left;padding:10px 14px}
+  .pc-top{display:flex;align-items:center;gap:10px}
+  .pc-nick{font:800 18px 'Baloo 2';line-height:1.1}.pc-tier{font-size:12px;color:var(--muted);font-weight:700}
+  .pc-pts{margin-left:auto;font:800 26px 'Baloo 2';color:var(--ink)}.pc-pts small{font-size:13px;color:var(--muted)}
+  .pc-sub{font:600 12.5px Nunito;color:var(--muted);margin:4px 0}
+  .pc-btns{display:flex;gap:8px;flex-wrap:wrap}.pc-btn{border:none;background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font:800 14px 'Baloo 2';cursor:pointer}.pc-btn.sec{background:#eee;color:var(--ink)}
+  .gcard .st{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .cb-diff{font:800 11px Nunito;letter-spacing:.2px}
+  .scorebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px}
+  .sb-pts{font:800 18px 'Baloo 2'}.sb-diff{color:#fff;border-radius:8px;padding:2px 10px;font:800 13px 'Baloo 2'}.sb-note{color:var(--ink);font-weight:600}.sb-miss{margin-left:auto;color:#c0392b;font:800 16px 'Baloo 2'}
+  .floatpts{position:absolute;left:50%;top:30%;transform:translateX(-50%);font:800 54px 'Baloo 2';text-shadow:0 3px 0 #fff,0 0 18px rgba(255,255,255,.9);pointer-events:none;animation:floatUp 1.5s ease-out forwards;z-index:5}
+  @keyframes floatUp{0%{opacity:0;transform:translate(-50%,20px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+  .wb{text-align:center}.wb-medal{display:flex;flex-direction:column;align-items:center;font-size:15px}
+  .wb-t{margin:8px auto;border-collapse:collapse;font-size:15px}.wb-t td{padding:3px 12px;text-align:left}.wb-t td:last-child{text-align:right;font-weight:800}
+  .wb-pct{font:800 15px Nunito;color:#3a6fd8;margin-top:4px}
+  .lbm{position:fixed;inset:0;background:rgba(20,15,35,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}.lbm.show{display:flex}
+  .lb-card{background:#fff;border-radius:20px;max-width:620px;width:100%;padding:18px 22px;max-height:90vh;overflow:auto}
+  .lb-card h2{font:800 26px 'Baloo 2';margin:0 0 4px;text-align:center}.lb-note{text-align:center;color:var(--muted);font-size:13px;margin-bottom:6px}
+  .lb-legend{text-align:center;font-size:13px;margin-bottom:8px}
+  .lb-t{width:100%;border-collapse:collapse;font-size:14px}.lb-t th{color:var(--muted);font-size:12px;text-align:left;padding:4px}.lb-t td{padding:6px 4px;border-top:1px solid var(--line)}.lb-t tr.me td{background:#fff4d6;font-weight:800}
+  .nick-in{width:100%;font:700 20px Nunito;padding:10px 14px;border:2px solid var(--line);border-radius:12px;margin:10px 0}
+  .pl-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}.pl-item{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:700 16px Nunito;cursor:pointer;text-align:left}.pl-item b{margin-left:auto}.pl-item.me{border-color:var(--accent)}
+  /* play-time limit */
+  #timeBtn b{font-family:'Baloo 2';font-size:16px}#timeBtn span{font-size:12px;color:var(--muted)}
+  #timeBtn.low{border-color:#e3772c;background:#fff3e6;animation:pulse 1.2s infinite}#timeBtn.warn{border-color:#c0392b}
+  @keyframes pulse{50%{transform:scale(1.05)}}
+  .tm-first{background:#fff3e6;border:2px solid #e3772c;border-radius:12px;padding:8px 12px;font:700 14px Nunito;margin:6px 0;text-align:center}
+  body.needs-limit .gcard{opacity:.55}body.needs-limit .gcard::after{content:'🔒';position:absolute;bottom:10px;right:12px;font-size:18px}
+  .tm-lab{display:block;font:800 14px Nunito;margin-top:8px}.tm-err{color:#c0392b;font:700 13px Nunito;min-height:18px}
+  .tm-lock{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;background:linear-gradient(160deg,#1d2350,#3b2f6b)}
+  .tm-lock.show{display:flex}
+  .tm-card{background:#fff;border-radius:24px;max-width:480px;width:100%;padding:26px;text-align:center}
+  .tm-card h2{font:800 28px 'Baloo 2';margin:6px 0}.tm-card p{font-size:16px;color:var(--muted)}
+  .tm-cd{font:700 16px Nunito;margin:12px 0}.tm-cd b{font:800 28px 'Baloo 2';display:block;color:#3b2f6b}
+  .tm-parent{margin-top:14px;text-align:left;font-size:14px}.tm-parent summary{cursor:pointer;color:var(--muted);font-weight:700}
+  @media (max-width:760px){ .row2{grid-template-columns:1fr} .gtitle{font-size:22px} .toast{font-size:26px} }
+  .tut{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}
+  .tut-h{font:800 15px "Baloo 2";margin-right:4px}
+  .tut-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font:700 14px Nunito,sans-serif;text-decoration:none;border:2px solid #e62117;color:#e62117;background:#fff}
+  .tut-btn.main{background:#e62117;color:#fff}
+  .tut-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .yt-modal{position:fixed;inset:0;z-index:80;background:rgba(10,8,25,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+  .yt-card{width:min(960px,100%);background:#141026;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .yt-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;font:700 15px Nunito,'Noto Sans',sans-serif}
+  .yt-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .yt-open{color:#ffb3c1;text-decoration:none;font-size:13px}
+  .yt-x{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer}
+  .yt-frame{position:relative;aspect-ratio:16/9;background:#000}.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .learned .tut{margin-top:8px}.learned .tut .tut-btn{padding:4px 12px;font-size:13px}
+  .study{margin-top:14px}
+  .st-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+  .st-head h3{margin:0}
+  .st-tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .st-tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:700 14px Nunito,'Noto Sans',sans-serif;cursor:pointer;color:inherit}
+  .st-tab.on{background:#2b2340;color:#fff;border-color:#2b2340}
+  .st-tab small{opacity:.7}
+  .st-body{margin-top:12px}
+  .st-hints{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+  .st-hints li{background:rgba(255,209,102,.18);border-left:4px solid #f2b632;border-radius:10px;padding:8px 12px}
+  .st-hn{display:block;font-size:12px;font-weight:800;opacity:.65;margin-bottom:2px}
+  .st-btn{border:0;border-radius:10px;padding:7px 14px;margin:8px 6px 0 0;background:#2f8f6b;color:#fff;font:700 14px Nunito,'Noto Sans',sans-serif;cursor:pointer}
+  .st-btn.sec{background:#e9e3d6;color:#2b2340}
+  .st-done{font-weight:700;color:#2f8f6b}
+  .st-forms{display:grid;gap:8px}
+  .st-f .formula{margin:0}
+  .st-fm{font-size:13.5px;opacity:.85;margin:4px 2px 0}
+  .st-vars{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  .st-vars th,.st-vars td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+  .st-ex{margin-top:10px;background:rgba(58,111,216,.08);border-radius:12px;padding:10px 12px}
+  .st-exh{font-weight:800;margin-bottom:4px}
+  .st-q{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .st-q.solved{border-color:#2f8f6b;background:rgba(47,143,107,.07)}
+  .st-qa{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px}
+  .st-qa input{width:130px;padding:7px 10px;border-radius:10px;border:2px solid var(--line);font:700 15px Nunito,sans-serif}
+  .st-u{margin:0 6px 0 2px;font-weight:700}
+  .st-res{font-weight:800;color:#2f8f6b;margin-left:6px}.st-res.bad{color:#c0392b}
+  .st-pts{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:rgba(47,143,107,.12);color:#2f8f6b;font-size:12px;font-weight:800;white-space:nowrap}
+  .st-q.solved .st-pts{background:#2f8f6b;color:#fff}
+  .st-rules{margin:0 0 10px;font-size:13.5px;opacity:.8}
+  .st-btn[disabled]{opacity:.45;cursor:default}
+  .st-btn.warn{background:#e3772c;color:#fff}
+  .st-sol{margin-top:8px;background:rgba(0,0,0,.04);border-radius:10px;padding:8px 12px;font-size:14px}
+  .st-bs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .st-card{border:2px solid var(--line);border-radius:12px;padding:8px 12px}.st-card.wide{grid-column:1/-1}
+  .st-card h4{margin:2px 0 4px;font:800 15px "Baloo 2",Nunito,sans-serif}.st-card ul{margin:0;padding-left:18px}.st-card li{margin:3px 0}
+  .st-notes{display:block;margin-top:10px;font-weight:800}.st-notes textarea{width:100%;box-sizing:border-box;margin-top:4px;border-radius:12px;border:2px solid var(--line);padding:8px 10px;font:500 14px Nunito,'Noto Sans',sans-serif;resize:vertical}
+  @media (max-width:700px){ .st-bs{grid-template-columns:1fr} }
+  /* ===== classroom ===== */
+  .cr-entry{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin:10px 0 -4px}
+  .cr-tlink{font-weight:800;color:inherit;opacity:.75;text-decoration:none;font-size:14px}
+  .cr-banner{align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:12px 16px;border-radius:16px;background:#fff3c4;border:2px solid #f2b632;font-weight:800}
+  .cr-hub{max-width:640px}.cr-join{display:flex;gap:8px;margin:10px 0}.cr-join input{flex:1;font:800 20px Nunito,sans-serif;letter-spacing:4px;text-transform:uppercase;padding:8px 12px;border-radius:12px;border:2px solid var(--line)}
+  .cr-err,.td-err{color:#c0392b;font-weight:700;min-height:1.2em}
+  .cr-class{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}.cr-ch{display:flex;gap:8px;align-items:center}.cr-code{font-family:monospace;opacity:.7}
+  .cr-leave{margin-left:auto;border:0;background:none;color:#c0392b;cursor:pointer;font-weight:700}
+  .cr-a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}.cr-a>div{flex:1}
+  .cr-due{font-size:12px;opacity:.7}.cr-prog{height:6px;border-radius:6px;background:rgba(0,0,0,.08);margin:5px 0 2px;overflow:hidden}.cr-prog i{display:block;height:100%;background:#2f8f6b}
+  .cr-none{opacity:.7}
+  .ca-head{display:flex;align-items:center;gap:12px}.ca-title{flex:1;display:flex;flex-direction:column}.ca-title b{font:800 22px "Baloo 2",Nunito,sans-serif}.ca-time{font:800 18px Nunito,sans-serif}
+  .ca-dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .ca-dot{min-width:38px;height:38px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 15px Nunito,sans-serif;cursor:pointer}
+  .ca-dot.on{outline:3px solid #3a6fd8}.ca-dot.st-first{background:#2f8f6b;color:#fff}.ca-dot.st-late{background:#d99a1e;color:#fff}.ca-dot.st-wrong{background:#c0392b;color:#fff}.ca-dot.st-review{background:#8e44ad;color:#fff}.ca-dot.st-trying{border-color:#3a6fd8}
+  .ca-card{padding:18px 20px}.ca-k{font-size:13px;font-weight:800;opacity:.6;text-transform:uppercase}.ca-text{font-size:19px;line-height:1.5;margin:8px 0 14px}
+  .ca-row{display:flex;align-items:center;gap:8px}.ca-row input{font:800 20px Nunito,sans-serif;width:200px;padding:8px 12px;border-radius:12px;border:2px solid var(--line)}.ca-u{font-weight:800;font-size:18px}
+  #caAns{box-sizing:border-box}textarea#caAns{width:100%;font:500 16px Nunito,sans-serif;padding:10px;border-radius:12px;border:2px solid var(--line)}
+  .ca-mc{display:grid;gap:8px}.ca-choice{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:17px}
+  .ca-work{display:block;margin-top:14px;font-weight:800}.ca-work textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border-radius:12px;border:2px solid var(--line);padding:8px 10px;font:500 15px Nunito,sans-serif}
+  .ca-hints{margin-top:10px;display:grid;gap:6px}.ca-hint{background:rgba(255,209,102,.2);border-left:4px solid #f2b632;padding:6px 10px;border-radius:8px}
+  .ca-btns{display:flex;gap:8px;margin-top:12px}.ca-msg{margin-top:8px;font-weight:800;min-height:1.3em}.ca-ok{color:#2f8f6b}.ca-bad{color:#c0392b}
+  .ca-sol,.ca-fb{margin-top:10px;background:rgba(58,111,216,.08);border-radius:10px;padding:8px 12px}.ca-fb{background:rgba(142,68,173,.1)}
+  .ca-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.ca-done{font-weight:800;color:#2f8f6b;font-size:18px}
+  .ca-gamebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:10px;border-radius:14px;background:#e9f1ff;border:2px solid #3a6fd8;font-weight:800}
+  .td-sign{max-width:520px;margin:30px auto;text-align:center}.td-sign input{font:800 22px Nunito,sans-serif;letter-spacing:6px;width:120px;text-align:center;padding:8px;border-radius:12px;border:2px solid var(--line)}
+  .td-badge{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}.td-badge.demo{background:#fff3c4;color:#8a6200}.td-badge.live{background:#d9f5e8;color:#1b6b4b}
+  .td-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.td-top h1{margin:0 0 4px;font:800 28px "Baloo 2",Nunito,sans-serif}
+  .td-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.td-actions select,.td-mtop select,.td-add select,.td-import select{padding:7px 10px;border-radius:10px;border:2px solid var(--line);font:700 14px Nunito,sans-serif;max-width:100%}
+  .td-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.td-body{display:grid;gap:14px}
+  .td-grid2{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:14px}@media(max-width:860px){.td-grid2{grid-template-columns:1fr}}
+  .td-code{text-align:center}.td-code b{display:block;font:800 52px monospace;letter-spacing:8px;margin:6px 0}
+  .td-small{font-size:13px;opacity:.7}
+  .td-table,.td-hm{width:100%;border-collapse:collapse;font-size:14px}.td-table th,.td-table td,.td-hm th,.td-hm td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  .td-new{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.td-import{margin:8px 0}
+  .td-tpls{display:grid;gap:8px;max-height:560px;overflow:auto}.td-tpl,.td-bq{border:2px solid var(--line);border-radius:12px;padding:8px 10px}.td-bq{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .td-tt{font-weight:800}.td-tt span,.td-ty{font-size:12px;font-weight:700;opacity:.7}.td-tq{font-size:14px;margin:4px 0}
+  .td-drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:#fffdf8;box-shadow:-10px 0 40px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s;z-index:70;overflow:auto;padding:16px 20px}
+  .td-drawer.open{transform:none}.td-dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}
+  .td-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.td-form label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px}.td-form .wide{grid-column:1/-1}
+  .td-form input,.td-form textarea,.td-form select{font:500 15px Nunito,sans-serif;padding:7px 10px;border-radius:10px;border:2px solid var(--line)}
+  .td-cb{flex-direction:row!important;align-items:center}.td-vars input{width:70px}.td-ch{display:flex;gap:8px;align-items:center;margin:4px 0}.td-ch input[data-ch]{flex:1}
+  .td-prev{margin:12px 0;padding:10px 12px;border-radius:12px;background:rgba(47,143,107,.08)}.td-pv{font-size:14px;margin-top:4px}
+  .td-items li{margin:6px 0;display:flex;justify-content:space-between;gap:8px}.td-add{display:grid;gap:8px;margin:10px 0}
+  .td-as{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.td-as>div:first-child{flex:1}
+  .td-mtop{display:flex;gap:8px;flex-wrap:wrap}
+  .td-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.td-tile{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.6)}.td-tile b{display:block;font:800 24px Nunito,sans-serif}.td-tile span{font-size:13px;opacity:.75}
+  .td-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:4px 0 8px}.td-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+  .td-scroll{overflow:auto}.td-hm td{padding:4px}.td-hm a{color:inherit;font-weight:800}
+  .td-cell{width:62px;height:42px;border:0;border-radius:9px;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.td-cell small{font-size:10px;font-weight:700;opacity:.9}.td-cell sup{font-size:10px}
+  .td-cell[disabled]{cursor:default}.td-tag{display:inline-block;color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .td-qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.td-qt{font-size:13px;opacity:.75;margin:4px 0}.td-qm{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.td-qm b{font-size:16px}
+  .td-mis{margin-top:8px;font-size:13px;background:rgba(192,57,43,.07);border-radius:10px;padding:6px 10px}.td-mis div{display:flex;justify-content:space-between}.td-alert{margin-top:8px;font-weight:800;color:#c0392b;font-size:13px}
+  .td-qbox,.td-model{background:rgba(58,111,216,.08);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}.td-work{font-size:13px;margin-top:4px;padding:6px 10px;border-left:3px solid #8e44ad;background:rgba(142,68,173,.06);border-radius:6px}
+  .td-tl{list-style:none;padding:0;margin:10px 0}.td-tl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}.td-tl li>span{min-width:52px;font-weight:800;opacity:.6}
+  .td-grade{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.td-grade input{flex:1;padding:7px 10px;border-radius:10px;border:2px solid var(--line)}
+  .td-ins li{margin:6px 0}.td-empty{text-align:center}
+  .hero-stats{display:none}
+  .xp{height:6px;border-radius:99px;background:#eee;overflow:hidden;margin:6px 0 4px}.xp i{display:block;height:100%;background:var(--gold)}
+
+  .td-gate{max-width:1100px;margin:0 auto}.td-gate h1{font:800 30px 'Baloo 2';margin:6px 0}.td-lead{font-size:15px;line-height:1.5;max-width:820px}
+  .td-gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px}.td-gates .panel h3{margin-top:0}.td-g1{border-color:var(--accent)!important}
+  .td-gates textarea,.td-gates input,.td-gates select{width:100%;box-sizing:border-box}.td-gates details summary{cursor:pointer}
+  .td-school{margin:2px 0 4px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.td-role{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:rgba(58,111,216,.15)}
+  .td-lock{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:rgba(47,143,107,.15);color:#2f8f6b}
+  .td-keys code{display:inline-block;margin-top:4px;padding:6px 10px;border-radius:8px;background:rgba(127,127,127,.12);font-size:14px;letter-spacing:.5px}.td-big{font-size:17px!important;font-weight:800}
+  .td-wrap{word-break:break-all;white-space:normal;display:inline-block;font-size:12.5px;padding:6px 10px;border-radius:8px;background:rgba(127,127,127,.12)}
+  .td-join{font-size:28px!important;letter-spacing:2px;word-break:break-all}
+  .td-up{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}.td-upbtn{display:inline-block;padding:8px 14px;font-size:15px}
+  .td-mastery{border-collapse:collapse;font-size:13px}.td-mastery th{font-size:12px;padding:6px 8px;text-align:center}.td-mastery th:first-child,.td-mastery td:first-child{text-align:left;white-space:nowrap;padding-right:12px}
+  .td-mastery td{padding:3px 6px;text-align:center}.td-mc{display:inline-block;min-width:46px;padding:5px 0;border-radius:8px;color:#fff;font-weight:800}.td-mastery small{display:block;font-size:10px;opacity:.6}
+  .td-priv ul{padding-left:18px;font-size:14px;line-height:1.5}.td-raw{max-height:320px;overflow:auto;font-size:11.5px;background:rgba(127,127,127,.12);padding:10px;border-radius:10px;white-space:pre-wrap;word-break:break-all}
+  h1 .room{display:inline-block;vertical-align:middle;font-size:.42em;font-weight:800;padding:4px 12px;border-radius:999px;background:rgba(127,127,127,.15);margin-left:6px;letter-spacing:0}
+  .tut-safe{font-size:15px;cursor:help;margin-left:4px}.yt-safe{font-size:12px;opacity:.75;margin-left:auto;margin-right:10px}.yt-nb{padding:18px 22px;color:#fff}.yt-nb h3{margin:0 0 8px;font:800 20px 'Baloo 2'}.yt-nb p{line-height:1.5}.yt-nb details{margin-top:12px}.yt-nb summary{cursor:pointer;opacity:.8}.yt-err{color:#ff8a80;font-weight:700}.yt-note{max-width:560px}
+  .td-probe{margin-top:10px}.td-probe code{font-size:11px;word-break:break-all}.td-verdict{font-size:15px;margin:10px 0 0}
+  .td-na{opacity:.35}.td-alerts{margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(192,57,43,.1);font-size:14px}.td-alerts p{margin:4px 0}
+  .td-gate a,.td-school a{color:var(--accent);font-weight:700}
+  .td-uplist{padding-left:22px}.td-uplist li{margin:8px 0;font-size:14px}.td-ty{font-size:12px;font-weight:800;opacity:.8}
+  .td-gbank{margin-top:12px}.td-gbank select,.td-bank select{max-width:100%}.td-gbl{max-height:420px;overflow:auto;margin:10px 0 0;padding-left:28px;font-size:14px}.td-gbl li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dashed var(--line)}.td-gbl b{white-space:nowrap}
+  .td-bank{display:inline-flex;gap:6px;flex-wrap:wrap}.td-uniq{margin:10px 0;font-size:14px}
+  .st-sub{margin:4px 0 8px;font:800 15px 'Baloo 2'}
+  .st-bank{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
+  .st-bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.st-bh h4{margin:0;font:800 17px 'Baloo 2'}.st-bh span{font-weight:800;font-size:13px;opacity:.8}
+  .st-bar{height:8px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden;margin:8px 0}.st-bar i{display:block;height:100%;background:linear-gradient(90deg,#2f8f6b,#3a6fd8)}
+  /* ---------- fit-to-screen play area ---------- */
+  .topbar{flex-wrap:nowrap}
+  .gt-wrap{min-width:0;flex:1}
+  .gt-wrap .gtitle,.gt-wrap .glaw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pl-tools{display:flex;gap:6px;margin-left:auto}
+  .pl-ic{border:2px solid var(--line);background:#fff;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--ink);padding:0}
+  #plGear{display:none}
+  .scorebar{flex-wrap:nowrap;overflow:hidden}
+  .scorebar .sb-pts,.scorebar .sb-diff{white-space:nowrap;flex:0 0 auto}
+  .scorebar .sb-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+  .pmain{margin-top:10px}
+  .pstage{display:flex;justify-content:center;align-items:flex-start;min-width:0}
+  .pstage .stage{flex:0 0 auto;width:100%}
+  .controls{margin-top:0}
+  .btns{margin-top:0}
+  #gTut{margin-top:14px}
+  /* stacked (portrait): mission, canvas, controls, buttons, then readout */
+  .pmain{display:flex;flex-direction:column;gap:10px}
+  .pside{display:contents}
+  .pside .mission{order:-1;margin:0}
+  .pstage{order:0}.pside .controls{order:1}.pside .btns{order:2}.pside .row2{order:3;margin-top:0}
+  .mission p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .mission.open p{display:block}
+  /* side-by-side (landscape screens) */
+  @media (orientation:landscape) and (min-width:700px){
+    body.playing .wrap{max-width:min(1640px,100%)}
+    .pmain{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,27vw,380px);gap:12px;align-items:start}
+    .pside{display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;scrollbar-width:thin}
+    .pside .mission{order:0}
+    .pside .row2{grid-template-columns:1fr;gap:10px}
+    .pside .ctl{flex:1 1 100%}
+    .pside .btns .gbtn{flex:1 1 auto}
+    .mission p{-webkit-line-clamp:6}
+  }
+  /* small phones & short screens: compact everything */
+  @media (max-width:600px),(max-height:560px){
+    .gtitle{font-size:19px!important}.glaw{font-size:11px}
+    .back{padding:4px 9px;font-size:13px}
+    .pl-ic{width:34px;height:34px;font-size:15px}
+    .scorebar{padding:5px 10px;font-size:12px;margin-top:6px}.sb-pts{font-size:15px}
+    .mission{padding:7px 10px;gap:8px}.mission p{font-size:13.5px;line-height:1.35}.mission .badge{font-size:10px;padding:3px 7px}
+    .ctl{padding:5px 10px}.ctl label{font-size:12.5px}.ctl label .val{font-size:16px}
+    input[type=range]{height:24px}
+    .controls{gap:8px}.btns{gap:8px}
+    .gbtn{padding:9px 14px;font-size:16px}
+    .pmain{gap:8px;margin-top:6px}
+    .toast{font-size:26px}
+  }
+  @media (orientation:landscape) and (min-width:700px) and (max-height:560px){ .pside .controls{order:0}.pside .btns{order:1}.pside .mission{order:2}.pside .row2{order:3} }
+  @media (max-width:600px){ .controls .ctl{flex:1 1 140px} .btns .gbtn{flex:1 1 auto} }
+  /* very short (phone landscape): hide the settings bar behind ⚙️ */
+  @media (max-height:560px){
+    body.playing .toolbar{display:none}
+    body.playing.showtools .toolbar{display:flex}
+    body.playing #plGear{display:inline-block}
+    body.playing .wrap{padding-top:8px;padding-bottom:8px}
+    .glaw{display:none}
+    .scorebar .sb-note{display:none}
+  }
+  @media (max-width:600px){ body.playing .toolbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding-bottom:4px;scrollbar-width:none} body.playing .toolbar select,body.playing .toolbar button{padding:5px 9px;font-size:13px;flex:0 0 auto} }
+  :fullscreen .wrap,body.fs .wrap{padding-top:8px}
+.site-foot{text-align:center;margin:22px 0 8px;font-size:.85rem;opacity:.7}.site-foot a{color:inherit}
+</style>
+<link rel="stylesheet" href="theme-neon.css" id="themeNeon">
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <span aria-hidden="true">🌐</span>
+    <select id="langSel" aria-label="Language"></select>
+    <button id="themeBtn">🎨</button>
+    <button id="timeBtn">⏱</button>
+    <select id="trackSel" title="Music"><option value="groove">🎶 Buant Groove</option><option value="focus">🎧 Focus Flow</option><option value="best">⭐ You the Best</option><option value="genius">🧠 You're Genius</option><option value="solve">💪 You Can Solve It</option><option value="mix">🔀 All songs</option></select>
+    <button id="musicBtn"><span class="eq"><i></i><i></i><i></i></span><span id="musicLbl">Music</span></button>
+  </div>
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <div>
+        <h1 id="hTitle">STEM <span>Arcade</span> <small class="room">⚛️ Physics</small></h1>
+        <div class="sub" id="hSub"></div>
+      </div>
+      <div class="total" id="total"></div>
+    </div>
+    <div class="cr-banner" id="crBanner" style="display:none"></div>
+    <div class="cr-entry"><button class="pc-btn" id="crHubBtn">🏫 My class</button><a class="cr-tlink" href="#teacher" id="crTLink">🧑‍🏫 Teacher dashboard</a></div>
+    <div id="cats"></div>
+    <div class="site-foot"><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <span>stemarcade.org</span></div>
+  </section>
+  <section id="assignView" style="display:none"></section>
+  <section id="teacherView" style="display:none"></section>
+
+  <!-- GAME -->
+  <section id="game">
+    <div class="topbar">
+      <button class="back" id="backBtn">← All games</button>
+      <div class="gt-wrap">
+        <h2 class="gtitle" id="gTitle"></h2>
+        <div class="glaw" id="gLaw"></div>
+      </div>
+      <div class="pl-tools">
+        <button class="pl-ic" id="plLearn" title="Videos &amp; Study corner">📚</button>
+        <button class="pl-ic" id="plFull" title="Full screen">⛶</button>
+        <button class="pl-ic" id="plGear" title="Settings">⚙️</button>
+      </div>
+    </div>
+    <div class="scorebar" id="scoreBar"></div>
+    <div class="pmain" id="pmain">
+      <div class="pstage">
+        <div class="stage">
+          <canvas id="cv" width="960" height="520"></canvas>
+          <div class="toast" id="toast"></div>
+          <div class="modal" id="modal"><div class="card" id="cardBody"></div></div>
+        </div>
+      </div>
+      <div class="pside" id="pside">
+        <div class="mission"><div class="badge" id="lMission">MISSION</div><p id="gMission"></p></div>
+        <div class="controls" id="controls"></div>
+        <div class="btns" id="buttons"></div>
+        <div class="row2">
+          <div class="panel"><h3 id="lLive">📟 Live physics</h3><div class="readout" id="readout"></div></div>
+          <div class="panel"><h3 id="lOwl">🧑‍🏫 Your Teacher says…</h3><div id="tip"></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="gTut"></div>
+    <section class="panel study" id="study"></section>
+  </section>
+</div>
+
+<div class="lbm" id="lbModal"><div class="lb-card"></div></div>
+<div class="lbm" id="tmModal"><div class="lb-card"></div></div>
+<div class="tm-lock" id="tmLock"><div class="tm-card"></div></div>
+<script>
+/* ---------- shared helpers for game files ---------- */
+window.GAMES = [];
+window.addGame = g => GAMES.push(g);
+const W = 960, H = 520;
+const STARS = Array.from({length:150},()=>[Math.random()*W,Math.random()*H,Math.random()*1.5+.3,Math.random()*6]);
+const U = {
+  clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
+  f:(n,d=1)=>(+n).toFixed(d),
+  arrow(ctx,x1,y1,x2,y2,color,w=3,label){
+    const a=Math.atan2(y2-y1,x2-x1), len=Math.hypot(x2-x1,y2-y1);
+    if(len<2) return;
+    const hl=Math.min(12,len*.6);
+    ctx.save(); ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=w; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2-Math.cos(a)*hl*.6,y2-Math.sin(a)*hl*.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-hl*Math.cos(a-.45),y2-hl*Math.sin(a-.45)); ctx.lineTo(x2-hl*Math.cos(a+.45),y2-hl*Math.sin(a+.45)); ctx.closePath(); ctx.fill();
+    if(label){ U.text(ctx,label,x2+Math.cos(a)*10+(Math.abs(Math.cos(a))<.3?8:0),y2+Math.sin(a)*14+4,{color,size:13,align:Math.cos(a)<-.3?'right':'left'}); }
+    ctx.restore();
+  },
+  text(ctx,t,x,y,o={}){
+    ctx.save(); const ff=o.font||'Nunito'; ctx.font=(o.weight||800)+' '+(o.size||14)+'px '+(ff.includes(',')?ff:'"'+ff+'", Nunito, "Noto Sans", sans-serif'); ctx.fillStyle=o.color||'#2b2340';
+    ctx.textAlign=o.align||'left'; ctx.textBaseline=o.base||'alphabetic';
+    if(o.bg){ const m=ctx.measureText(t), pad=5, w=m.width+pad*2, h=(o.size||14)+8;
+      const bx=o.align==='center'?x-w/2:o.align==='right'?x-w:x; ctx.fillStyle=o.bg; U.rr(ctx,bx-0,y-(o.size||14)-2,w,h,6); ctx.fill(); ctx.fillStyle=o.color||'#2b2340';
+      ctx.fillText(t,o.align==='center'?x:o.align==='right'?x-pad:x+pad,y); }
+    else ctx.fillText(t,x,y);
+    ctx.restore();
+  },
+  rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); },
+  space(ctx,t){
+    const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#070a1e'); g.addColorStop(1,'#1d2350');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H); ctx.fillStyle='#fff';
+    STARS.forEach(([x,y,r,p])=>{ ctx.globalAlpha=.35+.65*Math.abs(Math.sin(t*.8+p)); ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); });
+    ctx.globalAlpha=1;
+  },
+  sky(ctx,top='#7cc8ff',bot='#d9f1ff'){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,top); g.addColorStop(1,bot); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); },
+  lab(ctx){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#f4efe6'); g.addColorStop(1,'#e6dccb'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(0,0,0,.04)'; ctx.lineWidth=1; for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();} for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();} },
+  board(ctx){ ctx.fillStyle='#1f3b34'; ctx.fillRect(0,0,W,H); ctx.strokeStyle='rgba(255,255,255,.05)'; for(let x=0;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();} for(let y=0;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();} },
+};
+window.I18N = {};
+const LANGS=[['en','English'],['es','Español'],['hi','हिन्दी'],['te','తెలుగు'],['ta','தமிழ்'],['gu','ગુજરાતી'],['kn','ಕನ್ನಡ'],['ml','മലയാളം']];
+const UI_EN={title1:'Physics',title2:'Arcade',sub:"21 games · 21 laws of physics. Win the game → you've learned the law.",stars:'stars',back:'← All games',mission:'MISSION',live:'📟 Live physics',owl:'🧑‍🏫 Your Teacher says…',done:'Mission complete!',disc:'💡 You just discovered:',replay:'↺ Replay',allg:'All games',next:'Next:',music:'Music',reset:'↺ Reset',
+  points:'points',pts:'pts',winReward:'for winning',firstTry:'first try',diff_easy:'Easy',diff_medium:'Medium',diff_hard:'Hard',diff_expert:'Expert',m_platinum:'Platinum',m_gold:'Gold',m_silver:'Silver',m_starter:'Rookie',practice:'Practice mode — you already mastered this game. No points won or lost.',thinkFirst:'Think before you try! Each wrong try costs',leaderboard:'🏆 Leaderboard',switchP:'Switch player',yourName:'What should we call you?',namePh:'Nickname',start:'Start with 1000 points',percentile:'Better than {p}% of {n} players',rank:'Rank',player:'players',wins:'Wins',misses:'Misses',earned:'Points earned',total:'Total',onlineNote:'Live leaderboard: everyone using this link',localNote:'Leaderboard: players on this device',close:'Close',medalGame:'Game medal',newPlayer:'+ New player',tierNext:'{x} more points to {m}',
+  timeLeft:'left today',limitTitle:'⏱ Daily play time',limitPick:'Minutes allowed per day',noLimit:'No limit',setFirst:'A parent must set the daily play time before any game opens.',pinNew:'Parent PIN (4 digits) — needed to change the limit',pinAsk:'Enter parent PIN',pinWrong:'Wrong PIN',save:'Save',lockTitle:'Play time is over for today!',lockMsg:'Great work! Rest your eyes, go play outside, and come back tomorrow.',lockBack:'Games unlock in',parentAdd:'Parent: +15 min',warn5:'5 minutes of play time left',warn1:'1 minute left!',
+  cats:{mech:['Motion & Forces','Mechanics'],fluid:['Fluids & Heat','Fluids · Gases · Thermodynamics'],elec:['Electricity & Magnetism','Charges · Circuits · Induction'],wave:['Light, Waves & Atoms','Optics · Waves · Nuclear'],osc:['Sound & Oscillations','Echoes · Pendulums · Doppler'],modern:['Modern Physics','Photons · Matter waves · Atoms']}};
+let LANG='en'; try{ LANG=localStorage.getItem('pa_lang')||'en'; }catch(e){}
+const L_=()=>I18N[LANG]||{};
+const ui=k=>(L_().ui&&L_().ui[k])||UI_EN[k];
+const gtr=(g)=>(L_().games&&L_().games[g.id])||{};
+const tb=(gid,id,fb)=>{ const T=(L_().games||{})[gid]||{}; return (T.b&&T.b[id])||fb; };
+const CATS = [
+  {id:'mech',  name:'Motion & Forces', icon:'🚀', note:'Mechanics'},
+  {id:'fluid', name:'Fluids & Heat',   icon:'🌊', note:'Fluids · Gases · Thermodynamics'},
+  {id:'elec',  name:'Electricity & Magnetism', icon:'⚡', note:'Charges · Circuits · Induction'},
+  {id:'osc',   name:'Sound & Oscillations', icon:'🎵', note:'Echoes · Pendulums · Doppler'},
+  {id:'wave',  name:'Light, Waves & Atoms', icon:'🔦', note:'Optics · Waves · Nuclear'},
+  {id:'modern',name:'Modern Physics', icon:'⚛️', note:'Photons · Matter waves · Atoms'},
+];
+</script>
+<script src="audio.js"></script>
+<script src="lang-es.js"></script>
+<script src="lang-hi.js"></script>
+<script src="lang-te.js"></script>
+<script src="lang-ta.js"></script>
+<script src="lang-gu.js"></script>
+<script src="lang-kn.js"></script>
+<script src="lang-ml.js"></script>
+<script src="i18n-cats.js"></script>
+<script src="i18n-score.js"></script>
+<script src="score.js"></script>
+<script src="i18n-timer.js"></script>
+<script src="timer.js"></script>
+<script src="games-mechanics.js"></script>
+<script src="games-fluids.js"></script>
+<script src="games-electric.js"></script>
+<script src="games-waves.js"></script>
+<script src="games-mech2.js"></script>
+<script src="games-heat2.js"></script>
+<script src="games-osc.js"></script>
+<script src="games-optics2.js"></script>
+<script src="games-em2.js"></script>
+<script src="games-modern.js"></script>
+<script src="classroom-config.js"></script>
+<script src="app-env.js"></script>
+<script src="classroom-core.js"></script>
+<script src="school-vault.js"></script>
+<script src="classroom-db.js"></script>
+<script src="classroom-student.js"></script>
+<script src="classroom-teacher.js"></script>
+<script src="question-bank.js"></script>
+<script src="study.js"></script>
+<script src="study-mech.js"></script>
+<script src="study-heat.js"></script>
+<script src="study-elec.js"></script>
+<script src="study-wave.js"></script>
+<script src="my-videos.js"></script>
+<script src="tutorials.js"></script>
+<script src="theme.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem('pa_progress')||'{}'); } catch(e){}
+  const save = () => { try{ localStorage.setItem('pa_progress', JSON.stringify(progress)); }catch(e){} };
+
+  function starStr(n){ return '★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span>'; }
+
+  function renderHome(){
+    const box=$('cats'); box.innerHTML='';
+    CATS.forEach(c=>{
+      const games=GAMES.filter(g=>g.cat===c.id); if(!games.length) return;
+      const cn=ui('cats')[c.id]||[c.name,c.note]; const h=document.createElement('div'); h.className='cat'; h.innerHTML=c.icon+' '+cn[0]+' <small>'+cn[1]+'</small>'; box.appendChild(h);
+      const grid=document.createElement('div'); grid.className='grid';
+      games.forEach(g=>{
+        const b=document.createElement('button'); b.className='gcard';
+        const T=gtr(g); b.innerHTML='<div class="st">'+Score.cardBadge(g.id)+'</div><div class="ic">'+g.icon+'</div><div class="t">'+(T.t||g.title)+'</div><div class="l">'+(T.l||g.law)+'</div>';
+        b.onclick=()=>openGame(g.id); grid.appendChild(b);
+      });
+      box.appendChild(grid);
+    });
+  }
+
+  let cur=null, s=null, toastT=null;
+
+  function makeState(g){
+    const st={ p:{}, held:{}, data:{}, attempts:0, done:false, t:0 };
+    st.say = h => { $('tip').innerHTML=h; };
+    st.readout = h => { if(st._ro!==h){ st._ro=h; $('readout').innerHTML=h; } };
+    st.toast = (msg,good) => { const t=$('toast'); t.textContent=msg; t.style.textShadow='0 3px 0 '+(good?'#2f8f6b':'#c0392b')+', 0 0 18px rgba(0,0,0,.45)'; t.classList.add('show'); Music.sfx(good?'good':good===null?'click':'fail'); if(good===false||good===undefined) Score.miss(g.id); Theme.onToast(good===undefined?false:good); try{ CRS.onToast(g,msg,good); }catch(e){} clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1500); };
+    st.attempt = () => { st.attempts++; try{ CRS.onAttempt(g,st); }catch(e){} };
+    st.miss = () => Score.miss(g.id);
+    st.show = (id,vis) => { document.querySelectorAll('[data-id="'+id+'"]').forEach(el=>el.classList.toggle('hidden',!vis)); };
+    st.setVal = (id,v) => { const el=$('ctl_'+id); if(el){ el.value=v; el.dispatchEvent(new Event('input')); } };
+    st.win = (stars) => {
+      if(st.done) return; st.done=true;
+      const res=Score.win(g.id); setTimeout(()=>Music.sfx('win'),500); Theme.onWin(); try{ CRS.onWin(g,st); }catch(e){}
+      setTimeout(()=>{ if(cur===g && s===st) showWin(g,res); },900);
+    };
+    return st;
+  }
+
+  function openGame(id, fromHash){
+    const g=GAMES.find(x=>x.id===id); if(!g || Timer.isLocked()) return;
+    if(!Timer.ready()){ Timer.requireSetup(id); return; }
+    cur=g; s=makeState(g); clearTimeout(toastT); $('toast').classList.remove('show');
+    $('home').style.display='none'; $('game').style.display='block'; $('assignView').style.display='none'; $('teacherView').style.display='none';
+    const T=gtr(g); $('gTitle').textContent=g.icon+' '+(T.t||g.title); $('gLaw').textContent=(T.l||g.law)+' · '+g.chapter;
+    $('gMission').innerHTML=T.m||g.mission; $('tip').innerHTML=T.h||g.hint; $('modal').classList.remove('show'); $('readout').innerHTML='';
+    $('gTut').innerHTML=Tutorials.html(g.id); Study.open(g.id);
+    // controls
+    const cbox=$('controls'); cbox.innerHTML='';
+    (g.controls||[]).forEach(c=>{
+      const d=document.createElement('div'); d.className='ctl'; d.dataset.id=c.id;
+      const opts=(T.o&&T.o[c.id])||c.options, unit=(T.u&&T.u[c.id])||c.unit||''; const fmt = v => opts ? opts[v] : (U.f(v, c.dec!=null?c.dec:(String(c.step).split('.')[1]||'').length)+unit);
+      d.innerHTML='<label><span>'+((T.c&&T.c[c.id])||c.label)+'</span><span class="val" id="val_'+c.id+'"></span></label><input type="range" id="ctl_'+c.id+'" min="'+(c.options?0:c.min)+'" max="'+(c.options?c.options.length-1:c.max)+'" step="'+(c.options?1:c.step)+'" value="'+c.value+'">';
+      cbox.appendChild(d);
+      const inp=d.querySelector('input');
+      const upd=()=>{ s.p[c.id]=+inp.value; $('val_'+c.id).textContent=fmt(+inp.value); };
+      inp.addEventListener('input',()=>{ upd(); if(g.change) g.change(s,c.id); });
+      upd();
+    });
+    // buttons
+    const bbox=$('buttons'); bbox.innerHTML='';
+    (g.buttons||[]).forEach(b=>{
+      const el=document.createElement('button'); el.className='gbtn'+(b.hold?' hold':'')+(b.sec?' sec':''); el.textContent=(T.b&&T.b[b.id])||(b.id==='reset'&&LANG!=='en'?ui('reset'):b.label); el.dataset.id=b.id;
+      if(b.hold){
+        const on=e=>{ e.preventDefault(); s.held[b.id]=true; el.classList.add('down'); try{el.setPointerCapture(e.pointerId);}catch(_){} };
+        const off=()=>{ s.held[b.id]=false; el.classList.remove('down'); };
+        el.addEventListener('pointerdown',on); el.addEventListener('pointerup',off); el.addEventListener('pointercancel',off); el.addEventListener('lostpointercapture',off);
+        el.addEventListener('contextmenu',e=>e.preventDefault());
+      } else el.onclick=()=>{ Music.sfx('click'); if(g.action) g.action(s,b.id); };
+      bbox.appendChild(el);
+    });
+    Score.enterGame(g);
+    g.init(s); try{ CRS.onOpen(g); }catch(e){}
+    if(!fromHash){ try{ history.replaceState(null,'','#'+g.id); }catch(e){ location.hash=g.id; } }
+    document.body.classList.add('playing'); $('gMission').parentNode.classList.remove('open');
+    window.scrollTo({top:0}); fitPlay(); requestAnimationFrame(fitPlay);
+  }
+
+  function goHome(){
+    document.body.classList.remove('playing','showtools');
+    cur=null; s=null; $('game').style.display='none'; $('assignView').style.display='none'; $('teacherView').style.display='none'; $('home').style.display='block'; try{ CRS.banner(); }catch(e){}
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    renderHome();
+  }
+
+  /* ---------- fit the play area to the screen ---------- */
+  const sideMQ=matchMedia('(orientation:landscape) and (min-width:700px)');
+  function fitPlay(){
+    const g=$('game'); if(!g || g.style.display==='none') return;
+    const pm=$('pmain'), st=g.querySelector('.stage'), ps=$('pside'), box=g.querySelector('.pstage');
+    const vh=window.innerHeight, pad=10, R=960/520;
+    st.style.width=''; pm.style.height=''; ps.style.maxHeight='';
+    const top=pm.getBoundingClientRect().top+window.scrollY;
+    // the play area should start at the top of the screen: scroll the page so the top bar is visible
+    if(sideMQ.matches){
+      const availH=Math.max(220, vh-(top-window.scrollY)-pad);
+      const bw=box.clientWidth, chrome=st.offsetWidth-st.clientWidth+6;
+      const w=Math.min(bw, (availH-chrome)*R+chrome);
+      st.style.width=Math.floor(w)+'px';
+      ps.style.maxHeight=Math.max(200,availH)+'px';
+    } else {
+      // portrait: give the canvas whatever height is left after mission + controls + buttons
+      const pr=pm.getBoundingClientRect();
+      const used=['.pside .mission','#controls','#buttons'].reduce((a,q)=>{const e=g.querySelector(q); return a+(e&&e.offsetHeight?e.offsetHeight+10:0);},0);
+      const availH=vh-(pr.top)-used-pad;
+      const bw=box.clientWidth, chrome=st.offsetWidth-st.clientWidth+6;
+      let w=Math.min(bw,(availH-chrome)*R+chrome);
+      w=Math.max(w, Math.min(bw, 300));        // never shrink below a playable size
+      st.style.width=Math.floor(w)+'px';
+    }
+  }
+  let fitT; const fitSoon=()=>{ clearTimeout(fitT); fitT=setTimeout(fitPlay,60); };
+  addEventListener('resize',fitSoon); addEventListener('orientationchange',()=>setTimeout(fitPlay,250));
+  if(window.ResizeObserver){ new ResizeObserver(fitSoon).observe($('controls')); }
+  window.fitPlay=fitPlay;
+  $('gMission').onclick=()=>{ $('gMission').parentNode.classList.toggle('open'); fitSoon(); };
+  $('plLearn').onclick=()=>{ const t=$('gTut'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); };
+  $('plGear').onclick=()=>{ document.body.classList.toggle('showtools'); fitSoon(); };
+  const fsEl=document.documentElement;
+  if(!(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen)) $('plFull').style.display='none';
+  $('plFull').onclick=()=>{ try{
+      if(document.fullscreenElement||document.webkitFullscreenElement){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+      else { const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl); if(r&&r.then) r.then(()=>{ try{ screen.orientation.lock('landscape').catch(()=>{}); }catch(e){} }).catch(()=>{}); }
+    }catch(e){} };
+  document.addEventListener('fullscreenchange',()=>setTimeout(fitPlay,150));
+  $('backBtn').onclick=()=>{ if(window.CRS && CRS.inGame()){ cur=null; s=null; CRS.back(); } else goHome(); };
+  $('crHubBtn').onclick=()=>CRS.openHub();
+
+  function showWin(g,res){
+    const idx=GAMES.indexOf(g), next=GAMES[idx+1];
+    $('cardBody').innerHTML=
+      Score.winBlock(res)+
+      '<h2>'+ui('done')+'</h2>'+
+      '<div class="learned"><div class="h">'+ui('disc')+' '+(gtr(g).l||g.law)+'</div>'+(gtr(g).d||g.learned)+
+      '<div class="formula">'+g.formula+'</div><div class="chapter">📘 '+g.chapter+'</div>'+Tutorials.html(g.id,true)+'</div>'+
+      '<div class="cbtns"><button class="cbtn g" id="cAgain">'+ui('replay')+'</button><button class="cbtn g" id="cHome">'+ui('allg')+'</button>'+(next?'<button class="cbtn p" id="cNext">'+ui('next')+' '+next.icon+' '+(gtr(next).t||next.title)+' →</button>':'')+'</div>';
+    $('modal').classList.add('show');
+    $('cAgain').onclick=()=>openGame(g.id); $('cHome').onclick=goHome;
+    if(next) $('cNext').onclick=()=>openGame(next.id);
+  }
+
+  let last=performance.now();
+  function loop(now){
+    const dt=Math.min(0.05,(now-last)/1000); last=now;
+    if(cur && s && !Timer.isLocked()){
+      s.t+=dt;
+      try{ if(cur.update) cur.update(s,dt); ctx.clearRect(0,0,W,H); cur.draw(ctx,s); Theme.post(ctx,dt); }
+      catch(e){ console.error(e); }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function applyStatic(){
+    document.documentElement.lang=LANG;
+    $('hTitle').innerHTML='STEM <span>Arcade</span> <small class="room">⚛️ '+ui('title1')+'</small>'; $('hSub').textContent=ui('sub').replace(/21/g,GAMES.length);
+    $('backBtn').textContent=ui('back'); $('lMission').textContent=ui('mission'); $('lLive').textContent=ui('live'); $('lOwl').textContent=ui('owl'); $('musicLbl').textContent=ui('music'); Theme.decorate(); const tb=$('themeBtn'); if(tb) Theme.apply();
+  }
+  const sel=$('langSel'); LANGS.filter(([c])=>c==='en'||I18N[c]).forEach(([c,n])=>{ const o=document.createElement('option'); o.value=c; o.textContent=n; sel.appendChild(o); });
+  if(!I18N[LANG] && LANG!=='en') LANG='en'; sel.value=LANG;
+  sel.onchange=()=>{ LANG=sel.value; try{localStorage.setItem('pa_lang',LANG);}catch(e){} applyStatic(); Score.render(); try{ CRS.banner(); }catch(e){} if(cur) openGame(cur.id,true); else renderHome(); };
+  let musicOn=false; try{ musicOn=localStorage.getItem('pa_music')==='1'; }catch(e){}
+  const mb=$('musicBtn');
+  const setMusic=on=>{ musicOn=on; mb.classList.toggle('on',on); try{localStorage.setItem('pa_music',on?'1':'0');}catch(e){} if(on) Music.start(); else Music.stop(); };
+  mb.onclick=()=>{ if(Timer.isLocked()) return; setMusic(!musicOn); };
+  const ts=$('trackSel'); ts.value=Music.track; ts.onchange=()=>{ Music.unlock(); Music.setTrack(ts.value); if(!musicOn && !Timer.isLocked()) setMusic(true); };
+  // browsers only allow sound after a tap: resume saved preference on first interaction
+  const firstTap=()=>{ Music.unlock(); if(musicOn && !Music.playing && !Timer.isLocked()) setMusic(true); document.removeEventListener('pointerdown',firstTap,true); };
+  document.addEventListener('pointerdown',firstTap,true);
+  mb.classList.toggle('on',false);
+  Theme.boot(); Study.init();
+  applyStatic();
+  Score.boot(()=>{ if(!cur) renderHome(); });
+  Timer.boot();
+  setTimeout(()=>{ try{ CRS.banner(); }catch(e){} },400);
+
+  function route(){ const id=(location.hash||'').slice(1); if(id==='teacher'){ cur=null; s=null; CRS.show('teacherView'); Teacher.open(); return; } if(id && GAMES.some(g=>g.id===id)) openGame(id,true); else { if($('teacherView').style.display==='block'){ $('teacherView').style.display='none'; $('home').style.display='block'; } renderHome(); try{ CRS.banner(); }catch(e){} } }
+  window.addEventListener('hashchange',route);
+  window.__arcade={openGame,goHome,get s(){return s;},get cur(){return cur;}};
+  route();
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+// Offline/installable app when hosted on your own domain (skipped inside sandboxed previews)
+try{ if(window.APP&&APP.native){ const l=document.getElementById('crTLink'); if(l){ l.removeAttribute('href'); l.textContent='🧑‍🏫 Teachers: open the dashboard on '+(APP.website?APP.website.replace(/^https?:\/\//,''):'our website')+' on a computer'; l.style.cursor='default'; } } }catch(e){}
+try{ if(!(window.APP&&APP.native) && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/claude|anthropic|claudeusercontent/.test(location.hostname)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }catch(e){}
+</script>
+</body>
+</html>

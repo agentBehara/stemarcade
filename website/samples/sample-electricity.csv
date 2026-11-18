@@ -1,0 +1,13 @@
+type,topic,game,question,answer,unit,tolerance,choices,correct,variables,formula,hint,solution,points
+number,Resistors in parallel,kirchhoff,What is the total resistance of 3 Ω and 6 Ω connected in parallel?,2,Ω,2,,,,,Product over sum,R = (3 × 6) ÷ (3 + 6) = 2 Ω,10
+number,Resistors in series,ohm,Five 10 Ω resistors are joined in series. What is the total resistance?,50,Ω,2,,,,,Series: just add,R = 5 × 10 = 50 Ω,10
+random,Ohm's law,ohm,"A {V} V battery is connected across a {R} Ω resistor. What current flows?",,A,2,,,V = 1.5..24 step 1.5; R = 2..40 step 2,V/R,I = V ÷ R,I = {V} ÷ {R} = {ans} A,10
+choice,Meters,ohm,How is an ammeter connected in a circuit?,,,,In series|In parallel|Either way|Across the battery,A,,,It must measure the current flowing THROUGH the part,An ammeter goes in series so all the current passes through it.,5
+number,Electrical energy,joule,A 2 kW heater runs for 3 hours. How much energy does it use in kWh?,6,kWh,2,,,,,kWh = kW × hours,E = 2 × 3 = 6 kWh,10
+number,Cost of electricity,joule,Electricity costs ₹7 per kWh. What does 6 kWh cost?,42,₹,2,,,,,Cost = units × rate,Cost = 6 × 7 = ₹42,5
+random,Electric power,joule,"A {R} Ω heater runs on {V} V. What is its power?",,W,2,,,V = 6..240 step 6; R = 10..200 step 10,V^2/R,P = V² ÷ R,P = {V}² ÷ {R} = {ans} W,10
+choice,Resistance and temperature,ohm,What happens to the resistance of a metal wire when it gets hotter?,,,,It decreases|It increases|It stays the same|It becomes zero,B,,,Atoms vibrate more,"Hotter atoms vibrate more and get in the way of electrons, so resistance rises.",5
+number,Charge,charge,A current of 0.5 A flows for 2 minutes. How much charge passes?,60,C,2,,,,,Q = I × t (t in seconds),Q = 0.5 × 120 = 60 C,10
+written,Household circuits,kirchhoff,Why are household appliances connected in parallel rather than in series?,,,,,,,,What happens to the others if one is switched off?,"In parallel each appliance gets the full mains voltage and can be switched on or off on its own; in series one switched-off appliance would break the circuit for all.",10
+number,Power and current,joule,A 60 W bulb works on 240 V. What current does it draw?,0.25,A,2,,,,,I = P ÷ V,I = 60 ÷ 240 = 0.25 A,10
+random,Joule heating,joule,"A current of {I} A flows through a {R} Ω coil for {t} s. How much heat is produced?",,J,2,,,I = 0.5..5 step 0.5; R = 2..20 step 2; t = 10..120 step 10,I^2*R*t,H = I² × R × t,H = {I}² × {R} × {t} = {ans} J,10

@@ -1,0 +1,11 @@
+type,topic,game,question,answer,unit,tolerance,choices,correct,variables,formula,hint,solution,points
+number,Temperature scales,zeroth,Convert 25 °C to kelvin.,298,K,1,,,,,K = °C + 273,T = 25 + 273 = 298 K,5
+number,Specific heat,thermo,How much heat raises 2 kg of water from 20 °C to 70 °C? (c = 4200 J/kg·°C),420000,J,2,,,,,Q = m × c × ΔT,Q = 2 × 4200 × 50 = 420 000 J,10
+random,Specific heat,thermo,"How much heat warms {m} kg of water by {dT} °C? (c = 4200 J/kg·°C)",,J,2,,,m = 0.5..5 step 0.5; dT = 5..60 step 5,m*4200*dT,Q = m × c × ΔT,Q = {m} × 4200 × {dT} = {ans} J,10
+choice,Heat transfer,stefan,How does heat travel through the vacuum of space?,,,,Conduction|Convection|Radiation|All three,C,,,No particles are needed,Only radiation (light and infrared) can cross a vacuum.,5
+number,Boyle's law,gaslaw,Gas at 100 kPa in 6 L is squeezed to 2 L at the same temperature. What is its new pressure?,300,kPa,2,,,,,P₁V₁ = P₂V₂,P₂ = 100 × 6 ÷ 2 = 300 kPa,10
+number,Heat engines,thermo,What is the maximum efficiency of an engine working between 600 K and 300 K (in %)?,50,%,2,,,,,η = 1 − Tc ÷ Th,η = (1 − 300 ÷ 600) × 100 = 50 %,10
+choice,Zeroth law,zeroth,The zeroth law of thermodynamics is the reason we can use…,,,,Thermometers|Petrol engines|Refrigerators|Insulation,A,,,Two bodies in equilibrium with a third…,A thermometer works because it comes to the same temperature as the thing it touches.,5
+written,Conduction,cooling,Why does a metal spoon feel colder than a wooden spoon at the same room temperature?,,,,,,,,Which one takes heat from your hand faster?,"Both are at room temperature, but metal conducts heat away from your hand much faster than wood, so it feels colder.",10
+random,Charles's law,gaslaw,"A balloon holds {V1} L at {T1} K. At the same pressure it is warmed to {T2} K. What is its new volume?",,L,2,,,V1 = 1..10 step 0.5; T1 = 250..300 step 10; T2 = 310..450 step 10,V1*T2/T1,V ∝ T (kelvin),V₂ = {V1} × {T2} ÷ {T1} = {ans} L,10
+number,Engine efficiency,thermo,An engine takes in 1000 J of heat and does 250 J of work. What is its efficiency (%)?,25,%,2,,,,,η = W ÷ Q,η = 250 ÷ 1000 × 100 = 25 %,5

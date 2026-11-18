@@ -1,0 +1,11 @@
+type,topic,game,question,answer,unit,tolerance,choices,correct,variables,formula,hint,solution,points
+number,Refraction,snell,Light in air hits glass (n = 1.5) at 30°. What is the angle of refraction?,19.47,°,2,,,,,n₁ sin θ₁ = n₂ sin θ₂,sin r = sin 30° ÷ 1.5 = 0.333 → r = 19.47°,10
+number,Refractive index,snell,What is the speed of light in water (n = 1.33)? Give it in ×10⁸ m/s. (c = 3 × 10⁸ m/s),2.26,×10⁸ m/s,2,,,,,v = c ÷ n,v = 3 ÷ 1.33 = 2.26 × 10⁸ m/s,10
+choice,Plane mirrors,reflection,What kind of image does a plane mirror make?,,,,"Real and upside down|Virtual, upright and the same size|Virtual and smaller|Real and upright",B,,,Can you catch it on a screen?,"A plane mirror makes a virtual, upright image the same size as the object.",5
+number,Wave equation,echo,Sound travels at 340 m/s. What is the wavelength of a 170 Hz note?,2,m,2,,,,,λ = v ÷ f,λ = 340 ÷ 170 = 2 m,10
+random,Echo,echo,"You hear an echo {t} s after clapping in front of a cliff. How far away is the cliff? (sound = 343 m/s)",,m,2,,,t = 0.5..6 step 0.5,343*t/2,The sound travels there and back,d = 343 × {t} ÷ 2 = {ans} m,10
+choice,Types of waves,superposition,Which of these is a longitudinal wave?,,,,Light|Sound in air|Ripples on water|Radio waves,B,,,Particles move back and forth along the direction of travel,Sound in air is longitudinal: air is squeezed and stretched along the direction the wave travels.,5
+number,Total internal reflection,tir,What is the critical angle for light going from glass (n = 1.5) into air?,41.81,°,2,,,,,sin c = 1 ÷ n,c = sin⁻¹(1 ÷ 1.5) = 41.81°,10
+written,Scattering,prism,Explain why the clear daytime sky looks blue.,,,,,,,,Which colour is scattered most by air molecules?,"Air molecules scatter short (blue) wavelengths much more than long (red) ones, so blue light reaches our eyes from every part of the sky.",10
+number,Frequency,shm,A wave has a period of 0.02 s. What is its frequency?,50,Hz,2,,,,,f = 1 ÷ T,f = 1 ÷ 0.02 = 50 Hz,5
+random,Wave speed,echo,"A wave has frequency {f} Hz and wavelength {l} m. How fast does it travel?",,m/s,2,,,f = 100..1000 step 50; l = 0.2..3 step 0.1,f*l,v = f × λ,v = {f} × {l} = {ans} m/s,10

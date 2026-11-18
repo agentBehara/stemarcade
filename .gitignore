@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules/
+mobile/www/
+mobile/android/app/src/main/assets/public/
+mobile/android/app/src/main/assets/capacitor.config.json
+mobile/android/app/src/main/assets/capacitor.plugins.json
+mobile/ios/App/App/public/
+mobile/ios/App/App/capacitor.config.json
+mobile/ios/App/App/config.xml
+**/build/
+.gradle/
+local.properties
+Pods/
+DerivedData/
+xcuserdata/
+*.apk
+*.aab
+*.ipa
+
+# Signing keys and secrets — never commit
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+.env
+.firebase/
+
+# Test output, caches, archives
+tests/out/
+__pycache__/
+*.zip
+.DS_Store

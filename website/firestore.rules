@@ -1,0 +1,72 @@
+rules_version = '2';
+// STEM Arcade — Firestore security rules (school edition).
+// Two layers protect every school:
+//   1. These rules: only a school's own teachers can list or read its records; a student can touch only their own.
+//   2. Encryption: names, answers, questions and grades are encrypted on the school's devices before they arrive,
+//      so even someone who can read the database (including the app owner) sees only ciphertext.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function teacherAt(s) { return signedIn() && exists(/databases/$(db)/documents/schools/$(s)/teachers/$(me())); }
+    function adminOf(s) { return signedIn() && get(/databases/$(db)/documents/schools/$(s)).data.adminUid == me(); }
+    function nonAnon() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function cls(c) { return get(/databases/$(db)/documents/classes/$(c)).data; }
+
+    match /schools/{s} {
+      allow create: if nonAnon() && request.resource.data.adminUid == me();
+      // the school doc holds only an encrypted name + a key check; teachers joining need to read it
+      allow get: if nonAnon();
+      allow update, delete: if adminOf(s);
+
+      match /private/{doc} {
+        allow read: if teacherAt(s);
+        allow write: if adminOf(s) || (nonAnon() && !exists(/databases/$(db)/documents/schools/$(s)/private/invite) && get(/databases/$(db)/documents/schools/$(s)).data.adminUid == me());
+      }
+      match /teachers/{uid} {
+        allow read: if teacherAt(s) || (signedIn() && uid == me());
+        // join: you can only add yourself, and only with the school's current invite token
+        allow create: if nonAnon() && uid == me() && (
+                       get(/databases/$(db)/documents/schools/$(s)).data.adminUid == me() ||
+                       request.resource.data.token == get(/databases/$(db)/documents/schools/$(s)/private/invite).data.token);
+        allow update: if signedIn() && uid == me() && request.resource.data.role == resource.data.role;   // change own passphrase wrap
+        allow delete: if adminOf(s);
+      }
+      match /bank/{q} {
+        allow read, write: if teacherAt(s);
+      }
+    }
+
+    // "which schools am I a teacher at?" (used to unlock your school on a new device)
+    match /{path=**}/teachers/{uid} {
+      allow read: if signedIn() && resource.data.uid == me();
+    }
+
+    match /classes/{c} {
+      // a student must read the class doc (encrypted name + key check) to join with the join code
+      allow get: if signedIn();
+      allow list: if signedIn() && teacherAt(resource.data.school);
+      allow create: if teacherAt(request.resource.data.school);
+      allow update, delete: if teacherAt(resource.data.school);
+
+      match /members/{sid} {
+        allow create, update: if signedIn() && request.resource.data.uid == me();
+        allow read: if teacherAt(cls(c).school) || (signedIn() && resource.data.uid == me());
+        allow delete: if teacherAt(cls(c).school);
+      }
+      match /assignments/{a} {
+        allow read: if signedIn();                       // encrypted with the class key from the join code
+        allow write: if teacherAt(cls(c).school);
+      }
+      match /work/{w} {
+        allow create, update: if signedIn() && request.resource.data.uid == me();
+        allow read: if teacherAt(cls(c).school) || (signedIn() && resource.data.uid == me());
+        allow delete: if teacherAt(cls(c).school);
+      }
+      match /grades/{w} {
+        allow write: if teacherAt(cls(c).school);
+        allow read: if teacherAt(cls(c).school) || (signedIn() && resource.data.uid == me());
+      }
+    }
+  }
+}

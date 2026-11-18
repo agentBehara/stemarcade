@@ -1,0 +1,5 @@
+type,topic,game,question,answer,unit,tolerance,choices,correct,variables,formula,hint,solution,points
+number,Ohm's law,ohm,"A 9 V battery drives current through an 18 Ω resistor. What current flows?",0.5,A,2,,,,,Use I = V ÷ R,I = 9 ÷ 18 = 0.5 A,10
+choice,Dispersion,prism,Which colour bends the most in a glass prism?,,,,Red|Yellow|Green|Violet,D,,,Shorter wavelengths bend more,Violet has the shortest wavelength so it bends the most.,10
+random,Newton's 2nd law,fma,"A {m} kg trolley is pushed with a net force of {F} N. What is its acceleration?",,m/s²,2,,,m = 2..20 step 1; F = 10..100 step 5,F/m,a = F ÷ m,a = {F} ÷ {m} = {ans} m/s²,10
+written,Flotation,flotation,Explain why a steel ship floats but a steel nail sinks.,,,,,,,,Think about how much water each one pushes aside,"The ship's hollow shape pushes aside water weighing as much as the ship, so it floats. The nail pushes aside very little water.",10

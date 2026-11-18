@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy — STEM Arcade</title>
+<meta name="description" content="How STEM Arcade handles student, teacher and school data.">
+<style>
+  :root{--bg:#0b1020;--card:#141b33;--ink:#e8ecff;--mute:#9aa6d1;--acc:#5ee7ff;--line:#26305a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+  a{color:var(--acc)}
+  h1{font-size:1.9rem;margin:.2em 0}
+  h1 span{color:var(--acc)}
+  h2{font-size:1.2rem;margin:1.8em 0 .5em;color:var(--acc)}
+  .mute{color:var(--mute);font-size:.92rem}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:600}
+  ul{padding-left:1.2em}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="/">← Back to STEM Arcade</a><a href="/support">Support</a></div>
+  <h1>STEM <span>Arcade</span> — Privacy Policy</h1>
+  <p class="mute">Last updated: 18 November 2026 · Applies to stemarcade.org, stemarcade.app and the STEM Arcade apps for Android and iOS.</p>
+
+  <div class="box">
+    <strong>In short:</strong> STEM Arcade has no ads and no tracking. Students never give us their name or email. Their nickname, answers and grades are
+    encrypted on their school's devices before they reach our servers, so we can't read them, and neither can anyone at another school.
+  </div>
+
+  <h2>Who we are</h2>
+  <p>STEM Arcade is operated by <strong>[YOUR LLC NAME]</strong>, a North Carolina limited liability company ("we", "us").
+     Contact: <a href="mailto:privacy@stemarcade.org">privacy@stemarcade.org</a>.</p>
+
+  <h2>Playing on your own (no class)</h2>
+  <p>If you play without joining a class, nothing is sent to us. Your points, medals, language choice and the parent play-time settings are kept
+     only on your device (in the browser's local storage or the app's storage). Clearing the app's data or uninstalling it removes them.</p>
+
+  <h2>Using STEM Arcade in a class</h2>
+  <p>When a teacher sets up a class, the school (not us) decides to use STEM Arcade and controls the data. We act as a service provider to the school
+     and use the data only to run the service for that school.</p>
+  <table>
+    <tr><th>Data</th><th>How it is stored</th><th>Can we read it?</th></tr>
+    <tr><td>Student nickname, answers, written thinking, time spent, hints used</td><td>Encrypted with the class key</td><td>No</td></tr>
+    <tr><td>Grades and teacher comments</td><td>Encrypted with the class key</td><td>No</td></tr>
+    <tr><td>School name, teacher names, class names, the school's own questions and assignments</td><td>Encrypted with the school key</td><td>No</td></tr>
+    <tr><td>Random IDs, class codes, dates, teacher role</td><td>Not encrypted (needed to route data and enforce access rules)</td><td>Yes, but they identify no one</td></tr>
+    <tr><td>Teacher sign-in email (Google sign-in)</td><td>Held by our sign-in provider, Google Firebase Authentication</td><td>Yes</td></tr>
+  </table>
+  <ul>
+    <li>Students join with a join code and a <strong>nickname only</strong>. We don't ask for a student's real name, email, phone, photo or location.</li>
+    <li>The school key never leaves the school's devices. Our servers keep it only locked with each teacher's passphrase, so it's useless to us.</li>
+    <li>Each school's data is sealed off from every other school.</li>
+    <li>Schools that want even sign-in emails kept out of our hands can run STEM Arcade on their own Firebase project. Contact us to arrange it.</li>
+  </ul>
+
+  <h2>Children's privacy (COPPA) and student records (FERPA)</h2>
+  <p>We collect no personal information directly from children. In class mode, the school gives consent on behalf of parents for educational use,
+     and the data is used only for that school's teaching, never for advertising or for building profiles. Student work is part of the school's
+     education records and stays under the school's control. Parents should contact their child's teacher or school to review or delete it, or email
+     us and we'll help the school do so.</p>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>No advertising and no ad networks.</li>
+    <li>No third-party analytics or tracking.</li>
+    <li>We don't sell, rent or share data with anyone.</li>
+  </ul>
+
+  <h2>Lesson videos</h2>
+  <p>The Study corner can play short lesson videos from an approved list of education channels. They play through YouTube's privacy-enhanced mode
+     (youtube-nocookie.com), with no search and no links to other videos. When a video plays, YouTube receives the viewer's network address as with any
+     embedded video. A parent PIN is required where a video has to open outside the app.</p>
+
+  <h2>Where data is kept and for how long</h2>
+  <p>Class data is stored on Google Cloud (Firebase) servers in the United States, encrypted in transit and at rest, and additionally encrypted end-to-end
+     as described above. It is kept for as long as the school keeps the class. When a teacher deletes a class, or a school asks us to close its account,
+     the data is deleted within 30 days. Because we can't decrypt it, we can't recover it for a school that loses all its passphrases and its recovery key.</p>
+
+  <h2>Your rights</h2>
+  <p>Schools, teachers and parents can ask us to access, correct or delete data at <a href="mailto:privacy@stemarcade.org">privacy@stemarcade.org</a>.
+     Depending on where you live (for example under India's DPDP Act or US state privacy laws) you may have extra rights, and we'll honour them.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy in a way that affects how school data is handled, we'll tell schools before the change takes effect and update the date above.</p>
+</main>
+</body>
+</html>

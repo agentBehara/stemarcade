@@ -1,0 +1,21 @@
+{
+  "name": "stem-arcade-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "STEM Arcade \u2014 Android and iOS apps built from the same web code as the website (Capacitor).",
+  "scripts": {
+    "sync-web": "node scripts/sync-web.mjs",
+    "icons": "npx capacitor-assets generate --iconBackgroundColor '#0d1433' --splashBackgroundColor '#060a1c'",
+    "android": "npm run sync-web && npx cap sync android && npx cap open android",
+    "ios": "npm run sync-web && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}
