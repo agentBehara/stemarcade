@@ -30,7 +30,7 @@ const EN={
 'ui.askAria':'Describe a law or an example','ui.ph':'Try: a 60 kg skater pushed with 120 N on ice','ui.go':'Show it','ui.canvas':'Animated scene',
 'ui.pause':'⏸ Pause','ui.play':'▶ Play','ui.slow':'🐢 Slow motion','ui.replay':'↺ Replay','ui.reset':'Reset numbers','ui.resetTip':"Back to this example's own numbers",
 'ui.bank':"Practice bank",'ui.lv1':"Warm-up",'ui.lv2':"Standard",'ui.lv3':"Challenge",'ui.check':"Check",'ui.hint':"Hint",'ui.sol':"Solution",'ui.next':"Next question",'ui.ans':"Your answer",'ui.ws':"Make a printable worksheet",'ui.ansIs':"Answer: {v}",'ui.right2':"Correct!",'ui.again':"Not yet. Try again, or open a hint.",'ui.streak':"Streak: {n}",'ui.best':"best {n}",'ui.concepts':"Check your understanding",'ui.bankNote':"New numbers every time. Answers are checked in this browser; your streaks stay on this device only.",'ui.near':"Close. Check your rounding: give {d} significant figures.",'ui.free':"STEM Arcade is free. We never ask for payments, card or bank details, passwords or one-time codes.",'ui.safety':"Free app & scam safety",'ui.law':'Law','ui.now':'On the board now','ui.explain':'Explain it','cur.all':'All countries','cur.in':'India (NCERT)','cur.us':'United States','ui.vCourses':'Courses','ui.exam':'Exam-style practice','ui.examEn':'Exam questions are in English.','ui.examNote':'Original questions written in the style of each exam; not official papers.','ui.marks':'{n} marks','ui.showMs':'Show mark scheme','ui.hideMs':'Hide mark scheme','ui.right':'Correct.','ui.wrong':'Not quite.','ui.exIn':'India','ui.exUs':'US','ui.exUk':'UK','ui.exIb':'IB','ui.prev':'Previous','ui.next':'Next','ui.pathPos':'{i} of {n}','ui.games':'Play a game on this','ui.gamesTab':'Games','ui.pathEnd':'End of this subject','ui.unitCount':'{n} units','ui.cpEn':'Course details are in English.','cur.uk':'UK (KS3, GCSE, A-level, Scottish)','cur.ib':'IB (MYP and Diploma)','cur.ukS':'UK','cur.ibS':'IB','ui.grUk':'Year {a}–{b}','ui.grUk1':'Year {g}','ui.allGradesUk':'All years','ui.curAria':'Curriculum','ui.taught':'Taught in','cur.inS':'India','cur.usS':'US','ui.gradeIn':'Class {g}','ui.grIn':'Class {a}–{b}','ui.allGradesIn':'All classes','ui.grUs':'Grades {a}–{b}','ui.grUs1':'Grade {g}','ui.ind':'In industry & projects','ui.indUse':'Where it is used','ui.indProj':'Project ideas','ui.indBetter':'Make it better','ui.indRes':'Research today','ui.indBrain':'Brainstorm','ui.indChecked':'Checked {d}','ui.practice':'Practice problems','ui.newNums':'🎲 New numbers','ui.showAll':'Show all solutions',
-'ui.showSol':'Show solution','ui.hideSol':'Hide solution','ui.from':'From the board','ui.examples':'Examples:','ui.allGrades':'All grades','ui.grade':'Grade {g}','ui.gr':'Gr {a}–{b}','ui.noTopics':'No topics for this grade yet.','ui.recent':'Your searches:','ui.clear':'Clear','ui.close':'Close','ui.gradeAria':'Filter by grade',
+'ui.showSol':'Show solution','ui.hideSol':'Hide solution','ui.from':'From the board','ui.examples':'Examples:','ui.allGrades':'All grades','ui.grade':'Grade {g}','ui.gr':'Gr {a}–{b}','ui.noTopics':'No topics for this grade yet.','ui.otherTopics':'All other topics','ui.recent':'Your searches:','ui.clear':'Clear','ui.close':'Close','ui.gradeAria':'Filter by grade',
 'ui.vTopics':'Topics','ui.vChapters':'Chapters','ui.viewAria':'Show topics as a list or by NCERT chapter','ui.chCount':'{n} chapters',
 'ui.chSoon':'Chapter view for this grade is coming soon. Use Topics for now.','ui.chLoading':'Loading chapters…',
 'ui.chFail':'The chapters could not be loaded. Check the connection and try again.','ui.chClass':'Class {g} · NCERT',
@@ -252,7 +252,8 @@ function renderCourses(k){
   const box=$('chaps'), C=(window.TB_COURSES||{})[CUR]; box.innerHTML='';
   if(!C){ if(!SIDE) return 0; box.appendChild(el('div','none',T('ui.chLoading'))); const want=CUR;
     loadScript('teach/courses-'+CUR+'.js',()=>!!(window.TB_COURSES||{})[want]).then(()=>{ if(VIEW==='chapters'&&CUR===want) renderTabs(); },e=>{ console.error(e); box.innerHTML=''; box.appendChild(el('div','none',T('ui.chFail'))); }); return 0; }
-  const g=GRADE==='all'?0:+GRADE, list=(C.subj[k]||[]).filter(c=>!g||(c.g[0]<=g&&g<=c.g[1])); let count=0;
+  const g=GRADE==='all'?0:+GRADE, apRank=c=>{ const r=(window.TB_AP&&TB_AP[k]||[]).findIndex(x=>x[0]===c.c); return r<0?(/^AP /.test(c.c)?50:100):r; };
+  const list=(C.subj[k]||[]).filter(c=>!g||(c.g[0]<=g&&g<=c.g[1])).map((c,i)=>[c,i]).sort((a,b)=>CUR==='us'?(apRank(a[0])-apRank(b[0])||a[1]-b[1]):a[1]-b[1]).map(x=>x[0]); let count=0;
   if(LANG!=='en'&&list.length) box.appendChild(el('div','chgrp',T('ui.cpEn')));
   list.forEach(c=>{ box.appendChild(el('h4','chcls',c.c+(/Grade \d/.test(c.c)?'':' · '+grFor(CUR,c.g[0],c.g[1]))));
     c.u.forEach((u,ui)=>{ count++;
@@ -287,7 +288,15 @@ function renderTabs(){
   if(ch){ $('laws').innerHTML=''; n=(CUR==='all'||CUR==='in')?renderChapters(k):renderCourses(k); }
   else { $('chaps').innerHTML='';
     const list=all.filter(M=>{ const r=grOf(M.i); return !g||!r||(r[0]<=g&&g<=r[1]); }).sort((a,b)=>((grOf(a.i)||[0])[0]-(grOf(b.i)||[0])[0]));
-    $('laws').innerHTML=''; list.forEach(M=>$('laws').appendChild(lawBtn(M)));
+    $('laws').innerHTML='';
+    // US and All views: AP courses first (in AP unit order), then every other topic by grade. teach/ap-order.js is built by tools/ap-order.js.
+    const AP=(CUR==='us'||CUR==='all')&&window.TB_AP&&TB_AP[k]&&TB_AP[k].length?TB_AP[k]:null;
+    if(AP){ const inL=new Set(list.map(M=>M.i)), done=new Set();
+      AP.forEach(([name,ids])=>{ const ms=ids.filter(i=>inL.has(i)&&!done.has(i)&&BYID[i]); if(!ms.length) return;
+        $('laws').appendChild(el('div','lgrp',name)); ms.forEach(i=>{ done.add(i); $('laws').appendChild(lawBtn(BYID[i])); }); });
+      const rest=list.filter(M=>!done.has(M.i)); if(rest.length&&done.size) $('laws').appendChild(el('div','lgrp',T('ui.otherTopics')));
+      rest.forEach(M=>$('laws').appendChild(lawBtn(M))); }
+    else list.forEach(M=>$('laws').appendChild(lawBtn(M)));
     if(!list.length){ const d=document.createElement('div'); d.className='none'; d.textContent=T('ui.noTopics'); $('laws').appendChild(d); }
     n=list.length+(g?' / '+all.length:''); }
   $('sideTitle').textContent=T('subj.'+k)+' '; const c=document.createElement('small'); c.textContent=ch?(n?T(CUR==='all'||CUR==='in'?'ui.chCount':'ui.unitCount',{n}):''):n; $('sideTitle').appendChild(c);

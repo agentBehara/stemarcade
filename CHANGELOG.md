@@ -10,3 +10,6 @@ First complete release of STEM Arcade (Physics room).
 - Fits phone, tablet and laptop screens without scrolling; 8 languages.
 - Android and iOS apps (Capacitor 8, com.stemarcade.app); store listing text.
 - Domain stemarcade.org (stemarcade.app redirects); privacy policy and support pages.
+
+## v1.98.8 — AP courses first on the Teacher Board
+- Teacher Board: AP courses first. In the United States and All views each subject list now starts with its AP course topics in AP unit order (AP Physics 1 then 2; AP Chemistry; AP Biology; AP Calculus AB, BC, Precalculus, Statistics), then all other topics. The US Courses view lists AP courses first.
