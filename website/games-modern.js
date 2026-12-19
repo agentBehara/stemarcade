@@ -30,7 +30,7 @@ addGame({
       for(let i=0;i<s.p.B*2;i++){ const f=((s.t*0.8+i/(s.p.B*2))%1), x=80+f*200, y=60+f*215; ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); for(let k=0;k<20;k++) ctx.lineTo(x+k*1.5-15,y+k*1.5-15+Math.sin(k*(700/s.p.L)*1.2)*4); ctx.stroke(); } }
     ctx.fillStyle='#ffd166'; ctx.beginPath(); ctx.arc(80,60,26,0,7); ctx.fill(); U.text(ctx,'lamp',80,105,{align:'center',size:12,color:'#ccd'});
     d.el.forEach(e=>{ ctx.fillStyle='#3df5ff'; ctx.beginPath(); ctx.arc(e.x,e.y,4,0,7); ctx.fill(); });
-    for(let x=320;x<740;x+=40) U.arrow(ctx,x+30,460,x,460,'rgba(255,79,109,.5)',2); U.text(ctx,'stopping voltage 1.0 V pushes electrons back',530,490,{align:'center',size:13,color:'#ff9aa8'});
+    { const off=(ANIM_NOW()*20)%40; ctx.save(); ctx.beginPath(); ctx.rect(310,440,460,40); ctx.clip(); for(let x=280;x<760;x+=40) U.arrow(ctx,x+30-off,460,x-off,460,'rgba(255,79,109,.5)',2); ctx.restore(); } // the field's push on electrons, drifting back toward the plate U.text(ctx,'stopping voltage 1.0 V pushes electrons back',530,490,{align:'center',size:13,color:'#ff9aa8'});
     // spectrum strip
     for(let nm=200;nm<=700;nm+=2){ const x=360+(nm-200)*0.9; ctx.fillStyle=nm<380?'#4b2d73':wlRGB(nm); ctx.fillRect(x,30,2,16); } ctx.fillStyle='#fff'; ctx.fillRect(360+(s.p.L-200)*0.9-1,24,3,28); U.text(ctx,'UV',370,64,{size:11,color:'#ccd'}); U.text(ctx,'red',800,64,{size:11,color:'#ccd'});
   }

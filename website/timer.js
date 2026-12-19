@@ -1,5 +1,5 @@
-/* STEM Arcade — daily play-time limit for this device.
-   A parent picks 30/45/60/90/120 minutes (or no limit) and sets a 4-digit PIN.
+/* STEM Arcade — optional daily play-time limit for this device (off until a parent turns it on).
+   A parent picks 30/45/60/90/120 minutes or "No limit" and sets a 4-digit PIN.
    Time counts while the app is visible and the child is active (pauses after 2 min idle).
    When time is up the whole app locks until midnight; a parent can add 15 minutes with the PIN. */
 window.Timer = (() => {
@@ -42,8 +42,8 @@ window.Timer = (() => {
   function alertBar(msg){ const c=$('timeBtn'); if(!c) return; c.classList.add('warn'); c.title=msg; }
   function chip(active){
     const c=$('timeBtn'); if(!c) return;
-    if(!S.mins){ c.innerHTML='🔒 <b>'+ui('limitTitle').replace('⏱ ','')+'</b>'; c.classList.add('low'); c.classList.remove('warn'); document.body.classList.add('needs-limit'); return; }
-    document.body.classList.remove('needs-limit');
+    document.body.classList.remove('needs-limit'); document.body.classList.toggle('has-limit',!!S.mins);
+    if(!S.mins){ c.innerHTML='⏱ <b>'+(ui('noLimit')||'No time limit')+'</b>'; c.classList.remove('low','warn'); return; }
     const l=left();
     c.innerHTML='⏱ <b>'+mmss(l)+'</b> <span>'+ui('timeLeft')+'</span>'+(active?'':' <small>⏸</small>');
     c.classList.toggle('low', l<=300);
@@ -63,14 +63,14 @@ window.Timer = (() => {
     $('tmAdd').onclick = () => { if(hash($('tmPin2').value)===S.pin){ load(); S.bonus+=15; save(); unlock(); chip(true); } else $('tmErr2').textContent=ui('pinWrong'); };
   }
   let pending=null;
-  const ready = () => S.mins > 0;
+  const ready = () => true;   // the limit is optional: games open with or without it
   function requireSetup(gameId){ pending=gameId||null; openSettings(); }
   function openSettings(){
     const m=$('tmModal'), hasPin=!!S.pin;
     m.querySelector('.lb-card').innerHTML =
-      '<h2>'+ui('limitTitle')+'</h2>'+(S.mins?'':'<div class="tm-first">🔒 '+ui('setFirst')+'</div>')+
+      '<h2>'+ui('limitTitle')+'</h2>'+
       '<label class="tm-lab">'+ui('limitPick')+'</label>'+
-      '<select id="tmSel" class="nick-in">'+OPTIONS.map(o=>'<option value="'+o+'"'+((S.mins||60)===o?' selected':'')+'>'+o+' min</option>').join('')+'</select>'+
+      '<select id="tmSel" class="nick-in"><option value="0"'+(S.mins?'':' selected')+'>'+(ui('noLimit')||'No time limit')+'</option>'+OPTIONS.map(o=>'<option value="'+o+'"'+(S.mins===o?' selected':'')+'>'+o+' min</option>').join('')+'</select>'+
       '<label class="tm-lab">'+(hasPin?ui('pinAsk'):ui('pinNew'))+'</label>'+
       '<input id="tmPin" class="nick-in" type="password" inputmode="numeric" maxlength="4" placeholder="• • • •">'+
       '<div class="tm-err" id="tmErr"></div>'+
@@ -79,10 +79,11 @@ window.Timer = (() => {
     m.classList.add('show');
     $('tmClose').onclick = () => m.classList.remove('show');
     $('tmSave').onclick = () => {
-      const pin=$('tmPin').value.trim();
+      const pin=$('tmPin').value.trim(), want=+$('tmSel').value;
+      if(!hasPin && !want){ m.classList.remove('show'); return; }          // staying off needs no PIN
       if(!/^\d{4}$/.test(pin)){ $('tmErr').textContent=ui('pinNew'); return; }
       if(hasPin && hash(pin)!==S.pin){ $('tmErr').textContent=ui('pinWrong'); return; }
-      load(); if(!hasPin) S.pin=hash(pin); S.mins=+$('tmSel').value; save();
+      load(); if(!hasPin) S.pin=hash(pin); S.mins=want; if(!want){ S.used=0; S.bonus=0; } save();
       warned5=warned1=false; m.classList.remove('show'); tick();
       if(pending){ const id=pending; pending=null; try{ window.__arcade.openGame(id); }catch(e){} }
     };

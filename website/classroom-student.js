@@ -36,7 +36,7 @@ window.CRS = (() => {
       (as.length?as.map(a=>{ const s=a._sum, full=s.done>=s.total; return '<div class="cr-a"><div><b>'+esc(a.title)+'</b>'+(a.due?' <span class="cr-due">'+t('due')+' '+esc(a.due)+'</span>':'')+'<div class="cr-prog"><i style="width:'+Math.round(100*s.done/Math.max(1,s.total))+'%"></i></div><small>'+t('prog',{a:s.done,b:s.total})+'</small></div><button class="pc-btn" data-open="'+info.code+'|'+a.id+'">'+(full?t('reviewBtn'):s.done?t('cont'):t('start'))+'</button></div>'; }).join(''):'<p class="cr-none">'+t('none')+'</p>')+'</div>').join('');
     box.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ const [c,id]=b.dataset.open.split('|'); $('crHub').classList.remove('show'); openAssignment(c,id); });
     box.querySelectorAll('.cr-leave').forEach(b=>b.onclick=()=>{ Score.leaveClass(b.dataset.code); renderList(); banner(); }); }
-  async function banner(){ const hb=$('crHubBtn'); if(hb) hb.textContent=t('my'); const el=$('crBanner'); if(!el) return; if(!Score.profile||!Score.myClasses().length){ el.style.display='none'; return; }
+  async function banner(){ try{ SchoolMode.refresh(); }catch(e){} const hb=$('crHubBtn'); if(hb) hb.textContent=t('my'); const el=$('crBanner'); if(!el) return; if(!Score.profile||!Score.myClasses().length){ el.style.display='none'; return; }
     const mine=await loadMine(); const n=mine.reduce((x,m)=>x+m.as.filter(a=>a._sum.done<a._sum.total).length,0);
     el.style.display=n?'flex':'none'; el.innerHTML='<span>'+t('banner',{n})+'</span><button class="pc-btn">'+t('my')+'</button>'; el.querySelector('button').onclick=openHub; }
 

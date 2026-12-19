@@ -1,19 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>STEM Arcade — lesson video</title>
 <style>html,body{margin:0;height:100%;background:#000;color:#fff;font:16px system-ui,sans-serif}iframe{border:0;width:100%;height:100%;display:block}.no{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:20px}</style>
 </head><body>
 <!-- Used by the Android / iOS apps: YouTube needs a real website origin. Only approved lesson videos play here. -->
-<script>window.LANG='en';</script>
+<script src="player-lang.js"></script>
 <script src="my-videos.js"></script>
 <script src="tutorials.js"></script>
-<script>
-(function(){ var id=(new URLSearchParams(location.search).get('v')||'').replace(/[^\w-]/g,'').slice(0,11);
-  if(!id || !Tutorials.isApproved(id)){ document.body.innerHTML='<div class="no">This video is not on the approved lesson list.</div>'; return; }
-  var f=document.createElement('iframe');
-  f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&iv_load_policy=3&modestbranding=1&playsinline=1&origin='+encodeURIComponent(location.origin);
-  f.title='Lesson video'; f.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen=true;
-  f.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation'); f.referrerPolicy='strict-origin-when-cross-origin';
-  document.body.appendChild(f); })();
-</script>
+<script src="tutorials-more.js"></script>
+<script src="tutorials-ms.js"></script>
+<script src="tutorials-hs.js"></script>
+<script src="player-main.js"></script>
 </body></html>

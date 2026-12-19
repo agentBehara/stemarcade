@@ -3,7 +3,7 @@
    a first win pays a reward sized by difficulty. Replays of a mastered game are practice (no points).
    Leaderboard: shared online when the page's database is available, otherwise players on this device. */
 window.Score = (() => {
-  const DIFF = { fma:'E', gravity:'E', pascal:'E', charge:'E', ohm:'E',
+  const DIFF = { threshold:'M', packer:'M', crank:'M', datadesk:'M', markov:'H', diffeq:'H', isotope:'E', ionic:'E', rxntype:'E', dilution:'E', surveyor:'E', riskev:'M', curvematch:'M', aufbau:'M', trends:'M', lewis:'M', balance:'M', solubility:'M', phwar:'M', organic:'M', redox:'M', lechatelier:'M', phaselock:'M', raypath:'M', recursion:'M', matrix:'M', optimize:'H', ratecontrol:'H', vsepr:'H', limiting:'H', collision:'H', hess:'H', envelope:'H', vectornav:'H', anomaly:'H', fma:'E', gravity:'E', pascal:'E', charge:'E', ohm:'E',
     newton:'M', momentum:'M', hooke:'M', archimedes:'M', gaslaw:'M', thermo:'M', coulomb:'M', superposition:'M', decay:'M',
     bernoulli:'H', kirchhoff:'H', faraday:'H', lenz:'H', snell:'H',
     kepler:'X', reflection:'X',
@@ -20,7 +20,7 @@ window.Score = (() => {
 
   const tr = (k,vars) => { let s = ui(k); if(vars) for(const v in vars) s = s.split('{'+v+'}').join(vars[v]); return s; };
   const fmt = n => Math.round(n).toLocaleString('en-IN');
-  const tierOf = id => TIER[DIFF[id]||'M'];
+  const tierOf = id => TIER[DIFF[id]||(window.GAME_DIFF||{})[id]||'M'];
   const medalFor = misses => misses===0 ? 'platinum' : misses<=2 ? 'gold' : 'silver';
   const rankOf = pts => RANKS.find(r => pts >= r.min);
   const star = (m, size=18) => m==='starter' ? '<span style="font-size:'+size+'px">🔰</span>'
@@ -142,15 +142,15 @@ window.Score = (() => {
   }
   function playerCard(){
     const box=document.getElementById('total'); if(!box) return;
-    if(!P){ box.innerHTML='<button class="pc-btn" onclick="Score.askName()">'+ui('start')+'</button>'; return; }
+    if(!P){ box.innerHTML='<button class="pc-btn" data-sa="askName">'+ui('start')+'</button>'; return; }
     const r=rankOf(P.points), s=standings(), next=RANKS.slice().reverse().find(x=>x.min>P.points);
     box.innerHTML =
       '<div class="pc-top">'+star(r.key,26)+'<div><div class="pc-nick"></div><div class="pc-tier">'+ui(r.key==='starter'?'m_starter':'m_'+r.key)+'</div></div>'+
       '<div class="pc-pts">'+fmt(P.points)+'<small> '+ui('pts')+'</small></div></div>'+
       (next ? '<div class="xp"><i style="width:'+Math.max(3,Math.min(100,100*(P.points-r.min)/(next.min-r.min)))+'%"></i></div>' : '')+'<div class="pc-sub">'+(s.n>1 ? '📊 '+tr('percentile',{p:s.pct,n:s.n})+' · #'+s.rank : '')+
       (next ? '<br>⬆ '+tr('tierNext',{x:fmt(next.min-P.points),m:ui('m_'+next.key)}) : '')+'</div>'+
-      '<div class="pc-btns"><button class="pc-btn" onclick="Score.showBoard()">'+ui('leaderboard')+'</button>'+
-      (mode==='local' ? '<button class="pc-btn sec" onclick="Score.switchPlayer()">'+ui('switchP')+'</button>' : '')+'</div>';
+      '<div class="pc-btns"><button class="pc-btn" data-sa="showBoard">'+ui('leaderboard')+'</button>'+
+      (mode==='local' ? '<button class="pc-btn sec" data-sa="switchPlayer">'+ui('switchP')+'</button>' : '')+'</div>';
     box.querySelector('.pc-nick').textContent = P.nick;
   }
   function cardBadge(id){
@@ -174,7 +174,7 @@ window.Score = (() => {
       '<div class="lb-legend">'+star('platinum',16)+' '+ui('m_platinum')+' 7,000+ &nbsp; '+star('gold',16)+' '+ui('m_gold')+' 4,500+ &nbsp; '+star('silver',16)+' '+ui('m_silver')+' 2,500+</div>'+
       '<table class="lb-t"><tr><th>'+ui('rank')+'</th><th>'+ui('player')+'</th><th></th><th>'+ui('points')+'</th><th>'+ui('wins')+'</th><th>'+ui('misses')+'</th></tr>'+rows+'</table>'+
       (s.n>1 && s.rank ? '<div class="wb-pct">📊 '+tr('percentile',{p:s.pct,n:s.n})+'</div>' : '')+
-      '<div class="cbtns"><button class="cbtn g" onclick="Score.closeBoard()">'+ui('close')+'</button></div>';
+      '<div class="cbtns"><button class="cbtn g" data-sa="closeBoard">'+ui('close')+'</button></div>';
     const nks=m.querySelectorAll('.nk'); s.all.slice(0,50).forEach((p,i)=>{ nks[i].textContent=String(p.nick||'Player').slice(0,24); });
     m.classList.add('show');
   }
@@ -191,7 +191,7 @@ window.Score = (() => {
   }
   function switchPlayer(){
     const m=document.getElementById('lbModal'), ids=Object.keys(store.list);
-    m.querySelector('.lb-card').innerHTML='<h2>'+ui('switchP')+'</h2><div class="pl-list"></div><div class="cbtns"><button class="cbtn p" id="plNew">'+ui('newPlayer')+'</button><button class="cbtn g" onclick="Score.closeBoard()">'+ui('close')+'</button></div>';
+    m.querySelector('.lb-card').innerHTML='<h2>'+ui('switchP')+'</h2><div class="pl-list"></div><div class="cbtns"><button class="cbtn p" id="plNew">'+ui('newPlayer')+'</button><button class="cbtn g" data-sa="closeBoard">'+ui('close')+'</button></div>';
     const list=m.querySelector('.pl-list');
     ids.forEach(id=>{ const p=store.list[id], b=document.createElement('button'); b.className='pl-item'+(id===store.active?' me':'');
       b.innerHTML=star(rankOf(p.points).key,18)+' <span></span> <b>'+fmt(p.points)+'</b>'; b.querySelector('span').textContent=p.nick;
@@ -213,3 +213,5 @@ window.Score = (() => {
   return { boot, enterGame, miss, win, cardBadge, winBlock, showBoard, closeBoard, askName, switchPlayer, render, renderBar,
            get profile(){ return P; }, sid, myClasses, addClass, leaveClass, quizState, quizPeek, quizAnswer, QUIZ_REWARD, QUIZ_PEN, get mode(){ return mode; }, standings, TIER, DIFF };
 })();
+// buttons built as HTML use data-sa="method" (no inline onclick, so the page's security policy can block inline scripts)
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-sa]'); if(b&&window.Score&&typeof Score[b.dataset.sa]==='function') Score[b.dataset.sa](); });

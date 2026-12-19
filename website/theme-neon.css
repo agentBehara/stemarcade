@@ -181,3 +181,5 @@ body.playing .wrap{padding-bottom:24px}
 .td-role{background:rgba(139,92,255,.25)}.td-lock{background:rgba(61,245,255,.12);color:var(--cyan)}
 .td-keys code,.td-wrap,.td-raw{background:rgba(255,255,255,.06);color:#dfe5ff}
 .td-g1{box-shadow:0 0 0 1px var(--cyan),0 0 24px rgba(61,245,255,.15)}
+
+.subj-tab{background:rgba(35,45,105,.55);border:1px solid var(--line);color:#fff}.subj-tab.on{background:linear-gradient(135deg,#7b5cff,#3df5ff);color:#0a0d22;border-color:transparent}

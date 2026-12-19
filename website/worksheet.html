@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam-style worksheets — STEM Arcade</title>
+<meta name="description" content="Make a printable exam-style worksheet with an answer key: GCSE, National 5, A-level, IB MYP and DP, AP, state tests, CBSE, JEE and NEET style questions by topic. Free.">
+<link rel="canonical" href="https://stemarcade.org/worksheet">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--ink:#e8ecff;--mute:#9aa6d1;--acc:#5ee7ff;--line:#26305a;--gold:#ffc94d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+header.top h1{font-size:1.35rem;margin:0}
+header.top .sp{flex:1}
+main{max-width:1180px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start}
+.panel h2{font-size:1rem;margin:0 0 10px}
+label.f{display:block;font-size:.85rem;color:var(--mute);margin:12px 0 4px}
+select,input[type=number],input[type=text]{width:100%;background:#0e1430;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.topics{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#0e1430}
+.topics .grp{font-size:.78rem;color:var(--gold);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.topics label{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;padding:2px 0;cursor:pointer}
+.topics label small{color:var(--mute)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;font-size:.9rem;margin-top:8px}
+.btn{background:#1d2650;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer}
+.btn.pri{background:linear-gradient(90deg,#39d0ff,#7c5cff);border:0;color:#081024;font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+.mini{font-size:.8rem;padding:4px 8px}
+.note{font-size:.8rem;color:var(--mute)}
+/* the sheet itself: printed paper look on screen */
+.sheetwrap{min-width:0}
+.sheet{background:#fff;color:#111;border-radius:6px;padding:34px 40px;font:14px/1.55 Georgia,'Times New Roman',serif}
+.sheet h2{font:700 1.25rem system-ui,sans-serif;margin:0 0 2px}
+.sheet .sub{font:13px system-ui,sans-serif;color:#444;margin:0 0 12px}
+.sheet .fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px 18px;font:13px system-ui,sans-serif;margin:8px 0 16px}
+.sheet .fields span{border-bottom:1px solid #777;padding-top:14px;display:block}
+.sheet .instr{font:12.5px system-ui,sans-serif;background:#f3f4f8;border-radius:6px;padding:8px 12px;margin-bottom:14px}
+.sheet ol.qs{padding-left:0;list-style:none;margin:0}
+.sheet ol.qs>li{margin:0 0 16px;break-inside:avoid;page-break-inside:avoid}
+.sheet .qh{display:flex;gap:10px;align-items:baseline}
+.sheet .qn{font:700 14px system-ui,sans-serif;min-width:26px}
+.sheet .tag{font:11px system-ui,sans-serif;color:#666;margin-left:auto;white-space:nowrap}
+.sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:3px 20px;margin:6px 0 0 36px}
+.sheet .part{margin:3px 0 0 36px}
+.sheet .lines{margin:6px 0 0 36px}
+.sheet .lines i{display:block;border-bottom:1px dotted #999;height:24px}
+.sheet .tot{font:700 12px system-ui,sans-serif;text-align:right;color:#333}
+.sheet .key{margin-top:28px;border-top:2px solid #111;padding-top:14px}
+.sheet .key li{white-space:pre-wrap}
+.sheet .foot{font:11px system-ui,sans-serif;color:#666;margin-top:20px;border-top:1px solid #ddd;padding-top:6px}
+.empty{color:#555;font:14px system-ui,sans-serif;text-align:center;padding:60px 10px}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff}
+  header.top,.panel,.noprint{display:none!important}
+  main{display:block;padding:0;max-width:none}
+  .sheet{padding:0;border-radius:0}
+  .sheet .key{break-before:page;page-break-before:always;border-top:0;padding-top:0}
+  .sheet.keyonly .key{break-before:auto;page-break-before:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="/teach">← Teacher Board</a>
+  <h1>📝 Exam-style worksheets</h1>
+  <span class="sp"></span>
+  <a href="/">STEM Arcade home</a>
+</header>
+<main>
+  <section class="panel" aria-label="Worksheet settings">
+    <h2>Make a worksheet</h2>
+    <label class="f" for="cty">Country / system</label>
+    <select id="cty">
+      <option value="uk">UK (KS3, GCSE, National 5, A-level, Scottish)</option>
+      <option value="ib">IB (MYP and Diploma)</option>
+      <option value="us">United States (state tests, AP)</option>
+      <option value="in">India (CBSE, JEE, NEET)</option>
+    </select>
+    <label class="f" for="crs">Course</label>
+    <select id="crs"></select>
+    <label class="f">Topics <span class="row" style="display:inline-flex;margin-left:6px"><button class="btn mini" id="all" type="button">All</button><button class="btn mini" id="none" type="button">None</button></span></label>
+    <div class="topics" id="tps"><div class="note">Loading…</div></div>
+    <label class="f" for="num">Number of questions</label>
+    <input type="number" id="num" min="1" max="40" value="10">
+    <div class="chk"><input type="checkbox" id="mcq" checked><label for="mcq">Multiple choice</label></div>
+    <div class="chk"><input type="checkbox" id="sa" checked><label for="sa">Structured (with marks)</label></div>
+    <div class="chk"><input type="checkbox" id="key" checked><label for="key">Answer key on a new page</label></div>
+    <div class="chk"><input type="checkbox" id="keyonly"><label for="keyonly">Answer key only</label></div>
+    <label class="f" for="ttl">Title (optional)</label>
+    <input type="text" id="ttl" maxlength="80" placeholder="e.g. Year 10 forces review">
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="shuf" type="button">🎲 New mix</button>
+      <button class="btn pri" id="prt" type="button">🖨 Print / save as PDF</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn mini" id="lnk" type="button">🔗 Copy link to this worksheet</button><span class="note" id="lnkmsg"></span></div>
+    <p class="note" style="margin-top:14px">Original questions written in the style of each exam; not official papers. Questions are in English. Nothing you choose here is sent anywhere.</p>
+  </section>
+  <section class="sheetwrap" aria-label="Worksheet preview"><div class="sheet" id="sheet"><div class="empty">Choose a course and at least one topic.</div></div></section>
+</main>
+<script src="/teach/index.js"></script>
+<script src="/worksheet.js"></script>
+</body>
+</html>

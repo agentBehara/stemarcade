@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>STEM Arcade — Exam Drill (EAPCET / JEE Main)</title>
+<meta name="description" content="Timed practice for AP EAPCET and JEE Main: fresh maths, physics and chemistry problems every time, with worked solutions and the common traps explained. English, Telugu, Tamil, Kannada and Malayalam.">
+<meta name="theme-color" content="#2b2340">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Sans:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&family=Noto+Sans+Malayalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6e9;--ink:#2b2340;--muted:#6b6280;--card:#fff;--accent:#e8573f;--accent2:#2f8f6b;--gold:#f2b632;--line:#eadfcb;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,'Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans',system-ui,sans-serif}
+h1,h2,h3,.btn,.opt b{font-family:'Baloo 2','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada','Noto Sans Malayalam',sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.top a{color:var(--ink);font-weight:800;text-decoration:none}
+.top .sp{flex:1}
+select,input,button{font:700 16px Nunito,'Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans',sans-serif;color:var(--ink)}
+select{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 10px}
+h1{font-size:30px;margin:4px 0 2px}
+.lead{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{color:var(--muted);font-size:14px;margin-top:8px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ch{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px}
+.ch h3{margin:0;font-size:20px}
+.ch .sub{color:var(--muted);font-size:14px}
+.ch .acc{font-size:14px;margin:6px 0 10px}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-size:17px;cursor:pointer;background:var(--accent);color:#fff}
+.btn.alt{background:var(--accent2)}.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qh{display:flex;justify-content:space-between;color:var(--muted);font-weight:800;font-size:15px}
+.tag{display:inline-block;background:#f3ecdf;border-radius:8px;padding:1px 8px;font-size:13px;margin-left:6px}
+.clock{font-variant-numeric:tabular-nums}
+.clock.low{color:var(--bad)}
+.q{font-size:20px;margin:10px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;font-size:19px}
+.opt b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3ecdf;flex:none}
+.opt.sel{border-color:var(--ink)}.opt.sel b{background:var(--ink);color:#fff}
+.opt.ok{border-color:var(--accent2);background:#e8f6ef}.opt.ok b{background:var(--accent2);color:#fff}
+.opt.no{border-color:var(--bad);background:#fdecea}.opt.no b{background:var(--bad);color:#fff}
+.num{display:flex;gap:10px;align-items:center}
+.num input{border:2px solid var(--line);border-radius:12px;padding:9px 12px;width:180px;font-size:20px}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;background:#f7f2e8}
+.fb.good{background:#e8f6ef}.fb.bad{background:#fdecea}
+.fb h3{margin:0 0 4px;font-size:19px}
+.trap{margin-top:8px;padding:8px 12px;border-left:4px solid var(--gold);background:#fff8e3;border-radius:6px}
+.sol{margin-top:8px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.big{font:800 34px 'Baloo 2',sans-serif}
+.pill{display:inline-block;padding:1px 8px;border-radius:8px;font-weight:800;font-size:13px}
+.pill.g{background:#e8f6ef;color:var(--accent2)}.pill.r{background:#fdecea;color:var(--bad)}.pill.s{background:#eee;color:var(--muted)}
+.sj{font-size:22px;margin:22px 0 4px}.sj .note{font-size:14px;font-weight:600;margin-left:6px}
+.ch{padding:12px 14px}.ch h3{font-size:18px;line-height:1.25}.ch .sub{font-size:13px;line-height:1.35}.ch .acc{font-size:13px;margin:6px 0 8px}
+.ch .btn{font-size:14px;padding:6px 11px}.ch .row{gap:6px}
+.chs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.ch.mix{background:#f7f2e8;border-style:dashed}
+.backbtn{font-size:15px;padding:6px 12px;margin:0 0 4px}
+.stabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.stabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:800 16px 'Baloo 2',Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.stabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stabs small{font-weight:700;opacity:.7;margin-left:2px}
+.csrch{display:flex;align-items:center;gap:8px;padding:0 14px;height:46px;border-radius:999px;border:2px solid var(--line);background:#fff;margin:4px 0 6px}
+.csrch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 16px Nunito,sans-serif;color:inherit}
+.csrch:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(58,111,216,.15)}
+.foot{color:var(--muted);font-size:13px;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/" id="back">← STEM Arcade</a><span class="sp"></span>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option>
+    </select>
+  </div>
+  <main id="app"></main>
+  <p class="foot" id="foot"></p>
+</div>
+<script src="bundle-drill-1-e206875fd0.js"></script>
+<script src="bundle-drill-2-e5053bd499.js"></script>
+<script src="bundle-drill-3-cf13c63a20.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+// Escape & Orbital Velocity — STEM Arcade Teacher Board topic. One file = one topic: scene, numbers, talk points, problems,
+// prompt parsing and every string in 6 languages. How to build one: /home/claude/t/TEACH_TOPIC_BRIEF.md. After editing, run teach-manifest.js.
+(function(TB){
+'use strict';
+const {fmt,clamp,CF,THEME,arrow,label,rr,sky,readout,pick,rint}=TB;
+const ID='escape', tx=TB.tr(ID);   // tx('key') → this topic's string in the board's language
+const G=6.674e-11, IDS=['rocket','moon','leo','noair'], idOf=ex=>IDS.includes(ex&&ex.id)?ex.id:'rocket';
+const vgas=(T,M)=>Math.sqrt(3*8.314*Math.max(T,1)/M);
+const BODY=[[/earth|tierra|पृथ्वी|भूमि|భూమి|பூமி|புவி|ಭೂಮಿ/,5.97,6371],[/moon|luna|lunar|चंद्र|चाँद|चन्द्र|చంద్ర|சந்திர|நிலா|நிலவ|ಚಂದ್ರ/,0.0735,1737],
+  [/mars|marte|मंगल|అంగారక|కుజ|செவ்வாய்|ಮಂಗಳ/,0.642,3390],[/jupiter|júpiter|बृहस्पति|బృహస్పతి|வியாழன்|ಗುರು ಗ್ರಹ/,1898,69911]];
+const KM=/(\d+(?:\.\d+)?)\s*(km|किमी|किलोमीटर|కి\.మీ|కిలోమీటర|கி\.மீ|கிலோமீட்டர|ಕಿ\.ಮೀ|ಕಿಲೋಮೀಟರ)(?!\s*\/)/g, RADW=/radius|radio|त्रिज्या|వ్యాసార్థ|ஆரம்|ತ್ರಿಜ್ಯ/;
+const TK=/(\d+(?:\.\d+)?)\s*(k(?![a-z])|kelvin|केल्विन|కెల్విన్|கெல்வின்|ಕೆಲ್ವಿನ್)/;
+const perF=s=>!isFinite(s)?'—':s<7200?fmt(s/60,0)+' '+tx('u.min'):s<172800?fmt(s/3600,1)+' '+tx('u.hr'):fmt(s/86400,1)+' '+tx('u.day');
+const hs=i=>{ const s=Math.sin(i*91.7+12.3)*43758.5453; return s-Math.floor(s); };
+TB.topic({
+id:ID, subj:'phy', ord:9.6, short:"vₑ = √(2GM/R)",
+hint:[],
+route:[{kw:'eb', s:30}],   // escape/orbital speed words beat Gravitation, Kepler, Circular Motion and Kinetic Theory
+formula:'vₑ = √(2GM ÷ R) · vₒ = √(GM ÷ (R + h))',
+params:{ M:{l:'p.M',u:'× 10²⁴ kg',min:0.01,max:2000,step:0.01}, R:{l:'p.R',u:'km',min:200,max:75000,step:1},
+         h:{l:'p.h',u:'km',min:0,max:40000,step:1}, T:{l:'p.T',u:'K',min:30,max:1500,step:1} },
+examples:[
+  {id:'rocket',set:{M:5.97,R:6371,h:0,T:288},col:['#1e88e5','#43a047']},
+  {id:'moon',set:{M:0.0735,R:1737,h:0,T:250},col:['#9e9e9e','#757575']},
+  {id:'leo',set:{M:5.97,R:6371,h:400,T:288},col:['#1e88e5','#43a047']},
+  {id:'noair',set:{M:0.0735,R:1737,h:0,T:390},col:['#bdbdbd','#8d8d8d']}
+],
+calc(p){ const GM=G*Math.max(p.M,1e-6)*1e24, R=Math.max(p.R,1)*1000, r=R+Math.max(p.h,0)*1000;
+  const ve=Math.sqrt(2*GM/R), vs=Math.sqrt(GM/R), vo=Math.sqrt(GM/r), per=2*Math.PI*r/vo, g=GM/(R*R), vn=vgas(p.T,0.028), vh=vgas(p.T,0.002);
+  return {ve,vs,vo,per,g,vn,vh,k:ve/vn,keepN:ve>6*vn,keepH:ve>6*vh}; },
+vals(p,r,ex){ return [[tx('v.ve'),fmt(r.ve/1000,2)+' km/s'],[tx('v.vo'),fmt(r.vo/1000,2)+' km/s'],[tx('v.per'),perF(r.per)],[tx('v.g'),fmt(r.g,2)+' m/s²'],
+  [tx('v.vn'),fmt(r.vn)+' m/s'],[tx('v.air'),tx(r.keepN?'c.keep':'c.lose')]]; },
+talk(p,r,ex){ const id=idOf(ex);
+  const extra={rocket:{ve:fmt(r.ve/1000,1)},moon:{ve:fmt(r.ve/1000,2),f:fmt(11186/Math.max(r.ve,1),1)},leo:{h:fmt(p.h),per:perF(r.per),n:fmt(86400/r.per,1)},noair:{vn:fmt(r.vn),k:fmt(r.k,1),air:tx(r.keepN?'c.keep':'c.lose')}}[id];
+  return [tx('t1',{ve:fmt(r.ve/1000,2),h:fmt(p.h),vo:fmt(r.vo/1000,2)}), tx('t2',{vs:fmt(r.vs/1000,2),ve:fmt(r.ve/1000,2)}), tx('t3'), tx('t4.'+id,extra)]; },
+draw(c,W,H,p,r,t,ex){
+  const id=idOf(ex), done=t>=999, ink=THEME.ink, col=(ex&&ex.col)||['#1e88e5','#43a047'];
+  sky(c,W,H,'#03061a','#101a40');
+  c.fillStyle='rgba(255,255,255,0.7)'; for(let i=0;i<40;i++) c.fillRect(hs(i)*W,hs(i+50)*H,1.5,1.5);
+  // the planet (radius on a log scale) and the orbit at height h (gap exaggerated so low orbits still show)
+  const cx=250, cy=300, Rp=clamp(30+26*Math.log10(p.R/200),30,100), Ro=Rp+18+clamp(100*Math.log10(1+3*p.h/Math.max(p.R,1)),0,110);
+  if(r.keepN&&id!=='noair'){ const g=c.createRadialGradient(cx,cy,Rp,cx,cy,Rp+14); g.addColorStop(0,'rgba(100,181,246,0.6)'); g.addColorStop(1,'rgba(100,181,246,0)'); c.fillStyle=g; c.beginPath(); c.arc(cx,cy,Rp+14,0,7); c.fill(); }
+  c.fillStyle=col[0]; c.beginPath(); c.arc(cx,cy,Rp,0,7); c.fill();
+  c.fillStyle=col[1]; for(let i=0;i<5;i++){ c.beginPath(); c.arc(cx+Math.cos(i*1.3)*Rp*0.5,cy+Math.sin(i*2.1)*Rp*0.45,Rp*(0.12+0.05*(i%3)),0,7); c.fill(); }
+  c.save(); c.setLineDash([5,6]); c.strokeStyle=THEME.path; c.lineWidth=2; c.beginPath(); c.arc(cx,cy,Ro,0,7); c.stroke(); c.restore();
+  const tt=done?1.2:t, a=-tt*0.9;
+  if(id==='leo'||id==='rocket'||id==='moon'){ const sx=cx+Ro*Math.cos(a), sy=cy+Ro*Math.sin(a);
+    c.fillStyle='#cfd8dc'; c.fillRect(sx-7,sy-5,14,10); c.fillStyle='#1565c0'; c.fillRect(sx-22,sy-3,12,6); c.fillRect(sx+10,sy-3,12,6);
+    arrow(c,sx,sy,sx+38*Math.sin(-a)*-1,sy+38*Math.cos(a)*-1,THEME.vel); }
+  // a craft leaving at escape speed: it never comes back
+  if(id==='rocket'||id==='moon'){ const s=done?0.7:(t%4)/4, ang=-0.9, d=Rp+s*(Math.min(560,W-cx-Rp-40)), rx=cx+d*Math.cos(ang), ry=cy+d*Math.sin(ang);
+    c.save(); c.setLineDash([3,5]); c.strokeStyle=THEME.gold; c.lineWidth=2; c.beginPath(); c.moveTo(cx+Rp*Math.cos(ang),cy+Rp*Math.sin(ang)); c.lineTo(rx,ry); c.stroke(); c.restore();
+    c.save(); c.translate(rx,ry); c.rotate(ang+Math.PI/2); c.fillStyle='#eceff1'; c.beginPath(); c.moveTo(0,-14); c.lineTo(6,6); c.lineTo(-6,6); c.closePath(); c.fill();
+    c.fillStyle='#ff7043'; c.beginPath(); c.moveTo(-4,7); c.lineTo(0,16+4*Math.sin(t*20)); c.lineTo(4,7); c.closePath(); c.fill(); c.restore(); }
+  // gas molecules at the surface: kept (bounce near the ground) or lost (drift away)
+  if(id==='noair'||id==='leo'){ for(let i=0;i<18;i++){ const ang=i*0.35+0.2, lost=!r.keepN&&i%2===0, ph=(done?0.5:((t*0.4+hs(i))%1));
+      const d=Rp+4+(lost?ph*160:Math.abs(Math.sin((t+i)*2))*14); c.fillStyle=lost?THEME.force:THEME.vel; c.beginPath(); c.arc(cx+d*Math.cos(ang),cy+d*Math.sin(ang),3.5,0,7); c.fill(); } }
+  label(c,tx('c.ex.'+id),cx,40,ink,15);
+  label(c,'R = '+fmt(p.R)+' km',cx,cy+Rp+20,THEME.muted,13);
+  if(p.h>0) label(c,'h = '+fmt(p.h)+' km',cx,cy-Ro-12,THEME.path,13);
+  // speed bars: orbit, escape and 6 × the gas speeds (the rule for keeping a gas)
+  const gx=560, gy=200, gw=330, bars=[[r.vo,THEME.vel,'c.vo'],[r.ve,THEME.gold,'c.ve'],[6*r.vn,THEME.good,'c.n2'],[6*r.vh,THEME.force,'c.h2']], mx=Math.max(...bars.map(b=>b[0]))*1.05;
+  c.fillStyle=THEME.panel; rr(c,gx-20,gy-50,gw+60,bars.length*62+60,12); c.fill();
+  label(c,tx('c.bars'),gx+gw/2,gy-28,THEME.muted,13);
+  const grow=done?1:clamp(t/1.4,0,1);
+  bars.forEach(([v,cl,k],i)=>{ const y=gy+i*62, w=Math.max(3,gw*v/mx*grow);
+    c.fillStyle=THEME.grid; c.fillRect(gx,y+18,gw,18); c.fillStyle=cl; c.fillRect(gx,y+18,w,18);
+    c.save(); c.font='700 13px '+CF; c.fillStyle=ink; c.textAlign='left'; c.textBaseline='middle'; c.fillText(tx(k)+' · '+fmt(v/1000,2)+' km/s',gx,y+6,gw); c.restore(); });
+  readout(c,['vₑ = √(2GM ÷ R) = '+fmt(r.ve/1000,2)+' km/s','vₒ = √(GM ÷ (R + h)) = '+fmt(r.vo/1000,2)+' km/s'],W-420,12);
+},
+problems(p,r,ex){
+  const cur={from:true,q:tx('q1',{M:fmt(p.M,4),R:fmt(p.R)}),steps:['vₑ = √(2GM ÷ R)',`vₑ = √(2 × 6.67 × 10⁻¹¹ × ${fmt(p.M,4)} × 10²⁴ ÷ ${fmt(p.R*1000)})`],ans:'vₑ = '+fmt(r.ve/1000,2)+' km/s'};
+  const b2=pick([[9.8,6400],[3.7,3400],[1.6,1740],[8.9,6050]]), v2=Math.sqrt(2*b2[0]*b2[1]*1000);
+  const q2={q:tx('q2',{g:b2[0],R:b2[1]}),steps:['vₑ = √(2gR)',`vₑ = √(2 × ${b2[0]} × ${b2[1]*1000})`],ans:'vₑ = '+fmt(v2/1000,2)+' km/s'};
+  const k3=pick([4,9,16]), v3=pick([11.2,5,2.4]);
+  const q3={q:tx('q3',{k:k3,v:v3}),steps:[tx('s3'),`vₑ = ${v3} × √${k3} = ${v3} × ${Math.sqrt(k3)}`],ans:'vₑ = '+fmt(v3*Math.sqrt(k3),1)+' km/s'};
+  const v4=pick([11.2,5,2.4,60]);
+  const q4={q:tx('q4',{v:v4}),steps:[tx('s4'),`vₒ = ${v4} ÷ 1.414`],ans:'vₒ = '+fmt(v4/Math.SQRT2,2)+' km/s'};
+  return [cur,q2,q3,q4];
+},
+parse(q,nums,setP,x){
+  const use=v=>nums.filter(n=>n.v===v).forEach(n=>n.kind='used');
+  const b=BODY.find(([re])=>re.test(q)); if(b){ setP('M',b[1],tx('und.body',{M:b[1]})); setP('R',b[2]); }
+  let m; KM.lastIndex=0; while((m=KM.exec(q))){ const v=+m[1]; use(v); if(RADW.test(q.slice(Math.max(0,m.index-25),m.index))) setP('R',v); else setP('h',v); }
+  const tk=TK.exec(q); if(tk){ const v=+tk[1]; use(v); setP('T',v); }
+},
+tests:[
+  ["en","escape velocity of a rocket launched from Earth","rocket",{"M":5.97,"R":6371}],
+  ["en","escape velocity from the Moon for a lander returning to orbit","moon",{"M":0.0735,"R":1737}],
+  ["en","orbital velocity of a satellite in low orbit at 400 km","leo",{"h":400}],
+  ["en","why the Moon has no air: escape speed and gas at 390 K","noair",{"T":390,"M":0.0735}],
+  ["en","escape speed from Mars for a rocket","rocket",{"M":0.642,"R":3390}],
+  ["es","velocidad de escape de un cohete desde la Tierra","rocket",{"M":5.97}],
+  ["es","velocidad orbital de un satélite en órbita baja a 400 km","leo",{"h":400}],
+  ["hi","पृथ्वी से रॉकेट का पलायन वेग","rocket",{"M":5.97}],
+  ["te","400 కి.మీ ఎత్తులో ఉపగ్రహం కక్ష్య వేగం","leo",{"h":400}],
+  ["ta","சந்திரனில் ஏன் காற்று இல்லை: விடுபடு வேகம்","noair",{"M":0.0735}],
+  ["kn","ಚಂದ್ರನಿಂದ ಹಿಂತಿರುಗುವ ಲ್ಯಾಂಡರ್‌ನ ಪಲಾಯನ ವೇಗ","moon",{"M":0.0735}]
+],
+i18n:{
+ en:{
+  "name":"Escape & Orbital Velocity",
+  "fsub":"escape speed vₑ lets a body leave a planet of mass M and radius R for ever; orbital speed vₒ keeps it circling at height h; G = 6.67 × 10⁻¹¹ N·m²/kg²",
+  "idea":"Throw something fast enough sideways and it falls round the planet without hitting it: that is an orbit. Throw it √2 times faster still and gravity can never pull it back: that is escape speed. Neither depends on the mass of the object.",
+  "p.M":"mass of the planet M","p.R":"radius of the planet R","p.h":"height of the orbit h","p.T":"surface temperature T",
+  "ex.rocket":"🚀 Rocket launch from Earth","ex.moon":"🌙 Lander returning from the Moon","ex.leo":"🛰️ Satellite in low orbit","ex.noair":"🌑 Why the Moon has no air",
+  "v.ve":"escape speed vₑ","v.vo":"orbital speed at height h","v.per":"time for one orbit","v.g":"gravity at the surface g","v.vn":"rms speed of nitrogen at T","v.air":"can it keep an air of nitrogen?",
+  "u.min":"min","u.hr":"h","u.day":"days",
+  "t1":"From the surface a body needs {ve} km/s to escape for ever (ignoring air drag). To circle at height {h} km it needs only {vo} km/s.",
+  "t2":"Near the surface vₑ = √2 × vₒ: {vs} × 1.414 = {ve} km/s. A heavy rocket and a small stone need the same escape speed.",
+  "t3":"Ask: why are most rockets launched eastward, from sites close to the equator? (The spinning Earth already gives up to 0.46 km/s for free.)",
+  "t4.rocket":"A rocket does not leave the pad at {ve} km/s: its engines push for many minutes, and it reaches orbit first. A mission to Mars needs a final speed close to escape speed.",
+  "t4.moon":"The Moon's escape speed is only {ve} km/s, about {f} times smaller than Earth's. That is why a small ascent stage could carry astronauts back up to their orbiting craft.",
+  "t4.leo":"At {h} km one orbit takes {per}, so a craft like the space station circles Earth about {n} times a day. Higher orbits are slower and take longer.",
+  "t4.noair":"Nitrogen molecules here move at vᵣₘₛ ≈ {vn} m/s, and escape speed is only {k} times that. A body keeps a gas for billions of years only if vₑ is above about 6 × vᵣₘₛ. Verdict: {air}.",
+  "q1":"On the board: a planet has mass {M} × 10²⁴ kg and radius {R} km. Find its escape speed. (G = 6.67 × 10⁻¹¹ N·m²/kg²)",
+  "q2":"On a planet g = {g} m/s² and the radius is {R} km. Find the escape speed using vₑ = √(2gR).",
+  "q3":"A planet has the same radius as another but {k} times its mass. The other planet's escape speed is {v} km/s. Find this planet's escape speed.",
+  "s3":"vₑ = √(2GM ÷ R): with R the same, vₑ ∝ √M",
+  "q4":"The escape speed from a planet's surface is {v} km/s. Find the speed of a satellite orbiting just above the surface.",
+  "s4":"vₑ = √2 × vₒ, so vₒ = vₑ ÷ √2",
+  "und.body":"planet → M = {M} × 10²⁴ kg",
+  "c.keep":"yes, it keeps it","c.lose":"no, the gas leaks away",
+  "c.vo":"orbital speed","c.ve":"escape speed","c.n2":"6 × nitrogen speed","c.h2":"6 × hydrogen speed","c.bars":"speeds compared (km/s)",
+  "c.ex.rocket":"leaving Earth","c.ex.moon":"leaving the Moon","c.ex.leo":"satellite in orbit","c.ex.noair":"gas on the Moon"
+ },
+ es:{
+  "name":"Velocidad de escape y velocidad orbital",
+  "fsub":"la velocidad de escape vₑ permite dejar para siempre un planeta de masa M y radio R; la velocidad orbital vₒ lo mantiene girando a una altura h; G = 6,67 × 10⁻¹¹ N·m²/kg²",
+  "idea":"Si lanzas algo de lado con suficiente rapidez, cae alrededor del planeta sin tocarlo: eso es una órbita. Lánzalo √2 veces más rápido y la gravedad ya no puede traerlo de vuelta: es la velocidad de escape. Ninguna depende de la masa del objeto.",
+  "p.M":"masa del planeta M","p.R":"radio del planeta R","p.h":"altura de la órbita h","p.T":"temperatura de la superficie T",
+  "ex.rocket":"🚀 Lanzamiento de un cohete desde la Tierra","ex.moon":"🌙 Módulo que regresa de la Luna","ex.leo":"🛰️ Satélite en órbita baja","ex.noair":"🌑 Por qué la Luna no tiene aire",
+  "v.ve":"velocidad de escape vₑ","v.vo":"velocidad orbital a la altura h","v.per":"tiempo de una vuelta","v.g":"gravedad en la superficie g","v.vn":"velocidad cuadrática media del nitrógeno a T","v.air":"¿puede retener una atmósfera de nitrógeno?",
+  "u.min":"min","u.hr":"h","u.day":"días",
+  "t1":"Desde la superficie un cuerpo necesita {ve} km/s para escapar para siempre (sin contar el aire). Para girar a {h} km de altura le bastan {vo} km/s.",
+  "t2":"Cerca de la superficie vₑ = √2 × vₒ: {vs} × 1,414 = {ve} km/s. Un cohete pesado y una piedra pequeña necesitan la misma velocidad de escape.",
+  "t3":"Pregunta: ¿por qué casi todos los cohetes se lanzan hacia el este y desde sitios cerca del ecuador? (La Tierra al girar ya regala hasta 0,46 km/s.)",
+  "t4.rocket":"Un cohete no sale de la plataforma a {ve} km/s: sus motores empujan durante muchos minutos y primero llega a la órbita. Una misión a Marte necesita al final una velocidad cercana a la de escape.",
+  "t4.moon":"La velocidad de escape de la Luna es solo {ve} km/s, unas {f} veces menor que la de la Tierra. Por eso una pequeña etapa de ascenso pudo devolver a los astronautas a su nave en órbita.",
+  "t4.leo":"A {h} km una vuelta tarda {per}, así que una nave como la estación espacial da unas {n} vueltas a la Tierra al día. Las órbitas más altas son más lentas y tardan más.",
+  "t4.noair":"Aquí las moléculas de nitrógeno van a vᵣₘₛ ≈ {vn} m/s, y la velocidad de escape es solo {k} veces eso. Un cuerpo retiene un gas miles de millones de años solo si vₑ supera unas 6 × vᵣₘₛ. Resultado: {air}.",
+  "q1":"En la pizarra: un planeta tiene masa {M} × 10²⁴ kg y radio {R} km. Halla su velocidad de escape. (G = 6,67 × 10⁻¹¹ N·m²/kg²)",
+  "q2":"En un planeta g = {g} m/s² y el radio es {R} km. Halla la velocidad de escape con vₑ = √(2gR).",
+  "q3":"Un planeta tiene el mismo radio que otro pero {k} veces su masa. La velocidad de escape del otro es {v} km/s. Halla la de este planeta.",
+  "s3":"vₑ = √(2GM ÷ R): con el mismo R, vₑ ∝ √M",
+  "q4":"La velocidad de escape desde la superficie de un planeta es {v} km/s. Halla la velocidad de un satélite que gira justo sobre la superficie.",
+  "s4":"vₑ = √2 × vₒ, así que vₒ = vₑ ÷ √2",
+  "und.body":"planeta → M = {M} × 10²⁴ kg",
+  "c.keep":"sí, lo retiene","c.lose":"no, el gas se escapa",
+  "c.vo":"velocidad orbital","c.ve":"velocidad de escape","c.n2":"6 × velocidad del nitrógeno","c.h2":"6 × velocidad del hidrógeno","c.bars":"velocidades comparadas (km/s)",
+  "c.ex.rocket":"saliendo de la Tierra","c.ex.moon":"saliendo de la Luna","c.ex.leo":"satélite en órbita","c.ex.noair":"gas en la Luna"
+ },
+ hi:{
+  "name":"पलायन वेग और कक्षीय वेग",
+  "fsub":"पलायन वेग vₑ से कोई पिंड M द्रव्यमान और R त्रिज्या वाले ग्रह को सदा के लिए छोड़ देता है; कक्षीय वेग vₒ उसे h ऊँचाई पर घुमाता रहता है; G = 6.67 × 10⁻¹¹ N·m²/kg²",
+  "idea":"किसी चीज़ को पर्याप्त तेज़ी से बगल की ओर फेंकें तो वह ग्रह से टकराए बिना उसके चारों ओर गिरती रहती है: यही कक्षा है। उससे √2 गुना तेज़ फेंकें तो गुरुत्व उसे कभी वापस नहीं खींच पाता: यही पलायन वेग है। दोनों वस्तु के द्रव्यमान पर निर्भर नहीं करते।",
+  "p.M":"ग्रह का द्रव्यमान M","p.R":"ग्रह की त्रिज्या R","p.h":"कक्षा की ऊँचाई h","p.T":"सतह का ताप T",
+  "ex.rocket":"🚀 पृथ्वी से रॉकेट प्रक्षेपण","ex.moon":"🌙 चंद्रमा से लौटता यान","ex.leo":"🛰️ निचली कक्षा में उपग्रह","ex.noair":"🌑 चंद्रमा पर वायु क्यों नहीं",
+  "v.ve":"पलायन वेग vₑ","v.vo":"h ऊँचाई पर कक्षीय वेग","v.per":"एक चक्कर का समय","v.g":"सतह पर गुरुत्वीय त्वरण g","v.vn":"T पर नाइट्रोजन की वर्ग माध्य मूल चाल","v.air":"क्या नाइट्रोजन का वायुमंडल टिकेगा?",
+  "u.min":"मिनट","u.hr":"घंटे","u.day":"दिन",
+  "t1":"सतह से किसी पिंड को सदा के लिए निकलने हेतु {ve} km/s चाहिए (वायु का घर्षण छोड़कर)। {h} km ऊँचाई पर चक्कर लगाने के लिए केवल {vo} km/s चाहिए।",
+  "t2":"सतह के पास vₑ = √2 × vₒ: {vs} × 1.414 = {ve} km/s। भारी रॉकेट और छोटे पत्थर, दोनों को एक ही पलायन वेग चाहिए।",
+  "t3":"पूछिए: अधिकतर रॉकेट पूर्व दिशा में और भूमध्य रेखा के पास से क्यों छोड़े जाते हैं? (घूमती पृथ्वी मुफ़्त में 0.46 km/s तक दे देती है।)",
+  "t4.rocket":"रॉकेट प्रक्षेपण स्थल से {ve} km/s पर नहीं निकलता: उसके इंजन कई मिनट धक्का देते हैं और वह पहले कक्षा में पहुँचता है। मंगल अभियान को अंत में लगभग पलायन वेग चाहिए।",
+  "t4.moon":"चंद्रमा का पलायन वेग केवल {ve} km/s है, पृथ्वी से लगभग {f} गुना कम। इसीलिए एक छोटा आरोहण यान अंतरिक्ष यात्रियों को कक्षा में घूमते यान तक वापस ले जा सका।",
+  "t4.leo":"{h} km पर एक चक्कर में {per} लगते हैं, इसलिए अंतरिक्ष स्टेशन जैसा यान दिन में लगभग {n} बार पृथ्वी की परिक्रमा करता है। ऊँची कक्षाएँ धीमी होती हैं और अधिक समय लेती हैं।",
+  "t4.noair":"यहाँ नाइट्रोजन अणु vᵣₘₛ ≈ {vn} m/s से चलते हैं और पलायन वेग उसका केवल {k} गुना है। कोई पिंड गैस को अरबों वर्ष तभी रोकता है जब vₑ लगभग 6 × vᵣₘₛ से अधिक हो। निष्कर्ष: {air}।",
+  "q1":"बोर्ड पर: एक ग्रह का द्रव्यमान {M} × 10²⁴ kg और त्रिज्या {R} km है। उसका पलायन वेग ज्ञात करें। (G = 6.67 × 10⁻¹¹ N·m²/kg²)",
+  "q2":"किसी ग्रह पर g = {g} m/s² और त्रिज्या {R} km है। vₑ = √(2gR) से पलायन वेग ज्ञात करें।",
+  "q3":"एक ग्रह की त्रिज्या दूसरे के बराबर है पर द्रव्यमान {k} गुना है। दूसरे ग्रह का पलायन वेग {v} km/s है। इस ग्रह का पलायन वेग ज्ञात करें।",
+  "s3":"vₑ = √(2GM ÷ R): R समान हो तो vₑ ∝ √M",
+  "q4":"किसी ग्रह की सतह से पलायन वेग {v} km/s है। सतह के ठीक ऊपर घूमते उपग्रह की चाल ज्ञात करें।",
+  "s4":"vₑ = √2 × vₒ, इसलिए vₒ = vₑ ÷ √2",
+  "und.body":"ग्रह → M = {M} × 10²⁴ kg",
+  "c.keep":"हाँ, टिकेगा","c.lose":"नहीं, गैस निकल जाती है",
+  "c.vo":"कक्षीय वेग","c.ve":"पलायन वेग","c.n2":"6 × नाइट्रोजन चाल","c.h2":"6 × हाइड्रोजन चाल","c.bars":"वेगों की तुलना (km/s)",
+  "c.ex.rocket":"पृथ्वी छोड़ते हुए","c.ex.moon":"चंद्रमा छोड़ते हुए","c.ex.leo":"कक्षा में उपग्रह","c.ex.noair":"चंद्रमा पर गैस"
+ },
+ te:{
+  "name":"పలాయన వేగం, కక్ష్య వేగం",
+  "fsub":"పలాయన వేగం vₑ తో ఒక వస్తువు M ద్రవ్యరాశి, R వ్యాసార్థం గల గ్రహాన్ని శాశ్వతంగా వదిలిపోతుంది; కక్ష్య వేగం vₒ దాన్ని h ఎత్తులో తిరుగుతూ ఉంచుతుంది; G = 6.67 × 10⁻¹¹ N·m²/kg²",
+  "idea":"ఏదైనా వస్తువును తగినంత వేగంగా పక్కకు విసిరితే అది గ్రహాన్ని తాకకుండా దాని చుట్టూ పడుతూనే ఉంటుంది: అదే కక్ష్య. దానికంటే √2 రెట్లు వేగంగా విసిరితే గురుత్వం దాన్ని ఎప్పటికీ వెనక్కి లాగలేదు: అదే పలాయన వేగం. రెండూ వస్తువు ద్రవ్యరాశిపై ఆధారపడవు.",
+  "p.M":"గ్రహ ద్రవ్యరాశి M","p.R":"గ్రహ వ్యాసార్థం R","p.h":"కక్ష్య ఎత్తు h","p.T":"ఉపరితల ఉష్ణోగ్రత T",
+  "ex.rocket":"🚀 భూమి నుండి రాకెట్ ప్రయోగం","ex.moon":"🌙 చంద్రుని నుండి తిరిగివచ్చే వాహనం","ex.leo":"🛰️ దిగువ కక్ష్యలో ఉపగ్రహం","ex.noair":"🌑 చంద్రునిపై గాలి ఎందుకు లేదు",
+  "v.ve":"పలాయన వేగం vₑ","v.vo":"h ఎత్తులో కక్ష్య వేగం","v.per":"ఒక పరిభ్రమణ కాలం","v.g":"ఉపరితలంపై గురుత్వ త్వరణం g","v.vn":"T వద్ద నైట్రోజన్ వర్గ మధ్యమ మూల వడి","v.air":"నైట్రోజన్ వాతావరణం నిలుస్తుందా?",
+  "u.min":"నిమిషాలు","u.hr":"గంటలు","u.day":"రోజులు",
+  "t1":"ఉపరితలం నుండి శాశ్వతంగా తప్పించుకోవడానికి {ve} km/s కావాలి (గాలి ఘర్షణ వదిలేస్తే). {h} km ఎత్తులో తిరగడానికి కేవలం {vo} km/s చాలు.",
+  "t2":"ఉపరితలం దగ్గర vₑ = √2 × vₒ: {vs} × 1.414 = {ve} km/s. బరువైన రాకెట్‌కు, చిన్న రాయికి ఒకే పలాయన వేగం కావాలి.",
+  "t3":"అడగండి: చాలా రాకెట్లను తూర్పు దిశగా, భూమధ్య రేఖకు దగ్గరి ప్రదేశాల నుండి ఎందుకు ప్రయోగిస్తారు? (తిరిగే భూమి 0.46 km/s వరకు ఉచితంగా ఇస్తుంది.)",
+  "t4.rocket":"రాకెట్ ప్రయోగ వేదిక నుండి {ve} km/s తో బయలుదేరదు: దాని ఇంజిన్లు చాలా నిమిషాలు నెడతాయి, మొదట అది కక్ష్య చేరుతుంది. అంగారక యాత్రకు చివరికి దాదాపు పలాయన వేగం కావాలి.",
+  "t4.moon":"చంద్రుని పలాయన వేగం కేవలం {ve} km/s, భూమి కంటే సుమారు {f} రెట్లు తక్కువ. అందుకే చిన్న ఆరోహణ వాహనం వ్యోమగాములను కక్ష్యలోని నౌకకు తిరిగి చేర్చగలిగింది.",
+  "t4.leo":"{h} km వద్ద ఒక పరిభ్రమణానికి {per} పడుతుంది, కాబట్టి అంతరిక్ష కేంద్రం లాంటి నౌక రోజుకు సుమారు {n} సార్లు భూమి చుట్టూ తిరుగుతుంది. ఎత్తైన కక్ష్యలు నెమ్మదిగా, ఎక్కువ కాలం తీసుకుంటాయి.",
+  "t4.noair":"ఇక్కడ నైట్రోజన్ అణువులు vᵣₘₛ ≈ {vn} m/s తో కదులుతాయి, పలాయన వేగం దానికి కేవలం {k} రెట్లు. vₑ సుమారు 6 × vᵣₘₛ కంటే ఎక్కువైతేనే వస్తువు వాయువును కోట్ల సంవత్సరాలు నిలుపుకుంటుంది. ఫలితం: {air}.",
+  "q1":"బోర్డుపై: ఒక గ్రహ ద్రవ్యరాశి {M} × 10²⁴ kg, వ్యాసార్థం {R} km. దాని పలాయన వేగం కనుగొనండి. (G = 6.67 × 10⁻¹¹ N·m²/kg²)",
+  "q2":"ఒక గ్రహంపై g = {g} m/s², వ్యాసార్థం {R} km. vₑ = √(2gR) తో పలాయన వేగం కనుగొనండి.",
+  "q3":"ఒక గ్రహ వ్యాసార్థం మరొకదానికి సమానం, కానీ ద్రవ్యరాశి {k} రెట్లు. రెండవ గ్రహ పలాయన వేగం {v} km/s. ఈ గ్రహ పలాయన వేగం కనుగొనండి.",
+  "s3":"vₑ = √(2GM ÷ R): R సమానమైతే vₑ ∝ √M",
+  "q4":"ఒక గ్రహ ఉపరితలం నుండి పలాయన వేగం {v} km/s. ఉపరితలానికి కొంచెం పైన తిరిగే ఉపగ్రహ వేగం కనుగొనండి.",
+  "s4":"vₑ = √2 × vₒ, కాబట్టి vₒ = vₑ ÷ √2",
+  "und.body":"గ్రహం → M = {M} × 10²⁴ kg",
+  "c.keep":"అవును, నిలుస్తుంది","c.lose":"లేదు, వాయువు తప్పించుకుంటుంది",
+  "c.vo":"కక్ష్య వేగం","c.ve":"పలాయన వేగం","c.n2":"6 × నైట్రోజన్ వడి","c.h2":"6 × హైడ్రోజన్ వడి","c.bars":"వేగాల పోలిక (km/s)",
+  "c.ex.rocket":"భూమిని వదులుతూ","c.ex.moon":"చంద్రుని వదులుతూ","c.ex.leo":"కక్ష్యలో ఉపగ్రహం","c.ex.noair":"చంద్రునిపై వాయువు"
+ },
+ ta:{
+  "name":"விடுபடு வேகமும் சுற்றுப்பாதை வேகமும்",
+  "fsub":"விடுபடு வேகம் vₑ இல் ஒரு பொருள் M நிறையும் R ஆரமும் உள்ள கோளை நிரந்தரமாக விட்டுச் செல்லும்; சுற்றுப்பாதை வேகம் vₒ அதை h உயரத்தில் சுற்ற வைக்கும்; G = 6.67 × 10⁻¹¹ N·m²/kg²",
+  "idea":"ஒரு பொருளைப் போதுமான வேகத்தில் பக்கவாட்டில் எறிந்தால் அது கோளைத் தொடாமல் அதைச் சுற்றி விழுந்துகொண்டே இருக்கும்: அதுவே சுற்றுப்பாதை. அதைவிட √2 மடங்கு வேகமாக எறிந்தால் ஈர்ப்பு அதை ஒருபோதும் திரும்ப இழுக்காது: அதுவே விடுபடு வேகம். இரண்டும் பொருளின் நிறையைச் சார்ந்தவை அல்ல.",
+  "p.M":"கோளின் நிறை M","p.R":"கோளின் ஆரம் R","p.h":"சுற்றுப்பாதையின் உயரம் h","p.T":"மேற்பரப்பு வெப்பநிலை T",
+  "ex.rocket":"🚀 புவியிலிருந்து ஏவூர்தி ஏவுதல்","ex.moon":"🌙 சந்திரனிலிருந்து திரும்பும் கலம்","ex.leo":"🛰️ தாழ் சுற்றுப்பாதையில் செயற்கைக்கோள்","ex.noair":"🌑 சந்திரனில் ஏன் காற்று இல்லை",
+  "v.ve":"விடுபடு வேகம் vₑ","v.vo":"h உயரத்தில் சுற்றுப்பாதை வேகம்","v.per":"ஒரு சுற்றுக்கான நேரம்","v.g":"மேற்பரப்பில் ஈர்ப்பு முடுக்கம் g","v.vn":"T இல் நைட்ரஜனின் சராசரி இருமடி மூல வேகம்","v.air":"நைட்ரஜன் வளிமண்டலம் நிலைக்குமா?",
+  "u.min":"நிமிடம்","u.hr":"மணி","u.day":"நாள்",
+  "t1":"மேற்பரப்பிலிருந்து நிரந்தரமாக விடுபட {ve} km/s தேவை (காற்றின் உராய்வைத் தவிர்த்து). {h} km உயரத்தில் சுற்ற {vo} km/s போதும்.",
+  "t2":"மேற்பரப்பின் அருகில் vₑ = √2 × vₒ: {vs} × 1.414 = {ve} km/s. கனமான ஏவூர்திக்கும் சிறு கல்லுக்கும் ஒரே விடுபடு வேகம் தேவை.",
+  "t3":"கேளுங்கள்: பெரும்பாலான ஏவூர்திகள் ஏன் கிழக்கு நோக்கி, நிலநடுக்கோட்டுக்கு அருகிலிருந்து ஏவப்படுகின்றன? (சுழலும் புவி 0.46 km/s வரை இலவசமாகத் தருகிறது.)",
+  "t4.rocket":"ஏவூர்தி ஏவுதளத்திலிருந்து {ve} km/s இல் கிளம்புவதில்லை: அதன் எஞ்சின்கள் பல நிமிடங்கள் தள்ளுகின்றன, முதலில் அது சுற்றுப்பாதையை அடைகிறது. செவ்வாய்ப் பயணத்துக்கு இறுதியில் ஏறக்குறைய விடுபடு வேகம் தேவை.",
+  "t4.moon":"சந்திரனின் விடுபடு வேகம் {ve} km/s மட்டுமே, புவியைவிட சுமார் {f} மடங்கு குறைவு. அதனால்தான் ஒரு சிறிய ஏற்றக் கலம் விண்வெளி வீரர்களைச் சுற்றும் கலத்துக்குத் திரும்பக் கொண்டு சென்றது.",
+  "t4.leo":"{h} km உயரத்தில் ஒரு சுற்றுக்கு {per} ஆகிறது; எனவே விண்வெளி நிலையம் போன்ற கலம் நாளுக்கு சுமார் {n} முறை புவியைச் சுற்றுகிறது. உயரமான சுற்றுப்பாதைகள் மெதுவானவை, அதிக நேரம் எடுக்கும்.",
+  "t4.noair":"இங்கு நைட்ரஜன் மூலக்கூறுகள் vᵣₘₛ ≈ {vn} m/s வேகத்தில் இயங்குகின்றன; விடுபடு வேகம் அதன் {k} மடங்கு மட்டுமே. vₑ சுமார் 6 × vᵣₘₛ ஐ விட அதிகமானால் மட்டுமே ஒரு பொருள் வாயுவைக் கோடிக்கணக்கான ஆண்டுகள் தக்கவைக்கும். முடிவு: {air}.",
+  "q1":"பலகையில்: ஒரு கோளின் நிறை {M} × 10²⁴ kg, ஆரம் {R} km. அதன் விடுபடு வேகத்தைக் காண்க. (G = 6.67 × 10⁻¹¹ N·m²/kg²)",
+  "q2":"ஒரு கோளில் g = {g} m/s², ஆரம் {R} km. vₑ = √(2gR) மூலம் விடுபடு வேகத்தைக் காண்க.",
+  "q3":"ஒரு கோளின் ஆரம் மற்றொன்றுக்குச் சமம், ஆனால் நிறை {k} மடங்கு. மற்றக் கோளின் விடுபடு வேகம் {v} km/s. இக்கோளின் விடுபடு வேகத்தைக் காண்க.",
+  "s3":"vₑ = √(2GM ÷ R): R சமமெனில் vₑ ∝ √M",
+  "q4":"ஒரு கோளின் மேற்பரப்பிலிருந்து விடுபடு வேகம் {v} km/s. மேற்பரப்புக்குச் சற்று மேலே சுற்றும் செயற்கைக்கோளின் வேகத்தைக் காண்க.",
+  "s4":"vₑ = √2 × vₒ, எனவே vₒ = vₑ ÷ √2",
+  "und.body":"கோள் → M = {M} × 10²⁴ kg",
+  "c.keep":"ஆம், நிலைக்கும்","c.lose":"இல்லை, வாயு தப்பிவிடும்",
+  "c.vo":"சுற்றுப்பாதை வேகம்","c.ve":"விடுபடு வேகம்","c.n2":"6 × நைட்ரஜன் வேகம்","c.h2":"6 × ஹைட்ரஜன் வேகம்","c.bars":"வேக ஒப்பீடு (km/s)",
+  "c.ex.rocket":"புவியை விட்டு","c.ex.moon":"சந்திரனை விட்டு","c.ex.leo":"சுற்றும் செயற்கைக்கோள்","c.ex.noair":"சந்திரனில் வாயு"
+ },
+ kn:{
+  "name":"ಪಲಾಯನ ವೇಗ ಮತ್ತು ಕಕ್ಷೀಯ ವೇಗ",
+  "fsub":"ಪಲಾಯನ ವೇಗ vₑ ಯಿಂದ ಒಂದು ಕಾಯ M ರಾಶಿ ಮತ್ತು R ತ್ರಿಜ್ಯದ ಗ್ರಹವನ್ನು ಶಾಶ್ವತವಾಗಿ ಬಿಟ್ಟುಹೋಗುತ್ತದೆ; ಕಕ್ಷೀಯ ವೇಗ vₒ ಅದನ್ನು h ಎತ್ತರದಲ್ಲಿ ಸುತ್ತುವಂತೆ ಇಡುತ್ತದೆ; G = 6.67 × 10⁻¹¹ N·m²/kg²",
+  "idea":"ಯಾವುದನ್ನಾದರೂ ಸಾಕಷ್ಟು ವೇಗವಾಗಿ ಪಕ್ಕಕ್ಕೆ ಎಸೆದರೆ ಅದು ಗ್ರಹವನ್ನು ತಾಕದೆ ಅದರ ಸುತ್ತ ಬೀಳುತ್ತಲೇ ಇರುತ್ತದೆ: ಅದೇ ಕಕ್ಷೆ. ಅದಕ್ಕಿಂತ √2 ಪಟ್ಟು ವೇಗವಾಗಿ ಎಸೆದರೆ ಗುರುತ್ವ ಅದನ್ನು ಎಂದಿಗೂ ಹಿಂದಕ್ಕೆ ಎಳೆಯಲಾರದು: ಅದೇ ಪಲಾಯನ ವೇಗ. ಎರಡೂ ವಸ್ತುವಿನ ರಾಶಿಯನ್ನು ಅವಲಂಬಿಸುವುದಿಲ್ಲ.",
+  "p.M":"ಗ್ರಹದ ರಾಶಿ M","p.R":"ಗ್ರಹದ ತ್ರಿಜ್ಯ R","p.h":"ಕಕ್ಷೆಯ ಎತ್ತರ h","p.T":"ಮೇಲ್ಮೈ ತಾಪ T",
+  "ex.rocket":"🚀 ಭೂಮಿಯಿಂದ ರಾಕೆಟ್ ಉಡಾವಣೆ","ex.moon":"🌙 ಚಂದ್ರನಿಂದ ಹಿಂತಿರುಗುವ ನೌಕೆ","ex.leo":"🛰️ ಕೆಳ ಕಕ್ಷೆಯಲ್ಲಿ ಉಪಗ್ರಹ","ex.noair":"🌑 ಚಂದ್ರನಲ್ಲಿ ಗಾಳಿ ಏಕಿಲ್ಲ",
+  "v.ve":"ಪಲಾಯನ ವೇಗ vₑ","v.vo":"h ಎತ್ತರದಲ್ಲಿ ಕಕ್ಷೀಯ ವೇಗ","v.per":"ಒಂದು ಸುತ್ತಿನ ಸಮಯ","v.g":"ಮೇಲ್ಮೈಯಲ್ಲಿ ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ g","v.vn":"T ನಲ್ಲಿ ಸಾರಜನಕದ ವರ್ಗ ಸರಾಸರಿ ಮೂಲ ವೇಗ","v.air":"ಸಾರಜನಕದ ವಾತಾವರಣ ಉಳಿಯುತ್ತದೆಯೇ?",
+  "u.min":"ನಿಮಿಷ","u.hr":"ಗಂಟೆ","u.day":"ದಿನ",
+  "t1":"ಮೇಲ್ಮೈಯಿಂದ ಶಾಶ್ವತವಾಗಿ ತಪ್ಪಿಸಿಕೊಳ್ಳಲು {ve} km/s ಬೇಕು (ಗಾಳಿಯ ಘರ್ಷಣೆ ಬಿಟ್ಟು). {h} km ಎತ್ತರದಲ್ಲಿ ಸುತ್ತಲು ಕೇವಲ {vo} km/s ಸಾಕು.",
+  "t2":"ಮೇಲ್ಮೈ ಬಳಿ vₑ = √2 × vₒ: {vs} × 1.414 = {ve} km/s. ಭಾರಿ ರಾಕೆಟ್‌ಗೂ ಸಣ್ಣ ಕಲ್ಲಿಗೂ ಒಂದೇ ಪಲಾಯನ ವೇಗ ಬೇಕು.",
+  "t3":"ಕೇಳಿ: ಹೆಚ್ಚಿನ ರಾಕೆಟ್‌ಗಳನ್ನು ಏಕೆ ಪೂರ್ವದ ಕಡೆಗೆ, ಸಮಭಾಜಕ ವೃತ್ತದ ಸಮೀಪದಿಂದ ಉಡಾಯಿಸುತ್ತಾರೆ? (ತಿರುಗುವ ಭೂಮಿ 0.46 km/s ವರೆಗೆ ಉಚಿತವಾಗಿ ನೀಡುತ್ತದೆ.)",
+  "t4.rocket":"ರಾಕೆಟ್ ಉಡಾವಣಾ ವೇದಿಕೆಯಿಂದ {ve} km/s ನಲ್ಲಿ ಹೊರಡುವುದಿಲ್ಲ: ಅದರ ಎಂಜಿನ್‌ಗಳು ಹಲವು ನಿಮಿಷ ತಳ್ಳುತ್ತವೆ, ಮೊದಲು ಅದು ಕಕ್ಷೆ ತಲುಪುತ್ತದೆ. ಮಂಗಳ ಯಾನಕ್ಕೆ ಕೊನೆಗೆ ಬಹುತೇಕ ಪಲಾಯನ ವೇಗ ಬೇಕು.",
+  "t4.moon":"ಚಂದ್ರನ ಪಲಾಯನ ವೇಗ ಕೇವಲ {ve} km/s, ಭೂಮಿಗಿಂತ ಸುಮಾರು {f} ಪಟ್ಟು ಕಡಿಮೆ. ಆದ್ದರಿಂದಲೇ ಸಣ್ಣ ಆರೋಹಣ ನೌಕೆ ಗಗನಯಾತ್ರಿಗಳನ್ನು ಕಕ್ಷೆಯಲ್ಲಿರುವ ನೌಕೆಗೆ ಮರಳಿ ಒಯ್ಯಿತು.",
+  "t4.leo":"{h} km ನಲ್ಲಿ ಒಂದು ಸುತ್ತಿಗೆ {per} ಬೇಕು; ಆದ್ದರಿಂದ ಬಾಹ್ಯಾಕಾಶ ನಿಲ್ದಾಣದಂತಹ ನೌಕೆ ದಿನಕ್ಕೆ ಸುಮಾರು {n} ಬಾರಿ ಭೂಮಿಯನ್ನು ಸುತ್ತುತ್ತದೆ. ಎತ್ತರದ ಕಕ್ಷೆಗಳು ನಿಧಾನ, ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ.",
+  "t4.noair":"ಇಲ್ಲಿ ಸಾರಜನಕ ಅಣುಗಳು vᵣₘₛ ≈ {vn} m/s ವೇಗದಲ್ಲಿ ಚಲಿಸುತ್ತವೆ; ಪಲಾಯನ ವೇಗ ಅದರ ಕೇವಲ {k} ಪಟ್ಟು. vₑ ಸುಮಾರು 6 × vᵣₘₛ ಗಿಂತ ಹೆಚ್ಚಿದ್ದರೆ ಮಾತ್ರ ಕಾಯ ಅನಿಲವನ್ನು ಶತಕೋಟಿ ವರ್ಷ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ. ತೀರ್ಮಾನ: {air}.",
+  "q1":"ಫಲಕದಲ್ಲಿ: ಒಂದು ಗ್ರಹದ ರಾಶಿ {M} × 10²⁴ kg, ತ್ರಿಜ್ಯ {R} km. ಅದರ ಪಲಾಯನ ವೇಗ ಕಂಡುಹಿಡಿಯಿರಿ. (G = 6.67 × 10⁻¹¹ N·m²/kg²)",
+  "q2":"ಒಂದು ಗ್ರಹದಲ್ಲಿ g = {g} m/s², ತ್ರಿಜ್ಯ {R} km. vₑ = √(2gR) ಬಳಸಿ ಪಲಾಯನ ವೇಗ ಕಂಡುಹಿಡಿಯಿರಿ.",
+  "q3":"ಒಂದು ಗ್ರಹದ ತ್ರಿಜ್ಯ ಇನ್ನೊಂದಕ್ಕೆ ಸಮ, ಆದರೆ ರಾಶಿ {k} ಪಟ್ಟು. ಇನ್ನೊಂದು ಗ್ರಹದ ಪಲಾಯನ ವೇಗ {v} km/s. ಈ ಗ್ರಹದ ಪಲಾಯನ ವೇಗ ಕಂಡುಹಿಡಿಯಿರಿ.",
+  "s3":"vₑ = √(2GM ÷ R): R ಸಮವಾದರೆ vₑ ∝ √M",
+  "q4":"ಒಂದು ಗ್ರಹದ ಮೇಲ್ಮೈಯಿಂದ ಪಲಾಯನ ವೇಗ {v} km/s. ಮೇಲ್ಮೈಯ ಸ್ವಲ್ಪ ಮೇಲೆ ಸುತ್ತುವ ಉಪಗ್ರಹದ ವೇಗ ಕಂಡುಹಿಡಿಯಿರಿ.",
+  "s4":"vₑ = √2 × vₒ, ಆದ್ದರಿಂದ vₒ = vₑ ÷ √2",
+  "und.body":"ಗ್ರಹ → M = {M} × 10²⁴ kg",
+  "c.keep":"ಹೌದು, ಉಳಿಯುತ್ತದೆ","c.lose":"ಇಲ್ಲ, ಅನಿಲ ಸೋರಿಹೋಗುತ್ತದೆ",
+  "c.vo":"ಕಕ್ಷೀಯ ವೇಗ","c.ve":"ಪಲಾಯನ ವೇಗ","c.n2":"6 × ಸಾರಜನಕ ವೇಗ","c.h2":"6 × ಹೈಡ್ರೋಜನ್ ವೇಗ","c.bars":"ವೇಗಗಳ ಹೋಲಿಕೆ (km/s)",
+  "c.ex.rocket":"ಭೂಮಿ ಬಿಡುತ್ತಾ","c.ex.moon":"ಚಂದ್ರನನ್ನು ಬಿಡುತ್ತಾ","c.ex.leo":"ಕಕ್ಷೆಯಲ್ಲಿ ಉಪಗ್ರಹ","c.ex.noair":"ಚಂದ್ರನಲ್ಲಿ ಅನಿಲ"
+ }
+},
+kw:{
+  en:{law:["escape velocity","escape speed","orbital velocity","orbital speed","speed to orbit","√(2gr)","2gm/r","leave the earth","leave earth"],
+    ex:{rocket:["rocket","launch","launched"],moon:["lander","moon landing","returning","return from the moon","ascent"],leo:["satellite","low orbit","space station","iss"],noair:["no air","no atmosphere","keep its air","keeps its air","lost its air"]},
+    param:{M:["mass"],R:["radius"],h:["height"],T:["temperature"]},
+    eb:["escape velocity","escape speed","orbital velocity","orbital speed","speed to orbit","escape from","no air","no atmosphere","keep its air","keeps its air","lost its air","leave the earth"]},
+  es:{law:["velocidad de escape","velocidad orbital","rapidez de escape","escapar de la tierra"],
+    ex:{rocket:["cohete","lanzamiento"],moon:["módulo","alunizaje","regresa de la luna","ascenso"],leo:["satélite","órbita baja","estación espacial"],noair:["sin aire","no tiene aire","sin atmósfera","no tiene atmósfera"]},
+    param:{M:["masa"],R:["radio"],h:["altura"],T:["temperatura"]},
+    eb:["velocidad de escape","velocidad orbital","rapidez de escape","no tiene aire","sin atmósfera","no tiene atmósfera"]},
+  hi:{law:["पलायन वेग","पलायन चाल","कक्षीय वेग","कक्षीय चाल"],
+    ex:{rocket:["रॉकेट","प्रक्षेपण"],moon:["लौटता यान","चंद्रमा से लौट","आरोहण"],leo:["उपग्रह","निचली कक्षा","अंतरिक्ष स्टेशन"],noair:["वायु क्यों नहीं","हवा क्यों नहीं","वायुमंडल नहीं","हवा नहीं"]},
+    param:{M:["द्रव्यमान"],R:["त्रिज्या"],h:["ऊँचाई"],T:["ताप"]},
+    eb:["पलायन वेग","पलायन चाल","कक्षीय वेग","कक्षीय चाल","वायुमंडल नहीं","हवा नहीं"]},
+  te:{law:["పలాయన వేగం","పలాయన వేగ","కక్ష్య వేగం","కక్ష్యా వేగం"],
+    ex:{rocket:["రాకెట్","ప్రయోగం"],moon:["తిరిగివచ్చే","చంద్రుని నుండి తిరిగ","ఆరోహణ"],leo:["ఉపగ్రహం","దిగువ కక్ష్య","అంతరిక్ష కేంద్రం"],noair:["గాలి ఎందుకు లేదు","గాలి లేదు","వాతావరణం లేదు"]},
+    param:{M:["ద్రవ్యరాశి"],R:["వ్యాసార్థం"],h:["ఎత్తు"],T:["ఉష్ణోగ్రత"]},
+    eb:["పలాయన వేగ","కక్ష్య వేగ","కక్ష్యా వేగ","గాలి లేదు","వాతావరణం లేదు"]},
+  ta:{law:["விடுபடு வேகம்","விடுபடு திசைவேகம்","சுற்றுப்பாதை வேகம்","சுற்றியக்க வேகம்"],
+    ex:{rocket:["ஏவூர்தி","ராக்கெட்","ஏவுதல்"],moon:["திரும்பும் கலம்","சந்திரனிலிருந்து திரும்","ஏற்றக் கலம்"],leo:["செயற்கைக்கோள்","தாழ் சுற்றுப்பாதை","விண்வெளி நிலையம்"],noair:["காற்று இல்லை","வளிமண்டலம் இல்லை"]},
+    param:{M:["நிறை"],R:["ஆரம்"],h:["உயரம்"],T:["வெப்பநிலை"]},
+    eb:["விடுபடு வேக","விடுபடு திசைவேக","சுற்றுப்பாதை வேக","சுற்றியக்க வேக","காற்று இல்லை","வளிமண்டலம் இல்லை"]},
+  kn:{law:["ಪಲಾಯನ ವೇಗ","ಕಕ್ಷೀಯ ವೇಗ","ಕಕ್ಷಾ ವೇಗ"],
+    ex:{rocket:["ರಾಕೆಟ್","ಉಡಾವಣೆ"],moon:["ಲ್ಯಾಂಡರ್","ಹಿಂತಿರುಗುವ","ಆರೋಹಣ"],leo:["ಉಪಗ್ರಹ","ಕೆಳ ಕಕ್ಷೆ","ಬಾಹ್ಯಾಕಾಶ ನಿಲ್ದಾಣ"],noair:["ಗಾಳಿ ಏಕಿಲ್ಲ","ಗಾಳಿ ಇಲ್ಲ","ವಾತಾವರಣ ಇಲ್ಲ"]},
+    param:{M:["ರಾಶಿ"],R:["ತ್ರಿಜ್ಯ"],h:["ಎತ್ತರ"],T:["ತಾಪ"]},
+    eb:["ಪಲಾಯನ ವೇಗ","ಕಕ್ಷೀಯ ವೇಗ","ಕಕ್ಷಾ ವೇಗ","ಗಾಳಿ ಇಲ್ಲ","ವಾತಾವರಣ ಇಲ್ಲ"]}
+}
+});
+})(window.TB);

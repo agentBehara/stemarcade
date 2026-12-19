@@ -72,6 +72,8 @@ addGame({
   draw(ctx,s){
     const d=s.data; U.lab(ctx); const cx=480, top=60, Y=y=>110+y*1500;
     ctx.fillStyle='rgba(240,190,90,.55)'; ctx.fillRect(cx-70,90,140,H-110); ctx.strokeStyle='rgba(60,60,80,.6)'; ctx.lineWidth=4; ctx.strokeRect(cx-70,top,140,H-top-20);
+    { const t=ANIM_NOW(); ctx.strokeStyle='rgba(255,255,255,.75)'; ctx.lineWidth=1.5; [[-52,0,3],[-38,.31,2],[44,.57,2.5],[56,.12,2],[-58,.83,2.5],[34,.7,1.8]].forEach(([dx,ph,br])=>{ const f=(t/14+ph)%1, y=H-40-f*(H-140); // tiny air bubbles creep up slowly through the thick syrup
+      ctx.beginPath(); ctx.arc(cx+dx+Math.sin(t*0.8+ph*9)*2,y,br,0,7); ctx.stroke(); }); }
     [0,0.2].forEach((m,i)=>{ ctx.strokeStyle='#c0392b'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx-90,Y(m)); ctx.lineTo(cx+90,Y(m)); ctx.stroke(); U.text(ctx,i?'STOP':'START',cx+96,Y(m)+5,{size:13,color:'#c0392b'}); });
     const r=Math.max(4,s.p.r*6), by=Y(Math.max(-0.05,Math.min(0.24,d.y)));
     const g=ctx.createRadialGradient(cx-r/3,by-r/3,1,cx,by,r); g.addColorStop(0,'#fff'); g.addColorStop(1,'#6b7a8f'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,by,r,0,7); ctx.fill();

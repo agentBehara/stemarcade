@@ -22,14 +22,14 @@ For real schools, where every teacher and student uses their own device, connect
 8. Upload the site again. The teacher dashboard now shows **Live mode**.
 
 ## 2. How a school starts
-1. **School admin** (principal / head of science / IT lead) opens *Teacher dashboard* → signs in with
+1. **School admin** (principal / head of science / IT lead) opens **stemarcade.org/school** → *Teacher dashboard* → signs in with
    Google → **Set up my school** → school name, own name, passphrase (10+ characters).
 2. The app shows a **School ID**, a **recovery key** and a **teacher invite code** — once. Print the
    recovery key and keep it in the school office. Nobody, including you, can reset it.
 3. The admin sends the invite code privately to each science teacher → they choose **Join my school**,
    paste it and pick their own passphrase.
 4. Each teacher creates classes → every class gets a **join code** like `K7QDPM-3XQ2-9WNA-H4PF` →
-   students tap **🏫 My class** on the home page and type it with a nickname.
+   students open **stemarcade.org/school**, tap **🏫 My class** and type it with a nickname.
 5. Teachers upload questionnaires (CSV) in **🧩 Question bank** → visible only to that school's teachers.
    Templates and samples are in the `samples/` folder.
 

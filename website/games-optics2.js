@@ -31,7 +31,7 @@ addGame({
     const src=[x0-160*Math.cos(a),ym+160*Math.sin(a)]; ctx.fillStyle='#ff4f6d'; ctx.beginPath(); ctx.arc(src[0],src[1],10,0,7); ctx.fill();
     const pts=[src,[x0,ym]]; let x=x0, y=ym, dy=-1; const leaks=[];
     while(x<x1){ const yt=dy<0?y0:y1, dx=Math.abs(yt-y)/Math.tan(r||1e-6); if(x+dx>x1){ pts.push([x1,y+dy*(x1-x)*Math.tan(r)]); break; } x+=dx; y=yt; pts.push([x,y]); if(!trapped) leaks.push([x,y,dy]); dy=-dy; if(pts.length>60) break; }
-    beam(ctx,pts,'#ff4f6d',3);
+    beam(ctx,pts,'#ff4f6d',3); pulses(ctx,pts,'#ffe0e6',170,100,3,pts.map((p,i)=>i?1/1.6:1)); // slower in the core (v = c/n)
     leaks.forEach(([lx,ly,d],i)=>{ const out=Math.asin(Math.min(1,1.6*Math.sin((90-inc)*D2R)/1.46)); ctx.globalAlpha=Math.max(0.15,0.7-i*0.1); beam(ctx,[[lx,ly],[lx+60*Math.cos(Math.PI/2-out),ly+d*60]],'#ff4f6d',2); ctx.globalAlpha=1; });
     ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(x0-120,ym); ctx.lineTo(x0,ym); ctx.stroke(); ctx.setLineDash([]);
     U.text(ctx,'α = '+s.p.a+'°',x0-70,ym-12,{size:14,color:'#fff'});
@@ -72,6 +72,11 @@ addGame({
     ctx.fillStyle='rgba(180,220,255,.22)'; ctx.strokeStyle='rgba(200,230,255,.8)'; ctx.lineWidth=2; ctx.beginPath(); P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
     this.COL.forEach(([nm,wl,n])=>{ const r=this.ray(s.p.i,n); if(!r) return; ctx.globalAlpha=0.75; beam(ctx,[m1,r.ex],wlRGB(wl),2); beam(ctx,[r.ex,[r.ex[0]+Math.cos(r.od)*700,r.ex[1]+Math.sin(r.od)*700]],wlRGB(wl),3); ctx.globalAlpha=1; });
     const [sx,sy]=d.sensor; ctx.fillStyle='#2f8f6b'; ctx.beginPath(); ctx.arc(sx,sy,16,0,7); ctx.fill(); U.text(ctx,'🌱',sx-9,sy+6,{size:16}); U.text(ctx,'needs '+this.COL[d.k][0],sx,sy+34,{align:'center',size:14,color:wlRGB(this.COL[d.k][1])});
+    pulses(ctx,[src,m1],'#fff',150,120,3.5); const per=120/150, tIn=300/150;
+    this.COL.forEach(([nm,wl,n])=>{ const r=this.ray(s.p.i,n); if(!r) return; const far=[r.ex[0]+Math.cos(r.od)*700,r.ex[1]+Math.sin(r.od)*700], dIn=Math.hypot(r.ex[0]-m1[0],r.ex[1]-m1[1]);
+      const t=ANIM_NOW(); ctx.fillStyle=wlRGB(wl); for(let k=0;k<12;k++){ const tau=(t%per)+k*per-tIn; if(tau<0) continue; const tg=dIn/(150/n); let x,y; // inside the glass light travels at c/n
+        if(tau<tg){ const f=tau/tg; x=m1[0]+(r.ex[0]-m1[0])*f; y=m1[1]+(r.ex[1]-m1[1])*f; } else { const L=(tau-tg)*150; if(L>700) continue; x=r.ex[0]+Math.cos(r.od)*L; y=r.ex[1]+Math.sin(r.od)*L; }
+        ctx.beginPath(); ctx.arc(x,y,2.8,0,7); ctx.fill(); } });
     U.text(ctx,'i = '+s.p.i+'°',m1[0]-90,m1[1]-14,{size:14,color:'#fff'});
   }
 });

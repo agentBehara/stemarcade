@@ -35,6 +35,10 @@ service cloud.firestore {
       match /bank/{q} {
         allow read, write: if teacherAt(s);
       }
+      // index of this school's classes (code, teacher, date) so teachers can list them without a cross-document query
+      match /classes/{c} {
+        allow read, write: if teacherAt(s);
+      }
     }
 
     // "which schools am I a teacher at?" (used to unlock your school on a new device)
@@ -45,7 +49,7 @@ service cloud.firestore {
     match /classes/{c} {
       // a student must read the class doc (encrypted name + key check) to join with the join code
       allow get: if signedIn();
-      allow list: if signedIn() && teacherAt(resource.data.school);
+      allow list: if false;   // teachers list classes through schools/{s}/classes instead
       allow create: if teacherAt(request.resource.data.school);
       allow update, delete: if teacherAt(resource.data.school);
 

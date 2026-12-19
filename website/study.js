@@ -37,7 +37,8 @@ window.Study = (() => {
     if(tab===0){ const n=Math.min(R.h,D.c.length);
       h+='<ol class="st-hints">'+D.c.slice(0,Math.max(1,n)).map((c,i)=>'<li><span class="st-hn">'+t('hintOf').replace('{a}',i+1).replace('{b}',D.c.length)+'</span>'+c+'</li>').join('')+'</ol>';
       h+=n<D.c.length?'<button class="st-btn" data-act="hint">💡 '+t('next')+'</button>':'<p class="st-done">'+t('allHints')+'</p>'; }
-    if(tab===1){ h+='<div class="st-forms">'+D.f.map(([f,m])=>'<div class="st-f"><div class="formula">'+f+'</div><div class="st-fm">'+m+'</div></div>').join('')+'</div>';
+    if(tab===1){ try{ const g=GAMES.find(x=>x.id===gid), E=g&&explainOf(g); if(E&&(E.text||E.pic)) h+='<div class="st-explain">'+(E.text?'<p>'+E.text+'</p>':'')+(E.pic?'<p class="idea-pic"><b>🧠 '+E.label+':</b> '+E.pic+'</p>':'')+'</div>'; }catch(e){}
+      h+='<div class="st-forms">'+D.f.map(([f,m])=>'<div class="st-f"><div class="formula">'+f+'</div><div class="st-fm">'+m+'</div></div>').join('')+'</div>';
       if(D.v&&D.v.length) h+='<table class="st-vars"><tr><th>'+t('sym')+'</th><th>'+t('mean')+'</th><th>'+t('unit')+'</th></tr>'+D.v.map(([a,b,c])=>'<tr><td><b>'+a+'</b></td><td>'+b+'</td><td>'+c+'</td></tr>').join('')+'</table>';
       if(D.ex) h+='<div class="st-ex"><div class="st-exh">🧮 '+t('worked')+'</div>'+D.ex+'</div>'; }
     if(tab===2){ const RW=Score.QUIZ_REWARD, PN=Score.QUIZ_PEN;

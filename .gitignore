@@ -32,3 +32,8 @@ tests/out/
 __pycache__/
 *.zip
 .DS_Store
+
+# Restored layout (Dec 2026): secrets and voice files stay out of git
+website/classroom-config.js
+website/.firebaserc
+website/audio/

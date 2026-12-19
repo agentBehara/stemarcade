@@ -4,6 +4,7 @@ function galvo(ctx,x,y,defl,label='G'){ ctx.fillStyle='#fff'; ctx.beginPath(); c
   const a=-Math.PI/2+U.clamp(defl,-1,1)*0.75; ctx.strokeStyle=Math.abs(defl)<0.02?'#2f8f6b':'#e8573f'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,y+8); ctx.lineTo(x+Math.cos(a)*28,y+8+Math.sin(a)*28); ctx.stroke(); U.text(ctx,label,x,y+26,{align:'center',size:12}); }
 function dotCross(ctx,x,y,out,r=12,col='#ffd166'){ ctx.strokeStyle=col; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.stroke(); if(out){ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,r*0.3,0,7); ctx.fill(); } else { ctx.beginPath(); ctx.moveTo(x-r*.6,y-r*.6); ctx.lineTo(x+r*.6,y+r*.6); ctx.moveTo(x+r*.6,y-r*.6); ctx.lineTo(x-r*.6,y+r*.6); ctx.stroke(); } }
 
+const TAU_J=Math.PI*2;
 /* Joule's law of heating — Kettle Design */
 addGame({
   id:'joule', cat:'elec', icon:'🫖', title:'Kettle Designer', law:"Joule's Law of Heating",
@@ -26,8 +27,10 @@ addGame({
     const d=s.data; U.lab(ctx); const kx=380, ky=300;
     ctx.fillStyle='#d0d6de'; U.rr(ctx,kx-120,ky-150,240,230,30); ctx.fill(); ctx.strokeStyle='#8a94a6'; ctx.lineWidth=4; ctx.stroke();
     const wf=(d.T-20)/80; ctx.fillStyle='rgba('+(80+150*wf|0)+',150,'+(230-170*wf|0)+',.7)'; U.rr(ctx,kx-105,ky-110,210,175,20); ctx.fill();
+    { const tA=ANIM_NOW(), Tk=d.T+273, w=2.2*Math.sqrt(Tk/293), A=1.5+4*(d.T-20)/80; ctx.fillStyle='rgba(255,255,255,.55)'; for(let i=0;i<24;i++){ const r1=(Math.sin(i*127.1)*43758.5453)%1, r2=(Math.sin(i*311.7)*24634.6345)%1, x=kx-90+Math.abs(r1)*180+A*Math.sin(tA*w*(1+0.3*Math.abs(r2))+i), y=ky-95+Math.abs(r2)*120+A*Math.cos(tA*w*(1.2+0.3*Math.abs(r1))+i*2); ctx.beginPath(); ctx.arc(x,y,3,0,7); ctx.fill(); } } /* water molecules: jiggle grows with temperature */
     ctx.strokeStyle='#d0d6de'; ctx.lineWidth=14; ctx.beginPath(); ctx.arc(kx+140,ky-40,50,-1.3,1.3); ctx.stroke();
     const glow=d.run?Math.min(1,(230*230/s.p.R)/2500):0; ctx.strokeStyle=d.run?'rgb(255,'+(140-90*glow|0)+',40)':'#8a6a4a'; ctx.lineWidth=5; ctx.beginPath(); for(let i=0;i<=40;i++){ const x=kx-90+i*4.5, y=ky+40+Math.sin(i*0.9)*10; i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke();
+    if(d.run){ const tA=ANIM_NOW(), sw=Math.min(18,2*230/s.p.R)*Math.sin(tA*TAU_J/1.5); ctx.fillStyle='#3a8bd8'; for(let k=0;k<10;k++){ const x=kx-72+k*16+sw, i=(x-(kx-90))/4.5; ctx.beginPath(); ctx.arc(x,ky+40+Math.sin(i*0.9)*10,3,0,7); ctx.fill(); } } /* AC mains: electrons swing back and forth (slowed down), further for a bigger current */
     if(d.T>85){ for(let i=0;i<10;i++){ ctx.fillStyle='rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(kx-90+((i*37+s.t*80)%180),ky+30-((s.t*90+i*20)%140),4,0,7); ctx.fill(); } }
     if(d.T>=99){ ctx.strokeStyle='rgba(255,255,255,.8)'; ctx.lineWidth=5; for(let i=0;i<3;i++){ ctx.beginPath(); for(let y=0;y<70;y+=5) ctx.lineTo(kx-30+i*30+Math.sin((y+s.t*90)*0.1)*8,ky-160-y); ctx.stroke(); } }
     if(d.blown){ ctx.fillStyle='#2b2340'; ctx.fillRect(0,0,W,H); U.text(ctx,'⚡ FUSE BLOWN — power cut',W/2,H/2,{align:'center',size:28,color:'#ffd166',font:'Baloo 2'}); return; }
@@ -63,6 +66,7 @@ addGame({
     const d=s.data, cx=480, cy=270; ctx.fillStyle='#141a33'; ctx.fillRect(0,0,W,H);
     const right=s.p.B===0; [[cx-260,right?'N':'S'],[cx+150,right?'S':'N']].forEach(([x,p])=>{ ctx.fillStyle=p==='N'?'#e8573f':'#3a6fd8'; U.rr(ctx,x,cy-110,110,220,14); ctx.fill(); U.text(ctx,p,x+55,cy+14,{align:'center',size:44,color:'#fff',font:'Baloo 2'}); });
     for(let k=-3;k<=3;k++){ const y=cy+k*30; U.arrow(ctx,right?cx-140:cx+140,y,right?cx+140:cx-140,y,'rgba(150,180,255,.45)',2); }
+    { const tA=ANIM_NOW(), sg=right?1:-1; ctx.fillStyle='rgba(190,210,255,.85)'; for(let k=-3;k<=3;k++){ const y=cy+k*30; for(let j=0;j<3;j++){ const u=(tA*0.22+j/3+(k+3)*0.09)%1, x=cx-sg*140+sg*270*u; if(Math.abs(x-cx)<34&&Math.abs(k)<=1) continue; ctx.beginPath(); ctx.moveTo(x+sg*6,y); ctx.lineTo(x-sg*4,y-5); ctx.lineTo(x-sg*4,y+5); ctx.closePath(); ctx.fill(); } } } /* field runs N → S */
     const off=d.anim>0?d.dir*Math.min(1,d.anim*1.5)*(d.stage===1?110:0):0, wy=d.stage===2&&d.anim>0?cy-Math.min(1,d.anim)*80:cy-off;
     ctx.fillStyle='#d4a017'; ctx.beginPath(); ctx.arc(cx,wy,24,0,7); ctx.fill(); dotCross(ctx,cx,wy,s.p.I===0,16,'#2b2340');
     if(d.stage===1 && d.anim>0) U.arrow(ctx,cx+60,cy,cx+60,cy-d.dir*90,d.dir>0?'#22f5c1':'#ff4f6d',5,'F');
@@ -91,6 +95,7 @@ addGame({
   draw(ctx,s){
     const d=s.data, cx=420, cy=260; ctx.fillStyle='#0d1230'; ctx.fillRect(0,0,W,H);
     const n=Math.abs(d.Q)*4, out=d.Q>0; for(let k=0;k<n;k++){ const a=k/n*2*Math.PI+0.1; const r1=60, r2=240; const x1=cx+Math.cos(a)*r1, y1=cy+Math.sin(a)*r1, x2=cx+Math.cos(a)*r2, y2=cy+Math.sin(a)*r2; out?U.arrow(ctx,x1,y1,x2,y2,'rgba(255,209,102,.6)',2):U.arrow(ctx,x2,y2,x1,y1,'rgba(127,224,255,.6)',2); }
+    { const tA=ANIM_NOW(); ctx.fillStyle=out?'rgba(255,209,102,.9)':'rgba(127,224,255,.9)'; for(let k=0;k<n;k++){ const a=k/n*2*Math.PI+0.1; for(let j=0;j<2;j++){ let u=(tA*0.15+j/2+k*0.137)%1; if(!out) u=1-u; const r=60+u*170; ctx.beginPath(); ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3,0,7); ctx.fill(); } } } /* flux flows out through every surface for + charge, in for − */
     const R=40+s.p.R*40; ctx.strokeStyle='#22f5c1'; ctx.setLineDash([8,6]); ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='rgba(34,245,193,.06)'; ctx.fill();
     ctx.fillStyle='#8b5a2b'; U.rr(ctx,cx-50,cy-40,100,80,10); ctx.fill(); ctx.strokeStyle='#5c3a1b'; ctx.lineWidth=3; ctx.stroke();
     if(d.open||s.done) d.c.forEach((q,i)=>{ const x=cx-30+i*30; ctx.fillStyle=q>0?'#e8573f':'#3a6fd8'; ctx.beginPath(); ctx.arc(x,cy,12,0,7); ctx.fill(); U.text(ctx,(q>0?'+':'')+q,x,cy+5,{align:'center',size:11,color:'#fff'}); });
@@ -176,8 +181,8 @@ addGame({
   draw(ctx,s){
     const cx=420, cy=260, B=s.data.on?this.B(s):0; ctx.fillStyle='#10162e'; ctx.fillRect(0,0,W,H);
     ctx.strokeStyle='#d98c3a'; for(let k=0;k<Math.min(14,2+s.p.N/15);k++){ ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(cx+k*2-12,cy,60,170,0,0,7); ctx.stroke(); }
-    if(B>0){ for(let k=-3;k<=3;k++){ const h=30+Math.abs(k)*40, a=Math.min(1,B); ctx.strokeStyle='rgba(61,245,255,'+(0.25+0.4*a)+')'; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(cx,cy+(k===0?0:0),180+Math.abs(k)*60,h,0,0,7); ctx.stroke(); } U.arrow(ctx,cx-120,cy,cx+140,cy,'#3df5ff',4,'B'); }
-    const ang=Math.atan2(B,0.05)-Math.PI/2+Math.PI/2; ctx.save(); ctx.translate(780,cy); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,70,0,7); ctx.fill(); ctx.rotate(-Math.atan(B/0.05)+Math.PI/2*0); ctx.fillStyle='#e8573f'; ctx.beginPath(); ctx.moveTo(0,-56); ctx.lineTo(8,0); ctx.lineTo(-8,0); ctx.fill(); ctx.fillStyle='#3a6fd8'; ctx.beginPath(); ctx.moveTo(0,56); ctx.lineTo(8,0); ctx.lineTo(-8,0); ctx.fill(); ctx.restore();
+    if(B>0){ for(let k=-3;k<=3;k++){ const h=30+Math.abs(k)*40, a=Math.min(1,B); ctx.strokeStyle='rgba(61,245,255,'+(0.25+0.4*a)+')'; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(cx,cy+(k===0?0:0),180+Math.abs(k)*60,h,0,0,7); ctx.stroke(); } U.arrow(ctx,cx-120,cy,cx+140,cy,'#3df5ff',4,'B'); { const tA=ANIM_NOW(); ctx.fillStyle='rgba(61,245,255,.9)'; [[-60,70],[0,110],[60,70]].forEach(([dy,hw],j)=>{ for(let k=0;k<4;k++){ const u=(tA*0.25+k/4+j*0.13)%1, x=cx-hw+u*2*hw; ctx.beginPath(); ctx.arc(x,cy+dy,3.2,0,7); ctx.fill(); } }); } } /* inside the coil B runs along the axis */
+    const ang=Math.atan2(B,0.05)-Math.PI/2+Math.PI/2; ctx.save(); ctx.translate(780,cy); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,70,0,7); ctx.fill(); ctx.rotate(Math.atan(B/0.05)+0.035*Math.sin(ANIM_NOW()*1.7)); /* north tip swings toward +B (to the right), with a gentle free-needle wobble */ ctx.fillStyle='#e8573f'; ctx.beginPath(); ctx.moveTo(0,-56); ctx.lineTo(8,0); ctx.lineTo(-8,0); ctx.fill(); ctx.fillStyle='#3a6fd8'; ctx.beginPath(); ctx.moveTo(0,56); ctx.lineTo(8,0); ctx.lineTo(-8,0); ctx.fill(); ctx.restore();
     U.text(ctx,'museum compass',780,cy+100,{align:'center',size:13,color:'#ccd'}); U.text(ctx,'R = 10 cm · N = '+s.p.N,cx,cy+200,{align:'center',size:14,color:'#ffd166'}); U.text(ctx,B.toFixed(3)+' mT',cx,60,{align:'center',size:26,color:'#3df5ff',font:'Baloo 2'});
   }
 });
@@ -205,8 +210,9 @@ addGame({
   draw(ctx,s){
     const d=s.data; ctx.fillStyle='#0f1430'; ctx.fillRect(0,0,W,H); const y0=200, y1=380, x0=120, x1=840;
     const nC=[8,14,22,32][s.p.n]; for(let k=0;k<nC;k++){ const x=x0+(x1-x0)*(k+0.5)/nC; dotCross(ctx,x,y0,true,8,'#d98c3a'); dotCross(ctx,x,y1,false,8,'#d98c3a'); }
-    if(d.on){ for(let k=0;k<4;k++){ const y=y0+30+k*40; U.arrow(ctx,x0+20,y,x1-20,y,'rgba(61,245,255,'+(0.3+0.5*Math.min(1,this.B(s)/0.05))+')',2); } }
-    ctx.strokeStyle='#ffd166'; ctx.setLineDash([6,5]); ctx.lineWidth=2; ctx.strokeRect(300,y0-90,240,150); ctx.setLineDash([]); U.text(ctx,'Ampèrian loop',420,y0-98,{align:'center',size:13,color:'#ffd166'});
+    if(d.on){ for(let k=0;k<4;k++){ const y=y0+30+k*40; U.arrow(ctx,x0+20,y,x1-20,y,'rgba(61,245,255,'+(0.3+0.5*Math.min(1,this.B(s)/0.05))+')',2); }
+      const tA=ANIM_NOW(); ctx.fillStyle='rgba(61,245,255,.85)'; for(let k=0;k<4;k++){ const y=y0+30+k*40; for(let j=0;j<5;j++){ const u=(tA*0.08+j/5+k*0.11)%1; ctx.beginPath(); ctx.arc(x0+20+u*(x1-x0-60),y,3,0,7); ctx.fill(); } } }
+    ctx.strokeStyle='#ffd166'; ctx.setLineDash([6,5]); ctx.lineDashOffset=(ANIM_NOW()*14)%11; ctx.lineWidth=2; ctx.strokeRect(300,y0-90,240,150); ctx.setLineDash([]); ctx.lineDashOffset=0; /* dashes march anticlockwise round the loop */ U.text(ctx,'Ampèrian loop',420,y0-98,{align:'center',size:13,color:'#ffd166'});
     const sy=y1-30-d.h*80; ctx.fillStyle='#e8eef5'; U.rr(ctx,560,sy-30,220,36,10); ctx.fill(); ctx.fillStyle='#3a6fd8'; ctx.fillRect(560,sy-6,220,6); U.text(ctx,'sled',670,sy-8,{align:'center',size:14});
     U.text(ctx,this.B(s).toFixed(4)+' T',480,470,{align:'center',size:24,color:'#3df5ff',font:'Baloo 2'});
   }

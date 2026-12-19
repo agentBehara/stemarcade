@@ -4,6 +4,10 @@ function segHit(o,d,a,b){ // ray o + t d vs segment a-b → t or null
   const ex=b[0]-a[0], ey=b[1]-a[1], den=d[0]*ey-d[1]*ex; if(Math.abs(den)<1e-9) return null;
   const t=((a[0]-o[0])*ey-(a[1]-o[1])*ex)/den, u=((a[0]-o[0])*d[1]-(a[1]-o[1])*d[0])/den;
   return (t>1e-6 && u>=0 && u<=1)?t:null; }
+// light pulses moving along a polyline at a steady speed (sp px/s, gap px apart); speeds[i] scales segment i (e.g. 1/n in glass)
+function pulses(ctx,pts,col,sp=160,gap=110,r=3.5,speeds){ const t=ANIM_NOW(); let tt=0; const seg=[]; for(let i=1;i<pts.length;i++){ const L=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]), v=sp*(speeds?speeds[i-1]:1); seg.push([tt,L/v,i]); tt+=L/v; }
+  const per=gap/sp; ctx.save(); ctx.fillStyle=col; for(let k=-1;k*per<tt+per;k++){ const tau=(t%per)+k*per; if(tau<0||tau>tt) continue; const sg=seg.find(q=>tau>=q[0]&&tau<=q[0]+q[1]); if(!sg) continue; const f=(tau-sg[0])/(sg[1]||1), a=pts[sg[2]-1], b=pts[sg[2]];
+    ctx.globalAlpha=0.9; ctx.beginPath(); ctx.arc(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,r,0,7); ctx.fill(); } ctx.restore(); }
 function distToSeg(p,a,b){ const vx=b[0]-a[0], vy=b[1]-a[1], l2=vx*vx+vy*vy, t=U.clamp(((p[0]-a[0])*vx+(p[1]-a[1])*vy)/l2,0,1); return Math.hypot(p[0]-a[0]-t*vx,p[1]-a[1]-t*vy); }
 
 /* 18. Law of reflection — Laser Heist */
@@ -59,7 +63,7 @@ addGame({
     const full=s.data.show>0, r=this.trace(s,full);
     // beam
     ctx.strokeStyle='rgba(255,40,40,.95)'; ctx.lineWidth=3; ctx.shadowColor='#ff3030'; ctx.shadowBlur=12;
-    ctx.beginPath(); r.path.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); ctx.shadowBlur=0;
+    ctx.beginPath(); r.path.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.stroke(); ctx.shadowBlur=0; pulses(ctx,r.path,'#ffd0d0',170,90,3);
     // mirrors
     r.mirrors.forEach((m,i)=>{ ctx.strokeStyle='#dfe8ff'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(m.a[0],m.a[1]); ctx.lineTo(m.b[0],m.b[1]); ctx.stroke();
       const c=G.m[i]; U.text(ctx,'M'+(i+1),c[0]+(i?-70:20),c[1]+(i?-10:40),{size:14,color:'#dfe8ff'}); });
@@ -181,7 +185,7 @@ addGame({
   draw(ctx,s){
     const d=s.data; U.lab(ctx);
     if(d.stage===1){
-      for(let i=0;i<400;i++){ const x=50+(i%20)*19, y=60+Math.floor(i/20)*19; ctx.fillStyle=d.atoms[i]?'#2f8f6b':'#d5cdbd'; ctx.beginPath(); ctx.arc(x,y,7,0,7); ctx.fill(); }
+      for(let i=0;i<400;i++){ const x=50+(i%20)*19, y=60+Math.floor(i/20)*19; const j=d.atoms[i]?1.2*Math.sin(ANIM_NOW()*5+i*2.39):0, k=d.atoms[i]?1.2*Math.cos(ANIM_NOW()*4.3+i*1.71):0; ctx.fillStyle=d.atoms[i]?'#2f8f6b':'#d5cdbd'; ctx.beginPath(); ctx.arc(x+j,y+k,7,0,7); ctx.fill(); }
       U.text(ctx,'🟢 carbon-14   ⚪ decayed to nitrogen-14',50,470,{size:13});
       const gx=470, gy=60, gw=450, gh=340, Th=2;
       ctx.fillStyle='#fff'; U.rr(ctx,gx-50,gy-30,gw+70,gh+80,12); ctx.fill();
@@ -195,6 +199,7 @@ addGame({
       // bone + bar
       ctx.fillStyle='#efe6d2'; ctx.beginPath(); ctx.ellipse(250,250,150,34,-.2,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(110,290,36,0,7); ctx.arc(130,240,34,0,7); ctx.arc(375,225,36,0,7); ctx.arc(390,270,32,0,7); ctx.fill();
       U.text(ctx,'Mammoth bone',250,340,{align:'center',size:18,font:'Baloo 2'});
+      { const t=ANIM_NOW(); [[150,262],[210,252],[270,246],[330,238],[120,288],[380,250]].forEach(([x,y],i)=>{ const f=((t/2.4)+i/6)%1, a=-2.6+i*0.95; ctx.globalAlpha=0.7*Math.sin(Math.PI*f); ctx.fillStyle='#e8573f'; ctx.beginPath(); ctx.arc(x+Math.cos(a)*(20+f*70),y+Math.sin(a)*(20+f*70)*0.8,2.5,0,7); ctx.fill(); }); ctx.globalAlpha=1; } // a few C-14 nuclei still decaying (beta particles)
       const bars=[100,50,25,12.5]; bars.forEach((p,i)=>{ const x=520+i*100, h=p*2.6; ctx.fillStyle=i===3?'#e8573f':'#cfc5b2'; ctx.fillRect(x,400-h,60,h); U.text(ctx,p+'%',x+30,392-h,{align:'center',size:14}); U.text(ctx,i===0?'alive':'?',x+30,424,{align:'center',size:13,color:'#6b6280'}); });
       U.text(ctx,'This bone →',870,140,{align:'right',size:13,color:'#e8573f'});
       const pct=100*Math.pow(.5,s.p.age/5730); ctx.strokeStyle='#2f8f6b'; ctx.lineWidth=3; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.moveTo(510,400-pct*2.6); ctx.lineTo(900,400-pct*2.6); ctx.stroke(); ctx.setLineDash([]);

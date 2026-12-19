@@ -62,7 +62,7 @@ as CSV (`samples/`), visible only to their school. "Open the demo school" builds
 See CLASSROOM-SETUP.md.
 
 ## Classroom (teacher dashboard)
-Open `#teacher` (or the "Teacher dashboard" link on the home page). Teachers create classes (6-letter
+Open `/school#teacher` (or the "Teacher dashboard" link on the school edition home page, `/school`; the public home page hides the class links). Teachers create classes (6-letter
 code), build questions from templates (random numbers per student, number, multiple choice, written),
 publish assignments mixing questions and games, and monitor every student's attempts, written thinking,
 hints, time and learning pattern. Runs in Demo mode (one device) until you follow CLASSROOM-SETUP.md.

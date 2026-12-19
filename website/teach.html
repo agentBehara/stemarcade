@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>STEM Arcade — Teacher Board</title>
+<meta name="description" content="Teacher Board: type a law or an example and an animated scene appears instantly, with the formula, talking points and practice problems with worked solutions.">
+<meta name="theme-color" content="#0d1330">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1030;--panel:#141b45;--panel2:#1b2457;--ink:#eef1ff;--muted:#a3abd6;--line:#2c3672;--accent:#ff5fa8;--accent2:#39d0ff;--good:#3ddc97;--gold:#ffc94d;--warn:#ff8a5c}
+body.light{--bg:#f6f3ea;--panel:#ffffff;--panel2:#f1ede2;--ink:#1e2240;--muted:#5d6385;--line:#e0d9c6;--accent:#d63a80;--accent2:#1287b8;--good:#1f9e68;--gold:#b7860b;--warn:#d0562a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,'Noto Sans','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',system-ui,sans-serif}
+h1,h2,h3,.btn,.tab,.law,.ex{font-family:'Baloo 2',Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif}
+.langsel{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:6px 8px;font:700 15px Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;cursor:pointer}
+a{color:var(--accent2)}
+.wrap{max-width:1640px;margin:0 auto;padding:14px 18px 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .back{color:var(--ink);font-weight:800;text-decoration:none}
+.top h1{margin:0;font-size:28px;letter-spacing:.2px}
+.top h1 span{background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .sp{flex:1}
+.btn{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:6px 12px;font-size:16px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--accent2)}
+.btn.on{background:var(--accent2);border-color:var(--accent2);color:#071028}
+.sub{color:var(--muted);margin:4px 0 12px}
+.ask{position:relative;display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:8px 10px}
+.ask:focus-within{border-color:var(--accent2)}
+.ask input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:700 19px Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;padding:6px;min-width:0}
+.ask input::placeholder{color:var(--muted);font-weight:600}
+.ask .go{background:linear-gradient(90deg,var(--accent2),var(--accent));border:0;color:#071028;border-radius:12px;padding:8px 18px;font:800 17px 'Baloo 2','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;cursor:pointer;white-space:nowrap}
+.sugg{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--panel);border:2px solid var(--line);border-radius:14px;z-index:20;overflow:hidden;display:none}
+.sugg.show{display:block}
+.sugg button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:9px 14px;font:600 16px Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;cursor:pointer}
+.sugg button:hover,.sugg button.hi{background:var(--panel2)}
+.sugg small{color:var(--muted);margin-left:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{border:1.5px dashed var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 12px;font:600 14px Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--accent2)}
+.understood{min-height:26px;margin:8px 2px;font-size:15px;color:var(--muted)}
+.understood b{color:var(--ink)}
+.understood .tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:1px 8px;margin:2px 4px 2px 0;color:var(--ink);font-weight:700}
+.understood .ms{color:var(--good);font-weight:800;margin-left:6px}
+.understood .note{color:var(--warn)}
+.tabs{display:flex;gap:8px;margin:10px 0 8px;flex-wrap:wrap}
+.tab{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:7px 16px;font-size:17px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab small{opacity:.7;font-weight:600;margin-left:4px}
+.laws{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.law{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:6px 14px;font-size:16px;font-weight:700;cursor:pointer}
+.law.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.board{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,440px);gap:14px;align-items:start}
+.stagecard{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px}
+.exs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.exs .lbl{color:var(--muted);font-size:14px;font-weight:700;margin-right:2px}
+.ex{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700;cursor:pointer}
+.ex.on{background:var(--accent);border-color:var(--accent);color:#fff}
+canvas{width:100%;display:block;border-radius:12px;background:#0f1638}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.ctrl .sp{flex:1}
+.params{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 16px;margin-top:12px}
+.param label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:700}
+.param label b{color:var(--ink)}
+.param input[type=range]{width:100%;accent-color:var(--accent2)}
+.param select{width:100%;background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:5px 8px;font:700 15px Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:18px}
+.formula{font:700 26px 'Baloo 2',serif;text-align:center;padding:6px;border-radius:12px;background:var(--panel2);margin:4px 0 8px;letter-spacing:.5px}
+.formula small{display:block;font:600 14px Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;color:var(--muted);letter-spacing:0}
+.vals{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:16px}
+.vals span:nth-child(odd){color:var(--muted)}
+.vals span:nth-child(even){font-weight:800;text-align:right}
+.talk{margin:0;padding-left:20px}
+.talk li{margin:4px 0}
+.idea{color:var(--muted);font-size:15px;margin:0}
+.concept{margin:0 0 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px 20px}
+.concept h3{margin:0}.concept .formula{margin:4px 0}
+@media (min-width:900px){.concept{grid-template-columns:minmax(240px,40%) minmax(0,1fr);align-items:center}
+.concept h3{grid-column:1/-1}.concept .formula{grid-column:1;grid-row:2/span 2;align-self:center;padding:8px 14px}
+.concept .idea{grid-column:2;grid-row:2}.concept .taught{grid-column:2;grid-row:3;margin-top:2px}}
+
+.probs{margin-top:14px}
+.probs .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.probs .head h2{margin:0;font-size:22px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-top:10px}
+.prob{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.prob .q{font-weight:700}
+.prob .from{font-size:13px;color:var(--accent2);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.prob ol{margin:8px 0 0;padding-left:22px}
+.prob .ans{margin-top:6px;font-weight:800;color:var(--good)}
+.prob .sol{display:none}
+.prob.open .sol{display:block}
+.notyet{background:var(--panel);border:2px dashed var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+.foot{color:var(--muted);font-size:13px;margin-top:20px}
+.board-full{background:var(--bg);padding:12px;overflow:auto}
+/* Explain it sits inside the scene frame (desktop); 2 columns when the frame is wide */
+.explain{margin-top:14px;border-top:2px solid var(--line);padding-top:10px}
+.explain h3{margin:0 0 6px}
+@media (min-width:1180px){.explain .talk{columns:2;column-gap:30px}.explain .talk li{break-inside:avoid}}
+/* industry card in the right column: one box open at a time */
+.ind{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:10px 12px}
+.ind h2{margin:2px 0 8px;font-size:18px}
+.ind details{border-top:1px solid var(--line);padding:2px 0}
+.ind summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;font-weight:700}
+.ind summary::-webkit-details-marker{display:none}
+.ind summary::before{content:'▸';width:12px;transition:transform .15s}
+.ind details[open] summary::before{transform:rotate(90deg)}
+.ind summary .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ind details>div{padding:0 2px 10px 20px;line-height:1.5}
+.ind details>div p{margin:0 0 6px}.ind details>div ul{margin:0;padding-left:18px}
+.ind .chk{font-size:13px;opacity:.75}
+/* mobile: tabs under the formula, one panel at a time */
+.mtabs{display:none}
+/* exam-style practice for each country */
+.bank{margin-top:16px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.bank .bh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bank .bh h3{margin:0 8px 0 0;font-size:18px}.bank .bh .st{margin-left:auto;font-weight:700;opacity:.85}
+.bank .bh button{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.bank .bh button[aria-pressed=true]{background:var(--accent);border-color:transparent;color:#fff}
+.bank .bq{font-size:19px;line-height:1.45;margin:12px 0 8px}.bank .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bank input{font:inherit;font-size:19px;min-height:44px;width:11em;max-width:100%;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)}
+.bank .u{font-weight:700}.bank .fb{margin:8px 0;font-weight:700}.bank .fb.ok{color:#2e9d57}.bank .fb.no{color:#d0563b}
+.bank .hint,.bank .sol{margin:8px 0;padding:8px 12px;border-radius:12px;background:var(--panel2);white-space:pre-wrap;line-height:1.5}
+.bank .opts{display:grid;gap:6px}.bank .opts button{text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer}
+.bank .opts button.ok{border-color:#2e9d57}.bank .opts button.no{border-color:#d0563b}.bank h4{margin:16px 0 6px}.bank .note{font-size:13px;opacity:.75}
+.exam{margin-top:16px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.exam .eh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.exam .eh h3{margin:0 8px 0 0;font-size:18px}
+.exam .eh button{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.exam .eh button[aria-pressed=true]{background:var(--accent);border-color:transparent;color:#fff}
+.exam .eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;margin-top:10px}
+.exam .q{background:var(--panel2);border-radius:14px;padding:12px}
+.exam .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--accent2);margin-bottom:4px}
+.exam .q p{margin:0 0 8px;line-height:1.5}
+.exam .opts{display:grid;gap:6px}.exam .opts button{text-align:start;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.exam .opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--panel))}.exam .opts button.no{border-color:var(--warn)}
+.exam .fb{margin-top:8px;font-size:14px;line-height:1.5}.exam .ms{white-space:pre-line;font-size:14px;line-height:1.5;margin-top:8px}
+.exam .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+/* learning path: previous / next topic in the country's syllabus order */
+.pathnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 12px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:8px 10px}
+.pathnav .where{text-align:center;font-size:14px;color:var(--muted);line-height:1.35}.pathnav .where b{color:var(--ink)}
+.pathnav button{min-height:44px;max-width:30vw;padding:4px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:start;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.pathnav button small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.pathnav button:disabled{opacity:.35;cursor:default}.pathnav .nx{text-align:end}
+@media (max-width:600px){.pathnav{grid-template-columns:1fr 1fr}.pathnav .where{grid-column:1/-1;grid-row:1}.pathnav button{max-width:none}}
+/* related arcade games */
+.games ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.games a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);text-decoration:none;font-weight:700}
+.games a:hover{border-color:var(--accent)}.games .gi{font-size:22px}
+.taught{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.45}.taught b{color:var(--ink)}.taught:empty{display:none}
+@media (max-width:899px){
+  .board{grid-template-columns:minmax(0,1fr)}
+  .mtabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+  .mtabs button{min-height:44px;padding:4px 3px;font-size:13px!important;line-height:1.15;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700}
+  .mtabs button[aria-selected=true]{background:var(--accent);border-color:transparent;color:#fff}
+  .side .pane:not(.on),.side .explain:not(.on),.side .probs:not(.on){display:none!important}
+  .side .explain,.side .probs{margin-top:0;border:2px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--panel)}
+  .side .plist{grid-template-columns:1fr}
+}
+@media (max-width:600px){.chip:nth-child(n+5){display:none}.top h1{font-size:24px}}
+.shell{display:flex;align-items:flex-start}
+.shell>.wrap{flex:1;min-width:0}
+.tside{display:none;position:sticky;top:0;height:100vh;width:300px;flex:0 0 300px;overflow-y:auto;background:var(--panel);border-right:2px solid var(--line);padding:14px 12px 30px}
+.shell.open .tside{display:block}
+.tside .sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tside .sh b{flex:1;font:800 20px 'Baloo 2','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif}
+.tside .sh b small{color:var(--muted);font:600 14px Nunito,sans-serif;margin-left:6px}
+.tside .x{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer}
+.tside select{width:100%;margin-bottom:10px;background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 8px;font:700 15px Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif}
+.tside .laws{flex-direction:column;flex-wrap:nowrap;gap:6px}
+.tside .law{text-align:left;width:100%;font-size:15px;padding:7px 10px}
+.tside .law small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:2px}
+.tside .none{color:var(--muted);padding:8px 2px}
+.tside [hidden]{display:none!important}
+.vtog{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.vtog button{flex:1;border:0;background:transparent;color:var(--muted);padding:6px 8px;font:800 15px 'Baloo 2',Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;cursor:pointer}
+.vtog button+button{border-left:2px solid var(--line)}
+.vtog button.on{background:var(--accent2);color:#071028}
+.vtog button:focus-visible,.chh:focus-visible,.tlink:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.chaps .chcls{margin:12px 2px 6px;font:800 16px 'Baloo 2',Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;color:var(--ink)}
+.chaps .chcls:first-child{margin-top:2px}
+.chaps .chgrp{margin:8px 2px 4px;color:var(--accent2);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.chap{border:2px solid var(--line);border-radius:12px;margin-bottom:6px;background:var(--panel2)}
+.chap.open{border-color:var(--accent2)}
+.chh{display:flex;align-items:flex-start;gap:6px;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:7px 8px;cursor:pointer;font:700 15px/1.3 Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;border-radius:10px}
+.chh::after{content:'▸';color:var(--muted);flex:0 0 auto;margin-left:2px}
+.chap.open .chh::after{content:'▾'}
+.chh .chn{color:var(--muted);min-width:22px;flex:0 0 auto}
+.chh .cht{flex:1;min-width:0;overflow-wrap:anywhere}
+.chh .badge{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:1px 7px;border:1.5px solid currentColor;white-space:nowrap}
+.badge.full{color:var(--good)}.badge.half{color:var(--gold)}.badge.low{color:var(--warn)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chb{padding:2px 8px 8px}
+.chb .chlbl{color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;margin:6px 0 4px}
+.chb .laws{margin-bottom:4px}
+.chb .law{background:var(--panel)}
+.cps{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.4}
+.cps li{padding:5px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.cps .st{display:inline-block;font-weight:800;font-size:12.5px;margin-right:6px;white-space:nowrap}
+.cps .s-c .st{color:var(--good)}.cps .s-p .st{color:var(--gold)}.cps .s-m .st{color:var(--muted)}
+.cps .tl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;color:var(--muted);font-size:13px;margin-top:3px}
+.tlink{border:0;background:transparent;color:var(--accent2);padding:0;font:700 13px Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;text-decoration:underline;cursor:pointer;text-align:left}
+.chips .lbl{color:var(--muted);font-size:14px;font-weight:700;align-self:center}
+.chips .clr{border:0;background:transparent;color:var(--muted);text-decoration:underline;cursor:pointer;font:600 13px Nunito,sans-serif}
+.chips:empty{display:none}
+@media (max-width:900px){.shell{display:block}.tside{position:static;width:auto;height:auto;max-height:55vh;border-right:0;border-bottom:2px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+<aside class="tside" id="side" aria-label="Topics">
+  <div class="sh"><b id="sideTitle"></b><button class="x" id="sideClose" title="Close" data-t-title="ui.close">✕</button></div>
+  <div class="vtog" role="group" aria-label="Show topics as a list or by NCERT chapter" data-t-aria="ui.viewAria"><button id="vTopics" aria-pressed="true" data-t="ui.vTopics">Topics</button><button id="vChaps" aria-pressed="false">Chapters</button></div>
+  <select id="gradeSel" aria-label="Grade" data-t-aria="ui.gradeAria"></select>
+  <div class="laws" id="laws"></div>
+  <div class="chaps" id="chaps" hidden></div>
+</aside>
+<div class="wrap" id="app">
+  <div class="top">
+    <a class="back" href="./">← STEM Arcade</a>
+    <h1>🧑‍🏫 <span data-t="ui.h1">Teacher Board</span></h1>
+    <div class="sp"></div>
+    <select class="langsel" id="curSel" aria-label="Curriculum" data-t-aria="ui.curAria" data-t-title="ui.curAria" title="Curriculum"></select>
+    <select class="langsel" id="langSel" aria-label="Language" data-t-aria="ui.lang" data-t-title="ui.lang" title="Language"></select>
+    <button class="btn" id="themeBtn" title="Switch between a dark and a light board" data-t-title="ui.themeTip">☀️ Light board</button>
+    <button class="btn" id="fullBtn" title="Show the board full screen for a projector" data-t-title="ui.fullTip" data-t="ui.full">⛶ Full screen</button>
+  </div>
+  <p class="sub" data-t="ui.sub">Type a law or a real-world example. The scene loads instantly with the formula, talking points and practice problems.</p>
+  <div class="ask">
+    <span aria-hidden="true">🔎</span>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Describe a law or an example" data-t-aria="ui.askAria" placeholder="Try: a 60 kg skater pushed with 120 N on ice">
+    <button class="go" id="goBtn" data-t="ui.go">Show it</button>
+    <div class="sugg" id="sugg" role="listbox"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="understood" id="und" aria-live="polite"></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="pathnav" id="pathNav" hidden></div>
+  <div class="card concept" id="conceptCard"><h3 id="lawName" data-t="ui.law">Law</h3><div class="formula" id="formula"></div><p class="idea" id="idea"></p><p class="taught" id="taught"></p></div>
+  <div class="board" id="board">
+    <div class="stagecard">
+      <div class="exs" id="exs"></div>
+      <canvas id="cv" width="960" height="540" aria-label="Animated scene" data-t-aria="ui.canvas"></canvas>
+      <div class="ctrl">
+        <button class="btn" id="playBtn">⏸ Pause</button>
+        <button class="btn" id="slowBtn" data-t="ui.slow">🐢 Slow motion</button>
+        <button class="btn" id="replayBtn" data-t="ui.replay">↺ Replay</button>
+        <div class="sp"></div>
+        <button class="btn" id="resetBtn" title="Back to this example's own numbers" data-t-title="ui.resetTip" data-t="ui.reset">Reset numbers</button>
+      </div>
+      <div class="params" id="params"></div>
+      <div class="explain pane" id="explainPane" data-pane="explain"><h3 data-t="ui.explain">Explain it</h3><ol class="talk" id="talk"></ol></div>
+    </div>
+    <div class="side" id="sideCol">
+      <div class="mtabs" id="mtabs" role="tablist"></div>
+      <div class="card pane" data-pane="vals"><h3 data-t="ui.now">On the board now</h3><div class="vals" id="vals"></div></div>
+      <div class="ind pane" id="ind" data-pane="ind" hidden></div>
+      <div class="card pane games" id="gamesCard" data-pane="games" hidden></div>
+    </div>
+  </div>
+  <div class="probs pane" id="probsPane" data-pane="probs">
+    <div class="head"><h2 data-t="ui.practice">Practice problems</h2><button class="btn" id="newProbs" data-t="ui.newNums">🎲 New numbers</button><button class="btn" id="showAll" data-t="ui.showAll">Show all solutions</button></div>
+    <div class="plist" id="plist"></div>
+    <div class="bank" id="bank" hidden></div>
+    <div class="exam" id="exam" hidden></div>
+  </div>
+  <p class="foot"><b data-t="ui.free">STEM Arcade is free. We never ask for payments, card or bank details, passwords or one-time codes.</b> <a href="/safety" data-t="ui.safety">Free app & scam safety</a></p>
+  <p class="foot" data-t="ui.foot">Teacher Board prototype · 7 topics · English. Everything runs in this browser: nothing you type is sent anywhere.</p>
+</div>
+</div>
+<script src="law-index.js"></script>
+<script src="teach-i18n.js"></script>
+<script src="teach/index.js"></script>
+<script src="teach/grades.js"></script>
+<script src="teach/curric.js"></script>
+<script src="teach.js"></script>
+</body>
+</html>

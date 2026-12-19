@@ -52,6 +52,7 @@ addGame({
     U.text(ctx,'+5 μC',bx+24,base+6,{size:13});
     // field lines faint
     ctx.strokeStyle='rgba(232,87,63,.15)'; ctx.lineWidth=1; for(let i=0;i<10;i++){ const a=Math.PI+i*Math.PI/9; ctx.beginPath(); ctx.moveTo(bx,base); ctx.lineTo(bx+Math.cos(a)*400,base+Math.sin(a)*400); ctx.stroke(); }
+    { const tA=ANIM_NOW(); ctx.fillStyle='rgba(232,87,63,.45)'; for(let i=0;i<10;i++){ const a=Math.PI+i*Math.PI/9; for(let k=0;k<3;k++){ const u=((tA*0.12+k/3+i*0.07)%1), r=24+u*370; ctx.beginPath(); ctx.arc(bx+Math.cos(a)*r,base+Math.sin(a)*r,2.6,0,7); ctx.fill(); } } } /* field points away from the + charge: markers drift outward along each line */
     // bead
     const y=py(d.h);
     if(!d.run){ ctx.strokeStyle='#999'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(bx,0); ctx.lineTo(bx,y-10); ctx.stroke(); U.text(ctx,'✋ holding',bx+16,y-20,{size:12,color:'#6b6280'}); }
