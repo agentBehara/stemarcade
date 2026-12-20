@@ -73,5 +73,8 @@ measurement:[6,11],fbd:[11,11],rolling:[11,11],huygens:[12,12],
   // G8 lower-years new topics (computing and physics)
   cpu:[8,10],static:[7,10],sensors:[8,10],nucradiation:[8,10],
   // G8 lower-years new topics (biology and chemistry)
-  drugs:[9,10],antibodies:[9,10],labsafety:[6,8],greenchem:[9,10],chemcell:[7,10]
+  drugs:[9,10],antibodies:[9,10],labsafety:[6,8],greenchem:[9,10],chemcell:[7,10],
+  // Earth & Space (Dec 2026, English only)
+  earthquakes:[6,12],volcanoes:[6,12],minerals:[6,10],geotime:[7,12],soil:[6,12],oceans:[6,12],fronts:[6,12],groundwater:[7,12],ozone:[7,12],topomaps:[6,10],
+  energyres:[6,12],waterpollution:[7,12],landuse:[6,12],seasons:[6,12]
 };

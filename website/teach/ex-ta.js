@@ -440,5 +440,19 @@ TB.exNames("ta",{
 "personalfinance":["🚲 மிதிவண்டிக்குக் கைச்செலவுப் பணம் சேமித்தல்","☕ சிற்றுண்டியகத்தில் முதல் சம்பளச் சீட்டு","📱 கைபேசி ஒப்பந்தம் அல்லது சிம் மட்டும்","🧃 சிறந்த வாங்குதல்: பழச்சாறு அட்டைப்பெட்டிகள்","🏦 சேமிப்பு இலக்கு: தனிவட்டி அல்லது கூட்டுவட்டி"],
 "bearings":["🚢 துறைமுகத்திலிருந்து புறப்படும் கப்பல்","🛟 திரும்பும் உயிர்காக்கும் படகு","🥾 திசையறி ஓட்டப் பாதை","🗼 கலங்கரை விளக்கத்தின் எல்லை","🔌 கடலடிக் கம்பி வடத்திலிருந்து விலகி","📡 இரு கிராமங்களுக்கு இடையே கைபேசிக் கோபுரம்","⚓ துறைமுகத்தின் இரு சுவர்களுக்கு இடையே படகு"],
 "planning":["🚌 பள்ளிச் சுற்றுலாப் பேருந்துக் கால அட்டவணை","✈️ இந்தியாவிலிருந்து பிரிட்டனுக்கு விமானம்","📞 கால மண்டலங்களைக் கடந்து குடும்ப காணொலி அழைப்பு","🎭 பள்ளி நாடகத் திட்டமிடல்","🚚 சாமான் வண்டியில் அடுக்குதல்","🚢 கப்பல் கொள்கலனில் பழப்பெட்டிகள்"],
-"algfrac":["🌱 இரு தோட்ட மனைகளின் விகிதம்","🚲 மிதிவண்டியில் சென்று திரும்புதல்","🍕 கட்டணத்தைப் பகிர்தல்","⚙️ பல்சக்கர விகிதங்கள்","📝 தேர்வுக் கேள்வி: வகுத்தல்","🚤 நீரோட்டத்துடன் படகு","🏃 ஒரு மணி நேரத்தில் ஓட்டமும் மிதிவண்டியும்"]
+"algfrac":["🌱 இரு தோட்ட மனைகளின் விகிதம்","🚲 மிதிவண்டியில் சென்று திரும்புதல்","🍕 கட்டணத்தைப் பகிர்தல்","⚙️ பல்சக்கர விகிதங்கள்","📝 தேர்வுக் கேள்வி: வகுத்தல்","🚤 நீரோட்டத்துடன் படகு","🏃 ஒரு மணி நேரத்தில் ஓட்டமும் மிதிவண்டியும்"],
+"earthquakes":["〰️ P, S & surface waves at a school seismometer","🗺️ Locating the epicentre (3 stations)","🏘️ Magnitude & energy in a town","🏫 Early warning: seconds that save lives"],
+"volcanoes":["🍯 Magma: sticky or runny? (kitchen test)","🌋 Volcano shapes & eruption types","✈️ Explosivity, ash columns & flights","🏡 Hazard map & staying safe near a village"],
+"minerals":["🧪 Mohs scratch test in the school lab","🪙 Real gold or fool's gold? (density test)","🥾 Field trip: streak & luster","🏠 Minerals we use every day"],
+"geotime":["🏜️ Canyon layers: relative dating","🔬 Parent & daughter atoms in a crystal","🏛️ Museum: choosing the right clock","🦕 The geologic time scale"],
+"soil":["🌱 Soil profile in the school garden","🫙 Kitchen jar test & texture triangle","⚽ Rain on the sports field: soak or run off?","🚜 Farm slope: erosion & conservation"],
+"oceans":["🐟 Coastal upwelling & fishing grounds","🌊 The global ocean conveyor","🧪 Density lab: cold, salty water sinks","⚓ Spring & neap tides at a harbour"],
+"fronts":["🗺️ Air masses & where they form","⛈️ Cold front & thunderstorms","🌧️ Warm front & steady rain","📍 Reading a weather map"],
+"groundwater":["🚰 A village well & its cone of depression","⚠️ A fuel leak moving toward a well","⛲ Confined aquifer & artesian well","🧪 Porosity jar test"],
+"ozone":["☀️ UV index at the beach","⚗️ How ozone is made & broken","🧊 CFCs and chlorine's chain reaction","🐧 The ozone hole & recovery"],
+"topomaps":["🥾 Planning a hike up a hill","🏫 Map of the school neighbourhood","🏞️ Rivers, valleys & the rule of V's","🚌 A mountain road's gradient"],
+"energyres":["🏭 Coal-fired power station","⚛️ Nuclear power station","☀️ Solar farm","🌬️ Wind farm"],
+"waterpollution":["🏞️ Sewage into a river: the oxygen sag","🟢 Eutrophication: algal bloom in a lake","🏭 Wastewater treatment plant","🧪 BOD test in the school lab"],
+"landuse":["🌾 Soil erosion on a farm field","🪓 Deforestation on a hillside","🏙️ Urbanization & stormwater","⛰️ Terrace farming in the hills"],
+"seasons":["🔦 Sun angle & beam spreading","🕰️ Day length through the year","🌍 Tilt, not distance: Earth's orbit","☀️ Solar energy by latitude"]
 });

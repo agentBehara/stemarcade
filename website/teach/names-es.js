@@ -440,5 +440,19 @@ TB.names("es",{
 "personalfinance":["Finanzas personales: presupuestos, nóminas, mejores compras y ahorro"],
 "bearings":["Rumbos, navegación y lugares geométricos"],
 "planning":["Planificación: hora de 24 horas, horarios, husos horarios, tareas y empaquetado"],
-"algfrac":["Fracciones algebraicas: simplificar, sumar, multiplicar, dividir y resolver"]
+"algfrac":["Fracciones algebraicas: simplificar, sumar, multiplicar, dividir y resolver"],
+"earthquakes":[""],
+"volcanoes":[""],
+"minerals":[""],
+"geotime":[""],
+"soil":[""],
+"oceans":[""],
+"fronts":[""],
+"groundwater":[""],
+"ozone":[""],
+"topomaps":[""],
+"energyres":[""],
+"waterpollution":[""],
+"landuse":[""],
+"seasons":[""]
 });

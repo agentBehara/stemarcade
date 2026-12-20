@@ -440,5 +440,19 @@ TB.exNames("en",{
 "personalfinance":["🚲 Saving pocket money for a bike","☕ First payslip at a café","📱 Phone contract or SIM-only","🧃 Best buy: juice cartons","🏦 Savings goal: simple or compound"],
 "bearings":["🚢 Ship leaving port","🛟 Lifeboat coming back","🥾 Orienteering course","🗼 Lighthouse range","🔌 Keep clear of an undersea cable","📡 Phone mast between two villages","⚓ Boat between two harbour walls"],
 "planning":["🚌 School trip bus timetable","✈️ Flight from India to the UK","📞 Family video call across time zones","🎭 Planning the school show","🚚 Packing a moving van","🚢 Fruit crates in a shipping container"],
-"algfrac":["🌱 Ratio of two garden plots","🚲 Cycling there and back","🍕 Sharing a bill","⚙️ Gear ratios","📝 Exam question: divide","🚤 Boat going with the current","🏃 Run and cycle in one hour"]
+"algfrac":["🌱 Ratio of two garden plots","🚲 Cycling there and back","🍕 Sharing a bill","⚙️ Gear ratios","📝 Exam question: divide","🚤 Boat going with the current","🏃 Run and cycle in one hour"],
+"earthquakes":["〰️ P, S & surface waves at a school seismometer","🗺️ Locating the epicentre (3 stations)","🏘️ Magnitude & energy in a town","🏫 Early warning: seconds that save lives"],
+"volcanoes":["🍯 Magma: sticky or runny? (kitchen test)","🌋 Volcano shapes & eruption types","✈️ Explosivity, ash columns & flights","🏡 Hazard map & staying safe near a village"],
+"minerals":["🧪 Mohs scratch test in the school lab","🪙 Real gold or fool's gold? (density test)","🥾 Field trip: streak & luster","🏠 Minerals we use every day"],
+"geotime":["🏜️ Canyon layers: relative dating","🔬 Parent & daughter atoms in a crystal","🏛️ Museum: choosing the right clock","🦕 The geologic time scale"],
+"soil":["🌱 Soil profile in the school garden","🫙 Kitchen jar test & texture triangle","⚽ Rain on the sports field: soak or run off?","🚜 Farm slope: erosion & conservation"],
+"oceans":["🐟 Coastal upwelling & fishing grounds","🌊 The global ocean conveyor","🧪 Density lab: cold, salty water sinks","⚓ Spring & neap tides at a harbour"],
+"fronts":["🗺️ Air masses & where they form","⛈️ Cold front & thunderstorms","🌧️ Warm front & steady rain","📍 Reading a weather map"],
+"groundwater":["🚰 A village well & its cone of depression","⚠️ A fuel leak moving toward a well","⛲ Confined aquifer & artesian well","🧪 Porosity jar test"],
+"ozone":["☀️ UV index at the beach","⚗️ How ozone is made & broken","🧊 CFCs and chlorine's chain reaction","🐧 The ozone hole & recovery"],
+"topomaps":["🥾 Planning a hike up a hill","🏫 Map of the school neighbourhood","🏞️ Rivers, valleys & the rule of V's","🚌 A mountain road's gradient"],
+"energyres":["🏭 Coal-fired power station","⚛️ Nuclear power station","☀️ Solar farm","🌬️ Wind farm"],
+"waterpollution":["🏞️ Sewage into a river: the oxygen sag","🟢 Eutrophication: algal bloom in a lake","🏭 Wastewater treatment plant","🧪 BOD test in the school lab"],
+"landuse":["🌾 Soil erosion on a farm field","🪓 Deforestation on a hillside","🏙️ Urbanization & stormwater","⛰️ Terrace farming in the hills"],
+"seasons":["🔦 Sun angle & beam spreading","🕰️ Day length through the year","🌍 Tilt, not distance: Earth's orbit","☀️ Solar energy by latitude"]
 });
