@@ -17,7 +17,7 @@ for(const f of fs.readdirSync(D).filter(f=>/^t-[a-z0-9]+\.js$/.test(f))){
 const SO=['phy','chem','bio','math','earth'];
 topics.sort((a,b)=>(SO.indexOf(a.subj)-SO.indexOf(b.subj))||((a.ord||0)-(b.ord||0))||(a.id<b.id?-1:1));
 const ids=new Set(); topics.forEach(t=>{ if(ids.has(t.id)) err('duplicate id',t.id); ids.add(t.id);
-  if(!SO.includes(t.subj)) err(t.id,'unknown subject',t.subj);
+  if(!SO.includes(t.subj)) err(t.id,'unknown subject',t.subj); if(t.tab&&!SO.includes(t.tab)) err(t.id,'unknown tab',t.tab);
   // English is required; other languages may be missing (the board falls back to English). English-only topics: set enOnly:true.
   if(!t.i18n||!t.i18n.en||!t.i18n.en.name) err(t.id,'no English name'); if(!t.kw||!t.kw.en) err(t.id,'no English prompt words');
   (t.examples||[]).forEach(e=>{ if(!(t.i18n.en||{})['ex.'+e.id]) err(t.id,'no English ex.'+e.id); });
@@ -26,7 +26,7 @@ const J=x=>JSON.stringify(x);
 // index.js
 let idx=HEAD+'window.TEACH_INDEX={v:2,langs:'+J(LANGS)+',pools:'+J(POOLS)+',topics:[\n'+topics.map(t=>{ const o={i:t.id,s:t.subj,f:t._f,sh:t.i18n.en.short||t.short,n:t.i18n.en.name}; if(t.hint&&t.hint.length) o.u=t.hint;
   if(t.route&&t.route.length) o.b=t.route.map(r=>{ const b={s:r.s}; if(r.re) b.re=r.re; if(r.geno) b.geno=1; if(r.kw) b.w=1; return b; });
-  if(t.enOnly) o.en=1; o.x=(t.examples||[]).map(e=>e.id); return J(o); }).join(',\n')+'\n]};\n';
+  if(t.tab&&t.tab!==t.subj) o.t=t.tab; if(t.enOnly) o.en=1; o.x=(t.examples||[]).map(e=>e.id); return J(o); }).join(',\n')+'\n]};\n';
 const out={'index.js':idx};
 // names-<lang>.js
 for(const l of LANGS.slice(1)){ let s=HEAD+'// '+l+' (loaded with the page in this language): [topic name, short formula]; "" = same as English\nTB.names("'+l+'",{\n';

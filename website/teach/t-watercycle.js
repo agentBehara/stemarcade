@@ -10,7 +10,7 @@ const ID='watercycle', tx=TB.tr(ID);   // tx('key') → this topic's string in t
 // Glacier: ice melts about 7 mm a day for each °C above 0 (degree-day estimate). Grass on a clear night is about 3 °C colder than the air.
 const H=i=>{ const s=Math.sin(i*45.17+7.7)*43758.5453; return s-Math.floor(s); };
 TB.topic({
-id:ID, subj:'bio', ord:34,
+id:ID, subj:'bio', tab:'earth', ord:34,
 hint:[],
 route:[{kw:'wc',s:10}],   // water cycle / dew / puddle / glacier words: beat transpiration's humidity boost and latent heat's evaporation
 formula:'E ≈ (1 + 0.5u) × (e<sub>s</sub> − e)',

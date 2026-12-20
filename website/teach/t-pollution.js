@@ -13,7 +13,7 @@ const band=A=>A<=50?0:A<=100?1:A<=200?2:A<=300?3:A<=400?4:5;
 const inv=A=>{ A=clamp(A,0,500); const b=BP.find(b=>A<=b[3])||BP[5]; return b[0]+(b[1]-b[0])*(A-b[2])/(b[3]-b[2]); };
 const H=i=>{ const s=Math.sin(i*63.71+4.13)*43758.5453; return s-Math.floor(s); };
 TB.topic({
-id:ID, subj:'bio', ord:33,
+id:ID, subj:'bio', tab:'earth', ord:33,
 hint:[],
 route:[{re:'pm\\s*2\\.?5|\\baqi\\b|air quality|air pollution|\\bsmog|calidad del aire|contaminación del aire|μg|µg|ug/m|microgram|एक्यूआई|वायु गुणवत्ता|वायु प्रदूषण|ఏక్యూఐ|గాలి నాణ్యత|వాయు నాణ్యత|వాయు కాలుష్య|ஏக்யூஐ|காற்றின் தரம்|காற்று தர|காற்று மாசு|ಎಕ್ಯೂಐ|ಗಾಳಿಯ ಗುಣಮಟ್ಟ|ವಾಯು ಗುಣಮಟ್ಟ|ವಾಯು ಮಾಲಿನ್ಯ',s:8}],
 formula:'I = I<sub>lo</sub> + (I<sub>hi</sub> − I<sub>lo</sub>) × (C − C<sub>lo</sub>) ÷ (C<sub>hi</sub> − C<sub>lo</sub>)',

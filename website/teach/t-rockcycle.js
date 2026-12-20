@@ -11,7 +11,7 @@ const stage=d=>d<0.5?0:d<8?1:d<28?2:3;
 const ROCK={mag:'#e64a19',ign:'#78909c',sedi:'#e0c27a',sedr:'#c9a26b',met:'#8e7cc3'};
 function layers(c,x,y,w,h,n,cols){ for(let i=0;i<n;i++){ c.fillStyle=cols[i%cols.length]; c.fillRect(x,y+h*i/n,w,h/n+0.5); } }
 TB.topic({
-id:ID, subj:'bio', ord:48.4, short:'h = r × t',
+id:ID, subj:'bio', tab:'earth', ord:48.4, short:'h = r × t',
 hint:[],
 route:[{kw:'rk',s:12}],
 formula:'h = r × t,  T ≈ 15 °C + 25 °C/km × d',

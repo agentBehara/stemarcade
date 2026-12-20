@@ -9,7 +9,7 @@ const ID='plates', tx=TB.tr(ID);
 const TAU=Math.PI*2, VP=6, VS=3.5;
 function plateBlock(c,x,y,w,h,col){ c.fillStyle=col; c.fillRect(x,y,w,h); c.strokeStyle='rgba(0,0,0,0.25)'; c.strokeRect(x,y,w,h); }
 TB.topic({
-id:ID, subj:'bio', ord:48.5, short:'d = v × t',
+id:ID, subj:'bio', tab:'earth', ord:48.5, short:'d = v × t',
 hint:[],
 route:[{kw:'pt',s:12}],
 formula:'d = v × t,   distance ≈ 8.4 km × (S − P delay)',

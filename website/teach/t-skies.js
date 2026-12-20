@@ -30,7 +30,7 @@ function rays(c,x0,x1,y0,y1,t,n){ c.strokeStyle='rgba(255,213,79,0.55)'; c.lineW
   for(let i=0;i<n;i++){ const y=y0+(y1-y0)*(i+0.5)/n; c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y); c.stroke(); } c.setLineDash([]); c.lineDashOffset=0; }
 function panel(c,y,h){ c.fillStyle=THEME.panel; rr(c,636,y,316,h,12); c.fill(); }
 TB.topic({
-id:ID, subj:'phy', ord:18.1, short:'h = 90° − |φ − δ|',
+id:ID, subj:'phy', tab:'earth', ord:18.1, short:'h = 90° − |φ − δ|',
 hint:['angle'],
 route:[{kw:'sk',s:12}],
 formula:'h = 90° − |φ − δ|',

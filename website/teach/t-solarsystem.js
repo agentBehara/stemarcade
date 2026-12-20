@@ -14,7 +14,7 @@ function sunAt(c,x,y,R,t){ const g=c.createRadialGradient(x,y,R*0.2,x,y,R*1.6); 
 function ball(c,x,y,R,col){ c.fillStyle=col; c.beginPath(); c.arc(x,y,Math.max(R,1.5),0,TAU); c.fill(); }
 function star(c,x,y,R,col){ c.fillStyle=col||'#fff'; c.beginPath(); for(let i=0;i<8;i++){ const a=i*Math.PI/4, rr2=i%2?R*0.35:R; c.lineTo(x+rr2*Math.cos(a),y+rr2*Math.sin(a)); } c.closePath(); c.fill(); }
 TB.topic({
-id:ID, subj:'phy', ord:18.2, short:'t = d ÷ c',
+id:ID, subj:'phy', tab:'earth', ord:18.2, short:'t = d ÷ c',
 hint:[],
 route:[{kw:'ss',s:10}],
 formula:'light time = distance ÷ 300 000 km/s',

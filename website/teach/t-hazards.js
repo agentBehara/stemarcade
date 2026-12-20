@@ -9,7 +9,7 @@ const ID='hazards', tx=TB.tr(ID);
 const TAU=Math.PI*2, SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
 const sci=x=>{ if(!(x>0)) return '0'; const e=Math.floor(Math.log10(x)), m=x/Math.pow(10,e); if(e<4) return fmt(x,0); return fmt(m,1)+' × 10'+String(e).split('').map(d=>SUP[+d]).join(''); };
 TB.topic({
-id:ID, subj:'bio', ord:48.6, short:'E ∝ 10^(1.5 M)',
+id:ID, subj:'bio', tab:'earth', ord:48.6, short:'E ∝ 10^(1.5 M)',
 hint:[],
 route:[{kw:'hz',s:12}],
 formula:'E = 10^(1.5 M + 4.8) J,   t = d ÷ v',

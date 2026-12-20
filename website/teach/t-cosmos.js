@@ -8,7 +8,7 @@ const ID='cosmos', tx=TB.tr(ID);
 // a line of wavelength λ arrives at λ(1 + z). Age ≈ 1 ÷ H ≈ 13.9 billion years (measured age 13.8). CMB today 2.7 K.
 const TAU=Math.PI*2, C=299792, EV=[[0,'e.bang'],[0.00038,'e.cmb'],[0.2,'e.stars'],[1,'e.gal'],[9.2,'e.sun'],[13.8,'e.now']];
 TB.topic({
-id:ID, subj:'phy', ord:18.4, short:'v = H × d',
+id:ID, subj:'phy', tab:'earth', ord:18.4, short:'v = H × d',
 hint:['speed'],
 route:[{kw:'cs',s:12}],
 formula:'v = H × d,   λ′ = λ (1 + z),   z ≈ v ÷ c',

@@ -11,7 +11,7 @@ const ALT={bus:[{f:0.17,n:1},{f:0.17,n:4},{f:0}],home:[{am:0.75},{f:0.05},{f:1}]
 const CO2='rgba(120,120,130,';
 const bars=(r,id)=>[r.F,...(ALT[id]||ALT.bus).map(o=>r.a*(o.am||1)*(o.f!=null?o.f:r.f)*r.D/(o.n||r.n))];
 TB.topic({
-id:ID, subj:'bio', ord:41, short:'F = a × f × D ÷ n',
+id:ID, subj:'bio', tab:'earth', ord:41, short:'F = a × f × D ÷ n',
 hint:[],
 route:[{kw:'fp',s:12}],
 formula:'F = a × f × D ÷ n',

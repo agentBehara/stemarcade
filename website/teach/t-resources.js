@@ -9,7 +9,7 @@ const ID='resources', tx=TB.tr(ID);
 const TAU=Math.PI*2, CO2=[['coal',820],['gas',490],['hydro',24],['solar',45],['wind',11],['nuclear',12]];
 function sim(R,U,g){ let S=R; const pts=[S]; let dead=0; for(let y=1;y<=100;y++){ S=S+g/100*S*(1-S/R)-U; if(S<=R*0.01){ S=0; if(!dead) dead=y; } pts.push(S); } return {pts,dead}; }
 TB.topic({
-id:ID, subj:'bio', ord:48.7, short:'T = R ÷ U',
+id:ID, subj:'bio', tab:'earth', ord:48.7, short:'T = R ÷ U',
 hint:[],
 route:[{kw:'rs',s:12}],
 formula:'T = R ÷ U,   H ≤ g × R ÷ 4',

@@ -51,7 +51,7 @@ function drawNew(c,W,H,p,r,t,ex){
   label(c,'+'+fmt(r.dC,1)+' °C',bx,by-20,THEME.force,15); label(c,tx('c.eq'),786,500,THEME.muted,11);
 }
 TB.topic({
-id:ID, subj:'bio', ord:48, short:'U = 2I ÷ (2 − ε) = σT⁴',
+id:ID, subj:'bio', tab:'earth', ord:48, short:'U = 2I ÷ (2 − ε) = σT⁴',
 hint:[],
 route:[{kw:'gh',s:14}],
 formula:'σT⁴ = 2I ÷ (2 − ε)',

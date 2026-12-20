@@ -11,7 +11,7 @@ const imd=v=>{ let k=0; while(k<IMD.length&&v>=IMD[k]) k++; return k; }; // 0 = 
 const us=v=>v<63?tx('us.no'):v<119?tx('us.ts'):tx('us.h',{n:v<154?1:v<178?2:v<209?3:v<252?4:5});
 function cloud(c,x,y,s,col){ c.fillStyle=col||'rgba(255,255,255,0.92)'; c.beginPath(); c.arc(x,y,16*s,0,TAU); c.arc(x+18*s,y-8*s,20*s,0,TAU); c.arc(x+38*s,y,15*s,0,TAU); c.fill(); }
 TB.topic({
-id:ID, subj:'bio', ord:48.2, short:'p = F ÷ A · q = ½ρv²',
+id:ID, subj:'bio', tab:'earth', ord:48.2, short:'p = F ÷ A · q = ½ρv²',
 hint:['pressure','speed'],
 route:[{kw:'wd',s:12}],
 formula:'p = F ÷ A,  q = ½ ρ v²',

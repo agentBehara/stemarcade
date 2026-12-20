@@ -11,7 +11,7 @@ function stage(M,a,t){ if(a<=t||M<0.5) return 'ms'; if(a<=t*1.12) return M<8?'gi
 const scol=T=>T>20000?'#9bb0ff':T>10000?'#cad7ff':T>7000?'#f8f7ff':T>5500?'#fff4ea':T>4000?'#ffd2a1':'#ffad6f';
 const sci=x=>{ if(!(x>0)) return '0'; const e=Math.floor(Math.log10(x)); if(e>-3&&e<5) return fmt(x,x<1?3:1); const m=x/Math.pow(10,e); return fmt(m,1)+' × 10'+String(e).replace('-','⁻').split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]||d).join(''); };
 TB.topic({
-id:ID, subj:'phy', ord:18.3, short:'t ≈ 10 × M^−2.5',
+id:ID, subj:'phy', tab:'earth', ord:18.3, short:'t ≈ 10 × M^−2.5',
 hint:[],
 route:[{kw:'st',s:12}],
 formula:'t ≈ 10¹⁰ years × M^−2.5,   L ≈ M^3.5',

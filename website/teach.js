@@ -41,7 +41,7 @@ const EN={
 'ui.nomatch':"I couldn't match that to a law on the board yet. Try one of the examples below, or name the law.",
 'ui.notyet':'{name} is not on the Teacher Board yet. Students can play it now:','ui.openGame':'open the game',
 'ui.loadfail':'This topic could not be loaded. Check the connection and try again.',
-'subj.phy':'⚛️ Physics','subj.chem':'🧪 Chemistry','subj.bio':'🧬 Biology','subj.math':'📐 Maths',
+'subj.phy':'⚛️ Physics','subj.chem':'🧪 Chemistry','subj.bio':'🧬 Biology','subj.math':'📐 Maths','subj.earth':'🌍 Earth & Space',
 'und.planet':'on {p} (g = {g} m/s²)','und.times':'{w} × {f} = {v}',
 'planet.moon':'the Moon','planet.mars':'Mars','planet.jupiter':'Jupiter','planet.earth':'Earth',
 'p.g':'gravity g','c.moon':'On the Moon','c.lowg':'Low gravity: g = {g} m/s²','c.moong':'On the Moon: g = 1.62 m/s²'
@@ -117,8 +117,9 @@ Object.keys(DICT).forEach(lg=>{ const k=DICT[lg]&&DICT[lg].kw; if(!k) return;
 const NATIVE_UNITS=[]; Object.entries(KW.units).forEach(([u,list])=>list.forEach(w=>NATIVE_UNITS.push([w,u]))); NATIVE_UNITS.sort((a,b)=>b[0].length-a[0].length);
 
 // ---------- the manifest and lazy files ----------
-const SUBJ=['phy','chem','bio','math'];
-const IDX=((window.TEACH_INDEX||{}).topics||[]).map(M=>({i:M.i,s:M.s,f:M.f,sh:M.sh,n:M.n,u:M.u||[],k:[],
+const SUBJ=['phy','chem','bio','math','earth'].filter(k=>((window.TEACH_INDEX||{}).topics||[]).some(M=>(M.t||M.s)===k));
+// t = the tab a topic is listed under (Earth & Space topics keep their data subject s for exam, industry and path files)
+const IDX=((window.TEACH_INDEX||{}).topics||[]).map(M=>({i:M.i,s:M.s,t:M.t||M.s,f:M.f,sh:M.sh,n:M.n,u:M.u||[],k:[],
   b:(M.b||[]).map(b=>({s:b.s,geno:!!b.geno,re:b.re?new RegExp(b.re):null,hasW:!!b.w,w:[]})),x:M.x.map(i=>({i,k:[]}))}));
 const BYID={}; IDX.forEach(M=>{ BYID[M.i]=M; });
 const NAMES={}, EXN={}, POOL={}; // NAMES[lang][id]=[name,short]; EXN[lang][id]=[example names]; POOL[pool]=true once its words are merged
@@ -168,6 +169,8 @@ window.TB={T,tr,fmt,clamp,RAD,CF,THEME,arrow,label,rr,sky,readout,person,pick,ri
 
 // ---------- state ----------
 const S={law:null,ex:null,p:{},playing:true,slow:false,t:0,last:0,probSeed:1};
+// read-only test hook for tools/test-topic.js (state, prompt routing)
+window.__tb={state:()=>({id:S.law&&S.law.id,ex:S.ex&&S.ex.id,p:Object.assign({},S.p)}),ask:q=>ask(q)};
 const cv=$('cv'), c=cv.getContext('2d');
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setTheme(light){ document.body.classList.toggle('light',light); Object.assign(THEME,themes[light?'light':'dark']); $('themeBtn').textContent=T(light?'ui.dark':'ui.light'); try{localStorage.setItem('pa_teach_light',light?'1':'');}catch(e){} }
@@ -275,12 +278,12 @@ function renderCourses(k){
 }
 function openSide(k){ SIDE=k||''; store.set('tb_side',SIDE); $('shell').classList.toggle('open',!!SIDE); renderTabs(); }
 function renderTabs(){
-  const cur=SIDE||(S.law?S.law.subj:'');
-  $('tabs').innerHTML=''; SUBJ.forEach(k=>{ const b=document.createElement('button'); b.className='tab'+(cur===k?' on':''); b.setAttribute('role','tab'); b.setAttribute('aria-selected',cur===k?'true':'false'); const list=IDX.filter(M=>M.s===k&&inCur(M.i)); b.textContent=T('subj.'+k)+' '; const sm=document.createElement('small'); sm.textContent=list.length; b.appendChild(sm);
+  const cur=SIDE||(S.law?((BYID[S.law.id]||{}).t||S.law.subj):'');
+  $('tabs').innerHTML=''; SUBJ.forEach(k=>{ const b=document.createElement('button'); b.className='tab'+(cur===k?' on':''); b.setAttribute('role','tab'); b.setAttribute('aria-selected',cur===k?'true':'false'); const list=IDX.filter(M=>M.t===k&&inCur(M.i)); b.textContent=T('subj.'+k)+' '; const sm=document.createElement('small'); sm.textContent=list.length; b.appendChild(sm);
     b.onclick=()=>openSide(SIDE===k?'':k); $('tabs').appendChild(b); });
   $('shell').classList.toggle('open',!!SIDE);
   const gs=$('gradeSel'); gs.innerHTML=''; [['all',T(CUR==='in'?'ui.allGradesIn':CUR==='uk'?'ui.allGradesUk':'ui.allGrades')],...[6,7,8,9,10,11,12].map(g=>[String(g),gLbl(g)])].forEach(([v,t])=>{ const o=document.createElement('option'); o.value=v; o.textContent=t; gs.appendChild(o); }); gs.value=GRADE;
-  const k=SIDE||cur||SUBJ[0], all=IDX.filter(M=>M.s===k&&inCur(M.i)), g=GRADE==='all'?0:+GRADE, ch=VIEW==='chapters';
+  const k=SIDE||cur||SUBJ[0], all=IDX.filter(M=>M.t===k&&inCur(M.i)), g=GRADE==='all'?0:+GRADE, ch=VIEW==='chapters'&&k!=='earth'; // Earth & Space has no chapter index yet: topics view
   $('vChaps').textContent=T(CUR==='all'||CUR==='in'?'ui.vChapters':'ui.vCourses'); // India: NCERT chapters; US, UK, IB: courses // the chapter view follows NCERT; US course view comes later
   [['vTopics',!ch],['vChaps',ch]].forEach(([id,on])=>{ const b=$(id); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
   $('laws').hidden=ch; $('chaps').hidden=!ch;

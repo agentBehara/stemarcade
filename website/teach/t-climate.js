@@ -11,7 +11,7 @@ const zone=(lat,el)=>el>=2500?'high':lat<23.5?'trop':lat<35?'sub':lat<60?'temp':
 const noise=i=>{ const x=Math.sin(i*12.9898)*43758.5453; return (x-Math.floor(x))*2-1; };
 const MO=['J','F','M','A','M','J','J','A','S','O','N','D'];
 TB.topic({
-id:ID, subj:'bio', ord:48.3, short:'T ≈ 27 − 0.0071 φ² − 6.5 h',
+id:ID, subj:'bio', tab:'earth', ord:48.3, short:'T ≈ 27 − 0.0071 φ² − 6.5 h',
 hint:['angle'],
 route:[{kw:'cl',s:12}],
 formula:'T ≈ 27 °C − 0.0071 × φ² − 6.5 °C/km × h',

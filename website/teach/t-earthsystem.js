@@ -11,7 +11,7 @@ function airT(h){ return h<11?15-6.5*h:h<20?-56.5:h<32?-56.5+(h-20):h<47?-44.5+2
 const layer=h=>h<12?'tro':h<50?'str':h<85?'mes':'the';
 function sunAt(c,x,y,R){ c.fillStyle='rgba(255,200,60,0.35)'; c.beginPath(); c.arc(x,y,R*1.5,0,TAU); c.fill(); c.fillStyle='#ffd54f'; c.beginPath(); c.arc(x,y,R,0,TAU); c.fill(); }
 TB.topic({
-id:ID, subj:'bio', ord:48.1, short:'T₀ = 279 K × ⁴√(1 − A) ÷ √d',
+id:ID, subj:'bio', tab:'earth', ord:48.1, short:'T₀ = 279 K × ⁴√(1 − A) ÷ √d',
 hint:[],
 route:[{kw:'ey',s:13}],
 formula:'T₀ = 278.6 K × ⁴√(1 − A) ÷ √d',

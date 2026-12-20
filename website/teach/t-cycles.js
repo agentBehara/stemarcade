@@ -9,7 +9,7 @@ const ID='cycles', tx=TB.tr(ID);   // tx('key') → this topic's string in the b
 const sgn=x=>(x>0.004?'+':x<-0.004?'−':'')+fmt(Math.abs(x),1);
 const dots=(c,x1,y1,x2,y2,n,t,col,sp)=>{ c.fillStyle=col; for(let i=0;i<n;i++){ const f=(t*sp+i/n)%1; c.beginPath(); c.arc(x1+(x2-x1)*f,y1+(y2-y1)*f,4,0,7); c.fill(); } };
 TB.topic({
-id:ID, subj:'bio', ord:10, short:'ΔC = R + B − P',
+id:ID, subj:'bio', tab:'earth', ord:10, short:'ΔC = R + B − P',
 hint:[],
 route:[{kw:'cyc', s:6}],   // the word for 'cycle' also means 'wheel' in Telugu/Kannada: keep these phrases here
 formula:'ΔC<sub>air</sub> = R + B − P',
