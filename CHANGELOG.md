@@ -17,3 +17,7 @@ First complete release of STEM Arcade (Physics room).
 ## v1.98.9 — Earth & Space tab
 - New Earth & Space tab on the Teacher Board. 16 Earth and space topics moved there from Biology and Physics (plate tectonics, rock cycle, hazards, resources, Earth as a system, winds, weather and climate, water cycle, greenhouse effect, air pollution, carbon footprint, carbon and nitrogen cycles, Earth-Moon-Sun, the solar system, stars, the expanding universe). Their exam questions, industry cards and practice stay as they were.
 - US and All views list AP Environmental Science topics first (in AP unit order).
+
+## v1.99.0 — 14 new Earth & Space topics
+- Earth & Space: 14 new topics (English only for now): Earthquakes & Seismic Waves, Volcanoes, Minerals & Rock Identification, Geologic Time & Radiometric Dating, Soil, Oceans (currents and tides), Air Masses & Fronts, Groundwater & Aquifers, the Ozone Layer, Topographic Maps, Energy Resources & Power Generation, Water Pollution, Land Use, Seasons & Solar Angle. The tab now has 30 topics, with AP Environmental Science (23) first in the US and All views.
+- Curriculum links: the new topics show in the US (NGSS, AP Environmental Science), India (NCERT science where taught), UK and IB views.
