@@ -5,7 +5,7 @@ set -e; V=$1; T=$2; cd "$(dirname "$0")/.."
 echo "$V" > VERSION
 sed -i "s/VERSION='pa-[0-9.]*'/VERSION='pa-$V'/" website/sw.js
 [ -f /tmp/cl.txt ] && { printf "\n## v%s — %s\n" "$V" "$T" >> CHANGELOG.md; cat /tmp/cl.txt >> CHANGELOG.md; }
-git add -A; git commit -qm "v$V: $T"; git tag -f "v$V" >/dev/null
+git add VERSION CHANGELOG.md website/sw.js; git commit -qm "v$V: $T"; git tag -f "v$V" >/dev/null
 mkdir -p /home/claude/out; rm -f /home/claude/out/stemarcade-$V-website-update.zip
 git archive --format=zip -o /home/claude/out/stemarcade-$V-website-update.zip HEAD:website -- ':!classroom-config.js' ':!.firebaserc'
 git bundle create /home/claude/out/stemarcade-v$V.bundle --all >/dev/null 2>&1
