@@ -1,8 +1,8 @@
 // Prints a topic's "In simple words" steps for every example, at default values and each slider's min and max.
-// node tools/simple-dump.js <id> [port=8798]
-const p=require('/home/claude/t/node_modules/puppeteer-core'); const id=process.argv[2], port=process.argv[3]||8798;
+// node tools/simple-dump.js <id> [port=8798] [--lang=te]
+const p=require('/home/claude/t/node_modules/puppeteer-core'); const id=process.argv[2], port=(process.argv[3]&&!process.argv[3].startsWith('--'))?process.argv[3]:8798, LANG=(process.argv.find(a=>a.startsWith('--lang='))||'--lang=en').slice(7);
 (async()=>{ const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}); const pg=await b.newPage(); const errs=[]; pg.on('pageerror',e=>errs.push(e.message));
-  await pg.goto(`http://localhost:${port}/teach.html?t=${id}&lang=en&c=all`,{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,700));
+  await pg.goto(`http://localhost:${port}/teach.html?t=${id}&lang=${LANG}&c=all`,{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,700));
   const n=await pg.evaluate(()=>document.querySelectorAll('#exs button').length);
   for(let e=0;e<n;e++){ await pg.evaluate(e=>document.querySelectorAll('#exs button')[e].click(),e); await new Promise(r=>setTimeout(r,250));
     const k=await pg.evaluate(()=>document.querySelectorAll('#params input[type=range]').length);
