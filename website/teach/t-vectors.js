@@ -29,6 +29,27 @@ calc(p){ const ax=z(p.A*Math.cos(p.thA*RAD)), ay=z(p.A*Math.sin(p.thA*RAD)), bx=
 vals(p,r,ex){ const u=' '+ex.u;
   return [[tx('v.a',{la:exT(this,ex,'la')}),fmt(p.A)+u+' @ '+fmt(p.thA)+'°'],[tx('v.b',{lb:exT(this,ex,'lb')}),fmt(p.B)+u+' @ '+fmt(p.thB)+'°'],
     ['Rx = Ax + Bx',`${fmt(r.ax)} + ${par(r.bx)} = ${fmt(r.rx)}`],['Ry = Ay + By',`${fmt(r.ay)} + ${par(r.by)} = ${fmt(r.ry)}`],[tx('v.r'),fmt(r.R)+u],[tx('v.dir'),fmt(r.th,1)+'°'],['k A',`(${fmt(kk(p)*r.ax)}, ${fmt(kk(p)*r.ay)}) · |kA| = ${fmt(Math.abs(kk(p))*p.A)}`]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const f=v=>fmt(Math.round(v*10)/10), u=' '+ex.u, unit={N:'N (newtons: how hard you pull)','m/s':'m/s (metres every second)','km/h':'km/h',m:'m'}[ex.u]||ex.u;
+  const dir=t=>{ t=((t%360)+360)%360; const n=['right (east)','up and right','up (north)','up and left','left (west)','down and left','down (south)','down and right']; return n[Math.round(t/45)%8]; };
+  const who={tug:['Team 1','Team 2'],boat:['the boat','the river current'],plane:['the plane','the wind'],drone:['the first leg','the second leg']}[ex.id]||['A','B'];
+  const out=[];
+  if(ex.id==='tug') out.push(`Two teams pull one rope. ${who[0]} pulls ${dir(p.thA)} with ${f(p.A)} ${unit}. ${who[1]} pulls ${dir(p.thB)} with ${f(p.B)}${u}.`);
+  else if(ex.id==='boat') out.push(`The boat drives ${dir(p.thA)} at ${f(p.A)} ${unit}, but the river also carries it ${dir(p.thB)} at ${f(p.B)}${u}. Both happen at the same time.`);
+  else if(ex.id==='plane') out.push(`The plane flies ${dir(p.thA)} at ${f(p.A)}${u}, and the wind pushes it ${dir(p.thB)} at ${f(p.B)}${u}. Both happen at the same time.`);
+  else out.push(`The drone flies ${f(p.A)}${u} ${dir(p.thA)}, then ${f(p.B)}${u} ${dir(p.thB)}.`);
+  out.push('A <b>vector</b> is an arrow: its <b>length</b> says how much, its <b>direction</b> says which way. To add two arrows, draw the second one starting where the first one ends.');
+  if(r.d<1){ out.push(`They point the <b>same way</b>, so they simply add: ${f(p.A)} + ${f(p.B)} = <b>${f(r.R)}${u}</b>.`); }
+  else if(Math.abs(r.d-180)<1){ const big=p.A>=p.B?0:1;
+    out.push(`They point in <b>opposite directions</b>, so they fight each other. Take the smaller from the bigger: ${f(Math.max(p.A,p.B))} − ${f(Math.min(p.A,p.B))} = <b>${f(r.R)}${u}</b>.`);
+    out.push(r.R<1e-9?`The pulls cancel out: the total is 0, so nothing moves.`:(ex.id==='tug'?`That leftover ${f(r.R)}${u} is the <b>resultant</b>: the one pull that does the same job as both teams together. It points ${dir(r.th)}, so the rope slides toward ${who[big]}. If both teams pulled equally hard, the leftover would be 0 and the rope would not move.`:`That leftover ${f(r.R)}${u} is the <b>resultant</b>, pointing ${dir(r.th)}.`)); }
+  else if(Math.abs(r.d-90)<1){
+    out.push(`They are at a <b>right angle</b> (like the corner of a book), so the total is the long side of a right triangle: √(${f(p.A)}² + ${f(p.B)}²) = <b>${f(r.R)}${u}</b>. That is less than ${f(p.A)} + ${f(p.B)} = ${f(p.A+p.B)}, because the two arrows partly point different ways.`);
+    out.push(ex.id==='boat'?`So the boat really moves at ${f(r.R)}${u}, slanted ${dir(r.th)}: it lands downstream of the point straight across.`:ex.id==='plane'?`So the plane really moves at ${f(r.R)}${u} over the ground, pushed off its course toward ${dir(r.th)}.`:`The total arrow points ${dir(r.th)}.`); }
+  else { out.push(`They are at an angle of ${f(r.d)}°. Split each arrow into how far it goes <b>right/left</b> and how far <b>up/down</b>, add those, then join them: right ${f(r.rx)}, up ${f(r.ry)} → total <b>${f(r.R)}${u}</b>.`);
+    out.push(`The total arrow points ${dir(r.th)}. It is shorter than ${f(p.A+p.B)} because the arrows do not point the same way.`); }
+  out.push('Try it: move a slider and watch the green arrow (the total) change.');
+  return out; },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const k={ax:fmt(r.ax),bx:par(r.bx),rx:fmt(r.rx),ay:fmt(r.ay),by:par(r.by),ry:fmt(r.ry),r:fmt(r.R),u:ex.u,th:fmt(r.th,1),a:fmt(p.A),b:fmt(p.B),d:fmt(r.d),lo:fmt(Math.abs(p.A-p.B)),hi:fmt(p.A+p.B),s:fmt(p.A+p.B)};
   k.rx=par(r.rx); k.ry=par(r.ry); const t2=tx('t2',k); k.rx=fmt(r.rx); k.ry=fmt(r.ry);

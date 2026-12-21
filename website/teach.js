@@ -322,6 +322,10 @@ function renderSide(){
   $('lawName').textContent=T(L.id+'.name'); $('formula').innerHTML=L.formula+'<small>'+(L.fsubRaw||T(L.id+'.fsub'))+'</small>'; $('formula').style.fontSize=L.formula.length>18?'21px':''; $('idea').textContent=T(L.id+'.idea'); renderTaught(); renderPath(); renderGames(); renderBank(); renderExam();
   $('vals').innerHTML=L.vals(S.p,r,S.ex).map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('');
   $('talk').innerHTML=L.talk(S.p,r,S.ex).map(x=>`<li>${x}</li>`).join('');
+  // "In simple words": a short student version (English for now). When a topic has one, the full explanation folds under it.
+  { const sw=(LANG==='en'&&typeof L.simple==='function')?L.simple(S.p,r,S.ex):null, box=$('simple'), det=$('talkMore');
+    if(box&&det){ box.hidden=!sw; if(sw) box.querySelector('ol').innerHTML=sw.map(x=>`<li>${x}</li>`).join('');
+      det.classList.toggle('fold',!!sw); if(!sw) det.open=true; else if(!det.dataset.touched){ det.open=false; det.ontoggle=()=>{ det.dataset.touched=1; }; } } }
 }
 function renderProblems(){
   seed=S.probSeed*7919+13; const L=S.law, ps=L.problems(S.p,L.calc(S.p),S.ex);
