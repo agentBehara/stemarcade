@@ -24,3 +24,6 @@ First complete release of STEM Arcade (Physics room).
 
 ## v1.99.1 — In simple words (pilot)
 - Teacher Board: new "In simple words" box at the top of Explain it — short steps in everyday words using the numbers on the board. The full explanation folds underneath for teachers and older students. Pilot topic: Vectors (tug of war, boat, plane, drone). English.
+
+## v1.99.2 — In simple words: 91 topics
+- "In simple words" now on 91 topics (English): the first 30 physics, chemistry and biology topics (youngest grades first) plus Vectors. Short steps in everyday words using the board's numbers; safety notes where needed; the full explanation folds underneath.
