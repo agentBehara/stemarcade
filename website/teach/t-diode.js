@@ -46,6 +46,31 @@ calc(p){ const s=st(p), drop=s.br?2*p.Vf:p.Vf, Vo=Math.max(0,p.V-drop), blocked=
   const avg=s.ac?(s.br?2*Vout/Math.PI:Vout/Math.PI):Vout, state=blocked?'block':Vo<=0?'low':'on';
   return {s,drop,Vout,I,avg,state,pulses:s.ac?(s.br?2:1):0}; },
 vals(p,r,ex){ return [[tx('v.src'),tx(r.s.iv?'src.iv':r.s.ac?'src.ac':'src.dc')],[tx('v.n'),tx(r.s.br?'d.4':'d.1')],[tx(r.s.ac?'v.Vpk':'v.V'),fmt(p.V)+' V'],[tx('v.drop'),fmt(r.drop)+' V'],[tx('v.Vₒᵤₜ'),fmt(r.Vout)+' V'],[tx('v.I'),amp(r.I)],[tx('v.avg'),fmt(r.avg)+' V']]; },
+simple(p,r,ex){ const s=r.s, V=fmt(p.V), Vf=fmt(p.Vf), R=fmt(p.R), Vo=fmt(r.Vout), I=amp(r.I), d=fmt(r.drop), out=[];
+  const pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<1e-9?'=':'≈', e1=eq(pr(V)-pr(d),Vo);
+  const sup=s.ac?`AC (it swaps direction back and forth) peaking at ${V} V (volts: the electric push)`:`a steady ${V} V (volts: the electric push)`;
+  out.push({charger:`Inside a phone charger, the supply gives ${sup} to a lamp of ${R} Ω (ohms: how much it slows the flow).`,
+    led:`Two cells give ${sup} to a red LED (a diode that glows) with a ${R} Ω resistor (ohms: it slows the flow).`,
+    solar:`A solar panel gives ${sup} to charge a battery (acting like ${R} Ω, ohms: how much it slows the flow) through a diode.`,
+    torch:`A torch's cells give ${sup} to a white LED (a diode that glows) and a ${R} Ω resistor (ohms: it slows the flow)${s.fwd?'':', but the cells are in <b>backwards</b>'}.`,
+    lab:`In the lab, a battery puts ${V} V (volts: the electric push) across a diode and a ${R} Ω resistor (ohms: it slows the flow) to see how much current flows.`}[ex.id]);
+  out.push(`A <b>diode</b> is a one-way door for electricity. Pushed the right way, it opens once the push beats its small "toll" of ${Vf} V; pushed the wrong way, it stays shut.`);
+  if(s.iv){
+    if(!s.fwd) out.push(`Here the push is the <b>wrong way</b> (reverse), so only a tiny leak of current flows, millionths of an ampere, which shows as 0.`);
+    else if(r.state==='low') out.push(`${V} V does not beat the toll of about ${Vf} V (the "knee" of the curve), so almost no current flows.`);
+    else out.push(`Below the "knee" at about ${Vf} V almost no current flows; above it the current shoots up, so the resistor must limit it: (${V} − ${Vf}) ÷ ${R} ${eq(r.I<1?r.I*1000:r.I,amp(r.I).split(' ')[0])} <b>${I}</b>.`);
+  } else if(r.state==='block') out.push(`The diode faces the <b>wrong way</b>, so the door stays shut: no current, 0 V out.${ex.id==='torch'?' That is why the torch stays dark: turn the cells round.':''}`);
+  else if(r.state==='low') out.push(`${V} V does not beat the toll of ${d} V${s.br?' (2 diodes × '+Vf+' V)':''}, so the door hardly opens: the output stays at about 0 V.`);
+  else if(s.ac&&!s.br){ out.push(`One diode lets only the ${s.fwd?'upper':'lower'} half of each wave through (<b>half-wave</b>). Peak out = ${V} − ${Vf} ${e1} ${Vo} V.`);
+    out.push(`Peak current = ${Vo} ÷ ${R} = <b>${I}</b>. The output comes in pulses, one per wave, averaging about ${fmt(r.avg)} V.`); }
+  else if(s.ac){ out.push(`A <b>bridge</b> of 4 diodes flips the lower half of the wave up, so both halves go through the load the same way (full-wave). Each half passes 2 diodes: 2 × ${Vf} = ${d} V used.`);
+    out.push(`Peak out = ${V} − ${d} ${e1} ${Vo} V; peak current = ${Vo} ÷ ${R} = <b>${I}</b>. Two pulses per wave, averaging about ${fmt(r.avg)} V.`); }
+  else if(s.br) out.push(`With a bridge, the load gets the right polarity whichever way the supply faces. The current passes 2 diodes: ${V} − ${d} ${e1} ${Vo} V, current = ${Vo} ÷ ${R} = <b>${I}</b>.`);
+  else out.push(`Output = ${V} − ${Vf} ${e1} ${Vo} V. Current = ${Vo} ÷ ${R} = <b>${I}</b>${ex.id==='solar'?', charging the battery. At night the diode stops the battery draining back.':ex.load==='led'?', so the LED lights.':'.'}`);
+  if(r.I>(ex.load==='led'?0.1:5)) out.push(`${I} would burn out ${ex.load==='led'?'an LED':'a small diode'} in moments: just a what-if.`);
+  if(p.V>50) out.push(`Above 50 V electricity can kill: wiring work is only for a licensed electrician.`);
+  out.push(s.iv?s.fwd?`Try it: flip the diode direction and watch the dot jump to the "reverse bias" side of the gold curve.`:`Try it: flip the diode direction back and watch the dot climb the steep "forward bias" part of the gold curve.`:s.ac?`Try it: switch between 1 and 4 diodes and watch the gold output curve change from one pulse per wave to two.`:s.br?`Try it: flip the diode direction: with a bridge the load still works either way.`:r.state==='on'?`Try it: flip the diode direction and watch "conducting" change to "blocked".`:r.state==='block'?`Try it: flip the diode direction and watch "blocked" change to "conducting".`:`Try it: raise the input voltage above ${d} V and watch "blocked" change to "conducting".`);
+  return out; },
 talk(p,r,ex){ const s=r.s;
   return [tx('t1.'+r.state,{V:fmt(p.V),drop:fmt(r.drop),Vo:fmt(r.Vout),I:amp(r.I)}),
     s.iv?tx(s.fwd?'t2.ivf':'t2.ivr',{Vf:fmt(p.Vf),V:fmt(p.V)}):tx(s.ac?(s.br?'t2.full':'t2.half'):(s.br?'t2.dcb':'t2.dc'),{avg:fmt(r.avg)}), tx('t3',{d1:fmt(p.Vf),d2:fmt(2*p.Vf)}), tx('t4.'+ex.id), tx('t5')]; },

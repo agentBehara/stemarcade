@@ -41,6 +41,36 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]];
   else if(r.md==='evo') v.push([tx('p.Ms'),fmt(r.Ms)+' M☉'],[tx('v.life'),sci(r.life)],[tx('v.end'),tx('end.'+r.end)]);
   else v.push([tx('p.D'),fmt(r.D,3)+' m'],[tx('p.band'),BANDS[r.bi]],[tx('v.th'),sci(r.th)+' '+tx('u.rad')],[tx('v.tha'),sci(r.tha)+'″'],[tx('v.ok'),tx(r.ok?'res.yes':'res.no')]);
   return v; },
+simple(p,r,ex){ const out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', own=ex.set&&ex.set.md===p.md;
+  const wd=x=>{ const a=Math.abs(x); return a>=1e12?fmt(x/1e12)+' trillion':a>=1e9?fmt(x/1e9)+' billion':a>=1e6?fmt(x/1e6)+' million':a>=0.01?fmt(x):fmt(x,1-Math.floor(Math.log10(a))); };
+  if(r.md==='hr'){ const same=own&&p.R===ex.set.R&&p.T===ex.set.T, star=same?{sun:'The Sun',betel:'Betelgeuse'}[ex.id]:null;
+    out.push(star==='The Sun'?`The Sun is our measuring stick: its radius counts as 1 and its surface is 5,772 K (kelvin: degrees counted from absolute zero).`:`${star||'A star'} is ${r.R===1?'':fmt(r.R)+' times '}as wide as the Sun, and its surface is ${fmt(r.T)} K (kelvin: degrees from absolute zero; the Sun is 5,772 K).`);
+    out.push(`A star's power output (<b>luminosity</b>) grows with its surface area and very fast with temperature: twice as hot means 16 times the power.`);
+    out.push(`Compared with the Sun: ${fmt(r.R)} × ${fmt(r.R)} × (${fmt(r.T)} ÷ 5,772)⁴ = <b>${wd(r.L)}</b> times the Sun's power (⁴ means multiply by itself 4 times).`);
+    out.push(`That makes it class ${r.cl} (O is hottest and blue, M coolest and red), among the <b>${tx('reg.'+r.reg)}</b> on the HR diagram, a chart of star power against temperature.`);
+    if(ex.id==='sun'||star==='The Sun') out.push(`Never look straight at the Sun: it can blind you.`);
+    out.push(`Try it: double the temperature T and watch the star jump up the HR diagram, 16 times more powerful.`); return out; }
+  if(r.md==='dist'){ const lg=Math.log10(r.d/10);
+    out.push(`${own&&p.d===ex.set.d?'Sirius':'A star'} is ${fmt(r.d)} parsec${r.d===1?'':'s'} away (1 parsec = 3.26 light-years; a light-year is how far light goes in a year): ${fmt(r.ly)} light-years.`);
+    out.push(`As Earth circles the Sun, a near star seems to shift a tiny bit against far ones: <b>parallax</b>. Nearer means a bigger shift. Brightness is counted in <b>magnitudes</b>: smaller numbers are brighter.`);
+    out.push(`Parallax = 1 ÷ ${fmt(r.d)} ${eq(1/r.d,fmt(r.par,4))} <b>${fmt(r.par,4)}″</b> (arcseconds: a 3,600th of a degree).`);
+    const n=v=>fmt(v,v===lg?3:undefined).replace('-','−'), b=v=>v<0?'('+n(v)+')':n(v);
+    out.push(`It looks magnitude ${n(r.mm)}. Moved to the standard 10 parsecs, it would be ${n(r.mm)} − 5 × ${b(lg)} ${eq(r.mm-5*pr(fmt(lg,3)),fmt(r.M))} <b>${n(r.M)}</b>. (${n(lg)} counts how many “times ten” farther than 10 parsecs it is${lg<0?', minus because it is nearer':''}; each adds 5 magnitudes.)`);
+    out.push(`Try it: move the star farther away and watch its parallax shrink.`); return out; }
+  if(r.md==='evo'){ const s=Math.sqrt(r.Ms);
+    out.push(`${own?'A massive star':'A star'} is born with ${fmt(r.Ms)} times the Sun's mass.`);
+    out.push(`Stars shine by fusing hydrogen into helium. Heavy stars burn it <b>much faster</b>, so they live shorter lives, and their mass decides how they die.`);
+    out.push(`Life ≈ 10 billion years ÷ (${fmt(r.Ms)} × ${fmt(r.Ms)} × √${fmt(r.Ms)}) ≈ <b>${wd(r.life)} years</b> (√ means square root).`);
+    out.push(`Then: <b>${tx('end.'+r.end)}</b>. (Under 0.5 Suns: a red dwarf; under 8: a white dwarf; under 25: a neutron star; above: a black hole.)`);
+    out.push(`Try it: lower the mass below 8 and watch the ending change from a supernova to a white dwarf.`); return out; }
+  const band={0:'green light',1:'infrared',2:'microwave',3:'radio'}[r.bi];
+  out.push(`${own&&ex.id==='radio'?'A radio dish':own?'A school telescope':'A telescope'} ${fmt(r.D,3)} m wide looks at ${band} (wavelength ${BANDS[r.bi]}) to try to split a double star whose two stars are 1″ apart (″, arcseconds: a 3,600th of a degree).`);
+  out.push(`Waves spread a little as they pass through any opening, so every star looks like a tiny blur. A <b>wider</b> telescope and <b>shorter</b> waves give smaller blurs and finer detail.`);
+  out.push(`Smallest angle = 1.22 × wavelength ÷ width = 1.22 × ${BANDS[r.bi]} ÷ ${fmt(r.D,3)} m, then × 206,265 to turn it into arcseconds: <b>${sci(r.tha)}″</b>${r.tha>=1e5||r.tha<0.01?' (× 10 with a small raised number means: move the decimal point that many places)':''}.`);
+  out.push(r.ok?`That is smaller than 1″, so you see <b>two stars</b>.`:`That is bigger than 1″, so the two stars blur into <b>one</b>.`);
+  if(r.bi===0) out.push(`Never point a telescope at the Sun: it can blind you instantly.`);
+  out.push(`Try it: make the aperture D bigger and watch the blur shrink until the two stars separate.`);
+  return out; },
 talk(p,r,ex){ const o={R:fmt(r.R),T:fmt(r.T),L:sci(r.L),cl:r.cl,reg:tx('reg.'+r.reg),d:fmt(r.d),ly:fmt(r.ly),par:fmt(r.par,4),m:fmt(r.mm),M:fmt(r.M),Ms:fmt(r.Ms),life:sci(r.life),end:tx('end.'+r.end),
     D:fmt(r.D,3),b:BANDS[r.bi],tha:sci(r.tha),ok:tx(r.ok?'res.yes':'res.no')};
   const m=r.md; return [tx(m+'1',o),tx(m+'2',o),tx('ask.'+m),tx('x.'+ex.id),tx('hub')]; },

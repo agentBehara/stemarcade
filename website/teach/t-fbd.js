@@ -44,6 +44,44 @@ vals(p,r0,ex){ const r=this.full(p,ex), st=[tx('v.state'),tx(r.still?'still':'mo
   if(r.id==='atwood') return [a,[tx('v.T'),fmt(r.T)+' N'],['m₁g · m₂g',fmt(r.W1)+' N · '+fmt(r.W2)+' N'],st];
   if(r.id==='lift') return [[tx('v.a'),fmt(r.as)+' m/s²'],[tx('v.N'),fmt(r.N)+' N'],[tx('v.kg'),fmt(r.kg)+' kg'],['m₁g',fmt(r.W1)+' N']];
   return [a,[tx('v.P'),fmt(r.P)+' N'],[tx('v.f'),fmt(r.f1+r.f2)+' N'],st]; },
+simple(p,r0,ex){ const r=this.full(p,ex), id=r.id, out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const m1=fmt(r.m1), m2=fmt(r.m2), F=fmt(r.F), W1=fmt(r.W1), W2=fmt(r.W2), M=fmt(r.M), T=fmt(r.T), a=fmt(r.a);
+  const fbd=`A <b>free-body diagram</b> shows one object alone, with every push and pull on it as an arrow. If they do not balance, the leftover force speeds it up: leftover ÷ mass = <b>acceleration</b> (how fast the speed grows, in m/s²).`;
+  if(id==='pulley'){ const D=r.W2-r.F, fm=r.mu*r.W1, net=Math.abs(D)-fm;
+    out.push(`A ${m1} kg block sits on a table. A string over a pulley joins it to a ${m2} kg mass hanging down`+(r.F>0?`, and a hand pulls the block back with ${F} N`:'')+`. (kg: kilograms; N: newtons, how hard a pull is.)`);
+    out.push(fbd);
+    out.push(`The hanging weight pulls with ${m2} × 9.8 = ${W2} N`+(r.F>0?`; minus the hand's ${F} N leaves ${fmt(Math.abs(D))} N${D<0?' the other way':''}`:'')+`. Friction (the table rubbing) can hold back up to ${fmt(r.mu)} × ${W1} = ${fmt(fm)} N.`);
+    out.push(r.still?`${fmt(Math.abs(D))} N is not more than ${fmt(fm)} N, so <b>nothing moves</b>. The string holds T = ${T} N.`
+      :`Leftover: ${fmt(Math.abs(D))} − ${fmt(fm)} ${eq(pr(fmt(Math.abs(D)))-pr(fmt(fm)),fmt(net))} ${fmt(net)} N, shared by both masses: ${fmt(net)} ÷ ${M} ${eq(pr(fmt(net))/r.M,a)} <b>${a} m/s²</b>. The string pulls with T = ${T} N`+(r.dir>0?`, less than the hanging weight because that mass is falling.`:`, while the hand drags the hanging mass up.`));
+    if(r.F>1500) out.push(`No person can push or pull that hard (the strongest manage about 1,500 N): just a what-if.`);
+    out.push(r.still?`Try it: lower the friction slider (μ) until the blocks start to move.`:`Try it: raise the friction slider (μ) until the board shows "at rest" and the arrows balance.`); }
+  else if(id==='atwood'){ const net=r.W2-r.W1-r.F;
+    out.push(`Two buckets hang from one rope over a pulley: bucket m₁ is ${m1} kg and bucket m₂ is ${m2} kg`+(r.F>0?`, and a hand pulls bucket m₁ down with ${F} N`:'')+`. (kg: kilograms; N: newtons, how hard a pull is.)`);
+    out.push(fbd);
+    const s1=r.W1+r.F, hi=Math.max(s1,r.W2), lo=Math.min(s1,r.W2);
+    out.push(`Weights: ${m1} × 9.8 = ${W1} N and ${m2} × 9.8 = ${W2} N.`+(r.F>0?` Side m₁ pulls ${W1} + ${F} = ${fmt(s1)} N.`:'')+` Difference: ${fmt(hi)} − ${fmt(lo)} ${eq(pr(fmt(hi))-pr(fmt(lo)),fmt(Math.abs(net)))} ${fmt(Math.abs(net))} N.`);
+    out.push(r.still?`The pulls <b>balance</b>, so nothing speeds up. The rope holds T = ${T} N.`
+      :`That ${fmt(Math.abs(net))} N moves both buckets: ${fmt(Math.abs(net))} ÷ ${M} ${eq(pr(fmt(Math.abs(net)))/r.M,a)} <b>${a} m/s²</b>, with bucket m₂ going <b>${r.dir>0?'down':'up'}</b>. The rope pulls with T = ${T} N.`);
+    if(r.F>1500) out.push(`No person can push or pull that hard (the strongest manage about 1,500 N): just a what-if.`);
+    out.push(r.still?`Try it: make one bucket heavier and watch the buckets start to move.`:`Try it: make the two masses equal and watch the acceleration become 0.`); }
+  else if(id==='lift'){ const W=r.M*9.8, net=r.F-W, as=fmt(Math.abs(r.as)), N=fmt(r.N);
+    out.push(`A ${m1} kg ${r.m1<20?'bag':'person'} stands on a weighing scale in a lift. The cabin is ${m2} kg and the cable pulls up with ${F} N (newtons: how hard a pull is).`);
+    out.push(fbd);
+    const nt=fmt(Math.abs(net));
+    out.push(`Total weight: ${M} × 9.8 = ${fmt(W)} N. `+(net>=0?`Cable minus weight: ${F} − ${fmt(W)}`:`Weight minus cable: ${fmt(W)} − ${F}`)+` ${eq(Math.abs(pr(F)-pr(fmt(W))),nt)} ${nt} N, so a = ${nt} ÷ ${M} ${eq(pr(nt)/r.M,as)} <b>${as} m/s²</b> `+(r.still?'(steady speed).':r.as>0?'pointing <b>up</b>.':'pointing <b>down</b> (the board shows a minus sign).'));
+    out.push(r.N<=0?`The scale reads <b>0</b>: the person and lift fall together, so the person feels weightless. Real lifts have brakes, so this is just a what-if.`
+      :`The scale pushes up with ${m1} × (9.8 ${r.as<0?'−':'+'} ${as}) ${eq(r.m1*(9.8+(r.as<0?-1:1)*pr(as)),N)} ${N} N, so it reads <b>${fmt(r.kg)} kg</b>`+(r.still?`, the real mass.`:r.as>0?`: heavier than the real ${m1} kg.`:`: lighter than the real ${m1} kg.`));
+    if(r.N>0&&Math.abs(r.as)>5) out.push(`Real lifts speed up gently, under about 2 m/s², so this is just a what-if.`);
+    out.push(`Try it: lower the cable force F and watch the green N arrow on the person shrink: the scale reads less.`); }
+  else { const fr=r.mu*r.M*9.8, net=r.F-fr;
+    out.push(`You push a ${m1} kg box (m₁) with ${F} N (newtons: how hard you push), and it pushes a ${m2} kg box (m₂) in front of it. The floor's grip number is ${fmt(r.mu)} (0 = ice, 0.8 = very grippy).`);
+    out.push(fbd);
+    out.push(`Friction on both boxes together: ${fmt(r.mu)} × ${M} × 9.8 = ${fmt(fr)} N.`);
+    out.push(r.still?`Your ${F} N is not more than ${fmt(fr)} N, so <b>nothing moves</b>.`
+      :`Leftover: ${F} − ${fmt(fr)} ${eq(pr(F)-pr(fmt(fr)),fmt(net))} ${fmt(net)} N, so a = ${fmt(net)} ÷ ${M} ${eq(pr(fmt(net))/r.M,a)} <b>${a} m/s²</b>. Box m₁ pushes box m₂ with ${fmt(r.P)} N.`);
+    if(r.F>1500) out.push(`No person can push or pull that hard (the strongest manage about 1,500 N): just a what-if.`);
+    out.push(r.still?`Try it: raise the push F above ${fmt(fr)} N and watch the boxes slide.`:`Try it: swap the two masses and watch the contact force P between the boxes change.`); }
+  return out; },
 talk(p,r0,ex){ const r=this.full(p,ex), o={W1:fmt(r.W1),W2:fmt(r.W2),N1:fmt(r.N1),T:fmt(r.T),f:fmt(r.f1),F:fmt(r.F),N:fmt(r.N),P:fmt(r.P),f1:fmt(r.f1),f2:fmt(r.f2),a:fmt(r.id==='lift'||r.id==='atwood'?r.as:r.a),kg:fmt(r.kg)};
   return [tx('t1.'+r.id,o), (r.still&&(r.id==='pulley'||r.id==='boxes'))?tx('t2still'):tx('t2.'+r.id,o), tx('t3.'+r.id), tx('t4.'+r.id), tx('t5'), tx('t6',{N1:fmt(r.N1)})]; },
 draw(c,W,H,p,r0,t,ex){

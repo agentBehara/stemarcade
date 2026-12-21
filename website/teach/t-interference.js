@@ -42,6 +42,21 @@ examples:[
 calc(p){ const b=p.lam*p.D/p.d/1000, tf=+p.tf||400, pd=2*NF*tf, Rf=Math.pow(Math.sin(2*Math.PI*NF*tf/p.lam),2); return {b, per:10/b, col:colKey(p.lam), tf, pd, Rf, k:pd/p.lam}; },   // β in mm (nm × m ÷ mm = µm)
 vals(p,r,ex){ if(ex&&ex.film) return [[tx('v.lam'),fmt(p.lam)+' nm ('+tx('col.'+r.col)+')'],[tx('p.tf'),fmt(r.tf)+' nm'],['2nt',fmt(r.pd)+' nm = '+fmt(r.k,2)+' λ'],[tx('v.R'),fmt(100*r.Rf)+' %']];
   return [[tx('v.lam'),fmt(p.lam)+' nm ('+tx('col.'+r.col)+')'],[tx('v.D'),fmt(p.D)+' m'],[tx('v.d'),fmt(p.d)+' mm'],[tx('v.b'),fmt(r.b)+' mm'],[tx('v.per'),fmt(r.per)]]; },
+simple(p,r,ex){ const out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', lam=fmt(p.lam), col=tx('col.'+r.col);
+  if(ex&&ex.film){
+    out.push(`Light of wavelength ${lam} nm (nanometres: billionths of a metre; ${col} light) hits a soap film ${fmt(r.tf)} nm thick. Soapy water slows light by 1.33 times.`);
+    out.push(`Light bounces off both the <b>top</b> and the <b>bottom</b> of the thin film, and the two reflections overlap. In step, that colour shines brightly; out of step, it goes missing. That is why bubbles shimmer with colours.`);
+    out.push(`The bottom reflection travels further: 2 × 1.33 × ${fmt(r.tf)} ${eq(2*1.33*r.tf,fmt(r.pd))} ${fmt(r.pd)} nm, which is ${fmt(r.k,2)} wavelengths. The top reflection gets flipped by half a wave, so a whole number of wavelengths means they cancel, and a whole number plus a half means bright.`);
+    out.push(`So ${col} light is reflected at <b>${fmt(100*r.Rf)}%</b> of full strength`+(r.Rf>0.8?`: a bright ${col} shine.`:r.Rf<0.2?`: that colour almost vanishes.`:`.`));
+    out.push(`Try it: change the film thickness and watch the reflected strength go up and down.`); return out; }
+  const same=ex.set&&p.lam===ex.set.lam, what=({laser:`In the school lab, a ${same?'red ':''}laser`,museum:`At a science museum, a ${same?'green ':''}laser`,lamp:`At home, a ${same?'yellow sodium ':''}lamp`,factory:`In a factory, a ${same?'blue ':''}laser`}[ex.id])||'A light';
+  out.push(`${what} shines light of wavelength ${lam} nm (nanometres: billionths of a metre; ${col}) through two slits ${fmt(p.d)} mm apart, onto a screen ${fmt(p.D)} m away.`);
+  out.push(`Light from the two slits spreads out and overlaps. Where the waves arrive <b>in step</b> they add up: bright. Where they arrive half a wave out of step they cancel: dark. The result is even stripes called <b>fringes</b>.`);
+  out.push(`Fringe gap = wavelength × screen distance ÷ slit gap = ${lam} × ${fmt(p.D)} ÷ ${fmt(p.d)} ÷ 1,000 ${eq(p.lam*p.D/p.d/1000,fmt(r.b))} <b>${fmt(r.b)} mm</b> (the ÷ 1,000 sorts out the units).`);
+  out.push(`So about ${fmt(r.per)} bright fringes fit in 1 cm.`+(ex.id==='factory'?` Turned around, measuring the fringe gap checks the slit gap without touching it.`:` Closer slits, a farther screen or redder light spread them out.`));
+  if(ex.id!=='lamp') out.push(`Never look into a laser beam or point it at anyone.`);
+  out.push(`Try it: move the slits closer together (smaller d) and watch the fringes spread apart.`);
+  return out; },
 talk(p,r,ex){ if(ex&&ex.film) return [tx('f1',{t:fmt(r.tf),pd:fmt(r.pd),lam:fmt(p.lam),k:fmt(r.k,2),R:fmt(100*r.Rf)}),tx('f2'),tx('f3'),tx('t4.soap'),tx('f4',{t:fmt(p.lam/(4*1.38))})];
   return [tx('t1',{lam:fmt(p.lam),d:fmt(p.d),D:fmt(p.D),b:fmt(r.b)}), tx('t2',{per:fmt(r.per)}), tx('t3'), tx('t4.'+ex.id), tx('t5'), tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

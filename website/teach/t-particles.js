@@ -64,6 +64,40 @@ vals(p,r,ex){ const U=' '+tx('u.mev'), v=[[tx('p.md'),tx('mode.'+r.md)]];
   else if(r.md==='beta') v.push([tx('v.Q'),fmt(r.E)+U],[tx('v.Ke'),fmt(r.Ke,3)+U],[tx('v.Ev'),fmt(r.Ev,3)+U]);
   else { const X=r.X; v.push([tx('p.rx'),RN[r.ri]],['Q, B, L, S',X.ok.map(o=>o?'✓':'✗').join(' ')],[tx('v.int'),tx('int.'+X.kind)],[tx('v.x'),X.x]); }
   return v; },
+simple(p,r,ex){ const out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', own=ex.set&&ex.set.md===p.md, E=fmt(r.E), mev='MeV (mega-electron-volts: an energy unit for tiny particles)';
+  if(r.md==='pair'){
+    out.push(`A gamma ray (a high-energy packet of light, a photon) of ${E} ${mev} passes close to an atom's nucleus${own?', inside a cloud chamber':''}.`);
+    out.push(`Energy can turn into matter. A photon can become an <b>electron</b> plus its <b>antiparticle</b>, the positron: same mass, opposite charge. Making each one costs 0.511 MeV, so a pair costs 2 × 0.511 = <b>1.022 MeV</b>.`);
+    out.push(r.pair?`Left over: ${E} − 1.022 ${eq(r.E-1.022,fmt(2*r.K,3))} ${fmt(2*r.K,3)} MeV, shared equally: <b>${fmt(r.K,3)} MeV</b> of movement energy each. In a magnetic field their tracks curl opposite ways.`
+      :`${E} MeV is less than 1.022 MeV, so <b>no pair</b> can form, however long we wait.`);
+    out.push(r.pair?`Try it: lower the energy E below 1.022 and watch the pair disappear.`:`Try it: raise the energy E above 1.022 and watch an electron–positron pair appear.`); return out; }
+  if(r.md==='ann'){
+    out.push(`${own?'In a PET hospital scanner, a':'A'} positron (an antimatter electron) with ${E} ${mev} of movement energy meets an electron.`);
+    out.push(`Matter and antimatter <b>annihilate</b>: both vanish and their energy comes out as two gamma photons flying apart back to back.`);
+    out.push(`Total energy: 2 × 0.511 + ${E} = ${fmt(r.Etot,3)} MeV, so each photon gets ${fmt(r.Etot,3)} ÷ 2 ${eq(r.Etot/2,fmt(r.Eg,3))} <b>${fmt(r.Eg,3)} MeV</b>. Its wavelength is 1.24 ÷ ${fmt(r.Eg,3)} ${eq(1.24/pr(fmt(r.Eg,3)),fmt(r.lam,3))} ${fmt(r.lam,3)} pm (picometres: millionths of a millionth of a metre).`);
+    out.push(`Detectors catch both photons to find where they started. PET tracers are radioactive, so only trained staff handle them.`);
+    out.push(`Try it: raise the energy E and watch each photon's energy grow.`); return out; }
+  if(r.md==='qrk'){ const NM={'p':'proton','n':'neutron','π⁺':'positive pion','π⁻':'negative pion','K⁺':'positive kaon','K⁰':'neutral kaon','Λ⁰':'lambda','Σ⁺':'sigma','Ω⁻':'omega-minus'}, nm=NM[r.H[0]]||r.H[0];
+    const ch=r.qs.map(q=>th3(q.Q)), tot=ch.map((c,i)=>i?' '+c[0]+' '+c.slice(1):(c[0]==='+'?c.slice(1):'−'+c.slice(1))).join('')+' = '+sg(r.Qh);
+    out.push(`${own?'A particle collider studies':'Physicists study'} the ${nm} (${r.H[0]}) to see what it is made of.`);
+    out.push(`Protons, neutrons and their cousins (<b>hadrons</b>) are built from <b>quarks</b>: up (charge +2/3), down (−1/3) and strange (−1/3, strangeness −1). An antiquark (with a bar) has the opposite values.`);
+    out.push(`${r.H[0]} = ${QJ(r.H[1])}. Add the charges: ${tot}.`);
+    out.push(`${r.qs.length} quark${r.qs.length>2?'s':'s (quark + antiquark)'}, so it is a <b>${tx('k.'+r.H[2]).replace(/ \(.*\)/,'')}</b>, with baryon number ${r.Bh} and strangeness ${sg(r.Sh)}.`);
+    out.push(`Try it: pick another hadron and add up its quark charges.`); return out; }
+  if(r.md==='beta'){
+    out.push(`${own?'Bananas contain a little radioactive potassium-40. In':'In'} a nucleus, a neutron turns into a proton, giving out an electron and an antineutrino, with ${E} ${mev} to share.`);
+    out.push(`In <b>beta decay</b>, n → p + e⁻ + antineutrino. The antineutrino is a tiny, neutral "ghost" particle. The energy can be shared between it and the electron in any split.`);
+    if(r.E<=0){ out.push(`With 0 MeV there is no energy to share, so this decay cannot happen.`); out.push(`Try it: raise the energy E and watch the electron's share appear on the spectrum.`); return out; }
+    out.push(`The electron gets ${fmt(r.f)}%: ${fmt(r.f)}% of ${E} = <b>${fmt(r.Ke,3)} MeV</b>; the antineutrino gets ${E} − ${fmt(r.Ke,3)} ${eq(r.E-pr(fmt(r.Ke,3)),fmt(r.Ev,3))} ${fmt(r.Ev,3)} MeV.`);
+    out.push(`So electrons come out with every energy from 0 to ${E} MeV. That spread was the clue that led to the neutrino.`+(own?` A banana's radioactivity is tiny and harmless.`:''));
+    out.push(`Try it: slide the electron's share and watch the dot move along the energy spectrum.`); return out; }
+  const X=r.X, row=a=>`Q ${sg(a[0])}, B ${sg(a[1])}, L ${sg(a[2])}, S ${sg(a[3])}`;
+  out.push(`${own?'Cosmic rays hitting the air start reactions like this one':'Look at this reaction'}: <b>${RN[r.ri]}</b>.`);
+  out.push(`In every reaction, <b>charge</b> (Q), <b>baryon number</b> (B: +1 for each proton-like particle) and <b>lepton number</b> (L: +1 for each electron-like particle) must be the same before and after. Strangeness (S) may change only in weak reactions.`);
+  out.push(`Before: ${row(X.bef)}. After: ${row(X.aft)}.`);
+  out.push(X.allowed?`Q, B and L all balance, so it is <b>allowed</b>, by the ${tx('int.'+X.kind)} interaction (carried by ${{'g (π)':'gluons, or pions between protons and neutrons','W± / Z⁰':'W and Z particles','γ':'photons'}[X.x]||X.x}).`:`${X.bad.replace(', ',' and ')} ${X.bad.includes(',')?'do':'does'} not balance, so it is <b>forbidden</b>: it is never seen.`);
+  out.push(`Try it: pick another reaction and check which numbers balance.`);
+  return out; },
 talk(p,r,ex){ const U=tx('u.mev'), X=r.X;
   const o={E:fmt(r.E),K:fmt(r.K,3),Eg:fmt(r.Eg,3),lam:fmt(r.lam,3),h:r.H[0],q:QJ(r.H[1]),Q:sg(r.Qh),S:sg(r.Sh),B:String(r.Bh),kind:tx('k.'+r.H[2]),Ke:fmt(r.Ke,3),Ev:fmt(r.Ev,3),f:fmt(r.f,0),
     r:RN[r.ri],int:tx('int.'+X.kind),x:X.x,bad:X.bad,u:U};

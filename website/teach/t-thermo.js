@@ -35,6 +35,28 @@ vals(p,r,ex){ const k=kindOf(ex);
   if(k==='fridge') return [[tx('v.Qf'),fmt(p.Q)+' kJ'],[tx('v.Wf'),fmt(p.W)+' kJ'],[tx('v.Qh'),fmt(r.Qh)+' kJ'],[tx('v.cop'),fmt(r.cop)]];
   if(k==='cooker') return [[tx('v.Qc'),fmt(p.Q)+' kJ'],[tx('v.Wc'),fmt(p.W)+' kJ'],[tx('v.dU'),fmt(r.dU)+' kJ']];
   return [[tx('v.Qe'),fmt(p.Q)+' kJ'],[tx('v.We'),fmt(p.W)+' kJ'],[tx('v.Qo'),r.bad?'—':fmt(r.Qo)+' kJ'],[tx('v.eta'),r.bad?'—':fmt(r.eta)+' %'],[tx('v.ok'),r.bad?tx('v.no'):tx('v.yes')]]; },
+simple(p,r,ex){ const k=kindOf(ex), id=ex.id, out=[], Q=fmt(p.Q), W=fmt(p.W), kj='kJ (kilojoules: thousands of joules of energy)';
+  const name={car:'A car engine',loco:'A steam locomotive',piston:'A gas engine',pump:'A gas engine'}[id]||'An engine';
+  if(r.pr===1) out.push(`Gas in a cylinder sits in a water bath, so its temperature stays the same while it expands and does W = ${W} ${kj} of work pushing the piston.`);
+  else if(r.pr===2) out.push(id==='pump'?`Pushing a bicycle pump quickly does W = ${W} ${kj} of work on the air inside, too fast for heat to escape.`:`Gas inside insulated walls expands quickly and does W = ${W} ${kj} of work, with no heat in or out.`);
+  else if(k==='fridge') out.push(`A fridge uses W = ${W} ${kj} of electrical work to move Q = ${Q} kJ of heat out of the food space.`);
+  else if(k==='cooker') out.push(`A pressure cooker gets Q = ${Q} ${kj} of heat from the stove, and its steam does W = ${W} kJ of work pushing out through the whistle.`);
+  else out.push(`${name} takes in Q = ${Q} ${kj} of heat from its fuel and does W = ${W} kJ of useful work.`);
+  out.push(`Energy is never made or destroyed. Heat put in (Q) either raises the gas's <b>stored energy</b> (ΔU: how hard its molecules jiggle) or leaves as <b>work</b> (W: pushing something). Stored = heat in − work out.`);
+  if(r.pr===1){ out.push(`The temperature stays fixed, so the stored energy does not change: ΔU = 0. So heat in must equal work out: Q = <b>${W} kJ</b> flows in from the bath.`);
+    out.push(`Try it: switch the process to "Q = 0" and watch the walls become insulated.`); }
+  else if(r.pr===2){ out.push(id==='pump'?`No heat flows (Q = 0), so all the work goes into stored energy: ΔU = <b>+${W} kJ</b>. That is why the pump gets warm.`:`No heat flows (Q = 0), so the work comes out of the stored energy: ΔU = <b>−${W} kJ</b>, and the gas cools down.`);
+    out.push(`Try it: switch the process to "ΔT = 0" and watch the insulated walls become a water bath.`); }
+  else if(k==='fridge'){ out.push(`It gives out ${Q} + ${W} = <b>${fmt(r.Qh)} kJ</b> at the back, which is why the coils there feel warm. Each 1 kJ of work moves ${fmt(r.cop)} kJ of heat out.`);
+    out.push(`Try it: raise the work W and watch the heat given out at the back grow.`); }
+  else if(k==='cooker'){ out.push(`Stored energy changes by ${Q} − ${W} = <b>${fmt(r.dU).replace('-','−')} kJ</b>`+(r.dU<0?`: it falls, so the cooker cools down.`:`: the water, steam and food heat up.`)+` Never open a pressure cooker while it is under pressure.`);
+    out.push(`Try it: raise the work W and watch the stored energy ΔU shrink.`); }
+  else if(r.bad){ out.push(`W = ${W} kJ is more than Q = ${Q} kJ: <b>impossible</b>. An engine cannot give out more energy than it takes in.`);
+    out.push(`Try it: lower W below Q and watch "impossible: W > Q" disappear.`); }
+  else { out.push(`Waste heat = ${Q} − ${W} = ${fmt(r.Qo)} kJ. Efficiency (useful share) = ${W} ÷ ${Q} = <b>${fmt(r.eta)}%</b>.`
+      +(Math.abs(p.W-p.Q)<1e-9?` 100% is just a what-if: every real engine must let some heat out.`:id==='car'?` Petrol engines manage about 25–35%.`:id==='loco'?` Most heat escapes with the smoke and used steam.`:` No heat engine reaches 100%.`));
+    out.push(`Try it: raise W above Q and watch "impossible: W > Q" appear.`); }
+  return out; },
 talk(p,r,ex){ const k=kindOf(ex), n={Q:fmt(p.Q),W:fmt(p.W),Qo:fmt(r.Qo),eta:fmt(r.eta),Qh:fmt(r.Qh),cop:fmt(r.cop),dU:fmt(r.dU)};
   const a=k==='fridge'?[tx('t1f',n),tx('t2f')]:k==='cooker'?[tx('t1c',n),tx('t2c')]:[r.bad?tx('t1x',n):tx('t1e',n),tx('t2e')];
   if(r.pr===1) return [tx('i1',n),tx('i2'),tx('i3'),tx('t5'),tx('t9')];

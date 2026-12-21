@@ -36,6 +36,21 @@ calc(p){ const e=clamp(+p.e||0,0,0.97), a=+p.a||1, Ts=period({ctr:p.ctr,a}), nea
 vals(p,r,ex){ const v=[[tx('v.ctr'),isE(p)?tx('c.earthc'):tx('c.sun')],[tx('v.a'),astr(p,r.a)+(isE(p)?'':' ('+fmt(r.a*149.6)+' × 10⁶ km)')],[tx('v.T'),tstr(r.Ts)],
   [tx('v.e'),fmt(r.e,2)],[tx('v.near'),astr(p,r.near)],[tx('v.far'),astr(p,r.far)],[tx('v.k'),'× '+fmt(r.k)]];
   if(r.crash) v.push([tx('v.warn'),tx('v.crash')]); return v; },
+simple(p,r,ex){ const id=ex.id, E=isE(p), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const own=(ex.set&&ex.set.ctr)===p.ctr, who=own?{mars:'Mars',moon:'The Moon',geo:'A TV satellite',comet:'A comet'}[id]:'A body';
+  out.push(`${who||'A body'} goes round ${E?'the Earth':'the Sun'} on an oval path with an average size (half its long width) of ${astr(p,r.a)}`+(E?'':` (AU: Earth's distance from the Sun, about 150 million km)`)+`. Its stretch is e = ${fmt(r.e,2)} (0 = a perfect circle, near 1 = a long, thin oval).`);
+  out.push(`Kepler's laws: orbits are ovals, and the bigger the orbit, the longer one trip takes, even more than in proportion: time × time grows like size × size × size. A body also moves <b>fastest when closest</b>.`);
+  if(E){ const g=42.164, q=r.a/g, d=r.Ts/DAY;
+    const G0=period({ctr:EARTH,a:g})/3600, h=r.Ts/3600;
+    out.push(`A geostationary orbit (42,164 km) takes ${fmt(G0,1)} hours. This orbit is ${fmt(q,3)} times that size, so one trip takes ${fmt(G0,1)} × √(${fmt(q,3)}³) ${eq(pr(fmt(G0,1))*Math.sqrt(Math.pow(pr(fmt(q,3)),3)),fmt(h,1))} ${fmt(h,h<1?3:1)} hours, which is <b>${tstr(r.Ts)}</b> (√ means square root; ³ means size × size × size).`); }
+  else { const y=r.Ts/YR;
+    out.push(`Earth (1 AU) takes 1 year. Here: ${fmt(r.a)} × ${fmt(r.a)} × ${fmt(r.a)} ${eq(Math.pow(pr(fmt(r.a)),3),fmt(Math.pow(r.a,3)))} ${fmt(Math.pow(r.a,3))}, and the square root of that is <b>${fmt(y)} years</b> (${fmt(r.Ts/DAY)} days).`); }
+  out.push(r.e<0.005?`A circle: the distance stays ${astr(p,r.a)}, so the speed stays the same all the way round.`
+    :`Closest: ${astr(p,r.near)}; farthest: ${astr(p,r.far)}. At the closest point it moves <b>${fmt(r.k)} times faster</b> than at the farthest (equal areas in equal times).`);
+  if(r.crash) out.push(`But the closest point is inside ${E?'the Earth':'the Sun'}, so it would crash: just a what-if.`);
+  if(r.en) out.push(`Orbit energy: ${fmt(r.En).replace('-','−')} MJ for each kg (megajoules: millions of joules). Below zero means it is <b>trapped</b> by gravity; at 0 it would escape. Bigger orbits are closer to 0.`);
+  out.push(r.e<0.005?`Try it: raise the stretch e and watch the "fastest" and "slowest" points appear.`:`Try it: double the orbit size a and watch the period grow about 2.8 times.`);
+  return out; },
 talk(p,r,ex){ return [isE(p)?tx('t1e',{a:fmt(r.a*1000),T:tstr(r.Ts)}):tx('t1s',{a:fmt(r.a),T:fmt(r.Ts/YR),d:fmt(r.Ts/DAY)}),
   tx('t2',{T2:tstr(r.Ts*Math.pow(2,1.5))}), tx('t3',{k:fmt(r.k),e:fmt(r.e,2)}), tx('t4.'+ex.id), tx('t5',{E:fmt(r.En,3),K:fmt(-r.En,3),U:fmt(2*r.En,3)}), tx('t6',{vn:fmt(r.vn/1000,3),vf:fmt(r.vf/1000,3),k:fmt(r.k)})]; },
 draw(c,W,H,p,r,t,ex){

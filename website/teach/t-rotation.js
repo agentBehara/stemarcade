@@ -32,6 +32,23 @@ vals(p,r0,ex){ const r=this.full(p,ex); return [[tx('v.tau'),fmt(r.tau)+' N·m']
 full(p,ex){ const k=kOf(ex), tau=p.F*p.r, I=k*p.m*p.R*p.R, a=I>0?tau/I:0, md=p.md===UP?1:p.md===BRK?2:0, w0=+p.w0||0, ts=Math.max(+p.ts||0.1,0.1);
   const tstop=md===2&&a>0?w0/a:Infinity, te=Math.min(ts,tstop), we=md===2?Math.max(0,w0-a*te):w0+a*ts, th=md===2?w0*te-0.5*a*te*te:w0*ts+0.5*a*ts*ts;
   return {k,tau,I,a,md,w0,ts,te,tstop,we,th,n:th/(2*Math.PI),Wk:tau*th}; },
+simple(p,r0,ex){ const r=this.full(p,ex), id=ex.id, out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const F=fmt(p.F), rr=fmt(p.r), m=p.m<1?fmt(p.m*1000)+' g':fmt(p.m)+' kg', R=fmt(p.R), tau=fmt(r.tau), I=fmt(r.I,r.I<0.01?6:3), a=fmt(r.a);
+  out.push(({door:`You push a ${m} door, ${R} m wide, with ${F} N (newtons: how hard you push), ${rr} m from the hinge.`,
+    top:`A string pulls with ${F} N (newtons) on a top's stem, ${rr} m from its middle. The top is ${m}, ${R} m from middle to edge.`,
+    fly:`A ${m} flywheel, ${R} m from middle to rim, is pushed with ${F} N (newtons) at ${rr} m from its axle.`,
+    cycle:`The chain pulls with ${F} N (newtons) on the sprocket, ${rr} m from the axle of a ${m} wheel of radius ${R} m.`,
+    fan:`After switch-off, friction of ${F} N (newtons) acts ${rr} m from the middle of a ${m} fan with ${R} m blades.`}[id]||`A force of ${F} N acts ${rr} m from the axis of a ${m} body, ${R} m in size.`));
+  out.push(`A <b>torque</b> is a turning push: force × distance from the turning point. A body's <b>moment of inertia</b> says how hard it is to spin: more mass, or mass further out, makes it harder. Spin-up rate = torque ÷ moment of inertia.`);
+  out.push(`Torque = ${F} × ${rr} ${eq(p.F*p.r,tau)} <b>${tau} N·m</b> (newton-metres). Moment of inertia = ${fmt(r.k,2)} (shape factor: ${tx('k.'+id)}) × ${fmt(p.m)} × ${R} × ${R} ${eq(pr(fmt(r.k,2))*p.m*p.R*p.R,I)} ${I} kg·m².`);
+  out.push(`${r.md===2?'Slow-down':'Spin-up'} rate = ${tau} ÷ ${I} ${eq(pr(tau)/pr(I),a)} <b>${a} radians per second, every second</b> (1 turn = 6.28 radians).`);
+  if(r.md===2) out.push(r.tstop<=r.ts?`Here it is a slow-down: starting at ${fmt(r.w0)} rad/s, it stops after ${fmt(r.w0)} ÷ ${a} ${eq(pr(fmt(r.w0))/pr(a),fmt(r.tstop))} <b>${fmt(r.tstop)} s</b>, turning about ${fmt(r.n)} times on the way.`
+    :`Here it is a slow-down: starting at ${fmt(r.w0)} rad/s, after ${fmt(r.ts)} s it still spins at ${fmt(r.we)} rad/s, having turned about ${fmt(r.n)} times.`);
+  else if(r.md===1) out.push(`Starting at ${fmt(r.w0)} rad/s, after ${fmt(r.ts)} s it spins at ${fmt(r.w0)} + ${a} × ${fmt(r.ts)} ${eq(pr(fmt(r.w0))+pr(a)*pr(fmt(r.ts)),fmt(r.we))} <b>${fmt(r.we)} rad/s</b>, having turned about ${fmt(r.n)} times.`);
+  else out.push(`So after 1 second it spins at ${a} rad/s, about ${fmt(r.a/(2*Math.PI))} turns per second.`);
+  if(id==='door'&&(p.r>p.R||p.F>1500)) out.push(p.r>p.R?`Pushing ${rr} m from the hinge, beyond the door's ${R} m edge, is just a what-if.`:`No person can push that hard (about 1,500 N at most): just a what-if.`);
+  out.push(id==='door'?`Try it: push nearer the hinge (smaller lever arm r) and watch the door swing open more slowly.`:r.md===2?`Try it: make the force F smaller and watch it take longer to stop.`:`Try it: make the radius R twice as big and watch the spin-up rate drop to a quarter.`);
+  return out; },
 talk(p,r0,ex){ const r=this.full(p,ex);
   return [tx('t1',{F:fmt(p.F),r:fmt(p.r),tau:fmt(r.tau)}), tx('t2',{k:fmt(r.k,2),m:fmt(p.m),R:fmt(p.R),I:fmt(r.I,r.I<0.01?6:3),a:fmt(r.a),w:fmt(r.a),f:fmt(r.a/(2*Math.PI))}),
     tx('t3',{half:fmt(r.tau/2),a2:fmt(r.a/2)}), tx('t4.'+(KS[ex.id]?ex.id:'fly'),{f:fmt(r.a/(2*Math.PI))}),

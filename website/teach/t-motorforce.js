@@ -20,6 +20,17 @@ examples:[
 ],
 calc(p){ const F=p.B*p.I*p.L; return {F,kg:F/9.8,F2:2*F}; },
 vals(p,r,ex){ return [[tx('v.F'),sig(r.F)+' N'],[tx('v.kg'),sig(r.kg)+' kg'],[tx('v.dir'),tx('v.up')]]; },
+simple(p,r,ex){ const B=fmt(p.B), I=fmt(p.I), L=fmt(p.L), F=sig(r.F), BI=p.B*p.I, out=[], pr=x=>+String(x).replace(/,/g,'');
+  out.push({motor:`In the school lab, a small DC motor`,speaker:`A loudspeaker's coil`,ceiling:`A ceiling fan's motor`,train:`An electric train's motor`}[ex.id]
+    +` has ${L} m of wire inside a magnet's field of ${B} T (tesla: how strong the magnet is). The wire carries ${I} A (amperes: how much electricity flows).`);
+  out.push(`A wire carrying current inside a magnet's field gets a sideways <b>push</b> (a force). More field, more current or more wire in the field means a bigger push. This push spins every electric motor.`);
+  out.push(`Field × current = ${B} × ${I} = ${sig(BI)}. Times the length: ${sig(BI)} × ${L} ${Math.abs(pr(sig(BI))*p.L-r.F)<1e-9*Math.max(1,r.F)?'=':'≈'} <b>${F} N</b> (newtons: how hard it pushes).`);
+  out.push(`That is like holding up ${r.kg<1?fmt(r.kg*1000)+' g (grams)':sig(r.kg)+' kg'}. Which way? Use your <b>left hand</b>: first finger = field, second finger = current, thumb = push.`);
+  if((ex.id==='motor'||ex.id==='speaker')&&p.I>20||ex.id==='ceiling'&&p.I>10) out.push(`${I} A would make this thin wire melt: just a what-if.`);
+  if(ex.id==='ceiling') out.push(`A fan runs on mains electricity, which can kill: only a licensed electrician should open it.`);
+  if(ex.id==='train') out.push(`Train power lines carry thousands of volts: never climb near them.`);
+  out.push(`Try it: double the current and watch the pink push arrow (F) grow twice as long.`);
+  return out; },
 talk(p,r,ex){ const o={B:fmt(p.B),I:fmt(p.I),L:fmt(p.L),F:sig(r.F),I2:fmt(2*p.I),F2:sig(r.F2),kg:sig(r.kg)};
   return [tx('t1',o),tx('t2',o),tx('t3.'+ex.id),tx('t4.'+ex.id,o)]; },
 draw(c,W,H,p,r,t,ex){

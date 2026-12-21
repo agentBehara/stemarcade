@@ -33,6 +33,19 @@ examples:[
 calc(p){ const r=p.r/1000, V=4/3*Math.PI*r*r*r, W=V*p.rs*G, B=V*p.rf*G, eta=Math.max(p.eta,1e-6), v=2*r*r*(p.rs-p.rf)*G/(9*eta), D=6*Math.PI*eta*r*Math.abs(v);
   const Re=p.rf*Math.abs(v)*2*r/eta, t10=Math.abs(v)>0?0.1/Math.abs(v):Infinity; return {W,B,D,v,Re,t10}; },
 vals(p,r,ex){ return [[tx('v.v'),vf(r.v)],[tx('v.W'),sci(r.W)+' N'],[tx('v.B'),sci(r.B)+' N'],[tx('v.D'),sci(r.D)+' N'],[tx('v.Re'),sci(r.Re)+' · '+tx(r.Re<1?'c.ok':'c.no')],[tx('v.t10'),r.t10<1e6?fmt(r.t10)+' s':'—']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], d=p.rs-p.rf, eta=fmt(p.eta,p.eta<0.01?4:undefined), rr=p.r<0.1?fmt(p.r*1000)+' µm (micrometres: thousandths of a mm)':fmt(p.r)+' mm';
+  out.push({ball:`In the lab, a steel ball`,honey:`A glass bead`,engine:`A metal ball`,blood:`A red blood cell`}[id]+` of radius ${rr} (density ${fmt(p.rs)} kg/m³: how heavy each cubic metre is) moves through `
+    +{ball:'glycerine',honey:'honey',engine:'cold engine oil',blood:'blood plasma'}[id]+` (density ${fmt(p.rf)} kg/m³, viscosity ${eta} Pa·s: how thick and sticky it is; water is 0.001).`);
+  out.push(`A thick liquid <b>drags</b> on anything moving through it. A sinking ball speeds up until the drag and the liquid's push up (<b>upthrust</b>) balance its weight; then it moves at one steady speed.`);
+  if(Math.abs(d)<1e-9){ out.push(`Both densities are the same, so weight and upthrust balance: it just <b>hangs still</b> in the liquid.`); }
+  else { out.push(d>0?`It is heavier than the liquid by ${fmt(p.rs)} − ${fmt(p.rf)} = ${fmt(d)} kg/m³, so it <b>sinks</b>.`:`It is lighter than the liquid by ${fmt(p.rf)} − ${fmt(p.rs)} = ${fmt(-d)} kg/m³, so it <b>rises</b>.`);
+    const rm=p.r/1000, rs=rm>=0.001?fmt(rm,4):String(+rm.toPrecision(3));
+    out.push(`Steady speed = 2 × r × r × ${fmt(Math.abs(d))} × 9.8 ÷ (9 × ${eta}), with the radius r = ${rs} m: <b>${vf(Math.abs(r.v))}</b>`+(r.t10<1e6?`, so 10 cm takes ${r.t10>=3600?'about '+fmt(r.t10/3600)+' hours':fmt(r.t10)+' s'}.`:'.')+` A ball twice as wide goes 4 times faster.`);
+    out.push(r.Re<1?`The flow round it is slow and smooth, so this rule (Stokes' law) works.`:`But it moves too fast for smooth flow, so the real speed is less than this rule says.`); }
+  if(id==='blood') out.push(`Blood tests measure this settling in mm per hour; only a doctor can say what a result means.`);
+  else if(id==='engine') out.push(`Cold oil is thick, which is why engines are hard to turn on winter mornings.`);
+  out.push(`Try it: double the viscosity and watch the steady speed halve.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), rise=r.v<0;
   return [tx(rise?'t1r':'t1',{v:vf(Math.abs(r.v)),W:sci(r.W),B:sci(r.B),D:sci(r.D)}), tx('t2',{v2:vf(Math.abs(r.v)/2),v4:vf(Math.abs(r.v)*4)}),
     tx(r.Re<1?'t3':'t3b',{Re:sci(r.Re)}), tx('t4.'+id,{vw:vf(Math.abs(r.v)*p.eta/0.001),vh:vf(Math.abs(r.v)*p.eta/0.01),h:fmt(Math.abs(r.v)*3.6e6)})]; },

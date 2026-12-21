@@ -26,6 +26,22 @@ calc(p){ const I1=p.m*p.r1*p.r1, I2=p.m*p.r2*p.r2, k=I2>0?I1/I2:1, f2=p.f1*k, w1
   return {I1,I2,k,f2,w1,w2,L,E1:0.5*I1*w1*w1,E2:0.5*I2*w2*w2}; },
 vals(p,r,ex){ return [[tx('v.I1'),fmt(r.I1,dig(r.I1))+' kg·m²'],[tx('v.I2'),fmt(r.I2,dig(r.I2))+' kg·m²'],[tx('v.f1'),fmt(p.f1)+' Hz ('+fmt(r.w1)+' '+tx('u.w')+')'],
   [tx('v.f2'),fmt(r.f2)+' Hz ('+fmt(r.w2)+' '+tx('u.w')+')'],[tx('v.L'),fmt(r.L,dig(r.L))+' kg·m²/s'],[tx('v.E'),'× '+fmt(r.k)]]; },
+simple(p,r,ex){ const id=['skater','diver','chair','drain'].includes(ex.id)?ex.id:'skater', out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const m=p.m<1?fmt(p.m*1000)+' g':fmt(p.m)+' kg', r1=fmt(p.r1), r2=fmt(p.r2), f1=fmt(p.f1), f2=fmt(r.f2), k=fmt(r.k), I1=fmt(r.I1,dig(r.I1)), I2=fmt(r.I2,dig(r.I2));
+  const inn=p.r2<=p.r1, turns=v=>`${v} turn${v==='1'?'':'s'} per second`;
+  out.push({skater:`An ice skater spins at ${turns(f1)}. About ${m} of her mass moves in a circle ${r1} m from the middle, then she ${inn?'pulls her arms in':'stretches her arms out'} to ${r2} m.`,
+    diver:`A diver leaves the board turning at ${turns(f1)}, with ${m} of body spread ${r1} m from the middle; then he ${inn?'tucks it in':'opens out'} to ${r2} m.`,
+    chair:`You sit on a spinning chair turning at ${turns(f1)}, holding dumbbells. Your ${m} acts ${r1} m out, then you ${inn?'pull the weights in':'push the weights out'} to ${r2} m.`,
+    drain:`${m} of water swirls at ${turns(f1)}, ${r1} m from a sink's drain, then drifts ${inn?'in':'out'} to ${r2} m.`}[id]);
+  out.push(`A spinning thing keeps its <b>angular momentum</b> ("amount of spin" = how spread out its mass is × how fast it turns) unless something twists it. So if the mass moves <b>in</b>, the spin goes <b>faster</b>.`);
+  out.push(`"Spread" (moment of inertia) = mass × radius × radius: ${fmt(p.m)} × ${r1} × ${r1} ${eq(p.m*p.r1*p.r1,I1)} ${I1} at the start, and ${fmt(p.m)} × ${r2} × ${r2} ${eq(p.m*p.r2*p.r2,I2)} ${I2} after (kg·m²).`);
+  out.push(r.k>1+1e-9?`The spread shrinks ${I1} ÷ ${I2} ${eq(pr(I1)/pr(I2),k)} ${k} times, so the spin grows ${k} times: ${f1} × ${k} ${eq(p.f1*pr(k),f2)} <b>${turns(f2)}</b>.`
+    :r.k<1-1e-9?`The mass moves <b>out</b>, so the spread grows and the spin slows: ${f1} × ${k} ${eq(p.f1*pr(k),f2)} <b>${turns(f2)}</b>.`:`The radius does not change, so the spin stays <b>${turns(f2)}</b>.`);
+  if(id!=='drain'&&(p.m<20||p.m>150||p.r1>1.2||p.r2>1.2)) out.push(`A person with that mass or reach is just a what-if.`);
+  else if(r.f2>5&&id!=='drain') out.push(`${f2} turns a second is far faster than any person can spin: just a what-if.`);
+  out.push({skater:`To slow down, skaters stretch their arms out again.`,diver:`Before entering the water the diver opens out to slow down.`,chair:`Keep a partner holding the chair steady when you try this.`,drain:`That is why a gentle swirl becomes a fast whirlpool at the plughole.`}[id]);
+  out.push(`Try it: make the radius after pulling in (r₂) half of r₁ and watch the spin become 4 times faster.`);
+  return out; },
 talk(p,r,ex){ const id=['skater','diver','chair','drain'].includes(ex.id)?ex.id:'skater';
   return [tx('t1',{I1:fmt(r.I1,dig(r.I1)),I2:fmt(r.I2,dig(r.I2)),f1:fmt(p.f1),f2:fmt(r.f2),k:fmt(r.k)}), tx('t2',{L:fmt(r.L,dig(r.L)),k:fmt(r.k)}),
     tx('t3',{f:fmt(p.f1*4)}), tx('t4.'+id,{f2:fmt(r.f2)}), tx('t5',{L:fmt(r.L,dig(r.L)),t2:fmt(r.L/2,dig(r.L/2))})]; },

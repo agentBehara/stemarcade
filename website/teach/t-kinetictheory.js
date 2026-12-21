@@ -42,6 +42,26 @@ calc(p){ const T=Math.max(p.T,1), M=Math.max(p.M,1)/1000, v=Math.sqrt(3*R8*T/M),
 vals(p,r,ex){ const mk=tx('u.molK');
   if(r.mo===1) return [['f',String(r.fd)],[tx('v.U'),sci(r.U)+' J'],[tx('v.Um'),fmt(r.Um/1000,3)+' kJ'],['Cv',fmt(r.Cv,3)+' '+mk],['Cp',fmt(r.Cp,3)+' '+mk],['γ = Cp ÷ Cv',fmt(r.g,3)]];
   return [[tx('v.rms'),fmt(r.v)+' m/s'],[tx('v.avg'),fmt(r.va)+' m/s'],[tx('v.mp'),fmt(r.vm)+' m/s'],[tx('v.ke'),sci(r.ke)+' J'],[tx('v.kem'),fmt(r.kem/1000,2)+' kJ'],[tx('v.tc'),fmt(r.tc,1)+' °C'],[tx('v.lam'),fmt(r.lam*1e9,3)+' nm']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], T=fmt(p.T), M=fmt(p.M), v=fmt(r.v);
+  const own=ex.set&&ex.set.M===p.M, gas=own?{room:'Air',hydrogen:'Hydrogen gas',tyre:'Air',syringe:'Gas',helium:'Helium'}[id]:'A gas';
+  out.push(gas+({room:` in a room`,hydrogen:` high in the atmosphere`,tyre:` in a car tyre on a hot day`,syringe:` in a sealed syringe`,helium:` in a party balloon`}[id]||'')
+    +` is at ${T} K (kelvin: degrees counted from absolute zero; that is ${fmt(r.tc,1).replace('-','−')} °C). Its molar mass is ${M} (how heavy a fixed huge number of its molecules is, in grams; air is about 29, hydrogen 2).`);
+  if(r.mo===1){ const f=r.fd, ways={3:'move in 3 directions',5:'move in 3 directions and turn 2 ways',6:'move in 3 directions and turn 3 ways',7:'move in 3 directions, turn 2 ways and vibrate (counted as 2)'}[f];
+    out.push(`A gas is countless tiny <b>molecules</b>. Each one stores energy in every way it can move, and each way gets an <b>equal share</b> of the heat.`);
+    out.push(`Here each molecule can ${ways}: f = ${f} ways${f===3?' (single atoms, like helium)':f===5?' (two-atom molecules, like air)':f===6?' (bent molecules, like water vapour)':' (two-atom molecules when very hot)'}.`);
+    out.push(`Heat to warm 1 mole (that fixed huge number of molecules) by 1 degree with the volume fixed: ${f} ÷ 2 × 8.314 = <b>${fmt(r.Cv,3)} J</b>. With the pressure fixed, add 8.314: ${fmt(r.Cp,3)} J. Their ratio is ${fmt(r.g,3)}.`);
+    out.push(`Try it: switch f between 3 (helium) and 5 (air) and watch the ratio γ change between 1.67 and 1.4.`); return out; }
+  out.push(`A gas is countless tiny <b>molecules</b> flying about and bouncing off each other and the walls. Hotter means <b>faster</b>, and lighter molecules move faster at the same temperature.`);
+  out.push(`Typical speed = √(3 × 8.314 × ${T} ÷ ${fmt(p.M/1000,3)}) = <b>${v} m/s</b> (8.314 is the gas constant; the molar mass is in kg; √ means square root). That is ${fmt(r.v*3.6)} km/h${r.v*3.6>900?', faster than a passenger jet':''}.`);
+  out.push({room:`They zig-zag, hitting each other billions of times a second, which is why a smell takes many seconds to cross a room. Their pushes on the walls make the air pressure.`,
+    hydrogen:`Escape speed from Earth is 11,200 m/s, ${fmt(11200/r.v)} times this. `+(11200/r.v<6?`That is less than about 6 times, so the fastest molecules escape and the gas slowly leaks into space.`:`That is more than about 6 times, so Earth keeps this gas.`),
+    tyre:`Hotter air hits the tyre wall harder and more often, so its pressure rises. Check tyre pressure when the tyres are cold.`,
+    syringe:`Push the plunger slowly: the speed stays ${v} m/s, but the molecules hit the walls more often, so the pressure rises.`,
+    helium:`Light helium atoms move fast and slip out through tiny gaps in the rubber, which is why a balloon goes flat in a day or two.`}[id]);
+  if(p.T<90&&p.M>20) out.push(`This cold, air would already be a liquid: just a what-if.`);
+  else if(id!=='hydrogen'&&p.T>400) out.push(`Gas this hot in a ${{room:'room',tyre:'tyre',syringe:'syringe',helium:'balloon'}[id]} is just a what-if.`);
+  out.push(`Try it: make the temperature 4 times bigger and watch the speed curve stretch: the typical speed doubles.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), T=Math.max(p.T,1);
   const extra={helium:{P:fmt(1.2*r.v*r.v/3000,0)},room:{P:fmt(1.2*r.v*r.v/3000,0)},hydrogen:{k:fmt(11200/Math.max(r.v,1),1)},tyre:{P:fmt(320*T/300,0),tc:fmt(r.tc,0)},syringe:{v:fmt(r.v)}}[id];
   const lm={lam:fmt(r.lam*1e9,3),T:fmt(T),v:fmt(r.v)};

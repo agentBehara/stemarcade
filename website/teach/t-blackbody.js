@@ -38,6 +38,30 @@ calc(p){ const T=Math.max(+p.T||300,1), lm=B/T, M=SIG*Math.pow(T,4), P=M*p.A, E=
 vals(p,r,ex){
   if(r.co) return [[tx('p.lam'),fmt(r.lam)+' pm'],[tx('p.th'),fmt(r.th)+'°'],[tx('v.dl'),fmt(r.dl,3)+' pm'],[tx('v.l2'),fmt(r.l2,3)+' pm'],[tx('v.p'),sci(r.mom)+' kg m/s'],[tx('v.K'),fmt(r.K)+' eV']];
   return [[tx('p.T'),fmt(p.T)+' K ('+fmt(r.tc)+' °C)'],[tx('v.lm'),flm(r.lm)+' · '+tx(r.reg)],[tx('v.M'),sci(r.M)+' W/m²'],[tx('v.P'),sci(r.P)+' W'],[tx('v.E'),fmt(r.E,3)+' eV']]; },
+simple(p,r,ex){ const out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const wd=x=>{ const a=Math.abs(x); return a>=1e12?fmt(x/1e12)+' trillion':a>=1e9?fmt(x/1e9)+' billion':a>=1e6?fmt(x/1e6)+' million':a>=0.01||a===0?fmt(x):fmt(x,1-Math.floor(Math.log10(a))); };
+  if(r.co){ const l=fmt(r.lam,1), dl=fmt(r.dl,3), l2=fmt(r.l2,3), E1=fmt(r.E1), E2=fmt(r.E2), K=fmt(r.K);
+    out.push((ex.id==='scan'?`An airport scanner shines X-rays into a bag.`:`X-rays shine onto a block of matter.`)+` Their wave is ${l} pm long (picometres: a million-millionth of a metre). Some bounce off electrons at an angle of ${fmt(r.th)}°.`);
+    out.push(`X-rays come in tiny packets of energy called <b>photons</b>. A photon hits an electron like one snooker ball hitting another: it gives the electron some energy and comes away with a <b>longer</b> wave (less energy).`);
+    if(r.th<=0) out.push(`At 0° the X-ray goes straight on without hitting anything: the wave stays ${l} pm and the electron gets nothing.`);
+    else { out.push(`The stretch depends only on the angle: 0 at 0°, 2.426 pm at 90°, and the most, 4.852 pm, bouncing straight back at 180°. Here it is ${dl} pm, so the new wave = ${l} + ${dl} = <b>${l2} pm</b>.`);
+      out.push(`Energy (in eV, electron-volts: a tiny energy unit): ${E1} before − ${E2} after ${eq(pr(E1)-pr(E2),K)} <b>${K} eV</b> given to the electron.${r.lam>100?' Long waves lose only a small share, so the change is hard to notice.':''}`); }
+    out.push(`Try it: slide the angle to 180° and watch the pink "out" wave (λ′) stretch the most.`);
+    return out; }
+  const T=fmt(p.T), A=fmt(p.A,p.A<0.01?5:undefined), nm=r.lm<1e-6;
+  out.push(({stove:`An electric stove coil`,sun:`The Sun's surface`,body:`A person's skin, seen by a thermal camera,`,bulb:`The thin wire in an old filament lamp`}[ex.id]||`A hot surface`)
+    +` is at ${T} K (kelvin: degrees counted from absolute zero, the coldest possible; that is ${fmt(r.tc)} °C). Its surface area is ${A} m² (square metres).`);
+  out.push(`Everything warm <b>glows</b>: it gives off light and heat rays. The hotter it is, the more it gives off, and the <b>shorter</b> the waves of its brightest colour: red-hot, then white-hot, then bluish.`);
+  const reg=r.reg==='r.vis'?'visible light, so it shines brightly':r.reg==='r.uv'?'ultraviolet, shorter than violet, which our eyes cannot see; it looks blue-white':r.lm<1.5e-6?'infrared (heat rays our eyes cannot see), just past red: most of it is invisible heat, but enough visible light comes out to shine yellow-white':p.T>=800?'infrared (heat rays our eyes cannot see); only a little is red light we can see, so it glows dull red':'infrared (heat rays our eyes cannot see), so it gives off no light we can see; only a thermal camera sees it';
+  out.push(`Brightest wave = `+(nm?`2,898,000 ÷ ${T} = <b>${fmt(r.lm*1e9)} nm</b> (nanometres: billionths of a metre)`:`2,898 ÷ ${T} = <b>${fmt(r.lm*1e6,2)} µm</b> (micrometres: millionths of a metre)`)+`. That is ${reg}.`);
+  out.push(`Each m² gives off 5.67 × (${T} ÷ 100)⁴ = ${wd(r.M)} W (watts; ⁴ means multiply by itself 4 times). Times ${A} m² = <b>${wd(r.P)} W</b>. Double the temperature and the power grows 16 times.`);
+  if(ex.id==='sun'&&Math.abs(p.T-5800)>1500) out.push(`The real Sun's surface is about 5,800 K, so this is just a what-if.`);
+  if(ex.id==='body'&&p.T>330) out.push(`A living body can never be this hot: just a what-if.`);
+  if(ex.id==='bulb'&&p.T>3600) out.push(`The lamp's tungsten wire would melt above about 3,700 K: just a what-if.`);
+  if(ex.id==='stove'&&p.T>1700) out.push(`The metal coil would melt long before this: just a what-if.`);
+  if(ex.id==='sun') out.push(`Never look straight at the Sun, even for a moment: it can harm your eyes.`);
+  out.push(`Try it: raise the temperature and watch the λₘₐₓ mark on the curve move left (shorter waves) and the glow turn whiter.`);
+  return out; },
 talk(p,r,ex){
   if(r.co){ const o={th:fmt(r.th),dl:fmt(r.dl,3),l2:fmt(r.l2,3),l:fmt(r.lam),E1:fmt(r.E1),E2:fmt(r.E2),K:fmt(r.K),p:sci(r.mom)};
     return [tx('c1',o),tx('c2',o),tx('c3'),tx('t4.'+ex.id),tx('c5',o)]; }

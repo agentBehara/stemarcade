@@ -30,6 +30,22 @@ calc(p){ const GM=G*Math.max(p.M,1e-6)*1e24, R=Math.max(p.R,1)*1000, r=R+Math.ma
   return {ve,vs,vo,per,g,vn,vh,k:ve/vn,keepN:ve>6*vn,keepH:ve>6*vh}; },
 vals(p,r,ex){ return [[tx('v.ve'),fmt(r.ve/1000,2)+' km/s'],[tx('v.vo'),fmt(r.vo/1000,2)+' km/s'],[tx('v.per'),perF(r.per)],[tx('v.g'),fmt(r.g,2)+' m/s²'],
   [tx('v.vn'),fmt(r.vn)+' m/s'],[tx('v.air'),tx(r.keepN?'c.keep':'c.lose')]]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const mr=p.M/5.97, rr=p.R/6371, f3=x=>x>=10?fmt(x):fmt(x,3), tl=s=>s<120?fmt(s)+' s':perF(s), K=Math.sqrt(2*G*5.97e24/6.371e6)/1000, ve=fmt(r.ve/1000,2), vs=fmt(r.vs/1000,2), vo=fmt(r.vo/1000,2), h=fmt(p.h);
+  const earth=Math.abs(p.M-5.97)<1e-9&&Math.abs(p.R-6371)<1e-9, moon=Math.abs(p.M-0.0735)<1e-9&&Math.abs(p.R-1737)<1e-9;
+  const body=earth?'Earth':moon?'the Moon':`a world with ${f3(mr)} times Earth's mass and ${f3(rr)} times its radius (${fmt(p.R)} km)`;
+  out.push({rocket:`A rocket wants to leave ${body}.`,moon:`A lander wants to fly back up from ${body}.`,leo:`A satellite circles ${body} at a height of ${h} km.`,noair:`Gas molecules sit on the surface of ${body}, at ${fmt(p.T)} K (kelvin: degrees counted from absolute zero).`}[id]
+    +` (The mass slider counts in 10²⁴ kg: a 1 with 24 zeros of kilograms.`+(earth?` Earth: ${fmt(p.M)}, radius 6,371 km.)`:moon?` The Moon: ${fmt(p.M,4)}, about 1/81 of Earth's, radius 1,737 km.)`:`)`));
+  out.push(`Gravity pulls everything back. Go fast enough sideways and you keep falling <b>around</b> the world without hitting it (orbit). Go about 1.41 times faster still and you <b>escape</b> for ever. More mass means higher speeds; a bigger radius means lower ones.`);
+  out.push(`Earth's escape speed is ${fmt(K,2)} km/s (kilometres every second). Here: ${fmt(K,2)} × √(${f3(mr)} ÷ ${f3(rr)}) ${eq(pr(fmt(K,2))*Math.sqrt(pr(f3(mr))/pr(f3(rr))),ve)} <b>${ve} km/s</b> (√ means square root).`);
+  out.push(`Circling just above the ground needs ${ve} ÷ 1.41 ≈ ${vs} km/s`+(p.h>0?`. At a height of ${h} km it needs ${vo} km/s, and one lap takes ${tl(r.per)}.`:`, and one lap takes ${tl(r.per)}.`));
+  if(mr/(rr*rr*rr)>5) out.push(`A world this small and heavy would be far denser than any rock: just a what-if.`);
+  if(id==='rocket') out.push(`A rocket does not leave the pad that fast: its engines push for many minutes, reaching orbit first.`);
+  else if(id==='moon') out.push(earth||moon?`That is about ${fmt(11.19/(r.ve/1000))} times less than Earth's, so a small rocket could lift astronauts back up.`:`A smaller escape speed means a smaller rocket can get away.`);
+  else if(id==='leo') out.push((p.h<100?`So low, air would quickly slow it down: just a what-if. `:'')+`Higher orbits are slower and take longer.`);
+  else out.push(`Nitrogen (air) molecules here move at about ${fmt(r.vn)} m/s; escape speed is ${fmt(r.k)} times that. A world keeps a gas only if it is more than about 6 times, so: <b>${tx(r.keepN?'c.keep':'c.lose')}</b>.`);
+  out.push(id==='noair'?`Try it: raise the mass slider until "6 × nitrogen speed" falls below the escape-speed bar.`:`Try it: raise the orbit height h and watch the orbital speed bar shrink while the time for one lap grows.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex);
   const extra={rocket:{ve:fmt(r.ve/1000,1)},moon:{ve:fmt(r.ve/1000,2),f:fmt(11186/Math.max(r.ve,1),1)},leo:{h:fmt(p.h),per:perF(r.per),n:fmt(86400/r.per,1)},noair:{vn:fmt(r.vn),k:fmt(r.k,1),air:tx(r.keepN?'c.keep':'c.lose')}}[id];
   return [tx('t1',{ve:fmt(r.ve/1000,2),h:fmt(p.h),vo:fmt(r.vo/1000,2)}), tx('t2',{vs:fmt(r.vs/1000,2),ve:fmt(r.ve/1000,2)}), tx('t3'), tx('t4.'+id,extra)]; },

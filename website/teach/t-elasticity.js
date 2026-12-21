@@ -37,6 +37,24 @@ vals(p,r,ex){
   if(r.mo===1) return [[tx('v.A'),fmt(r.A*1e6)+' mm²'],[tx('v.ss'),sci(r.s)+' N/m²'],[tx('v.th'),sci(r.e)+' (= '+sci(r.deg)+'°)'],[tx('v.dx'),lf(r.dL)],[tx('v.Fmax'),sci(r.Fmax)+' N'],[tx('v.U'),sci(r.U)+' J']];
   if(r.mo===2) return [[tx('v.A'),fmt(r.A*1e6)+' mm²'],[tx('v.p'),sci(r.s)+' N/m²'],[tx('v.dVV'),sci(r.e)],[tx('v.V'),sci(r.A*p.L*1e6)+' mL'],[tx('v.dV'),sci(r.dV*1e6)+' mL'],[tx('v.kc'),sci(1/(p.Y*1e9))+' m²/N']];
   return [[tx('v.A'),fmt(r.A*1e6)+' mm²'],[tx('v.s'),sci(r.s)+' N/m²'],[tx('v.e'),sci(r.e)],[tx('v.dL'),lf(r.dL)],[tx('v.Fmax'),sci(r.Fmax)+' N'],[tx('v.k'),sci(r.k)+' N/m'],[tx('v.dd'),lf(r.dd)],[tx('v.U'),sci(r.U)+' J']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const sg=x=>x>=0.01||x===0?fmt(x):fmt(x,1-Math.floor(Math.log10(x))), wd=x=>x>=1e9?fmt(x/1e9)+' billion':x>=1e6?fmt(x/1e6)+' million':fmt(x);
+  const F=fmt(p.F), L=fmt(p.L), d=fmt(p.d), A=sg(r.A*1e6), s=sg(r.s/1e6), M=fmt(p.Y*1000), sq=r.mo===2, sh=r.mo===1;
+  const ln=x=>x>=1e-6?lf(x):sg(x*1e9)+' nm (nanometres: billionths of a metre)', part=e=>e>=0.1?fmt(e*100)+'%':e>0?'1 part in '+wd(1/e):'0';
+  const what={lift:'A lift cable',bridge:'A steel rod in a bridge',rubber:'A rubber band',bone:'A thigh bone',bolt:'A bolt',press:'Oil in a hydraulic press'}[id];
+  out.push(sq?`${what==='Oil in a hydraulic press'?what:what+', in a tight cylinder,'} is squeezed from all sides: a piston ${d} mm wide (mm: millimetres) pushes on a column ${L} m long with ${F} N (newtons: how hard it pushes).`
+    :sh?`${what} is ${d} mm thick (mm: millimetres) and ${L} m long. A load of ${F} N (newtons: how hard it pushes) pushes its face <b>sideways</b>, like scissors.`
+    :`${what} is ${L} m long and ${d} mm thick (mm: millimetres). It is ${id==='bone'||id==='press'?'squeezed':'pulled'} by ${F} N (newtons: how hard it is pushed or pulled).`);
+  out.push(`<b>Stress</b> is how hard each square millimetre is pushed: load ÷ area. <b>Strain</b> is how much the shape changes compared with its size. A stiff material (big <b>modulus</b>) changes very little.`);
+  out.push(`The ${sq?'piston':'cross-section'} is a circle of ${A} mm². ${sq?'Pressure':'Stress'} = ${F} ÷ ${A} ${eq(pr(F)/pr(A),s)} <b>${s} N per mm²</b>.`);
+  if(sq) out.push(`Its bulk modulus (how hard it is to squash) is ${M} N per mm², so the volume shrinks by ${s} ÷ ${M} = ${part(r.e)}: <b>${sg(r.dV*1e6)} mL</b> out of ${sg(r.A*p.L*1e6)} mL.${r.e<0.05&&id==='press'?' Liquids hardly squash at all.':''}`);
+  else if(sh) out.push(`Its shear modulus is ${M} N per mm², so it leans by ${s} ÷ ${M} = ${part(r.e)}, an angle of ${r.deg<0.001?'less than a thousandth of a degree':sg(r.deg)+'°'}: the end moves sideways <b>${ln(r.dL)}</b>.`);
+  else out.push(`Its modulus is ${M} N per mm², so it ${id==='bone'||id==='press'?'shortens':'stretches'} by ${s} ÷ ${M} = ${part(r.e)} of its length: ${L} m × that = <b>${ln(r.dL)}</b>.`);
+  if(r.e>(sq?0.3:0.5)&&(sq||!r.over)) out.push(`That is a huge change: the simple rule only works for small changes, so this is just a what-if.`);
+  if(!sq) out.push(r.over?`The elastic limit is ${fmt(p.sy)} N per mm², and this is ${fmt(r.pct)}% of it: <b>beyond the limit</b>, so the numbers above no longer hold: it stays ${id==='bone'?'squashed for good, or cracks':'bent or stretched for good, or snaps'}. Unsafe!`+(id==='bone'?' A hurt bone needs a doctor.':'')
+    :`The elastic limit is ${fmt(p.sy)} N per mm²; this is only ${sg(r.pct)}% of it, so it springs back fully when the load is removed.`);
+  out.push(sq?`Try it: switch the kind of strain to "Y: ΔL/L" and watch it stretch instead of squash.`:`Try it: double the diameter and watch the ${sh?'sideways shift':id==='bone'||id==='press'?'squash':'stretch'} drop to a quarter (the area is 4 times bigger).`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), en=tx('t7',{U:sci(r.U),u:sci(r.u)});
   if(r.mo===1) return [tx('s1',{F:fmt(p.F),A:sci(r.A),s:sci(r.s),dx:lf(r.dL),e:sci(r.e)}),tx('s2'),tx('s3'),en,tx(r.over?'t4.over':'t4.bolt',{sf:fmt(r.sf)})];
   if(r.mo===2) return [tx('b1',{s:sci(r.s),e:sci(r.e),dV:sci(r.dV*1e6)}),tx('b2'),tx('b3'),en,tx('t4.press',{dL:lf(r.dL)})];

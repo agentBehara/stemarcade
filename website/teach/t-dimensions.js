@@ -41,6 +41,24 @@ full(p,ex){ const r=this.calc(p), id=idOf(ex), E=EXF[id], S=SYS[E.sys], f=Math.p
 vals(p,r0,ex){ const r=this.full(p,ex);
   return [[tx('v.q'),r.qn],[tx('v.dims'),r.dims],[tx('v.si'),r.si+(r.named&&r.named!==r.si?' = '+r.named:'')],[tx('v.f'),'1 '+r.old+' = '+sci(r.f)+' '+r.si],
     [tx('v.v'),sci(r.n)+' '+r.old+' = '+sci(r.v)+' '+r.si],[tx('v.check'),tx(r.ok?'c.ok':'c.bad')]]; },
+simple(p,r0,ex){ const r=this.full(p,ex), id=r.id, out=[], pr=x=>+String(x).replace(/,/g,'');
+  const pw=(n,e)=>n+(e===1?'':sup(e)), plain=(names,e)=>{ const t=[],b=[]; e.forEach((k,i)=>{ if(k>0) t.push(pw(names[i],k)); else if(k<0) b.push(pw(names[i],-k)); });
+    return !t.length&&!b.length?'':t.join(' × ')+(t.length&&b.length?' ':'')+(b.length?'per '+b.join(' per '):''); };
+  const num=x=>{ const a=Math.abs(x); if(a===0) return '0'; const A=a*(1+1e-9); if(A>=1e15||a<1e-6){ const e=Math.floor(Math.log10(a)); return fmt(x/Math.pow(10,e),2)+' × 10'+sup(e); }
+    return A>=1e12?fmt(x/1e12)+' trillion':A>=1e9?fmt(x/1e9)+' billion':A>=1e6?fmt(x/1e6)+' million':a>=0.01?fmt(x):fmt(x,1-Math.floor(Math.log10(A))); };
+  const cgs=r.E.sys==='cgs', S=SYS[r.E.sys][0], oldU=plain(S,[r.a,r.b,r.c]), siU=plain(['kg','m','s'],[r.a,r.b,r.c]), n=fmt(r.n,r.n<1?3:undefined);
+  const words=(a,b,c)=>plain(['mass','length','time'],[a,b,c])||'no basics at all (a plain number)';
+  out.push({pendulum:`In a pendulum lab, an old book gives a value of`,speed:`On a car trip, a value is given as`,cooker:`An old book gives a pressure-cooker value of`,drag:`An old book gives the air's push on a cyclist as`}[id]
+    +` ${n} ${oldU||'(no unit)'}, using `+(cgs?`grams (g), centimetres (cm) and seconds (s).`:`kilograms (kg), kilometres (km) and hours (h).`));
+  out.push(`Every unit is built from three basics: <b>mass</b> (how much stuff), <b>length</b> (how far) and <b>time</b> (how long). The sliders say ${words(r.a,r.b,r.c)}, which is <b>${r.qn}</b>.`);
+  out.push(`The formula `+{pendulum:`g = 4π² × length ÷ time² (4π² is just a number)`,speed:`speed = distance ÷ time`,cooker:`pressure = force ÷ area`,drag:`drag = ½ × number × air density × area × speed²`}[id]
+    +` gives ${words(...r.E.d)}. `+(r.ok?`That <b>matches</b>, so the formula makes sense.`:`That does <b>not match</b> the sliders, so this formula cannot give that quantity.`));
+  if(!oldU) out.push(`A plain number has no units, so nothing changes: it stays <b>${n}</b>.`);
+  else { const f=num(r.f), v=num(r.v), val=t=>/×/.test(t)?NaN:pr(t.split(' ')[0])*({trillion:1e12,billion:1e9,million:1e6}[t.split(' ')[1]]||1), x=pr(n)*val(f), e=Math.abs(x-val(v))<=1e-9*Math.abs(x)?'=':'≈';
+    out.push((cgs?`1 g = 0.001 kg and 1 cm = 0.01 m`:`1 km = 1,000 m and 1 h = 3,600 s`)+`, so 1 ${oldU} = ${f} ${siU}. Then ${n} × ${f} ${e} <b>${v} ${siU}</b>${r.named&&!/[\/·²³]/.test(r.named)?' (called '+r.named+')':''}.`);
+    if(/×/.test(f+v)) out.push(`"× 10" with a small raised number means: move the decimal point that many places (right if positive, left if negative).`); }
+  out.push(r.ok?`Try it: move the time slider and watch "✓ dimensions match" turn to "✗ dimensions do not match".`:`Try it: set the sliders to mass ${r.E.d[0]}, length ${r.E.d[1]}, time ${r.E.d[2]} and watch "✗" turn to "✓ dimensions match".`);
+  return out; },
 talk(p,r0,ex){ const r=this.full(p,ex);
   return [tx('t1',{d:r.dims,q:r.qn,si:r.si}), tx('t2',{n:sci(r.n),old:r.old,f:sci(r.f),v:sci(r.v),si:r.si}),
     tx(r.ok?'t3ok':'t3bad',{f:r.E.f,fd:r.fd,d:r.dims}), tx('t4.'+r.id), tx('t5',{q:r.qn,si:r.si}), tx('t6')]; },

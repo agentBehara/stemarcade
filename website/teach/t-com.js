@@ -32,6 +32,26 @@ calc(p){ const ms=[p.m1,p.m2,p.m3].map(m=>Math.max(+m||0,1e-9)), xs=[p.x1,p.x2,p
 vals(p,r,ex){ const id=idOf(ex);
   const x=id==='ruler'?fmt(r.X*100)+' cm':id==='seesaw'?fmt(r.torque)+' N·m':id==='truck'?fmt(r.tip)+'°':fmt(r.X*100)+' cm';
   return [[tx('v.M'),fmt(r.M)+' kg'],[tx('v.S'),fmt(r.S)+' kg·m'],[tx('v.X'),fmt(r.X)+' m'],[tx('x.'+id),x]]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const ru=id==='ruler', km=ru?1000:1, kx=ru?100:1, um=ru?'g':'kg', ux=ru?'cm':'m';
+  const ms=[p.m1,p.m2,p.m3].map(m=>(+m||0)*km), xs=[p.x1,p.x2,p.x3].map(x=>(+x||0)*kx), f=v=>v<0?'(−'+fmt(-v)+')':fmt(v), g=v=>v<0?'−'+fmt(-v):fmt(v);
+  const M=ms[0]+ms[1]+ms[2], S=ms[0]*xs[0]+ms[1]*xs[1]+ms[2]*xs[2], X=S/M, sM=fmt(M), sS=fmt(S), sX=fmt(X);
+  out.push({ruler:`A ruler (${fmt(ms[2])} g, with its middle at the ${g(xs[2])} cm mark) has a ${fmt(ms[0])} g coin at ${g(xs[0])} cm and a ${fmt(ms[1])} g coin at ${g(xs[1])} cm. (g: grams; cm: centimetres.)`,
+    seesaw:`On a see-saw, a ${fmt(ms[0])} kg child sits at ${g(xs[0])} m and a ${fmt(ms[1])} kg child at ${g(xs[1])} m; the ${fmt(ms[2])} kg plank's middle is at ${g(xs[2])} m. The pivot (where it turns) is at 2 m.`,
+    truck:`A truck has three parts at different heights above the road: ${fmt(ms[0])} kg at ${g(xs[0])} m, ${fmt(ms[1])} kg at ${g(xs[1])} m and ${fmt(ms[2])} kg at ${g(xs[2])} m. (kg: kilograms.)`,
+    fosbury:`A high jumper arches over the bar. Measured from the bar (minus = below it), body parts of ${fmt(ms[0])} kg, ${fmt(ms[1])} kg and ${fmt(ms[2])} kg are at ${g(xs[0])} m, ${g(xs[1])} m and ${g(xs[2])} m.`}[id]);
+  out.push(`The <b>centre of mass</b> is the balance point: the spot where all the mass acts as if squeezed together. Heavier things pull it closer to themselves.`);
+  out.push(`Multiply each mass by its position and add: ${f(ms[0])} × ${f(xs[0])} + ${f(ms[1])} × ${f(xs[1])} + ${f(ms[2])} × ${f(xs[2])} ${eq(pr(fmt(ms[0]))*pr(fmt(xs[0]))+pr(fmt(ms[1]))*pr(fmt(xs[1]))+pr(fmt(ms[2]))*pr(fmt(xs[2])),sS)} ${S<0?'−'+fmt(-S):sS}.`);
+  out.push(`Divide by the total mass, ${sM} ${um}: ${S<0?'(−'+fmt(-S)+')':sS} ÷ ${sM} ${eq(pr(sS)/pr(sM)*(S<0?1:1),sX)} <b>${X<0?'−'+fmt(-X):sX} ${ux}</b>.`);
+  if(ru&&(ms.some(m=>m>1000)||xs.slice(0,2).some(x=>x<0||x>30))) out.push(`Coins that heavy, or off the ends of the ruler, are just a what-if.`);
+  if(id==='seesaw'&&(ms.slice(0,2).some(m=>m>150)||xs.slice(0,2).some(x=>x<0||x>4))) out.push(`A child that heavy, or sitting off the 4 m plank, is just a what-if.`);
+  if(id==='fosbury'&&(ms.some(m=>m>80)||xs.some(x=>Math.abs(x)>1.5))) out.push(`A body part that heavy, or that far from the bar, is just a what-if.`);
+  if(id==='ruler') out.push(X<0||X>30?`That is off the end of a 30 cm ruler, so no support under the ruler can balance it.`:`So a pencil under the ${sX} cm mark balances the ruler.`);
+  else if(id==='seesaw') out.push(Math.abs(r.X-PIVOT)<0.005?`That is right over the pivot, so the see-saw <b>balances</b>.`:`The pivot is at 2 m, so the see-saw tips towards the ${r.X<PIVOT?'0 m':'far'} end, with a turning effect of ${fmt(r.torque)} N·m (newton-metres).`);
+  else if(id==='truck') out.push(r.X>0?`If the road tilts by more than <b>${fmt(r.tip)}°</b>, the truck topples. Loading heavy goods low keeps it safer.`:`The balance point is at or below the road, so this load could not tip the truck: just a what-if, as real loads sit above the axles.`);
+  else out.push(`So the balance point passes ${fmt(Math.abs(r.X)*100)} cm <b>${r.X<0?'below':'above'}</b> the bar`+(r.X<0?`, while each body part goes over it in turn: less lifting needed.`:`. Arching more would bring it under the bar.`));
+  out.push(`Try it: make mass 1 heavier and watch the green "centre of mass" mark slide towards it.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex);
   const t4=id==='fosbury'?(r.X<0?'t4.fosbury':'t4.fosup'):id==='truck'&&r.X<=0?'t4.truck0':'t4.'+id;
   return [tx('t1',{S:fmt(r.S),M:fmt(r.M),X:fmt(r.X)}), tx('t2',{m:fmt(r.mh),x:fmt(r.xh)}), tx('t3',{X:fmt(r.X2)}),

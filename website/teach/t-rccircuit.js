@@ -30,6 +30,18 @@ calc(p){ const Rv=Math.max(+p.R||0.1,0.1)*1e3, Cv=Math.max(+p.C||0.1,0.1)*1e-6, 
   const Vc=dis?p.V*e:p.V*(1-e), I0=p.V/Rv, I=I0*e;
   return {dis,tau,x,e,Vc,I0,I,Q:Cv*Vc,E:0.5*Cv*Vc*Vc,Emax:0.5*Cv*p.V*p.V,pc:100*Vc/p.V,th:tau*Math.LN2,n5:5*tau}; },
 vals(p,r,ex){ return [[tx('v.tau'),fs(r.tau)],[tx('v.I0'),fa(r.I0)],[tx('v.t'),fmt(p.ts)+' s = '+fmt(r.x,2)+' τ'],[tx('v.Vc'),fm(r.Vc)+' V ('+fmt(r.pc,1)+'%)'],[tx('v.I'),fa(r.I)],[tx('v.Q'),fm(r.Q*1e6)+' µC'],[tx('v.E'),fm(r.E)+' J']]; },
+simple(p,r,ex){ const id=ex.id, out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const R=fmt(p.R), C=fmt(p.C), V=fmt(p.V), d=r.dis, RC=p.R*p.C;
+  out.push(({flash:`A camera flash`,wiper:`A car's wiper delay timer`,pacer:`A pacemaker's timing circuit`,lab:`A school lab circuit`}[id]||`A circuit`)
+    +` ${d?'lets':'charges'} a ${C} µF capacitor (µF, microfarads: how much charge it holds per volt) ${d?'empty':'from '+V+' V (volts)'} through a ${R} kΩ resistor (kΩ, kilo-ohms: thousands of ohms; it slows the flow)`+(d?`, starting from ${V} V (volts).`:'.'));
+  out.push(`A capacitor ${d?'empties':'fills'} through a resistor like a bucket through a thin pipe: fast at first, then slower and slower. The <b>time constant</b> (resistance × capacitance) says how quick that is.`);
+  out.push(`Time constant = ${R} kΩ × ${C} µF = ${fmt(RC)} thousandths of a second, which is <b>${fs(r.tau)}</b>.`);
+  out.push((p.ts<=0?`Right as the switch closes (t = 0), the capacitor`:`After ${fmt(p.ts)} s, which is ${r.x<0.01?'only a tiny part of one time constant':fmt(r.x,2)+' time constant'+(fmt(r.x,2)==='1'?'':'s')}, the capacitor`)+` is at <b>${r.pc<0.1&&d?'almost 0 V':fm(r.Vc)+' V'}</b>: ${r.pc<0.1&&d?'practically empty':fmt(r.pc,1)+'% of '+V+' V'}. `+(d?`(After 1, 2, 3 time constants 37%, 14%, 5% is left.)`:`(After 1, 2, 3 time constants it is 63%, 86%, 95% full.)`));
+  out.push(`The current started at ${V} ÷ ${R} kΩ = ${fa(r.I0)} and ${p.ts<=0?'that is the current right now':r.I<r.I0*1e-4?'has fallen to almost nothing':'has fallen to '+fa(r.I)}.`+(r.x>=5?` After 5 time constants it is practically ${d?'empty':'full'}.`:''));
+  if(id==='pacer') out.push(`Only a doctor can set or change a pacemaker.`);
+  else if(p.V>50) out.push(`Above 50 V a charged capacitor can kill, even after switch-off: only a licensed electrician should open such circuits.`);
+  out.push(`Try it: double the resistance R and watch the curve ${d?'fall':'rise'} half as fast.`);
+  return out; },
 talk(p,r,ex){ const o={R:fmt(p.R),C:fmt(p.C),V:fmt(p.V),tau:fs(r.tau),t:fmt(p.ts),x:fmt(r.x,2),Vc:fm(r.Vc),pc:fmt(r.pc,1),I0:fa(r.I0),I:fa(r.I),n5:fs(r.n5),th:fs(r.th),E:fm(r.Emax)};
   return [tx(r.dis?'t1d':'t1',o), tx(r.dis?'t2d':'t2',o), tx('t3'), tx('t4.'+ex.id), tx('t5',o), tx('t6',o)]; },
 draw(c,W,H,p,r,t,ex){

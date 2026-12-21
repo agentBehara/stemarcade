@@ -28,6 +28,25 @@ calc(p){ const m1=Math.max(+p.m1||0.001,1e-6), m2=Math.max(+p.m2||0.001,1e-6), u
   const K0=0.5*m1*u1*u1+0.5*m2*u2*u2, K1=0.5*m1*v1*v1+0.5*m2*v2*v2, L=Math.max(K0-K1,0), pct=K0>0?L/K0*100:0, Lst=K0-0.5*M*vc*vc;
   return {P,hit,v1,v2,K0,K1,L,pct,vc,Lst:Math.max(Lst,0),e,app:u1-u2,sep:v2-v1}; },
 vals(p,r,ex){ return [[tx('v.v1'),fmt(r.v1)+' m/s'],[tx('v.v2'),fmt(r.v2)+' m/s'],[tx('v.P'),fmt(r.P)+' kg·m/s'],[tx('v.K'),J(r.K0)+' J → '+J(r.K1)+' J'],[tx('v.L'),J(r.L)+' J ('+fmt(r.pct)+'%)']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(Math.abs(x)-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const sg=v=>{ const s=fmt(v); return s.replace('-','−'); }, br=v=>v<0?'('+sg(v)+')':sg(v), ms=m=>m<1?fmt(m*1000)+' g':fmt(m)+' kg';
+  const u1=sg(p.u1), u2=sg(p.u2), mv=v=>Math.abs(v)<1e-9?'standing still':v<0?`moving backwards at ${sg(-v)} m/s`:`moving at ${sg(v)} m/s`;
+  out.push({carrom:`A ${ms(p.m1)} carrom striker (body 1) slides at ${u1} m/s (metres every second) towards a ${ms(p.m2)} coin (body 2), ${mv(p.u2)}.`,
+    cradle:`In a Newton's cradle a ${ms(p.m1)} steel ball (body 1) swings in at ${u1} m/s (metres every second) towards a ${ms(p.m2)} ball (body 2), ${mv(p.u2)}.`,
+    crash:`In a crash test a ${ms(p.m1)} car (body 1) drives at ${u1} m/s (metres every second) towards a ${ms(p.m2)} car (body 2), ${mv(p.u2)}.`,
+    bounce:`A ${ms(p.m1)} ball (body 1) hits the floor (body 2, ${ms(p.m2)}) at ${u1} m/s (metres every second).`}[id]
+    +` Bounciness e = ${fmt(r.e)} (1 = perfect bounce, 0 = they stick together).`);
+  out.push(`In every collision the total <b>momentum</b> (mass × velocity) stays the same. The <b>bounciness</b> says how fast they fly apart compared with how fast they came together. Lost movement energy turns into heat, sound and dents.`);
+  if(!r.hit){ out.push(`Body 1 is not catching up with body 2, so they <b>never meet</b>: nothing changes.`); out.push(`Try it: make velocity u₁ bigger than u₂ and watch them collide.`); return out; }
+  out.push(`Momentum before: ${fmt(p.m1)} × ${br(p.u1)} + ${fmt(p.m2)} × ${br(p.u2)} ${eq(pr(fmt(p.m1))*p.u1+pr(fmt(p.m2))*p.u2,J(r.P).replace('-',''))} ${J(r.P).replace('-','−')} kg·m/s, and the same after.`);
+  if(r.e<=0) out.push(`They close in at ${fmt(r.app)} m/s, but with e = 0 they do not fly apart: they <b>stick together</b> and move as one at <b>${sg(r.v1)} m/s</b>.`);
+  else out.push(`They close in at ${fmt(r.app)} m/s, so they fly apart at ${fmt(r.e)} × ${fmt(r.app)} ${eq(r.e*pr(fmt(r.app)),fmt(r.sep))} ${fmt(r.sep)} m/s. Sharing the momentum: body 1 ends at <b>${sg(r.v1)} m/s</b>, body 2 at <b>${sg(r.v2)} m/s</b>`+(r.v1<-1e-9||r.v2<-1e-9?' (minus = moving backwards).':'.'));
+  out.push((r.e>=1?`No movement energy is lost: ${J(r.K0)} J (joules) before and after.`:`Movement energy drops from ${J(r.K0)} J to ${J(r.K1)} J (joules): <b>${fmt(r.pct)}%</b> is lost.`)
+    +{carrom:'',cradle:'',crash:r.e<1?` Crumple zones soak up that energy slowly, to protect the people inside.`:'',bounce:` Dropped from 1 m, it would bounce back to about ${fmt(r.e*r.e*100)} cm.`}[id]);
+  const big={carrom:p.m1>1||p.m2>1,cradle:p.m1>5||p.m2>5,crash:p.m1<200||p.m2<200||p.m1>40000,bounce:p.m1>20}[id];
+  if(big) out.push(`${id==='crash'?'A car':id==='bounce'?'A ball':id==='carrom'?'A carrom piece':'A cradle ball'} of that mass is just a what-if.`);
+  out.push(r.e>0?`Try it: set the bounciness e to 0 and watch the two bodies stick and move together.`:`Try it: set the bounciness e to 1 and watch no energy get lost.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex);
   const t2=!r.hit?'t2n':r.e>=0.995?'t2el':r.e<=0.005?'t2in':'t2';
   return [tx('t1',{m1:fmt(p.m1),u1:fmt(p.u1),m2:fmt(p.m2),u2:fmt(p.u2),P:fmt(r.P),v1:fmt(r.v1),v2:fmt(r.v2)}),

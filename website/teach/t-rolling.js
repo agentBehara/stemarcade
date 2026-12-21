@@ -30,6 +30,17 @@ full(p,ex){ const id=idOf(ex), b=B[id], m=Math.max(+p.m||0,0.01), R=Math.max(+p.
 vals(p,r0,ex){ const r=this.full(p,ex), d=r.Icm<0.01?5:3;
   return [['k²/R²',BS[r.id]],[tx('v.a'),fmt(r.a)+' m/s²'],[tx('v.v'),fmt(r.v)+' m/s'],[tx('v.w'),fmt(r.w)+' '+tx('u.w')],[tx('v.Kt'),fmt(r.Kt)+' J'],[tx('v.Kr'),fmt(r.Kr)+' J'],
     [tx('v.k'),fmt(r.k,3)+' m'],[tx('v.I')+' ('+r.ax+')',fmt(r.I,d)+' kg·m²']]; },
+simple(p,r0,ex){ const r=this.full(p,ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', d=r.Icm<0.01?5:3;
+  const m=fmt(r.m), sh=tx('o.'+r.id), bs=BS[r.id], E=fmt(r.E), v=fmt(r.v);
+  out.push(`A ${m} kg ${sh} of radius ${fmt(r.R)} m starts at rest and rolls down a slope ${fmt(r.h)} m high, tilted at ${fmt(r.th)}°.`);
+  out.push(`A rolling thing both <b>moves</b> and <b>spins</b>. The energy it gets from coming down is shared between moving and spinning, so it is slower than a block sliding on ice. The more mass sits far from the centre, the bigger the spinning share.`);
+  out.push(`Energy from the drop = ${m} × 9.8 × ${fmt(r.h)} ${eq(r.m*9.8*r.h,E)} ${E} J (joules). For a ${sh} the spin share number is ${bs} (ring 1, hollow ball 2/3, disc 1/2, solid ball 2/5).`);
+  out.push(`Speed at the bottom = √(2 × 9.8 × ${fmt(r.h)} ÷ (1 + ${bs})) = <b>${v} m/s</b> (√ means square root): ${fmt(r.Kt)} J of moving and ${fmt(r.Kr)} J of spinning.`);
+  out.push(`It takes ${fmt(r.T)} s to roll down the ${fmt(r.Lr)} m slope; a block sliding with no friction would take only ${fmt(r.T0)} s. The mass does not change the speed at all.`);
+  if(r.ax===AXP) out.push(`About the touching point P, the moment of inertia is ${fmt(r.Icm,d)} + ${m} × ${fmt(r.R)} × ${fmt(r.R)} ${eq(pr(fmt(r.Icm,d))+r.m*r.R*r.R,fmt(r.IP,d))} ${fmt(r.IP,d)} kg·m² (the parallel-axis rule).`);
+  else if(r.ax===AXD) out.push(FLAT[r.id]?`About a diameter of this flat wheel, the moment of inertia is half: ${fmt(r.Icm,d)} ÷ 2 ${eq(pr(fmt(r.Icm,d))/2,fmt(r.Id,d))} ${fmt(r.Id,d)} kg·m².`:`A ball is the same about every diameter: ${fmt(r.Icm,d)} kg·m².`);
+  out.push(`Try it: make the mass 10 times bigger and watch the speed at the bottom stay the same.`);
+  return out; },
 talk(p,r0,ex){ const r=this.full(p,ex), d=r.Icm<0.01?5:3, o={v:fmt(r.v),w:fmt(r.w),v2:fmt(2*r.v),E:fmt(r.E),Kt:fmt(r.Kt),Kr:fmt(r.Kr),b:BS[r.id],a:fmt(r.a),t:fmt(r.T),t0:fmt(r.T0),L:fmt(r.Lr),k:fmt(r.k,3),I:fmt(r.Icm,d),IP:fmt(r.IP,d),Id:fmt(r.Id,d),o:tx('o.'+r.id)};
   const t5=r.ax===AXP?'t5.P':r.ax===AXD?(FLAT[r.id]?'t5.D':'t5.S'):'t5.C';
   return [tx('t1',o),tx('t2',o),tx('t3',o),tx('t4',o),tx(t5,o),tx('t6.'+r.id),tx('t7')]; },

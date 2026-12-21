@@ -23,6 +23,17 @@ calc(p){ const f1=Math.max(+p.f1||20,1), f2=Math.max(+p.f2||20,1), fb=Math.abs(f
   return {f1,f2,fb,Tb:fb>0?1/fb:Infinity,fav:(f1+f2)/2,n10:fb*10,kind:fb===0?'none':fb<=15?'count':fb<=40?'rough':'two'}; },
 vals(p,r,ex){ return [[tx('v.f1'),fmt(r.f1,1)+' Hz'],[tx('v.f2'),fmt(r.f2,1)+' Hz'],[tx('v.fb'),fmt(r.fb,2)+' Hz'],[tx('v.Tb'),r.fb>0?fmt(r.Tb,3)+' s':'—'],
   [tx('v.fav'),fmt(r.fav,1)+' Hz'],[tx('v.n10'),fmt(r.n10)],[tx('v.hear'),tx('h.'+r.kind)]]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], f1=fmt(r.f1,1), f2=fmt(r.f2,1), fb=fmt(r.fb,2);
+  out.push({guitar:`Two guitar strings play ${r.fb<=15?'almost the same note':'two notes'}:`,forks:`Two tuning forks in the school lab ring at`,bells:`Two large temple bells hum at`,engines:`The two propellers of a plane hum at`}[id]
+    +` ${f1} Hz and ${f2} Hz (hertz: vibrations each second; more = higher note).`);
+  out.push(`When two sound waves meet they <b>add up</b>. In step, they make a loud sound; out of step, they cancel. Two slightly different notes keep slipping in and out of step, so the loudness swells and fades: <b>beats</b>.`);
+  if(r.fb<1e-9){ out.push(`Both are exactly ${f1} Hz, so they stay in step: a steady sound with <b>no beats</b>. That silence of the beats is what musicians listen for when tuning.`);
+    out.push(`Try it: move one frequency slider by 2 Hz and watch the green "sum" wave start to swell and fade.`); return out; }
+  out.push(`Beats each second = the difference: ${fmt(Math.max(r.f1,r.f2),1)} − ${fmt(Math.min(r.f1,r.f2),1)} = <b>${fb}</b>.`+(r.kind==='two'?'':` So it gets loud every ${fmt(r.Tb,3)} s, about ${fmt(r.n10)} times in 10 seconds.`));
+  out.push(r.kind==='count'?`You hear one note of about ${fmt(r.fav,1)} Hz that swells and fades slowly enough to count.`:r.kind==='rough'?`That is too fast to count: the ear hears a rough, buzzing note near ${fmt(r.fav,1)} Hz.`:`The notes are so far apart that the ear hears two separate notes instead of beats.`);
+  out.push({guitar:`To tune, turn the peg until the beats slow down and stop.`,forks:`A fork of known frequency can find an unknown one this way.`,bells:`That slow "wah-wah" hum lingers after the bell is struck.`,engines:`Pilots adjust the engines until the throbbing stops.`}[id]);
+  out.push(`Try it: bring the two frequency sliders closer together and watch the beats on the "sum" wave spread out.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), a={f1:fmt(r.f1,1),f2:fmt(r.f2,1),fb:fmt(r.fb,2),T:r.fb>0?fmt(r.Tb,3):'—',fav:fmt(r.fav,1),n:fmt(r.n10)};
   return [tx(r.fb===0?'t1z':'t1',a),tx('t2.'+r.kind,a),tx('t3'),tx('t4.'+id,a)]; },
 draw(c,W,H,p,r,t,ex){

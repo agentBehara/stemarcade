@@ -39,6 +39,45 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]], G=['γ',fmt(r.g,3)];
   else if(r.md==='st') v.push([tx('p.v'),fmt(r.v,3)+' c'],G,[tx('v.ang'),fmt(r.ang,1)+'°'],["x′",fmt(r.xp,3)],["ct′",fmt(r.ctp,3)]);
   else v.push([tx('p.M'),fmt(r.M)+' M☉'],[tx('v.rs'),fmt(r.rs,3)+' km']);
   return v; },
+simple(p,r,ex){ const out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const v=fmt(r.v,3), g=fmt(r.g,3), cdef=`${v} c (c is the speed of light, 300,000 km every second; so ${fmt(r.v*100,1)}% of it)`;
+  const gline=`The stretch factor γ (gamma) = 1 ÷ √(1 − ${v} × ${v}) = <b>${g}</b> (√ means square root). At everyday speeds it is almost exactly 1.`;
+  if(r.md==='gal'){
+    out.push(`A spaceship flies at ${cdef}. Inside, it sends out ${r.w>=1?'a beam of light':'a probe'} forward at ${fmt(r.w)} c.`);
+    out.push(`Einstein's rule: light always moves at the same speed c, for everyone, however fast they move. So speeds cannot simply be added when they are close to c.`);
+    out.push(`Old (Galileo) way: ${fmt(r.w)} + ${v} = ${fmt(r.ug,3)} c`+(r.ug>1?`, faster than light: impossible.`:`.`));
+    out.push(`Einstein's way: (${fmt(r.w)} + ${v}) ÷ (1 + ${fmt(r.w)} × ${v}) ${eq((r.w+r.v)/(1+r.w*r.v),fmt(r.ur,3))} <b>${fmt(r.ur,3)} c</b>`+(r.w>=1?`: light is still exactly c.`:`: never more than c.`));
+    out.push(`Try it: raise the ship speed v and watch the Galileo answer pass 1 c while Einstein's never does.`); return out; }
+  if(r.md==='gr'){ const M=fmt(r.M);
+    out.push(`A dead star of ${M} solar masses (${M} times the Sun's mass) collapses into a <b>black hole</b>.`);
+    out.push(`Mass bends space and time; that bending is gravity. Squeeze enough mass into a small enough ball and not even light can climb out.`);
+    out.push(`That size (the Schwarzschild radius) is 2.953 km for each Sun's mass: 2.953 × ${M} ${eq(2.953*r.M,fmt(r.rs,3))} <b>${fmt(r.rs,3)} km</b>. Its edge is the event horizon.`);
+    out.push(r.M<3?`Stars lighter than about 3 Suns never collapse into black holes, so this one is just a what-if.`:`The real Sun is far bigger than 2.953 km, so it is not a black hole.`);
+    out.push(`Try it: double the mass M and watch the event horizon grow twice as big.`); return out; }
+  if(r.md==='td'){
+    out.push(`One twin flies away and back at ${cdef}. Her own clock shows ${fmt(r.t0)} years for the trip.`);
+    out.push(`<b>Moving clocks run slow</b>: everything aboard (clocks, hearts, ageing) ticks slower as seen from Earth.`);
+    out.push(gline);
+    out.push(`Time on Earth = ${g} × ${fmt(r.t0)} ${eq(pr(g)*r.t0,fmt(r.t,3))} <b>${fmt(r.t,3)} years</b>, so she comes home ${fmt(r.t-r.t0,3)} years younger than her twin.`);
+    out.push(`Try it: push the speed v close to 0.999 and watch the gap between the two clocks grow.`); return out; }
+  if(r.md==='lc'){
+    out.push(`A rocket ${fmt(r.L0)} m long (measured at rest) flies past at ${cdef}.`);
+    out.push(`<b>Moving things look shorter</b> along the way they move, as seen by someone they pass. Their height and width do not change.`);
+    out.push(gline);
+    out.push(`Length seen from outside = ${fmt(r.L0)} ÷ ${g} ${eq(r.L0/pr(g),fmt(r.L,3))} <b>${fmt(r.L,3)} m</b>.`);
+    out.push(`Try it: raise the speed v and watch the rocket squash along its motion.`); return out; }
+  if(r.md==='mu'){
+    out.push(`Cosmic rays make muons (tiny short-lived particles) ${fmt(r.h)} km up. They rush down at ${cdef}.`);
+    out.push(`Half of any group of muons decays every 1.56 µs (microseconds: millionths of a second) of <b>their own</b> time. But moving clocks run slow, so they last longer as seen from the ground.`);
+    out.push(`The trip takes ${fmt(r.h)} ÷ (${v} × 0.3) = ${fmt(r.tl,3)} µs (light goes 0.3 km each µs). Without slow clocks ${r.fc<1e-4?'almost none (under 0.01%)':'only '+pct(r.fc)} would reach the ground.`);
+    out.push((r.g<1.01?`With γ about 1 their clocks barely slow down, so <b>${r.fr<1e-4?'almost none':pct(r.fr)}</b> arrive.`:`With γ = ${g}, their clocks tick ${g} times slower, so <b>${r.fr<1e-4?'almost none':pct(r.fr)}</b> arrive.`)+` To the muon, the air is only ${fmt(r.hm,3)} km thick.`);
+    out.push(`Try it: lower the speed v and watch fewer muons reach the detector.`); return out; }
+  out.push(`A rocket passes Earth at ${cdef}. A flash happens 4 light-years away, 5 years after they pass (a light-year: how far light goes in a year).`);
+  out.push(`On a spacetime diagram, time goes up and distance across; light always runs at 45°. A moving rocket's own time and distance lines lean in by ${fmt(r.ang,1)}°.`);
+  out.push(gline);
+  out.push(`For the rocket: distance = ${g} × (4 − ${v} × 5) ${eq(pr(g)*(4-r.v*5),fmt(r.xp,3))} ${fmt(r.xp,3).replace('-','−')} light-years${r.xp<0?' (minus = on the other side)':''}, time = ${g} × (5 − ${v} × 4) ${eq(pr(g)*(5-r.v*4),fmt(r.ctp,3))} <b>${fmt(r.ctp,3).replace('-','−')} years</b>${r.ctp<0?' (minus = before they passed)':''}. The rocket and Earth disagree about where and when.`);
+  out.push(`Try it: raise the speed v and watch the rocket's axes fold in towards the 45° light line.`);
+  return out; },
 talk(p,r,ex){ const o={v:fmt(r.v,3),w:fmt(r.w),ug:fmt(r.ug,3),ur:fmt(r.ur,3),g:fmt(r.g,3),t0:fmt(r.t0),t:fmt(r.t,3),L0:fmt(r.L0),L:fmt(r.L,3),h:fmt(r.h),tl:fmt(r.tl,3),fc:pct(r.fc),fr:pct(r.fr),hm:fmt(r.hm,3),
     ang:fmt(r.ang,1),xp:fmt(r.xp,3),ctp:fmt(r.ctp,3),M:fmt(r.M),rs:fmt(r.rs,3)};
   const m=r.md; return [tx(m+'1',o),tx(m+'2',o),tx('ask.'+m),tx('x.'+ex.id),tx('post')]; },

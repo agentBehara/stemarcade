@@ -25,6 +25,27 @@ full(p,ex){ const id=idOf(ex), rho=RHO[id], r=this.calc(p), dp=0.5*rho*(r.v2*r.v
   const x=id==='hose'?r.v2*Math.sqrt(2/G):id==='wing'?dp:id==='atomiser'?dp/(800*G)*100:dp/(1000*G)*100; return Object.assign(r,{id,rho,dp,x}); },
 vals(p,r0,ex){ const r=this.full(p,ex), xd=r.id==='wing'?fmt(r.x)+' N':r.id==='hose'?fmt(r.x)+' m':fmt(r.x)+' cm';
   return [[tx('v.v2'),fmt(r.v2)+' m/s'],[tx('v.Q'),fmt(r.Q,r.Q<0.01?5:undefined)+' L/s'],[tx('v.rho'),fmt(r.rho)+' kg/m³'],[tx('v.dp'),pf(r.dp)],[tx('x.'+r.id),xd]]; },
+simple(p,r0,ex){ const r=this.full(p,ex), id=r.id, out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const big=id==='river', ar=a=>big?fmt(a/1e4)+' m²':fmt(a)+' cm²', A1=ar(p.A1), A2=ar(p.A2), v1=fmt(p.v1), v2=r.v2>0&&r.v2<0.01?fmt(r.v2,1-Math.floor(Math.log10(r.v2))):fmt(r.v2), wat=r.rho>100, fl=wat?'water':'air';
+  out.push({hose:`Water flows at ${v1} m/s (metres every second) along a hose with an opening of ${A1} (square centimetres), then out through a nozzle of ${A2}.`,
+    wing:`Air meets a wing at ${v1} m/s (metres every second). Over the curved top its path is squeezed, as if from ${A1} down to ${A2} (square centimetres).`,
+    atomiser:`Squeezing a perfume bulb pushes air at ${v1} m/s (metres every second) through a tube of ${A1} (square centimetres), then a narrow neck of ${A2}.`,
+    river:`A river flows at ${v1} m/s (metres every second) where its cross-section (the area of water you would cut through) is ${A1}, then a narrow part of only ${A2}.`}[id]);
+  out.push(`The ${fl} cannot pile up, so the same amount passes every part each second: where the way is <b>narrower</b>, it must go <b>faster</b>. And faster ${fl} has <b>lower pressure</b> (Bernoulli's principle).`);
+  out.push(`Speed in the second part = ${v1} × ${A1.split(' ')[0]} ÷ ${A2.split(' ')[0]} ${eq(p.v1*p.A1/p.A2,v2)} <b>${v2} m/s</b>`+(p.A2>p.A1?`: slower, because this part is wider.`:p.A2===p.A1?`: the same, because both parts are equally wide.`:`.`));
+  const lim=wat?50:300;
+  if(r.v2>lim) out.push(`${v2} m/s is far faster than ${wat?'any real water flow':'real air flow here (sound travels at about 340 m/s)'}: just a what-if, so the pressure rule no longer works here.`);
+  else { const dp=pf(Math.abs(r.dp));
+  out.push(`Pressure ${r.dp<0?'rise':'drop'} = half × ${fmt(r.rho)} (density of ${fl}, kg per m³) × (${r.dp<0?v1+'² − '+v2:v2+'² − '+v1}²) ≈ <b>${dp}</b> (Pa, pascals: newtons on each square metre${/kPa/.test(dp)?'; 1 kPa = 1,000 Pa':''}).`);
+  if(Math.abs(r.dp)<1e-9) out.push(`No speed change means no pressure change.`);
+  else if(r.dp<0) out.push(`Slower ${fl} has higher pressure, so `+{hose:`the water dribbles out of the nozzle.`,wing:`the wing would be pushed down, not up.`,atomiser:`no perfume is sucked up.`,river:`the surface rises a little.`}[id]);
+  else out.push({hose:`Held 1 m up and pointed level, the jet lands about <b>${fmt(r.x)} m</b> away. That is why a thumb over a hose makes it spray further.`,
+    wing:`Every square metre of wing gets pushed <b>up</b> with about ${fmt(r.x)} N (newtons): that is lift.`,
+    atomiser:`The low pressure lets the outside air push perfume up the thin tube, up to about ${fmt(r.x)} cm, where the fast air sprays it.`,
+    river:`The surface drops by about ${fmt(r.x)} cm where the river is narrow and fast. Fast, narrow stretches are dangerous for swimmers.`}[id]);
+  }
+  out.push(`Try it: halve the narrow area A₂ and watch the speed in the narrow part double.`);
+  return out; },
 talk(p,r0,ex){ const r=this.full(p,ex);
   return [tx('t1',{Q:fmt(r.Q,r.Q<0.01?5:undefined),A1:fmt(p.A1),A2:fmt(p.A2),v1:fmt(p.v1),v2:fmt(r.v2)}), tx(r.dp>=0?'t2a':'t2b',{dp:pf(r.dp)}),
     tx('t3',{v:fmt(2*r.v2)}), tx('t4.'+r.id,{v2:fmt(r.v2),x:fmt(r.x),F:fmt(r.x),h:fmt(r.x)})]; },

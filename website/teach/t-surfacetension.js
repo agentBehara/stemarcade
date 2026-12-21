@@ -35,6 +35,33 @@ vals(p,r,ex){
   if(r.mo===1) return [[tx('v.h'),fmt(r.h,3)+' cm'],['cos θ',fmt(r.cs,3)],[tx('v.men'),tx(r.th<90?'c.concave':r.th>90?'c.convex':'c.flat')],[tx('v.h2'),fmt(r.h2,3)+' cm'],[tx('v.Pc'),fmt(r.P)+' Pa']];
   if(r.mo===2) return [[tx('v.P'),fmt(r.P)+' Pa'],[tx('v.Pb'),fmt(r.Pb)+' Pa'],[tx('v.P2'),fmt(2*r.P)+' Pa'],[tx('v.A'),fmt(r.A*1e6,3)+' mm²'],[tx('v.E'),fmt(r.E,3)+' µJ']];
   return [[tx('v.F'),fm(r.F)+' mN'],[tx('v.W'),fm(r.W)+' mN'],[tx('v.k'),fmt(r.k)],[tx('v.ok'),tx(r.ok?'c.yes':'c.no')],[tx('v.mmax'),fm(r.mmax)+' g'],[tx('v.soapF'),fm(0.025*p.L/100*1000)+' mN']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const g=fmt(p.gam,3), sk=`(how hard the surface "skin" pulls on each metre of edge)`, mn=v=>String(v).replace('-','−');
+  if(r.mo===1){ const rm=p.r/1000, h=fmt(r.h,3);
+    out.push((id==='wick'?`Lamp oil climbs the thin gaps in a wick, each like a tube ${fmt(p.r)} mm across from middle to side (its radius).`:`A thin glass tube of radius ${fmt(p.r)} mm (middle to side) stands in a liquid.`)+` The liquid's surface tension is ${g} N/m ${sk} and its density is ${fmt(p.rho)} kg per m³.`);
+    out.push(`A liquid's surface acts like a stretched skin. In a thin tube it grabs the wall and pulls the liquid <b>up</b> if the liquid wets the wall. The thinner the tube, the higher it climbs.`);
+    out.push(`The contact angle is ${fmt(r.th)}° (0° = it wets the wall fully, above 90° = it avoids the wall). Its "cos" factor is ${mn(fmt(r.cs,3))}: 1 at 0°, 0 at 90°, below zero past 90°.`);
+    out.push(`Rise = 2 × ${g} × ${mn(fmt(r.cs,3))} ÷ (${fmt(p.rho)} × 9.8 × ${fmt(rm,5)} m) ${eq(100*2*p.gam*pr(fmt(r.cs,3))/(p.rho*9.8*rm),h)} <b>${mn(h)} cm</b>`
+      +(Math.abs(r.h)<1e-6?`: flat, no rise at all.`:r.h<0?`: the minus means it is pushed <b>down</b>, as mercury is in glass.`:`. In a tube twice as wide it would rise only ${fmt(r.h2,3)} cm.`));
+    out.push(`Try it: halve the radius slider and watch the liquid column climb twice as high.`);
+    return out; }
+  if(r.mo===2){ const rm=p.r/1000;
+    out.push((id==='soda'?`A gas bubble in a fizzy drink`:`A tiny bubble in a liquid`)+` has a radius of ${fmt(p.r)} mm (middle to edge). The liquid's surface tension is ${g} N/m ${sk}.`);
+    out.push(`A curved surface skin <b>squeezes</b> what is inside, so the pressure in a bubble is higher than outside. The smaller the bubble, the harder it is squeezed.`);
+    out.push(`Extra pressure = 2 × ${g} ÷ ${fmt(rm,5)} m ${eq(2*p.gam/rm,fmt(r.P))} <b>${fmt(r.P)} Pa</b> (pascals: newtons on each square metre).`);
+    out.push(`A soap bubble in air has two surfaces (inside and outside), so it gets double: ${fmt(r.Pb)} Pa.`);
+    out.push(`Try it: make the radius smaller and watch the extra pressure grow.`);
+    return out; }
+  const L=fmt(p.L), m=fmt(p.m,p.m<0.01?3:undefined), F=fm(r.F), W=fm(r.W);
+  out.push(({strider:`A water strider (a pond insect) of ${m} g stands on a pond; its legs touch the water along ${L} cm in total.`,leaf:`A water drop of ${m} g hangs from a leaf tip, held along an edge of ${L} cm.`,
+    soap:`A soap film on a wire frame holds a ${m} g wire, along an edge of ${L} cm (both faces of the film counted).`,needle:`A ${m} g steel needle lies on water, touching it along ${L} cm.`}[id]||`An object of ${m} g touches a liquid along ${L} cm.`)
+    +` (g: grams; cm: centimetres.) The surface tension is ${g} N/m ${sk}.`);
+  out.push(`A liquid's surface acts like a stretched <b>skin</b>: the molecules at the top are pulled inward by their neighbours. Along every edge it touches, the skin pulls with <b>surface tension × length</b>.`);
+  out.push(`Skin pull = ${g} × ${fmt(p.L/100,4)} m = <b>${F} mN</b> (millinewtons: thousandths of a newton). Weight = ${m} g × 9.8 ${eq(pr(m)*9.8,W)} <b>${W} mN</b>.`);
+  out.push(r.ok?`The pull is bigger, ${fmt(r.k)} times the weight, so <b>the surface holds it</b>.`+(id==='leaf'?` A drop heavier than ${fm(r.mmax)} g would fall.`:'')
+    :`The pull is smaller than the weight, so <b>the surface gives way</b>`+(id==='leaf'?` and the drop falls.`:` and it sinks.`));
+  out.push(`Try it: lower the surface tension to 0.025 (soapy water) and watch "the surface holds it" change.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), Fs=0.025*p.L/100*1000, k={h:fmt(r.h,3),r:fmt(p.r),th:fmt(r.th),h2:fmt(r.h2,3),P:fmt(r.P),Pb:fmt(r.Pb),A:fmt(r.A*1e6,3),E:fmt(r.E,3)};
   if(r.mo===1) return [tx(r.h>=0?'c1':'c1d',k),tx('c2',k),tx('c3',k),tx('c4'),tx('t4.wick')];
   if(r.mo===2) return [tx('p1',k),tx('p2',k),tx('p3'),tx('p4',k),tx('t4.soda',k)];

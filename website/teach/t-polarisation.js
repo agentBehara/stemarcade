@@ -62,6 +62,24 @@ calc(p){ const I1=unp(p)?p.I0/2:p.I0, c2=Math.pow(Math.cos(p.th*RAD),2), I=I1*c2
 vals(p,r,ex){ if(brw(p)){ const b=refl(p.th,ex.n||1.33); return [[tx('v.I0'),fmt(p.I0)+' W/m²'],['n',fmt(ex.n||1.33)],[tx('v.inc'),fmt(b.i,1)+'°'],[tx('v.B'),fmt(b.B,1)+'°'],[tx('v.P'),fmt(b.P,1)+'%'],[tx('v.IR'),fmt(p.I0*(b.Rs+b.Rp)/2,1)+' W/m²']]; }
   const v=[[tx('v.I0'),fmt(p.I0)+' W/m²']]; if(unp(p)) v.push([tx('v.I1'),fmt(r.I1)+' W/m²']);
   return v.concat([[tx('v.th'),fmt(p.th)+'°'],['cos²θ',fmt(r.c2,3)],[tx('v.I'),fmt(r.I)+' W/m² ('+fmt(r.pct)+'%)']]).concat(ex.id==='cinema'?[[tx('v.I2'),fmt(r.I2)+' W/m²']]:[]); },
+simple(p,r,ex){ const out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', I0=fmt(p.I0), th=fmt(p.th), wm='W/m² (watts per square metre: how bright)';
+  const idea=`Light is a wave that wiggles <b>across</b> its path. A polarising filter is like a fence with slots: only the wiggle along its slots gets through.`;
+  if(brw(p)){ const n=ex.n||1.33, b=refl(p.th,n), at=Math.abs(b.i-b.B)<1;
+    out.push(`Ordinary sunlight (wiggling every which way), ${I0} ${wm}, hits ${ex.id==='lake'?'a lake':'a surface'} with index n = ${fmt(n)} (how much it slows light) at ${fmt(b.i,1)}° from the normal (the line at right angles to the surface).`);
+    out.push(idea+` Light bouncing off water or glass comes back wiggling mostly <b>along</b> the surface: it is partly polarised.`);
+    out.push(`At one special angle, <b>Brewster's angle</b>, the reflection is completely polarised. It is the angle whose "tan" (a calculator button) equals n = ${fmt(n)}: here ${fmt(b.B,1)}°.`);
+    out.push(`At ${fmt(b.i,1)}° the reflected light is <b>${fmt(b.P)}% polarised</b>`+(at?`: completely, so polarised sunglasses block all the glare.`:`.`)+` The light that goes into the water bends to ${fmt(b.rf,1)}°.`);
+    out.push(`Never look straight at the Sun, even through sunglasses.`);
+    out.push(at?`Try it: move the angle away from ${fmt(b.B,1)}° and watch the short lines come back on the reflected ray.`:`Try it: set the angle to ${fmt(b.B,1)}° and watch "Brewster angle!" appear.`); return out; }
+  const u=unp(p);
+  out.push(u?`Ordinary light (wiggling every which way), ${I0} ${wm}, passes through two polarising filters whose slots are ${th}° apart${ex.id==='camera'?', on a camera lens':''}.`
+    :({glare:`Glare off a road`,cinema:`One picture in a 3D cinema`,phone:`Light from a phone screen`}[ex.id]||`Light`)+` is already polarised (wiggling one way only), ${I0} ${wm}. It meets a filter turned ${th}° from that direction.`);
+  out.push(idea+` A filter at an angle lets part through: all at 0°, half at 45°, none at 90°.`);
+  if(u) out.push(`The first filter passes half of ordinary light: ${I0} ÷ 2 = ${fmt(r.I1)} W/m².`);
+  out.push(`Share passed = (cos ${th}°)² = ${fmt(r.c2,3)} ("cos" is a calculator button: 1 at 0°, 0 at 90°). So ${fmt(r.I1)} × ${fmt(r.c2,3)} ${eq(r.I1*pr(fmt(r.c2,3)),fmt(r.I))} <b>${fmt(r.I)} W/m²</b>, ${fmt(r.pct)}% of the start.`);
+  out.push({glare:`Polarised sunglasses are turned 90° to the glare, so they block it while other light still gets through.`,cinema:`The other eye's lens is turned 90°, so it gets ${fmt(r.I2)} W/m² of this picture: each eye sees its own picture.`,phone:`That is why a phone screen dims through polarised sunglasses when you tilt your head.`,camera:`Never look straight at the Sun, even through filters.`}[ex.id]||'');
+  out.push(`Try it: turn the filter angle θ to 90° and watch the light go dark.`);
+  return out.filter(Boolean); },
 talk(p,r,ex){ const v={I0:fmt(p.I0),I1:fmt(r.I1),th:fmt(p.th),I:fmt(r.I),pct:fmt(r.pct),I2:fmt(r.I2)};
   if(brw(p)){ const n=ex.n||1.33, b=refl(p.th,n), w={n:fmt(n),i:fmt(b.i,1),B:fmt(b.B,1),P:fmt(b.P),rf:fmt(b.rf,1)};
     return [tx('t1b',w), tx(Math.abs(b.i-b.B)<1?'t2bB':'t2b',w), tx('t3b'), tx('t4.'+ex.id,v), tx('t5')]; }

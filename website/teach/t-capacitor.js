@@ -53,6 +53,23 @@ calc(p){ const cm=cmOf(p), K=kOf(p), C1=K*p.C, C2=Math.max(+p.C2||0.1,0.1), Ct=c
   return {Q,E,h:E/9.8,cm,K,C1,C2,Ct,V1:cm===SER?Q/(C1*1e-6):p.V,V2:cm===SER?Q/(C2*1e-6):p.V,Q1:cm===PAR?C1*1e-6*p.V:Q,Q2:cm===PAR?C2*1e-6*p.V:Q,pf:K*E0*0.01/0.001*1e12}; },
 vals(p,r,ex){ const ex2=r.cm===SER?[[tx('v.V1'),fm(r.V1)+' V · '+fm(r.V2)+' V']]:r.cm===PAR?[[tx('v.Q12'),fm(r.Q1*1000)+' mC · '+fm(r.Q2*1000)+' mC']]:[];
   return [[tx('v.C'),fmt(r.Ct)+' µF'],...ex2,...(r.K>1?[[tx('v.K'),'K = '+fmt(r.K)+' → C = K × C₀']]:[]),[tx('v.V'),fmt(p.V)+' V'],[tx('v.Q'),r.Q<1?fm(r.Q*1000)+' mC':fm(r.Q)+' C'],[tx('v.E'),fm(r.E)+' J'],[tx('v.h'),fm(r.h)+' m']]; },
+simple(p,r,ex){ const id=ex.id, out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const V=fmt(p.V), C0=fmt(p.C), C1=fmt(r.C1), C2=fmt(r.C2), Ct=fmt(r.Ct), K=fmt(r.K), mat={2.25:'polythene plastic',6:'mica',80:'water'}[r.K]||'material';
+  const what={flash:'A camera flash',defib:'A hospital defibrillator',fan:'A ceiling fan',lab:'A school lab circuit',caraudio:'A car-audio system',repair:'A repair bench',tank:'A farm tank water-level sensor'}[id]||'A circuit';
+  out.push(`${what} uses `+(r.cm===ONE?`a ${C0} µF capacitor`:`two capacitors, ${C0} µF and ${C2} µF, joined ${r.cm===PAR?'side by side (in parallel)':'one after the other (in series)'}`)
+    +` (µF, microfarads: how much charge it holds for each volt), charged to ${V} V (volts: the electric push)`+(r.K>1?`, with ${mat} between the plates`:'')+`.`);
+  out.push(`A <b>capacitor</b> is two metal plates with a thin gap. Push charge onto it and it <b>stores</b> it, like a tiny, very fast battery. More capacitance or more voltage means more charge and more energy.`);
+  if(r.K>1) out.push(`The ${mat} (K = ${K}) makes it hold more: ${K} × ${C0} ${eq(r.K*p.C,C1)} ${C1} µF.`);
+  if(r.cm===PAR) out.push(`Side by side, capacitances <b>add</b>: ${C1} + ${C2} ${eq(pr(C1)+pr(C2),Ct)} ${Ct} µF. Both get the full ${V} V.`);
+  else if(r.cm===SER) out.push(`One after the other, the total is <b>less</b> than either: ${C1} × ${C2} ÷ (${C1} + ${C2}) ${eq(pr(C1)*pr(C2)/(pr(C1)+pr(C2)),Ct)} ${Ct} µF. The ${V} V splits: ${fm(r.V1)} V and ${fm(r.V2)} V.`);
+  const qu=r.Q<1e-5?[1e6,' µC (microcoulombs: millionths of a coulomb)','']:r.Q<1?[1000,' mC (millicoulombs: thousandths of a coulomb)',' ÷ 1,000']:[1,' C (coulombs)',' ÷ 1,000,000'], qx=r.Q*qu[0], Q=fm(qx)+qu[1], sm=r.E<0.001;
+  const Es=sm?fm(r.E*1e6)+' µJ (microjoules: millionths of a joule)':fm(r.E)+' J (joules)', xE=sm?0.5*pr(Ct)*p.V*p.V:0.5*pr(Ct)*p.V*p.V/1e6;
+  out.push(`Charge = ${Ct} × ${V}${qu[2]} ${eq(pr(Ct)*p.V*qu[0]/1e6,fm(qx))} <b>${Q}</b>. Energy = ½ × ${Ct} × ${V} × ${V}${sm?'':' ÷ 1,000,000'} ${eq(xE,Es.split(' ')[0])} <b>${Es}</b>`+(r.h>=1e-5?`, enough to lift 1 kg by ${r.h<0.01?fm(r.h*1000)+' mm':fm(r.h)+' m'}.`:'.'));
+  if(id==='defib') out.push(`Its voltage can kill: only trained staff use it, or, in an emergency, anyone following a public machine's spoken instructions while help is called.`);
+  else if(p.V>50) out.push(`Above 50 V a charged capacitor can kill, even after switch-off: only a licensed electrician should handle it.`);
+  else if(id==='lab') out.push(`Big capacitors can stay charged, so discharge them safely before touching.`);
+  out.push(`Try it: double the voltage and watch the energy stored become 4 times bigger.`);
+  return out; },
 talk(p,r,ex){ const o={V:fmt(p.V),C:fmt(r.Ct),C1:fmt(r.C1),C2:fmt(r.C2),Q:fm(r.Q*1000),V1:fm(r.V1),V2:fm(r.V2),Q1:fm(r.Q1*1000),Q2:fm(r.Q2*1000),K:fmt(r.K),C0:fmt(p.C),pf:fmt(r.pf)};
   const out=[tx('t1',{V:fmt(p.V),C:fmt(r.Ct),Q:fm(r.Q*1000)}), tx('t2',{E:fm(r.E)}), tx('t3'), tx('t4.'+ex.id), tx('t5',o)];
   if(r.cm!==ONE) out.push(tx(r.cm===SER?'t6s':'t6p',o)); if(r.K>1) out.push(tx('t7',o)); return out; },

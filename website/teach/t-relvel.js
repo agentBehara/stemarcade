@@ -28,6 +28,27 @@ extra(p,r,id){ return id==='trains'?(r.vr>1e-9?TRAIN_L/r.vr:Infinity):id==='boat
 vals(p,r,ex){ const id=idOf(ex), x=this.extra(p,r,id);
   return [[tx('v.vr'),fmt(r.vr)+' m/s'],[tx('v.phi'),fmt(r.phi)+'°'],[tx('v.same'),fmt(r.same)+' m/s'],[tx('v.opp'),fmt(r.opp)+' m/s'],
     [tx('x.'+id),id==='trains'||id==='boat'?(isFinite(x)?fmt(x)+' s':tx('c.never')):fmt(x)+'°']]; },
+simple(p,r,ex){ const id=idOf(ex), x=this.extra(p,r,id), vA=fmt(p.vA), vB=fmt(p.vB), vr=fmt(r.vr), th=+p.th, out=[], pr=s=>+String(s).replace(/,/g,'');
+  const ang=th>179.5?'in opposite directions':th<0.5?'in the same direction':Math.abs(th-90)<0.5?'at a right angle (like the corner of a book)':`at ${fmt(th)}° to each other`;
+  out.push({trains:`Train A runs at ${vA} m/s (metres every second) and train B at ${vB} m/s, ${ang}.`,
+    rain:`Rain falls at ${vA} m/s (metres every second) and a car drives at ${vB} m/s, ${ang}.`,
+    boat:`A boat must move across a river at ${vA} m/s (metres every second), while the water flows at ${vB} m/s, ${ang}.`,
+    plane:`A plane must move along its route at ${vA} m/s (metres every second), while the wind blows at ${vB} m/s, ${ang}.`}[id]);
+  out.push(`<b>Relative velocity</b> is how fast something looks when you watch it from something that is itself moving. Take away the watcher's own motion: A seen from B = A's motion − B's motion.`);
+  if(th<0.5) out.push(`Same direction, so take one from the other: ${fmt(Math.max(p.vA,p.vB))} − ${fmt(Math.min(p.vA,p.vB))} = <b>${vr} m/s</b>.`+(r.vr<1e-9?` They move together, so each looks still to the other.`:''));
+  else if(th>179.5) out.push(`Opposite directions, so the speeds <b>add</b>: ${vA} + ${vB} = <b>${vr} m/s</b>.`);
+  else if(Math.abs(th-90)<0.5) out.push(`At a right angle, the answer is the long side of a right triangle: square each speed, add, take the square root. √(${vA}² + ${vB}²) = <b>${vr} m/s</b>.`);
+  else out.push(`Split B's motion into a part along A and a part across, take it away, then join the parts: along ${fmt(r.rx)}, across ${fmt(r.ry)}, total <b>${vr} m/s</b>.`);
+  const ph=fmt(Math.abs(r.phi));
+  if(id==='trains') out.push(isFinite(x)?`Two trains, 200 m long each, need 400 ÷ ${vr} ${Math.abs(400/pr(vr)-pr(fmt(x)))<1e-9?'=':'≈'} <b>${fmt(x)} s</b> to pass each other completely.`:`So the trains never pass each other.`);
+  else if(Math.abs(r.phi)<0.5) out.push({rain:`So the rain still looks like it falls straight: no slant.`,boat:`So the boat just points straight ahead, no turning needed. It crosses the 100 m river in ${fmt(x)} s.`,plane:`So the pilot does not need to turn the nose at all.`}[id]);
+  else if(id==='rain') out.push(`From inside the car the rain seems to slant <b>${ph}°</b> from straight down, so the streaks on the side window lean.`);
+  else if(id==='boat') out.push(`So the boat must point <b>${ph}°</b> upstream and move at ${vr} m/s through the water. It crosses the 100 m river in 100 ÷ ${vA} ${Math.abs(100/pr(vA)-pr(fmt(x)))<1e-9?'=':'≈'} ${fmt(x)} s.`);
+  else out.push(`So the pilot turns the nose <b>${ph}°</b> into the wind and flies at ${vr} m/s through the air.`);
+  const wi=id==='rain'?(p.vA>10?'real raindrops fall no faster than about 9 m/s':p.vB>70?'no ordinary car goes that fast':''):id==='boat'?(p.vA>30||p.vB>10?'no boat or river is that fast':''):id==='trains'?(Math.max(p.vA,p.vB)>170?'the fastest trains reach about 170 m/s':''):(p.vB>100?'winds that strong only happen in the worst storms':p.vA<60?'a real plane needs about 60 m/s just to stay in the air':'');
+  if(wi) out.push(`That is a what-if: ${wi}.`);
+  out.push(`Try it: drag the angle slider and watch the "A seen from B" arrow in the velocity triangle change length.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), x=this.extra(p,r,id);
   return [tx('t1',{vA:fmt(p.vA),vB:fmt(p.vB),th:fmt(p.th),vr:fmt(r.vr)}), tx('t2',{phi:fmt(r.phi)}),
     tx('t3',{d:fmt(r.same),s:fmt(r.opp)}), tx(id==='trains'&&!isFinite(x)?'t4.never':'t4.'+id,{t:fmt(x),phi:fmt(Math.abs(r.phi)),vr:fmt(r.vr)})]; },

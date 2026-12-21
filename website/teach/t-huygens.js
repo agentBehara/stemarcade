@@ -26,6 +26,22 @@ calc(p){ const refl=isRefl(p), si=Math.sin(p.i*RAD), s=p.n1*si/p.n2, tir=!refl&&
 vals(p,r,ex){ const v=[[tx('v.m'),tx(r.refl?'m.refl':'m.refr')],[tx('v.i'),fmt(p.i)+'°'],[tx(r.refl?'v.rl':'v.r'),r.tir?tx('v.tir'):fmt(r.r,1)+'°'],['v₁ = c ÷ n₁',fmt(r.v1,3)+' × 10⁸ m/s']];
   if(!r.refl) v.push(['v₂ = c ÷ n₂',fmt(r.v2,3)+' × 10⁸ m/s']);
   v.push(['λ₁',fmt(p.lam)+' nm']); if(!r.refl&&!r.tir) v.push(['λ₂',fmt(r.l2,1)+' nm']); v.push(['f',fmt(r.f,2)+' × 10¹⁴ Hz']); return v; },
+simple(p,r,ex){ const out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const nm=n=>{ const m=matOf(n); return m?tx('mat.'+m)+` (index ${fmt(n)})`:`a material of index ${fmt(n)}`; }, i=fmt(p.i), lam=fmt(p.lam);
+  const what={pool:'Sunlight',mirror:'Light',lab:'A laser beam',fibre:'Light'}[ex.id]||'Light';
+  out.push(r.refl?`${what} travelling in ${nm(p.n1)} hits ${ex.id==='mirror'?'a bathroom':'a'} mirror at ${i}° (measured from the normal, the line at right angles to the surface).`
+    :`${what} travelling in ${nm(p.n1)} reaches ${nm(p.n2)} at ${i}° (measured from the normal, the line at right angles to the surface). The index says how much a material slows light.`);
+  out.push(`A <b>wavefront</b> joins the parts of a wave that are in step. Huygens: every point on it sends out tiny ripples (<b>wavelets</b>), and the new wavefront is the line touching them all. Where the wave slows, the ripples are smaller, so the wavefront turns.`);
+  if(r.refl){ out.push(`The wavelets spread back into the same material at the same speed, so the reflected wavefront leaves at <b>${i}°</b> too: angle in = angle out.`);
+    out.push(`Speed, wavelength (${lam} nm, nanometres) and colour all stay the same.`);
+    out.push(`Try it: change the angle i and watch both angles stay equal.`); return out; }
+  out.push(`Light's speed is 3 ÷ ${fmt(p.n1)} ${eq(3/p.n1,fmt(r.v1,3))} ${fmt(r.v1,3)} in the first and 3 ÷ ${fmt(p.n2)} ${eq(3/p.n2,fmt(r.v2,3))} ${fmt(r.v2,3)} in the second (in hundreds of millions of m/s).`);
+  if(r.tir) out.push(`Snell's rule gives sin r = ${fmt(p.n1)} × sin ${i}° ÷ ${fmt(p.n2)} = ${fmt(r.s,3)}, but sin can never be more than 1 ("sin" is a calculator button that turns an angle into a number up to 1). So no light gets through: it all bounces back, <b>total internal reflection</b>. This happens above ${fmt(r.crit,1)}°.`);
+  else { out.push(`Snell's rule: sin r = ${fmt(p.n1)} × sin ${i}° ÷ ${fmt(p.n2)} = ${fmt(r.s,3)} ("sin" is a calculator button that turns an angle into a number up to 1), so r = <b>${fmt(r.r,1)}°</b>, `+(p.i<0.5?'straight on: light hitting square-on does not bend.':p.n2>p.n1?'bent towards the normal (slower light).':p.n2<p.n1?'bent away from the normal (faster light).':'not bent at all (same speed).'));
+    out.push(`The colour stays the same, but the wavelength changes: ${lam} nm → ${fmt(r.l2,1)} nm (nanometres).`); }
+  if(ex.id==='lab') out.push(`Never look into a laser or point it at anyone.`);
+  out.push(r.tir?`Try it: lower the angle i below ${fmt(r.crit,1)}° and watch light escape into the second material.`:`Try it: raise the angle i and watch the angle of refraction r grow.`);
+  return out; },
 talk(p,r,ex){ const o={i:fmt(p.i),r:fmt(r.r,1),v1:fmt(r.v1,3),v2:fmt(r.v2,3),s:fmt(r.s,3),q:fmt(r.q,3),l1:fmt(p.lam),l2:fmt(r.l2,1),f:fmt(r.f,2),c:fmt(r.crit,1)};
   return [tx(r.refl?'t1l':r.tir?'t1t':'t1r',o), tx(r.refl?'t2l':r.tir?'t2t':'t2r',o), tx(r.refl||r.tir?'t3l':'t3',o), tx('t4.'+ex.id), tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

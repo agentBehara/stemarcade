@@ -35,6 +35,25 @@ vals(p,r,ex){
   if(r.vw===1) return [['ω = √(k ÷ m)',fmt(r.w)+' s⁻¹'],[tx('v.x'),fmt(p.A)+' m'],[tx('v.v'),fmt(r.vmax)+' m/s'],[tx('v.a'),fmt(r.amax)+' m/s²'],[tx('v.F'),fmt(r.F)+' N'],[tx('v.E'),fmt(r.E)+' J']];
   if(r.vw===2) return [[tx('v.f'),fmt(r.f)+' Hz'],['ζ',fmt(r.z)],[tx('v.dec'),fmt(100*r.dec,3)+' %'],[tx('v.Q'),'× '+fmt(r.Q,3)]];
   return [[tx('v.T'),fmt(r.T)+' s'],[tx('v.f'),fmt(r.f)+' Hz'],[tx('v.v'),fmt(r.vmax)+' m/s'],[tx('v.a'),fmt(r.amax)+' m/s²'],[tx('v.E'),fmt(r.E)+' J'],[tx('v.sag'),fmt(r.sag)+' m']]; },
+simple(p,r,ex){ const id=ex.id, out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const m=p.m<1?fmt(p.m*1000)+' g':fmt(p.m)+' kg', k=fmt(p.k), A=p.A<0.01?fmt(p.A*1000)+' mm':fmt(p.A*100)+' cm', T=fmt(r.T), f=fmt(r.f);
+  out.push(({car:`One corner of a car, ${m}, rests on a spring`,bouncer:`A ${m} baby sits in a bouncer hanging from a spring`,guitar:`A guitar string acts like a ${m} mass on a spring`,
+    scale:`A ${m} load sits on a weighing-scale spring`,bike:`One end of a motorbike, ${m}, rests on a shock-absorber spring`}[id]||`A ${m} mass hangs on a spring`)
+    +` of stiffness ${k} N/m (newtons per metre: how hard it pushes back for each metre squeezed). It swings ${A} each way.`);
+  out.push(`A spring pulls back harder the further it is stretched, so the mass swings to and fro around its rest position: <b>simple harmonic motion</b>. A heavier mass swings more slowly; a stiffer spring swings faster.`);
+  if(r.vw===1){ const w=fmt(r.w);
+    out.push(`Its swing rate ω = √(${k} ÷ ${fmt(p.m)}) = ${w} (radians per second; √ means square root). It is fastest through the middle: ${fmt(p.A)} m × ${w} ${eq(p.A*pr(w),fmt(r.vmax))} <b>${fmt(r.vmax)} m/s</b>.`);
+    out.push(`It speeds up and slows down hardest at the ends: <b>${fmt(r.amax)} m/s²</b>, where the spring pulls with ${k} × ${fmt(p.A)} = ${fmt(r.F)} N (newtons).`);
+    out.push(`Try it: double the amplitude and watch the top speed and the top acceleration both double.`); }
+  else if(r.vw===2){
+    out.push(`It bobs ${f} times a second (${f} Hz, hertz). Its damping is ${fmt(r.z)}: 0 = it keeps bouncing, 1 = it settles without a single bounce.`);
+    out.push(`After one swing only <b>${fmt(100*r.dec,3)}%</b> of the swing is left. `+(r.Q>1.001?`If bumps shake it at exactly ${f} Hz (<b>resonance</b>), the swing grows ${fmt(r.Q,3)} times bigger.`:`Even shaking it at its own ${f} Hz does not make the swing grow: the damping is too strong.`));
+    out.push(`Try it: lower the damping ratio ζ and watch the pink "×" number on the resonance curve grow.`); }
+  else { out.push(`Time for one full swing = 2π × √(${fmt(p.m)} ÷ ${k}) = <b>${T} s</b> (2π = 6.28; √ means square root).`);
+    out.push(`So it bobs <b>${f} times a second</b> (${f} Hz, hertz). How far it swings does not change this time.`
+      +{car:' Shock absorbers stop the bobbing after a bounce or two.',bouncer:' Always follow the bouncer\'s weight limit.',guitar:' A real string is not one mass, but a tighter or lighter string gives a higher note in the same way.',scale:` At rest the pan sinks ${fmt(r.sag)} m.`,bike:''}[id]);
+    out.push(`Try it: make the mass 4 times bigger and watch the period double.`); }
+  return out; },
 talk(p,r,ex){
   if(r.vw===1) return [tx('k1',{w:fmt(r.w)}),tx('k2',{a:fmt(r.amax),v:fmt(r.vmax)}),tx('k3'),tx('t5',{F:fmt(r.F),A:fmt(p.A)})];
   if(r.vw===2) return [tx('d1',{z:fmt(r.z),p:fmt(100*r.dec,3)}),tx('d2',{f:fmt(r.f),Q:fmt(r.Q,3)}),tx('d3'),tx(ex.id==='bike'?'t4.bike':'d4')];

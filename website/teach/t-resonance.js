@@ -31,6 +31,21 @@ examples:[
 calc(p){ const s=sysOf(p), m=s==='c'?2*p.n-1:p.n, lam=s==='c'?4*p.L/m:2*p.L/p.n, f=p.v/lam, f1=s==='c'?p.v/(4*p.L):p.v/(2*p.L);
   const nodes=s==='s'?p.n+1:p.n, anti=s==='o'?p.n+1:p.n; return {s,m,lam,f,f1,nodes,anti}; },
 vals(p,r,ex){ return [[tx('v.sys'),tx('s.'+r.s)],[tx('v.L'),fmt(p.L)+' m'],[tx('v.v'),fmt(p.v)+' m/s'],[tx('v.h'),String(r.m)],['λ',fmt(r.lam)+' m'],[tx('v.f'),fmt(r.f)+' Hz'],[tx('v.f1'),fmt(r.f1)+' Hz'],[tx('v.na'),r.nodes+' / '+r.anti]]; },
+simple(p,r,ex){ const id=ex.id, out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const L=fmt(p.L), v=fmt(p.v), lam=fmt(r.lam), f=fmt(r.f), n=p.n;
+  const sw={s:'fixed at both ends',o:'open at both ends',c:'closed at one end and open at the other'}[r.s];
+  out.push(({flute:`A bansuri flute's air column`,guitar:`A guitar string`,bottle:`The air inside a bottle`,bridge:`A footbridge deck`}[id]||`A wave system`)+` is ${L} m long and ${sw}. Waves travel along it at ${v} m/s (metres every second).`);
+  out.push(`A wave bouncing between the ends meets its own reflection. Only waves that <b>fit exactly</b> make a steady pattern, a <b>standing wave</b>, with still points (nodes) and big-wobble points (antinodes). Those are the notes it can play.`);
+  out.push(r.s==='c'?`A closed pipe fits only odd numbers of quarter-waves. Mode ${n} fits ${r.m} quarter-wave${r.m>1?'s':''}, so one whole wave is 4 × ${L} ÷ ${r.m} ${eq(4*p.L/r.m,lam)} <b>${lam} m</b> long.`
+    :`Mode ${n} fits ${n} half-wave${n>1?'s':''}, so one whole wave is 2 × ${L} ÷ ${n} ${eq(2*p.L/n,lam)} <b>${lam} m</b> long.`);
+  out.push(`Frequency = speed ÷ wave length = ${v} ÷ ${lam} ${eq(p.v/pr(lam),f)} <b>${f} Hz</b> (vibrations each second). The pattern has ${r.nodes} node${r.nodes>1?'s':''} and ${r.anti} antinode${r.anti>1?'s':''}; the ${id==='bridge'?'slowest sway':'lowest note'} (mode 1) is ${fmt(r.f1)} Hz.`);
+  if(r.s!=='s'&&Math.abs(p.v-340)>40) out.push(`Sound in air travels about 340 m/s, so this speed needs a different gas: a what-if.`);
+  if(id!=='bridge'&&r.f<20) out.push(`That is too low for our ears (below about 20 Hz).`);
+  if(id!=='bridge'&&r.f>20000) out.push(`That is too high for our ears (above about 20,000 Hz).`);
+  if((id==='guitar'&&p.L>2)||(id==='flute'&&p.L>3)||(id==='bottle'&&p.L>1)) out.push(`A ${{guitar:'guitar string',flute:'flute',bottle:'bottle'}[id]} that long is just a what-if.`);
+  out.push({flute:`Opening a finger hole ends the air column early, so the note goes up.`,guitar:`Pressing the string on a fret makes it shorter, so the note goes up.`,bottle:`Pouring in water makes the air column shorter, so the note goes up.`,bridge:`Soldiers break step on bridges so their marching never matches this rhythm.`}[id]||'');
+  out.push(`Try it: raise the mode n by 1 and watch one more node appear on the wave.`);
+  return out.filter(Boolean); },
 talk(p,r,ex){ const v={n:p.n,m:r.m,lam:fmt(r.lam),f:fmt(r.f),f1:fmt(r.f1),N:r.nodes,A:r.anti,half:fmt(r.lam/2)};
   return [tx(r.s==='c'?'t1c':'t1',v), tx('t2',v), tx('t3'+r.s), tx('t4.'+ex.id,v), tx('t5',v), tx(r.s==='s'?'t6s':r.s==='c'?'t6c':'t6o')]; },
 draw(c,W,H,p,r,t,ex){
