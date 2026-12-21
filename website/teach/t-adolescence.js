@@ -25,6 +25,22 @@ examples:[
 ],
 calc(p){ const a=age(p), pb=PB[a], pg=PG[a]; return {a,pb,pg,fb:p.h/pb*100,fg:p.h/pg*100,sl:p.sleep<8?'low':p.sleep>10?'hi':'ok'}; },
 vals(p,r){ return [[tx('p.age'),fmt(r.a)],[tx('v.pb'),fmt(r.pb)+' % → '+fmt(r.fb,0)+' cm'],[tx('v.pg'),fmt(r.pg)+' % → '+fmt(r.fg,0)+' cm'],[tx('p.sleep'),fmt(p.sleep)+' h']]; },
+simple(p,r,ex){ const out=[], id=ex.id, h=fmt(p.h), a=fmt(r.a), an=(r.a===11||r.a===18)?'an':'a';
+  const S={check:`At the school health check, ${an} ${a}-year-old stands at the measuring wall: ${h} cm (centimetres) tall.`,hygiene:`At home, ${an} ${a}-year-old who is ${h} cm (centimetres) tall notices more sweat and pimples.`,food:`In the canteen, ${an} ${a}-year-old who is ${h} cm (centimetres) tall picks lunch for a growing body.`,sport:`On the sports field, ${an} ${a}-year-old who is ${h} cm (centimetres) tall sleeps ${fmt(p.sleep)} h (hours) a night.`,myths:`In class, ${an} ${a}-year-old who is ${h} cm (centimetres) tall hears many rumours about growing up.`};
+  out.push(S[id]||S.check);
+  out.push('<b>Adolescence</b> (about 10 to 19 years) is growing-up time. <b>Hormones</b> (chemical messengers in the blood) start a growth spurt: a fast jump in height.');
+  out.push(r.pb>=100&&r.pg>=100?`At ${a}, most people have reached 100 % of their full height, so ${h} cm is about their full height. Growth is almost finished.`
+    :`At ${a}, an average boy has reached ${fmt(r.pb)} % of full height and a girl ${fmt(r.pg)} %. Full height ≈ ${h} ÷ ${fmt(r.pb)} × 100 = <b>${fmt(r.fb,0)} cm</b> (boy) or ${h} ÷ ${fmt(r.pg)} × 100 = <b>${fmt(r.fg,0)} cm</b> (girl). This is only a guess: everyone grows at their own pace.`);
+  const T={check:'Girls usually have their spurt earlier (about 10 to 13) than boys (about 12 to 15), so friends of the same age can differ a lot.',
+    hygiene:'Sweat and oil glands work harder now: bathe daily, brush twice a day and wear clean clothes.',
+    food:'Iron (green leaves, dal), calcium (milk, ragi) and protein (dal, eggs, beans) build blood, bones and muscles.',
+    sport:`${fmt(p.sleep)} h of sleep is ${r.sl==='low'?'<b>too little</b>':r.sl==='hi'?'more than usual':'<b>just right</b>'}: teens need about 8 to 10 h. Play about an hour a day, and say no to tobacco, alcohol and drugs.`,
+    myths:'Check ideas with your science book, a teacher, a parent or a doctor, not rumours or social media.'};
+  out.push(T[id]||T.check);
+  if(id!=='sport') out.push(`Sleep: ${fmt(p.sleep)} h a night is ${r.sl==='low'?'too little':r.sl==='hi'?'more than usual':'right'}; teens need about 8 to 10 h. Worried about your growth or body changes? Talk to a parent or doctor.`);
+  else out.push('Worried about your growth or body changes? Talk to a parent or doctor.');
+  out.push(id==='check'?'Try it: move the age slider and watch the gold line on the chart and the highlighted row of % bars.':id==='sport'?'Try it: move the sleep slider: the sleep circle turns green between 8 and 10 h.':'Try it: change the present height slider and watch the dashed ♂ and ♀ lines on the measuring wall.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{a:fmt(r.a),pb:fmt(r.pb),pg:fmt(r.pg),h:fmt(p.h),fb:fmt(r.fb,0),fg:fmt(r.fg,0)}),tx('t2.'+r.sl,{s:fmt(p.sleep)}),tx('t3.'+ex.id),tx('t4.'+ex.id),tx('t5'),tx('t6'),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){
   const fin=t>=999, id=ex.id; sky(c,W,H,THEME.sky2,THEME.sky);

@@ -23,6 +23,15 @@ examples:[   // cap = the most it bends (°): a shoot or root stops once it poin
 calc(p){ const G=p.g*p.T, dL=G*p.d/100, rad=dL/p.w; return {G,dL,rad,th:rad*DEG,fast:G*(1+p.d/200),slow:G*(1-p.d/200)}; },
 vals(p,r,ex){ return [[tx('p.g'),fmt(p.g)+' mm/h'],[tx('p.d'),fmt(p.d)+' %'],[tx('p.T'),fmt(p.T)+' h'],[tx('p.w'),fmt(p.w)+' mm'],
   [tx('v.fast'),fmt(r.fast)+' mm'],[tx('v.slow'),fmt(r.slow)+' mm'],[tx('v.dL'),fmt(r.dL)+' mm'],[tx('v.th'),fmt(r.rad,2)+' '+tx('u.rad')+' ≈ '+fmt(r.th)+'°'],[tx('v.shown'),fmt(Math.min(r.th,ex.cap))+'°']]; },
+simple(p,r,ex){ const out=[], id=ex.id, w=fmt(p.w);
+  out.push({window:'A pot plant stands next to a sunny window.',root:'A seed sprouts, and its root starts to grow.',sunflower:'A young sunflower grows in a field as the sun moves across the sky.',creeper:'A creeper\'s thin tendril touches a stick.'}[id]+` It grows ${fmt(p.g)} mm (millimetres) an hour, and the stem is ${w} mm wide.`);
+  out.push('Plants bend by growing <b>faster on one side</b>. A plant hormone (chemical messenger) called <b>auxin</b> controls which side grows more. Bending toward or away from something is a <b>tropism</b>.');
+  out.push(p.d<=0?`Here both sides grow the same, so the stem grows ${fmt(r.G)} mm straight and does <b>not bend</b>.`
+    :`In ${fmt(p.T)} h (hours) it grows ${fmt(p.g)} × ${fmt(p.T)} = ${fmt(r.G)} mm. One side grows ${fmt(p.d)} % more: ${fmt(r.G)} × ${fmt(p.d)} % = <b>${fmt(r.dL)} mm extra</b>.`);
+  if(p.d>0) out.push(`One side ${fmt(r.dL)} mm longer on a stem ${w} mm wide makes it bend: ${fmt(r.dL)} ÷ ${w} = ${fmt(r.rad,2)} radians (an angle unit; 1 radian ≈ 57.3°) ≈ <b>${fmt(r.th)}°</b>.${r.th>ex.cap?` ${id==='creeper'?'It keeps coiling round the stick.':`But it stops at about ${ex.cap}°, once the tip points ${id==='root'?'down':'at the light'}.`}`:''}`);
+  out.push({window:'Auxin moves to the shaded side, which grows faster, so the shoot bends toward the light.',root:'In roots, auxin slows the lower side, so the root bends down with gravity.',sunflower:'Its stem sides take turns growing faster, so the young bud follows the sun.',creeper:'The side touching the stick grows slower, so the tendril coils round it.'}[id]);
+  out.push('Try it: raise the "extra growth on one side" slider and watch the stem bend more.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ return [tx('t1',{T:fmt(p.T),dL:fmt(r.dL),d:fmt(p.d),G:fmt(r.G)}),
   r.th>ex.cap?tx('t2c',{w:fmt(p.w),dL:fmt(r.dL),r:fmt(r.rad,2),th:fmt(r.th),cap:ex.cap}):tx('t2',{w:fmt(p.w),dL:fmt(r.dL),r:fmt(r.rad,2),th:fmt(r.th)}),tx('t3.'+ex.id),tx('t4')]; },

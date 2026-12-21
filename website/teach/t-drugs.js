@@ -30,6 +30,14 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('p.m'),tx('mode.'+r.mode)],[tx('v.grp'),r.n+' + '+r.n],[tx('v.hd'),r.hd+' ('+fmt(r.d)+' %)'],[tx('v.hp'),r.hp+' ('+fmt(r.pl)+' %)'],
   [tx('v.eff'),fmt(r.d)+' − '+fmt(r.pl)+' = '+fmt(r.diff)+' '+tx('u.pts')],[tx('v.ver'),tx('ver.'+r.verdict)]]; },
+simple(p,r,ex){ const out=[], n=r.n;
+  out.push({willow:'Long ago, people chewed willow bark to ease pain. Its chemical led to aspirin.',mould:'In 1928, a mould in a lab dish killed bacteria. It led to penicillin, the first antibiotic.',throat:'At a clinic, someone with a sore throat asks: antibiotic or painkiller?',superbug:'In a hospital, some bacteria are no longer killed by antibiotics (a "superbug").',phases:'A new medicine goes from the lab to the pharmacy in stages.',bp:'Scientists test a new blood-pressure medicine fairly.'}[ex.id]);
+  out.push({source:'Many medicines first came from plants and moulds.',abx:'<b>Antibiotics</b> kill bacteria; <b>painkillers</b> only ease how you feel. Neither kills viruses.',resist:'Bacteria that survive an antibiotic multiply, so the medicine stops working (<b>resistance</b>).',phases:'A new medicine is tested on cells and animals first, then on more and more people.',trial:'In a <b>double-blind</b> test, neither patients nor doctors know who got the real pill, so nobody\'s hopes change the result.'}[r.mode]+' To test a medicine fairly, one group gets it and another gets a <b>placebo</b> (a dummy pill).');
+  out.push(`Each group has ${n} people. Medicine: ${n} × ${fmt(r.d)} % = <b>${r.hd}</b> feel better. Placebo: ${n} × ${fmt(r.pl)} % = <b>${r.hp}</b> feel better (people often feel better just from taking a pill).`);
+  out.push(`Real effect: ${fmt(r.d)} − ${fmt(r.pl)} = <b>${r.diff<0?'−'+fmt(-r.diff):fmt(r.diff)} points</b>. `+{none:'The medicine does no better than the dummy pill: it does not work.',small:`With fewer than 50 people in each group, we cannot be sure.`,tiny:'That difference is too small to matter.',good:'That is a real effect.'}[r.verdict]);
+  out.push('Only take medicines a doctor or pharmacist gives you, and finish an antibiotic course as told.');
+  out.push('Try it: set "better on the placebo" equal to "better on the medicine" and watch the Δ label turn red.');
+  return out; },
 talk(p,r,ex){ const a={n:r.n,hd:r.hd,hp:r.hp,d:fmt(r.d),pl:fmt(r.pl),diff:fmt(r.diff)};
   return [tx('k.'+r.mode),tx('trial',a),tx('vt.'+r.verdict,a),tx('q.'+r.mode),tx('x.'+ex.id),tx('safe')]; },
 draw(c,W,H,p,r,t,ex){

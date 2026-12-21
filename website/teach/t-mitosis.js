@@ -30,6 +30,17 @@ examples:[
 calc(p){ const q=p.t/p.T, n=Math.floor(q+1e-9), N=p.N0*Math.pow(2,n), f=q-n;
   return {n,N,f,next:(1-f)*p.T,hap:p.c/2,t1000:p.T*Math.log2(1000)}; },
 vals(p,r){ return [[tx('p.N0'),fmt(p.N0)],[tx('v.n'),fmt(r.n)],[tx('v.N'),big(r.N)],[tx('v.next'),fmt(r.next,1)+' h'],[tx('v.chr'),'2n = '+fmt(p.c)],[tx('v.mei'),'n = '+fmt(r.hap)],[tx('v.k1000'),fmt(r.t1000,1)+' h']]; },
+simple(p,r,ex){ const out=[], N0=fmt(p.N0), T=fmt(p.T), t=fmt(p.t), pl=x=>x===1?'':'s';
+  out.push({root:`A seed sprouts. At the root tip, ${N0} cell${pl(p.N0)} divide, each one once every ${T} h (hours). We watch for ${t} h.`,
+    cut:`You cut your skin. At the edge, ${N0} skin cells divide, each one once every ${T} h (hours). We watch for ${t} h.`,
+    onion:`In the lab, an onion root tip has ${N0} dividing cell${pl(p.N0)}. Each divides once every ${T} h (hours). We watch for ${t} h.`,
+    count:`A lab dish starts with ${N0} cell${pl(p.N0)}. Each divides once every ${T} h (hours). We count them after ${t} h.`}[ex.id]);
+  out.push(`In <b>mitosis</b> one cell splits into 2 identical cells. Each new cell gets the full set of ${fmt(p.c)} <b>chromosomes</b> (packages of DNA, the cell's instructions), because each one is copied first.`);
+  out.push(r.n===0?`${t} ÷ ${T} is less than 1, so no cell has finished dividing yet: still <b>${N0}</b> cell${pl(p.N0)}.`
+    :`Number of divisions: ${t} ÷ ${T} = ${fmt(p.t/p.T,2)}, so <b>${r.n}</b> full division${pl(r.n)}. Each one doubles the cells: ${N0} × 2${sup(r.n)} = ${N0} × ${big(Math.pow(2,r.n))} = <b>${big(r.N)} cells</b>.${r.N>1e9?' Real cells would run out of food and space long before this.':''}`);
+  out.push(`The next split comes in ${fmt(r.next,1)} h. `+{root:'Only the tip divides; the cells behind it just get longer, so the root grows.',cut:'The new copies fill the gap, so the cut heals.',onion:'Under the microscope most cells are resting; the few with visible chromosomes are the ones dividing.',count:'Doubling grows very fast: 1 → 2 → 4 → 8 → 16…'}[ex.id]);
+  out.push('Try it: raise the time slider and watch the blue bars (cells after each division) grow taller.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ return [tx('t1',{t:fmt(p.t),T:fmt(p.T),n:r.n,N0:fmt(p.N0),e:sup(r.n),N:big(r.N)}),tx('t2',{c:fmt(p.c)}),tx('t3.'+ex.id),tx('t4',{c:fmt(p.c),h:fmt(r.hap)}),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

@@ -72,6 +72,13 @@ examples:[
 calc(p){ const m=N(p.m,50,0,1000), s=N(p.s,15,0,100); return {m,s,x:m*s/100}; },
 vals(p,r,ex){ const id=exId(ex), ty=EXS[id][0];
   return [[tx('v.ty'),tx('ty.'+ty)],[tx('v.pt'),tx('pt.'+id)],[tx('p.m'),fmt(r.m)+' kg'],[tx('p.s'),fmt(r.s)+' %'],[tx('v.x'),fmt(r.x,1)+' kg'],[tx('v.kinds'),EXS[id][1].map(k=>tx('sb.'+k)).join(', ')]]; },
+simple(p,r,ex){ const id=exId(ex), ty=EXS[id][0], out=[], kinds=EXS[id][1].map(k=>tx('sb.'+k));
+  out.push({skin:'In the kitchen, you get a small cut on your finger, and in a few days it heals.',bone:'On the sports ground, you bend your knee to kick a ball.',muscle:'At the gym, you lift a weight.',neuron:'At school, you read a book.'}[id]+` The body here has a mass of ${fmt(r.m)} kg (kilograms).`);
+  out.push('A <b>tissue</b> is a group of similar cells doing one job. Animals have four kinds: one that <b>covers</b> (epithelial), one that <b>links and supports</b> (connective), one that <b>moves</b> (muscular) and one that <b>carries messages</b> (neural).');
+  out.push(`This example shows <b>${tx('ty.'+ty)}</b>. `+['It covers and lines the body.','It links and supports the body.','It shortens (contracts) to move the body.','It carries messages around the body.'][ty]+` Kinds you can see: ${kinds.join(', ')}.`);
+  out.push(`${tx('pt.'+id).replace(/^the/,'The')} is about ${fmt(r.s)} % of the body mass: ${fmt(r.m)} × ${fmt(r.s)} ÷ 100 = <b>${fmt(r.x,1)} kg</b>. `+{skin:'Skin keeps renewing from below, so a cut heals. Keep it clean and covered; for a deep cut, see a doctor.',bone:'Smooth cartilage covers the joint, and ligaments tie bone to bone.',muscle:'Exercise makes muscle fibres thicker. The heart and gut muscles work without you choosing.',neuron:'The brain is only about 2 % of your mass but uses about 20 % of your energy at rest.'}[id]);
+  out.push('Try it: move the "share of body mass" slider and watch the gold bar and its kg label change. (Real shares vary from person to person.)');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1'),tx('g1t2')]); },
 _talkG1(p,r,ex){ const id=exId(ex), ty=EXS[id][0];
   return [tx('t1',{pt:tx('pt.'+id),ty:tx('ty.'+ty),m:fmt(r.m),s:fmt(r.s),x:fmt(r.x,1)}),tx('fn.'+ty),tx('t3.'+id),tx('t4'),tx('dt1'),tx('dt2')]; },

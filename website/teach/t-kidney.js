@@ -57,6 +57,16 @@ calc(p){ const F=p.gfr*1.44, u0=p.drink-p.sweat-OTHER, U=clamp(u0,UMIN,F), R=F-U
   return {F,U,R,re:R/F*100,short:Math.max(0,UMIN-u0),low:p.gfr<15}; },
 vals(p,r){ return [[tx('p.gfr'),fmt(p.gfr)+' '+tx('u.mlm')],[tx('v.F'),fmt(r.F,1)+' L'],[tx('v.U'),fmt(r.U,2)+' L'],[tx('v.re'),fmt(r.re,2)+' % ('+fmt(r.R,1)+' L)'],
   [tx('v.in'),fmt(p.drink,1)+' L'],[tx('v.out'),fmt(r.U,2)+' + '+fmt(p.sweat,1)+' + '+OTHER+' L'],[tx('v.state'),tx(r.low?'s.low':r.short>0?'s.dry':'s.ok')]]; },
+simple(p,r,ex){ const out=[], u0=p.drink-p.sweat-OTHER;
+  out.push({normal:'It is a normal school day.',hot:'A hot day: you sweat a lot playing outside.',lots:'You drink lots of water today.',dialysis:'In hospital, a patient\'s kidneys hardly work, so a dialysis machine helps.',nephron:'In the biology lab, you look at a model of one kidney filter.'}[ex.id]+` In the day, ${ex.id==='dialysis'?'the patient drinks':'you drink'} ${fmt(p.drink,1)} L (litres) and ${ex.id==='dialysis'?'sweats':'sweat'} ${fmt(p.sweat,1)} L.`);
+  out.push('Each kidney has about a million tiny filters (<b>nephrons</b>). They filter the liquid part of the blood, send useful things and most of the water <b>back to the blood</b>, and let the wastes leave as <b>urine</b>.');
+  out.push(`The kidneys filter ${fmt(p.gfr)} mL (millilitres) a minute. A day has 1440 minutes: ${fmt(p.gfr)} × 1440 = ${fmt(p.gfr*1440)} mL = <b>${fmt(r.F,1)} L</b> of filtered liquid a day.`);
+  out.push(r.short>0?`Water left for urine: ${fmt(p.drink,1)} − ${fmt(p.sweat,1)} − 0.8 (breath, stool) is less than the smallest safe amount, ${UMIN} L. So the urine is just ${fmt(r.U,2)} L and dark yellow: <b>drink about ${fmt(r.short,1)} L more</b>.`
+    :`Urine: ${fmt(p.drink,1)} − ${fmt(p.sweat,1)} − 0.8 (breath, stool) = <b>${fmt(r.U,2)} L</b>. So ${fmt(r.F,1)} − ${fmt(r.U,2)} = ${fmt(r.R,1)} L goes back to the blood: <b>${fmt(r.re,2)} %</b>!`);
+  out.push(r.low?`Only ${fmt(p.gfr)} mL a minute is far below the healthy 90 to 125: the kidneys cannot clean the blood. This needs a doctor, and dialysis may be needed.`
+    :{normal:'Filtering so much and taking nearly all back makes sure every waste is caught.',hot:'On a hot day the body saves water: less, darker urine. Pale yellow means you drink enough.',lots:'Extra water simply leaves as more urine; the filtering speed stays the same.',dialysis:'Dialysis filters the blood through a thin sheet, usually 3 times a week. Doctors decide who needs it.',nephron:'Most water is taken back in the first coiled tube and the long loop.'}[ex.id]);
+  out.push(p.view===VIEWS[1]?'Try it: follow the blue dots from the capsule; they turn orange (urine) after the second coiled tube.':'Try it: raise the "sweat in a day" slider and watch the label at the top turn red when you lose too much water.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ return [tx('t1',{g:fmt(p.gfr),F:fmt(r.F,1)}),r.short>0?tx('t2.dry',{d:fmt(p.drink,1),s:fmt(p.sweat,1),x:fmt(r.short,1)}):tx('t2',{d:fmt(p.drink,1),s:fmt(p.sweat,1),u:fmt(r.U,2),re:fmt(r.re,2)}),
   tx('t3.'+ex.id),tx(r.low?'t4.low':'t4',{g:fmt(p.gfr)}),tx('dt1'),tx('dt2'),tx('dt3'),tx('dt4'),tx('dt5')].concat(p.view===VIEWS[1]?[tx('dt6')]:[]); },

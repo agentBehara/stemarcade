@@ -31,6 +31,14 @@ calc(p){ const vk=fixV(p), h=(1-1/p.r0)*100, prot=p.cov*p.eff/100, re=p.r0*(1-pr
   const ill=re>1?Math.max(1,Math.round(finalShare(re)*nu)):Math.min(nu,Math.round(1/(1-re))-1);
   return {h,prot,re,need,nu,ill,up:re>1,vk}; },
 vals(p,r){ return [[tx('p.r0'),fmt(p.r0)],[tx('v.h'),fmt(r.h,1)+' %'],[tx('v.prot'),fmt(r.prot,1)+' %'],[tx('v.re'),fmt(r.re,2)],[tx('v.out'),tx(r.up?'o.up':'o.down')],[tx('v.need'),r.need>100?tx('o.never'):fmt(r.need,1)+' %'],[tx('v.ill'),fmt(r.ill)+' / 100'],[tx('p.v'),tx('vw.'+r.vk)]]; },
+simple(p,r,ex){ const out=[], R=fmt(p.r0);
+  out.push({measles:'One child brings measles into a school of 100.',flu:'Flu season: one sick person comes into a group of 100.',polio:'A pulse polio drive: what if one case of polio appeared in a group of 100?',pox:'One child brings chickenpox into a class.',mumps:'One child brings mumps into a group of 100. (The view shows an antibody: a Y-shaped protein that grabs the germ.)',rubella:'At school, children get a rubella booster (a second dose). (The view shows how the body answers the first and second dose.)'}[ex.id]+` If nobody were protected, each sick person would infect <b>${R}</b> others.`);
+  out.push('A <b>vaccine</b> trains the body\'s defence (immune) system to make antibodies (proteins that grab a germ) before the real germ arrives. Protected people do not pass the germ on.');
+  out.push(`To stop the outbreak, 1 − 1 ÷ ${R} = <b>${fmt(r.h,1)} %</b> of people must be protected (<b>herd immunity</b>).`);
+  out.push(`${fmt(p.cov)} % vaccinated × ${fmt(p.eff)} % of them really protected = <b>${fmt(r.prot,1)} %</b> protected. Each case now infects ${R} × ${fmt(1-r.prot/100,3)} = <b>${fmt(r.re,2)}</b> ${fmt(r.re,2)==='1'?'person':'people'}, so the outbreak <b>${r.up?'grows':'dies out'}</b>: ${r.ill===0?'no one else falls ill':`about ${fmt(r.ill)} of 100 fall ill`}.`);
+  out.push(r.need>100?`Even with everyone vaccinated, a ${fmt(p.eff)} % vaccine cannot reach ${fmt(r.h,1)} %: a better vaccine or a second dose is needed.`:`To reach ${fmt(r.h,1)} % with this vaccine, about ${fmt(r.need,1)} % of people must be vaccinated.`+(ex.id==='flu'?' If you have a fever, rest and see a doctor if it gets worse.':''));
+  out.push('Try it: move the "people vaccinated" slider until the dashed "protected" line on the graph turns green (outbreak dies out).');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{r:fmt(p.r0),h:fmt(r.h,1)}),tx(r.up?'t2.up':'t2.down',{c:fmt(p.cov),e:fmt(p.eff),p:fmt(r.prot,1),re:fmt(r.re,2)}),tx('t3.'+ex.id),
   r.need>100?tx('t4.no',{h:fmt(r.h,1),e:fmt(p.eff)}):tx('t4',{h:fmt(r.h,1),n:fmt(r.need,1)}),tx('t5'),tx('t6'),tx('t7.'+r.vk),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){

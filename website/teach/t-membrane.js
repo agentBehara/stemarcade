@@ -36,6 +36,21 @@ vals(p,r,ex){ const v=[[tx('p.m'),tx('mode.'+r.mode)],[tx('p.co'),fmt(r.co)+' mM
   else if(r.mode==='ves') v.push([tx('v.nves'),String(r.n)],[tx('v.area'),fmt(r.area,3)+' µm²']);
   else v.push([tx('v.nmito'),String(r.n)]);
   return v; },
+simple(p,r,ex){ const out=[], co=fmt(r.co), ci=fmt(r.ci), m=r.mode;
+  out.push({rbc:'A red blood cell in the lungs picks up oxygen.',sport:'During sport, a muscle cell takes in glucose (sugar) for energy.',roots:'On a farm, root hair cells take in minerals from the soil.',wbc:'In a hospital patient, a white blood cell swallows bacteria.',origin:'Long ago in the ocean, a big cell swallowed a smaller one.',drip:'A patient gets an IV drip (liquid into a vein). What happens to the red blood cells?'}[ex.id]+` View: <b>${tx('mode.'+m)}</b>.`);
+  out.push('The <b>cell membrane</b> is a thin, oily skin with proteins in it. Things spread by themselves from where they are crowded (high concentration) to where they are not. Moving the other way needs energy (<b>ATP</b>, the cell\'s energy packet).');
+  if(m==='diff'||m==='fac'){ out.push(`Outside: ${co} mM; inside: ${ci} mM (mM tells how crowded the particles are). `+(r.dir==='none'?'They are equal, so there is <b>no net movement</b>.':`So they move <b>${tx('dir.'+r.dir)}</b>, from more crowded to less, with no ATP.`));
+    out.push(m==='diff'?'Small molecules like oxygen slip straight through the oily layer.':`Sugar and charged particles cannot slip through, so they use door proteins (carriers): ${r.n} doors move about <b>${fmt(r.fac,0)}</b> molecules a second. When every door is busy, the speed stops rising.`); }
+  else if(m==='osmo'){ out.push(`Water moves toward the side with more dissolved particles (<b>osmosis</b>). Outside ${co} mM, inside ${ci} mM.`);
+    out.push(r.ton==='iso'?'Both sides are equal (isotonic), so water goes in and out equally: the cell keeps its shape.':`The outside is ${r.ton==='hyper'?'more':'less'} crowded (${tx('ton.'+r.ton)}), so water moves <b>${tx('dir.'+r.wdir)}</b>: the cell ${r.ton==='hyper'?'shrinks':'swells'} to about <b>${fmt(r.vol*100,0)} %</b> of its size.`+(ex.id==='drip'?' That is why IV drips match the blood; only doctors and nurses set them.':'')); }
+  else if(m==='act'){ out.push(`<b>Pump</b> proteins push particles even from less crowded to more crowded (outside ${co} mM, inside ${ci} mM). This uses ATP.`);
+    out.push(`${r.n} pumps × 100 a second = <b>${fmt(r.atp,0)} ATP</b> a second. Each ATP sends 3 sodium out and brings 2 potassium in: ${fmt(r.naout,0)} out and ${fmt(r.kin,0)} in each second.`); }
+  else if(m==='ves'){ out.push('Big things are too large for doors, so the membrane wraps them in a bubble (<b>vesicle</b>) to bring them in or send them out.');
+    out.push(`Each bubble uses about 0.031 µm² of membrane (µm: a millionth of a metre): ${r.n} × 0.031 ≈ <b>${fmt(r.area,3)} µm²</b>.`); }
+  else { out.push('Scientists think a big cell once swallowed a bacterium that did not get digested. It stayed and became the <b>mitochondrion</b>, the cell\'s power station (endosymbiosis).');
+    out.push(`Here the cell has <b>${r.n}</b> mitochondria. Clues: they have their own DNA and split in two like bacteria.`); }
+  out.push({diff:'Try it: make the inside slider bigger than the outside one and watch the arrow turn to "out of the cell".',fac:'Try it: raise the "proteins" slider and watch the rate go up.',osmo:'Try it: move the outside slider above and below the inside one and watch the cell shrink and swell.',act:'Try it: raise the "proteins" slider and watch the gold ATP label count faster.',ves:'Try it: change the number of vesicles and watch the gold area label.',endo:'Try it: change the "type of transport" choice to see the other ways things cross.'}[m]);
+  return out; },
 talk(p,r,ex){ const a={co:fmt(r.co),ci:fmt(r.ci),n:r.n,dir:tx('dir.'+r.dir),ton:tx('ton.'+r.ton),w:tx('dir.'+r.wdir),vol:fmt(r.vol*100,0),rate:fmt(r.fac,0),atp:fmt(r.atp,0),k:fmt(r.kin,0),na:fmt(r.naout,0),area:fmt(r.area,3)};
   const m=r.mode, first=m==='act'?tx(r.against?'act1':'act1b',a):m==='osmo'?tx('osmo1.'+r.ton,a):tx(m+'1',a);
   return [first,tx(m+'2',a),tx(m+'3'),tx('fm'),tx('x.'+ex.id)]; },

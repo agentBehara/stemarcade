@@ -22,6 +22,15 @@ calc(p){ const k=Math.round(p.k), n=k*k*k, a=p.L/k, S1=6*p.L*p.L, V=p.L*p.L*p.L,
   return {k,n,a,S1,V,S,r1:S1/V,r:S/V}; },
 vals(p,r,ex){ return [[tx('p.L'),fmt(p.L)+' cm'],[tx('v.n'),fmt(r.n)+' ('+r.k+' × '+r.k+' × '+r.k+')'],[tx('v.a'),fmt(r.a)+' cm'],
   [tx('v.S'),fmt(r.S)+' cm²'],[tx('v.V'),fmt(r.V)+' cm³'],[tx('v.r'),fmt(r.r)+' : 1'],[tx('v.r1'),fmt(r.r1)+' : 1']]; },
+simple(p,r,ex){ const out=[], L=fmt(p.L);
+  out.push({elephant:`Think of an elephant's body as one big cube, ${L} cm (centimetres) on each side.`,baby:`Think of a baby's body as a small cube, ${L} cm (centimetres) on each side.`,alveoli:`Think of a piece of lung as a cube ${L} cm (centimetres) on each side, split into tiny air sacs.`,potato:`A cook has a potato cube ${L} cm (centimetres) on each side and cuts it up to boil.`}[ex.id]);
+  out.push('<b>Surface area</b> is the outside skin of a thing (in cm²: squares 1 cm wide). <b>Volume</b> is the space inside (in cm³: cubes 1 cm wide). Heat, food and gases go in and out only through the surface.');
+  out.push(`Whole cube: surface 6 × ${L} × ${L} = ${fmt(r.S1)} cm², volume ${L} × ${L} × ${L} = ${fmt(r.V)} cm³. So SA : V = ${fmt(r.S1)} ÷ ${fmt(r.V)} = <b>${fmt(r.r1)} : 1</b> (that much surface for each cm³ inside).`);
+  out.push(r.k>1?`Cut it into ${r.k} × ${r.k} × ${r.k} = ${fmt(r.n)} pieces of side ${fmt(r.a)} cm. The volume stays the same, but the surface grows to ${fmt(r.S)} cm²: SA : V = 6 ÷ ${fmt(r.a)} = <b>${fmt(r.r)} : 1</b>, ${r.k} times more.`
+    :`It is not cut. A smaller cube has more surface for its size: half the side would give 6 ÷ ${fmt(p.L/2)} = ${fmt(2*r.r1)} : 1, twice as much.`);
+  out.push({elephant:'A big body has little surface for its size, so it keeps heat in. Big thin ears add surface; flapping them cools the elephant.',baby:'A small body has a lot of surface for its size, so a baby loses heat fast. That is why babies are wrapped up warm.',alveoli:'Millions of tiny sacs give the lungs a huge surface, so oxygen gets into the blood quickly.',potato:'Small pieces have more surface for heat to get in, and the heat reaches the middle sooner, so they cook faster.'}[ex.id]);
+  out.push('Try it: raise the "pieces along each edge" slider and watch the "SA : V" label grow while the volume stays the same.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{L:fmt(p.L),S:fmt(r.S1),V:fmt(r.V),r:fmt(r.r1)}),
   r.k>1?tx('t2',{n:fmt(r.n),a:fmt(r.a),S:fmt(r.S),r:fmt(r.r),k:r.k}):tx('t2w',{r:fmt(r.r1),r2:fmt(r.r1*2)}),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){

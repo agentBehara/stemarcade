@@ -25,6 +25,21 @@ examples:[
 ],
 calc(p){ return model(p,false); },
 vals(p,r,ex){ const m=model(p,ex.id==='diabetes'); return [[tx('v.re'),fmt(m.re,2)],[tx('v.new',{g:fmt(m.g)}),fmt(m.last,1)],[tx('v.tot'),fmt(m.tot,0)+' / '+N],[tx('v.herd'),p.R>1?fmt(m.h,0)+' %':'—'],[tx('v.route'),tx('r.'+ROUTE[ex.id])]]; },
+simple(p,r,ex){ const id=ex.id, out=[];
+  if(id==='diabetes'){ out.push('At the clinic, a doctor explains diabetes: the body cannot keep the sugar in the blood at a healthy level.');
+    out.push('Diabetes is a <b>non-infectious</b> disease: no germ causes it, so it cannot pass from person to person. It is linked to lifestyle and family history.');
+    out.push(`So even with the R slider at ${fmt(p.R)}, nobody "catches" it: the one person with diabetes infects 0 others, and the other students stay well.`);
+    out.push('To lower the risk: a balanced diet with less sugar, exercise every day, enough sleep and no tobacco. A doctor can check your blood sugar.');
+    out.push('Try it: move any slider. The picture still says "no spread: non-infectious". Then pick the flu example to compare.'); return out; }
+  const m=model(p,false), v=p.vac/100;
+  out.push({flu:'In a class of 100 students, one student has flu. It spreads through the air when people cough and sneeze.',water:'In a village, one person gets diarrhoea from an unsafe well. Germs spread through dirty water and food.',dengue:'At home, one person has dengue. Mosquitoes carry it from one person to the next.',measles:'At a school of 100 students, one child has measles. It spreads through the air very easily.'}[id]);
+  out.push(`An <b>infectious</b> disease is caused by germs that pass between people. <b>R</b> = how many people one sick person infects: here ${fmt(p.R)}. Vaccinated people are protected, so they do not pass it on.`);
+  out.push(p.vac>0?`${fmt(p.vac)} % are vaccinated, so only ${fmt(100-p.vac)} % (that is ${fmt(1-v,2)}) can still catch it. Each case now infects ${fmt(p.R)} × ${fmt(1-v,2)} = <b>${fmt(m.re,2)}</b> people.`:`No one is vaccinated, so each case still infects <b>${fmt(m.re,2)}</b> people.`);
+  const end=m.re<1-1e-9?'Each case infects fewer than 1, so the outbreak <b>dies out</b>.':Math.abs(m.re-1)<1e-9?'Each case infects exactly 1 more, so the outbreak neither grows nor dies: it keeps going slowly.':'Each case infects more than 1, so the outbreak <b>grows</b>.';
+  out.push(`After ${fmt(m.g)} round${m.g===1?'':'s'} of passing it on, about <b>${fmt(m.tot,0)} of 100</b> have been sick. ${end}${p.R<=1?' With R of 1 or less, it fades even without vaccines.':m.re<1-1e-9?` That works because more than ${fmt(m.h,0)} % are protected (<b>herd immunity</b>).`:` To stop it, more than ${fmt(m.h,0)} % must be protected.`}`);
+  out.push({flu:'Cover coughs, wash hands, open windows, stay home when sick.',water:'Boil or filter water, wash hands with soap, use toilets.',dengue:'Empty standing water every week and sleep under a mosquito net.',measles:'Get every vaccine dose and keep the vaccination card.'}[id]+' If you feel ill, see a doctor.');
+  out.push('Try it: raise the "share vaccinated" slider and watch the red bars (new cases each round) shrink.');
+  return out; },
 talk(p,r,ex){ const ncd=ex.id==='diabetes', m=model(p,ncd);
   const t1=ncd?tx('t1ncd'):tx('t1',{R:fmt(p.R),v:fmt(p.vac),re:fmt(m.re,2),g:fmt(m.g),tot:fmt(m.tot,0)});
   const t2=p.R<=1?tx('t2.low',{R:fmt(p.R)}):tx(p.vac>=m.h?'t2.herd':'t2.no',{h:fmt(m.h,0),v:fmt(p.vac)});

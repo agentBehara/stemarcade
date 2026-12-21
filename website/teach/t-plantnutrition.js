@@ -24,6 +24,14 @@ examples:[
 ],
 calc(p){ return grow(p); },
 vals(p,r){ return [[tx('p.N'),fmt(r.N)+' %'],[tx('p.P'),fmt(r.P)+' %'],[tx('p.K'),fmt(r.K)+' %'],[tx('v.g'),fmt(r.g)+' %'],[tx('v.lim'),tx('n.'+r.lim)],[tx('v.sym'),tx('sym.'+r.lim)]]; },
+simple(p,r,ex){ const out=[], N=fmt(r.N), P=fmt(r.P), K=fmt(r.K);
+  out.push({yellow:'A plant on the balcony has yellow leaves.',bag:'A farmer reads a fertiliser bag before feeding the field.',hydro:'Lettuce grows with its roots in water that carries minerals (hydroponics).',pulses:'Pulses (gram, lentils, beans) grow in a field.'}[ex.id]+` The ${ex.id==='hydro'?'water':'soil'} gives ${N} % of the nitrogen (N), ${P} % of the phosphorus (P) and ${K} % of the potassium (K) the plant needs.`);
+  out.push('Plants make their own food, but they also need <b>minerals</b> from the soil. The one that is <b>shortest</b> sets how well the plant grows, like a barrel that holds water only up to its shortest plank.');
+  out.push(r.lim==='none'?`The smallest of ${N}, ${P} and ${K} is at least 100 %, so nothing is short: <b>100 %</b> growth.`
+    :`The smallest of ${N}, ${P} and ${K} is ${fmt(r.g)}, so the plant ${r.g<=0?'<b>cannot grow</b> at all':`grows only <b>${fmt(r.g)} %</b> as well as it could`}. It is short of <b>${tx('n.'+r.lim)}</b>.`);
+  out.push((r.lim==='none'?'Leaves stay healthy and green. More fertiliser will not help now; water or light sets the limit.':`What you see: ${tx('sym.'+r.lim)}. Adding more of the other minerals will not help.`)+(r.over>130?` And ${fmt(r.over)} % is too much: extra fertiliser can burn roots and wash into rivers.`:'')+(ex.id==='pulses'?' Pulses have bacteria in root bumps (nodules) that take nitrogen from the air.':''));
+  out.push(r.lim==='none'?'Try it: lower one mineral slider below 100 % and watch the plant shrink and the "limited by" label change.':`Try it: raise the ${tx('n.'+r.lim)} slider and watch the plant grow and the "limited by" label change.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{n:fmt(r.N),p:fmt(r.P),k:fmt(r.K),g:fmt(r.g)}),tx('t2.'+r.lim),tx('t3.'+ex.id),r.over>130?tx('t4.over',{x:fmt(r.over)}):tx('t4'),tx('t5',{n:fmt(r.N)})]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, tt=fin?0:t, gr=fin?1:clamp(0.35+0.65*((t%7)/5),0,1);

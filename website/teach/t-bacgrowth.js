@@ -25,6 +25,14 @@ examples:[
 calc(p){ const n=p.t*60/p.g, N=p.N0*Math.pow(2,n), nc=n/COLD, Nc=p.N0*Math.pow(2,nc); return {n,N,x:Math.pow(2,n),nc,Nc}; },
 vals(p,r,ex){ return [[tx('p.N0'),fmt(p.N0)],[tx('p.g'),fmt(p.g)+' '+tx('u.min')],[tx('p.t'),fmt(p.t)+' h'],[tx('v.n'),'n = '+fmt(r.n,2)],
   [tx('v.N'),big(r.N)],[tx('v.x'),'× '+big(r.x)],[tx('v.Nc'),big(r.Nc)]]; },
+simple(p,r,ex){ const out=[], N0=fmt(p.N0), g=fmt(p.g), mins=p.t*60, xs=r.x<1000?fmt(r.x,2):big(r.x);
+  out.push({milk:`A glass of milk is left on the table with ${N0} bacteria (tiny living cells) in it.`,curd:`To set curd, a spoon of old curd puts ${N0} helpful bacteria (tiny living cells) into warm milk.`,leftover:`A lunch box is left out with ${N0} bacteria (tiny living cells) on the food.`,wound:`A small cut on the knee lets in ${N0} germs (bacteria: tiny living cells).`}[ex.id]+` Each one splits in two every ${g} min (minutes).`);
+  out.push('A bacterium grows and then splits into 2. So every split time the number <b>doubles</b>: 1 → 2 → 4 → 8 → 16…');
+  out.push(`${fmt(p.t)} h (hours) = ${fmt(mins)} min. ${fmt(mins)} ÷ ${g} = <b>${fmt(r.n,2)}</b> doubling${fmt(r.n,2)==='1'?'':'s'}.`);
+  out.push(`Doubling ${fmt(r.n,2)==='1'?'once':fmt(r.n,2)+' times'} multiplies by ${xs}: ${N0} × ${xs} = <b>${big(r.N)} bacteria</b>.${r.N>1e12?' (Real bacteria run out of food and space long before this.)':''}`);
+  out.push(`In the cold (a fridge) each split takes about ${COLD} times longer: only about ${big(r.Nc)}. `+{milk:'That is why milk is boiled and kept in the fridge.',curd:'That is why curd sets in a warm kitchen but hardly changes in the fridge.',leftover:'So cover leftovers, put them in the fridge soon and heat them well.',wound:'Wash a cut with clean water and keep it covered; see a doctor if it gets red, swollen or painful.'}[ex.id]);
+  out.push('Try it: drag the time slider and watch the "warm" line climb on the graph while the blue "cold" line stays low.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ return [tx('t1',{g:fmt(p.g),t:fmt(p.t),n:fmt(r.n,2)}),tx('t2',{N0:fmt(p.N0),n:fmt(r.n,2),N:big(r.N),x:big(r.x)}),tx('t3.'+ex.id),tx('t4',{t:fmt(p.t),Nc:big(r.Nc),c:COLD})]; },
 draw(c,W,H0,p,r,t,ex){

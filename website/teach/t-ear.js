@@ -27,6 +27,15 @@ calc(p){ const I=1e-12*Math.pow(10,p.L/10), x=Math.pow(10,p.L/10), T=safeH(p.L),
   xa=clamp(Math.log10(p.f/165.4+0.88)/2.1,0,1); return {I,x,T,risk,d,lam,base:1-xa}; },
 vals(p,r,ex){ return [[tx('p.L'),fmt(p.L)+' dB'],[tx('v.I'),sci(r.I)+' W/m²'],[tx('v.x'),'× '+sci(r.x)],[tx('v.T'),r.risk?tm(r.T):tx('nolimit')],[tx('v.d'),r.risk?fmt(r.d,0)+' %':'0 %'],
   [tx('p.f'),fmt(p.f)+' Hz'],[tx('v.lam'),fmt(r.lam,3)+' m'],[tx('v.place'),fmt(r.base*100,0)+' %']]; },
+simple(p,r,ex){ const out=[], L=fmt(p.L);
+  out.push({headphones:'You listen to music in headphones.',classroom:'Your classroom is noisy.',firecrackers:'A firecracker bursts nearby.',hearingtest:'At a hearing test, you hear soft beeps.'}[ex.id]+` The sound is ${L} dB (decibels: how loud), with a pitch of ${fmt(p.f)} Hz (hertz: shakes per second), for ${tm(p.t)}.`);
+  out.push('Sound shakes the <b>eardrum</b>. Three tiny ear bones pass the shaking to the <b>cochlea</b>, a snail-shaped tube where hair cells send signals to the brain. Very loud sound damages hair cells, and they <b>do not grow back</b>.');
+  out.push(`Every +10 dB is 10 times stronger sound. ${p.L<1?'0 dB is the faintest sound a young ear can hear.':`So ${L} dB is <b>${sci(r.x)}</b> times stronger than the faintest sound we can hear (0 dB).`}`);
+  out.push(r.risk?`Above about 80 dB there is a daily limit. At ${L} dB it is safe for about <b>${tm(r.T)}</b> a day, so ${tm(p.t)} uses ${r.d>1000?'<b>far more than</b> today\'s safe amount (over 10 times): hearing can be harmed':`<b>${fmt(r.d,0)} %</b> of today's safe amount${r.d>100?': too much, hearing can be harmed':''}`}.`
+    :`At ${L} dB there is no risk to hearing, however long you listen. The limit starts at about 80 to 85 dB.`);
+  out.push({headphones:'Keep the volume below 60 % and take a break every hour.',classroom:'Curtains, soft boards and talking in turn make a room quieter.',firecrackers:'Sound above about 120 dB hurts: stand far away and cover your ears.',hearingtest:'Most young people hear beeps of 0 to 20 dB. If you often ask people to repeat, or your ears ring or hurt, see a doctor.'}[ex.id]);
+  out.push('Try it: move the "sound level" slider and watch the safe time and "today\'s dose" change.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{L:fmt(p.L),x:sci(r.x)}),r.risk?tx('t2',{L:fmt(p.L),T:tm(r.T),t:fmt(p.t),d:fmt(r.d,0)}):tx('t2safe',{L:fmt(p.L)}),tx('t3.'+ex.id),
   tx('t4',{f:fmt(p.f),lam:fmt(r.lam,3),b:fmt(r.base*100,0)}),tx('dt1')]; },
 draw(c,W,H0,p,r,t,ex){

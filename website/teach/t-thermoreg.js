@@ -27,6 +27,19 @@ examples:[
 calc(p){ return model(p); },
 resp(r,ex){ return r.st==='hot'?tx('c.rhot',{how:tx(ex.id==='dog'?'how.dog':'how.man'),sw:fmt(r.swDone,0)}):r.st==='cold'?tx('c.rcold',{sh:fmt(r.sh,0)}):tx('c.rok'); },
 vals(p,r,ex){ return [[tx('p.T'),fmt(p.T)+' °C'],[tx('p.act'),fmt(p.act)+' W'],[tx('p.set'),fmt(p.set,1)+' °C'],[tx('v.loss'),fmt(r.loss,0)+' W'],[tx('v.net'),fmt(r.net,0)+' W'],[tx('v.resp'),this.resp(r,ex)],[tx('v.core'),fmt(r.core,1)+' °C']]; },
+simple(p,r,ex){ const out=[], how=ex.id==='dog'?'panting':'sweating', T=fmt(p.T), act=fmt(p.act);
+  out.push({cricket:'A cricketer plays hard on a hot day.',winter:'You wait for the bus on a cold winter morning.',fever:'A child with a fever lies in bed.',dog:'A dog rests on a hot afternoon.'}[ex.id]+` Outside it is ${T} °C, and the body makes ${act} W of heat (W, watts: how much heat each second).`);
+  out.push(`The brain works like a <b>thermostat</b> set to ${fmt(p.set,1)} °C. Too hot: it turns on ${how}. Too cold: it makes muscles shiver. Acting against a change like this is called <b>negative feedback</b>.`);
+  out.push(r.loss>=0?`The air takes heat from the skin: (${p.T<0?'34 + '+fmt(-p.T):'34 − '+T}) × 12 = ${fmt(r.loss,0)} W. Heat made minus heat lost: ${act} − ${fmt(r.loss,0)} = <b>${r.net<0?'−'+fmt(-r.net,0)+' W</b> ('+fmt(-r.net,0)+' W short)':fmt(r.net,0)+' W</b> extra'}.`
+    :`The air is hotter than the skin, so it adds heat: (${T} − 34) × 12 = ${fmt(-r.loss,0)} W. Total extra: ${act} + ${fmt(-r.loss,0)} = <b>${fmt(r.net,0)} W</b>.`);
+  out.push((r.st==='hot'?`Too much heat, so the body starts ${how}: about <b>${fmt(r.swDone,0)} mL</b> (millilitres) of water an hour evaporates and carries heat away.`
+    :r.st==='cold'?`Heat is being lost, so the muscles <b>shiver</b> and make about ${fmt(r.sh,0)} W more heat.`
+    :'Heat made is about equal to heat lost, so small changes in skin blood flow are enough.')+` Core: <b>${fmt(r.core,1)} °C</b>.`
+    +(r.warn==='heat'&&p.set>=39.5?' A core this high is a fever: see a doctor.':r.warn==='heat'?' Too hot: rest in the shade and drink water; heat illness needs a doctor.':r.warn==='hypo'?' Too cold: warm clothes and shelter are needed; get help if it gets worse.':''));
+  out.push(ex.id==='fever'?`In a fever, germs make the brain raise its set point to ${fmt(p.set,1)} °C, so the body feels chilly and warms itself up. Rest, drink fluids and see a doctor.`
+    :{cricket:'That is why drinks breaks matter on a hot match day.',winter:'A jacket traps warm air, so less heat leaves and less shivering is needed.',dog:'Dogs sweat only through their paw pads, so they pant to lose water from the tongue.'}[ex.id]);
+  out.push('Try it: move the outside temperature slider and watch the "response" box switch between sweating and shivering.');
+  return out; },
 talk(p,r,ex){ const how=tx(ex.id==='dog'?'how.dog':'how.man');
   const t1=r.loss>=0?tx('t1.lose',{act:fmt(p.act),T:fmt(p.T),loss:fmt(r.loss,0)}):tx('t1.gain',{act:fmt(p.act),T:fmt(p.T),g:fmt(-r.loss,0)});
   const t2=r.st==='hot'?tx('t2.hot',{net:fmt(r.net,0),how,sw:fmt(r.swDone,0)}):r.st==='cold'?tx('t2.cold',{net:fmt(-r.net,0),sh:fmt(r.sh,0)}):tx('t2.ok');

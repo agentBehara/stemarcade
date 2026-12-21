@@ -31,6 +31,21 @@ calc(p){ return calc(p); },
 vals(p,r,ex){ const T=tree(ex);
   if(r.mode==='tree') return [[tx('v.pair'),tx('tz.'+T.t[r.a-1])+' · '+tx('tz.'+T.t[r.b-1])],[tx('v.shared'),String(r.shared)],[tx('v.mrca'),tx('v.node')+' '+(r.i+1)],[tx('p.d'),fmt(r.d,1)+' %'],[tx('v.T'),fmt(r.T,1)+' '+tx('my')]];
   return [[tx('p.iso'),tx('iso.'+r.iso)],[tx('p.g'),fmt(r.g,0)],[tx('v.D'),fmt(r.D,0)+' %'],[tx('v.sp'),tx(r.done?'yes':'notyet')]]; },
+simple(p,r,ex){ const out=[], T=tree(ex);
+  const S={zoo:'At the zoo, you compare a lamprey, shark, frog, lizard and mouse.',garden:'In a garden, you compare an alga, moss, fern, pine and mango tree.',apes:'In a museum, you compare a lemur, monkey, orangutan, gorilla and human.',finches:'On the Galápagos Islands, finches (small birds) live on different islands.',mule:'On a farm, a horse and a donkey have a baby: a mule.',crickets:'In a field, two groups of crickets sing different songs.'};
+  if(r.mode==='tree'){ const A=tx('tz.'+T.t[r.a-1]), B=tx('tz.'+T.t[r.b-1]);
+    out.push(S[ex.id]||S.zoo);
+    out.push('A <b>cladogram</b> is a family tree of living things. Each branch point is a <b>common ancestor</b>. The more new features two groups share, the more recently they split apart.');
+    if(r.a===r.b){ out.push(`Both choices are the ${A}: pick two different organisms to compare.`); }
+    else { out.push(`The ${A} and the ${B} share <b>${r.shared}</b> new feature${r.shared===1?'':'s'} (${T.tr.slice(0,r.shared).map(k=>tx('tr.'+k)).join(', ')}), so their latest common ancestor is <b>branch point ${r.i+1}</b>.`);
+      out.push(r.d<=0?'Their DNA does not differ here, so they have not split at all.':`Their DNA differs by ${fmt(r.d,1)} %. DNA changes about 0.2 % every million years, so ${fmt(r.d,1)} ÷ 0.2 = <b>${fmt(r.T,1)} million years</b> ago they split.`); }
+    out.push('Try it: change "organism 2" and watch the red "common ancestor" mark move on the tree.'); return out; }
+  out.push((S[ex.id]||S.finches)+' Here the barrier is: '+tx('iso.'+r.iso)+'.');
+  out.push('A new <b>species</b> forms when two groups of the same kind stop breeding with each other. Then each group changes in its own way.');
+  out.push({geo:'A mountain, river or sea keeps the groups apart, so they cannot meet to breed.',beh:'They live side by side, but do not answer each other\'s songs or dances.',time:'They breed at different times of year, so they never mix.',hyb:'They can mate, but the baby cannot have young (like the mule), so the mix stops there.'}[r.iso]);
+  out.push(`After ${fmt(r.g,0)} generations apart, the groups differ by about <b>${fmt(r.D,0)} %</b>. ${r.done?'That is enough: they are now <b>separate species</b>.':'Not enough yet (this model needs 60 %): they are <b>not yet</b> separate species.'}`);
+  out.push(r.done?'Try it: lower the "generations apart" slider and see when the groups were not yet separate species.':'Try it: raise the "generations apart" slider until the groups become separate species.');
+  return out; },
 talk(p,r,ex){ const T=tree(ex);
   if(r.mode==='tree'){ const A=tx('tz.'+T.t[r.a-1]), B=tx('tz.'+T.t[r.b-1]), list=T.tr.slice(0,r.shared).map(k=>tx('tr.'+k)).join(', ');
     return [r.a===r.b?tx('t1same',{A}):tx('t1',{A,B,n:r.shared,list,k:r.i+1}),tx('t2',{d:fmt(r.d,1),T:fmt(r.T,1)}),tx('t3'),tx('t4'),tx('x.'+ex.id)]; }

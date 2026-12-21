@@ -28,6 +28,13 @@ examples:[
 ],
 calc(p){ const d=Math.max(0.001,+p.d||1), r=Math.max(1e-4,+p.r||0.01), y=d*1000/r, my=y/1e6; return {d,r,y,my,era:era(my)}; },
 vals(p,r,ex){ return [[tx('p.d'),fmt(r.d)+' m'],[tx('p.r'),fmt(r.r)+' mm/yr'],[tx('v.ty'),fmt(r.y,0)+' '+tx('u.y')],[tx('v.age'),age(r.y)],[tx('v.era'),tx(r.era[1])],[tx('v.k'),fmt(r.r)+' m']]; },
+simple(p,r,ex){ const out=[], id=ex.id, d=fmt(r.d);
+  out.push({dino:'At a desert dig, scientists find a dinosaur bone.',horse:'A museum shows a fossil horse leg with 4 toes. It was dug out of a cliff.',layer:'A road cutting shows rock layers with a seashell fossil.',archae:'In a limestone quarry, workers find Archaeopteryx, a feathered animal.',whale:'In a desert valley, scientists dig up an early whale.',wing:'In a coal mine, miners find a giant dragonfly wing.',embryo:'A museum compares embryos (babies before birth or hatching) with a fossil fish.'}[id]+` The fossil lay <b>${d} m</b> (metres) deep in the rock.`);
+  out.push('<b>Fossils</b> are remains or prints of living things kept in rock. Mud settles in layers, one on top of another, so <b>deeper layers are older</b>.');
+  out.push(`Mud builds up ${fmt(r.r)} mm (millimetres) a year. ${d} m = ${fmt(r.d*1000)} mm, and ${fmt(r.d*1000)} ÷ ${fmt(r.r)} = ${fmt(r.y,0)} years: about <b>${age(r.y)}</b> old.`);
+  out.push(`That is in the ${tx(r.era[1])} era. `+{dino:'Dinosaurs (other than birds) died out about 66 million years ago.',horse:'Older horse fossils had 4 toes; today\'s horse walks on one hoof.',layer:'A seashell high on a hill means this rock formed under the sea.',archae:'Archaeopteryx had feathers like a bird but teeth and a bony tail like a reptile.',whale:'Early whales still had tiny back-leg bones: they came from land animals.',wing:'Insect and bird wings do the same job but are built differently.',embryo:'Early embryos of fish, chick, pig and human look alike: a sign of a shared ancestor.'}[id]+' (Real mud does not settle at one steady rate, so scientists check ages in other ways too.)');
+  out.push('Try it: drag the depth slider and watch the fossil sink into older layers and the age label change.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{d:fmt(r.d),r:fmt(r.r),y:fmt(r.y,0),a:age(r.y)}),tx('t2',{a:age(r.y),e:tx(r.era[1])}),tx('t3.'+ex.id),tx('t4'),tx('t5'),tx('t6')]; },
 draw(c,W,H0,p,r,t,ex){
   const id=ex.id, fin=t>=999, top=120, bot=510, x0=20, x1=600;

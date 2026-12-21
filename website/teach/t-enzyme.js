@@ -23,6 +23,16 @@ examples:[
 calc(p){ return {}; },   // the optimum belongs to the example's enzyme, so the numbers are worked out with ex (see num)
 vals(p,r,ex){ const n=this.num(p,ex); return [[tx('p.T'),fmt(p.T)+' °C'],['pH',fmt(p.pH)],[tx('v.opt'),ex.To+' °C, pH '+ex.Po],[tx('v.fT'),fmt(n.t,0)+' %'],[tx('v.fP'),fmt(n.p,0)+' %'],[tx('v.A'),fmt(n.A,0)+' %'],[tx('v.st'),tx('st.'+n.st)]]; },
 num(p,ex){ const t=fT(p.T,ex.To)*100, q=fP(p.pH,ex.Po)*100; return {t,p:q,A:t*q/100,st:state(p.T,ex.To)}; },
+simple(p,r,ex){ const n=this.num(p,ex), out=[], T=fmt(p.T), ph=fmt(p.pH);
+  const S={saliva:`You chew bread. Saliva is at ${T} °C (degrees Celsius) and pH ${ph}.`,detergent:`Clothes are washed with biological powder in water at ${T} °C (degrees Celsius) and pH ${ph}.`,apple:`A cut apple sits out at ${T} °C (degrees Celsius); its juice has pH ${ph}.`,fever:`A person with a fever: the body is at ${T} °C (degrees Celsius), blood pH ${ph}.`};
+  out.push(S[ex.id]+' (<b>pH</b> says how acidic: 7 is neutral, below 7 is acid like lemon, above 7 is basic like soap.)');
+  out.push(ex.id==='fever'?'An <b>enzyme</b> is a protein helper that speeds up a reaction. The body has thousands. Each has a pocket that fits only its own <b>substrate</b> (the thing it works on) like a key in a lock.':`An <b>enzyme</b> is a protein helper that speeds up a reaction. Here it is ${exT(this,ex,'enz')}. Its pocket fits only its <b>substrate</b> (the thing it works on: ${exT(this,ex,'sub')}) like a key in a lock.`);
+  const st={cold:'Too cold: the molecules move slowly, so it works slower.',opt:'That is close to its best temperature.',hot:'Too hot: the pocket starts to bend out of shape (<b>denaturing</b>).',dead:'It is <b>denatured</b>: the pocket has lost its shape for good, and cooling will not fix it.'}[n.st];
+  out.push(`This enzyme works best at ${ex.To} °C. At ${T} °C it works at <b>${fmt(n.t,0)} %</b> of its best. ${st}`);
+  out.push(`Its best pH is ${ex.Po}. At pH ${ph} it works at ${fmt(n.p,0)} %. Together: ${fmt(n.p,0)} % of ${fmt(n.t,0)} % = <b>${fmt(n.A,0)} % activity</b>.${n.A<0.5?' The enzyme has stopped.':''}`);
+  out.push({saliva:'Amylase turns starch into sugar: that is why bread tastes sweet if you chew it long.',detergent:'Protease breaks up protein stains. A very hot wash would denature it.',apple:'Lemon juice (lower pH) or the fridge (cold) slows the enzyme, so the apple stays white longer.',fever:'A high fever slows some body enzymes and can be dangerous: see a doctor.'}[ex.id]);
+  out.push(`Try it: move the temperature slider and watch the dot on the green temperature curve. Above ${ex.To+20} °C it falls to 0.`);
+  return out; },
 talk(p,r,ex){ const n=this.num(p,ex); return [tx('t1',{T:fmt(p.T),ph:fmt(p.pH),fT:fmt(n.t,0),fP:fmt(n.p,0),A:fmt(n.A,0)}),tx('t2.'+n.st,{to:ex.To}),tx('t3.'+ex.id),tx('t4',{enz:exT(this,ex,'enz'),sub:exT(this,ex,'sub')}),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,THEME.sky2,THEME.sky);

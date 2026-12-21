@@ -25,6 +25,16 @@ examples:[
 calc(p){ const c=Math.floor(p.L/3), aa=c-1, k=Math.min(p.k,c*3), mc=Math.ceil(k/3), ty=MUT[p.mut];
   const n=ty==='0'?0:ty==='sub'?1:Math.max(0,aa-mc+1); return {c,aa,s:aa/p.v,k,mc,ty,n}; },
 vals(p,r){ return [[tx('p.L'),fmt(p.L)],[tx('v.c'),fmt(r.c)],[tx('v.aa'),fmt(r.aa)],[tx('v.t'),fmt(r.s)+' s'],[tx('v.m'),r.ty==='0'?tx('m.0'):tx('m.'+r.ty,{c:fmt(r.mc),n:fmt(r.n)})]]; },
+simple(p,r,ex){ const out=[], L=fmt(p.L);
+  out.push({insulin:`Scientists put the human insulin gene into bacteria. The gene is ${L} bases (DNA letters) long.`,finger:`Police compare DNA from a crime scene. Here we read a gene ${L} bases (DNA letters) long.`,sickle:`A doctor looks at the beta-globin gene, the one for the red protein in blood. We read ${L} bases (DNA letters).`,eye:`One gene helps decide eye colour. It is ${L} bases (DNA letters) long.`}[ex.id]);
+  out.push('A <b>gene</b> is a piece of DNA written in 4 letters (A, T, G, C). The cell copies it into mRNA, and a <b>ribosome</b> (a tiny protein builder) reads it 3 letters at a time. Each 3 letters (a <b>codon</b>) adds one amino acid, a building block of protein.');
+  out.push(`${L} ÷ 3 = ${fmt(r.c)} codons. The last one means "stop", so the chain gets ${fmt(r.c)} − 1 = <b>${fmt(r.aa)} amino acids</b>.`);
+  out.push(`The ribosome adds ${fmt(p.v)} amino acid${p.v===1?'':'s'} a second: ${fmt(r.aa)} ÷ ${fmt(p.v)} = <b>${fmt(r.s)} s</b> (seconds) for one chain.`);
+  out.push(r.ty==='0'?'No mutation (change in the DNA): the protein comes out right.'+(ex.id==='sickle'?' In sickle cell, one letter swaps in codon 7 (G A G becomes G T G).':'')
+    :r.ty==='sub'?`A <b>mutation</b> swaps letter ${fmt(r.k)}. Only codon ${fmt(r.mc)} changes, so at most 1 amino acid is wrong.${ex.id==='sickle'?(r.mc===7?' In sickle cell, that one change lets red cells bend into a sickle shape. Doctors can test for it.':' (The sickle cell change is in codon 7.)'):''}`
+    :`A <b>mutation</b> ${p.mut==='+1'?'adds':'removes'} a letter at ${fmt(r.k)}. Every codon after it is read wrongly (a frameshift), so about <b>${fmt(r.n)}</b> amino acids come out wrong.`);
+  out.push('Try it: change the mutation to +1 and watch the red "mutation" mark and the amino acid chain after it change.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{L:fmt(p.L),c:fmt(r.c),aa:fmt(r.aa)}),tx('t2',{v:fmt(p.v),aa:fmt(r.aa),s:fmt(r.s)}),tx('t3.'+ex.id,{c1:cs('GAG'),c2:cs('GTG')}),
   r.ty==='0'?tx('t4.0'):tx('t4.'+r.ty,{k:fmt(r.k),c:fmt(r.mc),n:fmt(r.n)}),tx('t5'),tx('t6'),tx('t7',{aa:fmt(r.aa)}),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){

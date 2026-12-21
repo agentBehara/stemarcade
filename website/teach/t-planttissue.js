@@ -61,6 +61,23 @@ calc(p){ fix(p); const mono=p.cot==='1', sec=!mono&&p.yrs>0, n=sec?p.yrs:0, wood
   return {mono,sec,n,wood,D,C:Math.PI*D,bark:sec?Math.min(1+0.12*n,12):0}; },
 vals(p,r){ return [[tx('p.cot'),p.cot+' · '+tx(r.mono?'mono':'dico')],[tx('v.n'),String(r.n)],[tx('v.age'),r.sec?tx('yrs',{n:r.n}):'—'],
   [tx('v.wood'),fmt(r.wood/10)+' cm'],[tx('v.D'),fmt(r.D/10)+' cm'],[tx('v.C'),fmt(r.C/10)+' cm'],[tx('v.vb'),tx(r.mono?'vb.mono':'vb.dico')],[tx('v.camb'),tx(r.mono?'camb.no':'camb.yes')]]; },
+simple(p,r,ex){ fix(p); const out=[], id=ex.id, idea='A plant <b>tissue</b> is a group of cells doing one job. <b>Xylem</b> tubes carry water up; <b>phloem</b> tubes carry food. Plants are <b>dicots</b> (two seed leaves, like mango) or <b>monocots</b> (one seed leaf, like maize and grass).';
+  if(id==='root'||id==='leaf'){ const rt=id==='root';
+    out.push(rt?'On a farm, you pull up a gram seedling (a dicot) and a maize seedling (a monocot) and look at a thin slice of root.':'In the school garden, you compare a mango leaf (a dicot) and a grass blade (a monocot) and look at a thin slice.');
+    out.push(idea);
+    out.push(rt?(r.mono?'This <b>monocot root</b> (maize) has about 10 xylem bundles (red) in a ring, with phloem (blue) between them and a big soft middle (pith).':'This <b>dicot root</b> (gram) has 4 xylem arms (red) in a star, with phloem (blue) between them. A ring of cells (endodermis) guards the middle.')
+      :(r.mono?'This <b>monocot leaf</b> (grass) looks the same on both sides. It has pores (<b>stomata</b>) on both: 4 above and 4 below.':'This <b>dicot leaf</b> (mango) has tall packed cells on top (palisade) to catch light and loose cells below (spongy). Most pores (<b>stomata</b>) are underneath: 1 above, 4 below.'));
+    out.push(rt?'Root hairs on the skin take in water. It crosses the root to the xylem and goes up the plant.':'The pores open to let in air for making food and let out water vapour.');
+    out.push('Try it: switch the "1 / 2" choice (monocot / dicot) and compare the two slices.'); return out; }
+  out.push({rings:'In the park, you count the rings on a tree stump.',stems:'In the school lab, you compare a maize stem and a sunflower stem under a microscope.',celery:'In the kitchen, a celery stalk stands in red water.',cork:'Cork boards and bottle corks are made from tree bark.'}[id]+(r.sec?` Here: ${r.n} rings, each ${fmt(p.w)} mm (millimetres) wide.`:''));
+  out.push(idea+' In dicots a thin growing layer, the <b>cambium</b>, adds a new ring of wood every year.');
+  if(r.mono) out.push('This is a <b>monocot</b> stem: its water tubes are scattered all over and there is no cambium, so it makes <b>no rings</b> and hardly gets thicker.');
+  else if(!r.sec) out.push('No rings yet (0 years): a young dicot stem has one ring of water tubes, with cambium between xylem and phloem.');
+  else { out.push(`Wood added on each side: ${r.n} × ${fmt(p.w)} = ${fmt(r.wood)} mm. Across the stem: 2 × ${fmt(r.wood)} + ${2*R0} (the young stem) = ${fmt(r.D)} mm = <b>${fmt(r.D/10)} cm</b>.`);
+    out.push(`Each ring is one year, so the wood is about <b>${r.n} years</b> old. Wide rings mean rainy years; narrow rings mean dry years.`); }
+  out.push({rings:'',stems:'Sunflower bundles sit in a ring; maize bundles are scattered.',celery:'The red dots in a cut stalk are the xylem tubes that carried the coloured water up.',cork:'A second growing layer in the bark makes cork: dead, light, waterproof cells.'}[id]||'');
+  out.push(r.mono?'Try it: switch the choice to 2 (dicot) and move the years slider to grow rings.':'Try it: drag the years slider and watch the rings and the diameter label grow.');
+  return out.filter(s=>s); },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1'),tx('g1t2')]); },
 _talkG1(p,r,ex){ const org=ex.id==='root'||ex.id==='leaf', tail=[tx('t5'),tx('t6'),tx('t7')];
   if(org) return [tx('t1.'+ex.id+'.'+(r.mono?'mono':'dico')),tx('t3.'+ex.id),tx('t4')].concat(tail);

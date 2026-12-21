@@ -80,6 +80,14 @@ examples:[
 calc(p){ fix(p); const n=p.dip/2, G0=Math.pow(2,n), G1=Math.pow(4,n), G=p.co==='✓'?G1:G0; return {n,d:p.dip,G0,G1,G,Z:G0*G0,co:p.co==='✓'}; },
 vals(p,r,ex){ return [[tx('v.org'),exT(this,ex,'org')],[tx('p.dip'),'2n = '+r.d],[tx('v.n'),'n = '+r.n],[tx('v.ia'),'2'+sup(r.n)+' = '+sci(r.G0)],
   [tx('v.kinds'),r.co?'≥ 4'+sup(r.n)+' = '+sci(r.G1):sci(r.G0)],[tx('v.zyg'),sci(r.Z)],[tx('v.dna'),'2C → 4C → 2C → 1C']]; },
+simple(p,r,ex){ const out=[], org=exT(this,ex,'org');
+  out.push({siblings:'Brothers and sisters have the same parents, but they do not look exactly alike.',pollen:'A maize tassel is making pollen.',frog:'Frogs lay eggs in a pond.',onion:'Students look at a young onion flower bud under a microscope.',lily:'Students look at a lily anther (the pollen-making part) under a microscope.'}[ex.id]+` A ${org} body cell has 2n = ${r.d} <b>chromosomes</b> (packages of DNA, in pairs).`);
+  out.push('<b>Meiosis</b> is the cell division that makes sex cells (<b>gametes</b>: egg, sperm or pollen). One cell divides twice into 4 cells, each with <b>half</b> the chromosomes.');
+  out.push(`${r.d} ÷ 2 = <b>${r.n}</b> chromosomes in each gamete: one from each pair.`);
+  out.push(`${r.n===1?'The one pair is':`Each of the ${r.n} pairs is`} shared out at random, so there are 2${sup(r.n)} = <b>${sci(r.G0)}</b> kinds of gamete. `+(r.co?`<b>Crossing over</b> (partners swap pieces) makes at least ${sci(r.G1)} kinds.`:'Crossing over (partners swapping pieces) is off here; it would make more kinds.'));
+  out.push(`When two gametes join, ${r.n} + ${r.n} = ${r.d}: the full number comes back. `+{siblings:'That is why each child gets a different mix.',pollen:'Each pollen mother cell gives a group of 4 pollen grains.',frog:'The joined cell grows into a tadpole.',onion:'Look for cells in groups of four.',lily:'One slide shows every stage.'}[ex.id]);
+  out.push(p.mode===MODES[1]?'Try it: watch the dots at the bottom step through the stages, and the gold name at the top change.':'Try it: switch "crossing over" to ✗ and watch the number of kinds of gamete drop.');
+  return out; },
 talk(p,r,ex){ const org=exT(this,ex,'org');
   return [tx('t1',{org,d:r.d,n:r.n}),r.co?tx('t2.co',{n:r.n,pw:'2'+sup(r.n),g:sci(r.G0),g2:sci(r.G1)}):tx('t2.no',{n:r.n,pw:'2'+sup(r.n),g:sci(r.G0)}),tx('t3.'+ex.id),tx('t4',{n:r.n,d:r.d}),tx('t5',{n:r.n}),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){ fix(p);

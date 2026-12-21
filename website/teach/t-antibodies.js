@@ -31,6 +31,14 @@ examples:[
 calc,
 vals(p,r,ex){ const v=[[tx('p.m'),tx('mode.'+r.mode)],[tx('v.clone',{d:r.d}),'2^'+r.d+' = '+fmt(r.cells)],[tx('p.c'),fmt(r.c)+' ('+tx('v.lim')+' '+LIM+')']];
   v.push([tx('v.res'),r.mode==='preg'?tx(r.det?'c.pos':'c.neg'):tx(r.det?'v.yes':'v.no')]); return v; },
+simple(p,r,ex){ const out=[], m=r.mode, det=r.det;
+  out.push({mouse:'In a lab, scientists make lots of one antibody.',preg:'A home pregnancy test strip checks for a hormone (hCG) that the body makes in early pregnancy.',clinic:'A hospital lab checks a blood sample for a disease marker.',research:'Scientists tag cells with glowing antibodies to see where a molecule is.',cancer:'At a hospital, antibodies carry a medicine straight to cancer cells.',debate:'A class debates the good points and the side effects of antibody medicines.'}[ex.id]);
+  out.push('An <b>antibody</b> is a Y-shaped protein. It fits one target (its <b>antigen</b>) like a key in a lock. <b>Monoclonal</b> means many identical copies, all made by one cell\'s family.');
+  out.push(r.d===0?'One special cell (a <b>hybridoma</b>: an antibody cell joined to a fast-dividing cell) splits once a day. At day 0 there is just <b>1</b> cell.':`One special cell (a <b>hybridoma</b>: an antibody cell joined to a fast-dividing cell) splits once a day. After ${r.d} day${r.d===1?'':'s'}: 2${String(r.d).split('').map(x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+x]).join('')} = <b>${fmt(r.cells)}</b> identical cells, all making the same antibody.`);
+  out.push(`The target level in the sample is ${fmt(r.c)}. The test can spot it from ${LIM} up: ${fmt(r.c)} ${det?'≥':'<'} ${LIM}, so ${m==='preg'?(det?'<b>two lines</b> show (positive)':'<b>only one line</b> shows (negative)'):det?'it is <b>detected</b>':'it is <b>too little to detect</b>'}.`+(m==='treat'?' The antibody finds the cancer cells and brings the medicine to them.':m==='pros'?' They help a lot, but some cause more side effects than expected.':''));
+  if(m==='preg'||m==='diag'||m==='treat') out.push(m==='preg'?'Home tests can be wrong; a doctor can confirm the result.':'Tests and treatments like this are done and explained by doctors.');
+  out.push(`Try it: move the "target level" slider ${det?'below':'above'} ${LIM} and watch the result change.`);
+  return out; },
 talk(p,r,ex){ const a={d:r.d,cells:fmt(r.cells),c:fmt(r.c),lim:LIM};
   return [tx('k.'+r.mode),tx('clone',a),tx(r.det?'samp.yes':'samp.no',a),tx('q.'+r.mode),tx('x.'+ex.id),tx('safe')]; },
 draw(c,W,H,p,r,t,ex){

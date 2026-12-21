@@ -28,6 +28,14 @@ examples:[
 ],
 calc(p){ const tr=p.d/p.v*1000, T=tr+p.dl, s=T/1000; return {tr,T,ruler:0.5*G*s*s*100,car:CAR*s,m:mi(p)}; },
 vals(p,r){ return [[tx('p.md'),tx('m.'+r.m)],[tx('p.d'),fmt(p.d)+' m'],[tx('p.v'),fmt(p.v)+' m/s'],[tx('v.tr'),fmt(r.tr,1)+' ms'],[tx('p.dl'),fmt(p.dl)+' ms'],[tx('v.T'),fmt(r.T,1)+' ms'],[tx('v.ruler'),fmt(r.ruler,1)+' cm'],[tx('v.car'),fmt(r.car,2)+' m']]; },
+simple(p,r,ex){ const out=[], sp=ex.cns==='spine';
+  out.push({pan:'You touch a hot pan by mistake, and your hand jerks away.',ruler:'A friend drops a ruler, and you try to catch it.',knee:'A doctor taps just below your knee, and your leg kicks.',ball:'A ball rolls onto the road, and a driver must brake.'}[ex.id]+` The signal travels ${fmt(p.d)} m (metres) along the nerves at ${fmt(p.v)} m/s (metres each second).`);
+  out.push(`A <b>receptor</b> senses the change, a sensory nerve cell carries the signal in, and a motor nerve cell carries the order out to a muscle. ${sp?'This is a <b>reflex</b>: it goes only through the spinal cord, so it is very fast.':'Here the signal goes to the <b>brain</b>, which must see and decide, so it is slower.'}`);
+  out.push(`Time on the nerves: ${fmt(p.d)} ÷ ${fmt(p.v)} × 1000 = <b>${fmt(r.tr,1)} ms</b> (ms: thousandths of a second).`);
+  out.push(`Add ${fmt(p.dl)} ms of delay ${sp?'where nerve cells pass the signal on in the spinal cord':'for the brain to see and decide'}: ${fmt(r.tr,1)} + ${fmt(p.dl)} = <b>${fmt(r.T,1)} ms</b>. In that time a dropped ruler falls ${fmt(r.ruler,1)} cm, and a car at 36 km/h moves ${fmt(r.car,2)} m.`);
+  out.push({pan:'The hand pulls away before you feel the pain. For a small burn, cool it under running water and tell an adult.',ruler:'The shorter the drop, the quicker your reaction. Thinking is the slow part.',knee:'Doctors use this to check that the nerves and spinal cord work.',ball:'A child may follow the ball, so drivers slow down near schools.'}[ex.id]);
+  out.push('Try it: change the "delay" slider and watch the timer and the "total" label at the bottom.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{d:fmt(p.d),v:fmt(p.v),tr:fmt(r.tr,1)}),tx('t2.'+ex.cns,{dl:fmt(p.dl),T:fmt(r.T,1)}),tx('t3.'+ex.id),tx('t4',{T:fmt(r.T,1),h:fmt(r.ruler,1),m:fmt(r.car,2)}),tx('t5.'+r.m,{v:fmt(p.v)}),tx('t6'),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,THEME.sky2,THEME.sky);

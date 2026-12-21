@@ -24,6 +24,14 @@ calc(p){ const Pd=-1/p.F, Pn=4-100/p.N;
   return {Pd,fd:-p.F*100,Pn,fn:Math.abs(Pn)>1e-9?100/Pn:Infinity,needD:Pd<-0.2,needN:Pn>0.2}; },
 vals(p,r,ex){ return [[tx('v.F'),fmt(p.F)+' m'],[tx('v.N'),fmt(p.N)+' cm'],[tx('v.Pd'),lensTxt(r.Pd,r.needD)],[tx('v.fd'),r.needD?'f = '+sg(r.fd/100,2)+' m':'—'],
   [tx('v.Pn'),lensTxt(r.Pn,r.needN)],[tx('v.fn'),r.needN?'f = '+sg(r.fn/100,2)+' m':'—']]; },
+simple(p,r,ex){ const out=[];
+  out.push({reading:'A grandparent holds a book far away to read it.',myopia:'A student squints to read the board.',cataract:'At an eye clinic, a patient\'s eye lens has turned cloudy (a cataract).',camera:'We compare an eye with a camera.'}[ex.id]+` This eye sees clearly no farther than ${fmt(p.F)} m (its far point) and no closer than ${fmt(p.N)} cm (its near point).`);
+  out.push('The eye\'s lens bends light to make a sharp picture on the <b>retina</b>, the screen at the back. Glasses add a lens to fix the focus. Lens strength is in <b>dioptres</b> (D).');
+  out.push(r.needD?`Far things look blurred (short sight). A <b>concave</b> lens (thinner in the middle) fixes it: −1 ÷ ${fmt(p.F)} = <b>${sg(r.Pd,2)} D</b>.`:`Far point ${fmt(p.F)} m: far things are sharp, so no lens is needed for distance.`);
+  out.push(r.needN?`To read at 25 cm (0.25 m), a <b>convex</b> lens (thicker in the middle) is needed: 1 ÷ 0.25 − 1 ÷ ${fmt(p.N/100,2)} = 4 − ${fmt(100/p.N,2)} = <b>${sg(r.Pn,2)} D</b>.`:`Near point ${fmt(p.N)} cm: this eye can read at 25 cm, so no reading lens is needed.`);
+  out.push({reading:'After about 40, the eye\'s lens gets stiffer, so many people need reading glasses.',myopia:'Only an eye test can give the right power: a student who squints should see an eye doctor.',cataract:'Glasses cannot clear a cloudy lens; an eye doctor treats it, often with a new clear lens.',camera:'Both make an upside-down picture at the back. A camera moves its lens; the eye changes its lens shape.'}[ex.id]+(ex.id==='myopia'||ex.id==='cataract'?'':' Any change in vision is a reason to see an eye doctor.'));
+  out.push(ex.mode==='near'?'Try it: move the "near point" slider and watch the reading lens power and the blurred or sharp label change.':'Try it: move the "far point" slider below 5 m and watch the picture go from sharp to blurred until glasses fix it.');
+  return out; },
 talk(p,r,ex){ return [r.needD?tx('t1',{F:fmt(p.F),P:sg(r.Pd,2)}):tx('t1ok',{F:fmt(p.F)}), r.needN?tx('t2',{N:fmt(p.N),n:fmt(p.N/100,2),P:sg(r.Pn,2)}):tx('t2ok',{N:fmt(p.N)}), tx('t3.'+ex.id), tx('t4'),tx('dt1')]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, near=ex.mode==='near', fin=t>=999, cyc=fin?7.9:(t%8), withG=cyc>=4, prog=fin?1:clamp((cyc%4)/1.6,0,1);

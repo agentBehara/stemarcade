@@ -27,6 +27,14 @@ examples:[
 ],
 calc(p){ const k=p.bs*1000/p.vs; return {k,bn:p.bs*1000,b2:p.burst*p.burst}; },
 vals(p,r,ex){ return [[tx('p.vs'),fmt(p.vs)+' nm'],[tx('p.bs'),fmt(p.bs)+' µm = '+fmt(r.bn)+' nm'],[tx('v.k'),'≈ '+fmt(r.k,0)],[tx('p.burst'),fmt(p.burst)],[tx('v.b2'),fmt(r.b2)]]; },
+simple(p,r,ex){ const out=[];
+  out.push({cold:'You catch a cold. It is caused by a virus.',flu:'At the clinic, people get a flu vaccine. Flu is caused by a virus.',curd:'Curd is made by helpful bacteria in milk. Some viruses attack those bacteria.',antibiotic:'Someone with a cold asks for an antibiotic (a medicine that kills bacteria).'}[ex.id]+` Here the virus is ${fmt(p.vs)} nm wide and a bacterium is ${fmt(p.bs)} µm long. (µm: a millionth of a metre; nm: a thousand times smaller.)`);
+  out.push('A <b>bacterium</b> is a tiny living cell that splits in two. A <b>virus</b> is much smaller and is not a cell: it can only multiply inside a living cell.');
+  out.push(`Size: ${fmt(p.bs)} µm = ${fmt(p.bs)} × 1000 = ${fmt(r.bn)} nm. ${fmt(r.bn)} ÷ ${fmt(p.vs)} ≈ <b>${fmt(r.k,0)}</b>, so about ${fmt(r.k,0)} viruses in a row are as long as one bacterium.`);
+  out.push(`One infected cell bursts and lets out ${fmt(p.burst)} new viruses. If each one infects another cell: ${fmt(p.burst)} × ${fmt(p.burst)} = <b>${fmt(r.b2)}</b> viruses after 2 rounds. That is why we cover coughs and wash hands.`);
+  out.push({cold:'Rest, drink water and wash hands; see a doctor if there is a high fever, trouble breathing, or it lasts long.',flu:'A vaccine trains the body to spot the virus early. Ask a doctor which vaccines are right for you.',curd:'Viruses that attack bacteria (phages) can spoil a batch of curd.',antibiotic:'Antibiotics harm bacteria, not viruses, so they do not cure a cold. Only take antibiotics a doctor prescribes.'}[ex.id]);
+  out.push('Try it: change the "virus size" slider and watch the row of viruses next to the green bacterium.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{bs:fmt(p.bs),vs:fmt(p.vs),k:fmt(r.k,0)}),tx('t2',{b:fmt(p.burst)}),tx('t3',{b:fmt(p.burst),b2:fmt(r.b2)}),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,THEME.sky2,THEME.sky); const id=ex.id, done=t>=999, ph=done?1:(t%8)/8;

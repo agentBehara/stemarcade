@@ -24,6 +24,13 @@ calc(p){ const C0=Math.max(0.001,+p.C0||0.001), B=Math.max(1,+p.B||1), n=clamp(M
   for(let i=0;i<=n;i++) L.push(C0*Math.pow(B,i));
   return {C0,B,n,L,top:L[n],F:Math.pow(B,n)}; },
 vals(p,r,ex){ return [[tx('v.C0',{x:tx(ex.id+'.bot')}),mgkg(r.C0)],[tx('p.B'),'× '+fmt(r.B)],[tx('p.n'),fmt(r.n)],[tx('v.F'),'× '+fmt(r.F,r.F<10?2:0)],[tx('v.top',{x:tx(ex.id+'.top')}),mgkg(r.top)]]; },
+simple(p,r,ex){ const out=[], bot=tx(ex.id+'.bot'), top=tx(ex.id+'.top'), Fs=fmt(r.F,r.F<10?2:0);
+  out.push({ddt:'A lake was sprayed with DDT (an old insect poison).',tuna:'Mercury (a poisonous metal) gets into the ocean.',farm:'A farm sprays a pesticide (a bug poison) on its crops.',plastic:'Tiny bits of plastic float in the ocean.'}[ex.id]+` The ${bot} at the bottom of the food chain hold ${mgkg(r.C0)} (µg/kg: millionths of a gram in each kilogram of body).`);
+  out.push('Some poisons are not broken down or passed out: they stay in body fat. Each animal eats lots of the one below it, so the poison <b>builds up</b> at every step up a food chain (<b>biomagnification</b>).');
+  out.push(`Here it grows ${fmt(r.B)} times at each step, and there ${r.n===1?'is 1 step':'are '+r.n+' steps'}: ${r.n===1?'':Array(r.n).fill(fmt(r.B)).join(' × ')+' = '}<b>${Fs} times</b>${r.B<=1?' (no build-up at all)':''}.`);
+  out.push(`So the ${top} at the top holds ${mgkg(r.C0)} × ${Fs} = <b>${mgkg(r.top)}</b>${r.top>=1000?' (mg: 1 mg = 1000 µg)':''}. `+{ddt:'DDT made eagles\' eggshells thin, so fewer chicks hatched.',tuna:'Big, long-lived fish hold the most, so health advice says to choose smaller fish more often.',farm:'Wash vegetables well under running water to remove surface residue.',plastic:'Using less throw-away plastic keeps it out of the sea.'}[ex.id]);
+  out.push('Try it: add one more step with the "steps up the chain" slider and watch the red number at the top jump.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{b:tx(ex.id+'.bot'),C0:mgkg(r.C0),B:fmt(r.B),n:fmt(r.n),t:tx(ex.id+'.top'),C:mgkg(r.top),F:fmt(r.F,r.F<10?2:0)}),tx('t2'),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, sea=id!=='farm';

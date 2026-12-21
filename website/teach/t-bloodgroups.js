@@ -31,6 +31,16 @@ examples:[
 calc(p){ const a=ags(p.d), b=abs(p.r), bad=a.filter(x=>!ags(p.r).includes(x));
   return {a,b,bad,ok:!bad.length,from:G.filter(g=>ok(g,p.r)),kids:kidsABO(abo(p.d),abo(p.r)),rh:pos(p.d)||pos(p.r)}; },
 vals(p,r){ return [[tx('p.d'),p.d],[tx('p.r'),p.r],[tx('v.ag'),agT(r.a)],[tx('v.ab'),abT(r.b)],[tx('v.ok'),r.ok?tx('yes'):tx('no',{b:agT(r.bad)})],[tx('v.from'),r.from.join(', ')],[tx('v.kids'),kidsT(r)]]; },
+simple(p,r,ex){ const out=[], fam=ex.id==='family';
+  out.push(fam?`A parent with blood group ${p.d} and a parent with ${p.r} ask: what could our children's groups be, and could one give blood to the other?`
+    :{camp:'At a blood donation camp,',emergency:'In a hospital emergency,',universal:'Anywhere in the world,'}[ex.id]+` a donor with blood group <b>${p.d}</b> could give to a receiver with group <b>${p.r}</b>.`);
+  out.push('Red blood cells carry markers (<b>antigens</b>): A, B, both (AB) or none (O). "+" (Rh positive) means a D marker too. The liquid part of blood has <b>antibodies</b> that attack markers your own cells do not have.');
+  out.push(`Donor ${p.d} has markers: ${agT(r.a)}. Receiver ${p.r} has antibodies: ${abT(r.b)}.`);
+  out.push(r.ok?`${r.a.length?'Every donor marker is already on the receiver\'s own cells':'The donor cells have no markers'}, so nothing is attacked: <b>safe</b> ✓ (the lab still double-checks).`
+    :`Marker ${agT(r.bad)} meets the receiver's antibodies: the cells <b>clump</b> together, so this is <b>not safe</b> ✗.`);
+  out.push(fam?`Each parent passes on one gene (A, B or O), so their children could be: <b>${kidsT(r)}</b>.`:`Receiver ${p.r} can safely take from: ${r.from.join(', ')}.`+(ex.id==='universal'?' O− has no markers at all, so it can go to anyone: the universal donor.':''));
+  out.push(!r.ok?'Try it: change the donor to O− and watch the cells stay free.':p.d!=='O−'?'Try it: change the receiver to O− and watch the cells clump.':p.r!=='AB+'?'Try it: change the donor to AB+ and watch the cells clump.':'Try it: pick other groups for donor and receiver and watch for clumping.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{d:p.d,ag:agT(r.a),r:p.r,ab:abT(r.b)}),r.ok?tx('t2.yes',{d:p.d,r:p.r}):tx('t2.no',{b:agT(r.bad),d:p.d,r:p.r}),tx('t3.'+ex.id),tx('t4',{d:p.d,r:p.r,kids:kidsT(r)}),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,THEME.sky2,THEME.sky);

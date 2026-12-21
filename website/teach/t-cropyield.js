@@ -26,6 +26,15 @@ calc(p,ex){ const C=crop(ex||this&&this._ex), W=Math.max(0,+p.W||0), e=clamp(+p.
   return {C,W,e,N,A,We,fw,Nt,fn,f,Y,tot:Y*A,lim,m3:W*10*A,per:Y*A>0?W*10*A/(Y*A):0,wasteW:Math.max(0,W-C.Wn/(e/100)),wasteN:Math.max(0,Nt-C.Nn)}; },
 vals(p,r,ex){ r=this.calc(p,ex);
   return [[tx('v.We'),fmt(r.We,0)+' mm ('+tx('v.need',{n:fmt(r.C.Wn)})+')'],[tx('v.Nt'),fmt(r.Nt,0)+' kg/ha ('+tx('v.need',{n:fmt(r.C.Nn)})+')'],[tx('v.lim'),tx('l.'+r.lim)],[tx('v.Y'),fmt(r.Y,1)+' t/ha'],[tx('v.tot'),fmt(r.tot,1)+' t'],[tx('v.m3'),fmt(r.m3,0)+' m³'],[tx('v.per'),r.tot>0?fmt(r.per,0)+' m³':'—']]; },
+simple(p,r,ex){ r=this.calc(p,ex); const C=r.C, out=[], pc=x=>fmt(Math.min(x,9.99)*100,0)+' %';
+  out.push({rice:'A farmer floods a rice field.',rotate:'A farmer sows wheat in a field where pulses (beans, lentils) grew last season.',tomato:'Tomatoes grow in a glasshouse.',drip:'Maize is watered by drip pipes that drip right at the roots.'}[ex.id]+` The field is ${fmt(r.A)} ha (hectares; 1 ha is a square 100 m on each side).`);
+  out.push('A crop needs enough water and nutrients. Like a barrel that holds water only up to its <b>shortest plank</b>, the input in shortest supply sets the harvest.');
+  out.push(`Water: ${fmt(r.W)} mm is given, and ${fmt(r.e)} % reaches the roots: ${fmt(r.W)} × ${fmt(r.e)} % = ${fmt(r.We,0)} mm. The crop needs ${fmt(C.Wn)} mm, so that is <b>${pc(r.fw)}</b> of its need.`);
+  out.push(`Nitrogen (plant food): ${C.Ns?`${fmt(r.N)} kg/ha of fertiliser + ${fmt(C.Ns)} left by the pulses = ${fmt(r.Nt,0)} kg/ha`:`${fmt(r.N)} kg/ha (kilograms on each hectare)`}. The crop needs ${fmt(C.Nn)}, so that is <b>${pc(r.fn)}</b>.`);
+  out.push((r.lim==='none'?`Both needs are met, so the crop gives its best: <b>${fmt(r.Y,1)} t/ha</b> (tonnes per hectare). Adding more only wastes water and fertiliser.`
+    :`The shorter one is <b>${tx('l.'+r.lim)}</b>, so the yield is ${pc(r.f)} of ${fmt(C.Y)} = <b>${fmt(r.Y,1)} t/ha</b> (tonnes per hectare). More ${r.lim==='water'?'fertiliser':'water'} would not help.`)+` Harvest: ${fmt(r.Y,1)} × ${fmt(r.A)} ${Math.abs(Math.round(r.Y*10)/10*r.A-r.tot)<0.005?'=':'≈'} <b>${fmt(r.tot,1)} t</b>.`);
+  out.push('Try it: change the "water reaching roots" slider (flooding about 50 %, drip about 90 %) and watch the yield and the barrel\'s shortest plank change.');
+  return out; },
 talk(p,r,ex){ r=this.calc(p,ex);
   return [tx('t1',{We:fmt(r.We,0),wp:fmt(Math.min(r.fw,9.99)*100,0),N:fmt(r.Nt,0),np:fmt(Math.min(r.fn,9.99)*100,0),Y:fmt(r.Y,1),A:fmt(r.A),T:fmt(r.tot,1)}),tx('w.'+r.lim),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r0,t,ex){

@@ -24,6 +24,18 @@ examples:[
 calc(p){ const pts=[]; let pk=-1e9,tp=0,lo=1e9; for(let m=0;m<=180;m+=5){ const g=curve(p,m); pts.push(g); if(g>pk){pk=g;tp=m;} if(g<lo) lo=g; }
   const R=0.8*p.c*100/p.ins, est=p.G0+R; return {pts,pk,tp,lo,end:pts[pts.length-1],R,est,st:pk>180?'high':lo<70?'low':'ok',food:R>=2}; },
 vals(p,r){ return [[tx('p.G0'),fmt(p.G0)+' mg/dL'],[tx('p.a'),tx('u.min',{m:fmt(p.a)})],[tx('v.pk'),fmt(r.pk,0)+' mg/dL · '+tx('u.min',{m:fmt(r.tp)})],[tx('v.end'),fmt(r.end,0)+' mg/dL'],[tx('v.lo'),fmt(r.lo,0)+' mg/dL'],[tx('v.st'),tx('st.'+r.st)]]; },
+simple(p,r,ex){ const out=[], G0=fmt(p.G0);
+  out.push({meal:`You eat a big lunch with ${fmt(p.c)} g (grams) of carbohydrate (starch and sugar).`,cricket:`You play cricket for ${fmt(p.a)} minutes after a snack with ${fmt(p.c)} g (grams) of carbohydrate.`,breakfast:`You skip breakfast and walk to school for ${fmt(p.a)} minutes.`,fasting:'You sleep through the night without eating.'}[ex.id]+` Blood sugar (glucose) starts at ${G0} mg/dL (milligrams in each tenth of a litre of blood).`);
+  out.push('The <b>pancreas</b> works like a see-saw. Sugar too high: it sends <b>insulin</b> (a chemical messenger), so cells take sugar in and the liver stores it. Sugar too low: it sends <b>glucagon</b>, so the liver lets sugar out.');
+  out.push(r.food?`The carbohydrate turns into sugar in the blood: it rises to about <b>${fmt(r.pk,0)} mg/dL</b> after ${fmt(r.tp)} minutes.`
+    :`No food comes in, and the brain and muscles${p.a>0?' (and the activity)':''} keep using sugar, so the level drifts down.`);
+  out.push(r.lo<p.G0-3?`As it falls, glucagon makes the liver release stored sugar, so it does not keep falling: it levels off near <b>${fmt(r.lo,0)} mg/dL</b>${fmt(r.end,0)!==fmt(r.lo,0)?` (${fmt(r.end,0)} after 3 hours)`:''}.`
+    :`Insulin brings it back down: after 3 hours it is <b>${fmt(r.end,0)} mg/dL</b>. This acting against a change is called negative feedback.`);
+  out.push(r.st==='high'?(p.ins<100?`Above 180 is high. With a weak insulin response (${fmt(p.ins)} %), sugar stays high for longer, as in diabetes.`:`Above 180 is high: ${fmt(p.c)} g is a very big load of carbohydrate at once.`)+' Only a doctor can test for diabetes.'
+    :r.st==='low'?'Below about 70 is low: a person may feel shaky. Eat something, tell an adult, and see a doctor if it happens often.'
+    :'That stays in the usual range. This is a simple model; anyone worried about blood sugar should see a doctor.');
+  out.push(r.food?'Try it: lower the "insulin response" slider and watch the curve climb above the green "usual range" band.':'Try it: raise the "carbohydrate eaten" slider and watch the curve rise, then fall back as insulin works.');
+  return out; },
 talk(p,r,ex){ return [r.food?tx('t1.food',{G0:fmt(p.G0),c:fmt(p.c),pk:fmt(r.pk,0),tp:fmt(r.tp)}):tx('t1.none',{G0:fmt(p.G0),end:fmt(r.end,0)}),
   r.lo<p.G0-3?tx('t2.glu',{lo:fmt(r.lo,0)}):tx('t2.ins',{end:fmt(r.end,0)}),tx('t3.'+ex.id),r.st==='high'?tx('t4.high',{ins:fmt(p.ins)}):tx('t4.'+r.st),tx('dt1')]; },
 draw(c,W,H,p,r,t,ex){
