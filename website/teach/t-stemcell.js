@@ -26,6 +26,16 @@ calc(p){ const S=clamp(Math.round(+p.S||1),1,1e4), n=clamp(Math.round(+p.n||1),1
 vals(p,r,ex){ const k=TK[ex.id]||'marrow', sp=SPLIT[k];
   return [[tx('p.S'),fmt(r.S)],[tx('v.P'),fmt(r.S)+' × '+fmt(r.n)+' = '+fmt(r.P)],[tx('v.m'),'2'+sup(r.d)+' = '+fmt(r.m)],[tx('v.N'),fmt(r.N)],[tx('v.keep'),fmt(r.S)],
     ...sp.map((f,j)=>[tx(k+'.k'+(j+1)),fmt(Math.round(r.N*f))+' ('+fmt(f*100,0)+' %)'])]; },
+simple(p,r,ex){ const out=[], S=fmt(r.S), n=fmt(r.n), sc=r.S===1?'stem cell':'stem cells', tm=r.n===1?'once':n+' times';
+  out.push({marrow:`Inside a bone, the bone marrow has ${S} ${sc} that make new blood cells. They divide ${tm}.`,skin:`After a playground scrape, ${S} skin ${sc} make new skin. They divide ${tm}.`,cutting:`A plant cutting in water has ${S} ${sc} near its cut end that make new roots. They divide ${tm}.`,cord:`Blood saved from a baby's umbilical cord has ${S} ${sc} that can make blood cells. They divide ${tm}.`}[ex.id]);
+  out.push('A <b>stem cell</b> is a starter cell. Each time it divides, it keeps one stem cell and makes one <b>progenitor</b> (a cell on its way to becoming one special type).');
+  out.push(`Progenitors made: ${S} × ${n} = <b>${fmt(r.P)}</b>. The ${S} ${sc} ${r.S===1?'is':'are'} still there, ready for next time.`);
+  out.push(r.d===0?`Here each progenitor does not divide again (0 extra divisions), so it becomes just 1 cell: <b>${fmt(r.N)}</b> new special cells.`
+    :`Each progenitor then divides ${r.d} more time${r.d>1?'s':''}, doubling each time: ${r.d>1?'2 × 2 … ('+r.d+' times) = ':''}${fmt(r.m)} cells. ${fmt(r.P)} × ${fmt(r.m)} = <b>${fmt(r.N)}</b> new special cells.`);
+  if(ex.id==='marrow'||ex.id==='cord') out.push('Doctors decide when stem cells are used to treat blood illnesses.');
+  else if(ex.id==='skin') out.push('Keep a scrape clean; see a doctor if it gets red, swollen or painful.');
+  out.push('Try it: move the "progenitor divisions d" slider and watch the "specialised cells made" number jump.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{S:fmt(r.S),n:fmt(r.n),P:fmt(r.P)}),tx('t2',{d:r.d,m:fmt(r.m),S:fmt(r.S),n:fmt(r.n),N:fmt(r.N)}),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H0,p,r,t,ex){
   const id=ex.id, k=TK[id]||'marrow', sp=SPLIT[k], col=TCOL[k], fin=t>=999;

@@ -28,6 +28,14 @@ calc(p){ const Y=N(p.Y,40,0,1e5), T=N(p.T,150,1,1e5), f=clamp(Y/T,0,1), k=Y>=T?4
 vals(p,r,ex){ const s=SERE[exId(ex)];
   return [[tx('v.ty'),tx('ty.'+TY[s])],[tx('v.st'),(r.k+1)+' / 5 · '+tx('sg.'+s+r.k)],[tx('v.f'),fmt(r.f*100,0)+' %'],
     [tx('c.num'),fmt(r.P)+' → '+fmt(r.H)+' → '+fmt(r.C)+' ('+tx(r.inv?'c.inv':'c.up')+')'],[tx('c.en'),fmt(r.E)+' → '+fmt(r.EH)+' → '+fmt(r.EC,1)]]; },
+simple(p,r,ex){ const out=[], id=exId(ex), s=SERE[id], st=tx('sg.'+s+r.k);
+  out.push(({rock:'After a landslide, bare rock is left on a mountain.',pond:'An old village pond is slowly filling up.',field:'A farm field has been left alone.',tree:'In a forest, one big tree is home to many insects and birds.'}[id])+` ${fmt(r.Y)} years have passed; reaching the stable final community (<b>climax</b>) takes about ${fmt(r.T)} years.`);
+  out.push('<b>Succession</b> is the slow, step-by-step change of the living things in one place: first settlers (pioneers) prepare it for the next, until the climax forms.');
+  out.push(r.Y===0?`0 years: nothing has changed yet. Stage 1 of 5: <b>${st}</b>.`:`${fmt(r.Y)} ÷ ${fmt(r.T)} ${r.f>=1?'is the whole way (100 %)':'≈ '+fmt(r.f*100,0)+' % of the way'}: stage ${r.k+1} of 5, <b>${st}</b>.`);
+  out.push(`On a 100 m² plot: ${fmt(r.P)} producers (plants) → ${fmt(r.H)} plant-eaters → ${fmt(r.C)} meat-eaters. `+(r.inv?'Fewer plants than plant-eaters (one big tree feeds many), so the pyramid of numbers is <b>upside down</b>.':'Each level has fewer living things, so the pyramid of numbers is <b>upright</b>.'));
+  out.push(`Energy shrinks about 10 times at every step: ${fmt(r.E)} → ${fmt(r.EH)} → ${fmt(r.EC,1)} kJ per m² a year. So the energy pyramid is <b>never</b> upside down.`);
+  out.push('Try it: drag the years slider and watch the stages and the pyramids change.');
+  return out; },
 talk(p,r,ex){ const id=exId(ex), s=SERE[id];
   return [tx('t1',{y:fmt(r.Y),pc:fmt(r.f*100,0),T:fmt(r.T),n:r.k+1,st:tx('sg.'+s+r.k)}),tx('t2.'+s),tx('t3.'+id),tx('t4',{sh:tx(r.inv?'c.inv':'c.up')})]; },
 draw(c,W,H,p,r,t,ex){

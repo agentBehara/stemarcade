@@ -28,6 +28,14 @@ calc(p){ const R0=clamp(isFinite(+p.R0)?+p.R0:3,0,50), b=clamp(isFinite(+p.b)?+p
   const R=R0*(1-b/100), G=[]; let tot=0; for(let i=0;i<=k;i++){ const c=C0*Math.pow(R,i); G.push(c); tot+=c; }
   return {R0,b,C0,k,R,G,Ck:G[k],tot,bc:R0>1?100*(1-1/R0):0}; },
 vals(p,r,ex){ return [[tx('p.R0'),fmt(r.R0)],[tx('p.b'),fmt(r.b)+' %'],[tx('v.R'),fmt(r.R,2)],[tx('p.C0'),fmt(r.C0)],[tx('p.k'),fmt(r.k)],[tx('v.Ck'),fmt(r.Ck,1)],[tx('v.tot'),fmt(r.tot,0)],[tx('v.bc'),fmt(r.bc,0)+' %']]; },
+simple(p,r,ex){ const out=[], R0=fmt(r.R0), b=fmt(r.b), R=fmt(r.R,2);
+  out.push(({malaria:'Malaria spreads through mosquito bites.',typhoid:'Typhoid spreads through dirty water.',cold:'A cold spreads through coughs and sneezes in a classroom.',vaccine:'Measles spreads very easily through the air.',dengue:'Dengue spreads through daytime Aedes mosquito bites.',worms:'Roundworm eggs spread through soil, water and food.',ringworm:'Ringworm spreads through shared towels and combs.',pneu:'Pneumonia spreads through droplets and shared glasses.'}[ex.id]||'')+` With no protection, each ill person passes it to ${R0} others. It starts with ${fmt(r.C0)} case${r.C0===1?'':'s'}.`);
+  out.push('The number of people each case infects is <b>R</b>. If R is above 1, cases grow; below 1, they die out. Blocking the way germs travel (nets, clean water, covering coughs, vaccines) makes R smaller.');
+  out.push(r.b===0?`Nothing is blocked (0 %), so R stays ${R}.`:r.b===100?'The route is blocked 100 %, so R = <b>0</b>: nobody new catches it.':`Blocking ${b} %: R = ${R0} × ${fmt(1-r.b/100,2)} = <b>${R}</b>.`);
+  out.push(`Each round of spread multiplies new cases by ${R}. After ${fmt(r.k)} rounds: about <b>${fmt(r.Ck,1)}</b> new cases (${fmt(r.tot,0)} in total). `+(r.R>1.0001?'It is <b>growing</b>.':r.R<0.9999?'It is <b>dying out</b>.':'It stays level.'));
+  out.push((r.R0>1?`To get R below 1, block more than about ${fmt(r.bc,0)} % of the spread.`:'R₀ is 1 or less, so it dies out even without help.')+' Feeling ill? See a doctor.');
+  out.push(r.R>1?'Try it: drag the "route of spread blocked" slider up and watch the red "growing" label turn green.':'Try it: drag the "route of spread blocked" slider down and watch when the green label turns red ("growing").');
+  return out; },
 talk(p,r,ex){ return [tx(r.R>1?'t1up':'t1down',{R0:fmt(r.R0),b:fmt(r.b),R:fmt(r.R,2),C0:fmt(r.C0),k:fmt(r.k),Ck:fmt(r.Ck,1)}),tx('t2'),tx('t3.'+ex.id),tx('t4',{bc:fmt(r.bc,0)}),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){
   const fin=t>=999, id=ROUTE[ex.id]?ex.id:'malaria', rt=ROUTE[id];

@@ -28,6 +28,15 @@ examples:[
 calc(p){ fix(p); const k=KEY[PATH.indexOf(p.path)], all=KEY.map(x=>model(x,p.T)); return Object.assign({all,T:p.T},model(k,p.T)); },
 vals(p,r){ return [[tx('p.path'),tx('n.'+r.k)],[tx('p.T'),fmt(r.T)+' °C'],[tx('v.pr'),fmt(r.pr,0)+' %'],[tx('v.rel'),fmt(r.rel,0)+' %'],
   [tx('v.tr'),fmt(r.tr,0)+' g'],[tx('v.st'),tx('st.'+r.k)],[tx('v.fp'),tx('fp.'+r.k)],[tx('v.cv'),tx('cv.'+r.k)]]; },
+simple(p,r,ex){ fix(p); const out=[], T=fmt(r.T), c3=r.all[0], c4=r.all[1], nm={c3:'C₃ plant',c4:'C₄ plant',cam:'CAM plant'}[r.k];
+  out.push(({rice:'On a farm, rice grows next to maize',cane:'Sugarcane grows in a field near a sugar mill',cactus:'A cactus stands in the desert',wheat:'Wheat grows through a summer heat wave',desert:'An Opuntia cactus grows in a hot desert'}[ex.id]||'A plant grows in the sun')+`. Temperature: ${T} °C (degrees Celsius). The board shows a <b>${nm}</b>.`);
+  out.push('Plants build sugar from CO₂ (carbon dioxide) with a helper protein, RuBisCO. In heat it often grabs O₂ (oxygen) by mistake and wastes carbon: <b>photorespiration</b>.');
+  out.push({c3:`A C₃ plant (like rice or wheat) has no trick, so at ${T} °C it loses <b>${fmt(r.pr,0)} %</b> of its carbon to this mistake.`,
+    c4:`A C₄ plant (like maize or sugarcane) first traps CO₂ in a 4-carbon acid and pumps it to inner cells, so RuBisCO is packed with CO₂: only <b>${fmt(r.pr,0)} %</b> is lost.`,
+    cam:`A CAM plant (like a cactus) opens its stomata (leaf pores) only at night and stores the CO₂ as an acid. By day it uses it with pores shut: only <b>${fmt(r.pr,0)} %</b> is lost.`}[r.k]);
+  out.push(`So it makes sugar at <b>${fmt(r.rel,0)} %</b> of the best C₄ rate and uses ${fmt(r.tr,0)} g of water for each 1 g of sugar. (At ${T} °C: C₃ ${fmt(c3.tr,0)} g, C₄ ${fmt(c4.tr,0)} g.)`);
+  out.push('Try it: switch the plant type or raise the temperature, and compare the three bars for "net photosynthesis" and "water per g of sugar".');
+  return out; },
 talk(p,r,ex){ const c3=r.all[0], c4=r.all[1];
   return [tx('t1',{n:tx('n.'+r.k),T:fmt(r.T),rel:fmt(r.rel,0),tr:fmt(r.tr,0)}),tx('t2.'+r.k,{pr:fmt(c3.pr,0),T:fmt(r.T)}),tx('t3.'+ex.id),tx('t4',{a:fmt(c3.tr,0),b:fmt(c4.tr,0)}),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){ fix(p);

@@ -25,6 +25,14 @@ examples:[
 calc(p){ const g=1+p.E/100, N=p.N0*Math.pow(g,p.n), Ct=p.N0>=TH?0:Math.log(TH/p.N0)/Math.log(g), pos=p.n>=Ct; return {g,N,Ct,pos,min:p.n*CYC}; },
 vals(p,r,ex){ return [[tx('p.N0'),fmt(p.N0)],[tx('p.n'),fmt(p.n)],[tx('p.E'),fmt(p.E)+' %'],[tx('v.g'),'× '+fmt(r.g,2)],[tx('v.N'),big(r.N)],[tx('v.Ct'),fmt(r.Ct,1)],
   [tx('v.res'),tx(r.pos?'pos':'neg')],[tx('v.time'),fmt(r.min)+' '+tx('u.min')]]; },
+simple(p,r,ex){ const out=[], N0=fmt(p.N0), n=fmt(p.n), g=fmt(r.g,2);
+  out.push({covid:`A swab test for a virus starts with ${N0} copies of the virus's genes.`,forensic:`A tiny forensic sample (a drop of blood or a hair) holds ${N0} copies of DNA.`,paternity:`A cheek swab for a family DNA test gives ${N0} copies of DNA.`,crop:`A leaf sample may hold ${N0} copies of a crop disease germ's DNA.`}[ex.id]+' Far too few to see.');
+  out.push('<b>PCR</b> is a DNA photocopier. Each cycle: 95 °C splits the two strands, 55 °C lets short starters (primers) stick, 72 °C builds new strands. A perfect cycle <b>doubles</b> the DNA.');
+  out.push(`Efficiency ${fmt(p.E)} %: each cycle multiplies the copies by 1 + ${fmt(p.E/100,2)} = <b>${g}</b>${p.E===100?' (perfect doubling)':''}.`);
+  out.push(p.n===0?`With 0 cycles nothing is copied: still ${N0} copies.`:`After ${n} cycle${p.n>1?'s':''}: ${N0} × ${g} × ${g} × … (${n} times) ≈ <b>${big(r.N)}</b> copies. That takes ${n} × 2 = ${fmt(r.min)} minutes.`);
+  out.push(`The machine sees a glow at about 10¹⁰ (ten billion) copies. `+(r.pos?`That was reached at cycle ${fmt(r.Ct,1)}, so the DNA is <b>detected</b>.`:`That needs cycle ${fmt(r.Ct,1)}, so it is <b>not detected</b> yet.`)+(ex.id==='covid'?' Doctors read real test results.':''));
+  out.push('Try it: drag the cycles slider and watch the curve climb across the red detection line.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{E:fmt(p.E),g:fmt(r.g,2),n:fmt(p.n),N0:fmt(p.N0),N:big(r.N)}),tx(r.pos?'t2':'t2n',{N0:fmt(p.N0),Ct:fmt(r.Ct,1),n:fmt(p.n)}),tx('t3.'+ex.id),tx('t4.'+ex.id),tx('t5'),tx('t6')]; },
 draw(c,W,H0,p,r,t,ex){
   const id=ex.id, fin=t>=999, tt=fin?0:t, ph=fin?1:clamp((t%9)/6.5,0,1);

@@ -27,6 +27,16 @@ examples:[
 calc(p){ const n=clamp(Math.round(+p.n||13),1,40), pp=clamp(isFinite(+p.p)&&+p.p>0?+p.p:0.1,1e-6,1), N=Math.max(0.001,+p.N||10);
   const P=Math.pow(pp,n), E=N*1e6*P; return {n,p:pp,N,P,E,X:1/P}; },
 vals(p,r,ex){ return [[tx('p.n'),fmt(r.n)],[tx('p.p'),String(+r.p.toPrecision(3))],[tx('v.P'),sci(r.P)],[tx('v.X'),'1 : '+oneIn(r.P)],[tx('p.N'),fmt(r.N)+' × 10⁶'],[tx('v.E'),sci(r.E)]]; },
+simple(p,r,ex){ const out=[], n=fmt(r.n), pp=String(+r.p.toPrecision(3)), dz=ex.id==='disease';
+  out.push({forensic:`A forensic lab compares a crime-scene sample with a person's DNA at ${n} markers (spots where people's DNA differs).`,paternity:`A paternity test compares a child and a man at ${n} markers (spots where people's DNA differs).`,ancestry:`An ancestry kit compares two people at ${n} markers (spots where people's DNA differs).`,disease:`A rare disease shows only when ${n===  '2'?'both':'all '+n} copies of a gene carry a rare change.`}[ex.id]+(dz?` Each copy has the change with chance ${pp}.`:` A random person matches one marker with chance ${pp}.`));
+  out.push('When chances do not affect each other (like separate coin tosses), the chance that <b>all</b> happen is the single chance multiplied again and again.');
+  const e=Math.floor(Math.log10(r.X)+1e-9), sup=String(e).split('').map(ch=>SUP[ch]).join('');
+  out.push(`${r.n===1?'With 1 marker the chance is just '+pp+':':`Multiply ${n} copies of ${pp} together:`} <b>1 chance in ${oneIn(r.P)}</b>`+(e>=6?` (10${sup} is a 1 followed by ${e} zeros).`:'.'));
+  const E=r.E<0.01?'almost 0':r.E<1?fmt(r.E,2):sci(r.E);
+  out.push(`In ${fmt(r.N)} million people, about <b>${E}</b> ${dz?(r.E>=1&&r.E<1.5?'person would have it.':'people would have it.'):'people would match just by chance.'}`+(dz?'':r.E<1?' Less than one, so a match points strongly to the right person.':' More than one, so a match alone is not enough proof.'));
+  out.push(dz?'Doctors and genetic counsellors explain real test results.':'DNA results are private: labs handle them with care.');
+  out.push('Try it: add markers with the "markers compared" slider and watch the chance-match meter fall.');
+  return out; },
 talk(p,r,ex){ return [tx(ex.id==='disease'?'t1d':'t1',{n:fmt(r.n),p:String(+r.p.toPrecision(3)),P:sci(r.P),X:oneIn(r.P),N:fmt(r.N),E:sci(r.E)}),tx('t2'),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){
   const fin=t>=999, id=LANES[ex.id]?ex.id:'forensic', k=fin?1:clamp((t%7)/5,0,1);

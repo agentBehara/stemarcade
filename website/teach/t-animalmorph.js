@@ -48,6 +48,19 @@ examples:[
 ],
 calc(p){ const o=oi(p), s=si(p), L=clamp(+p.L||1,1,30); return {o,s,L,seg:L*10/110,ppc:BL[o]/L}; },
 vals(p,r){ return [[tx('v.org'),tx('o.'+r.o)],[tx('v.sys'),tx('sy.'+r.s)],[tx('p.L'),fmt(r.L)+' cm'],[tx('v.plan'),tx('k.'+r.o)]]; },
+simple(p,r,ex){ const out=[], L=fmt(r.L), nm=['earthworm','cockroach','frog'][r.o], sys=tx('sy.'+r.s);
+  out.push(({farm:'An earthworm is dug up from farm soil.',kitchen:'A cockroach runs across the kitchen at night.',pond:'A frog sits by a pond in the monsoon.',chart:'A school lab chart shows the inside of an earthworm.',museum:'A museum has a big model of a cockroach.',fair:'A science fair poster shows a frog.'}[ex.id]||'')+` The board shows ${r.o===0?'an':'a'} <b>${nm}</b> ${L} cm long, and its ${sys}.`);
+  out.push('An animal body is built in levels: cells → tissues → <b>organs</b> (like the heart) → <b>organ systems</b> (organs working as a team, like the digestive system).');
+  out.push([`An earthworm has about 110 ring-like segments. ${L} cm = ${fmt(r.L*10)} mm, and ${fmt(r.L*10)} ÷ 110 ≈ <b>${fmt(r.seg,1)} mm</b> per segment.`,
+    'A cockroach has a head, a thorax (3 segments) and an abdomen (10 segments), all inside a hard outer skeleton.',
+    'A frog has only a head and a trunk: <b>no neck and no tail</b>.'][r.o]);
+  out.push([['Outside: ring segments, tiny bristles (setae) to grip the soil, and a thick band (clitellum).','Outside: feelers (antennae), big compound eyes, 3 pairs of jointed legs and 2 pairs of wings.','Outside: bulging eyes, an eardrum behind each eye, webbed back feet and moist skin. A frog never drinks: its skin soaks up water.'],
+    ['Food path: mouth → throat → gizzard (grinds soil) → stomach → long intestine.','Food path: mouth → crop (stores food) → gizzard (grinds) → midgut → rectum.','Food path: sticky tongue catches insects → stomach → intestine → cloaca (shared exit).'],
+    ['Blood stays in tubes, pumped by several small hearts. No lungs: it breathes through its moist skin. Tiny tubes (nephridia) remove waste.','Blood flows loose in the body; air enters through 10 pairs of side holes (spiracles) into air tubes. Thin tubes remove waste.','A 3-chamber heart pumps blood in tubes. It breathes through its skin in water and with lungs on land. Kidneys remove waste.'],
+    ['A small brain above the throat and a nerve cord along the belly, with a knot of nerves in each segment.','A brain in the head and a nerve cord along the belly. Each eye has about 2000 tiny units.','A brain inside the skull and a spinal cord along the back, like ours.'],
+    ['Each worm has both male and female parts, but two worms still swap sperm. A cocoon forms and young worms hatch.','Males and females are separate. Eggs are laid in a case (ootheca); young nymphs grow by shedding their skin.','Males and females are separate. Eggs are fertilised outside the body, in water: egg → tadpole → frog.']][r.s][r.o]);
+  out.push('Try it: switch the organ system and watch different labelled parts appear on the animal.');
+  return out; },
 talk(p,r,ex){ return [tx('t1.'+r.o,{L:fmt(r.L),s:fmt(r.seg,1)}),tx('d.'+r.o+'.'+r.s),tx('t3.'+ex.id),tx('t4.'+r.s)]; },
 draw(c,W,H,p,r,t,ex){
   const fin=t>=999, o=r.o, s=r.s, id=ex.id, pu=fin?1:0.65+0.35*Math.sin(t*3);

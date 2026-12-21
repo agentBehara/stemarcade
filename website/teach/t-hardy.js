@@ -40,6 +40,14 @@ calc(p){ const fk=fixF(p), q=p.q, P=1-q, AA=P*P, Aa=2*P*q, aa=q*q, qs=path(fk,q,
 vals(p,r,ex){ return [[tx('v.p'),fmt(r.p,2)],[tx('p.q'),fmt(r.q,2)],[tx('v.AA'),fmt(r.AA,4)],[tx('v.Aa'),fmt(r.Aa,4)],[tx('v.aa'),fmt(r.aa,4)],
   [tx('v.n',{N:fmt(p.N,0)}),`≈ ${fmt(r.nAA,0)} AA · ${fmt(r.nAa,0)} Aa · ${fmt(r.naa,0)} aa`],[exT(this,ex,'rec'),fmt(r.aa*100,1)+' %'],
   [tx('v.f'),tx('f.'+r.fk)],[tx('v.q10'),fmt(r.q10,2)]]; },
+simple(p,r,ex){ const fk=fixF(p), out=[], dom=exT(this,ex,'dom'), rec=exT(this,ex,'rec'), N=fmt(p.N,0), q=fmt(r.q,2), P=fmt(r.p,2);
+  out.push(({town:`In a town of ${N} people, eye colour is studied.`,sickle:`In a region of ${N} people, the sickle-cell gene is studied.`,cattle:`A farm herd of ${N} cattle has black or red coats.`,tongue:`A survey of ${N} students asks who can roll their tongue.`,island:`A small island has only ${N} people.`,snail:`A garden has ${N} banded snails.`}[ex.id]||'')+` A = ${dom} (it wins), a = ${rec}. Share of a genes: q = ${q}.`);
+  out.push('Everyone has 2 copies of the gene. Put all copies in one bag: a share p are A, q are a, and p + q = 1. If nothing disturbs the group, the shares stay the same each generation (<b>Hardy–Weinberg</b> balance).');
+  out.push(`p = 1 − ${q} = ${P}. AA = ${P} × ${P} = ${fmt(r.AA,4)}; Aa = 2 × ${P} × ${q} = ${fmt(r.Aa,4)}; aa = ${q} × ${q} = <b>${fmt(r.aa,4)}</b>.`);
+  out.push(`In ${N}: about ${fmt(r.nAA,0)} AA, ${fmt(r.nAa,0)} Aa (<b>carriers</b>, hiding one a) and ${fmt(r.naa,0)} aa (${rec}).`);
+  out.push((fk==='none'?`Nothing disturbs it here, so q stays ${q}.`:`But ${tx('f.'+fk)} disturbs it: after 10 generations q ≈ <b>${fmt(r.q10,2)}</b>.`)+(ex.id==='sickle'?' Doctors and genetic counsellors give real advice.':''));
+  out.push(fk==='none'?'Try it: pick a disturbing factor (like 🎲 drift) and watch the red q line on the small graph.':'Try it: change the population size or the factor and watch where the red q line ends after 10 generations.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{q:fmt(r.q,2),p:fmt(r.p,2)}),tx('t2',{AA:fmt(r.AA,4),Aa:fmt(r.Aa,4),aa:fmt(r.aa,4)}),tx('t3.'+ex.id),
   tx(r.Aa>r.aa?'t4.hide':'t4.big',{nAa:fmt(r.nAa,0),naa:fmt(r.naa,0)}),tx('t5.'+r.fk,{q:fmt(r.q,2),q10:fmt(r.q10,2),N:fmt(p.N,0)}),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

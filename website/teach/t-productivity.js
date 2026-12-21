@@ -24,6 +24,14 @@ calc(p){ const S=Math.max(0,isFinite(+p.S)?+p.S:5000), e=clamp(isFinite(+p.e)?+p
   return {S,e,r,f,G,N,R,H:Hc,g:N*1000/KJG}; },
 vals(p,r,ex){ const u=' '+tx('u.e');
   return [[tx('p.S'),fmt(r.S)+u],[tx('p.e'),fmt(r.e,2)+' %'],[tx('v.G'),fmt(r.G,1)+u],[tx('v.R'),fmt(r.R,1)+u],[tx('v.N'),fmt(r.N,1)+u],[tx('v.g'),fmt(r.g,0)+' g/m²'],[tx('v.H'),fmt(r.H,2)+u]]; },
+simple(p,r,ex){ const out=[], S=fmt(r.S), G=fmt(r.G,1), N=fmt(r.N,1), Rr=fmt(r.R,1);
+  out.push(({forest:'In a warm, wet tropical rainforest,',crop:'In a crop field,',ocean:'In the ocean, where tiny floating plants (plankton) live,',grass:'On a grassland where cattle graze,'}[ex.id]||'Here,')+` each square metre gets ${S} MJ of sunlight a year (MJ, megajoule: a million joules of energy).`);
+  out.push('Plants catch a little sunlight and store it in sugar: <b>GPP</b> (all they catch). They burn some to stay alive (respiration). The rest becomes new plant matter: <b>NPP</b>.');
+  out.push(`Caught: ${S} × ${fmt(r.e,2)} % = <b>${G} MJ</b>.`+(r.e<5?' Only a tiny share of the sunlight!':''));
+  out.push(`Burned in respiration: ${fmt(r.r)} % = ${Rr} MJ. Left over: ${G} − ${Rr} ${Math.abs((+r.G.toFixed(1))-(+r.R.toFixed(1))-(+r.N.toFixed(1)))<0.05?'=':'≈'} <b>${N} MJ</b> of NPP, about ${fmt(r.g,0)} g of new plant matter per m².`);
+  out.push(`Animals eat ${fmt(r.f)} % of that: ${N} × ${fmt(r.f)} % ≈ <b>${fmt(r.H,2)} MJ</b> passes on to consumers.`);
+  out.push('Try it: drag the "share captured by plants" slider and watch the red "now" marker move along the desert-to-rainforest bars.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{S:fmt(r.S),e:fmt(r.e,2),G:fmt(r.G,1),r:fmt(r.r),N:fmt(r.N,1),g:fmt(r.g,0),f:fmt(r.f),H:fmt(r.H,2)}),tx('t2'),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){
   const fin=t>=999, id=['forest','crop','ocean','grass'].includes(ex.id)?ex.id:'forest', k=fin?1:clamp((t%7)/4,0,1);

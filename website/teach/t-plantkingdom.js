@@ -29,6 +29,14 @@ examples:[
 calc(p){ fix(p); const k=GK[GRP.indexOf(p.grp)], I=INFO[k]; return {k,I,n:p.n,d:2*p.n,e:I.endo*p.n,main:I.dom==='g'?p.n:2*p.n}; },
 vals(p,r){ return [[tx('p.grp'),p.grp+' '+tx('g.'+r.k)],[tx('v.main'),tx('m.'+r.k)],[tx('v.mainc'),(r.I.dom==='g'?'n = ':'2n = ')+r.main],
   [tx('v.spore'),'n = '+r.n],[tx('v.zyg'),'2n = '+r.d],[tx('v.endo'),r.e?(r.I.endo===3?'3n = ':'n = ')+r.e:tx('none')],[tx('v.water'),r.I.water?tx('yes'):tx('no')]]; },
+simple(p,r,ex){ fix(p); const out=[], n=r.n, d=r.d, g=tx('g.'+r.k), an=/^[aeiou]/.test(g)?'an':'a', hap=r.I.dom==='g';
+  out.push(({seaweed:'Seaweed has washed up on the beach.',moss:'Green moss covers a wet wall in the monsoon.',fern:'Ferns grow in the shady school garden.',pine:'Pine and mango trees grow on a hill.'}[ex.id]||'')+` The board shows ${an} <b>${g}</b>, with n = ${n}.`);
+  out.push('A plant’s life swings between two forms. One has <b>n</b> chromosomes (one set of gene threads) and makes sex cells. The other has <b>2n</b> (two sets) and makes spores.');
+  out.push(`Spores and sex cells carry n = ${n} chromosomes. Two sex cells join into a zygote (the first new cell): ${n} + ${n} = <b>${d}</b>.`);
+  out.push(`In ${an} ${g}, the main plant you see is the ${hap?'n':'2n'} form, so its cells have <b>${r.main}</b> chromosomes.`+(hap?' The 2n form is small or short-lived.':' The n form is tiny.'));
+  out.push(r.I.endo===3?`Its seeds store food (endosperm) with 3 sets: 3 × ${n} = <b>${r.e}</b>. Pollen tubes carry sperm, so no water is needed.`:r.I.endo===1?`Its seeds store food with one set: n = <b>${r.e}</b>. Pollen tubes carry sperm, so no water is needed.`:'It makes no seeds, and its sperm must swim through water to reach the egg.');
+  out.push('Try it: switch the plant group and see which stage is drawn big (blue = n, red = 2n).');
+  return out; },
 talk(p,r,ex){ return [tx('t1.'+r.I.dom,{g:tx('g.'+r.k),m:tx('m.'+r.k),n:r.n,d:r.d}),
     r.I.endo===3?tx('t2.ang',{n:r.n,d:r.d,e:r.e}):r.I.endo===1?tx('t2.gym',{n:r.n,e:r.e}):tx('t2.water',{n:r.n,d:r.d}),tx('t3.'+ex.id),tx('t4'),tx('t5.'+r.k)]; },
 draw(c,W,H,p,r,t,ex){ fix(p);

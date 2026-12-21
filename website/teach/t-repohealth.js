@@ -32,6 +32,15 @@ calc(p){ const P0=N(p.P0,1210,1,1e5), b=N(p.b,20,0,100), d=N(p.d,7,0,100), t=N(p
   return {P0,b,d,t,r,P,dt,add:P0*r}; },
 vals(p,r,ex){ return [[tx('p.b'),fmt(r.b)],[tx('p.d'),fmt(r.d)],[tx('v.r'),fmt(r.r*100,2)+' %'],[tx('v.add'),fmt(r.add,1)],[tx('v.P'),fmt(r.P,0)],
   [tx('v.dt'),r.r>0?fmt(r.dt,0):tx('c.nodbl')]]; },
+simple(p,r,ex){ const out=[], b=fmt(r.b), d=fmt(r.d), P0=fmt(r.P0), R=fmt(r.r*100,2), t=fmt(r.t), P=fmt(r.P,0);
+  const set={census:`The census office counts India's people: about ${P0} million now.`,methods:`A family-planning centre shows a chart of birth-control method groups, next to a graph of ${P0} million people.`,sti:`At a school health talk about preventing infections, the graph shows a population of ${P0} million.`,ivf:`A hospital chart lists ways doctors help couples who cannot have a baby; the graph shows ${P0} million people.`}[exId(ex)];
+  out.push(`${set} Every year, for each 1000 people, ${b} babies are born (birth rate) and ${d} people die (death rate).`);
+  out.push('A population grows only by the <b>difference</b> between births and deaths, like a tank with a tap filling it and a drain emptying it.');
+  out.push(r.b===r.d?`${b} − ${d} = 0, so the growth rate is <b>0 %</b>: zero growth, the population stays the same.`:r.b>r.d?`${b} − ${d} = ${fmt(r.b-r.d)} more people per 1000, so the <b>growth rate</b> is ${fmt(r.b-r.d)} ÷ 1000 = <b>${R} %</b> a year.`:`${d} − ${b} = ${fmt(r.d-r.b)}: more people die than are born, so the population <b>shrinks</b> by ${fmt(r.d-r.b)} ÷ 1000 = ${fmt(-r.r*100,2)} % a year.`);
+  out.push(r.t===0?`With 0 years ahead, the population is still ${P0} million.`:`After ${t} years, ${r.r>=0?'growing '+R:'shrinking '+fmt(-r.r*100,2)} % each year: about <b>${P} million</b>.`+(r.r>0?` At this rate it doubles in about ${fmt(r.dt,0)} years.`:''));
+  out.push('For personal health questions, see a doctor.');
+  out.push('Try it: set the birth rate equal to the death rate and watch the curve go flat along the "zero growth" line.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1'),tx('g1t2'),tx('g1t3')]); },
 _talkG1(p,r,ex){ const id=exId(ex), o={b:fmt(r.b),d:fmt(r.d),r:fmt(r.r*100,2),P0:fmt(r.P0),P:fmt(r.P,0),t:fmt(r.t),dt:fmt(r.dt,0)};
   return [tx(r.r>0?'t1':'t1.z',o),tx('t2'),tx('t3.'+id),tx('t4',{d:fmt(r.d)}),tx('t5'),tx('t6'),tx('t7')]; },

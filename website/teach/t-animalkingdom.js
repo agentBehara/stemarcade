@@ -27,6 +27,15 @@ examples:[
 calc(p){ const k=K(p.ph), d=D[k]; return {k,lv:d[0],sy:d[1],gl:d[2],co:d[3],sg:d[4],nc:d[5],ci:d[6]}; },
 vals(p,r,ex){ return [[tx('v.ph'),tx('ph.'+r.k)],[tx('v.an'),tx('an.'+r.k)],[tx('r.lv'),tx('lv.'+r.lv)],[tx('r.sy'),tx('sy.'+r.sy)],[tx('r.gl'),tx('gl.'+r.gl)],
   [tx('r.co'),tx('co.'+r.co)],[tx('r.sg'),tx(r.sg?'yes':'no')],[tx('r.nc'),tx(r.nc?'yes':'no')],[tx('r.ci'),tx('ci.'+r.ci)]]; },
+simple(p,r,ex){ const out=[], yn=v=>v?'Yes':'No', C=s=>s[0].toUpperCase()+s.slice(1);
+  const LV=['just a loose group of cells','cells form tissues','tissues form organs'], SY=['none','radial (like a pizza: many ways)','bilateral (like you: one left and one right half)'], GL=['none','two','three'], CO=['none','a false one','a true one'], CI=['none','open (blood flows loose in spaces)','closed (blood stays in tubes)'];
+  out.push(({sponge:'A sponge sits on a rock in the sea.',jelly:'A jellyfish lies on the beach.',worm:'An earthworm wriggles in farm soil.',bee:'A honeybee visits the school garden.'}[ex.id]||'')+` The board shows phylum ${p.ph} of 11: <b>${tx('ph.'+r.k)}</b> (a phylum is a big animal group), for example: ${tx('an.'+r.k)}.`);
+  out.push('Scientists sort animals by their <b>body plan</b>: how the body is built. They answer a chain of questions, like a quiz.');
+  out.push(`Body built from? ${C(LV[r.lv])}. <b>Symmetry</b> (cutting into matching halves)? ${C(SY[r.sy])}. <b>Germ layers</b> (first cell layers in the baby animal)? ${C(GL[r.gl])}.`);
+  out.push(`Body cavity (a space around the gut)? ${C(CO[r.co])}. Segments (repeated rings)? ${yn(r.sg)}. <b>Notochord</b> (a stiff rod along the back)? ${yn(r.nc)}. Blood system? ${C(CI[r.ci])}.`);
+  out.push(`That set of answers puts it in <b>${tx('ph.'+r.k)}</b>.`);
+  out.push('Try it: move the phylum slider from 1 to 11 and watch the cross-section gain layers, a body cavity and finally a notochord.');
+  return out; },
 talk(p,r,ex){ const id=EXS.includes(ex&&ex.id)?ex.id:'worm';
   return [tx('t1',{an:tx('an.'+r.k),ph:tx('ph.'+r.k),lv:tx('lv.'+r.lv),sy:tx('sy.'+r.sy),gl:tx('gl.'+r.gl),co:tx('co.'+r.co)}),tx('t2',{sg:tx(r.sg?'yes':'no'),ci:tx('ci.'+r.ci)}),tx('t3.'+id),tx('t4'),tx('gx.'+r.k),tx('dt2')]; },
 draw(c,W,H,p,r,t,ex){

@@ -276,6 +276,32 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]];
   else if(r.md==='fib') v.push([tx('p.t'),fmt(r.t)+' s'],[tx('v.src'),tx('src.'+r.src)],[tx('v.pcr'),fmt(r.pcr,0)+' %'],[tx('v.fib'),tx(r.fast?'fib.fast':'fib.slow')]);
   else v.push([tx('p.ang'),fmt(r.ang)+'°'],[tx('v.state'),tx(r.ang<175?'st.flex':'st.ext')],[tx('v.bic'),fmt(r.bic,1)+' %']);
   return v; },
+simple(p,r,ex){ const out=[], m=r.md, own={micro:'sarc',stretch:'sarc',lift:'xb',sprint:'fib',marathon:'fib',arm:'ant'}[ex.id]===m;
+  if(m==='sarc'){ const L=fmt(r.L);
+    out.push((own&&ex.id==='stretch'?'A muscle is stretched a long way.':'Under an electron microscope, muscle shows stripes.')+` One repeating unit, the <b>sarcomere</b> (from one Z line to the next), is ${L} µm long (µm: a thousandth of a millimetre).`);
+    out.push('Muscles shorten by <b>sliding</b>: thin actin threads slide over thick myosin threads, like the fingers of two hands sliding together. The threads themselves never get shorter.');
+    out.push(`The myosin part (A band) is always 1.6 µm. Light part (I band): ${L} − 1.6 = ${fmt(r.I)} µm. ${r.Hz<=0?'Middle gap (H zone): 0 µm, because the thin threads meet in the middle.':`Middle gap (H zone): ${L} − 2 = ${fmt(r.Hz)} µm.`}`);
+    out.push(`Force: <b>${fmt(r.f*100,0)} %</b> of the most it can pull. `+(r.L>2.25?'It is stretched, so fewer myosin heads reach the actin.':r.L<2?'It is squashed, so the threads crowd each other.':'This is the best overlap.'));
+    out.push('Try it: drag the sarcomere length slider and watch the red dot on the force graph and the bands change.'); }
+  else if(m==='xb'){ out.push(`${own?'Lifting a bag: a':'A'} nerve signal releases calcium (Ca²⁺) inside a muscle fibre: ${fmt(r.ca)} µM (micromolar: a tiny amount).`);
+    out.push('Myosin heads are like oars that grab the actin rope and pull. <b>Calcium</b> uncovers the grab spots; <b>ATP</b> (an energy packet) lets each head let go and swing back for the next pull.');
+    out.push(r.ca===0?'With 0 calcium every spot stays covered: <b>no heads can pull</b>, so the muscle stays relaxed.':`At ${fmt(r.ca)} µM, <b>${fmt(r.occ*100,0)} %</b> of the grab spots are uncovered.`);
+    if(r.ca>0) out.push(`At this length the overlap allows ${fmt(r.f*100,0)} % of heads to reach, so ${fmt(r.occ*100,0)} % × ${fmt(r.f*100,0)} % ≈ <b>${fmt(r.act*100,0)} %</b> of heads are pulling.`);
+    out.push('Without ATP the heads cannot let go, and the muscle locks stiff.');
+    out.push('Try it: drag the Ca²⁺ slider to 0 and watch the green "binding sites uncovered" number drop.'); }
+  else if(m==='fib'){ const S={atp:'ATP already stored in the muscle',pcr:'phosphocreatine (a quick store that refills ATP)',gly:'sugar broken down without oxygen (makes lactate)',aer:'sugar broken down with oxygen'};
+    out.push((own?(ex.id==='marathon'?'A marathon runner is':'A sprinter is'):'A runner is')+` ${fmt(r.t)} s (seconds) into exercise.`);
+    out.push('Muscles run on <b>ATP</b> (energy packets) but store only a few seconds of it. Then they refill it from faster to slower sources: phosphocreatine (seconds), sugar without oxygen (minutes), sugar with oxygen (hours).');
+    out.push(`At ${fmt(r.t)} s the main source is <b>${S[r.src]}</b>. Phosphocreatine left: ${fmt(r.pcr,0)} %.`);
+    out.push(r.fast?'Mostly <b>fast fibres</b> are working: powerful, but they tire quickly.':'Mostly <b>slow fibres</b> are working: they use oxygen and keep going for hours.');
+    out.push('Try it: drag the time slider and watch the red label switch to the next energy source.'); }
+  else { const st=r.ang<175;
+    out.push(r.ang>=180?'The arm hangs straight: the elbow angle is 180°.':`${own?'Lifting a book: the':'The'} elbow is bent to ${fmt(r.ang)}° (180° means the arm is straight).`);
+    out.push('Muscles can only <b>pull</b>, never push. So they work in pairs: the biceps (front of the arm) bends it, the triceps (back) straightens it.');
+    out.push(st?`Here the <b>biceps contracts</b> (the worker, called the agonist) and the triceps relaxes (the antagonist). The biceps is about ${fmt(r.bic,1)} % shorter than with a straight arm.`:'The arm is straight: the <b>triceps contracts</b> and the biceps relaxes.');
+    out.push('Tendons tie each muscle to the bone; the elbow joint is the pivot.');
+    out.push(st?'Try it: drag the elbow angle to 180° and watch the biceps and triceps labels swap agonist and antagonist.':'Try it: drag the elbow angle down to 30° and watch the biceps and triceps labels swap agonist and antagonist.'); }
+  return out; },
 talk(p,r,ex){ const o={L:fmt(r.L),A:'1.6',I:fmt(r.I),H:fmt(r.Hz),f:fmt(r.f*100,0),ca:fmt(r.ca),occ:fmt(r.occ*100,0),act:fmt(r.act*100,0),t:fmt(r.t),src:tx('src.'+r.src),pcr:fmt(r.pcr,0),fib:tx(r.fast?'fib.fast':'fib.slow'),ang:fmt(r.ang),st:tx(r.ang<175?'st.flex':'st.ext'),b:fmt(r.bic,1)};
   const m=r.md; return [tx(m+'1',o),tx(m+'2'),tx('ask.'+m),tx('x.'+ex.id),tx('rig')]; },
 draw(c,W,H,p,r,t,ex){

@@ -25,6 +25,19 @@ calc(p){ const n=p.t/p.h, C=p.C0*Math.pow(0.5,n), t10=p.C0>10?p.h*Math.log2(p.C0
 vals(p,r,ex){ const m=tx('u.min'), hr=v=>v>=120?' ('+fmt(v/60,1)+' '+tx('u.h')+')':'';
   return [[tx('v.hor'),tx('h.'+ex.id)],[tx('p.C0'),fmt(p.C0)+' %'],[tx('v.h'),fmt(p.h)+' '+m+hr(p.h)],[tx('v.t'),fmt(p.t)+' '+m+hr(p.t)],
     [tx('v.n'),fmt(r.n,2)],[tx('v.C'),fmt(r.C,2)+' %'],[tx('v.t10'),fmt(r.t10,0)+' '+m]]; },
+simple(p,r,ex){ const out=[], hr=v=>v>=120?` (${fmt(v/60,1)} h)`:'', h=fmt(p.h), t=fmt(p.t), c0=fmt(p.C0), n=fmt(r.n,2), C=fmt(r.C,2);
+  out.push({exam:`Just before an exam, the <b>adrenal glands</b> (on top of the kidneys) pour out adrenaline: the heart beats faster. Its level peaks at ${c0} %.`,
+    teen:`In a teenager, the <b>pituitary gland</b> (under the brain) sends out growth hormone, which tells bones and muscles to grow. Its level peaks at ${c0} %.`,
+    thyroid:`The <b>thyroid gland</b> in the neck uses iodine (from iodised salt) to make thyroid hormone, which sets how fast every cell works. Its level peaks at ${c0} %.`,
+    sleep:`At bedtime the <b>pineal gland</b> in the brain releases melatonin, the sleep hormone. Its level peaks at ${c0} %.`}[ex.id]);
+  out.push('A <b>hormone</b> is a chemical messenger: a gland releases it into the blood, which carries it to its target. The body then breaks it down; the <b>half-life</b> is the time for the level to halve.');
+  if(p.t===0) out.push(`No time has passed yet (0 min), so the level is still the peak: <b>${c0} %</b>.`);
+  else { out.push(`Half-life = ${h} min${hr(p.h)}. Time since release = ${t} min${hr(p.t)}. ${t} ÷ ${h} = <b>${n}</b> half-li${n==='1'?'fe':'ves'}.`);
+    const k=Math.round(r.n), chain=Math.abs(r.n-k)<1e-9&&k>=1&&k<=4?[...Array(k+1)].map((_,i)=>fmt(p.C0/Math.pow(2,i),2)).join(' → ')+' %':null;
+    out.push(chain?`Each half-life cuts the level in half: ${chain}. Level now: <b>${C} %</b>.`:`Halving ${n} times: ${c0} % × ½ × ½ … ≈ <b>${C} %</b> left now.${r.C<1?' Almost all of it is gone.':''}`); }
+  out.push(`It falls below 10 % after about ${fmt(r.t10,0)} min${hr(r.t10)}. Doctors check real hormone levels with blood tests.`);
+  out.push('Try it: drag the "time since release" slider: the red "level now" falls, halving at each gold dash.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{hor:tx('h.'+ex.id),gl:tx('g.'+ex.id),tg:tx('tg.'+ex.id)}),tx('t2',{t:fmt(p.t),n:fmt(r.n,2),c0:fmt(p.C0),c:fmt(r.C,2)}),tx('t3.'+ex.id),tx('t4',{h:fmt(p.h),d:fmt(r.t10,0)}),tx('dt1'),tx('dt2'),tx('dt3'),tx('dt4'),tx('dt5'),tx('dt6')]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, tt=fin?0:t, night=id==='sleep';

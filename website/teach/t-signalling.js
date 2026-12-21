@@ -26,6 +26,15 @@ examples:[
 ],
 calc,
 vals(p,r,ex){ return [[tx('p.m'),tx('mode.'+r.mode)],[tx('p.f'),tx('f.'+r.fault)],[tx('p.L'),fmt(r.L)+' nM'],[tx('v.bound'),r.bound+' / '+NR],[tx('v.gain'),'× '+big(r.gain)],[tx('v.out'),big(r.out)]]; },
+simple(p,r,ex){ const out=[], L=fmt(r.L), how={contact:'by direct touch between cells',local:'a short way to nearby cells',long:'through the blood (as a hormone)'}[r.mode];
+  out.push(({adrenaline:'Before a race, adrenaline reaches liver cells.',insulin:'After a meal, insulin from the pancreas reaches muscle cells.',synapse:'At a synapse (the tiny gap between two nerve cells), a messenger is released.',tcell:'A T cell (an immune cell) touches another cell to check it.',cancer:'Inside a cancer cell, a growth signal path is faulty.'}[ex.id]||'')+(r.L===0?` Here signals travel ${how}, but right now there is none (0 nM).`:` Here the signal travels ${how}, at ${L} nM (nanomolar: a tiny amount).`));
+  out.push('Cells talk with <b>signals</b>. A signal fits a <b>receptor</b> (a lock on the cell) like a key. Relay proteins inside pass the message on and make it bigger at every step, then the cell responds.');
+  out.push(r.fault==='blocked'?'The receptor is <b>blocked</b>: no receptors switch on (0 of 1000), however much signal arrives.':r.fault==='stuck'?'The receptor is <b>stuck on</b>: all 1000 receptors act switched on, even with no signal.':r.bound===0?`With ${L} nM, almost no signal is there: <b>0</b> of the 1000 receptors switch on.`:`At ${L} nM, about ${fmt(r.fr*100,0)} % of the 1000 receptors catch a signal: <b>${fmt(r.bound)}</b> switch on.`);
+  const chain=r.s===1?`${r.a}`:Array(r.s).fill(r.a).join(' × ')+' = '+big(r.gain);
+  out.push(r.bound===0?'With nothing switched on, the relay has nothing to pass on: <b>no response</b>.':`${r.s>1?`Each of the ${r.s} relay steps multiplies by ${r.a}: ${chain}.`:`The single relay step multiplies by ${r.a}.`} So ${fmt(r.bound)} × ${big(r.gain)} ${r.out>=1e6&&Math.abs(r.out/1e5-Math.round(r.out/1e5))>1e-9?'≈':'='} <b>${big(r.out)}</b> molecules are made.`);
+  out.push(r.fault==='stuck'?'A receptor stuck on keeps saying "divide": faults like this are found in many cancers. Doctors study and treat these.':r.fault==='blocked'?'Many medicines work by blocking receptors like this; doctors decide when to use them.':ex.id==='insulin'?'This is general biology; for health questions, see a doctor.':'Then the signal is switched off, so the cell can listen again.');
+  out.push(r.fault==='ok'?'Try it: set the receptor to ✗ (blocked) and watch the "response" number at the bottom drop to 0.':'Try it: set the receptor to ✓ and drag the signal slider to watch the "response" number follow it.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{L:fmt(r.L),b:r.bound,pc:fmt(r.fr*100,0)}),tx('t2',{s:r.s,a:r.a,g:big(r.gain),o:big(r.out)}),tx('ty.'+r.mode),tx('fa.'+r.fault),tx('t5'),tx('x.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); const loop=t>=999?0.99:(t%4)/4;

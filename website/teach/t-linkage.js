@@ -23,6 +23,14 @@ examples:[
 calc(p){ fix(p); const c=counts(p.n,p.d); return Object.assign({d:p.d,n:p.n,rf:p.d,obs:p.n?c.rec/p.n*100:0},c); },
 vals(p,r,ex){ return [[tx('p.d'),fmt(r.d)+' cM'],[tx('p.n'),fmt(r.n)],[tx('v.rf'),fmt(r.d)+' %'],
   [exT(this,ex,'p1'),fmt(r.p1)],[exT(this,ex,'p2'),fmt(r.p2)],[exT(this,ex,'r1'),fmt(r.r1)],[exT(this,ex,'r2'),fmt(r.r2)],[tx('v.free'),fmt(r.n/4)+' '+tx('v.each')]]; },
+simple(p,r,ex){ fix(p); const out=[], d=fmt(r.d), n=fmt(r.n), T=k=>exT(this,ex,k);
+  out.push(({fly:`A lab crosses fruit flies and counts ${n} young flies.`,maize:`A maize test cross gives ${n} kernels to count.`,pea:`A sweet pea test cross gives ${n} plants to count.`,map:`A lab maps two genes using ${n} offspring.`}[ex.id]||'')+` The two genes (${T('g')}) sit on the same chromosome, ${d} cM (map units) apart.`);
+  out.push('Genes on the same chromosome are <b>linked</b>: they usually travel together. But paired chromosomes can swap pieces (<b>crossing over</b>). The farther apart two genes are, the more often a swap falls between them.');
+  out.push(r.d===0?'At 0 cM the genes never get separated: <b>0</b> recombinants, so all offspring look like the parents.':`${d} cM means ${d} % of offspring are <b>recombinants</b> (new mixes): ${n} × ${d} % ${Math.abs(r.n*r.d/100-r.rec)<1e-9?'=':'≈'} <b>${fmt(r.rec)}</b>. The other ${fmt(r.par)} are <b>parental</b> types.`);
+  out.push(`Parental: ${fmt(r.p1)} (${T('p1')}) and ${fmt(r.p2)} (${T('p2')}). Recombinant: ${fmt(r.r1)} (${T('r1')}) and ${fmt(r.r2)} (${T('r2')}).`);
+  out.push(r.d>=50?`At 50 cM the genes act as if not linked at all: about ${fmt(r.n/4)} of each kind (25 %).`:`If the genes were not linked, each kind would be about ${fmt(r.n/4)} (25 %).`);
+  out.push('Try it: drag the map distance slider and watch the gold recombinant bars grow and the green parental bars shrink.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{d:fmt(r.d),n:fmt(r.n),rec:fmt(r.rec),par:fmt(r.par)}),r.d<1?tx('t2.tight'):r.d>=45?tx('t2.far'):tx('t2',{d:fmt(r.d)}),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){ fix(p);
   const id=ex.id, fin=t>=999, tt=fin?0:t;

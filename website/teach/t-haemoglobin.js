@@ -210,6 +210,18 @@ examples:[
 ],
 calc,
 vals(p,r,ex){ return [[tx('p.cv'),tx('cv.'+r.k)],[tx('v.sL'),fmt(r.sL*100,1)+' %'],[tx('v.sT'),fmt(r.sT*100,1)+' %'],[tx('v.un'),fmt(r.un*100,1)+' %'],[tx('v.o2'),fmt(r.o2U,2)+' mL'],[tx('v.P50'),fmt(r.P,2)+' kPa'],[tx('v.shift'),(r.shift>=0?'+':'')+fmt(r.shift,2)+' kPa']]; },
+simple(p,r,ex){ const out=[], cv=tx('cv.'+r.k), pL=fmt(r.pL), pT=fmt(r.pT), sL=fmt(r.sL*100,1), sT=fmt(r.sT*100,1), un=fmt(r.un*100,1);
+  out.push(({rest:'A body is resting.',exercise:'A runner’s leg muscle is working hard.',fetus:'At the placenta, a baby’s blood takes oxygen from the mother’s blood.',altitude:'A llama lives high in the mountains, where the air is thin.',seal:'A seal is diving deep under water.'}[ex.id]||'')+` The oxygen carrier is <b>${cv}</b>. Oxygen level (pO₂, in kPa) is ${pL} kPa where blood loads and ${pT} kPa in the tissue.`);
+  out.push('<b>Haemoglobin</b> in red blood cells is a truck with 4 oxygen seats: it fills up where oxygen is plentiful and unloads where it is scarce. <b>% saturation</b> = how full it is.');
+  const a=+(r.sL*100).toFixed(1), b=+(r.sT*100).toFixed(1), eq=Math.abs(a-b-(+(r.un*100).toFixed(1)))<0.05?'=':'≈';
+  out.push(r.un<=0?`It is ${sL} % full where it loads and ${sT} % full in the tissue, so it gives away <b>no oxygen</b> here.`:`Full where it loads: ${sL} %; in the tissue: ${sT} %. Given away: ${sL} − ${sT} ${eq} <b>${un} %</b> (${fmt(r.o2U,2)} mL per 100 mL of blood).`);
+  out.push(r.k==='myo'?`Myoglobin, a one-seat cousin in muscle, ignores CO₂ and holds oxygen until the level is very low (half full at just ${fmt(r.P,2)} kPa): a store for hard times.`
+    :Math.abs(r.shift)<=0.05?`CO₂ (carbon dioxide) is normal here (${fmt(r.pc)} kPa), so the curve does not move: half full at ${fmt(r.P,2)} kPa.`
+    :r.shift>0?`Working cells make CO₂ (${fmt(r.pc)} kPa; normal 5.3). It makes blood more acidic, so haemoglobin lets go more easily: half full at <b>${fmt(r.P,2)} kPa</b> instead of ${fmt(P50[r.k],2)}.`
+    :`CO₂ is below normal (${fmt(r.pc)} kPa), so haemoglobin holds oxygen a bit tighter: half full at ${fmt(r.P,2)} kPa.`);
+  out.push('Worried about your breathing or blood? See a doctor.');
+  out.push(r.k==='myo'?'Try it: drag the "pO₂ in the tissue" slider down toward 0.5 and watch the gold tissue dot slide down the curve as myoglobin finally lets go.':'Try it: raise the "pCO₂ in the tissue" slider: the curve slides right and the red ↓ number grows.');
+  return out; },
 talk(p,r,ex){ const o={cv:tx('cv.'+r.k),sL:fmt(r.sL*100,1),sT:fmt(r.sT*100,1),un:fmt(r.un*100,1),o2:fmt(r.o2U,2),pL:fmt(r.pL),pT:fmt(r.pT),pc:fmt(r.pc),sh:(r.shift>=0?'+':'')+fmt(r.shift,2)};
   return [tx('t1',o),tx(Math.abs(r.shift)>0.05?'t2b':'t2',o),tx('ask'),tx('x.'+ex.id),tx('safe')]; },
 draw(c,W,H,p,r,t,ex){

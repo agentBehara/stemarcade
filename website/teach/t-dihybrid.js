@@ -49,6 +49,14 @@ examples:[
 ],
 calc(p){ fix(p); return cross(p.p1,p.p2); },
 vals(p,r,ex){ fix(p); const M=this; return [[tx('p.p1'),p.p1],[tx('p.p2'),p.p2],[tx('v.r'),r.n.join(' : ')],...[0,1,2,3].map(k=>[cname(M,ex,k),r.n[k]+'/16'])]; },
+simple(p,r,ex){ fix(p); const M=this, out=[], N=k=>exT(M,ex,k), U=a=>uniq(a).join(', ');
+  const C=k=>N(k<2?'A':'a')+' + '+N(k%2?'b':'B'), key=`A = ${N('A')} (a = ${N('a')}), B = ${N('B')} (b = ${N('b')}).`;
+  out.push({pea:`Mendel crosses two pea plants: ${p.p1} × ${p.p2}. ${key}`,guinea:`A breeder crosses two guinea pigs: ${p.p1} × ${p.p2}. ${key}`,tomato:`A farmer crosses two tomato plants: ${p.p1} × ${p.p2}. ${key}`,maize:`A maize (corn) breeder crosses two plants: ${p.p1} × ${p.p2}. ${key}`}[ex.id]||`Cross ${p.p1} × ${p.p2}. ${key}`);
+  out.push('Each <b>gene</b> (an instruction for one trait) has 2 copies, one from each parent; a capital letter wins over a small one. The two genes are passed on <b>independently</b>, like two coin tosses.');
+  out.push(`Each sex cell gets one letter of each gene. Parent 1's carry ${U(r.G1)}; parent 2's carry ${U(r.G2)}. Mixing them gives 16 equally likely boxes.`);
+  out.push(`Out of 16: <b>${r.n[0]}</b> ${C(0)}; ${r.n[1]} ${C(1)}; ${r.n[2]} ${C(2)}; ${r.n[3]} ${C(3)}.`+(r.n.join()==='9,3,3,1'?' This is the famous <b>9 : 3 : 3 : 1</b>.':''));
+  out.push('Try it: change parent 2 (for example to aa bb) and watch the 16 coloured boxes and the gold ratio at the bottom change.');
+  return out; },
 talk(p,r,ex){ fix(p); const M=this, c0=cname(M,ex,0);
   const k3=p.p1==='Aa Bb'&&p.p2==='Aa Bb'?'t3.9331':(p.p1==='Aa Bb'&&p.p2==='aa bb')||(p.p2==='Aa Bb'&&p.p1==='aa bb')?'t3.test':'t3.ind';
   return [tx('t1',{g1:p.p1,m1:uniq(r.G1).join(', '),g2:p.p2,m2:uniq(r.G2).join(', ')}),

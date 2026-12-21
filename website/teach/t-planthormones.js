@@ -28,6 +28,16 @@ calc(p){ fix(p); const C=p.C, d=p.d, E={}; Object.keys(C50).forEach(h=>{ E[h]=C/
     germ0=95*clamp((d-2)/4,0,1), germ=germ0*(1-E.aba);
   return {C,d,E,dr,rp,mass,nr,roots,germ0,germ}; },
 vals(p,r,ex){ const h=hOf(ex); return [[tx('v.h'),tx('h.'+h)],[tx('p.C'),fmt(r.C)+' mg/L'],[tx('p.d'),fmt(r.d)],[tx('v.c50'),fmt(C50[h])+' mg/L'],[tx('v.E'),fmt(r.E[h]*100,0)+' %'],[tx('v.o.'+h),out(h,r)]]; },
+simple(p,r,ex){ fix(p); const out=[], h=hOf(ex), C=fmt(r.C), d=fmt(r.d), E=fmt(r.E[h]*100,0), c50=fmt(C50[h]), unit='mg/L (milligrams in each litre: how strong)', days=r.d===1?'1 day':d+' days';
+  out.push({banana:`At the market, green bananas sit in a ripening room with ethylene gas at ${C} ${unit}. It is ${days} later.`,grapes:`In a vineyard, grape bunches are sprayed with gibberellin at ${C} ${unit}. It is ${days} later.`,cutting:`At home, the cut end of a plant cutting is dipped in rooting powder (auxin) at ${C} ${unit}. It is ${days} later.`,seeds:`In a seed store, seeds are treated with abscisic acid (ABA) at ${C} ${unit}. It is ${days} later.`}[ex.id]);
+  out.push('<b>Plant hormones</b> are tiny amounts of chemical messengers that control growth. More hormone gives a bigger effect, but it levels off: after a point, adding more barely helps.');
+  out.push(r.C===0?'With 0 mg/L there is no hormone at all, so the effect is <b>0 %</b>: the plant behaves like an untreated one.':`Effect = ${C} ÷ (${C} + ${c50}) ≈ <b>${E} %</b> of the biggest possible effect. (${c50} mg/L is the strength that gives half the effect.)`);
+  out.push({eth:`Ethylene ripens fruit. With it the bananas are fully ripe in ${fmt(r.dr,1)} days (8 without), so by day ${d} they are <b>${fmt(r.rp,0)} % ripe</b>.`,
+    ga:`Gibberellin makes berries grow bigger: each berry is now about <b>${fmt(r.mass,1)} g</b> (untreated berries stay about 2 g).`,
+    aux:r.roots===0?`Auxin helps roots grow, but roots take about 5 days to start, so there are <b>0 roots</b> yet (up to ${fmt(r.nr,0)} later).`:`Auxin helps roots grow: the cutting has <b>${fmt(r.roots)} root${r.roots===1?'':'s'}</b> now${r.roots<Math.round(r.nr)?' (up to '+fmt(r.nr,0)+' later)':', the most it will grow'}.`,
+    aba:r.germ0===0?`ABA keeps seeds asleep (dormant). On day ${d} it is too early: even untreated seeds have not sprouted yet (<b>0 %</b>).`:`ABA keeps seeds asleep (dormant): <b>${fmt(r.germ,0)} %</b> have sprouted, against ${fmt(r.germ0,0)} % of untreated seeds.`}[h]);
+  out.push('Try it: drag the concentration slider from 0 to the top and watch the effect grow fast at first, then hardly at all.');
+  return out; },
 talk(p,r,ex){ const h=hOf(ex); return [tx('t1',{h:tx('h.'+h),C:fmt(r.C),e:fmt(r.E[h]*100,0),c:fmt(C50[h]),o:out(h,r)}),tx('t2.'+h),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){ fix(p);
   const id=ex.id, h=hOf(ex), fin=t>=999, tt=fin?0:t, grow=fin?1:clamp((t%8)/5,0,1);

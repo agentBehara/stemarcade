@@ -30,6 +30,18 @@ calc(p){ fix(p); const r=p.r/100, W=logi(r,p.t), g=r*W*(1-W/K), v=p.r/20, L=0.5+
 vals(p,r){ const fl=b=>tx(b?'yes.f':'no.f');
   return [[tx('v.day'),fmt(p.t)],[tx('v.W'),fmt(r.W,1)+' %'],[tx('v.ph'),tx('ph.'+r.ph)],[tx('v.g'),fmt(r.g,2)+' %'],[tx('v.L'),fmt(r.L,1)+' cm'],
     [tx('v.dn'),fmt(p.h)+' h / '+fmt(r.n)+' h'],[tx('pl.sdp'),fl(r.sdp)],[tx('pl.ldp'),fl(r.ldp)],[tx('pl.dn'),fl(true)],[tx('v.vern'),fmt(p.w)+' / '+NEED+' · '+fl(r.vern)]]; },
+simple(p,r,ex){ fix(p); const out=[], t=fmt(p.t), h=fmt(p.h), ph={lag:'lag (slow start)',log:'log (fast growth)',stat:'stationary (levelling off)'}[r.ph];
+  out.push({maize:`A maize seedling grows on a farm. It is day ${t}; its growth rate is ${fmt(p.r)} % a day.`,root:`In the school lab, a root grows on graph paper. It is day ${t}; its growth rate is ${fmt(p.r)} % a day.`,chrys:`In a nursery, chrysanthemums get ${h} h (hours) of light a day. It is day ${t}.`,wheat:`Winter wheat spent ${fmt(p.w)} weeks in the snow. It is day ${t} of its growth.`,buttercup:`A buttercup grows half in a pond, half in air. It is day ${t}.`,callus:`In a lab dish, a piece of plant grows into a soft lump of cells (a callus). It is day ${t}.`}[ex.id]);
+  out.push('Living things grow along an <b>S-shaped curve</b>: a slow start (lag), a fast middle (log: every new part helps make more), then it levels off (stationary) near full size.');
+  out.push(`On day ${t} it has reached <b>${fmt(r.W,1)} %</b> of its full size: the ${ph} phase. Today it adds ${fmt(r.g,2)} % of full size.`);
+  out.push({root:`Only the root tip makes new length, so the root grows the same amount each day (arithmetic growth). Start 0.5 cm + ${fmt(r.v,2)} cm a day × ${t} days = <b>${fmt(r.L,1)} cm</b>.`,
+    chrys:`Chrysanthemums are <b>short-day plants</b>: they flower only when light is under 12 h. With ${h} h light and ${fmt(r.n)} h dark, it ${r.sdp?'<b>flowers</b>':'<b>does not flower</b> yet'}.`,
+    wheat:`Winter wheat needs <b>6 weeks of cold</b> (vernalisation) before it can flower. ${fmt(p.w)} of 6 weeks: it ${r.vern?'<b>can flower</b>':'<b>cannot flower</b> yet'}.`,
+    buttercup:'Its leaves under water grow thin and finely cut; leaves in air grow broad. One plant, two leaf shapes.',
+    callus:'The cells first lose their special jobs (dedifferentiation), then specialise again into shoots and roots (redifferentiation).',
+    maize:`Maize does not wait for a set day length (day-neutral), so ${h} h of light still lets it flower when it is big enough.`}[ex.id]);
+  out.push(ex.id==='chrys'?'Try it: drag the day-length slider across 12 h and watch the plants switch between "flowers" and "stays vegetative".':ex.id==='wheat'?(r.vern?'Try it: drag the cold-weeks slider below 6 and watch winter wheat switch to "stays vegetative".':'Try it: drag the cold-weeks slider to 6 or more and watch winter wheat switch to "flowers".'):'Try it: drag the day slider and watch the dot climb the S-curve through the lag, log and stationary phases.');
+  return out; },
 talk(p,r,ex){ const fl=b=>tx(b?'yes.f':'no.f');
   return [tx('t1',{t:fmt(p.t),W:fmt(r.W,1),ph:tx('ph.'+r.ph),g:fmt(r.g,2)}),tx('t2.'+r.ph),tx('t3.'+ex.id),tx('t4',{v:fmt(r.v,2),t:fmt(p.t),L:fmt(r.L,1)}),
     tx('t5'),tx('t6'),tx('t7'),tx('t8',{h:fmt(p.h),n:fmt(r.n),s:fl(r.sdp),l:fl(r.ldp),w:fmt(p.w),v:fl(r.vern)})]; },

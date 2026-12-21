@@ -37,6 +37,14 @@ calc(p){ fix(p); const N=p.K+p.C+p.A+p.G, mer=[3,4,5].find(m=>p.C>0&&p.C%m===0&&
   return {N,mer:mer||0,mono:mer===3,id:'potato',f:formula(p,'potato')}; },
 vals(p,r,ex){ fx(p,r,ex); return [[tx('v.f'),r.f],[tx('p.K'),String(p.K)],[tx('p.C'),String(p.C)],[tx('p.A'),p.A>20?p.A+' (∞)':String(p.A)],[tx('p.G'),String(p.G)],
   [tx('v.N'),String(r.N)],[tx('p.sym'),p.sym+' '+tx(p.sym==='%'?'zyg':'act')],[tx('v.org'),tx('org.'+r.id)],[tx('v.mer'),r.mer?r.mer+' · '+tx(r.mono?'mono':'dico'):'—']]; },
+simple(p,r,ex){ fix(p); fx(p,r,ex); const out=[], A=p.A>20?`${p.A} (many, written ∞)`:String(p.A);
+  out.push({carrot:'In the kitchen, a carrot is a swollen root that stores food. Its plant also has flowers.',potato:'On the farm, a potato is a swollen underground stem. Its plant flowers too.',pea:'In the garden, pea plants climb with thin tendrils and carry flowers.',hibiscus:'In the school lab, we pull apart a hibiscus flower.',mustard:'A mustard field is full of yellow flowers on long stalks.',jasmine:'Jasmine flowers are picked for a garland.',tomato:'At the market, tomato plants (potato family) show their flowers.'}[ex.id]+' We count the parts of one flower.');
+  out.push('A flower has 4 rings of parts: <b>sepals</b> (K, green outer leaves), <b>petals</b> (C, coloured), <b>stamens</b> (A, make pollen) and <b>carpels</b> (G, hold the future seeds).');
+  out.push(`Here: ${p.K} sepals${p.K?'':' (none)'}, ${p.C} petals${p.C?'':' (none)'}, ${A} stamens, ${p.G} carpel${p.G>1?'s':''}. Total: ${p.K} + ${p.C} + ${p.A} + ${p.G} = <b>${r.N} parts</b>.`);
+  out.push(`The <b>floral formula</b> sums it up: ${r.f}. ${p.sym==='%'?'% = equal halves only one way (like a face)':'⊕ = equal halves many ways (like a star)'}; ⚥ = both pollen and seed parts; brackets = parts joined.`);
+  if(r.mer) out.push(`Its parts come in groups of ${r.mer}, which is typical of ${r.mono?'monocots (plants with one seed leaf)':'dicots (plants with two seed leaves)'}.`);
+  out.push('Try it: push the stamens slider above 20 and watch the formula at the top switch to A∞.');
+  return out; },
 talk(p,r,ex){ fx(p,r,ex); return [tx('t1',{f:r.f,K:p.K,C:p.C,A:p.A>20?'∞':p.A,G:p.G,N:r.N}),
     tx(p.sym==='%'?'t2.zyg':'t2.act')+' '+(r.mer?tx(r.mono?'t2.mono':'t2.dico',{m:r.mer}):''),tx('t3.'+ex.id),tx('t4'),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){ fix(p); fx(p,r,ex);

@@ -36,6 +36,14 @@ examples:[
 calc(p){ fix(p); const k=key(p), T=TAX[k], i=p.rank-1; return {k,i,grp:T.g[i],n:T.n[i],bin:T.g[6],kg:T.g[0],nk:T.n[0],pct:T.n[i]/T.n[0]*100,d:7-p.rank}; },
 vals(p,r){ return [[tx('v.org'),p.org+' '+tx('o.'+r.k)],[tx('v.bin'),L(r.bin)],[tx('p.rank'),r.i+1+' · '+tx('r.'+r.i)],[tx('v.grp'),L(r.grp)],
   [tx('v.n'),'≈ '+fmt(r.n)],[tx('v.pct'),fmt(r.pct)+' %'],[tx('v.d'),String(r.d)]]; },
+simple(p,r,ex){ fix(p); const out=[], T=TAX[r.k], org=tx('o.'+r.k), rk=tx('r.'+r.i).toLowerCase();
+  out.push(({mango:'In a mango orchard, we want the proper name of what grows there.',human:'In biology class, we find where humans belong among living things.',herbarium:'A school herbarium keeps dried plants on sheets, each with its name.',hierarchy:'A housefly lands in the kitchen. Where does it fit among living things?'}[ex.id]||'')+` The board shows the <b>${org}</b>.`);
+  out.push('<b>Classification</b> sorts living things into groups inside groups, like an address: country → state → city → street → house. Biology uses 7 levels (ranks): kingdom, phylum, class, order, family, genus, species.');
+  out.push(r.i===6?`At rank 7 (species) the group is just one kind of living thing: <b>${L(r.grp)}</b>.`:`At rank ${r.i+1} (${rk}) the ${org} is in <b>${L(r.grp)}</b>, a group of about ${fmt(r.n)} known species.`);
+  out.push(r.i===0?`This is the whole kingdom: the biggest group, with about ${fmt(r.nk)} species. There are ${r.d} steps down to the species.`:`That is ${r.pct<0.1?'only about 1 in '+fmt(Math.round(r.nk/r.n)):fmt(r.pct)+' %'} of its kingdom ${L(r.kg)} (about ${fmt(r.nk)} species). ${r.d?`${r.d} more step${r.d>1?'s':''} down to species: each step has fewer members, more alike.`:'You cannot go lower than species.'}`);
+  out.push(`Its scientific name has 2 parts: genus <i>${L(T.g[5])}</i> (capital letter) + species <i>${L(r.bin.split(' ')[1])}</i> (small letter).`);
+  out.push('Try it: move the rank slider from 1 to 7 and watch the "known species in this group" number shrink.');
+  return out; },
 talk(p,r,ex){ const org=tx('o.'+r.k);
   return [tx('t1',{org,bin:L(r.bin),rk:tx('r.'+r.i),grp:L(r.grp),n:fmt(r.n)}),
     r.i?tx('t2',{kg:L(r.kg),nk:fmt(r.nk),grp:L(r.grp),n:fmt(r.n),pct:fmt(r.pct),d:r.d}):tx('t2.k',{kg:L(r.kg),nk:fmt(r.nk)}),

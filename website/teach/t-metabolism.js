@@ -292,6 +292,29 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]];
   else if(r.md==='conf') v.push([tx('p.Te'),fmt(r.Te)+' °C'],[tx('v.Tc'),fmt(r.Tc)+' °C'],[tx('v.Tr'),'37 °C'],[tx('v.MRc'),'× '+fmt(r.MRc,2)],[tx('v.MRr'),'× '+fmt(r.MRr,2)]);
   else { v.push([tx('p.sv'),tx('sv.'+r.sk)],[tx('p.Te'),fmt(r.Te)+' °C']); if(r.sk==='hib') v.push([tx('v.Tb'),fmt(r.Tb)+' °C'],[tx('v.MR'),fmt(r.MRh)+' %']); else if(r.sk==='ext') v.push([tx('v.gr'),fmt(r.gr*100,0)+' %'],[tx('v.gm'),fmt(r.gm*100,0)+' %']); }
   return v; },
+simple(p,r,ex){ const out=[], m=r.md, T=fmt(r.Te);
+  if(m==='resp'){ out.push(`${fmt(r.ms)} g of germinating peas sit in a sealed tube (a respirometer) for ${fmt(r.tm)} min. As they breathe, a drop of coloured liquid in a thin tube moves ${fmt(r.d)} mm.`);
+    out.push('<b>Metabolic rate</b> = how fast a living thing uses energy. Breathing cells use up oxygen, and soda lime soaks up the CO₂ they give out, so the gas inside shrinks and pulls the liquid along.');
+    if(r.d===0) out.push('The liquid did not move (0 mm), so <b>no oxygen</b> was used, just like the control tube with nothing alive in it.');
+    else { out.push(`The tube is a thin cylinder 0.5 mm in radius. Oxygen used = 3.14 × 0.5 × 0.5 × ${fmt(r.d)} ≈ <b>${fmt(r.V,3)} mm³</b> (cubic millimetres).`);
+      out.push(`Per gram, per hour: ${fmt(r.V,3)} ÷ ${fmt(r.ms)} g ÷ ${fmt(r.tm)} min × 60 ≈ <b>${fmt(r.rate,3)} mm³</b> of oxygen per g per hour.`); }
+    out.push('Try it: drag the "liquid movement d" slider and watch the green rate number change.'); }
+  else if(m==='heart'){ const n=r.ai+2, nm={fish:'fish',amph:'frog (amphibian)',bird:'bird or mammal'}[r.ak];
+    out.push(`Every animal's heart pumps blood that carries oxygen to the body. The board shows a <b>${nm}</b> heart with ${n} chambers (rooms).`);
+    out.push('Animals that burn energy fast, like warm birds and mammals, need oxygen-rich blood kept apart from used blood. Each extra chamber helps keep them apart.');
+    out.push({fish:'A fish has <b>one loop</b>: heart → gills (to pick up oxygen) → body → back to the heart. Blood passes the heart once per trip.',amph:'A frog has <b>two loops</b> (lungs and body), but they share one pumping room, so some fresh and used blood <b>mix</b>.',bird:'A bird or mammal has <b>two separate loops</b>: one to the lungs, one to the body. Fresh and used blood never mix, so the body gets the richest blood.'}[r.ak]);
+    out.push('Try it: switch the animal and watch the number of chambers and the blood loops change.'); }
+  else if(m==='conf'){ out.push(`A lizard and a mouse sit outside at ${T} °C (degrees Celsius).`);
+    out.push('A <b>conformer</b> (the lizard) lets its body temperature follow the outside. A <b>regulator</b> (the mouse) keeps its body at 37 °C, but pays for it with extra energy.');
+    out.push(`The lizard's body is ${fmt(r.Tc)} °C. Its body works at × ${fmt(r.MRc,2)} its speed at 20 °C: every 10 °C colder roughly halves it, every 10 °C warmer doubles it.`);
+    out.push(`The mouse stays at 37 °C. Its energy use is × ${fmt(r.MRr,2)} normal`+(r.MRr>1.001?(r.Te<25?': it burns extra fuel to keep warm.':': it works extra to cool down.'):': it is comfortable here.'));
+    out.push('Try it: drag the outside temperature and watch the lizard’s line follow it while the mouse’s line stays flat at 37 °C.'); }
+  else { const k=r.sk;
+    out.push({dorm:`Outside it is ${T} °C. Snails, hedgehogs and some insects go <b>dormant</b>: a deep rest.`,hib:`Outside it is ${T} °C. A dormouse curls up to <b>hibernate</b> for the winter.`,mig:'Winter is coming. The Arctic tern <b>migrates</b>, flying about 70 000 km a year between the Arctic and the Antarctic.',ext:`In a hot spring at ${T} °C live <b>extremophiles</b>: microbes built for extreme places.`}[k]);
+    out.push('When conditions get harsh (cold, drought, heat), living things survive by <b>slowing down</b>, <b>moving away</b>, or being <b>built for the extreme</b>.');
+    out.push({dorm:'Dormancy lowers heart rate, breathing and body temperature, so very little food is used until good times return.',hib:`Its body cools to about ${fmt(r.Tb)} °C and burns only about <b>${fmt(r.MRh)} %</b> of its normal energy, so its stored fat lasts the whole winter.`,mig:'Moving away avoids the bad season completely. Scientists follow migrants with leg rings and satellite tags.',ext:`A heat-loving microbe grows at <b>${fmt(r.gr*100,0)} %</b> of its best speed here; a microbe used to body heat manages ${fmt(r.gm*100,0)} %. Heat-lovers have proteins that stay in shape when hot.`}[k]);
+    out.push(k==='ext'?'Try it: drag the outside temperature to about 72 °C and watch the heat-lover reach its best growth.':'Try it: switch the strategy and compare how each one deals with the same harsh weather.'); }
+  return out; },
 talk(p,r,ex){ const o={d:fmt(r.d),V:fmt(r.V,3),tm:fmt(r.tm),m:fmt(r.ms),rate:fmt(r.rate,3),an:tx('an.'+r.ak),ch:r.ai+2,circ:tx('circ.'+r.ak),Te:fmt(r.Te),Tc:fmt(r.Tc),mc:fmt(r.MRc,2),mr:fmt(r.MRr,2),Tb:fmt(r.Tb),mh:fmt(r.MRh),gr:fmt(r.gr*100,0),gm:fmt(r.gm*100,0)};
   const m=r.md, first=m==='surv'?tx('surv.'+r.sk,o):tx(m+'1',o), second=m==='surv'?tx('surv2'):tx(m+'2',o);
   return [first,second,tx('ask.'+m),tx('x.'+ex.id),tx(m==='conf'?'surv2':'resp2')]; },

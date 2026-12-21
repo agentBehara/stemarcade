@@ -24,6 +24,14 @@ calc(p){ const L=Math.max(0.01,+p.L||4.6), n=Math.max(1,Math.round(+p.n||1)), v=
   const bp=L*1e6, F=2*n, t=bp/(F*v), tt=g*1000/RNAV;
   return {L,n,v,g,bp,F,t,tt,rate:F*v,per:bp/F}; },
 vals(p,r,ex){ return [[tx('p.L'),fmt(r.L)+' Mb'],[tx('p.n'),fmt(r.n)],[tx('v.F'),fmt(r.F)],[tx('p.v'),fmt(r.v)+' bp/s'],[tx('v.t'),tf(r.t)],[tx('p.g'),fmt(r.g)+' kb'],[tx('v.tt'),ex.block?tx('v.blocked'):tf(r.tt)]]; },
+simple(p,r,ex){ const out=[], L=fmt(r.L);
+  out.push({cell:`A skin cell gets ready to divide. First it must copy all its DNA: ${L} Mb (million base pairs, the "letters" of DNA).`,bac:`A bacterium copies its ring of DNA, ${L} Mb (million base pairs, the "letters" of DNA), before it splits in two.`,insulin:`A pancreas cell copies its DNA, ${L} Mb (million base pairs, the "letters" of DNA), and reads its insulin gene.`,anti:`A bacterium with ${L} Mb of DNA (million base pairs, the "letters" of DNA) meets an antibiotic.`}[ex.id]);
+  out.push('In <b>replication</b> DNA unzips and each side gets a new partner strand (A with T, G with C). Copying starts at <b>origins</b>; each opens a bubble with 2 forks moving apart.');
+  out.push(`${fmt(r.n)} origin${r.n>1?'s':''} × 2 = <b>${fmt(r.F)} forks</b>. Each fork copies ${fmt(r.v)} letters a second, so together: ${fmt(r.F)} × ${fmt(r.v)} = ${fmt(r.rate)} a second.`);
+  out.push(`${L} Mb = ${fmt(r.bp)} letters. ${fmt(r.bp)} ÷ ${fmt(r.rate)} ≈ <b>${tf(r.t)}</b> to copy everything.`);
+  out.push(ex.block?'To use a gene, the cell first copies it into mRNA (transcription). But the antibiotic jams the copying machine (RNA polymerase): <b>no mRNA</b>, so no proteins. Doctors decide which antibiotic to use.':`To use a gene, the cell copies it into mRNA (transcription) at about 40 letters a second: a ${fmt(r.g)} kb gene takes ${fmt(r.g*1000)} ÷ 40 ≈ <b>${tf(r.tt)}</b>.`);
+  out.push('Try it: drag the "origins of replication" slider and watch the copy-time bar shrink.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{n:fmt(r.n),F:fmt(r.F),v:fmt(r.v),L:fmt(r.L),t:tf(r.t)}),tx('t2'),tx('t3.'+ex.id,{g:fmt(r.g),tt:tf(r.tt)}),tx('t4'),tx('t5'),tx('t6'),tx('t7',{L:fmt(r.L),nu:fmt(r.bp/200,0)}),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){
   const fin=t>=999, k=fin?1:clamp((t%7)/5,0,1), circ=r.L<=20, block=!!ex.block;

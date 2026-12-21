@@ -27,6 +27,16 @@ calc(p){ fix(p); const m=MK[MODE.indexOf(p.mode)]; return {m,T:p.L/p.v,d:2*p.n,e
 vals(p,r){ return [[tx('p.mode'),p.mode+' '+tx('m.'+r.m)],[tx('v.T'),r.df?fmt(r.T)+' h':'—'],[tx('v.egg'),'n = '+p.n],
   [tx('v.zyg'),r.m==='parth'?tx('none'):r.m==='apo'?'2n = '+r.d+' · '+tx('nofuse'):'2n = '+r.d],[tx('v.pen'),r.df?'3n = '+r.e:r.m==='apo'?tx('apoend'):tx('none')],
   [tx('v.seed'),tx('seed.'+r.m)],[tx('v.fus'),r.df?'2':'0']]; },
+simple(p,r,ex){ fix(p); const out=[], n=p.n;
+  out.push(({tube:`In the school lab, lily pollen grows tubes down a style (the stalk of the flower's seed part) ${fmt(p.L)} mm long.`,coconut:'On a coconut farm: the coconut water we drink is the liquid food store (endosperm) of the seed.',seedless:'At the market there are seedless bananas and grapes.',apomixis:'Some wild grasses make seeds with no pollen at all.'}[ex.id]||'')+` The board shows: <b>${{df:'double fertilisation',parth:'fruit without fertilisation',apo:'seed without fertilisation'}[r.m]}</b>. Each set of chromosomes here has n = ${n}.`);
+  if(r.df){ out.push('A pollen grain grows a tube to the ovule and delivers <b>two</b> male cells: one joins the egg (→ embryo), the other joins two more nuclei (→ endosperm, the seed\'s food store). This is <b>double fertilisation</b>.');
+    out.push(`The tube must grow ${fmt(p.L)} mm at ${fmt(p.v)} mm an hour: ${fmt(p.L)} ÷ ${fmt(p.v)} = <b>${fmt(r.T)} h</b>.`);
+    out.push(`Egg + male cell: ${n} + ${n} = <b>${r.d}</b> (2 sets: the zygote). Male cell + 2 nuclei: ${n} + ${n} + ${n} = <b>${r.e}</b> (3 sets: the endosperm).`);
+    out.push('Try it: drag the "pollen tube growth rate" slider and watch the time on the growing tube change.'); }
+  else { out.push(r.m==='parth'?'Usually fruit forms after fertilisation. In <b>parthenocarpy</b> the ovary grows into fruit with no fertilisation at all, so there are <b>no seeds</b>.':'Usually a seed needs fertilisation. In <b>apomixis</b> a cell of the ovule grows straight into an embryo with no fertilisation, so the new plant is a copy of the mother.');
+    out.push(r.m==='parth'?`No zygote and no endosperm are made; the egg stays a single set (n = ${n}).`:`The embryo keeps the mother's 2 sets: 2 × ${n} = <b>${r.d}</b> chromosomes, without any fusion.`);
+    out.push('Try it: switch the route to 🌸 and watch the two fusions happen inside the embryo sac.'); }
+  return out; },
 talk(p,r,ex){ return [r.df?tx('t1.df',{L:fmt(p.L),v:fmt(p.v),T:fmt(r.T)}):tx('t1.'+r.m),
     r.df?tx('t2.df',{n:p.n,d:r.d,e:r.e}):tx('t2.'+r.m,{n:p.n,d:r.d}),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){ fix(p);

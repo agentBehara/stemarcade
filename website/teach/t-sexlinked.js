@@ -30,6 +30,15 @@ examples:[
 calc(p){ fix(p); return cross(p.m,p.f); },
 vals(p,r,ex){ fix(p); const aff=exT(this,ex,'aff');
   return [[tx('p.m'),p.m],[tx('p.f'),p.f],[tx('v.sa',{aff}),fmt(r.ps)+' %'],[tx('v.da',{aff}),fmt(r.pd)+' %'],[tx('v.dc'),fmt(r.pc)+' %'],[tx('v.any',{aff}),fmt(r.pa)+' %']]; },
+simple(p,r,ex){ fix(p); const out=[], hae=ex.id==='haemo', aff=hae?'have haemophilia':'are colour-blind', U=a=>[...new Set(a)].join(' or ');
+  const S={n:'normal, not a carrier',c:'a <b>carrier</b> (healthy, but one X has the faulty gene)',a:hae?'affected':'colour-blind'}, F={n:'normal',a:hae?'affected':'colour-blind'};
+  const who=`Mother ${p.m} is ${S[st(p.m)]}; father ${p.f} is ${F[st(p.f)]}.`;
+  out.push({father:`A family asks: will our children be colour-blind (mixing up red and green)? ${who}`,pedigree:`A family tree (pedigree) tracks red-green colour blindness. ${who}`,cards:`At school, red-green dot cards test colour vision. ${who}`,haemo:`Haemophilia means blood clots very slowly after a cut. ${who}`}[ex.id]||who);
+  out.push('The gene sits on the <b>X chromosome</b> (a thread of genes). Girls are XX, boys XY. Xᵃ carries the fault: a girl needs two Xᵃ to show it, a boy needs only one.');
+  out.push(`A son gets his only X from his mother (his Y comes from the father). So sons are ${U(r.sons)}: <b>${fmt(r.ps)} %</b> of sons ${aff}.`);
+  out.push(`A daughter gets one X from each parent: ${U(r.dau)}. So <b>${fmt(r.pd)} %</b> of daughters ${aff}, and ${fmt(r.pc)} % are carriers.`);
+  out.push((hae?'This is only a general picture: doctors test for haemophilia and treat it. ':'Only an eye doctor can test colour vision properly. ')+'Try it: change a parent and watch the 4 boxes: pink = affected, gold = carrier, green = normal.');
+  return out; },
 talk(p,r,ex){ fix(p); const aff=exT(this,ex,'aff');
   return [tx('t1',{m:p.m,e1:r.E[0],e2:r.E[1],f:p.f,x:r.S[0]}),tx('t2',{ps:fmt(r.ps),aff}),tx('t3.'+ex.id),tx('t4',{pd:fmt(r.pd),pc:fmt(r.pc),aff}),tx('t5'),tx('t6'),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){fix(p); 

@@ -29,6 +29,14 @@ examples:[
 calc(p){ const L=clamp(isFinite(+p.L)?+p.L:5,0,100), G=clamp(isFinite(+p.G)?+p.G:0,0,100), fL=L/(L+K), fC=K/(K+G), E=100*fL*fC;
   return {L,G,fL,fC,E,n:enz(E),on:fL>=0.5}; },
 vals(p,r,ex){ return [[tx('p.L'),fmt(r.L)+' mM'],[tx('v.fL'),fmt(r.fL*100,0)+' %'],[tx('p.G'),fmt(r.G)+' mM'],[tx('v.fC'),fmt(r.fC*100,0)+' %'],[tx('v.E'),fmt(r.E,1)+' %'],[tx('v.n'),fmt(r.n)]]; },
+simple(p,r,ex){ const out=[], L=fmt(r.L), G=fmt(r.G);
+  out.push(({flask:'E. coli bacteria grow in a lab flask.',milk:'Bacteria are digesting milk sugar.',factory:'In a factory tank, bacteria are told to switch genes on.',gut:'Bacteria live in the gut after a sweet meal.'}[ex.id]||'')+` They have lactose (milk sugar) ${L} mM and glucose ${G} mM (mM: millimolar, how much is dissolved).`);
+  out.push('Bacteria switch genes on only when needed. A <b>repressor</b> sits on the lactose genes like a lock; lactose pulls it off. Glucose is their favourite food, so while glucose is around, the helper protein CAP leaves and the genes stay low.');
+  out.push(r.L===0?'No lactose: the lock stays on, so the repressor is off only <b>0 %</b> of the time.':`Lock off: ${L} ÷ (${L} + 0.5) ≈ <b>${fmt(r.fL*100,0)} %</b> of the time.`);
+  out.push(r.G===0?'No glucose, so the helper CAP is on <b>100 %</b> of the time.':`Helper on: 0.5 ÷ (0.5 + ${G}) ≈ <b>${fmt(r.fC*100,0)} %</b> of the time.`);
+  out.push(`Genes on = ${fmt(r.fL*100,0)} % × ${fmt(r.fC*100,0)} % ≈ <b>${fmt(r.E,1)} %</b>, about ${fmt(r.n)} enzyme molecules per cell: genes ${r.E>=50?'ON':r.E>=10?'LOW':'OFF'}.`);
+  out.push(r.G>=1?'Try it: drag glucose down to 0 and watch the big label change to "genes ON".':'Try it: raise the glucose slider and watch the big label drop from "genes ON" to LOW or OFF.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ return [tx('t1',{L:fmt(r.L),fL:fmt(r.fL*100,0),G:fmt(r.G),fC:fmt(r.fC*100,0),E:fmt(r.E,1),n:fmt(r.n)}),tx(r.L<0.05?'t2off':r.G>=1?'t2glu':'t2on'),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){

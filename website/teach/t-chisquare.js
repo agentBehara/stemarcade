@@ -32,6 +32,17 @@ examples:[
 ],
 calc,
 vals(p,r,ex){ const v=r.O.map((o,i)=>[r.lab[i],tx('v.oe',{o:o,e:fmt(r.E[i],1)})]); v.push(['χ²',fmt(r.X,2)],[tx('v.df'),String(r.df)],[tx('v.crit'),fmt(r.crit,2)],['p',pTxt(r.p)],[tx('v.dec'),tx(r.X>r.crit?'rej':'fit')]); return v; },
+simple(p,r,ex){ const out=[], f2=v=>fmt(v,2), cnt=r.O.map((o,i)=>`${r.lab[i]}: ${fmt(o)}`).join(', ');
+  const lab=r.m===3?' (1·2 means row 1, column 2)':{pea:' (A_ = round, aa = wrinkled)',corn:'',flies:''}[ex.id]||'';
+  out.push(({pea:'Mendel counted pea seeds.',dihybrid:'Mendel counted peas of 4 kinds.',corn:'A farmer counts corn kernels from a test cross.',flies:'A school lab counts fruit flies.',survey:'A school survey asks students about sport (rows) and sleep (columns).'}[ex.id]||'')+` Counts${lab}: ${cnt}. Total: ${fmt(r.N)}.`+(r.m===3?' The model says sport and sleep are not linked.':` The model says the ratio should be ${MODES[r.m]}.`));
+  out.push('Real counts never match a model exactly. The <b>chi-square test</b> (χ²) measures the gap between the counts and the model, and asks: could luck explain it?');
+  if(r.N===0){ out.push('All counts are 0, so there is nothing to test yet.'); out.push('Try it: drag the count sliders up and watch the blue bars (observed) and gold bars (expected) appear.'); return out; }
+  out.push(`Expected if the model is right: ${r.E.map((e,i)=>`${r.lab[i]} ${fmt(e,1)}`).join(', ')}.`);
+  const sum=r.parts.reduce((a,v)=>a+(+v.toFixed(2)),0);
+  out.push(`For each group: (observed − expected)² ÷ expected. Add them up: ${r.parts.map(f2).join(' + ')} ${Math.abs(sum-(+r.X.toFixed(2)))<0.005?'=':'≈'} <b>${f2(r.X)}</b>. This total is χ².`);
+  out.push(r.X>r.crit?`The cut-off for ${r.df} degree${r.df>1?'s':''} of freedom is ${f2(r.crit)}. ${f2(r.X)} is bigger, so the gap is too big to be luck: <b>reject the model</b>.`:`The cut-off for ${r.df} degree${r.df>1?'s':''} of freedom is ${f2(r.crit)}. ${f2(r.X)} is smaller, so the gap is just chance: the model <b>fits</b>.`);
+  out.push('Try it: make one count much bigger and watch χ² pass the red "critical" line on the graph.');
+  return out; },
 talk(p,r,ex){ return [tx(r.m===3?'t1t':'t1',{n:r.N,list:r.E.map((e,i)=>r.lab[i]+' '+fmt(e,1)).join(', ')}),tx('t2',{x:fmt(r.X,2),df:r.df,c:fmt(r.crit,2),p:pTxt(r.p)}),tx(r.X>r.crit?(r.m===3?'t3rt':'t3r'):(r.m===3?'t3ft':'t3f')),tx('t4'),tx('x.'+ex.id)]; },
 draw(c,W0,H,p,r,t,ex){
   sky(c,W0,H); const g=t>=999?1:clamp((t%6)/2.5,0,1);
