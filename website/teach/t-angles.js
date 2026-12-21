@@ -30,6 +30,47 @@ vals(p,r,ex){ const d=v=>fmt(v)+'°'; const out=[[tx('v.th'),d(r.th)],[tx('v.vo'
   if(ex.v==='comp') out.push([tx('v.comp'),r.th<90?d(r.w):'—']);
   if(ex.v==='np') out.push([tx('v.co'),d(r.th)],[tx('v.co2'),d(r.th8)]);
   return out; },
+simple(p,r,ex){ const out=[], d=v=>fmt(v)+'°', th=d(r.th), s=d(r.s), kind=r.kind==='acute'?'<b>acute</b> (less than a right angle, 90°)':r.kind==='right'?'a <b>right angle</b> (exactly 90°, like a book corner)':'<b>obtuse</b> (between 90° and 180°)';
+  const deg='° (degrees; a full turn is 360°)';
+  if(ex.v==='par'){
+    out.push(ex.id==='rail'?`A straight road crosses two railway rails, which are <b>parallel</b> (always the same distance apart, never meeting). It meets each rail at ${fmt(r.th)}${deg}.`
+      :`A ladder leans across the ground and a shelf, which are <b>parallel</b> (always the same distance apart). It meets each at ${fmt(r.th)}${deg}.`);
+    out.push('Two angles side by side on a straight line always add to <b>180°</b> (a half turn). And a line crossing parallel lines makes the <b>same angles</b> at both crossings.');
+    out.push(`Next to the pink ${th} is a blue angle: 180 − ${fmt(r.th)} = <b>${s}</b>. `+(r.th===90?'So all 8 angles are right angles.':`So all 8 angles are either ${th} or ${s}.`));
+    out.push(ex.id==='ladder'?`Matching corners at the two crossings (corresponding angles) are equal; so are the "Z" pair (alternate angles).`:`Matching corners at the two crossings (corresponding angles) are equal, and so are the "Z" pair (alternate angles). The two inside angles on the same side add to 180°: ${fmt(r.th)} + ${fmt(r.s)} = 180.`);
+    if(ex.id==='ladder') out.push(r.th<90?`With the upright wall the ladder makes 90 − ${fmt(r.th)} = <b>${d(r.w)}</b>, because ground and wall meet at a right angle.`:r.th===90?'At 90° the ladder stands straight up, flat against the wall.':`At ${th} the ladder leans the other way, so the angle on its other side is ${s}.`);
+    out.push('Try it: move the angle slider. Every pink angle changes together, and the blue ones change the other way.'); }
+  else if(ex.v==='clock'){
+    out.push(`The two hands of a clock open to ${fmt(r.th)}${deg}.`);
+    out.push('A full turn round a point is <b>360°</b>. So the angle between the hands one way plus the angle the other way always makes 360°.');
+    out.push(`The big angle the other way round (the <b>reflex</b> angle, more than 180°) is 360 − ${fmt(r.th)} = <b>${d(r.rf)}</b>.`);
+    out.push(`The small angle ${th} is ${kind}.`);
+    out.push('Try it: move the slider to 90 and see the hands make a right angle, like at 3 o\'clock.'); }
+  else if(ex.v==='x'){
+    out.push(`The two blades of open scissors cross like an X, making a pink angle of ${fmt(r.th)}${deg}.`);
+    out.push('Two angles side by side on a straight line add to <b>180°</b> (a half turn). The angle straight across the crossing point (vertically opposite) is always <b>equal</b>.');
+    out.push(`Next to the pink ${th}: 180 − ${fmt(r.th)} = <b>${s}</b> (blue). Across from it: another ${th}.`);
+    out.push(`All four together: ${fmt(r.th)} + ${fmt(r.s)} + ${fmt(r.th)} + ${fmt(r.s)} = 360, a full turn.`);
+    out.push(`Try it: open the scissors wider with the slider: the pink angle grows, the blue one shrinks, and they still add to 180°.`); }
+  else if(ex.v==='basic'){
+    out.push(`Two arms (rays: straight lines going on from one point) start at corner B, the <b>vertex</b>. A protractor measures the angle between them: ${fmt(r.th)}${deg}.`);
+    out.push('We name angles by size: under 90° is acute, exactly 90° is right, between 90° and 180° is obtuse, and more than 180° is reflex.');
+    out.push(`This angle, ${th}, is ${kind}.`);
+    out.push(`Going the other way round the vertex gives the reflex angle: 360 − ${fmt(r.th)} = <b>${d(r.rf)}</b>.`);
+    out.push('Try it: move the slider across 90 and watch the name of the pink angle change.'); }
+  else if(ex.v==='comp'){
+    out.push(`A shelf meets a wall at a right angle (90°, like a book corner). A slanted bracket makes ${fmt(r.th)}${deg} with the shelf.`);
+    out.push('Lines that meet at 90° are <b>perpendicular</b>. Two angles that add to 90° are <b>complementary</b>; two that add to 180° are supplementary.');
+    if(r.th<90) out.push(`The bracket splits the 90° corner, so the other part is 90 − ${fmt(r.th)} = <b>${d(r.w)}</b>. ${th} and ${d(r.w)} are complementary.`);
+    else out.push(`${th} is ${r.th===90?'already the whole right angle':'more than 90°'}, so it has <b>no complement</b> (nothing positive adds to make 90°). Its supplement is 180 − ${fmt(r.th)} = ${s}.`);
+    out.push('Try it: move the slider and watch the pink and blue parts of the corner share the green 90°.'); }
+  else {
+    out.push(`A straight line (a transversal) crosses two fences. It meets the first at ${th} and the second at ${d(r.th8)}.`);
+    out.push('Lines are <b>parallel</b> (never meet) only if a crossing line makes the <b>same angle</b> at both of them.');
+    out.push(`Here ${th} and ${d(r.th8)} are different (${fmt(r.th8)} − ${fmt(r.th)} = 8), so the fences are <b>not parallel</b>: far enough along, they meet.`+(r.th8>=180?' (Careful: an angle at a crossing must be under 180°, so the second angle here is not possible; use a smaller angle.)':''));
+    out.push('Builders check rails and fences this way: equal angles at both crossings mean truly parallel.');
+    out.push('Try it: move the slider. The two angles always differ by 8°, so the fences never become parallel.'); }
+  return out; },
 talk(p,r,ex){ const o={th:fmt(r.th),s:fmt(r.s),rf:fmt(r.rf),w:fmt(r.w),kind:tx('k.'+r.kind),th8:fmt(r.th8)};
   if(ex.v==='basic') return [tx('t1b',o),tx('t2b',o),tx('t3b',o),tx('t4.protractor',o)];
   if(ex.v==='comp') return [tx(r.th<90?'t1c':'t1cx',o),tx('t2c',o),tx('t3c',o),tx('t4.corner',o)];

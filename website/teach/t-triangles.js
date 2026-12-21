@@ -24,6 +24,23 @@ calc(p){ const A=p.A, B=clamp(p.B,5,175-A), C=180-A-B, sC=Math.sin(C*RAD), a=p.c
   const ta=Math.abs(mx-90)<1e-6?'right':mx>90?'obtuse':'acute', ts=(A===B&&B===C)?'eq':(A===B||B===C||A===C)?'iso':'sca';
   return {A,B,C,a,b,e:A+B,adj:B!==p.B,ta,ts,h:b*Math.sin(A*RAD),med:Math.sqrt(Math.max(0,(2*a*a+2*b*b-p.c*p.c)/4))}; },
 vals(p,r,ex){ const d=v=>fmt(v)+'°'; return [['∠A',d(r.A)],['∠B',d(r.B)],['∠C',d(r.C)],['∠A + ∠B + ∠C',d(r.A+r.B+r.C)],[tx('v.ext'),d(r.e)],[tx('v.ta'),tx('ty.'+r.ta)],[tx('v.ts'),tx('ty.'+r.ts)],[tx('v.c'),fmt(p.c)+' m']]; },
+simple(p,r,ex){ const out=[], d=v=>fmt(v)+'°', m=v=>v<1?fmt(v)+' m ('+fmt(v*100)+' cm)':fmt(v)+' m', ang=`angles of ${d(r.A)} at red corner A and ${d(p.B)} at blue corner B`;
+  out.push({roof:`A roof frame (truss) is a triangle of beams. The bottom beam is ${m(p.c)} long, with ${ang}.`,
+    bridge:`A bridge side is built from triangles of steel. One triangle has a ${m(p.c)} bottom bar, with ${ang}.`,
+    sandwich:`A square sandwich cut corner to corner gives two triangles. One has a ${m(p.c)} edge, with ${ang}.`,
+    setsq:`A set square is a triangle-shaped ruler for drawing. Its edge is ${m(p.c)}, with ${ang}.`,
+    sticks:`Three sticks are laid out as a triangle. One is ${m(p.c)} long, with ${ang}.`,
+    tent:`From the front, a tent is a triangle. Its floor is ${m(p.c)} wide, with ${ang}.`}[ex.id]+' (° means degrees.)');
+  out.push('Tear the three corners off any triangle and put them side by side: they always make a straight line, <b>180°</b>.');
+  out.push((r.adj?`But A and B must leave room for a third corner, so the board uses ${d(r.B)} for B. `:'')+`Green corner C = 180 − ${fmt(r.A)} − ${fmt(r.B)} = <b>${d(r.C)}</b>.`);
+  const ta=r.ta==='right'?'one <b>right angle</b> (90°)':r.ta==='obtuse'?'one <b>wide angle</b> (over 90°)':'all angles <b>under 90°</b>';
+  const ts=r.ts==='eq'?'all three sides equal (equilateral)':r.ts==='iso'?'two equal angles, so two equal sides (isosceles)':'all sides different (scalene)';
+  out.push(`It has ${ta}, and ${ts}.`);
+  if(ex.id==='sticks') out.push(`The other sticks are ${fmt(r.a)} m and ${fmt(r.b)} m. Any two sides must add to more than the third: ${fmt(r.a)} + ${fmt(r.b)} ${Math.abs(+fmt(r.a).replace(/,/g,'')+ +fmt(r.b).replace(/,/g,'')- +fmt(r.a+r.b).replace(/,/g,''))<1e-9?'=':'≈'} ${fmt(r.a+r.b)}, more than ${fmt(p.c)}, so the ends <b>meet</b>.`);
+  else if(ex.id==='tent') out.push(`The tent pole goes straight up from the floor to the top (the <b>height</b>): about ${fmt(r.h)} m.`);
+  else out.push(`The outside angle at C (made by stretching a side past C) is ${fmt(r.A)} + ${fmt(r.B)} = <b>${d(r.e)}</b>: the two far corners added.`);
+  out.push(r.C<=10?'Try it: make angle A smaller and watch the green angle C grow, so the total stays 180°.':'Try it: make angle A bigger and watch the green angle C shrink, so the total stays 180°.');
+  return out; },
 talk(p,r,ex){ const o={A:fmt(r.A),B:fmt(r.B),C:fmt(r.C),e:fmt(r.e),c:fmt(p.c),ta:tx('ty.'+r.ta),ts:tx('ty.'+r.ts),asa:tx('r.asa'),sss:tx('r.sss')};
   Object.assign(o,{a:fmt(r.a),b:fmt(r.b),ab:fmt(r.a+r.b),h:fmt(r.h),m:fmt(r.med)});
   const t5=tx(r.ts==='eq'?'t5eq':r.ts==='iso'?'t5iso':'t5sca',o);

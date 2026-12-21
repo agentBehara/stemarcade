@@ -45,6 +45,35 @@ vals0(p,r,ex){ const m=r.m;
   if(m===2) return [[tx('v.clicks'),fmt(r.n)],[tx('v.pts'),fmt(r.v)],[tx('v.score'),fmt(r.score)]];
   if(m===3) return [[tx('v.age'),fmt(r.v)],[tx('v.client'),r.ok?'✔':'✘'],[tx('v.server'),r.ok?tx('c.saved'):tx('c.notsent')]];
   return [[tx('v.colour'),J(hex(r.v),1)],[tx('v.ratio'),fmt(r.cr,2)+' : 1'],[tx('v.size'),r.size+' px'+(r.large?' ('+tx('c.large')+')':'')],[J('AA / AAA',1),(r.aa?'✔':'✘')+' / '+(r.aaa?'✔':'✘')]]; },
+simple(p,r,ex){ const out=[], m=r.m, f=fmt;
+  if(m===0){
+    out.push(`A school club web page lists ${f(r.n)} item${r.n===1?'':'s'}. Its building blocks are written in <b>HTML</b> (the language of web page structure).`);
+    out.push('A page is like a house plan: a <b>header</b> on top, a <b>nav</b> (menu), the <b>main</b> part, and a <b>footer</b> at the bottom. Designers first sketch this as a wireframe (a box drawing).');
+    out.push(`Each block is an <b>element</b>. Here: 10 fixed elements + ${f(r.n)} list item${r.n===1?'':'s'} = <b>${f(r.els)}</b> elements, nested like branches of a tree.`);
+    out.push('Try it: add list items and watch the tree on the board grow new branches.'); }
+  else if(m===1){ const s=r.sel;
+    out.push(`A shop page is styled with <b>CSS</b> (rules for colour, size and spacing). The rule shown picks elements with the selector "${s[0]}" (a selector says which parts to style).`);
+    out.push('Selectors pick by tag name (like p for paragraph), by class (a dot, like .price) or by id (a hash, like #total). When two rules clash, the <b>more specific</b> one wins: id beats class, class beats tag.');
+    out.push(`"${s[0]}" scores (${s[1].join(', ')}): ${s[1][0]} id, ${s[1][1]} class, ${s[1][2]} tag. It matches <b>${s[2]}</b> element${s[2]===1?'':'s'} on the page.`);
+    out.push(`The price text is set to ${r.fs} px (pixels: screen dots) tall.`);
+    out.push('Try it: change the rule number and watch which boxes on the page light up.'); }
+  else if(m===2){
+    out.push(`A game button adds ${f(r.v)} point${r.v===1?'':'s'} every time it is clicked. The player clicks ${f(r.n)} time${r.n===1?'':'s'}.`);
+    out.push('<b>JavaScript</b> makes a page react. It <b>listens</b> for an <b>event</b> (a click, a key press) and runs a small set of steps each time it happens.');
+    out.push(`Each click adds ${f(r.v)}: ${f(r.n)} × ${f(r.v)} = <b>${f(r.score)}</b> points.`+(r.v===0?' With 0 points per click the score never moves.':''));
+    out.push('Try it: change the clicks slider and watch the event log fill up, one line per click.'); }
+  else if(m===3){
+    out.push(`A clinic booking form asks for an age. Someone types ${f(r.v)}.`);
+    out.push('A <b>form</b> sends what you type to a <b>server</b> (the computer that runs the website), which stores it in a database. The browser checks it first, and the server <b>checks again</b>, because a browser check can be skipped.');
+    out.push(r.ok?`${f(r.v)} is between 1 and 120, so it <b>passes</b> both checks and the booking is stored.`:`${f(r.v)} is not between 1 and 120, so it is <b>impossible</b> as an age: the form stops it and nothing is sent.`);
+    out.push('Try it: set the age to 0 or above 120 and watch the form refuse it.'); }
+  else {
+    out.push(`Grey text (colour ${hex(r.v)}) on a white page, ${r.size} px tall. Can everyone read it?`);
+    out.push('<b>Accessible</b> pages work for everyone, including people who see less well. Text needs enough <b>contrast</b>: how much brighter the background is than the text.');
+    out.push(`Contrast here is ${fmt(r.cr,2)} : 1. Normal text needs at least 4.5 : 1; large text (24 px or more) needs 3 : 1. This text is ${r.large?'large':'normal size'}, so it <b>${r.aa?'passes':'fails'}</b>.`);
+    out.push('Also: give pictures alt text (a description), label every input, and use real buttons so keyboards work.');
+    out.push('Try it: make the grey darker (lower value) and watch the contrast ratio rise until it passes.'); }
+  return out; },
 talk(p,r,ex){ const m=r.m, o={n:fmt(r.n),e:fmt(r.els),s:J(r.sel[0],1),a:r.sel[1].join(', '),k:fmt(r.sel[2]),v:fmt(r.v),sc:fmt(r.score),c:fmt(r.cr,2),z:fmt(r.size),f:fmt(r.fs)};
   const t1=m===3?tx(r.ok?'t1.m3':'t1.m3x',o):m===4?tx(r.aa?'t1.m4':'t1.m4x',o):tx('t1.m'+m,o);
   return [t1,tx('t2.m'+m),tx('t3.m'+m),tx('t4.'+ex.id),tx('t5')]; },

@@ -38,6 +38,26 @@ vals(p,r,ex){ if(ex.id==='roof') return [['AD, DB',fmt(p.a)+', '+fmt(p.b)+' m'],
   const rows=[[L('la')+' a',fmt(p.a)+u1],[L('lb')+' b',fmt(p.b)+u1],[L('lA')+' A',fmt(p.A)+u2],[tx('v.k')+' k',fmt(S.k)],[L('lB')+' B',fmt(S.B)+u2]];
   if(ex.id==='map'||ex.id==='model') rows.push([tx('v.scale'),'1 : '+fmt(S.k)]); else rows.push([tx('v.area')+' k²',fmt(S.k2)]);
   return rows; },
+simple(p,r,ex){ const out=[], f=fmt, N=v=>+String(fmt(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const a=f(p.a), b=f(p.b), A=f(p.A), B=f(r.B), per=f(r.r);
+  if(ex.id==='roof'){
+    out.push(`A roof is a triangle ABC with a beam DE fixed across it, parallel to the bottom BC (always the same distance apart). Along one side, AD = ${a} m and DB = ${b} m; along the other, AE = ${A} m. How long is EC?`);
+    out.push('A line parallel to one side of a triangle cuts the other two sides in the <b>same ratio</b> (the same "how many times bigger").');
+    out.push(`So AE ÷ AD = ${A} ÷ ${a} ${eq(N(p.A)/N(p.a),r.r)} ${per}: side AC is stretched ${per} times compared with AB.`);
+    out.push(`EC = DB × ${per}: ${b} × ${per} ${eq(N(p.b)*N(r.r),r.B)} <b>${B} m</b>.`);
+    out.push('Try it: change AE and watch the pink EC grow in the same proportion.'); return out; }
+  const S=sc(p,ex), us=ex.us, ul=ex.ul, nm={shadow:['stick shadow','tower shadow'],map:['map','ground'],photo:['photo','print'],model:['model','real car']}[ex.id];
+  out.push({shadow:`A stick ${b} m tall casts a shadow ${a} m long. At the same moment a tower's shadow is ${A} m. How tall is the tower?`,
+    map:`On a map, P to Q is ${a} cm and Q to R is ${b} cm. The real distance P to Q is ${A} km. How far is Q to R?`,
+    photo:`A photo is ${a} cm wide and ${b} cm tall. It is enlarged to ${A} cm wide. How tall is the print?`,
+    model:`A model car is ${a} cm long and ${b} cm high. The real car is ${A} m long. How high is it?`}[ex.id]);
+  out.push('<b>Similar</b> shapes have the same angles; one is just an enlarged (or shrunk) copy, so <b>every length</b> is multiplied by the same number.');
+  out.push(`Matching sides: ${A} ÷ ${a} ${eq(N(p.A)/N(p.a),r.r)} ${per}, so each 1 ${us} on the ${nm[0]} matches ${per} ${ul} on the ${nm[1]}.`);
+  out.push(`Then ${b} × ${per} ${eq(N(p.b)*N(r.r),r.B)} <b>${B} ${ul}</b>.`+(ex.id==='shadow'?' Both shadows must be measured at the same time, so the sun\'s angle is the same.':''));
+  if(us!==ul) out.push(`In the same units, the scale is 1 : ${f(S.k)}: the real ${ex.id==='map'?'land':'car'} is ${S.k>=1?f(S.k)+' times bigger than':'smaller than'} the ${ex.id==='map'?'map':'model'}`+(S.k<1?' (impossible for a real map or model: check the numbers).':'.'));
+  else if(ex.id==='photo') out.push(`Lengths grew ${f(S.k)} times, but the paper area grows ${f(S.k)} × ${f(S.k)} ${eq(N(S.k)*N(S.k),S.k2)} ${f(S.k2)} times.`);
+  out.push('Try it: change A (the big side) and watch the pink side B grow in the same proportion.');
+  return out; },
 talk(p,r,ex){ if(ex.id==='roof') return [tx('t1.bpt',{a:fmt(p.a),b:fmt(p.b),A:fmt(p.A),B:fmt(r.B)}),tx('t2.bpt'),tx('t5'),tx('t6')];
   const S=sc(p,ex), L=k=>exT(this,ex,k);
   const t1=tx('t1',{A:fmt(p.A),a:fmt(p.a),us:ex.us,ul:ex.ul,k:fmt(S.k)});

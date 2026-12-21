@@ -40,6 +40,40 @@ vals(p,r,ex){ const m=MODE[ex.id], g=this.geo(p,r,ex), M=v=>fmt(v)+' m', A=v=>fm
   if(m==='tan') return [[tx('p.r'),M(r.r)],[tx('v.contact'),'90°'],[tx('v.turn'),M(2*Math.PI*r.r)]];
   if(m==='two') return [[tx('v.op'),M(r.dt)],[tx('p.r'),M(r.r)],[tx('v.tl'),M(r.tl)+' = '+M(r.tl)],[tx('v.tang'),A(r.tang)]];
   return [[tx('v.R'),M(r.r)],[tx('v.ri'),M(g.ri*r.r)],[tx('v.angs'),g.ang.map(A).join(', ')]]; },
+simple(p,r,ex){ const E=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,Math.abs(x))?'=':'≈', out=[], m=MODE[ex.id], g=this.geo(p,r,ex), F=v=>fmt(v), A=v=>fmt(v,1), N=v=>+String(fmt(v)).replace(/,/g,'');
+  if(m==='chord'){
+    out.push(`An arch bridge is part of a circle with radius ${F(r.r)} m (centre to edge). The road under it is a <b>chord</b> (a straight line joining two points on the circle), ${F(r.dc)} m from the centre.`+(p.d>=r.r?' (A chord must be closer than the radius, so the board uses just under it.)':''));
+    out.push('A line from the centre that meets a chord at a right angle cuts it exactly <b>in half</b>. That makes a right triangle: radius, distance and half the chord.');
+    out.push(`Right-triangle rule: half-chord × half-chord = ${F(r.r)} × ${F(r.r)} − ${F(r.dc)} × ${F(r.dc)}, so half the chord ${E(Math.sqrt(N(r.r)**2-N(r.dc)**2),r.chord/2)} ${F(r.chord/2)} m.`);
+    out.push(`The whole chord is 2 × ${F(r.chord/2)} ${E(2*N(r.chord/2),r.chord)} <b>${F(r.chord)} m</b>. The closer to the centre, the longer it gets; through the centre it is the diameter.`);
+    out.push('Try it: move the distance d toward 0 and watch the chord grow into the diameter.'); }
+  else if(m==='arc'){
+    out.push(`Theatre seats lie on a circle round the stage edge AB. From the centre, AB takes up an angle of ${A(r.th)}°.`);
+    out.push('Circle rule: the angle at the <b>centre</b> is <b>twice</b> the angle seen from any point on the rest of the circle.');
+    out.push(`So from seat P the stage fills ${A(r.th)} ÷ 2 = <b>${A(r.ins)}°</b>, wherever P sits on that arc.`+(Math.abs(r.th-180)<0.5?'':' Every seat there sees the stage at the same angle.')+(Math.abs(r.th-180)<0.5?' AB is a diameter here, so the angle at P is a <b>right angle</b>.':''));
+    out.push('Try it: move P along the circle: the angle at P stays the same.'); }
+  else if(m==='cyc'){
+    out.push('Four lamps stand on the edge of a round pond. Joining them makes a <b>cyclic quadrilateral</b>: a four-sided shape with every corner on one circle.');
+    out.push('Rule: <b>opposite</b> corners of such a shape always add to <b>180°</b> (a straight line).');
+    out.push(`Corners A and C: ${A(g.ang[0])} + ${A(g.ang[2])} ${Math.abs(+A(g.ang[0])+ +A(g.ang[2])-180)<1e-9?'=':'≈'} 180. Corners B and D: ${A(g.ang[1])} + ${A(g.ang[3])} ${Math.abs(+A(g.ang[1])+ +A(g.ang[3])-180)<1e-9?'=':'≈'} 180.`);
+    out.push('Why: each opposite pair together looks at the whole circle, 360° from the centre, and half of 360 is 180.');
+    out.push('Try it: move one lamp along the circle: two angles change, but each opposite pair still adds to 180°.'); }
+  else if(m==='tan'){
+    out.push(`A wheel of radius ${F(r.r)} m rolls on a flat road. The road is a <b>tangent</b>: a line touching the circle at just one point.`);
+    out.push('Rule: a tangent always meets the radius at the touching point at a <b>right angle</b> (90°).');
+    out.push(`So the spoke straight down to the road is upright. One full turn rolls the wheel 2 × π × ${F(r.r)} ≈ <b>${F(2*Math.PI*r.r)} m</b> (π, pi, is about 3.14).`);
+    out.push('Try it: change the radius and watch the distance per turn grow in step.'); }
+  else if(m==='two'){
+    out.push(`A lamp post P stands ${F(r.dt)} m from the centre of a round fountain of radius ${F(r.r)} m. Two straight lines from P just touch the circle (tangents).`+((+p.d||0)<=r.r?' (P must be outside the circle for tangents.)':''));
+    out.push('Rules: each tangent meets the radius at 90°, and the <b>two tangents from one point are equal</b> in length.');
+    out.push((+p.d||0)<=r.r?'With P on the circle edge (or inside it) the tangents shrink to nothing: no real tangents can be drawn.':`Right-triangle rule: tangent × tangent = ${F(r.dt)} × ${F(r.dt)} − ${F(r.r)} × ${F(r.r)}, so each tangent ${E(Math.sqrt(N(r.dt)**2-N(r.r)**2),r.tl)} <b>${F(r.tl)} m</b>. They meet at P at ${A(r.tang)}°.`);
+    out.push('Try it: move P farther away and watch the tangents get longer and the angle between them shrink.'); }
+  else {
+    out.push(`A triangular park fits inside a circle of radius ${F(r.r)} m that passes through all 3 corners (the <b>circumcircle</b>).`);
+    out.push('Every triangle has an outside circle through its corners and an inside circle touching all 3 sides (the <b>incircle</b>), centred where the corner-halving lines meet.');
+    out.push(`Here the angles are ${g.ang.map(A).join('°, ')}° (they add to 180°) and the inside circle has radius ≈ <b>${F(g.ri*r.r)} m</b>.`);
+    out.push('Try it: change the angle and watch the inside circle grow largest when the triangle is most even.'); }
+  return out; },
 talk(p,r,ex){ const m=MODE[ex.id], g=this.geo(p,r,ex), F=v=>fmt(v), A=v=>fmt(v,1);
   if(m==='chord') return [tx('t1.chord',{r:F(r.r),d:F(r.dc),h:F(r.chord/2),c:F(r.chord)}),tx('t2.chord'),tx('t3.chord'),tx('t4.chord')];
   if(m==='arc') return [tx('t1.arc',{c:A(r.th),i:A(r.ins)}),tx(Math.abs(r.th-180)<0.5?'t2.semi':'t2.arc'),tx('t3.arc'),tx('t4.arc')];

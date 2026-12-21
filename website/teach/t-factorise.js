@@ -25,6 +25,18 @@ examples:[
 calc(p){ const m=Math.round(p.m), P=Math.round(p.p), Q=Math.round(p.q), a=m, b=m*Q+P, c=P*Q;
   return {m,P,Q,a,b,c,ac:a*c,u:m*Q,v:P,e:poly(a,b,c),f1:fac(m,P),f2:fac(1,Q),r1:-P/m,r2:-Q,A10:(10*m+P)*(10+Q)}; },
 vals(p,r,ex){ return [[tx('v.e'),r.e],[tx('v.f'),`(${r.f1})(${r.f2})`],['a × c',`${fmt(r.a)} × ${fmt(r.c)} = ${fmt(r.ac)}`],[tx('v.pair'),`${fmt(r.u)}, ${fmt(r.v)}`],[tx('v.roots'),`x = ${fmt(r.r1)}, x = ${fmt(r.r2)}`]]; },
+simple(p,r,ex){ const out=[], f=v=>String(fmt(v)).replace(/-/g,'−'), br=v=>v<0?'('+f(v)+')':f(v), F1=r.f1.replace(/-/g,'−'), F2=r.f2.replace(/-/g,'−'), E=r.e.replace(/-/g,'−'), nx=Math.abs(r.u)+Math.abs(r.v), nu=Math.abs(r.c);
+  out.push({garden:'A square garden x m on each side gets extra strips, so it becomes a rectangle.',tiles:'Square floor tiles are laid out in a rectangle with sides that depend on x.',
+    box:'A box designer needs a rectangle whose area depends on a length x.',puzzle:'A rectangle puzzle: its area is a rule in x, but what are its sides?'}[ex.id]+` Its sides are (${F1}) and (${F2}). (x² means x times x.)`);
+  out.push('<b>Factorising</b> undoes multiplying out: it writes the area rule as two brackets (the sides) multiplied.');
+  out.push(`Multiply out: (${F1}) × (${F2}) = <b>${E}</b>. On the board that is ${r.m} big blue square${r.m>1?'s':''} (x²), ${nx} green strip${nx===1?'':'s'} (x) and ${nu} small yellow square${nu===1?'':'s'}`+(r.c<0||r.P<0||r.Q<0?'; red pieces count as minus':'')+'.');
+  out.push(`Going back: find two numbers that multiply to ${f(r.a)} × ${br(r.c)} = ${f(r.ac)} and add to ${f(r.b)}. They are <b>${f(r.u)}</b> and <b>${f(r.v)}</b>.`);
+  out.push({garden:`If x = 10 m, the area is ${br(10*r.m+r.P)} × ${br(10+r.Q)} = ${f(r.A10)} m².`+(r.A10<=0?' Zero or less: impossible for a real garden.':''),
+    tiles:r.m===1&&r.P===r.Q?`Both brackets are the same, so the tiles make a perfect <b>square</b>: (${F2}) times itself.`:'The two brackets differ, so the tiles make a rectangle, not a square.',
+    box:`So the designer reads off the sides: ${F1} by ${F2}.`,
+    puzzle:`The area is 0 when a bracket is 0: x = ${f(r.r1)} or x = ${f(r.r2)}.`}[ex.id]);
+  out.push('Try it: change q and watch the green strips and yellow squares rearrange into a new rectangle.');
+  return out; },
 talk(p,r,ex){ const o={f1:r.f1,f2:r.f2,e:r.e,ac:fmt(r.ac),b:fmt(r.b),u:fmt(r.u),v:fmt(r.v),m:r.m,nx:Math.abs(r.u)+Math.abs(r.v),nu:Math.abs(r.c),r1:fmt(r.r1),r2:fmt(r.r2),A:fmt(r.A10)};
   return [tx('t1',o),tx('t2',o),tx('t3',o),tx('t4.'+ex.id,o)]; },
 draw(c,W,H,p,r,t,ex){

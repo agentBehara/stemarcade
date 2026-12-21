@@ -25,6 +25,22 @@ calc(p){ const a=p.th*RAD; return {sin:Math.sin(a),cos:Math.cos(a),tan:Math.tan(
 vals(p,r,ex){ const S=sides(p,ex), g=' ('+tx('v.given')+')', k=ex.know;
   return [['θ',fmt(p.th)+'°'],['sin θ',fmt(S.s,3)],['cos θ',fmt(S.c,3)],['tan θ',fmt(S.t,3)],
     [exT(this,ex,'lh')+' h'+(k==='opp'?g:''),fmt(S.h)+' m'],[exT(this,ex,'ld')+' d'+(k==='adj'?g:''),fmt(S.d)+' m'],[exT(this,ex,'ll')+' l'+(k==='hyp'?g:''),fmt(S.l)+' m']]; },
+simple(p,r,ex){ const out=[], S=sides(p,ex), k=ex.know, th=fmt(p.th), N=v=>+String(fmt(v)).replace(/,/g,''), N3=v=>+fmt(v,3), Q=(x,res)=>Math.abs(x-N(res))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const h=fmt(S.h), d=fmt(S.d), l=fmt(S.l), sn=fmt(S.s,3), cs=fmt(S.c,3), tn=fmt(S.t,3);
+  out.push({tree:`A tree casts a shadow ${d} m long on flat ground. The sun is ${th}° (degrees) up from flat ground: the angle of elevation. How tall is the tree?`,
+    ladder:`A ladder ${l} m long leans on a wall, making ${th}° (degrees) with the ground. How high does it reach?`,
+    kite:`A kite flies on a string ${l} m long, at ${th}° (degrees) to the ground. How high is the kite?`,
+    ramp:`A ramp must climb ${h} m and slopes at ${th}° (degrees) from the ground. How long is the ramp?`}[ex.id]);
+  out.push('Ground, height and slant make a <b>right-angled triangle</b>. All such triangles with the same angle are scaled copies, so their sides keep the same <b>ratios</b>. A calculator gives them: tan = height ÷ ground, sin = height ÷ slant, cos = ground ÷ slant.');
+  if(k==='adj') out.push(`At ${th}°, tan = ${tn}. Height = ground × tan: ${d} × ${tn} ${Q(N(S.d)*N3(S.t),S.h)} <b>${h} m</b>.`);
+  else if(k==='hyp') out.push(`At ${th}°, sin = ${sn} and cos = ${cs}. Height = slant × sin: ${l} × ${sn} ${Q(N(S.l)*N3(S.s),S.h)} <b>${h} m</b>. Ground = ${l} × ${cs} ${Q(N(S.l)*N3(S.c),S.d)} ${d} m.`);
+  else out.push(`At ${th}°, sin = ${sn}. Slant = height ÷ sin: ${h} ÷ ${sn} ${Q(N(S.h)/N3(S.s),S.l)} <b>${l} m</b>. Along the ground it runs ${d} m.`);
+  out.push(`Check (² means times itself): ${h}² + ${d}² ≈ ${fmt(S.l*S.l)} ≈ ${l}², as the right-triangle rule says. ✓`);
+  out.push({tree:'Try it: raise the angle (the sun climbs) and watch the tree\'s pink height grow for the same blue shadow.',
+    ladder:'Try it: make the angle steeper and watch the pink height grow while the foot moves closer to the wall.',
+    kite:'Try it: let out more string (known length) and watch the pink height grow in step.',
+    ramp:'Try it: lower the angle toward 5° (a safe wheelchair slope) and watch the pink ramp length grow.'}[ex.id]);
+  return out; },
 talk(p,r,ex){ const S=sides(p,ex), v={th:fmt(p.th),h:fmt(S.h),d:fmt(S.d),l:fmt(S.l),sin:fmt(S.s,3),tan:fmt(S.t,3)};
   return [tx('t1.'+ex.know,v),tx('t2',{h2:fmt(S.h*S.h),d2:fmt(S.d*S.d),l2:fmt(S.l*S.l)}),tx('t3.'+ex.id,{th:fmt(p.th),d:fmt(S.d),l5:fmt(S.h/Math.sin(5*RAD))}),tx('t4'),tx('t5'),tx('t6',{th:fmt(p.th),sin:fmt(S.s,3),cos:fmt(S.c,3),tan:fmt(S.t,3)})]; },
 draw(c,W,H,p,r,t,ex){

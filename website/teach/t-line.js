@@ -30,6 +30,24 @@ examples:[
 calc(p){ const m=+p.m||0, c=+p.c||0, ok2=Math.abs(m)>1e-12&&Math.abs(c)>1e-12; const pl=pli(p.pl), m2=m*1.25, c2=c*0.5, pm=Math.abs(m)>1e-12?-1/m:NaN;
   return {y:m*p.x+c,f:fi(p.form),ok2,a:ok2?-c/m:NaN,N:nform(m,c),pl,m2,c2,pm}; },
 vals(p,r,ex){ const xu=exT(this,ex,'xu'), xu1=exT(this,ex,'xu1'); return [[tx('v.m'),tx('per',{m:fmt(p.m),u:xu1})],[tx('v.c'),fmt(p.c)+(ex.yu?' '+ex.yu:'')],['x',fmt(p.x)+' '+xu],['y = m·x + c',`${fmt(p.m)} × ${fmt(p.x)} + ${fmt(p.c)}`],[exT(this,ex,'yl'),fmt(r.y)+(ex.yu?' '+ex.yu:'')],[tx('v.form'),r.f===2&&!r.ok2?tx('noint'):formEq(r.f,p,r)]].concat(r.f===3?[['p, ω',fmt(r.N.p,3)+', '+fmt(r.N.w,1)+'°']]:r.f===2&&r.ok2?[['a, b',fmt(r.a)+', '+fmt(p.c)]]:[]); },
+simple(p,r,ex){ const out=[], f=v=>String(fmt(v)).replace('-','−'), N=v=>+String(fmt(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const m=f(p.m), c=f(p.c), x=f(p.x), y=f(r.y), yv=eq(N(p.m)*N(p.x)+N(p.c),r.y);
+  out.push({taxi:`A taxi charges ${c} to start plus ${m} for every km. The trip is ${x} km.`,
+    phone:`A phone plan costs ${c} a month plus ${m} for every extra GB of data. You use ${x} GB extra.`,
+    save:`A savings jar starts with ${c}, and you add ${m} every week. That runs for ${x} weeks.`,
+    temp:`To change °C (degrees Celsius) into °F (degrees Fahrenheit), multiply by ${m} and add ${c}. The temperature is ${x} °C.`}[ex.id]);
+  out.push('When something grows by the <b>same amount each step</b>, its graph is a straight line. The start, c, is where the line meets the up-down axis; the step, m, is the <b>slope</b>: how far it rises for 1 step across.');
+  const yl={taxi:'the fare is',phone:'the bill is',save:'the jar holds',temp:'it is'}[ex.id];
+  out.push(`${m} × ${x} + ${c} ${yv} <b>${y}</b>, so ${yl} ${y}${ex.id==='temp'?' °F':''}.`+(p.m<0?' The slope is negative, so the line goes <b>down</b>.':p.m===0?' The slope is 0, so the line is flat: nothing grows.':'')+(r.y<0&&ex.id!=='temp'?' A negative answer makes no sense here: check the numbers.':''));
+  if(!r.f&&!r.pl) out.push(`As a table: x = 0 gives ${c}, x = 1 gives ${String(fmt(p.m+p.c,2)).replace('-','−')}, x = 2 gives ${String(fmt(2*p.m+p.c,2)).replace('-','−')}. Each row adds the same ${m}, so the points line up.`);
+  if(r.f===1) out.push(`Same line, written from one known point: y − ${f(r.y)} = ${m} × (x − ${x}). It says: from the point (${x}, ${y}), every step across rises ${m}.`);
+  else if(r.f===2) out.push(r.ok2?`Same line, written by where it crosses the axes: across-axis at ${f(r.a)}, up-down axis at ${c}.`:'This line goes through (0, 0) or is flat, so it has no "where it crosses the axes" form.');
+  else if(r.f===3) out.push(`Same line, written by its shortest distance from the corner point (0, 0): ${fmt(r.N.p,3)}, measured at an angle of ${fmt(r.N.w,1)}°.`);
+  if(r.pl===1) out.push(`The green partner line has the <b>same slope</b>, ${m}, so it never meets the blue line: they are <b>parallel</b>.`);
+  else if(r.pl===2) out.push(isFinite(r.pm)?`The green partner line crosses at a right angle (<b>perpendicular</b>). Its slope is −1 ÷ ${m} ${eq(-1/N(p.m),r.pm)} ${String(fmt(r.pm,3)).replace('-','−')}.`:'A flat line\'s perpendicular partner stands straight up, so it has no slope number.');
+  else if(r.pl===3) out.push(`Plan B, given as a table, starts at ${f(r.c2)} and rises ${f(r.m2)} each step. `+(isFinite((r.c2-p.c)/(p.m-r.m2))?`The two lines cross at x ≈ ${f((r.c2-p.c)/(p.m-r.m2))}: there both plans give the same answer.`:'With equal slopes they never cross.'));
+  out.push('Try it: change the rate m and watch the blue line tip up or down; change c and watch it slide up or down.');
+  return out; },
 talk(p,r,ex){ const T=this.talk0(p,r,ex), y=r.y, o={x:fmt(p.x),y:fmt(y),y1:fmt(y+1),m:fmt(p.m),c:fmt(p.c),xl:exT(this,ex,'xl'),yl:exT(this,ex,'yl'),pm:fmt(r.pm,3),m2:fmt(r.m2),c2:fmt(r.c2),xe:isFinite((r.c2-p.c)/(p.m-r.m2))?fmt((r.c2-p.c)/(p.m-r.m2)):'—'};
   T.push(tx('t6',o),tx('t7',o),tx('t9',{xl:o.xl,yl:o.yl,m:o.m,c:o.c,u:exT(this,ex,'xu1')})); if(r.pl) T.push(tx(['','t8.p','t8.q','t8.t'][r.pl],o)); return T; },
 talk0(p,r,ex){ return [tx('t1',{c:fmt(p.c),extra:ex.id==='taxi'?tx('t1.taxi'):ex.id==='temp'?tx('t1.temp'):''}),tx('t2',{u:exT(this,ex,'xu1'),m:fmt(p.m)}),tx('t3',{x:fmt(p.x),m:fmt(p.m),c:fmt(p.c),y:fmt(r.y)}),

@@ -37,6 +37,20 @@ mean(p,r,ex){ const R=r.n?Math.max(r.x1,r.x2):NaN;
   if(ex.id==='garden') return r.n&&R>0&&p.c<0?{v:fmt(R)+' m × '+fmt(-p.c/R)+' m',k:{w:fmt(R),L:fmt(-p.c/R),A:fmt(-p.c)}}:null;
   if(ex.id==='profit') return !r.lin&&p.a<0?{v:fmt(r.yv)+' (x = '+fmt(r.xv)+')',k:{x1:fmt(r.x1),x2:fmt(r.x2),xv:fmt(r.xv),yv:fmt(r.yv)}}:null;
   return r.n===2&&!r.lin&&p.a<0?{v:fmt(r.x2-r.x1)+' m',k:{s:fmt(r.x2-r.x1),h:fmt(r.yv),x1:fmt(r.x1),x2:fmt(r.x2)}}:null; },
+simple(p,r,ex){ const N=v=>+String(fmt(v)).replace(/,/g,''), out=[], f=v=>String(fmt(v)).replace(/-/g,'−'), v=ex.v, eq=poly(p.a,p.b,p.c,v), m=this.mean(p,r,ex), br=x=>x<0?'('+f(x)+')':f(x);
+  out.push({ball:`A ball is thrown straight up. Its height in metres after ${v} seconds is ${eq}. When does it land (height 0)?`,
+    garden:`A garden's width x (in m) must make ${eq} = 0.`,
+    profit:`A shop's profit at price x is ${eq}. Which prices give zero profit, and which the most?`,
+    bridge:`A bridge arch has height ${eq} m at x m from its centre. Where does it meet the water (height 0)?`}[ex.id]+` (${v}² means ${v} times ${v}.)`);
+  out.push('A <b>quadratic</b> has a squared term. Its graph is a <b>parabola</b> (a U or upside-down U); its answers, the roots, are where it crosses the zero line.');
+  if(r.lin) out.push(`Here a = 0, so there is no squared term: it is a straight line, not a parabola${r.n?`, with one answer ${v} = ${f(r.x1)}`:', and it never crosses zero'}.`);
+  else { out.push(`Test number (discriminant): b × b − 4 × a × c = ${br(p.b)} × ${br(p.b)} − 4 × ${br(p.a)} × ${br(p.c)} ${Math.abs(N(p.b)*N(p.b)-4*N(p.a)*N(p.c)-N(r.D))<1e-9*Math.max(1,Math.abs(r.D))?'=':'≈'} <b>${f(r.D)}</b>. `+(r.n===2?'Above zero, so <b>two</b> answers.':r.n===1?'Zero, so <b>one</b> answer: the curve just touches the line.':'Below zero, so <b>no</b> answers: the curve never reaches the zero line.'));
+    out.push((r.n===2?`Roots: ${v} = <b>${f(r.x1)}</b> and ${v} = <b>${f(r.x2)}</b>. `:r.n===1?`Root: ${v} = <b>${f(r.x1)}</b>. `:'')+`The turning point is at ${v} = ${f(r.xv)}, value ${f(r.yv)}: the ${p.a<0?'highest':'lowest'} point.`); }
+  out.push(m?{ball:`A time cannot be negative, so the ball lands after <b>${m.k.t} s</b>.`,garden:`A width cannot be negative, so the garden is ${m.k.w} m wide and ${m.k.L} m long.`,
+      profit:`The best price is ${m.k.xv}, giving the most profit, ${m.k.yv}.`,bridge:`The arch is ${m.k.s} m wide where it meets the water, and ${m.k.h} m high.`}[ex.id]
+    :'With these numbers the answer makes no sense for this story: try other numbers.');
+  out.push(r.n===0?'Try it: change c and watch the curve move until it touches the zero line.':'Try it: change c and watch the curve slide up or down, moving where it crosses the zero line.');
+  return out; },
 talk(p,r,ex){ const eq=poly(p.a,p.b,p.c,ex.v), nat=tx(r.lin?'nat.lin':r.n===2?'nat.two':r.n===1?'nat.one':'nat.none');
   const t1=tx('t1',{eq,D:fmt(r.D),nat});
   const t2=r.lin?tx('t2.lin'):tx('t2',{xv:fmt(r.xv),yv:fmt(r.yv),mm:tx(p.a<0?'w.max':'w.min')});

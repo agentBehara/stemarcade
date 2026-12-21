@@ -41,6 +41,24 @@ calc(p){ const op=OPS.includes(p.m)?p.m:'→', dx=clamp(Math.round(+p.dx||0),-5,
 vals(p,r,ex){ const pts=PTS[ex.id]||PTS.kite, a=pts[0], b=img(r,a[0],a[1]);
   return [[tx('v.m'),tx('m.'+r.key,{dx:F(r.dx),dy:F(r.dy),k:F(r.k)})],[tx('v.rule'),r.rule],['A → A′',P(a[0],a[1])+' → '+P(b[0],b[1])],
     [tx('v.size'),r.rigid?tx('v.cong'):tx('v.sim',{k:F(r.k),k2:F(r.k2)})]]; },
+simple(p,r,ex){ const sq=n=>n===1?'1 square':F(n)+' squares', mv=(x,y)=>(x===0&&y===0?'right on O':(x?sq(Math.abs(x))+(x<0?' left':' right'):'')+(x&&y?' and ':'')+(y?F(Math.abs(y))+(y<0?' down':' up'):'')), out=[], pts=PTS[ex.id]||PTS.kite, a=pts[0], b=img(r,a[0],a[1]), k=F(r.k);
+  const what={kite:'A kite design',tiles:'A tile shape',photo:'A photo',sofa:'A sofa on a floor plan',stencil:'An art stencil shape'}[ex.id]||'A shape';
+  out.push(`${what} is drawn on a grid. Corner A is at ${P(a[0],a[1])}: ${mv(a[0],a[1])} from the centre point O (a minus sign means left or down).`);
+  const idea={ry:'<b>Reflect</b> in the up-down line, like a mirror: every point flips to the other side, the same distance away. The across number turns into its opposite.',
+    rx:'<b>Reflect</b> in the left-right line, like a lake mirror: every point flips to the other side, the same distance away. The up number turns into its opposite.',
+    r90:'<b>Rotate</b> a quarter turn clockwise (the way clock hands go) around O: the up number becomes the across number, and the across number becomes the opposite of the up number.',
+    r270:'<b>Rotate</b> a quarter turn anticlockwise (against the clock) around O: the opposite of the up number becomes the across number, and the across number becomes the up number.',
+    r180:'<b>Rotate</b> a half turn around O: both numbers turn into their opposites.',
+    t:`<b>Translate</b> means slide, with no turning: every point moves ${r.dx||r.dy?mv(r.dx,r.dy):"0 squares"}.`,
+    e:`<b>Enlarge</b> from O: multiply both numbers by the scale factor ${k}.`}[r.key];
+  out.push(idea);
+  out.push(r.key==='t'&&r.dx===0&&r.dy===0?`Both slides are 0, so nothing moves: A stays at ${P(b[0],b[1])}.`:`So A ${P(a[0],a[1])} goes to A′ (say "A dash", the new A) at <b>${P(b[0],b[1])}</b>. Every other corner follows the same rule.`);
+  out.push(r.rigid?'The new shape is the <b>same size and shape</b> (congruent: an exact copy), just moved or turned.'
+    :r.k===1?'Scale factor 1 changes nothing: the copy is the same size.':`Every length is multiplied by ${k}, so the area is multiplied by ${k} × ${k} = ${F(r.k2)}. The angles stay the same (a <b>similar</b> shape)${r.k<1?'; a factor below 1 shrinks it':''}.`);
+  if(r.r2){ const c2=img(r.r2,b[0],b[1]), n2={ry:'reflect in the up-down line',rx:'reflect in the left-right line',r90:'turn a quarter clockwise',r270:'turn a quarter anticlockwise',r180:'turn a half turn',t:`slide ${F(r.dx)} across, ${F(r.dy)} up`}[r.r2.key];
+    out.push(`Then the second move (${n2}) takes A′ ${P(b[0],b[1])} to A″ ${P(c2[0],c2[1])}. This move keeps size and shape.`); }
+  out.push('Try it: pick another transformation from the list and watch where the green-labelled corners A′, B′ … land.');
+  return out; },
 talk(p,r,ex){ const pts=PTS[ex.id]||PTS.kite, a=pts[0], b=img(r,a[0],a[1]);
   const o={name:tx('m.'+r.key,{dx:F(r.dx),dy:F(r.dy),k:F(r.k)}),rule:r.rule,a:P(a[0],a[1]),b:P(b[0],b[1]),k:F(r.k),k2:F(r.k2),dx:F(r.dx),dy:F(r.dy),
     inv:tx('inv.'+r.key,{dx:F(-r.dx),dy:F(-r.dy),k:F(1/r.k)})};

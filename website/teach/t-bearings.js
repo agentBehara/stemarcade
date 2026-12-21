@@ -48,6 +48,47 @@ vals(p,r,ex){ const k=r.k, km=v=>fmt(v,2)+' km', yn=v=>tx(v?'c.in':'c.out');
   if(k===4) return [[tx('v.rad'),km(r.d)],[tx('v.cable'),CAB+' km'],[tx('v.sd'),km(r.sd)],[tx('v.inr'),yn(r.inS)]];
   if(k===5) return [['AB',km(r.e)],[tx('v.bab'),b3(r.th)],[tx('v.bis'),b3(r.bis)+' / '+b3((r.bis+180)%360)],[tx('v.both',{d:fmt(r.d)}),r.ok5?b3(r.q1)+', '+b3(r.q2):tx('c.none')]];
   return [[tx('v.ang'),fmt(r.al)+'°'],[tx('v.half'),fmt(r.half,1)+'°'],[tx('v.wall'),km(r.d)],[tx('v.op'),km(r.OP)]]; },
+simple(p,r,ex){ const out=[], k=r.k, km=v=>fmt(v,2)+' km', who=({ship:'a ship',rescue:'a lifeboat',hike:'a hiker',light:'a boat',cable:'a boat',mast:'a planner',harbour:'a boat'})[ex.id]||'a traveller';
+  const N3='(a <b>bearing</b> is an angle measured from north, turning clockwise like clock hands, always written with 3 figures)';
+  if(k===0){
+    out.push(`From A, ${who} travels to B, ${km(r.d)} away on a bearing of ${b3(r.th)} ${N3}.`);
+    out.push(`So face north, then turn ${fmt(r.th)}° clockwise and go. East is 090°, south 180°, west 270°.`);
+    out.push(`On the map that puts B ${km(Math.abs(r.B[0]))} ${r.B[0]<-1e-9?'west':'east'} and ${km(Math.abs(r.B[1]))} ${r.B[1]<-1e-9?'south':'north'} of A.`);
+    out.push(`On a 1 : ${fmt(ex.sc||200000)} map (1 cm on paper for every ${fmt(ex.sc||200000)} cm of real ground) the line AB is ${fmt(this.cm(ex,r.d),2)} cm long.`);
+    out.push('Try it: turn the bearing slider and watch the gold angle open clockwise from the north line.'); }
+  else if(k===1){
+    out.push(`${who[0].toUpperCase()+who.slice(1)} went out from A on a bearing of ${b3(r.th)} ${N3}. Which way is home?`);
+    out.push('The way back points exactly the <b>opposite</b> way: half a turn, 180°, from the way out.');
+    out.push(r.th<180?`${fmt(r.th)} is under 180, so add: ${fmt(r.th)} + 180 = ${fmt(r.th+180)}. The <b>back bearing</b> is <b>${b3(r.back)}</b>.`:`${fmt(r.th)} is 180 or more, so subtract (adding would pass 360): ${fmt(r.th)} − 180 = ${fmt(r.th-180)}. The <b>back bearing</b> is <b>${b3(r.back)}</b>.`);
+    out.push('Try it: turn the bearing slider past 180° and see the pink back bearing switch from adding to subtracting.'); }
+  else if(k===2){
+    out.push(`${who[0].toUpperCase()+who.slice(1)} travels two legs: ${km(r.d)} on a bearing of ${b3(r.th)}, then ${km(r.e)} on ${b3(r.ph)} ${N3}.`);
+    out.push('To find where you end up, draw each leg to scale with a ruler and protractor, one after the other, and measure from start to finish.');
+    out.push(`The turn at B makes an angle of ${fmt(r.angB,1)}°. Measuring (or working it out exactly) gives the finish C <b>${km(r.R)}</b> from the start A.`);
+    out.push(`C is on a bearing of ${b3(r.bf)} from A, so the way home is the opposite: ${b3(r.bh)}.`);
+    out.push('Try it: change the second bearing and watch the green line AC (start to finish) swing round.'); }
+  else if(k===3){
+    out.push(`A lighthouse can be seen up to ${km(r.d)} away. A boat is ${km(r.e)} from it.`);
+    out.push('A <b>locus</b> is all the points that follow one rule. All points the same distance from one point make a <b>circle</b>.');
+    out.push(`So the safe region is inside a circle of radius ${km(r.d)} (radius: centre to edge). ${fmt(r.e)} km is ${r.inC?'not more than':'more than'} ${fmt(r.d)} km, so the boat is <b>${r.inC?'inside':'outside'}</b>.`);
+    out.push('Try it: change distance e and watch the boat change between ✔ and ✖ as it crosses the green circle.'); }
+  else if(k===4){
+    out.push(`A 10 km undersea cable runs west to east. Boats must not anchor within ${km(r.d)} of it. A boat is ${km(r.sd)} from the cable.`);
+    out.push('A <b>locus</b> is all the points that follow one rule. Points a fixed distance from a straight piece of line make <b>two parallel lines</b> with round ends, like a running track.');
+    out.push(`${fmt(r.sd,2)} km is ${r.inS?'not more than':'more than'} ${fmt(r.d)} km, so the boat is <b>${r.inS?'inside the no-anchor zone: it must move':'outside the zone: safe to anchor'}</b>.`);
+    out.push('Try it: change the bearing or distance e to move the boat, and watch its ✔ or ✖ change at the edge of the zone.'); }
+  else if(k===5){
+    out.push(`Two villages, A and B, are ${km(r.e)} apart. A phone mast must be the same distance from both.`);
+    out.push('A <b>locus</b> is all the points that follow one rule. Points equally far from A and B lie on the line that cuts AB in half at a right angle (the <b>perpendicular bisector</b>).');
+    out.push(r.ok5?`The mast should be ${km(r.d)} from each village. Two points on that line work, on bearings ${b3(r.q1)} and ${b3(r.q2)} from A.`
+      :`<b>Impossible</b>: no point is ${km(r.d)} from both, because that is less than half of AB (${km(r.e/2)}).`);
+    out.push('Try it: shrink distance d below half of AB and watch the two possible mast spots disappear.'); }
+  else {
+    out.push(`A boat sails in between two harbour walls that meet at ${fmt(r.al)}°. It must stay equally far from both walls.`);
+    out.push('A <b>locus</b> is all the points that follow one rule. Points equally far from two lines lie on the line that cuts the angle between them in half (the <b>angle bisector</b>).');
+    out.push(`Half of ${fmt(r.al)}° is ${fmt(r.half,1)}°. The point ${km(r.d)} from each wall is ${km(r.OP)} from the corner.`);
+    out.push('Try it: change the bearing slider to open the walls wider, and watch the boat\'s line stay in the middle.'); }
+  return out; },
 talk(p,r,ex){ const k=r.k, o={b:b3(r.th),t:fmt(r.th),d:fmt(r.d),e:fmt(r.e),k:b3(r.back),pm:r.pm,b1:b3(r.th),b2:b3(r.ph),R:fmt(r.R,2),bf:b3(r.bf),bh:b3(r.bh),B:fmt(r.angB,1),
     in:tx(k===4?(r.inS?'c.in':'c.out'):(r.inC?'c.in':'c.out')),s:fmt(k===4?r.sd:r.OP,2),p1:b3(r.q1),p2:b3(r.q2),h:fmt(k===6?r.half:r.e/2,1),a:fmt(r.al)};
   const t1=k===5&&!r.ok5?'t1.5x':'t1.'+k;

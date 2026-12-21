@@ -42,6 +42,42 @@ vals(p,r,ex){ if(VX.includes(ex.id)){ const g=this.g2(p,ex);
   if(ex.id==='cone') return [[L('la')+' r',fmt(p.a)+cm],[L('lb')+' h',fmt(p.b)+cm],[tx('v.l')+' l = √(r² + h²)',fmt(g.l)+cm],[tx('v.Vc')+' = ⅓πr²h',fmt(g.Vc)+c3],[tx('v.Vh')+' = ⅔πr³',fmt(g.Vh)+c3],[tx('v.Vt'),fmt(g.V)+c3+' = '+fmt(g.V)+' mL'],[tx('v.C')+' = πrl',fmt(g.C)+c2]];
   if(ex.id==='box') return [[L('la')+' l',fmt(p.a)+cm],[L('lb')+' b',fmt(p.b)+cm],[L('lc')+' h',fmt(p.c)+cm],[tx('v.V')+' = l × b × h',fmt(g.V)+c3],[tx('v.T')+' = 2(lb + bh + hl)',fmt(g.T)+c2]];
   return [[L('la')+' r',fmt(p.a)+cm],[tx('v.d')+' d = 2r',fmt(2*p.a)+cm],[tx('v.V')+' = ⁴⁄₃πr³',fmt(g.V)+c3],[tx('v.S')+' = 4πr²',fmt(g.T)+c2]]; },
+simple(p,r,ex){ const out=[], f=fmt, a=f(p.a), b=f(p.b), c=f(p.c), id=ex.id, pi='π (pi, about 3.14: how many diameters fit round a circle)';
+  const idea='<b>Volume</b> counts the little 1 cm cubes a solid holds (cm³); <b>surface area</b> counts the 1 cm squares that cover its outside (cm²).';
+  if(VX.includes(id)){ const g=this.g2(p,ex);
+    if(id==='pyramid'){ out.push(`A pyramid model has a square base ${a} cm on each side and is ${b} cm tall.`);
+      out.push('A pyramid holds exactly <b>one third</b> of a box (prism) with the same base and height: three pyramids of sand fill the box.');
+      const N=v=>+String(f(v)).replace(/,/g,''), Q=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,x)?'=':'≈';
+      out.push(`Box: ${a} × ${a} × ${b} ${Q(N(p.a)*N(p.a)*N(p.b),g.P)} ${f(g.P)} cm³. Pyramid: ${f(g.P)} ÷ 3 ${Q(N(g.P)/3,g.V)} <b>${f(g.V)} cm³</b> (cubic centimetres).`);
+      out.push('Try it: double the height and watch the volume double; double the base side and it grows 4 times.'); }
+    else if(id==='slice'){ out.push(`An ice-cream cone (radius ${a} cm, height ${b} cm) is sliced flat at ${f(g.z)} cm up from its wide end.`);
+      out.push('Every flat slice of a cone is a <b>circle</b>; it gets smaller toward the tip. A slice straight down through the tip is a triangle.');
+      out.push(g.rs<1e-9?'At the very tip the slice shrinks to a single point: radius 0.':`Here the circle has radius ${f(g.rs)} cm, so its area is ${pi} × ${f(g.rs)} × ${f(g.rs)} ≈ <b>${f(g.As)} cm²</b>.`);
+      out.push('Try it: move the slice height up and watch the circle shrink to a point at the tip.'); }
+    else if(id==='stack'){ out.push(`A stack of coins, radius ${a} cm, is ${b} cm tall. Now lean the stack over.`);
+      out.push('<b>Cavalieri\'s idea</b>: if two solids have equal slices at every height, they hold the same volume. Leaning does not change any coin.');
+      out.push(`So the volume stays ${pi} × ${a} × ${a} × ${b} ≈ <b>${f(g.V)} cm³</b>, leaning or not.`);
+      out.push('Try it: change the lean slider: the stack slants, but the volume number stays the same.'); }
+    else { out.push(`Compare half a ball (radius ${a} cm) with a can (same radius and height) that has a cone scooped out. Slice both at ${f(g.h)} cm up.`);
+      out.push('<b>Cavalieri\'s idea</b>: if two solids have equal slices at every height, they hold the same volume.');
+      out.push(`Both slices have area ${f(g.As)} cm² (π × (${a} × ${a} − ${f(g.h)} × ${f(g.h)}), with π about 3.14). Equal at every height, so half a ball = can − cone ≈ <b>${f(g.V)} cm³</b>.`);
+      out.push('Try it: move the slice height: the two gold areas always match.'); }
+    return out; }
+  const g=G(p,ex);
+  if(id==='tank'){ out.push(`A round water tank (a cylinder) has radius ${a} cm (centre to edge) and height ${b} cm.`); out.push(idea);
+    out.push(`Floor area × height: ${pi} × ${a} × ${a} × ${b} ≈ <b>${f(g.V)} cm³</b>. 1,000 cm³ is 1 litre, so it holds about ${f(g.V/1000)} litres.`);
+    out.push(`Plastic to make it (sides, top and bottom): about ${f(g.T)} cm².`); }
+  else if(id==='cone'){ out.push(`An ice-cream cone has radius ${a} cm and height ${b} cm, with a half-ball scoop on top.`); out.push(idea);
+    out.push(`Cone: ${pi} × ${a} × ${a} × ${b} ÷ 3 ≈ ${f(g.Vc)} cm³. Scoop (half a ball): ≈ ${f(g.Vh)} cm³.`);
+    out.push(`Total ice cream: ${f(g.Vc)} + ${f(g.Vh)} ≈ <b>${f(g.V)} cm³</b>. The wafer is about ${f(g.C)} cm².`); }
+  else if(id==='box'){ out.push(`A gift box is ${a} cm long, ${b} cm wide and ${c} cm high.`); out.push(idea);
+    out.push(`Volume: ${a} × ${b} × ${c} = <b>${f(g.V)} cm³</b>.`);
+    out.push(`Wrapping paper covers 6 faces in 3 matching pairs: 2 × (${a} × ${b} + ${b} × ${c} + ${c} × ${a}) = <b>${f(g.T)} cm²</b>, plus a little for overlaps.`); }
+  else { out.push(`A football is a ball (sphere) with radius ${a} cm.`); out.push(idea);
+    out.push(`Air inside: 4 ÷ 3 × ${pi} × ${a} × ${a} × ${a} ≈ <b>${f(g.V)} cm³</b>.`);
+    out.push(`Leather outside: 4 × π × ${a} × ${a} ≈ <b>${f(g.T)} cm²</b>, the area of 4 circles of that radius.`); }
+  out.push(id==='box'?'Try it: double one side and watch the volume double.':'Try it: double the radius and watch the volume grow much faster than the radius.');
+  return out; },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ if(VX.includes(ex.id)){ const g=this.g2(p,ex), v={a:fmt(p.a),h:fmt(p.b),V:fmt(g.V),P:fmt(g.P||0),z:fmt(g.z||0),rs:fmt(g.rs||0),As:fmt(g.As||0)};
     if(ex.id==='sphere'){ const w={a:fmt(p.a),h:fmt(g.h),rs:fmt(g.rs),As:fmt(g.As),V:fmt(g.V)}; return [tx('t1.sphere',w),tx('t2.sphere',w),tx('t3.sphere',w),tx('t5')]; }

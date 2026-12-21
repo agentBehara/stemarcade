@@ -34,6 +34,27 @@ vals(p,r,ex){ const xl=exT(this,ex,'xl');
     [tx('v.org'),`0 ${r.op} ${fmt(p.L)}: ${tx(r.le?'c.yes':'c.no2')}`],[tx('v.np'),r.np==null?'∞':fmt(r.np)]];
   return [[tx('v.ineq'),`${fmt(p.b)} + ${fmt(p.a)}x ${r.op} ${fmt(p.L)}`],[tx('v.step'),`${fmt(p.a)}x ${r.op} ${fmt(r.d)}`],[tx('v.sol'),`x ${r.op} ${fmt(r.xb)}`],
     [tx(r.le?'v.max':'v.min'),r.w==null?tx('v.none'):fmt(r.w)+' '+xl]]; },
+simple(p,r,ex){ const out=[], f=fmt, a=f(p.a), b=f(p.b), L=f(p.L), op=r.op, xl=exT(this,ex,'xl');
+  const W={'≤':'at most','<':'less than','≥':'at least','>':'more than'}[op], sym=`${op} means "${W}"`;
+  const N=v=>+String(fmt(v)).replace(/,/g,''), Q=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  if(r.two){
+    out.push(`Two unknowns: ${a} × x + ${b} × y ${op} ${L} (${sym}). Many pairs (x, y) can work, not just one.`);
+    out.push('An <b>inequality</b> in two unknowns has a whole <b>region</b> of answers. Draw the boundary line (where both sides are equal), then shade the side that works.');
+    out.push(isFinite(r.yi)?`The boundary line crosses the across-axis at x = ${f(r.xi)} and the up-axis at y = ${f(r.yi)}.`:`With 0 in front of y, the boundary is a straight up-and-down line at x = ${f(r.xi)}.`);
+    out.push(`Test the corner point (0, 0): 0 ${op} ${L} is ${r.le?'true, so shade the side <b>with</b> (0, 0)':'false, so shade the side <b>away from</b> (0, 0)'}.`);
+    out.push(r.np==null?'The shaded side goes on for ever, so there are endless whole-number answers.':`Counting whole numbers 0 or more, there are <b>${f(r.np)}</b> pairs that work.`);
+    out.push('Try it: change the limit L and watch the boundary line slide, making the shaded region bigger or smaller.'); return out; }
+  out.push({data:`You have already used ${b} GB of data and use ${a} GB each day. The plan allows ${W} ${L} GB. For how many days (x)?`,
+    snacks:`A party has already cost ${b}, and each snack packet costs ${a}. The budget is ${W} ${L}. How many packets (x)?`,
+    speed:`A bus goes ${b} km/h and speeds up by ${a} km/h each second. Its speed must stay ${W} ${L} km/h. For how many seconds (x)?`,
+    marks:`You already have ${b} marks, and each correct answer gives ${a} more. You need ${W} ${L} to pass. How many correct answers (x)?`}[ex.id]);
+  out.push(`So ${b} + ${a} × x ${op} ${L} (${sym}). An <b>inequality</b> is solved like an equation, but the answer is a <b>range</b> of numbers, not just one.`);
+  out.push(`Take ${b} from both sides: ${a} × x ${op} ${f(r.d)}. Divide both sides by ${a}: ${f(r.d)} ÷ ${a} ${Q(N(r.d)/N(p.a),r.xb)} ${f(r.xb)}, so <b>x ${op} ${f(r.xb)}</b>.`);
+  out.push(r.le?(r.w==null?`Impossible: even x = 0 breaks the limit, because ${b} is already over ${L}.`:`Counting whole ${xl}, the most is <b>${f(r.w)}</b>`+(ex.id==='snacks'?' (round down: half a packet cannot be bought).':'.'))
+    :(r.xb<=0?`Even x = 0 is enough, because ${b} already reaches ${L}.`:`Counting whole ${xl}, the fewest is <b>${f(r.w)}</b> (round up: fewer would not reach ${L}).`));
+  out.push(`On the number line the dot at ${f(r.xb)} is ${r.st?'an <b>open</b> circle: that number itself is not allowed':'<b>filled in</b>: that number itself is allowed'}.`);
+  out.push(`Try it: pick ${r.st?'≤ or ≥':'< or >'} in the list and watch the dot become ${r.st?'filled':'an open circle'}.`);
+  return out; },
 talk(p,r,ex){ const xl=exT(this,ex,'xl'), k={b:fmt(p.b),a:fmt(p.a),op:r.op,L:fmt(p.L),d:fmt(r.d),xb:fmt(r.xb),w:r.w==null?'—':fmt(r.w),xl};
   if(r.two){ Object.assign(k,{xi:fmt(r.xi),yi:isFinite(r.yi)?fmt(r.yi):'—',n:r.np==null?'∞':fmt(r.np),px:r.ex1?r.ex1[0]:0,py:r.ex1?r.ex1[1]:0});
     return [tx(isFinite(r.yi)?'t2v1':'t2v1v',k),tx(r.le?'t2v2in':'t2v2out',k),tx('t2v3'),tx(r.np==null?'t2v4u':'t2v4',k)]; }

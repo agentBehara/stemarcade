@@ -25,6 +25,21 @@ calc(p){ const n=Math.max(1,Math.round(p.n)), an=p.a+(n-1)*p.d, S=n/2*(p.a+an);
 vals(p,r,ex){ const u=exT(this,ex,'u');
   const o=[[exT(this,ex,'la')+' a',withU(p.a,u)],[exT(this,ex,'ld')+' d',(p.d>0?'+':'')+fmt(p.d)],[exT(this,ex,'ln')+' n',fmt(r.n)],[tx('v.list'),r.list],[tx('v.an')+' = a + (n − 1)d',withU(r.an,u)]];
   if(ex.id!=='taxi') o.push([tx('v.S')+' = n/2 × (a + aₙ)',withU(r.S,u)]); return o; },
+simple(p,r,ex){ const out=[], f=v=>String(fmt(v)).replace(/-/g,'−'), N=v=>+String(fmt(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const br=v=>v<0?'('+f(v)+')':f(v), are=n=>n===1?'There is 1':'There are '+n, a=f(p.a), d=f(p.d), n=r.n, dd=p.d<0?'('+d+')':d, an=f(r.an), lst=r.list.replace(/-/g,'−');
+  out.push({seats:`Row 1 of a stadium has ${a} seats, and each row behind has ${d} more. ${are(n)} row${n===1?'':'s'}.`,
+    save:`You save ${a} in week 1, then ${d} more each week than the week before, for ${n} week${n===1?'':'s'}.`,
+    logs:`A pile of logs has ${a} in the bottom row, and each row up changes by ${d} (minus means fewer). ${are(n)} row${n===1?'':'s'}.`,
+    taxi:`A taxi meter shows ${a} for the first km and adds ${d} for each extra km. The trip is ${n} km.`}[ex.id]);
+  out.push(`Adding the <b>same number</b> each step makes an <b>arithmetic progression</b> (a number pattern with equal steps): ${lst}.`+(p.d===0?' Here the step is 0, so every term is the same.':''));
+  out.push(n===1?`Term 1 is just the start: <b>${a}</b>.`:`To reach term ${n} you take ${n-1} step${n===2?'':'s'} of ${d}: ${a} + ${n-1} × ${dd} ${eq(N(p.a)+(n-1)*N(p.d),r.an)} <b>${an}</b>.`);
+  if(ex.id==='taxi') out.push(`So the meter shows <b>${an}</b> after ${n} km. Here we need one reading, not a total: adding all the readings would mean nothing.`);
+  else if(n===1) out.push(`With only 1 term, the total is just <b>${a}</b>.`);
+  else { const pl=f(p.a+r.an);
+    out.push(`Total: pair the first with the last (${a} + ${br(r.an)} = ${pl}). ${n} terms make ${n} ÷ 2 pairs, so ${n} ÷ 2 × ${br(p.a+r.an)} ${eq(n/2*N(p.a+r.an),r.S)} <b>${f(r.S)}</b>${{seats:' seats',save:' saved',logs:' logs'}[ex.id]}.`); }
+  if(Math.min(p.a,r.an)<0&&ex.id!=='taxi') out.push(`A negative ${ex.id==='save'?'saving':'row'} is impossible, so the real ${ex.id==='save'?'plan':'pattern'} cannot have ${n} ${ex.id==='save'?'weeks':'rows'} like this.`);
+  out.push('Try it: change the difference d and watch the bars grow by the same step each time (a minus d makes them shrink).');
+  return out; },
 talk(p,r,ex){ const a=fmt(p.a), an=fmt(r.an);
   const t3=tx('t3.'+ex.id,{n:r.n,a,an,S:fmt(r.S),p:fmt(p.a+r.an),m:fmt(r.mid)});
   const t4=tx('t4.'+ex.id,{x:fmt(r.x25),c:fmt(p.a-p.d)});

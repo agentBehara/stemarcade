@@ -46,6 +46,23 @@ vals(p,r,ex){ if(ex.id==='hoop'){ const Q=this.lq(p); return [[tx('v.par'),'y = 
   return [['(1)',lin(p.a1,p.b1,p.c1)],['(2)',lin(p.a2,p.b2,p.c2)],['a₁b₂ − a₂b₁',fmt(p.a1*p.b2-p.a2*p.b1)],
     [tx('v.sol'),one?`x = ${fmt(r.x)}, y = ${fmt(r.y)}`:tx(r.k==='none'?'c.none':'c.many')],
     [exT(this,ex,'xn'),one?fmt(r.x)+(xu?' '+xu:''):'—'],[exT(this,ex,'yn'),one?fmt(r.y)+(yu?' '+yu:''):'—']]; },
+simple(p,r,ex){ const out=[], f=v=>String(fmt(v)).replace(/-/g,'−'), br=v=>v<0?'('+f(v)+')':f(v), e1=lin(p.a1,p.b1,p.c1).replace(/-/g,'−'), e2=lin(p.a2,p.b2,p.c2).replace(/-/g,'−');
+  if(ex.id==='hoop'){ const Q=this.lq(p), n=Q.pts.length;
+    out.push(`A ball flies along a curved path (a parabola) and a ramp is a straight line. Do they meet, and where?`);
+    out.push('Where two graphs meet, they have the <b>same y</b> for the same x. So set the two rules equal: that gives a squared (quadratic) equation in x.');
+    out.push(`Its test number (discriminant) is ${f(Q.D)}: `+(n===2?'above zero, so <b>two</b> meeting points':n===1?'zero, so the ramp just <b>touches</b> the path at one point':'below zero, so they <b>never meet</b>')+'.');
+    if(n) out.push('Meeting point'+(n>1?'s':'')+': '+Q.pts.map(q=>`(${f(q[0])}, ${f(q[1])})`).join(' and ')+'.');
+    out.push('Try it: change the line sliders and watch the number of crossing points change from 2 to 1 to 0.'); return out; }
+  const xn=exT(this,ex,'xn'), yn=exT(this,ex,'yn'), xu=exT(this,ex,'xu'), yu=exT(this,ex,'yu');
+  out.push({pens:'Two shop bills: ',ages:'Two facts about ages: ',juice:'Two facts about a juice mix: ',cabs:'Two taxi plans: '}[ex.id]+`<b>${e1}</b> and <b>${e2}</b>, where x = ${xn} and y = ${yn}. (A number before x means times x.)`);
+  out.push('With <b>two unknowns</b> you need <b>two facts</b>. Each equation draws a straight line; the answer is the point where the two lines <b>cross</b>.');
+  if(r.k==='one'){
+    out.push(`Multiply the equations so the x parts match, then subtract them: x disappears and y = <b>${f(r.y)}</b>. Put that back into the first equation: x = <b>${f(r.x)}</b>.`);
+    out.push(`Check: ${br(p.a1)} × ${br(r.x)} + ${br(p.b1)} × ${br(r.y)} ${Math.abs(p.a1*+fmt(r.x)+p.b1*+fmt(r.y)-p.c1)<1e-9?'=':'≈'} ${f(p.c1)}. ✓`+(Math.min(r.x,r.y)<0&&ex.id!=='cabs'||(ex.id==='cabs'&&r.x<0)?' But a <b>negative</b> answer is impossible in this story: change the numbers.':''));
+    out.push({pens:`So 1 pen costs ${f(r.x)} and 1 notebook costs ${f(r.y)}.`,ages:`So the mother is ${f(r.x)} years old and the daughter ${f(r.y)}.`,juice:`So mix ${f(r.x)} L of juice A with ${f(r.y)} L of juice B.`,cabs:`At ${f(r.x)} km both taxis charge ${f(r.y)}: shorter trips favour the lower start fare, longer ones the lower rate per km.`}[ex.id]); }
+  else out.push(r.k==='none'?'The two lines are <b>parallel</b> (same steepness, different place): they never cross, so there is <b>no answer</b>.':'Both equations draw the <b>same line</b>, so every point on it works: endless answers. You need a truly different second fact.');
+  out.push('Try it: change a number in equation 2 and watch where the two lines cross move.');
+  return out; },
 talk(p,r,ex){ if(ex.id==='hoop'){ const Q=this.lq(p); return [tx('t1.hoop',{n:Q.pts.length,D:fmt(Q.D)}),tx('t2.hoop'),tx('t3.hoop'),tx('t6')]; }
   const one=r.k==='one';
   const t1=one?tx('t1',{x:fmt(r.x),y:fmt(r.y)}):tx('t1.'+r.k);

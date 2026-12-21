@@ -40,6 +40,21 @@ vals(p,r,ex){ this._ex=ex; r=this.calc(p,ex); const xu=exT(this,ex,'xu'), yu=exT
   if(r.view===1) rows.push([tx('v.mine'),'y = '+fmt(p.lm,3)+'x '+sgn(p.lb)],[tx('v.sse2'),fmt(r.sse2)]);
   if(r.view===3) rows.push(['Σd²',String(r.S.d2)],['rₛ',fmt(r.S.rs,3)],[tx('sp.cvv',{n:r.n}),fmt(r.cv,4)],['H₀: ρ = 0',tx(Math.abs(r.r)>r.cv?'sp.rej':'sp.acc')]);
   return rows; },
+simple(p,r,ex){ this._ex=ex; r=this.calc(p,ex); const out=[], f=v=>String(fmt(v)).replace(/-/g,'−'), xu=exT(this,ex,'xu'), yu=exT(this,ex,'yu'), xl=exT(this,ex,'xl'), yl=exT(this,ex,'yl');
+  out.push(`Each of the ${r.n} dots is one pair: ${xl} across, ${yl} up. If the dots lie roughly along a line, the <b>line of best fit</b> (closest to all of them) can predict.`);
+  const rr=fmt(r.r,2).replace('-','−'), s=this.str(r.r);
+  out.push(`The <b>correlation</b> r (from −1 to 1: how close the dots are to a line) is ${rr}, ${s}. `+(Math.abs(r.r)<0.2?'The dots show no clear line.':r.r>0?'One goes up, the other tends to go up.':'One goes up, the other tends to go down.'));
+  out.push(`Each extra 1${xu.replace(/s$/,"")} changes ${yl} by about ${f(r.a)}${yu}. At ${fmt(ex.xp)}${xu} the line predicts about <b>${f(r.yp)}${yu}</b>.`+(ex.id==='car'&&r.yp<0?' A value below 0 is impossible: the line must stop before this.':''));
+  if(r.view===1) out.push(`Your pink line\'s total miss (each miss squared, then added) is ${fmt(r.sse2)}; the best line\'s is ${fmt(r.sse)}. `+(r.sse2<=r.sse*1.05?'Yours is about as good as the best!':'Move your line to shrink that number.'));
+  else if(r.view===2) out.push('The bottom plot shows each miss (residual: real value minus the line\'s value). If they scatter randomly around the gold zero line, a straight line fits well.');
+  else if(r.view===3) out.push(`Rank method (Spearman): put both lists in order and compare places. Score ${fmt(r.S.rs,3)}: near 1 means the two lists put things in nearly the same order.`);
+  out.push({icecream:'Careful: hot days bring ice cream and sunburn, but ice cream does not cause sunburn. Going together is not cause.',
+    study:'Careful: going together does not prove one causes the other.',
+    span:'Arm span is close to height for most people, so the dots hug the line.',
+    car:'Cars lose value with age, but a straight line cannot go on for ever: the value never drops below 0.',
+    judges:'This rank method works even if one judge gives higher marks overall.'}[ex.id]);
+  out.push('Try it: raise "scatter of the points" and watch the dots spread and r drop toward 0.');
+  return out; },
 talk(p,r,ex){ this._ex=ex; r=this.calc(p,ex); const xu=exT(this,ex,'xu'), yu=exT(this,ex,'yu'), o={r:fmt(r.r,2),str:this.str(r.r),a:fmt(r.a,3),c:fmt(r.c),xu,yu,xp:fmt(ex.xp),yp:fmt(r.yp),sse:fmt(r.sse),sse2:fmt(r.sse2),x0:fmt(ex.x0),x1:fmt(ex.x1),d2:r.S.d2,rs:fmt(r.S.rs,3),n:r.n,cv:fmt(r.cv,4),dec:tx(Math.abs(r.r)>r.cv?'sp.rej':'sp.acc')};
   return [tx('t1',o),tx('t2',o),tx('t3',o),tx('t4.'+r.view,o),tx('t5.'+ex.id,o),tx('t6',o),tx('t7x'),tx('t8x')]; },
 draw(c,W,H,p,r0,t,ex){ this._ex=ex; const r=this.calc(p,ex), ph=t>=999?1:(t%7)/7, xu=exT(this,ex,'xu'), yu=exT(this,ex,'yu'), view=r.view;

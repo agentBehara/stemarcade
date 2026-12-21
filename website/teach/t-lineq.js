@@ -32,6 +32,33 @@ calc(p){ const a=clamp(Math.round(+p.a||1),1,12), b=Math.round(+p.b||0), c=Math.
   return {e:0,two:false,a,b,c,R,x,xs:fmt(x,2),whole:Math.abs(x-Math.round(x))<1e-9,eq:eqs(a,b,c),s1:`${ax(a)} = ${fmt(c)} ${b<0?'+':'−'} ${fmt(Math.abs(b))} = ${fmt(R)}`,s2:`x = ${fmt(R)} ÷ ${a} = ${fmt(x,2)}`}; },
 vals(p,r,ex){ if(r.two) return [[tx('v.eq'),r.eq],[tx('v.both'),r.s1],[tx('v.div'),r.s2],[tx('v.x'),r.kind==='one'?r.xs:tx(r.kind==='all'?'c.all':'c.none')]];
   return [[tx('v.eq'),r.eq],[tx(r.b<0?'v.addb':'v.takeb'),r.s1],[tx('v.div'),r.s2],[tx('v.x')+' ('+tx(ex.id+'.x')+')',r.xs+' '+tx(ex.id+'.u')],[tx('v.chk'),`${r.a} × ${r.xs} ${sg(r.b)} = ${fmt(r.a*r.x+r.b,2)}`]]; },
+simple(p,r,ex){ const out=[], f=(v,d)=>String(fmt(v,d)).replace('-','−'), a=r.a, b=r.b, c=r.c, ab=f(Math.abs(b)), ng=v=>v<0?'('+f(v)+')':f(v);
+  const u=tx(ex.id+'.u'), x=String(r.xs).replace('-','−'), ex1=isFinite(r.x)&&Math.abs(r.x-(+String(r.xs).replace(/,/g,'')))<1e-9, Q=ex1?'=':'≈';
+  if(!r.two){
+    const st=b<0?null:{sweets:`${a===1?'1 friend gets some':a+' friends each get the same number of'} sweets (x), ${b>0?'and '+ab+' are left over':'with none left over'}. There were ${f(c)} sweets.`,
+      age:`${a===1?'A':a+' times a'} child's age (x)${b>0?', plus '+ab+',':''} makes ${f(c)}.`,
+      mobile:`A phone bill is ${ab} fixed plus ${a} for each GB of data used (x). The bill is ${f(c)}.`,
+      perim:`A frame's ${a===1?'length':a+' lengths'} (x, in cm)${b>0?' plus its widths, '+ab+' cm,':''} make ${f(c)} cm all the way round.`}[ex.id];
+    out.push((st?st+' ':'')+`As an equation: <b>${r.eq}</b> (${a===1?'x is the unknown number':a+'x means '+a+' times the unknown x'}).`);
+    out.push('An equation is like a <b>balance scale</b>: both sides weigh the same. Do the same thing to both sides and it stays balanced, until x is alone.');
+    if(b>0) out.push(`Take ${ab} off both sides: ${f(c)} − ${ab} = ${f(r.R)}, so ${a===1?'x':a+'x'} = ${f(r.R)}.`);
+    else if(b<0) out.push(`The left side is ${ab} short, so add ${ab} to both sides: ${f(c)} + ${ab} = ${f(r.R)}, so ${a===1?'x':a+'x'} = ${f(r.R)}.`);
+    out.push((a===1?`Only one x, so nothing to share: <b>x = ${x}</b>`:`Share both sides into ${a} equal groups: ${f(r.R)} ÷ ${a} ${Q} <b>${x}</b>, so x = ${x}`)+(ex.id==='sweets'||ex.id==='age'||ex.id==='mobile'||ex.id==='perim'?` ${u}.`:'.')
+      +(r.x<0?' A <b>negative</b> answer: the maths works, but the story cannot be true (you cannot have less than nothing).':r.x===0?' Zero: the unknown amount is nothing at all.':!r.whole&&(ex.id==='sweets'||ex.id==='age')?' Not a whole number, so the story cannot work out exactly.':''));
+    out.push(`Check: ${a} × ${x} ${b<0?'−':'+'} ${ab} ${Q} ${f(c)}. ✓`); }
+  else { const e=r.e, k=r.k;
+    const st=ex.id==='plans'&&b>=0&&c>=0?`Plan 1 costs ${ab} to join plus ${a} a month; plan 2 costs ${f(c)} plus ${e} a month. After how many months (x) do they cost the same? `
+      :ex.id==='shops'&&b>=0?`Shop 1 charges ${ab} plus ${a} per item; shop 2 charges ${f(c)} plus ${e} per item. For how many items (x) do they cost the same? `:'';
+    out.push(st+`As an equation: <b>${r.eq}</b>`+(a>1&&!st?` (${a}x means ${a} times x).`:'.'));
+    out.push('An equation is a <b>balance scale</b>. With x on both sides, take the same x\'s and the same plain number off both sides.');
+    if(r.kind==='one'){
+      out.push(`Take ${e}x and ${ng(b)} off both sides: ${a} − ${e} = ${f(k)} x's are left, and ${f(c)} − ${ng(b)} = ${f(r.R)}. So ${f(k)}x = ${f(r.R)}.`);
+      out.push(`Divide both sides by ${ng(k)}: ${f(r.R)} ÷ ${ng(k)} ${Q} <b>${x}</b>, so x = ${x}.`+(ex.id==='plans'||ex.id==='shops'?(r.x>0?` After ${x} ${u} the two cost the same.`:' A zero or negative answer means they never cost the same in real life.'):''));
+      out.push(`Check: both sides come to ${a} × ${x} ${b<0?'−':'+'} ${ab} ${Q} ${f(a*r.x+b,2)}. ✓`); }
+    else if(r.kind==='none') out.push(`Both sides have ${a} x's, so they cancel and leave ${f(b)} = ${f(c)}, which is never true: <b>no solution</b>.`+(ex.id==='shops'?' The shops add the same each time but start at different prices, so they never match.':''));
+    else out.push(`Both sides are exactly the same, so <b>every</b> value of x works: endless solutions.`); }
+  out.push(r.two&&r.kind!=='one'?'Try it: move the "x on the right" slider so the two sides have different numbers of x\'s, and one answer appears.':r.two?'Try it: make "x on the right" equal to "number of x\'s" and see the answer become no solution (or every x).':'Try it: change the "other side c" slider and watch the green x answer on the scale change.');
+  return out; },
 talk(p,r,ex){ const o={eq:r.eq,a:r.a,b:fmt(Math.abs(r.b)),c:fmt(r.c),R:fmt(r.R),x:r.xs,u:tx(ex.id+'.u')};
   if(r.two){ Object.assign(o,{e:r.e,k:r.k,cc:fmt(r.c),bb:fmt(r.b),x:r.xs}); const t4=tx('t4.'+(ex.id==='plans'||ex.id==='shops'?ex.id:'two'),o);
     return [tx(r.kind==='one'?'t1e':r.kind==='all'?'t1all':'t1none',o),tx('t2e',o),tx('t3e',o),t4,tx('t5r')]; }

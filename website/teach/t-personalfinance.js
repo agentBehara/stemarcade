@@ -41,6 +41,39 @@ vals(p,r,ex){ const k=r.k, u=this.unit(ex);
   if(k===2) return [['A = a + c × n',fmt(r.a)+' + '+fmt(r.c)+' × '+r.n+' = '+fmt(r.TA)],['B = b + d × n',fmt(r.b)+' + '+fmt(r.d)+' × '+r.n+' = '+fmt(r.TB)],[tx('v.cheap',{n:r.n}),r.TA===r.TB?tx('c.same'):r.TA<r.TB?'A':'B'],[tx('v.even'),r.beOk?fmt(r.be,1):tx('v.never')]];
   if(k===3) return [[tx('v.u1',{u}),isFinite(r.u1)?F2(r.u1):'—'],[tx('v.u2',{u}),isFinite(r.u2)?F2(r.u2):'—'],[tx('v.best'),r.win===0?tx('c.same'):tx('c.pack'+r.win)]];
   return [[tx('v.si'),F2(r.SI)],[tx('v.ci'),F2(r.CI)],[tx('v.gap'),F2(r.gap)],[tx('v.dbl'),isFinite(r.dbl)?String(r.dbl):'—']]; },
+simple(p,r,ex){ const out=[], k=r.k, f=fmt, u=this.unit(ex), N=v=>+String(fmt(v,2)).replace(/,/g,''), Q=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const note=' (Practice numbers, no real currency.)';
+  if(k===0){
+    out.push(`You get ${f(r.a)} a month. Bills take ${f(r.b)} and other spending ${f(r.c)}. You want to save ${f(r.d)} for a bike.`+note);
+    out.push('A <b>budget</b> lists money in and money out. What is left over is your <b>saving</b>.');
+    out.push(`Saving each month: ${f(r.a)} − ${f(r.b)} − ${f(r.c)} = <b>${f(r.S)}</b>.`+(r.S<0?' That is <b>negative</b>: you spend more than you get (overspending).':''));
+    out.push(r.S>0?`Months to reach ${f(r.d)}: ${f(r.d)} ÷ ${f(r.S)}, rounded up = <b>${r.mon}</b> month${r.mon===1?'':'s'}.`:'With no money left each month, the goal can <b>never</b> be reached: cut spending or earn more.');
+    out.push('Try it: lower the spending slider (c) and watch the green saving bar grow and the goal come sooner.'); }
+  else if(k===1){
+    out.push(`A first café job pays ${f(r.a)} a month basic, plus ${r.n} hour${r.n===1?'':'s'} of overtime at 1.5 times the hourly rate.`+note);
+    out.push('<b>Gross pay</b> is everything you earn. <b>Deductions</b> (tax, national insurance, pension) come off it. What you take home is <b>net pay</b>.');
+    out.push(`Hourly rate: ${f(r.a)} ÷ 160 hours ${Q(N(r.a)/160,r.hr)} ${fmt(r.hr,2)}. Overtime: ${r.n} × 1.5 × ${fmt(r.hr,2)} ${Q(r.n*1.5*N(r.hr),r.ot)} ${fmt(r.ot,2)}. Gross ${Q(N(r.a)+N(r.ot),r.G)} <b>${fmt(r.G,2)}</b>.`);
+    out.push(`Pay above the tax-free ${f(r.c)} is taxed: tax ${fmt(r.T,2)} + insurance ${fmt(r.NI,2)} + pension ${fmt(r.P,2)} ≈ ${fmt(r.D,2)}. Net = ${fmt(r.G,2)} − ${fmt(r.D,2)} ${Q(N(r.G)-N(r.D),r.N)} <b>${fmt(r.N,2)}</b>.`);
+    out.push('Try it: raise the tax rate and watch the pink tax bar grow and the green net bar shrink.'); }
+  else if(k===2){
+    out.push(`Plan A costs ${f(r.a)} upfront and ${f(r.c)} a month. Plan B costs ${f(r.b)} upfront and ${f(r.d)} a month. You keep it ${r.n} month${r.n===1?'':'s'}.`+note);
+    out.push('Compare the <b>total cost</b> over the whole time, not just the monthly price.');
+    out.push(`Plan A: ${f(r.a)} + ${f(r.c)} × ${r.n} = <b>${f(r.TA)}</b>. Plan B: ${f(r.b)} + ${f(r.d)} × ${r.n} = <b>${f(r.TB)}</b>.`);
+    out.push((r.TA===r.TB?'Both cost the same.':`Plan ${r.TA<r.TB?'A':'B'} is cheaper by ${f(Math.abs(r.TA-r.TB))}.`)+(r.beOk?` They cost the same after about ${fmt(r.be,1)} months.`:' Their totals never cross.'));
+    out.push('Try it: change the number of months and watch which plan\'s line ends lower.'); }
+  else if(k===3){
+    out.push(`Pack 1 costs ${f(r.a)} for ${f(r.c)} ${u}; pack 2 costs ${f(r.b)} for ${f(r.d)} ${u}. Which is better value?`+note);
+    out.push(`Compare the price of the <b>same amount</b>: the price for every 100 ${u}.`);
+    out.push((isFinite(r.u1)?`Pack 1: ${f(r.a)} ÷ ${f(r.c)} × 100 ≈ ${fmt(r.u1,2)}. `:`Pack 1 has 0 ${u}: no price per 100 (cannot divide by 0). `)+(isFinite(r.u2)?`Pack 2: ${f(r.b)} ÷ ${f(r.d)} × 100 ≈ ${fmt(r.u2,2)}.`:`Pack 2 has 0 ${u}: no price per 100.`));
+    out.push(r.win===0?'They are the <b>same value</b>.':`Pack ${r.win} is <b>better value</b> (lower price per 100 ${u}), but only if you will use it all.`);
+    out.push('Try it: change a price and watch the cheaper-per-100 bar switch.'); }
+  else {
+    out.push(`Put ${f(r.a)} in savings at ${f(r.rt)}% a year (percent: out of every 100) for ${r.n} year${r.n===1?'':'s'}.`+note);
+    out.push('<b>Simple</b> interest pays the same amount every year. <b>Compound</b> interest pays interest on the interest too, so it grows faster.');
+    out.push(`Simple: ${f(r.a)} × ${f(r.rt)} ÷ 100 × ${r.n} ${Q(N(r.a)*N(r.rt)/100*r.n,r.SI)} ${fmt(r.SI,2)}. Compound: ≈ <b>${fmt(r.CI,2)}</b>, which is ${fmt(r.gap,2)} more.`);
+    out.push(isFinite(r.dbl)?`With compound interest the money doubles in about ${r.dbl} years.`:'At 0% nothing grows, so the money never doubles.');
+    out.push('Try it: raise the years and watch the compound curve pull away from the simple straight line.'); }
+  return out; },
 talk(p,r,ex){ const k=r.k, u=this.unit(ex), w=r.TA===r.TB?'—':r.TA<r.TB?'A':'B';
   const o={a:fmt(r.a),b:fmt(r.b),c:fmt(r.c),d:fmt(r.d),o:fmt(r.out),s:fmt(Math.abs(r.S)),g:isFinite(r.mon)?r.mon:'—',n:r.n,r:fmt(r.rt),G:F2(r.G),ot:F2(r.ot),D:F2(r.D),T:F2(r.T),NI:F2(r.NI),P:F2(r.P),N:F2(r.N),
     A:fmt(r.TA),B:fmt(r.TB),w,gp:fmt(Math.abs(r.TA-r.TB)),be:r.beOk?fmt(r.be,1):'—',u,u1:F2(r.u1),u2:F2(r.u2),W:r.win?tx('c.pack'+r.win):tx('c.same'),SI:F2(r.SI),CI:F2(r.CI),x:F2(r.gap),y:isFinite(r.dbl)?r.dbl:'—'};

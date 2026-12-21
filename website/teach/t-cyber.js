@@ -37,6 +37,36 @@ vals(p,r,ex){ if(ex.id==='pubkey'){ const k=RS(r); return [['m',String(k.m)],['c
   if(ex.id==='caesar') return [[tx('v.key'),String(r.k)],[tx('v.keys'),'25'],[tx('v.sub'),'26! ≈ 4 × 10^26']];
   const v=[[tx('p.L'),fmt(r.L)],[tx('p.N'),fmt(r.N)],[tx('v.comb'),'N^L = '+pow10(r.lg)],[tx('v.H'),fmt(r.H,1)+' '+tx('u.bits')],[tx('v.t'),human(r.tlg)]];
   if(ex.id==='twofa') v.push([tx('v.H2'),fmt(r.H2,1)+' '+tx('u.bits')]); return v; },
+simple(p,r,ex){ const out=[], id=ex.id, L=fmt(r.L), N=fmt(r.N), big=r.lg>=15, pl=(n,w)=>n===1?'1 '+w:fmt(n)+' '+w+'s';
+  const cnt=big?`about 1 followed by ${Math.floor(r.lg)} zeros`:fmt(Math.round(Math.pow(10,r.lg))), tm=human(r.tlg), tm2=tm.replace(/10\^(\d+)/,(m,e)=>+e<=9?fmt(10**+e):'1 followed by '+e+' zeros');
+  if(id==='caesar'){ const k=r.k, A=AZ[k], Z=AZ[(25+k)%26];
+    out.push(`A secret note uses a <b>Caesar cipher</b>: every letter moves ${k} place${k===1?'':'s'} along the alphabet (the "key" is ${k}).`);
+    out.push(`So A becomes ${A}, B becomes ${AZ[(1+k)%26]}, and the alphabet wraps round: Z becomes ${Z}. To read it, move each letter ${k} back.`);
+    out.push('But there are only <b>25</b> possible shifts. Anyone can try them all by hand in a few minutes, so this code is <b>weak</b>.');
+    out.push('Real codes use keys with so many possibilities that even the fastest computers could never try them all.');
+    out.push('Try it: move the length L slider (here it sets the shift) and watch the blue secret letters change.'); return out; }
+  if(id==='pubkey'){ const k=RS(r);
+    out.push(`A wants to send the secret number ${k.m} to B. B has posted an open padlock for everyone: the <b>public key</b> (3, 33).`);
+    out.push('<b>Public-key</b> codes use two keys: the public one can only lock, and only the private one, kept secret, can unlock.');
+    out.push(`Lock: ${k.m} × ${k.m} × ${k.m} = ${fmt(k.m**3)}. Divide by 33 and keep the remainder (what is left over): <b>${k.c}</b>. Anyone can see ${k.c}.`);
+    out.push(`Unlock: B multiplies 7 copies of ${k.c} together (7 is the private key) and keeps the remainder after dividing by 33. Out comes ${k.m} again.`);
+    out.push('Real keys are hundreds of digits long, so nobody can work out the private key from the public one.');
+    out.push('Try it: move the length L slider to change the secret number and watch the locked number c change.'); return out; }
+  const st={pin:`A phone PIN is ${pl(r.L,'place')} long, and each place can be any of ${N} symbols${r.N===10?' (the digits 0 to 9)':''}.`,
+    school:`A school login password is ${pl(r.L,'character')} long, and each can be any of ${N} symbols${r.N===62?' (small letters, capitals and digits)':''}.`,
+    phrase:`A passphrase is ${pl(r.L,'letter')} long, and each place can be any of ${N} symbols${r.N===26?' (the small letters a to z)':''}.`,
+    phish:`A trick message (phishing) wants your password: ${pl(r.L,'character')}, each one of ${N} symbols.`,
+    twofa:`To log in you need a password, ${pl(r.L,'character')} from ${N} symbols, plus a 6-digit code from your phone.`}[id]||`A password is ${L} long with ${N} symbols per place.`;
+  out.push(st);
+  out.push('A password is strong when there are <b>too many</b> possible passwords to try. Each extra place multiplies the number of possibilities.');
+  out.push(`${N} multiplied by itself ${L} time${r.L===1?'':'s'} = <b>${cnt}</b> possible passwords. That is a strength of ${fmt(r.H,1)} bits (every extra bit doubles the guesses needed).`);
+  out.push(`A computer guessing a billion times a second would need ${r.tlg<0?'<b>under 1 second</b>':'about <b>'+tm2+'</b>'} to try them all.`+(r.tlg<Math.log10(86400)?' That is <b>weak</b>.':''));
+  if(id==='pin') out.push('That is why phones lock after a few wrong PINs. Never use a birthday.');
+  else if(id==='phish') out.push('But even a strong password is useless if you type it into a fake page. Stop, check another way, and tell an adult.');
+  else if(id==='twofa') out.push(`With the code it becomes about ${fmt(r.H2,1)} bits, and a stolen password alone is not enough.`);
+  else out.push('Use a different password for each account, so one leak does not open them all.');
+  out.push('Try it: make the length L longer and watch the strength bar grow much faster than adding more symbols.');
+  return out; },
 talk(p,r,ex){ const id=ex.id, o={L:fmt(r.L),N:fmt(r.N),H:fmt(r.H,1),c:pow10(r.lg),t:human(r.tlg),k:String(r.k),H2:fmt(r.H2,1)};
   if(id==='pubkey'){ const k=RS(r); o.m=String(k.m); o.c=String(k.c); return [tx('t1.pubkey',o),tx('t2.pubkey'),tx('t3.pubkey'),tx('t4'),tx('t5'),tx('t6'),tx('t7')]; }
   return [tx(id==='caesar'?'t1c':'t1',o),tx('t2.'+id,o),tx('t3.'+id),tx('t4'),tx('t5'),tx('t6'),tx('t7')]; },

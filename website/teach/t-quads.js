@@ -46,11 +46,48 @@ vals(p,r,ex){ const o=this.info(p,ex), m=v=>fmt(v)+' m', d=v=>fmt(v,1)+'°';
     return [[tx('v.med')+' AD',m(o.med)],['AG',m(o.AG)],['GD',m(o.GD)],['AG ÷ GD',fmt(o.AG/Math.max(o.GD,1e-9),2)]]; }
   return [[tx('v.sides'),o.sides.map(v=>fmt(v)).join(', ')+' m'],[tx('v.angs'),o.angs.map(d).join(', ')],[tx('v.sum'),d(o.angs.reduce((x,y)=>x+y,0))],
     [tx('v.diag'),m(o.d1)+', '+m(o.d2)],[tx('v.cross'),d(o.cross)],[tx('v.area'),fmt(o.area)+' m²']]; },
+simple(p,r,ex){ const out=[], o=this.info(p,ex), s=o.s, F=v=>fmt(v), D=v=>fmt(v,1), sum=D(o.angs.reduce((x,y)=>x+y,0)), sq=Math.abs(o.angs[0]-90)<0.5;
+  const four='Any four-sided shape (quadrilateral) splits into 2 triangles along a diagonal (a corner-to-corner line), so its 4 angles add to 2 × 180 = <b>360°</b>.';
+  if(s==='para'){
+    out.push(`A folding gate is a <b>parallelogram</b>: a slanted rectangle whose opposite sides are parallel (never meet). Its sides are ${F(o.sides[0])} m and ${F(o.sides[1])} m.`);
+    out.push(four);
+    out.push(`Opposite angles are equal, and neighbours add to 180°: ${D(o.angs[0])} + ${D(o.angs[1])} = 180. All four: ${sum}°.`);
+    out.push(`The diagonals (${F(o.d1)} m and ${F(o.d2)} m) cut each other exactly in half.`+(sq?' At 90° it is a <b>rectangle</b>, and the diagonals are equal too.':''));
+    out.push('Try it: set the angle to 90° and watch the gate become a rectangle with equal diagonals.'); }
+  else if(s==='rhom'){
+    out.push(`A floor tile is a <b>rhombus</b>: all 4 sides equal (${F(o.sides[0])} m), like a pushed-over square.`);
+    out.push(four);
+    out.push(`The diagonals (${F(o.d1)} m and ${F(o.d2)} m) cross at ${D(o.cross)}°: a right angle, and each cuts the other in half.`);
+    out.push(`Area = half of diagonal × diagonal: ${F(o.d1)} × ${F(o.d2)} ÷ 2 ≈ <b>${F(o.area)} m²</b>.`+(sq?' At 90° the rhombus is a <b>square</b>.':''));
+    out.push('Try it: change the angle toward 90° and watch the two diagonals become equal.'); }
+  else if(s==='kite'){
+    out.push(`A festival kite has two pairs of equal sides next to each other: ${F(o.sides[0])} m and ${F(o.sides[1])} m.`+(p.b<o.sides[1]-1e-9?' (The long side was too short to close the shape, so the board lengthened it.)':''));
+    out.push(four);
+    out.push(`The long stick (spine) is a line of <b>symmetry</b> (fold line): the two angles between unequal sides are equal, ${D(o.angs[1])}° each.`);
+    out.push(`The two sticks (diagonals, ${F(o.d1)} m and ${F(o.d2)} m) cross at ${D(o.cross)}°, a right angle.`);
+    out.push('Try it: change the angle at the top and watch the cross-stick get longer or shorter.'); }
+  else if(s==='trap'){
+    out.push(`A canal's cross-section is a <b>trapezium</b>: one pair of parallel sides, the top (${F(o.sides[2])} m) and the bottom (${F(o.sides[0])} m), ${F(p.h)} m apart.`);
+    out.push(four);
+    out.push(`The slanted sides are equal, so the two bottom angles match: ${D(o.angs[0])}° and ${D(o.angs[1])}°. The two angles along one slanted side add to 180°: ${D(o.angs[0])} + ${D(o.angs[3])} = 180.`);
+    out.push(`Area = average of the parallel sides × height: (${F(o.sides[2])} + ${F(o.sides[0])}) ÷ 2 × ${F(p.h)} ≈ <b>${F(o.area)} m²</b> of water when full.`);
+    out.push('Try it: make the top as long as the bottom and watch the trapezium become a rectangle.'); }
+  else if(s==='mid'){
+    out.push(`An A-frame ladder makes a triangle. A bar joins the middles (midpoints) of its two legs. The floor gap AB is ${F(o.sides[0])} m.`);
+    out.push('<b>Mid-point rule</b>: a line joining the middles of two sides of a triangle is parallel to the third side and exactly <b>half</b> as long.');
+    out.push(`So the bar = ${F(o.sides[0])} ÷ 2 = <b>${F(o.mseg)} m</b>, and it is parallel to the floor.`);
+    out.push('Try it: spread the ladder wider and watch the bar grow at half the rate.'); }
+  else {
+    out.push(`A cardboard triangle. A <b>median</b> is a line from a corner to the middle of the opposite side; here AD is ${F(o.med)} m.`);
+    out.push('All three medians meet at one point, the <b>centroid</b> G: the balance point. The triangle balances on a pencil there.');
+    out.push(`G splits each median 2 : 1: AG = ${F(o.AG)} m and GD = ${F(o.GD)} m, and ${F(o.AG)} ≈ 2 × ${F(o.GD)}.`);
+    out.push('Try it: change a side and watch G move, always two thirds of the way down each median.'); }
+  return out; },
 talk(p,r,ex){ const o=this.info(p,ex), F=v=>fmt(v), D=v=>fmt(v,1), s=o.s;
   if(s==='para') return [tx('t1.para',{a:F(o.sides[0]),b:F(o.sides[1]),x:D(o.angs[0]),y:D(o.angs[1]),d1:F(o.d1),d2:F(o.d2),h1:F(o.d1/2),h2:F(o.d2/2)}),tx(Math.abs(o.angs[0]-90)<0.5?'t2.rect':'t2.para'),tx('t3.cond'),tx('t3.sym'),tx('t4.sum'),tx('t5.fam')];
   if(s==='rhom') return [tx('t1.rhom',{a:F(o.sides[0]),d1:F(o.d1),d2:F(o.d2),c:D(o.cross),A:F(o.area)}),tx(Math.abs(o.angs[0]-90)<0.5?'t2.sq':'t2.rhom'),tx('t3.rhom'),tx('t4.sum'),tx('t5.fam')];
   if(s==='kite') return [tx('t1.kite',{a:F(o.sides[0]),b:F(o.sides[1]),d1:F(o.d1),d2:F(o.d2),c:D(o.cross),x:D(o.angs[1])}),tx('t2.kite'),tx('t3.kite'),tx('t4.sum'),tx('t5.fam')];
-  if(s==='trap') return [tx('t1.trap',{a:F(o.sides[2]),b:F(o.sides[0]),x:D(o.angs[0]),y:D(o.angs[3]),d1:F(o.d1),d2:F(o.d2)}),tx('t2.trap'),tx('t3.trap'),tx('t4.sum'),tx('t5.fam')];
+  if(s==='trap') return [tx('t1.trap',{a:F(o.sides[2]),b:F(o.sides[0]),x:D(o.angs[0]),y:D(o.angs[1]),d1:F(o.d1),d2:F(o.d2)}),tx('t2.trap'),tx('t3.trap'),tx('t4.sum'),tx('t5.fam')];
   if(s==='mid') return [tx('t1.mid',{b:F(o.sides[0]),m:F(o.mseg)}),tx('t2.mid'),tx('t3.mid'),tx('t4.mid')];
   return [tx('t1.cen',{m:F(o.med),g:F(o.AG),d:F(o.GD)}),tx('t2.cen'),tx('t3.cen'),tx('t4.cen')]; },
 draw(c,W,H,p,r,t,ex){

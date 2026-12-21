@@ -32,6 +32,32 @@ calc(p){ const a=clamp(+p.a||1,1,200), b=clamp(+p.b||0.5,0.5,100), m=md(p.id), A
 vals(p,r,ex){ if(ex.id==='cube') return [[tx('v.id'),'(a + b)³ = a³ + 3a²b + 3ab² + b³'],['a, b',fmt(r.a)+', '+fmt(r.b)+' cm'],['a³, 3a²b',fmt(r.a**3)+', '+fmt(3*r.A*r.b)],['3ab², b³',fmt(3*r.a*r.B)+', '+fmt(r.b**3)],['(a + b)³',fmt(r.s**3)+' cm³']];
   const u=exT(this,ex,'u');
   return [[tx('v.id'),FORM[r.m]],['a',fmt(r.a)+U(u)],['b',fmt(r.b)+U(u)],['a²',fmt(r.A)],['2ab',fmt(2*r.AB)],['b²',fmt(r.B)],[r.lhs,fmt(r.v)]]; },
+simple(p,r,ex){ const out=[], f=fmt, a=f(r.a), b=f(r.b), A=f(r.A), B=f(r.B), AB=f(r.AB), AB2=f(2*r.AB), v=f(r.v), u=exT(this,ex,'u')||'', U2=u?' '+u+'²':'';
+  const N=x=>+String(fmt(x)).replace(/,/g,''), Q=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  if(ex.id==='cube'){ const s=f(r.s);
+    out.push(`A cube with edges ${a} + ${b} = ${s} cm is cut into 8 blocks. How much space does it fill?`);
+    out.push('Cutting each edge into two parts (a and b) splits the cube into <b>8 blocks</b>: 1 big cube, 3 slabs, 3 rods and 1 small cube.');
+    out.push(`Red big cube: ${a} × ${a} × ${a} = ${f(r.a**3)}. Three blue slabs: 3 × ${a} × ${a} × ${b} = ${f(3*r.A*r.b)}. Three green rods: 3 × ${a} × ${b} × ${b} = ${f(3*r.a*r.B)}. Yellow small cube: ${f(r.b**3)}.`);
+    out.push(`Add them: <b>${f(r.s**3)} cm³</b>, the same as ${s} × ${s} × ${s}.`);
+    out.push('Try it: change b and watch the slabs, rods and small cube grow.'); return out; }
+  const fl={path:`A square garden ${a} m on each side, with a ${b} m strip added`,mental:`Mental maths with ${a} and ${b}`,tiles:`A tile design with sides ${a} cm and ${b} cm`,fields:`Two square fields, ${a} m and ${b} m on a side`}[ex.id];
+  if(r.m===0){
+    out.push(`${fl}: work out (${a} + ${b})², the area of a square with side ${a} + ${b} = ${f(r.s)}. (² means times itself.)`);
+    out.push('Draw it as <b>areas</b>: the big square splits into a square a × a, a small square b × b, and <b>two</b> rectangles a × b'+` (here a = ${a}, b = ${b}).`);
+    out.push(`${A} + ${AB} + ${AB} + ${B} = <b>${v}</b>${U2}. Easier than ${f(r.s)} × ${f(r.s)} in your head!`);
+    out.push(`Check: ${f(r.s)} × ${f(r.s)} ${Q(N(r.s)*N(r.s),r.v)} ${v}. ✓ It is not just ${A} + ${B}: the two rectangles (${AB2}) would be missing.`); }
+  else if(r.m===1){
+    out.push(`${fl}: work out (${a} − ${b})², a square with side ${a} − ${b} = ${f(r.d)}. (² means times itself.)`);
+    out.push('Draw it as <b>areas</b>: start with the square a × a, cut off two strips a × b, then add back the small b × b corner (it was cut twice)'+` (here a = ${a}, b = ${b}).`);
+    out.push(`${A} − 2 × ${AB} + ${B} = <b>${v}</b>${U2}.`+(r.d<0?` Here ${a} − ${b} is negative, but a number times itself is never negative, so the answer is still positive.`:''));
+    out.push(`Check: ${f(r.d)} × ${f(r.d)} ${Q(N(r.d)*N(r.d),r.v)} ${v}. ✓`); }
+  else {
+    out.push(`${fl}: how much bigger is ${a}² than ${b}²? (² means times itself.)`);
+    out.push('Draw it as <b>areas</b>: cut the small square from a corner of the big one. The L-shape left over can be moved into a <b>rectangle</b> (a + b) by (a − b)'+` (here a = ${a}, b = ${b}).`);
+    out.push(`${A} − ${B} = <b>${v}</b>${U2}, and ${f(r.s)} × ${f(r.d)} ${Q(N(r.s)*N(r.d),r.v)} ${v} too. ✓`+(r.d<0?' The answer is negative: the "small" square is actually the bigger one.':''));
+    out.push(`Mental trick: ${a}² − ${b}² is quicker as ${f(r.s)} × ${f(r.d)}.`); }
+  out.push('Try it: pick a different identity in the list and watch the coloured area pieces rearrange.');
+  return out; },
 talk(p,r,ex){ const o={a:fmt(r.a),b:fmt(r.b),A:fmt(r.A),B:fmt(r.B),AB:fmt(r.AB),AB2:fmt(2*r.AB),s:fmt(r.s),d:fmt(r.d),v:fmt(r.v),chk:r.chk,lhs:r.lhs,d2:fmt(r.d*r.d),ds:fmt(r.A-r.B)};
   const t4=ex.id==='tiles'&&r.b>=r.a?'t4.tiles2':ex.id==='fields'&&r.b>=r.a?'t4.fields2':'t4.'+ex.id;
   if(ex.id==='cube') return [tx('t1.cube',{a:o.a,b:o.b,v:fmt(r.s**3),a3:fmt(r.a**3),b3:fmt(r.b**3),m:fmt(3*r.AB*r.s)}),tx('t2.cube'),tx('t5'),tx('t6')];

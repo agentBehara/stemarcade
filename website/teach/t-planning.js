@@ -49,6 +49,31 @@ vals(p,r,ex){ const k=r.k;
   if(k===1) return [[tx('v.dep',{z:zs(r.z1)}),hm(r.t)],[UTC,hm(r.u0)+dayS(norm(r.u0).day)],[tx('v.dur'),dur(r.dur)],[tx('v.arr',{z:zs(r.z2)}),hm(r.e)+dayS(norm(r.e).day)],[tx('v.dz'),(r.dz>=0?'+':'−')+dur(Math.abs(r.dz))]];
   if(k===2) return [[tx('v.T'),fmt(r.T)+' '+tx('c.days')],[tx('v.cp'),r.cp],[tx('v.fl'),TK.map((s,i)=>r.fl[i]>0?s+' '+r.fl[i]:null).filter(Boolean).join(', ')||'—']];
   const P=this.pack(ex,r), b=P.best; return [[tx('v.cont'),P.B.join(' × ')+' cm'],[tx('v.box'),r.a+' × '+r.b+' × '+r.c+' cm'],[tx('v.or'),b.x+' × '+b.y+' × '+b.z],[tx('v.n'),b.nx+' × '+b.ny+' × '+b.nz+' = '+b.n],[tx('v.pc'),fmt(b.pc,1)+'%']]; },
+simple(p,r,ex){ const out=[], k=r.k, nd=h=>{ const d=norm(h).day; return d>0?' the next day':d<0?' the day before':''; };
+  if(k===0){
+    out.push(`A ${ex.id==='bus'?'bus':'trip'} leaves at ${hm(r.t)} and takes ${dur(r.dur)} (h = hours, min = minutes).`);
+    out.push('The <b>24-hour clock</b> counts from 00:00 (midnight) to 23:59, so morning and evening never get mixed up. After 12:00, take away 12 for the 12-hour clock (pm).');
+    out.push(`${hm(r.t)} is ${h12(r.t)}. Add the journey: ${hm(r.t)} + ${dur(r.dur)} = <b>${hm(r.end)}</b>${nd(r.end)}.`);
+    out.push(`On a 12-hour clock that is ${h12(r.end)}. If the minutes pass 60, carry 1 hour; if the hours pass 24, it is the next day.`);
+    out.push('Try it: make the journey longer and watch the arrival clock pass midnight into the next day.'); }
+  else if(k===1){
+    out.push((ex.id==='call'?`A video call starts at ${hm(r.t)} in place A and lasts ${dur(r.dur)}; when does it end for a cousin in place B?`:`Leave place A at ${hm(r.t)} local time and travel for ${dur(r.dur)} to place B.`)+` A's clocks are ${zs(r.z1)} and B's are ${zs(r.z2)}.`);
+    out.push(`Every place sets its clock from one world time, <b>UTC</b>, plus or minus some hours (its time zone). To compare, change everything to UTC first.`);
+    out.push(`Start in UTC: ${hm(r.t)} − (${zs(r.z1).replace(UTC,'')}) = ${hm(r.u0)}${nd(r.u0)}. Add the trip: ${hm(r.u1)} UTC.`);
+    out.push(`Change to B's time: ${hm(r.u1)} + (${zs(r.z2).replace(UTC,'')}) = <b>${hm(r.e)}</b>${nd(r.e)} at B.`+(r.dz===0?' Same time zone, so no change.':''));
+    out.push('Try it: change the offset of B and watch the arrival clock jump by the same amount.'); }
+  else if(k===2){ const fl=TK.map((s,i)=>r.fl[i]>0?s+' ('+r.fl[i]+' spare day'+(r.fl[i]===1?'':'s')+')':null).filter(Boolean).join(', ');
+    out.push(`A school show needs 6 tasks, A to F. Some must wait for others: for example F (the show) waits for C, D and E. B takes ${r.D[1]} days, D ${r.D[3]}, E ${r.D[4]}.`);
+    out.push('Draw the tasks as a chain. The longest chain from start to finish is the <b>critical path</b>: it sets the shortest possible time.');
+    out.push(`Here the show needs at least <b>${r.T} days</b>. The critical path is ${r.cp}: any delay there delays the whole show.`);
+    out.push(fl?`Tasks off that path have spare time (float): ${fl}.`:'Every task is on a critical path: there is no spare time at all.');
+    out.push('Try it: make task B longer and watch the critical path switch to a different chain.'); }
+  else { const P=this.pack(ex,r), b=P.best;
+    out.push(`Pack boxes ${r.a} × ${r.b} × ${r.c} cm into a ${ex.id==='van'?'van':'shipping container'} ${P.B.join(' × ')} cm. How many fit?`);
+    out.push('Along each side, count how many <b>whole</b> boxes fit (round down: part of a box does not fit). Multiply the three counts. Turning the box can change the answer.');
+    out.push(`Best way round (${b.x} × ${b.y} × ${b.z}): ${b.nx} × ${b.ny} × ${b.nz} = <b>${b.n}</b> boxes, filling ${fmt(b.pc,1)}% of the space. The worst way fits only ${P.worst.n}.`+(b.n===0?' The box is too big to fit at all.':''));
+    out.push('Try it: change one box size by 1 cm and watch the count jump as rows fit or stop fitting.'); }
+  return out; },
 talk(p,r,ex){ const k=r.k; let o;
   if(k===0) o={s:hm(r.t),s12:h12(r.t),d:dur(r.dur),e:hm(r.end),e12:h12(r.end),day:dayS(norm(r.end).day)};
   else if(k===1) o={s:hm(r.t),z1:zs(r.z1),u:hm(r.u0),v:hm(r.u1),d:dur(r.dur),e:hm(r.e),z2:zs(r.z2),day:dayS(norm(r.e).day),dz:(r.dz>=0?'+':'−')+dur(Math.abs(r.dz)),UTC};

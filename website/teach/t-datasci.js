@@ -33,6 +33,19 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='library') return [[tx('v.raw'),fmt(r.n)],[tx('v.dup'),fmt(r.bad)],[tx('v.c9'),fmt(r.c9)],[tx('v.top'),tx('g.story')]];
   if(id==='icecream') return [[tx('v.days'),fmt(r.n)],[tx('v.miss'),fmt(r.bad)],['r',fmt(rIce(r),2)],[tx('v.lurk'),tx('c.temp')]];
   return [[tx('v.trips'),fmt(r.n)],[tx('v.nogps'),fmt(r.bad)],[tx('v.rain'),'40 %'],[tx('v.dry'),'15 %']]; },
+simple(p,r,ex){ const out=[], f=fmt, id=ex.id, n=f(r.n), b=f(r.bad), e=f(r.e), g=f(r.good), Q=Math.abs(r.n*r.e/100-r.bad)<1e-9?'=':'≈';
+  out.push({weather:`A weather station saved ${n} hourly temperature readings. ${e}% of them are the error code −999 (a broken sensor, not a real temperature).`,
+    library:`The school library log has ${n} loan records, but ${e}% are copies made when a book was scanned twice.`,
+    icecream:`For ${n} days, a town recorded ice creams sold and sunburn cases. ${e}% of the days have missing values.`,
+    bus:`A bus company logged ${n} trips by GPS. ${e}% of trips lost their GPS signal. Are buses late more often in rain?`}[id]);
+  out.push('Big data is too large to read by eye, so a program does it in steps: <b>collect</b>, <b>clean</b> (remove bad rows), <b>filter</b> (keep what answers the question), <b>group</b>, then draw a <b>chart</b>.');
+  out.push(`Bad rows: ${n} × ${e} ÷ 100 ${Q} ${b}${Q==="≈"?" (whole rows)":""}. After cleaning, ${n} − ${b} = <b>${g}</b> rows are left.`);
+  out.push({weather:r.bad?`Left in, the −999 values drag the average down to ${f(r.rawMean,1)} °C. Cleaned, the true average is <b>28 °C</b>: one bad value can hide the real pattern.`:'With no bad rows, the average is the true 28 °C.',
+    library:`Keeping only class 9 leaves ${f(r.c9)} loans. Grouping them by type shows <b>stories</b> are borrowed most. The record of who borrowed what (metadata, data about data) must be kept private.`,
+    icecream:`Sales and sunburn rise together (correlation r = ${f(rIce(r),2)}, near 1 means a strong link). But ice cream does not cause sunburn: <b>hot sunny days</b> cause both. Going together is not cause.`,
+    bus:`Of the clean trips, ${f(r.rain)} were on rainy days: 40% of those were late, against 15% on dry days. So buses are <b>late more often in rain</b>.`}[id]);
+  out.push(id==='weather'?'Try it: raise the "bad or missing rows" slider and watch the average before cleaning fall further from 28 °C.':'Try it: change the number of rows and see that the program does the same steps for 100 rows or 100,000.');
+  return out; },
 talk(p,r,ex){ const id=ex.id, v={n:fmt(r.n),b:fmt(r.bad),e:fmt(r.e),g:fmt(r.good),m:fmt(r.rawMean,1),d:fmt(r.day),c:fmt(r.c9),r:fmt(rIce(r),2),k:fmt(r.rain)};
   return [tx('t1.'+id,v),tx('t2.'+id,v),tx('t3'),tx('t4'),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

@@ -25,6 +25,25 @@ calc(p){ const s=clamp(+p.s||1,1,100), A=s*s, V=A*s, n=Math.round(s), int=Math.a
   return {s,A,V,int,n,lo,hi,lo2:lo*lo,hi2:hi*hi,odd:2*n-1,P:4*s}; },
 vals(p,r,ex){ const u=exT(this,ex,'u'), u2=exT(this,ex,'u2'), u3=exT(this,ex,'u3');
   return [[tx('v.s'),fmt(r.s)+U(u)],[tx('v.A'),fmt(r.A)+U(u2)],[tx('v.V'),fmt(r.V)+U(u3)],['√'+fmt(r.A),fmt(r.s)],['∛'+fmt(r.V),fmt(r.s)],[tx('v.ps'),tx(r.int?'c.yes':'c.no')]]; },
+simple(p,r,ex){ const out=[], f=fmt, N=v=>+String(fmt(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<1e-9*Math.max(1,Math.abs(x))?'=':'≈', s=f(r.s), ns=N(r.s);
+  if(ex.id==='garden') out.push(`A square garden has sides ${s} m (metres) long.`);
+  else if(ex.id==='tiles') out.push(`A square floor is ${s} tiles long on each side.`);
+  else if(ex.id==='box') out.push(`A cube-shaped box has every edge ${s} cm (centimetres) long.`);
+  else out.push(`Dots are set out in a square: ${s} dots along each side.`);
+  if(ex.id==='box'){
+    out.push('<b>Cubing</b> a number means multiplying three copies of it together: it counts the little 1 cm cubes that fill the box. The <b>cube root</b> goes back from that count to the edge.');
+    out.push(`${s} × ${s} × ${s} ${eq(ns*ns*ns,r.V)} <b>${f(r.V)} cm³</b> (cubic centimetres: little cubes 1 cm on each side).`);
+    out.push(`Going back: the cube root of ${f(r.V)} is ${eq(ns*ns*ns,r.V)==='='?'':'about '}${s}, because ${s} × ${s} × ${s} gives it back.`);
+    out.push(`If the edge doubles to ${f(2*r.s)} cm, the box holds 2 × 2 × 2 = 8 times as much: ${f(8*r.V)} cm³.`); }
+  else { const u2=ex.id==='garden'?' m² (square metres: squares 1 m on each side)':' '+exT(this,ex,'u2');
+    out.push('<b>Squaring</b> a number means multiplying it by itself: it counts the little squares inside a square. The <b>square root</b> goes backwards, from that count to the side.');
+    out.push(`${s} × ${s} ${eq(ns*ns,r.A)} <b>${f(r.A)}${u2}</b>. Going back: the square root of ${f(r.A)} is ${eq(ns*ns,r.A)==='='?'':'about '}${s}.`);
+    out.push(r.int?`${f(r.A)} is a <b>perfect square</b>: a whole number times itself.`+(ex.id==='pattern'&&r.odd>1?` It is also 1 + 3 + 5 + … + ${r.odd}: each new L-shaped layer adds the next odd number.`:'')
+      :`${f(r.A)} is <b>not a perfect square</b> (a whole number times itself): it lies between ${r.lo2} (${r.lo} × ${r.lo}) and ${r.hi2} (${r.hi} × ${r.hi}).`);
+    if(ex.id==='garden') out.push(`To fence it you need the side: 4 × ${s} ${eq(4*ns,r.P)} ${f(r.P)} m of fence.`);
+    if(ex.id==='tiles') out.push(`Doubling the side to ${f(2*r.s)} needs 4 times the tiles (${f(4*r.A)}), not twice as many.`); }
+  out.push(`Try it: move the side slider and watch the gold number grow much faster than the side.`);
+  return out; },
 talk(p,r,ex){ const o={s:fmt(r.s),A:fmt(r.A),V:fmt(r.V),u:exT(this,ex,'u'),u2:exT(this,ex,'u2'),u3:exT(this,ex,'u3'),o:r.odd,lo:r.lo,hi:r.hi,lo2:r.lo2,hi2:r.hi2,P:fmt(r.P),s2:fmt(2*r.s),A4:fmt(4*r.A),V8:fmt(8*r.V)};
   const N=Math.max(2,Math.round(r.s*r.s)), mm=MUL(N,2);
   return [tx('t1',o),tx('t2',o),tx(r.int?'t3.i':'t3.f',o),tx('t4.'+ex.id,o),tx('t5',{n:N,f:PF(N).join(' × '),m:mm,q:N*mm,r:fmt(Math.sqrt(N*mm))})]; },

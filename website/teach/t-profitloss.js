@@ -24,6 +24,23 @@ vals(p,r,ex){ const o=[[exT(this,ex,'lc')+' (CP)',fmt(p.C)]];
   if(p.d>0) o.push([tx('v.mp')+' (MP)',fmt(p.M)],[tx('v.off')+' '+fmt(p.d)+' %',fmt(r.off)]);
   o.push([exT(this,ex,'ls')+' (SP)',fmt(r.S)]);
   o.push([tx('v.'+r.k),fmt(Math.abs(r.P))]); if(r.k!=='e') o.push([tx('v.pc'+r.k),fmt(Math.abs(r.pc))+' %']); return o; },
+simple(p,r,ex){ const out=[], N=v=>+String(fmt(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const C=fmt(p.C), S=fmt(r.S), M=fmt(p.M), dis=p.d>0?`, with a ${fmt(p.d)}% discount (money taken off the tag price)`:'';
+  const st={mango:`A shopkeeper paid ${C} for a crate of mangoes and sells them for ${p.d>0?'a tag price of '+M:S}${dis}.`,
+    festival:`A shop's cost for a gift is ${C}. Its tag price (marked price) is ${M}${p.d>0?', and the festival sale takes '+fmt(p.d)+'% off it':' with no sale discount'}.`,
+    bike:`You bought a bicycle for ${C} and resell it ${p.d>0?'at a tag price of '+M:'for '+S}${dis}.`,
+    fair:`A school fair stall spent ${C} on ingredients and took in ${p.d>0?M+' before a '+fmt(p.d)+'% discount':S} from sales.`}[ex.id];
+  out.push(st);
+  out.push('The <b>cost price</b> is what you paid; the selling price is what you get. Sell for more and you make a <b>profit</b>; sell for less, a loss.');
+  if(p.d>0) out.push(`First the discount: ${M} × ${fmt(p.d)} ÷ 100 ${eq(N(p.M)*N(p.d)/100,r.off)} ${fmt(r.off)} off, so the selling price is ${M} − ${fmt(r.off)} ${eq(N(p.M)-N(r.off),r.S)} <b>${S}</b>.`);
+  if(r.k==='e') out.push(`Selling price ${S} and cost price ${C} are equal, so there is <b>no profit and no loss</b>: you just get your money back.`);
+  else { const P=fmt(Math.abs(r.P)), pc=fmt(Math.abs(r.pc)), w=r.k==='p'?'profit':'loss';
+    out.push(r.k==='p'?`${S} − ${C} ${eq(N(r.S)-N(p.C),Math.abs(r.P))} <b>${P}</b>. The selling price is bigger, so this is a <b>profit</b> of ${P}.`
+      :`${C} − ${S} ${eq(N(p.C)-N(r.S),Math.abs(r.P))} <b>${P}</b>. The selling price is smaller, so this is a <b>loss</b> of ${P}.`);
+    out.push(`As a percent of what you paid: ${P} ÷ ${C} × 100 ${eq(N(Math.abs(r.P))/N(p.C)*100,Math.abs(r.pc))} <b>${pc}%</b> ${w}. So ${pc} ${w==='profit'?'gained':'lost'} for every 100 put in.`); }
+  out.push(ex.id==='festival'&&p.M>p.C?(r.k==='l'?`Try it: lower the discount slider below ${fmt(r.dmax)}% and watch the red selling-price bar turn green as it passes the purple cost bar.`:`Try it: raise the discount slider past ${fmt(r.dmax)}% and watch the green selling-price bar turn red as it drops below the purple cost bar.`)
+    :r.k==='l'?'Try it: move the MP (price) slider up past the purple cost bar and watch the red selling-price bar turn green for a profit.':'Try it: move the MP (price) slider below the purple cost bar and watch the green selling-price bar turn red for a loss.');
+  return out; },
 talk(p,r,ex){
   const t1=p.d>0?tx('t1d',{M:fmt(p.M),d:fmt(p.d),S:fmt(r.S),o:fmt(r.off)}):tx('t1n',{S:fmt(r.S),C:fmt(p.C)});
   const t2=tx('t2'+r.k,{S:fmt(r.S),C:fmt(p.C),P:fmt(Math.abs(r.P)),pc:fmt(Math.abs(r.pc))});

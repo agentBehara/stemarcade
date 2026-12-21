@@ -34,6 +34,18 @@ vals(p,r,ex){ const a=exT(this,ex,'a'), b=exT(this,ex,'b');
   else if(r.m===2) rows.push([tx('v.rel'),r.eq?'A = B':r.sm+' ⊆ '+r.bg],['n(P(A))','2'+sup(r.A)+' = '+r.pA]);
   else if(r.m===3) rows.push(["n(A′)",fmt(r.U-r.A)],["n(B′)",fmt(r.U-r.B)],["n(A′ ∩ B′)",fmt(r.ne)],["n(A′ ∪ B′)",fmt(r.U-r.X)]);
   return rows; },
+simple(p,r,ex){ const out=[], f=fmt, a=exT(this,ex,'a'), b=exT(this,ex,'b'), u0=exT(this,ex,'u'), u=r.U===1?(u0==='people'?'person':u0.replace(/s$/,'')):u0;
+  const verb={sport:'play',drinks:'drink',clubs:'are in the',library:'read'}[ex.id]||'like';
+  out.push(`Count ${f(r.U)} ${u} in all. ${f(r.A)} ${verb} ${a} (blue circle A) and ${f(r.B)} ${verb} ${b} (red circle B); ${f(r.X)} ${r.X===1?'is':'are'} in <b>both</b>.`);
+  out.push('A <b>Venn diagram</b> draws each group as a circle inside a box of everyone; the overlap holds those in both. Just adding the two groups counts the overlap twice.');
+  if(r.adj) out.push(`Careful: with these numbers "both" can only be from ${f(r.lo)} to ${f(r.hi)} (no group can be bigger than the total), so the board uses ${f(r.X)}.`);
+  out.push(`Only ${a}: ${f(r.A)} − ${f(r.X)} = ${f(r.oa)}. Only ${b}: ${f(r.B)} − ${f(r.X)} = ${f(r.ob)}. In at least one: ${f(r.A)} + ${f(r.B)} − ${f(r.X)} = <b>${f(r.un)}</b>.`);
+  out.push(`Neither: ${f(r.U)} − ${f(r.un)} = <b>${f(r.ne)}</b>`+(r.ne===0?', so everyone is in at least one circle.':', outside both circles.'));
+  if(r.m===1) out.push(r.A===0?'Group A is empty (no members), written ∅.':`Number the ${a} group 1, 2, 3 …: as a <b>list</b> in curly brackets, A = ${r.rA}`+(r.A>4?' (dots mean "and so on")':'')+`; as a <b>rule</b>, "the whole numbers from 1 to ${f(r.A)}".`);
+  else if(r.m===2) out.push(r.eq?'Here A and B have exactly the same members, so they are <b>equal sets</b>.':`All ${f(r.ns)} in ${r.sm} are also in ${r.bg}: ${r.sm} is a <b>subset</b> of ${r.bg} (a group inside a bigger one). `+(r.A<=30?`A has ${r.pA} sub-groups (2 multiplied by itself ${f(r.A)} times), counting the empty one.`:`A has 2 multiplied by itself ${f(r.A)} times sub-groups: too many to write.`));
+  else if(r.m===3) out.push(`The <b>complement</b> (written with a dash, like A′) is everyone in the box not in that group. Not ${a}: ${f(r.U)} − ${f(r.A)} = ${f(r.U-r.A)}. Not ${b}: ${f(r.U)} − ${f(r.B)} = ${f(r.U-r.B)}.`);
+  out.push(r.m===2?'Try it: in this view the overlap is as big as it can be. Move the n(A) or n(B) slider and watch which circle sits inside the other.':'Try it: move the "in both" slider and watch the gold number in the middle grow while the blue and red "only" numbers shrink.');
+  return out; },
 talk(p,r,ex){ const o={U:fmt(r.U),A:fmt(r.A),B:fmt(r.B),X:fmt(r.X),oa:fmt(r.oa),ob:fmt(r.ob),u:fmt(r.un),n:fmt(r.ne),lo:fmt(r.lo),hi:fmt(r.hi),e:fmt(r.ex1),pc:fmt(r.pc)};
   const base=[tx('t1',o),tx('t2',o),tx(r.adj?'t3adj':'t3',o),tx('t4.'+ex.id,o)];
   Object.assign(o,{ra:r.rA,sa:r.sA,ri:r.rI,s:r.sm,b:r.bg,ns:fmt(r.ns),pa:r.pA,pw:'2'+sup(r.A),ca:fmt(r.U-r.A),cb:fmt(r.U-r.B),cx:fmt(r.U-r.X)});

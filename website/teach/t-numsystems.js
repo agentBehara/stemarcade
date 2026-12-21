@@ -6,7 +6,7 @@ const {fmt,clamp,RAD,CF,THEME,arrow,label,rr,sky,readout,person,pick,rint,exName
 const ID='numsystems', tx=TB.tr(ID);
 const WJ='⁠';   // word joiner: Roman numerals are letters, so they are joined invisibly (no Latin "word" in the Indian-language boards)
 const MIN='m'+WJ+'i'+WJ+'n';
-const sg=v=>v>=0.01?fmt(v,v<10?3:2):String(+v.toPrecision(2));
+const sg=v=>v>=0.01?fmt(v,v<10?3:2):v>0?'< 0.01':'0';
 const N=v=>Math.max(0,Math.round(+v||0));
 const intl=n=>String(N(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const ind=n=>{ const s=String(N(n)); if(s.length<=3) return s; return s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+s.slice(-3); };
@@ -52,6 +52,39 @@ vals(p,r,ex){ const md=MODE[ex.id];
   if(md==='roman') return [[tx('v.num'),intl(r.n)],[tx('v.roman'),r.ro||tx('c.noroman')],[tx('v.parts'),r.ro?romanParts(r.n).map(x=>x[0]).join(' + '):'—']];
   if(md==='base') return [[tx('v.num'),intl(r.n)],[tx('v.base'),String(r.b)],[tx('v.digits'),'('+r.bd.join(r.b>10?' ; ':' ')+')'+'₍'+String(r.b).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('')+'₎'],[tx('v.hms'),r.hms[0]+' h '+r.hms[1]+' '+MIN+' '+r.hms[2]+' s']];
   return [[tx('v.in'),ind(r.n)],[tx('v.us'),intl(r.n)],[tx('v.lakh'),fmt(r.lakh,2)],[tx('v.crore'),fmt(r.crore,3)],[tx('v.mil'),fmt(r.mil,3)]]; },
+simple(p,r,ex){ const out=[], md=MODE[ex.id];
+  if(md==='cmp'){ const dl=String(r.n).length, ml=String(r.m).length;
+    out.push(`Two numbers: ${intl(r.n)} and ${intl(r.m)}. Which is bigger?`);
+    out.push('First count the <b>digits</b>: more digits means a bigger number. If the count is the same, compare digit by digit <b>from the left</b>.');
+    out.push(dl!==ml?`${intl(r.n)} has ${dl} digits and ${intl(r.m)} has ${ml}, so ${dl>ml?intl(r.n):intl(r.m)} is bigger.`
+      :r.first<0?'Every digit is the same, so the two numbers are <b>equal</b>.':`Both have ${dl} digits. The first digit that differs is ${r.pn[r.first]} against ${r.pm[r.first]}, so ${intl(r.n)} is <b>${r.sign==='>'?'bigger':'smaller'}</b>.`);
+    if(r.first>=0||dl!==ml) out.push(`The difference (bigger minus smaller): ${intl(Math.max(r.n,r.m))} − ${intl(Math.min(r.n,r.m))} = <b>${intl(r.diff)}</b>.`);
+    out.push(`Rounded: ${intl(r.n)} is about ${intl(r.th)} to the nearest thousand, and ${ind(r.lk)} to the nearest lakh (1 lakh = 1,00,000 = 100,000).`);
+    out.push('Try it: change the second number by one digit and watch which digit decides.'); return out; }
+  if(md==='tally'){
+    out.push(`A shepherd makes one stroke for each sheep: ${intl(r.n)} strokes in all.`);
+    out.push('<b>Tally marks</b> are the oldest way to count. Every fifth stroke crosses the four before it, making easy <b>groups of five</b>.');
+    out.push(`${intl(r.n)} ÷ 5 = ${r.q5} group${r.q5===1?'':'s'} of five, with ${r.r5} left over: ${r.q5} × 5 + ${r.r5} = ${intl(r.n)}.`);
+    out.push(r.ro?`In Roman numerals (letters as numbers) ${intl(r.n)} is ${r.ro}.`:'Roman numerals stop at 3,999, so this number has no ordinary Roman numeral.');
+    out.push('Try it: make the number big and see why tallies are slow: our place-value digits need just a few symbols.'); return out; }
+  if(md==='roman'){
+    out.push(`Write ${intl(r.n)} the Roman way, with letters as numbers.`);
+    out.push('Roman letters: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. A smaller letter <b>before</b> a bigger one is taken away: IV = 4, IX = 9, XL = 40, XC = 90.');
+    out.push(r.ro?`Break it into parts: ${romanParts(r.n).map(x=>x[0]).join(' + ')} = ${intl(r.n)}, so it is <b>${r.ro}</b>.`:`<b>Impossible</b>: Roman numerals stop at 3,999 (MMMCMXCIX), so ${intl(r.n)} has no ordinary Roman numeral.`);
+    out.push('Romans had no zero and no place value, so sums were hard. Our digits, with zero, came from India.');
+    out.push('Try it: set the number to 4, 9, 40 and 90 and watch the "take away" pairs appear.'); return out; }
+  if(md==='base'){ const dg=r.bd.join(r.b>10?' ; ':' ');
+    out.push(`Write ${intl(r.n)} in <b>base ${r.b}</b>: counting in groups of ${r.b} instead of groups of 10.`);
+    out.push(`In base ${r.b}, each place is worth ${r.b} times the place to its right (in base 10: ones, tens, hundreds).`);
+    out.push(`${intl(r.n)} becomes (${dg}) in base ${r.b}`+(r.b>10?' (each number between ";" is one place).':'.')+(r.bd.length>1&&r.bd.length<=3?` Check: ${r.bd.map((d,i)=>d+(r.bd.length-1-i?' × '+r.b+(r.bd.length-1-i>1?' × '+r.b:''):'')).join(' + ')} = ${intl(r.n)}.`:''));
+    out.push(`Base 60 lives on in clocks: ${intl(r.n)} seconds = ${r.hms[0]} h ${r.hms[1]} min ${r.hms[2]} s. The Maya counted in base 20 (fingers and toes).`);
+    out.push('Try it: change the base to 2 and see how many places the number needs.'); return out; }
+  out.push(`A city has ${ind(r.n)} ${r.n===1?'person':'people'}, written the Indian way. Internationally it is ${intl(r.n)}.`);
+  out.push('<b>Place value</b>: a digit\'s worth depends on where it stands. Commas split the digits into groups so we can read big numbers.');
+  out.push('The Indian way groups 3 digits on the right, then 2 at a time (thousand, lakh, crore). The international way always groups 3 (thousand, million).');
+  out.push(r.n<1e5?`${ind(r.n)} is less than 1 lakh (100,000), so lakh, crore and million are not needed yet. 1 lakh = 100,000; 1 crore = 10,000,000 = 10 million.`:`So ${ind(r.n)} = ${sg(r.lakh)} lakh = ${sg(r.crore)} crore = ${sg(r.mil)} million. 1 lakh = 100,000; 1 crore = 10,000,000 = 10 million.`);
+  out.push('Try it: add a zero to the number and watch the commas jump to new places in both ways.');
+  return out; },
 talk(p,r,ex){ const md=MODE[ex.id];
   const o={i:ind(r.n),u:intl(r.n),l:sg(r.lakh),c:sg(r.crore),mi:sg(r.mil),a:intl(r.n),b:intl(r.m),s:r.sign,d:intl(r.diff),th:intl(r.th),lk:ind(r.lk),
     n:intl(r.n),q:r.q5,r:r.r5,ro:r.ro||'—',bs:r.b,dg:r.bd.join(r.b>10?' ; ':' '),h:r.hms[0],mn:r.hms[1],sc:r.hms[2]};

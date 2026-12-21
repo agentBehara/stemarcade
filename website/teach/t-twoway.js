@@ -27,6 +27,17 @@ cell(r,x,row,col){ const v=r.view; if(v===0) return String(x); if(v===1) return 
 vals(p,r,ex){ const L=k=>exT(this,ex,k);
   return [[tx('v.n'),String(r.N)],[tx('v.joint',{r:L('r1'),c:L('c1')}),r.a+' ÷ '+r.N+' = '+pc(r.q(r.a,r.N))],[tx('v.marg',{r:L('r1')}),r.R1+' ÷ '+r.N+' = '+pc(r.q(r.R1,r.N))],
     [tx('v.cond',{c:L('c1'),r:L('r1')}),pc(r.p1)],[tx('v.cond',{c:L('c1'),r:L('r2')}),pc(r.p2)],[tx('v.all',{c:L('c1')}),pc(r.pc1)],[tx('v.assoc'),tx(r.N===0?'none':r.assoc?'yes':'no')]]; },
+simple(p,r,ex){ const Q=v=>Math.abs(v*100-+fmt(v*100,1).replace(/,/g,''))<1e-9?'=':'≈', out=[], L=k=>exT(this,ex,k), P=v=>isFinite(v)?fmt(v*100,1)+'%':'—', r1=L('r1'), r2=L('r2'), c1=L('c1'), c2=L('c2');
+  const who={sport:'students',flu:'clinic patients',pets:'students',travel:'students'}[ex.id]||'people';
+  out.push(`A survey of ${r.N} ${who} sorts each one two ways: "${r1}" or "${r2}", and "${c1}" or "${c2}". Each of the 4 boxes counts one mix.`);
+  if(r.N===0){ out.push('Every box is 0, so there is nobody to compare. Raise a box slider.'); return out; }
+  out.push('A <b>two-way table</b> lets us compare groups fairly. Because the groups can have different sizes, we compare <b>percents</b> (out of every 100), not raw counts.');
+  out.push(isFinite(r.p1)?`Among "${r1}": ${r.a} out of ${r.R1} are in "${c1}": ${r.a} ÷ ${r.R1} × 100 ${Q(r.p1)} <b>${P(r.p1)}</b>.`:`Nobody is "${r1}", so that row has no percent (you cannot divide by 0).`);
+  out.push(isFinite(r.p2)?`Among "${r2}": ${r.c} out of ${r.R2} are in "${c1}": ${Q(r.p2)} <b>${P(r.p2)}</b>.`:`Nobody is "${r2}", so that row has no percent (you cannot divide by 0).`);
+  out.push(!isFinite(r.diff)?'With one row empty, we cannot compare the groups.':r.assoc?`The two percents differ by ${fmt(Math.abs(r.diff)*100,1)} points, so the two things are <b>linked</b> (associated). That does not prove one causes the other.`
+    :`The two percents are close, so the two things look <b>not linked</b> (independent): knowing the row hardly changes the chance of "${c1}".`);
+  out.push(['Try it: pick "→%" (row percents) in the list to see each row as out of 100.','Try it: change the top-left box and watch the row percents and the "association?" answer change.','Try it: column percents make each column add to 100%. Change a box and watch them move.','Try it: these are percents of everyone, so all four boxes add to 100%. Change a box and watch them.'][r.view]);
+  return out; },
 talk(p,r,ex){ const L=k=>exT(this,ex,k), o={a:r.a,c:r.c,N:r.N,R1:r.R1,R2:r.R2,C1:r.C1,r1:L('r1'),r2:L('r2'),c1:L('c1'),c2:L('c2'),pj:pc(r.q(r.a,r.N)),pm:pc(r.q(r.R1,r.N)),p1:pc(r.p1),p2:pc(r.p2),pa:pc(r.pc1),d:isFinite(r.diff)?fmt(Math.abs(r.diff)*100,1):'—'};
   return [tx('t1',o),tx('t2',o),tx('t3',o),tx(r.assoc?'t4.yes':'t4.no',o),tx('t5.'+r.view,o),tx('t6.'+ex.id,o)]; },
 draw(c,W,H,p,r,t,ex){ const L=k=>exT(this,ex,k), ph=t>=999?1:(t%8)/8;

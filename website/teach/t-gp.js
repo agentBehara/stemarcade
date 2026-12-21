@@ -30,6 +30,25 @@ vals(p,r,ex){ const u=exT(this,ex,'u'), w=v=>fmt(v)+(u?' '+u:'');
   if(ex.id==='pond'){ const U=r.rc.u; return [['u₁',w(p.a)],[tx('rc.rule'),'uₙ₊₁ = '+fmt(p.r)+'uₙ + '+RB],[tx('v.list'),U.slice(0,5).map(v=>fmt(v,1)).join(', ')+(U.length>5?', …':'')],['u'+sub(r.n),fmt(U[r.n-1],2)+(u?' '+u:'')],['L = b ÷ (1 − a)',p.r<1?RB+' ÷ (1 − '+fmt(p.r)+') = '+fmt(r.rc.L,2):tx('rc.nolim')]]; }
   const o=[[exT(this,ex,'la')+' a',w(p.a)],[tx('p.r'),fmt(p.r)],[exT(this,ex,'ln')+' n',fmt(r.n)],[tx('v.list'),r.list],[tx('v.an')+' = a·rⁿ⁻¹',w(r.an)],[tx('v.S')+' Sₙ',w(r.S)]];
   if(p.r<1) o.push([tx('v.Si')+' S∞ = a/(1 − r)',w(r.Si)]); return o; },
+simple(p,r,ex){ const N=v=>+String(fmt(v)).replace(/,/g,''), Q=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,Math.abs(x))?'=':'≈', out=[], f=v=>fmt(v), id=ex.id, a=f(p.a), rr=f(p.r), n=r.n, u=exT(this,ex,'u'), w=v=>f(v)+(u?' '+u:'');
+  if(id==='pond'){ const U=r.rc.u;
+    out.push(`A pond starts with ${a} fish. Each year the fish are multiplied by ${rr}`+(p.r<=1?` (${fmt(100*p.r)}% survive)`:' (more than all of them: they breed)')+`, then 100 new fish are added.`);
+    out.push('A <b>recurrence</b> is a rule that makes each year from the year before: next = this year × ' +rr+' + 100.');
+    out.push(`Year 2: ${a} × ${rr} + 100 = ${fmt(U[1]??p.a*p.r+100,1)}. After ${n} year${n===1?'':'s'}: about <b>${fmt(U[n-1],1)}</b> fish.`);
+    out.push(p.r<1?`The numbers settle toward a <b>limit</b>: 100 ÷ (1 − ${rr}) ${Math.abs(100/(1-N(p.r))-+fmt(r.rc.L,1))<1e-9?'=':'≈'} ${fmt(r.rc.L,1)} fish, where the fish lost each year equal the 100 added.`:`With ${rr} or more surviving, the pond <b>never settles</b>: the fish keep growing.`);
+    out.push('Try it: change the survival ratio r and watch the line level off at a new height.'); return out; }
+  out.push({chess:`Put ${a} grain${p.a===1?'':'s'} of rice on the first chess square, then multiply by ${rr} on each next square, for ${n} square${n===1?'':'s'}.`,
+    salary:`A job pays ${a} in year 1, and the pay is multiplied by ${rr} each year (a ${fmt(100*(p.r-1))}% rise), for ${n} year${n===1?'':'s'}.`,
+    ball:`A ball is dropped from ${a} m. Each bounce reaches ${rr} times the height before, for ${n} bounce${n===1?'':'s'}.`,
+    chain:`${a} people get a chain message, and each round ${rr} times as many get it, for ${n} round${n===1?'':'s'}.`,
+    paper:`A sheet of paper is ${a} mm thick. Each fold multiplies the thickness by ${rr}, for ${n} step${n===1?'':'s'}.`}[id]||`Start at ${a}, multiply by ${rr} each step, for ${n} steps.`);
+  out.push(`Multiplying by the <b>same number</b> each step makes a <b>geometric progression</b> (a multiply pattern): ${r.list}${/…$/.test(r.list)?'':'.'}`);
+  out.push(n===1?`Term 1 is just the start: ${w(p.a)}.`:`Term ${n}: start × ${rr}, ${n-1} time${n===2?'':'s'}: ${a} × ${rr}${n-1>1?' × … ':' '}${Q(N(p.a)*Math.pow(N(p.r),n-1),r.an)} <b>${w(r.an)}</b>.`);
+  out.push(id==='paper'?`After ${n} steps the paper is ${w(r.an)} thick: each step multiplies it by ${rr}.`:one(p.r)?`With ratio 1 nothing changes: every term is ${a}, so the total is ${n} × ${a} = ${w(r.S)}.`:p.r>1?`All ${n} added: ${Math.abs(r.S-N(r.S))<1e-9?'=':'≈'} <b>${w(r.S)}</b>. With a ratio above 1 the numbers grow faster and faster.`
+    :`All ${n} added: ${Math.abs(r.S-N(r.S))<1e-9?'=':'≈'} <b>${w(r.S)}</b>. With a ratio below 1 the terms shrink, and the total can never pass ${a} ÷ (1 − ${rr}) ≈ ${w(r.Si)}.`);
+  if(id==='ball'&&p.r>=1) out.push('A real ball can never bounce higher than it fell: that would need extra energy.');
+  out.push('Try it: change the ratio r above and below 1 and watch the bars shoot up or shrink away.');
+  return out; },
 talk(p,r,ex){ if(ex.id==='pond'){ const U=r.rc.u, L=r.rc.L, q={r:fmt(p.r),pc:fmt(100*p.r),a:fmt(p.a),L:fmt(L,1),n:r.n,un:fmt(U[r.n-1],1)};
     return [tx('rc.t1',q),tx(p.r<1?'rc.t2':'rc.t2x',q),tx(p.r>=1?'rc.t3g':Math.abs(p.a-L)<0.5?'rc.t3e':p.a<L?'rc.t3u':'rc.t3d',q),tx('rc.t4'),tx('t4.pond')]; }
   const o={list:r.list,r:fmt(p.r),a:fmt(p.a),n1:r.n-1,an:fmt(r.an),S:fmt(r.S),Si:fmt(r.Si),n:r.n,path:fmt(r.path),inc:fmt(r.inc)};

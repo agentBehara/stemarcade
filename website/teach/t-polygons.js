@@ -22,6 +22,14 @@ examples:[
 calc(p){ const n=clamp(Math.round(p.n),3,20), S=(n-2)*180, I=S/n, E=360/n, k=360/I, tile=Math.abs(k-Math.round(k))<1e-9;
   return {n,S,I,E,d:n*(n-3)/2,d1:n-3,tri:n-2,k,tile,gap:360-Math.floor(k+1e-9)*I}; },
 vals(p,r,ex){ return [[tx('p.n'),String(r.n)],[tx('v.tri'),String(r.tri)],[tx('v.S'),fmt(r.S)+'°'],[tx('v.I'),fmt(r.I,2)+'°'],[tx('v.E'),fmt(r.E,2)+'°'],[tx('v.d'),String(r.d)]]; },
+simple(p,r,ex){ const out=[], f=v=>fmt(v,2), n=r.n, N=v=>+fmt(v,2), name={3:'triangle',4:'square',5:'pentagon',6:'hexagon',7:'heptagon',8:'octagon',9:'nonagon',10:'decagon',12:'dodecagon'}[n]||n+'-sided shape';
+  out.push({honey:'Bees build honeycomb cells',football:'A football is stitched from panels',tiles:'Floor tiles must fit with no gaps',stop:'A stop sign has a shape drivers know at a glance',tangram:'Tangram puzzles use flat pieces'}[ex.id]+`. Here the shape is a <b>regular ${name}</b>: ${n} equal sides and ${n} equal corners.`);
+  out.push((n===3?'It is already <b>1 triangle</b> (no diagonals needed).':`Draw lines from one corner to the others (diagonals): they cut the shape into <b>${r.tri} triangles</b>.`)+' Each triangle\'s angles add to 180° (degrees; a half turn).');
+  out.push(`All the inside angles together: ${r.tri} × 180 = <b>${fmt(r.S)}°</b>. Shared equally by ${n} corners: ${fmt(r.S)} ÷ ${n} ${Math.abs(r.S/n-N(r.I))<1e-9?'=':'≈'} <b>${f(r.I)}°</b> each.`);
+  out.push(`Walking round the edge you turn a full 360° in total, so each outside turn (exterior angle) is 360 ÷ ${n} ${Math.abs(360/n-N(r.E))<1e-9?'=':'≈'} ${f(r.E)}°. Inside + outside at a corner = 180°.`);
+  out.push(r.tile?`360 ÷ ${f(r.I)} = ${fmt(r.k,2)}, a whole number, so copies fit round a point with <b>no gap</b>: they can tile a floor.`:`360 ÷ ${f(r.I)} ≈ ${fmt(r.k,2)}, not a whole number, so copies leave a <b>gap</b> and cannot tile a floor alone.`);
+  out.push('Try it: change the number of sides and watch the triangles and the corner angle change; try 3, 4 and 6 for tiling.');
+  return out; },
 talk(p,r,ex){ const o={n:r.n,d1:r.d1,k:r.tri,S:fmt(r.S),I:fmt(r.I,2),E:fmt(r.E,2),q:fmt(r.k,2)};
   return [tx('t1',o),tx('t2',o),tx(r.tile?'t3y':'t3n',o),tx('t4.'+ex.id,o)]; },
 draw(c,W,H,p,r,t,ex){
