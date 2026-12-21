@@ -37,6 +37,19 @@ vals(p,r,e){ const mo=r.mo, f=v=>fmt(v,4);
   if(mo===3) return [['x',fmt(p.x)],[AS+' x',f(r.as)],[AC+' x',isFinite(r.ac)?f(r.ac):tx('v.none')+' (x < 1)'],[AT+' x',isFinite(r.at)?f(r.at):tx('v.none')+' (|x| ≥ 1)']];
   if(mo===4) return [['x',fmt(p.x)],['d/dx '+CH+' x = '+SH+' x',f(r.s)],['d/dx '+TH+' x = '+SCH+'²x',f(r.sech2)],['∫₀ˣ dt ÷ √(t² + 1)',f(r.as)]];
   return [['a',fmt(p.a)+' m'],[tx('v.span'),fmt(2*p.w)+' m'],[tx('v.sag'),fmt(r.sag,3)+' m'],[tx('v.len'),fmt(r.len,3)+' m'],[tx('v.ang'),fmt(r.ang,1)+'°']]; },
+simple(p,r,e){ const mo=r.mo, f=v=>fmt(v,3).replace(/^-/,'−'), x=fmt(p.x).replace(/^-/,'−'), out=[];
+  out.push({lines:`A power cable hangs between two poles ${fmt(2*p.w)} m apart.`,arch:`An arch is built in the shape of an upside-down hanging chain, ${fmt(2*p.w)} m wide.`,skydive:`A skydiver speeds up, then her speed levels off. The curve "tanh" describes that.`,calc:`A calculator needs inverse hyperbolic functions, which can be written with logarithms.`,rule:`Trig rules for sin and cos have twins for sinh and cosh.`,chain:`We find the slope of a hanging chain's curve.`,growth:`sinh and cosh are built from growth (eˣ) and decay (e⁻ˣ).`}[e.id]);
+  out.push(`<b>Hyperbolic functions</b> mix growth and decay: cosh x = (eˣ + e⁻ˣ) ÷ 2 and sinh x = (eˣ − e⁻ˣ) ÷ 2, where e ≈ 2.718.`);
+  if(mo===5){ out.push(`A freely hanging cable takes the shape y = a × cosh(x ÷ a) (a <b>catenary</b>), here with a = ${fmt(p.a)} m.`);
+    out.push(e.inv?`Flipped over, it is ${fmt(r.sag,2)} m high, ${fmt(r.len,2)} m along the curve, and meets the ground at ${fmt(r.ang,1)}°. This shape makes a very strong arch.`:`It sags <b>${fmt(r.sag,2)} m</b> in the middle, is ${fmt(r.len,2)} m long, and meets each pole at ${fmt(r.ang,1)}°.`);
+    out.push(`Try it: make a smaller and watch the curve get deeper.`); return out; }
+  out.push(mo===0?`At x = ${x}: eˣ = ${f(r.ex)} and e⁻ˣ = ${f(r.emx)}. Half their sum: cosh = <b>${f(r.c)}</b>; half their difference: sinh = <b>${f(r.s)}</b>.`
+    :mo===1?`At x = ${x}: sinh = ${f(r.s)}, cosh = ${f(r.c)}, tanh = sinh ÷ cosh = <b>${f(r.t)}</b>. tanh always stays between −1 and 1, like the skydiver's speed levelling off.`
+    :mo===2?`Like cos² + sin² = 1 for circles, here cosh² − sinh² = 1: ${f(r.c)}² − ${r.s<0?'('+f(r.s)+')':f(r.s)}² = <b>${f(r.id1)}</b>. To swap a trig rule over, change the sign wherever two sines multiply.`
+    :mo===3?`arsinh x = ln(x + √(x² + 1)): arsinh ${x} = <b>${f(r.as)}</b>.${isFinite(r.ac)?` arcosh ${x} = ${f(r.ac)}.`:' arcosh needs x of 1 or more.'}`
+    :`The slope of cosh is sinh (and the slope of sinh is cosh, with no minus sign). At x = ${x}: slope = <b>${f(r.s)}</b>.`);
+  out.push(`Try it: move x and watch the curves and numbers change.`);
+  return out; },
 talk(p,r,e){ const f=v=>fmt(v,4), o={x:fmt(p.x),ex:f(r.ex),emx:f(r.emx),s:f(r.s),c:f(r.c),t:f(r.t),as:f(r.as),ac:f(r.ac),at:f(r.at),id:f(r.id1),a:fmt(p.a),w:fmt(p.w),W:fmt(2*p.w),sag:fmt(r.sag,3),len:fmt(r.len,3),ang:fmt(r.ang,1)};
   return [tx('t1.'+MK[r.mo],o),tx('t2.'+MK[r.mo],o),tx('t3'),tx('t4.'+e.id)]; },
 draw(c,W,H,p,r,t,e){

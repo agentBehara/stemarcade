@@ -63,6 +63,18 @@ vals(p,r,ex){ const u=units(ex);
     [tx('v.split'),r.rep?two(r.A,fac(r.a),r.B,fac(r.a)+'²'):two(r.A,fac(r.a),r.B,fac(r.b))],
     ['A, B',fmt(r.A)+', '+fmt(r.B)],[tx('v.lim'),fmt(r.x1)+' → '+fmt(r.x2)+(u.xu?' '+u.xu:'')]];
   rows.push([tx('v.I'),r.div?tx('v.div',{z:fmt(r.bad)}):fmt(r.I)+(u.ru?' '+u.ru:'')]); return rows; },
+simple(p,r,ex){ const out=[], M=(v,d)=>fmt(v,d).replace(/^-/,'−'), u=r.mode?{xu:'',ru:''}:units(ex), id=idOf(ex);
+  if(r.mode){ out.push(`We need the area under ${r.lhs} from x = ${fmt(r.x1)} to x = ${fmt(r.x2)}.`);
+    out.push(r.mode===1?`The top is "bigger" than the bottom (like an improper fraction 7/2), so first <b>divide</b>: ${r.lhs} = ${r.rhs}.`:`The bottom is a quadratic. <b>Complete the square</b>: halve p to get ${fmt(r.k)}, so ${r.lhs} = ${r.rhs}.`);
+    out.push(r.div?`But the curve shoots off to infinity at x = ${fmt(r.bad)} inside the range, so there is no finite area.`:`Each piece is now easy to integrate: area = <b>${M(r.I,3)}</b>.`);
+    out.push(`Try it: change p and watch the rewritten form update.`); return out; }
+  const f=fstr(r.P,r.Q,r.a,r.b);
+  out.push({split:`In class we split the fraction ${f} into simpler pieces.`,area:`A garden bed's curved edge is y = ${f} m. We want its area from x = ${fmt(r.x1)} to ${fmt(r.x2)} m.`,pond:`A fish-pond growth model needs the integral of ${f} from ${fmt(r.x1)} to ${fmt(r.x2)} thousand fish.`,tap:`A slowing tap gives water at rate ${f} L/min. How much from t = ${fmt(r.x1)} to ${fmt(r.x2)} min?`}[id]);
+  out.push(`<b>Partial fractions</b> undo adding fractions: one fraction with a product on the bottom becomes two simple fractions, each easy to integrate.`);
+  out.push(r.rep?`The bottom repeats a factor, so: ${f} = ${two(r.A,fac(r.a),r.B,fac(r.a)+'²')}.`:`${f} = ${two(r.A,fac(r.a),r.B,fac(r.b))}. (Quick check: cover up ${fac(r.a)} and put x = ${M(-r.a)} into what is left: A = ${M(r.A)}.)`);
+  out.push(r.div?`The curve shoots off to infinity at x = ${fmt(r.bad)}, inside the range, so there is no finite answer.`:`Each piece integrates to a log, and the total from ${fmt(r.x1)} to ${fmt(r.x2)} is <b>${M(r.I)}${u.ru?' '+u.ru:''}</b>.`);
+  out.push(`Try it: change a or b and watch A and B in the split form change.`);
+  return out; },
 talk(p,r,ex){ if(r.mode){ const o={f:r.lhs,g:r.rhs,F:r.Fs,P:fmt(r.P),Q:fmt(r.Q),qc:lin(1,r.qc||0),R:fmt(r.R),a:bare(r.a),k:fmt(r.k),h:fmt(r.P/2),kk:fmt((r.k||0)*(r.k||0),4),m2:fmt(r.m2,4),
       x1:fmt(r.x1),x2:fmt(r.x2),I:fmt(r.I,4),z:fmt(r.bad)};
     const id=r.mode===1?'div':'sq'; return [tx('t1.'+id,o),tx(r.mode===1?'t2.div':'t2.sq.'+r.kind,o),tx('t3.'+id,o),tx(r.div?'t4d':'t4.m',o),tx('tdiv'),tx('tsq')]; }

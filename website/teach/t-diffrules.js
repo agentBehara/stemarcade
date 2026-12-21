@@ -65,6 +65,38 @@ _steps(r){ const P=r.P, k=fmt(r.k), x=fmt(r.x,3), D=fmt(r.d,4);
     case 'param': return [`x = ${fmt(3*r.k)} cos45° · t, y = ${fmt(3*r.k)} sin45° · t − 4.9t²`,`dx/dt = ${fmt(P.dx,3)}, dy/dt = ${fmt(P.dy,3)}`,'dy/dx = (dy/dt) ÷ (dx/dt)',`= ${fmt(P.dy,3)} ÷ ${fmt(P.dx,3)} = ${D}`];
     case 'inv': return [`d = f(v) = v² ÷ ${k},  v = f⁻¹(d) = √(${k}d)`,`a = ${x}:  b = f(a) = ${fmt(P.b,4)}`,`f′(a) = 2a ÷ ${k} = ${D}`,`(f⁻¹)′(b) = 1 ÷ f′(a) = 1 ÷ ${D} = ${fmt(1/r.d,4)}`];
     default: return [`s = ${k}t² − t³/3`,`v = ds/dt = ${fmt(2*r.k)}t − t² = ${fmt(r.d,3)}`,`a = d²s/dt² = ${fmt(2*r.k)} − 2t = ${fmt(r.d2,3)}`]; } },
+simple(p,r,ex){ const P=r.P, k=fmt(r.k), x=fmt(r.x,3), g=(v,d)=>fmt(v,d).replace(/^-/,'−'), D=g(r.d,Math.abs(r.d)>=10?2:3), f=v=>fmt(v).replace(/^-/,'−'), out=[], key=r.key;
+  const st={prod:`A shop's takings = price × number sold. On day ${x}, the price is ${f(P.u)} and ${f(P.v)} items sell. The price rises by ${k} a day while sales drop by 4 a day.`,
+    quot:`A factory's average cost per item = total cost ÷ items made. Making ${x} items, the average is ${fmt(r.y,3)}.`,
+    chain:`A ripple spreads in a pond: its radius grows ${k} cm each second. After ${x} s the radius is ${f(P.g)} cm.`,
+    impl:`A ${k} m ladder leans on a wall. Its foot is ${x} m from the wall and its top is ${fmt(r.y,3)} m high.`,
+    itrig:`You look at a ${k} m tall sign from ${x} m away. The angle up to its top is ${fmt(r.y/RAD,3)}°.`,
+    logd:`The rule y = x to the power x has x in two places. At x = ${x}, y = ${fmt(r.y,3)}.`,
+    param:`A football is kicked at ${fmt(3*r.k)} m/s at 45°. After ${x} s its height is ${fmt(r.y,3)} m.`,
+    second:`A car's distance is s = ${k}t² − t³ ÷ 3. We look at t = ${x} s.`,
+    inv:`A car going ${x} m/s brakes and skids ${fmt(P.b,4)} m. Police work backwards from the skid to the speed.`}[key];
+  out.push(st+(r.clamped?' (The slider was kept inside the allowed range.)':''));
+  const idea={prod:`When two changing things are <b>multiplied</b>, use the <b>product rule</b>: (change of first) × second + first × (change of second).`,
+    quot:`For one changing thing <b>divided</b> by another, use the <b>quotient rule</b>: (top′ × bottom − top × bottom′) ÷ bottom².`,
+    chain:`One change drives another (time → radius → area). The <b>chain rule</b> multiplies the rates: area per cm × cm per second.`,
+    impl:`The ladder's length never changes: x² + y² = ${fmt(r.k*r.k)}. Changing both sides of that gives the slope −x ÷ y.`,
+    itrig:`The angle is tan⁻¹(height ÷ distance). Its rate of change uses the inverse-tangent rule.`,
+    logd:`Take logs first: ln y = x × ln x. Then the slope is y × (1 + ln x).`,
+    param:`Both across (x) and up (y) depend on time. Slope of the path = (up speed) ÷ (across speed).`,
+    second:`The first derivative gives speed; doing it again (the <b>second derivative</b>) gives acceleration.`,
+    inv:`Skid = speed² ÷ ${k}. The backwards rule (inverse) has the slope 1 ÷ (slope of the forwards rule).`}[key];
+  out.push(idea);
+  out.push(key==='prod'?`${k} × ${f(P.v)} + ${f(P.u)} × (−4) = <b>${D}</b> per day. ${r.d>0?'Takings are going up.':r.d<0?'Takings are going down.':'Takings are steady right now.'}`
+    :key==='quot'?`(${f(P.du)} × ${x} − ${f(P.u)}) ÷ ${fmt(r.x*r.x,3)} = <b>${D}</b>. ${r.d<0?'Making more lowers the average cost.':r.d>0?'Making more now raises the average cost.':'This is the cheapest point.'}`
+    :key==='chain'?`2 × π × ${f(P.g)} × ${k} = <b>${D} cm² per second</b>: the area grows faster and faster.`
+    :key==='impl'?`−${x} ÷ ${fmt(r.y,3)} = <b>${D}</b>: as the foot slides out, the top slides down.`
+    :key==='itrig'?`−${k} ÷ (${x}² + ${k}²) = <b>${D}</b> radians per metre: stepping back makes the angle smaller.`
+    :key==='logd'?`${fmt(r.y,4)} × (1 + ${fmt(Math.log(r.x),3)}) = <b>${D}</b>.`
+    :key==='param'?`${g(P.dy,3)} ÷ ${fmt(P.dx,3)} = <b>${D}</b>. ${r.d>0?'The ball is still rising.':r.d<0?'The ball is coming down.':'The ball is at its highest point.'}`
+    :key==='second'?`Speed = ${fmt(2*r.k)} × ${x} − ${x}² = <b>${g(r.d,3)} m/s</b>; acceleration = ${fmt(2*r.k)} − 2 × ${x} = <b>${g(r.d2,3)} m/s²</b>.`
+    :`Forwards slope = 2 × ${x} ÷ ${k} = ${D}; backwards slope = 1 ÷ ${D} = <b>${g(1/r.d,3)}</b>.`);
+  out.push(`Try it: move the x slider and watch the slope number on the graph change.`);
+  return out; },
 talk(p,r,ex){ return this.talk0(p,r,ex).concat([tx('tinv')]); },
 talk0(p,r,ex){ const o={k:fmt(r.key==='param'?3*r.k:r.k),x:fmt(r.x,3),y:fmt(r.key==='itrig'?r.y/RAD:r.y,3),d:fmt(r.d,4),n:fmt(r.num,4),a:fmt(r.d2,3),
     u:fmt(r.P.u),v:fmt(r.P.v),g:fmt(r.P.g),i:fmt(1/r.d,4),b:fmt(r.P.b,4),sg:r.d>=0?tx('c.up'):tx('c.down')};
@@ -120,7 +152,7 @@ draw(c,W,H,p,r,t,ex){
     const w=clamp(Pp.u/110*230,20,230), hv=clamp(Pp.v/60*140,4,140), x0=bx+30, y0=by+180;
     c.fillStyle='rgba(255,201,77,0.35)'; c.fillRect(x0,y0-hv,w,hv); c.strokeStyle=THEME.gold; c.lineWidth=2; c.strokeRect(x0,y0-hv,w,hv);
     const gr=fin?1:0.5+0.5*Math.sin(t*2); c.globalAlpha=0.7; c.fillStyle=THEME.good; c.fillRect(x0+w,y0-hv,10*gr,hv); c.fillStyle=THEME.force; c.fillRect(x0,y0-hv-8*gr,w,8*gr); c.globalAlpha=1;
-    label(c,'u = ₹'+fmt(Pp.u),x0+w/2,y0+18,THEME.gold,13); label(c,'v = '+fmt(Pp.v),x0+w+50,y0-hv/2+14,THEME.ink,13);
+    label(c,'u = '+fmt(Pp.u),x0+w/2,y0+18,THEME.gold,13); label(c,'v = '+fmt(Pp.v),x0+w+50,y0-hv/2+14,THEME.ink,13);
     label(c,"u′v →",x0+w+50,y0-hv/2-14,THEME.good,13); label(c,"uv′ ↑",x0+w/2,Math.max(by+16,y0-hv-24),THEME.force,13); }
   else if(key==='quot'){ const n=clamp(Math.round(r.x*2),1,20); for(let i=0;i<n;i++){ c.fillStyle=i%2?'#a1887f':'#bcaaa4'; c.fillRect(bx+30+(i%10)*28,by+160-Math.floor(i/10)*30,24,24); }
     const cv=fin?1:clamp(ph*2,0,1); c.fillStyle=THEME.force; c.fillRect(bx+40,by+60,Math.min(260,r.y)*cv,16); label(c,'C = '+fmt(r.y,3),bx+170,by+34,THEME.force,14); label(c,'x = '+fmt(r.x,3),bx+170,by+206,THEME.ink,13); }
@@ -247,12 +279,12 @@ i18n:{
   "p.rule":"rule","p.k":"k: the number in the formula","p.x":"x (or t): the point",
   "ex.shop":"🏪 Shop revenue: price × sales","ex.ripple":"💧 Ripple spreading in a pond","ex.ladder":"🪜 Ladder sliding down a wall","ex.ball":"⚽ Path of a kicked football",
   "r.prod":"product rule","r.quot":"quotient rule","r.chain":"chain rule","r.impl":"implicit differentiation","r.itrig":"inverse-trig derivative","r.logd":"logarithmic differentiation","r.param":"parametric form","r.second":"second derivative",
-  "k.prod":"price rise per day k (₹)","k.quot":"cost factor k","k.chain":"ripple speed k (cm/s)","k.impl":"ladder length L (m)","k.itrig":"hoarding height h (m)","k.logd":"k","k.param":"kick speed u = 3k (m/s)","k.second":"k in s = kt² − t³/3",
+  "k.prod":"price rise per day k","k.quot":"cost factor k","k.chain":"ripple speed k (cm/s)","k.impl":"ladder length L (m)","k.itrig":"hoarding height h (m)","k.logd":"k","k.param":"kick speed u = 3k (m/s)","k.second":"k in s = kt² − t³/3",
   "x.prod":"day t","x.quot":"items x (hundreds)","x.chain":"time t (s)","x.impl":"foot distance x (m)","x.itrig":"distance x (m)","x.logd":"x","x.param":"time t (s)","x.second":"time t (s)",
-  "f.prod":"revenue R = u · v (₹)","f.quot":"average cost C","f.chain":"area A (cm²)","f.impl":"top height y (m)","f.itrig":"angle θ","f.logd":"y = xˣ","f.param":"ball height y (m)","f.second":"distance s (m)",
+  "f.prod":"revenue R = u · v","f.quot":"average cost C","f.chain":"area A (cm²)","f.impl":"top height y (m)","f.itrig":"angle θ","f.logd":"y = xˣ","f.param":"ball height y (m)","f.second":"distance s (m)",
   "d.prod":"R′ = u′v + uv′","d.quot":"C′ = (u′v − uv′) ÷ v²","d.chain":"dA/dt = dA/dr · dr/dt","d.impl":"dy/dx = −x ÷ y","d.itrig":"dθ/dx (rad per m)","d.logd":"y′ = xˣ(1 + ln x)","d.param":"dy/dx = (dy/dt) ÷ (dx/dt)","d.second":"v = ds/dt",
   "v.num":"slope check (f(x + h) − f(x − h)) ÷ 2h","v.clamp":"kept inside the domain",
-  "t1.prod":"Revenue = price × sales. On day {x} the price is ₹{u} and {v} items sell. Both change, so R′ = u′v + uv′ = {d} rupees per day.",
+  "t1.prod":"Revenue = price × sales. On day {x} the price is {u} and {v} items sell. Both change, so R′ = u′v + uv′ = {d} rupees per day.",
   "t2.prod":"Why two terms? Picture the rectangle u × v: when u grows it adds a strip u′v, and when v changes it adds a strip uv′. The tiny corner u′v′ is too small to count.",
   "t3.prod":"Ask: the price goes up but sales go down. On which day does the revenue stop rising? (Where R′ = 0.)",
   "t1.quot":"Average cost C = (100 + {k}x²) ÷ x. At x = {x}, C = {y} and C′ = {d}: the quotient rule (u′v − uv′) ÷ v².",
@@ -317,7 +349,7 @@ i18n:{
   "r.logd":"derivación logarítmica",
   "r.param":"forma paramétrica",
   "r.second":"segunda derivada",
-  "k.prod":"subida del precio por día k (₹)",
+  "k.prod":"subida del precio por día k",
   "k.quot":"factor de coste k",
   "k.chain":"rapidez de la onda k (cm/s)",
   "k.impl":"longitud de la escalera L (m)",
@@ -333,7 +365,7 @@ i18n:{
   "x.logd":"x",
   "x.param":"tiempo t (s)",
   "x.second":"tiempo t (s)",
-  "f.prod":"ingresos R = u · v (₹)",
+  "f.prod":"ingresos R = u · v",
   "f.quot":"coste medio C",
   "f.chain":"área A (cm²)",
   "f.impl":"altura de la punta y (m)",
@@ -351,7 +383,7 @@ i18n:{
   "d.second":"v = ds/dt",
   "v.num":"comprobación (f(x + h) − f(x − h)) ÷ 2h",
   "v.clamp":"dentro del dominio",
-  "t1.prod":"Ingresos = precio × ventas. El día {x} el precio es ₹{u} y se venden {v} artículos. Ambos cambian, así que R′ = u′v + uv′ = {d} rupias por día.",
+  "t1.prod":"Ingresos = precio × ventas. El día {x} el precio es {u} y se venden {v} artículos. Ambos cambian, así que R′ = u′v + uv′ = {d} rupias por día.",
   "t2.prod":"¿Por qué dos términos? Piensa en el rectángulo u × v: si u crece añade una franja u′v, y si v cambia añade una franja uv′. La esquinita u′v′ es demasiado pequeña.",
   "t3.prod":"Pregunta: el precio sube pero las ventas bajan. ¿Qué día dejan de crecer los ingresos? (Donde R′ = 0.)",
   "t1.quot":"Coste medio C = (100 + {k}x²) ÷ x. En x = {x}, C = {y} y C′ = {d}: la regla del cociente (u′v − uv′) ÷ v².",
@@ -417,7 +449,7 @@ i18n:{
   "r.logd":"लघुगणकीय अवकलन",
   "r.param":"प्राचलिक रूप",
   "r.second":"द्वितीय कोटि का अवकलज",
-  "k.prod":"प्रतिदिन दाम वृद्धि k (₹)",
+  "k.prod":"प्रतिदिन दाम वृद्धि k",
   "k.quot":"लागत गुणांक k",
   "k.chain":"लहर की चाल k (cm/s)",
   "k.impl":"सीढ़ी की लंबाई L (m)",
@@ -433,7 +465,7 @@ i18n:{
   "x.logd":"x",
   "x.param":"समय t (s)",
   "x.second":"समय t (s)",
-  "f.prod":"आय R = u · v (₹)",
+  "f.prod":"आय R = u · v",
   "f.quot":"औसत लागत C",
   "f.chain":"क्षेत्रफल A (cm²)",
   "f.impl":"ऊपरी सिरे की ऊँचाई y (m)",
@@ -451,7 +483,7 @@ i18n:{
   "d.second":"v = ds/dt",
   "v.num":"ढाल की जाँच (f(x + h) − f(x − h)) ÷ 2h",
   "v.clamp":"प्रांत के भीतर रखा गया",
-  "t1.prod":"आय = दाम × बिक्री। दिन {x} पर दाम ₹{u} है और {v} वस्तुएँ बिकती हैं। दोनों बदलते हैं, इसलिए R′ = u′v + uv′ = {d} रुपये प्रतिदिन।",
+  "t1.prod":"आय = दाम × बिक्री। दिन {x} पर दाम {u} है और {v} वस्तुएँ बिकती हैं। दोनों बदलते हैं, इसलिए R′ = u′v + uv′ = {d} रुपये प्रतिदिन।",
   "t2.prod":"दो पद क्यों? आयत u × v सोचिए: u बढ़ने पर एक पट्टी u′v जुड़ती है, और v बदलने पर एक पट्टी uv′। कोने का छोटा भाग u′v′ नगण्य है।",
   "t3.prod":"पूछिए: दाम बढ़ता है पर बिक्री घटती है। किस दिन आय बढ़ना रुक जाती है? (जहाँ R′ = 0।)",
   "t1.quot":"औसत लागत C = (100 + {k}x²) ÷ x। x = {x} पर C = {y} और C′ = {d}: भागफल नियम (u′v − uv′) ÷ v²।",
@@ -517,7 +549,7 @@ i18n:{
   "r.logd":"సంవర్గమాన అవకలనం",
   "r.param":"పరామితీయ రూపం",
   "r.second":"రెండో అవకలజం",
-  "k.prod":"రోజుకు ధర పెరుగుదల k (₹)",
+  "k.prod":"రోజుకు ధర పెరుగుదల k",
   "k.quot":"ఖర్చు గుణకం k",
   "k.chain":"అల వేగం k (cm/s)",
   "k.impl":"నిచ్చెన పొడవు L (m)",
@@ -533,7 +565,7 @@ i18n:{
   "x.logd":"x",
   "x.param":"కాలం t (s)",
   "x.second":"కాలం t (s)",
-  "f.prod":"ఆదాయం R = u · v (₹)",
+  "f.prod":"ఆదాయం R = u · v",
   "f.quot":"సగటు ఖర్చు C",
   "f.chain":"వైశాల్యం A (cm²)",
   "f.impl":"పై కొన ఎత్తు y (m)",
@@ -551,7 +583,7 @@ i18n:{
   "d.second":"v = ds/dt",
   "v.num":"వాలు సరిచూపు (f(x + h) − f(x − h)) ÷ 2h",
   "v.clamp":"ప్రదేశం లోపలే ఉంచాం",
-  "t1.prod":"ఆదాయం = ధర × అమ్మకాలు. {x}వ రోజు ధర ₹{u}, అమ్మకాలు {v}. రెండూ మారుతాయి, కాబట్టి R′ = u′v + uv′ = రోజుకు {d} రూపాయలు.",
+  "t1.prod":"ఆదాయం = ధర × అమ్మకాలు. {x}వ రోజు ధర {u}, అమ్మకాలు {v}. రెండూ మారుతాయి, కాబట్టి R′ = u′v + uv′ = రోజుకు {d} రూపాయలు.",
   "t2.prod":"రెండు పదాలు ఎందుకు? u × v దీర్ఘచతురస్రం ఊహించండి: u పెరిగితే u′v పట్టీ, v మారితే uv′ పట్టీ చేరుతుంది. మూలలోని చిన్న భాగం u′v′ లెక్కలోకి రాదు.",
   "t3.prod":"అడగండి: ధర పెరుగుతుంది కానీ అమ్మకాలు తగ్గుతాయి. ఏ రోజు ఆదాయం పెరగడం ఆగుతుంది? (R′ = 0 అయిన చోట.)",
   "t1.quot":"సగటు ఖర్చు C = (100 + {k}x²) ÷ x. x = {x} వద్ద C = {y}, C′ = {d}: భాగఫల నియమం (u′v − uv′) ÷ v².",
@@ -617,7 +649,7 @@ i18n:{
   "r.logd":"மடக்கை வகையிடல்",
   "r.param":"துணையலகு வடிவம்",
   "r.second":"இரண்டாம் வரிசை வகைக்கெழு",
-  "k.prod":"நாளுக்கு விலை உயர்வு k (₹)",
+  "k.prod":"நாளுக்கு விலை உயர்வு k",
   "k.quot":"செலவுக் காரணி k",
   "k.chain":"அலை வேகம் k (cm/s)",
   "k.impl":"ஏணி நீளம் L (m)",
@@ -633,7 +665,7 @@ i18n:{
   "x.logd":"x",
   "x.param":"நேரம் t (s)",
   "x.second":"நேரம் t (s)",
-  "f.prod":"வருமானம் R = u · v (₹)",
+  "f.prod":"வருமானம் R = u · v",
   "f.quot":"சராசரிச் செலவு C",
   "f.chain":"பரப்பு A (cm²)",
   "f.impl":"மேல் முனை உயரம் y (m)",
@@ -651,7 +683,7 @@ i18n:{
   "d.second":"v = ds/dt",
   "v.num":"சாய்வுச் சரிபார்ப்பு (f(x + h) − f(x − h)) ÷ 2h",
   "v.clamp":"சார்பகத்துக்குள் வைக்கப்பட்டது",
-  "t1.prod":"வருமானம் = விலை × விற்பனை. நாள் {x} இல் விலை ₹{u}, விற்பனை {v}. இரண்டும் மாறுகின்றன, எனவே R′ = u′v + uv′ = நாளுக்கு {d} ரூபாய்.",
+  "t1.prod":"வருமானம் = விலை × விற்பனை. நாள் {x} இல் விலை {u}, விற்பனை {v}. இரண்டும் மாறுகின்றன, எனவே R′ = u′v + uv′ = நாளுக்கு {d} ரூபாய்.",
   "t2.prod":"ஏன் இரண்டு உறுப்புகள்? u × v செவ்வகத்தை நினையுங்கள்: u கூடினால் u′v பட்டை, v மாறினால் uv′ பட்டை சேரும். மூலையின் சிறு பகுதி u′v′ கணக்கில் வராது.",
   "t3.prod":"கேளுங்கள்: விலை கூடுகிறது, விற்பனை குறைகிறது. எந்த நாளில் வருமானம் கூடுவது நிற்கும்? (R′ = 0 உள்ள இடம்.)",
   "t1.quot":"சராசரிச் செலவு C = (100 + {k}x²) ÷ x. x = {x} இல் C = {y}, C′ = {d}: வகுத்தல் விதி (u′v − uv′) ÷ v².",
@@ -717,7 +749,7 @@ i18n:{
   "r.logd":"ಲಘುಗಣಕೀಯ ಅವಕಲನ",
   "r.param":"ಪ್ರಾಚಲ ರೂಪ",
   "r.second":"ಎರಡನೇ ಕ್ರಮದ ಅವಕಲಜ",
-  "k.prod":"ದಿನಕ್ಕೆ ಬೆಲೆ ಏರಿಕೆ k (₹)",
+  "k.prod":"ದಿನಕ್ಕೆ ಬೆಲೆ ಏರಿಕೆ k",
   "k.quot":"ವೆಚ್ಚದ ಗುಣಕ k",
   "k.chain":"ಅಲೆಯ ವೇಗ k (cm/s)",
   "k.impl":"ಏಣಿಯ ಉದ್ದ L (m)",
@@ -733,7 +765,7 @@ i18n:{
   "x.logd":"x",
   "x.param":"ಸಮಯ t (s)",
   "x.second":"ಸಮಯ t (s)",
-  "f.prod":"ಆದಾಯ R = u · v (₹)",
+  "f.prod":"ಆದಾಯ R = u · v",
   "f.quot":"ಸರಾಸರಿ ವೆಚ್ಚ C",
   "f.chain":"ವಿಸ್ತೀರ್ಣ A (cm²)",
   "f.impl":"ಮೇಲ್ತುದಿಯ ಎತ್ತರ y (m)",
@@ -751,7 +783,7 @@ i18n:{
   "d.second":"v = ds/dt",
   "v.num":"ಇಳಿಜಾರು ಪರೀಕ್ಷೆ (f(x + h) − f(x − h)) ÷ 2h",
   "v.clamp":"ಪ್ರದೇಶದೊಳಗೆ ಇಡಲಾಗಿದೆ",
-  "t1.prod":"ಆದಾಯ = ಬೆಲೆ × ಮಾರಾಟ. {x}ನೇ ದಿನ ಬೆಲೆ ₹{u}, ಮಾರಾಟ {v}. ಎರಡೂ ಬದಲಾಗುತ್ತವೆ, ಆದ್ದರಿಂದ R′ = u′v + uv′ = ದಿನಕ್ಕೆ {d} ರೂಪಾಯಿ.",
+  "t1.prod":"ಆದಾಯ = ಬೆಲೆ × ಮಾರಾಟ. {x}ನೇ ದಿನ ಬೆಲೆ {u}, ಮಾರಾಟ {v}. ಎರಡೂ ಬದಲಾಗುತ್ತವೆ, ಆದ್ದರಿಂದ R′ = u′v + uv′ = ದಿನಕ್ಕೆ {d} ರೂಪಾಯಿ.",
   "t2.prod":"ಎರಡು ಪದಗಳು ಏಕೆ? u × v ಆಯತವನ್ನು ಊಹಿಸಿ: u ಹೆಚ್ಚಿದರೆ u′v ಪಟ್ಟಿ, v ಬದಲಾದರೆ uv′ ಪಟ್ಟಿ ಸೇರುತ್ತದೆ. ಮೂಲೆಯ ಚಿಕ್ಕ ಭಾಗ u′v′ ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲ.",
   "t3.prod":"ಕೇಳಿ: ಬೆಲೆ ಏರುತ್ತದೆ, ಮಾರಾಟ ಇಳಿಯುತ್ತದೆ. ಯಾವ ದಿನ ಆದಾಯ ಏರುವುದು ನಿಲ್ಲುತ್ತದೆ? (R′ = 0 ಇರುವಲ್ಲಿ.)",
   "t1.quot":"ಸರಾಸರಿ ವೆಚ್ಚ C = (100 + {k}x²) ÷ x. x = {x} ನಲ್ಲಿ C = {y}, C′ = {d}: ಭಾಗಲಬ್ಧ ನಿಯಮ (u′v − uv′) ÷ v².",

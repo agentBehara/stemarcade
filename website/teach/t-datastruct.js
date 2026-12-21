@@ -46,6 +46,36 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='rpn'){ const RP=r.R; return [[tx('v.infix'),'('+RP.T[0]+' + '+RP.T[1]+') × 3 − 4'],[tx('v.rpn'),RP.T.join(' ')],[tx('v.res'),fmt(RP.val)],[tx('v.maxs'),fmt(RP.max)],[tx('v.cost'),'1']]; }
   if(id==='tree') return [[tx('v.keys'),fmt(r.n)],[tx('v.find'),fmt(r.kk)],[tx('v.path'),fmt(r.steps)],[tx('v.depth'),fmt(r.dep)]];
   return [[tx('v.entries'),fmt(r.n)],[tx('v.buckets'),'8'],[tx('v.chain'),fmt(r.chain)],[tx('v.cost'),'≈ 1']]; },
+simple(p,r,ex){ const id=ex.id, n=fmt(r.n), k=fmt(r.k), pl=(v,a,b)=>fmt(v)+' '+(v===1?a:b), out=[];
+  if(id==='list'){ out.push(`A class register is a <b>list</b>: ${pl(r.n,'name','names')} in order, numbered from the top. We look for number ${k}.`);
+    out.push(`A list can jump to any position in 1 step, but to <b>search</b> for a value it must check items one by one.`);
+    out.push(r.found?`Checking from the top, it finds ${k} after <b>${pl(r.lin,'step','steps')}</b>. Jumping straight to a known position takes just 1.`:`${k} is not in the list: it checks all <b>${pl(r.n,'item','items')}</b> and gives up.`);
+    out.push(`Try it: make the list longer and search for the last item: the steps grow with n.`); return out; }
+  if(id==='stack'){ out.push(`Plates are piled up: ${pl(r.n,'plate is','plates are')} pushed on, then ${pl(r.pops,'is','are')} taken off.`);
+    out.push(`A <b>stack</b> works at the top only: last in, first out (like the "undo" button).`);
+    out.push(r.top>0?`After taking ${r.pops} off, the top plate is number <b>${fmt(r.top)}</b>. Each push or pop takes 1 step.`:`All plates are taken off: the stack is <b>empty</b>.`);
+    out.push(`Try it: change how many are removed and watch the gold "top" label move.`); return out; }
+  if(id==='queue'){ out.push(`${pl(r.n,'person joins','people join')} a ticket queue, and ${pl(r.served,'person is','people are')} served.`);
+    out.push(`A <b>queue</b> adds at the back and serves the front: first in, first out, like a real line.`);
+    out.push(r.left>0?`Now person number <b>${fmt(r.front)}</b> is at the front. ${pl(r.left,'person is','people are')} still waiting.`:`Everyone has been served: the queue is <b>empty</b>.`);
+    out.push(`Try it: serve more people and watch the green "front" label move along.`); return out; }
+  if(id==='tree'){ out.push(`Library books with ${pl(r.n,'shelf number','shelf numbers')} are kept in a <b>search tree</b>. We look for number ${fmt(r.kk)}.`);
+    out.push(`At each step, compare: smaller goes left, bigger goes right. Each step throws away half of what is left.`);
+    out.push(`Path: ${r.path.join(' → ')}, so <b>${pl(r.steps,'step','steps')}</b>. A list could need up to ${n}; the tree needs at most ${fmt(r.dep)} (its number of levels).`);
+    out.push(`Try it: make n 1,000 and see the path stay short (about 10 steps).`); return out; }
+  if(id==='dict'){ out.push(`Phone contacts: ${pl(r.n,'name','names')}, each with a number. A <b>dictionary</b> finds a number straight from the name (its key).`);
+    out.push(`It turns the name into a bucket number (a "hash") and looks only in that bucket.`);
+    out.push(`With 8 buckets, each holds about ${fmt(r.chain)} ${r.chain===1?'entry':'entries'}, so finding a contact means checking only about <b>${pl(r.chain,'entry','entries')}</b> instead of all ${n}.`);
+    out.push(`Try it: add more contacts and watch the buckets fill up.`); return out; }
+  if(id==='traverse'){ const B=r.B; out.push(B.found?`A search tree holds ${pl(B.all.length,'key','keys')}. We look for ${fmt(B.k)}.`:`A search tree holds ${pl(B.all.length-1,'key','keys')}. We insert ${fmt(B.k)}.`);
+    out.push(`Compare at each node: smaller goes left, bigger goes right.`);
+    out.push(`${B.found?'Found':'It finds its place'} after <b>${pl(B.ipath.length,'comparison','comparisons')}</b>${B.ipath.length?': '+B.ipath.join(' → '):''}. Visiting left, node, right (in-order) lists the keys in order: ${B.ino.join(', ')}.`);
+    out.push(`Try it: change k and watch where the new key hangs in the tree.`); return out; }
+  const RP=r.R; out.push(`A calculator works out (${RP.T[0]} + ${RP.T[1]}) × 3 − 4 using a <b>stack</b>, written as ${RP.T.join(' ')}.`);
+  out.push(`Numbers go on the stack; an operation takes the top two off, works them out and puts the answer back.`);
+  out.push(`${RP.T[0]} + ${RP.T[1]} = ${RP.T[0]+RP.T[1]}, × 3 = ${(RP.T[0]+RP.T[1])*3}, − 4 = <b>${fmt(RP.val)}</b>. The stack never holds more than ${fmt(RP.max)} items.`);
+  out.push(`Try it: change n and k and watch the stack's numbers change.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id; if(id==='traverse'||id==='rpn'){ const B=r.B, RP=r.R, w={k:fmt(B.k),c:fmt(B.ipath.length),p:B.ipath.join(' → ')||'—',h:fmt(B.h),m:fmt(B.all.length),e:RP.T.join(' '),v:fmt(RP.val),x:fmt(RP.max)};
     return [tx((id==='traverse'?(B.found?'t1.trf':'t1.tri'):'t1.rpn'),w),tx('t2.'+id,w),tx('t3.'+id),tx('t4'),tx('t5.'+id)]; }
   const v={n:fmt(r.n),k:fmt(r.k),l:fmt(r.lin),p:fmt(r.pops),t:fmt(r.top),f:fmt(r.front),s:fmt(r.steps),d:fmt(r.dep),c:fmt(r.chain),kk:fmt(r.kk)};

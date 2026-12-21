@@ -28,6 +28,15 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='fib') return [['n',fmt(r.n)],['F(n)',fmt(r.fb)],[tx('v.calls'),fmt(r.calls)],[tx('v.loop'),fmt(r.n)]];
   if(id==='hanoi') return [[tx('v.disks'),fmt(r.n)],[tx('v.moves'),fmt(r.moves)],[tx('v.time'),fmt(r.moves)+' s']];
   return [[tx('v.depth'),fmt(r.n)],[tx('v.branches'),fmt(r.br)],[tx('v.tips'),fmt(Math.pow(2,r.n-1))]]; },
+simple(p,r,ex){ const id=ex.id, n=r.n, out=[];
+  out.push({fact:`We want ${n}! ("${n} factorial"): ${n<=4?[...Array(n)].map((_,i)=>n-i).join(' × '):`${n} × ${n-1} × … × 1`}.`,fib:`Rabbit numbers (Fibonacci): each number is the two before it added: 1, 1, 2, 3, 5, 8… We want number ${n}.`,hanoi:`Towers of Hanoi: move ${n} ${n===1?'disk':'disks'} to another peg, one at a time, never putting a big disk on a smaller one.`,tree:`A tree grows: each branch splits into two smaller branches, ${n} ${n===1?'level':'levels'} deep.`}[id]);
+  out.push(`<b>Recursion</b> means solving a problem by using a <b>smaller copy</b> of the same problem, until you reach a tiny case you can answer at once (the <b>base case</b>).`);
+  out.push(id==='fact'?`${n}! = ${n} × ${n-1}!, and so on down to 0! = 1. Then the answers multiply back up: ${n}! = <b>${fmt(r.f)}</b>.`
+    :id==='fib'&&n<=2?`F(${n}) is a base case: it is just <b>1</b>.`:id==='fib'?`F(${n}) = F(${n-1}) + F(${n-2}) gives <b>${fmt(r.fb)}</b>. But it re-works the same numbers again and again: ${fmt(r.calls)} calls, where a simple loop needs only ${n} steps.`
+    :id==='hanoi'&&n===1?`With 1 disk, just move it: <b>1 move</b>. That is the base case.`:id==='hanoi'?`Move the top ${n-1} out of the way, move the biggest, then put the ${n-1} back on top. Each extra disk doubles the work: 2 multiplied by itself ${n} times, minus 1 = <b>${fmt(r.moves)} ${r.moves===1?'move':'moves'}</b>.`
+    :`Level 1 has 1 branch, then 2, 4, 8… Total: <b>${fmt(r.br)} ${r.br===1?'branch':'branches'}</b>, with ${fmt(Math.pow(2,n-1))} at the top level.`);
+  out.push(`Without a base case it would never stop. Try it: add 1 to n and watch the answer ${id==='fact'?'jump':'roughly double'}.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, v={n:fmt(r.n),f:fmt(r.f),c:fmt(r.calls),b:fmt(r.fb),m:fmt(r.moves),k:fmt(r.br),n1:fmt(r.n+1),t:fmt(Math.pow(2,r.n-1))};
   return [tx('t1.'+id,v),tx('t2'),tx('t3.'+id,v),tx('t4'),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

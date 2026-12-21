@@ -32,6 +32,14 @@ pstr(r,max=4){ const T=[]; for(let j=0;j<=r.n&&T.length<max;j++){ const a=r.A[j]
     T.push((T.length?(a<0?' − ':' + '):(a<0?'−':''))+(j===0||Math.abs(Math.abs(a)-1)>1e-9?fmt(Math.abs(a),4):'')+xs); }
   let s=T.join('')||'0'; let more=0; for(let j=0;j<=r.n;j++) if(Math.abs(r.A[j])>1e-12) more++; return s+(more>max?' + …':''); },
 vals(p,r,ex){ return [['P'+r.n+'(x)',this.pstr(r)],['x',fmt(p.x)],['f(x)',fmt(r.f,6)],['P'+r.n+'(x) =',fmt(r.Pn,6)],[tx('v.err'),fmt(r.err,6)],[tx('v.bound'),isFinite(r.bound)?'≤ '+fmt(r.bound,6):'—'],[tx('v.R'),isFinite(r.R)?fmt(r.R,3):'∞'],[tx('v.in'),r.inside?tx('yes'):tx('no')]]; },
+simple(p,r,ex){ const M=(v,d)=>!isFinite(v)?'undefined':fmt(v,d).replace(/^-/,'−'), x=M(p.x), n=r.n, out=[];
+  out.push({calc:`A calculator can only add and multiply. How does it find sin x?`,cells:`Bacteria grow like eˣ. We want a quick estimate.`,horizon:`The Earth's curve uses cos x, which we want to estimate.`,market:`Money re-spent again and again adds up to 1 ÷ (1 − x).`,bank:`Interest uses ln(1 + x), which we want to estimate.`}[ex.id]
+    +` Here f(x) = ${F[r.k]}, at x = ${x}.`);
+  out.push(`A <b>Taylor polynomial</b> copies a curve near a point using only +, − and ×. More terms (a higher degree n) copy it better, over a wider range.`);
+  out.push(`With degree ${n}: P = ${this.pstr(r,4)} gives <b>${M(r.Pn,4)}</b>. The true value is ${M(r.f,4)}, so the error is ${r.err<0.00005?'less than 0.0001':M(r.err,4)}.`);
+  out.push(r.inside?(isFinite(r.bound)?`A safe promise (error bound): the error is ${r.bound<0.00005?'less than 0.0001':'at most '+M(r.bound,4)}.`:`Adding more terms keeps making it better.`):`But x = ${x} is outside the range where this copy works, so adding more terms makes it <b>worse</b>, not better.`);
+  out.push(`Try it: raise the degree n and watch the gold polynomial curve hug the blue curve further out.`);
+  return out; },
 talk(p,r,ex){ const o={n:r.n,x:fmt(p.x),c:fmt(p.c),f:fmt(r.f,6),P:fmt(r.Pn,6),e:fmt(r.err,6),b:isFinite(r.bound)?fmt(r.bound,6):'∞',R:isFinite(r.R)?fmt(r.R,3):'∞',F:F[r.k]};
   return [tx('t1',o),tx('t2.'+r.k,o),tx(r.inside?'t3':'t3o',o),tx('t4.'+ex.id),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){
@@ -110,7 +118,7 @@ i18n:{
   "t4.calc":"Calculators and computers find sin, cos and eˣ by adding a few polynomial terms, after shrinking x to a small angle.",
   "t4.cells":"Lab scientists use eˣ ≈ 1 + x + x²/2 to estimate small changes in growing bacteria cultures.",
   "t4.horizon":"cos θ ≈ 1 − θ²/2 explains why the horizon drops about d² ÷ 2R: from 2 m high you see about 5 km on Earth.",
-  "t4.market":"If every shopkeeper re-spends a fraction x of money received, ₹1 or $1 becomes 1 + x + x² + … = 1 ÷ (1 − x) of spending.",
+  "t4.market":"If every shopkeeper re-spends a fraction x of money received, 1 unit of money becomes 1 + x + x² + … = 1 ÷ (1 − x) of spending.",
   "t4.bank":"ln(1 + x) ≈ x gives the rule of 72: money doubles in about 72 ÷ (rate %) years.",
   "t5":"For an alternating series with shrinking terms (sin, cos, ln at small x), the error is also at most the first term left out — often a quicker bound.",
   "q1":"On the board: f(x) = {f}, degree {n}, centre c = {c}. Find P{n}({x}) and bound the error.",
@@ -164,7 +172,7 @@ i18n:{
   "t4.calc":"कैलकुलेटर और कंप्यूटर x को छोटे कोण तक घटाकर कुछ बहुपद पद जोड़कर sin, cos और eˣ निकालते हैं।",
   "t4.cells":"प्रयोगशाला में बढ़ते बैक्टीरिया में छोटे बदलाव आँकने के लिए eˣ ≈ 1 + x + x²/2 का उपयोग होता है।",
   "t4.horizon":"cos θ ≈ 1 − θ²/2 बताता है कि क्षितिज लगभग d² ÷ 2R नीचे क्यों जाता है: 2 m ऊँचाई से पृथ्वी पर लगभग 5 km दिखता है।",
-  "t4.market":"अगर हर दुकानदार मिले पैसे का x भाग फिर से खर्च करे, तो ₹1, 1 + x + x² + … = 1 ÷ (1 − x) खर्च बन जाता है।",
+  "t4.market":"अगर हर दुकानदार मिले पैसे का x भाग फिर से खर्च करे, तो 1, 1 + x + x² + … = 1 ÷ (1 − x) खर्च बन जाता है।",
   "t4.bank":"ln(1 + x) ≈ x से 72 का नियम मिलता है: पैसा लगभग 72 ÷ (दर %) वर्षों में दोगुना होता है।",
   "t5":"घटते पदों वाली एकांतर श्रेणी (छोटे x पर sin, cos, ln) में त्रुटि छोड़े गए पहले पद से भी अधिक नहीं होती — अक्सर यह जल्दी मिलने वाली सीमा है।",
   "q1":"बोर्ड पर: f(x) = {f}, घात {n}, केंद्र c = {c}। P{n}({x}) ज्ञात करें और त्रुटि की सीमा बताएँ।",
@@ -191,7 +199,7 @@ i18n:{
   "t4.calc":"కాలిక్యులేటర్లు, కంప్యూటర్లు x ని చిన్న కోణానికి తగ్గించి కొన్ని బహుపది పదాలు కలిపి sin, cos, eˣ కనుగొంటాయి.",
   "t4.cells":"ప్రయోగశాలలో పెరిగే బ్యాక్టీరియాలో చిన్న మార్పులు అంచనా వేయడానికి eˣ ≈ 1 + x + x²/2 వాడతారు.",
   "t4.horizon":"cos θ ≈ 1 − θ²/2 క్షితిజం సుమారు d² ÷ 2R ఎందుకు కిందకు పోతుందో వివరిస్తుంది: 2 m ఎత్తు నుంచి భూమిపై సుమారు 5 km కనిపిస్తుంది.",
-  "t4.market":"ప్రతి దుకాణదారు వచ్చిన డబ్బులో x భాగాన్ని మళ్లీ ఖర్చు చేస్తే, ₹1 అనేది 1 + x + x² + … = 1 ÷ (1 − x) ఖర్చుగా మారుతుంది.",
+  "t4.market":"ప్రతి దుకాణదారు వచ్చిన డబ్బులో x భాగాన్ని మళ్లీ ఖర్చు చేస్తే, 1 అనేది 1 + x + x² + … = 1 ÷ (1 − x) ఖర్చుగా మారుతుంది.",
   "t4.bank":"ln(1 + x) ≈ x నుంచి 72 నియమం వస్తుంది: డబ్బు సుమారు 72 ÷ (రేటు %) సంవత్సరాల్లో రెట్టింపవుతుంది.",
   "t5":"తగ్గే పదాలున్న ఏకాంతర శ్రేణిలో (చిన్న x వద్ద sin, cos, ln) దోషం వదిలిన మొదటి పదం కంటే మించదు — తరచూ ఇది వేగమైన హద్దు.",
   "q1":"బోర్డుపై: f(x) = {f}, ఘాతం {n}, కేంద్రం c = {c}. P{n}({x}) కనుగొని దోషానికి హద్దు ఇవ్వండి.",
@@ -218,7 +226,7 @@ i18n:{
   "t4.calc":"கணிப்பான்களும் கணினிகளும் x ஐச் சிறிய கோணமாகக் குறைத்து சில பல்லுறுப்பு உறுப்புகளைக் கூட்டி sin, cos, eˣ ஐக் காண்கின்றன.",
   "t4.cells":"ஆய்வகத்தில் வளரும் பாக்டீரியாவில் சிறு மாற்றங்களை மதிப்பிட eˣ ≈ 1 + x + x²/2 பயன்படுகிறது.",
   "t4.horizon":"cos θ ≈ 1 − θ²/2 அடிவானம் ஏன் சுமார் d² ÷ 2R கீழிறங்குகிறது என விளக்குகிறது: 2 m உயரத்திலிருந்து பூமியில் சுமார் 5 km தெரியும்.",
-  "t4.market":"ஒவ்வொரு கடைக்காரரும் பெற்ற பணத்தில் x பங்கை மீண்டும் செலவழித்தால், ₹1 என்பது 1 + x + x² + … = 1 ÷ (1 − x) செலவாகிறது.",
+  "t4.market":"ஒவ்வொரு கடைக்காரரும் பெற்ற பணத்தில் x பங்கை மீண்டும் செலவழித்தால், 1 என்பது 1 + x + x² + … = 1 ÷ (1 − x) செலவாகிறது.",
   "t4.bank":"ln(1 + x) ≈ x இலிருந்து 72 விதி வருகிறது: பணம் சுமார் 72 ÷ (வீதம் %) ஆண்டுகளில் இரட்டிப்பாகிறது.",
   "t5":"குறையும் உறுப்புகள் கொண்ட மாறுகுறித் தொடரில் (சிறிய x இல் sin, cos, ln) பிழை விடப்பட்ட முதல் உறுப்பைவிட அதிகமில்லை — பெரும்பாலும் இது விரைவான வரம்பு.",
   "q1":"பலகையில்: f(x) = {f}, படி {n}, மையம் c = {c}. P{n}({x}) காண்க, பிழைக்கு வரம்பு தருக.",
@@ -245,7 +253,7 @@ i18n:{
   "t4.calc":"ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಮತ್ತು ಕಂಪ್ಯೂಟರ್‌ಗಳು x ಅನ್ನು ಚಿಕ್ಕ ಕೋನಕ್ಕೆ ಇಳಿಸಿ ಕೆಲವು ಬಹುಪದ ಪದಗಳನ್ನು ಕೂಡಿಸಿ sin, cos, eˣ ಕಂಡುಹಿಡಿಯುತ್ತವೆ.",
   "t4.cells":"ಪ್ರಯೋಗಾಲಯದಲ್ಲಿ ಬೆಳೆಯುವ ಬ್ಯಾಕ್ಟೀರಿಯಾದ ಸಣ್ಣ ಬದಲಾವಣೆ ಅಂದಾಜಿಸಲು eˣ ≈ 1 + x + x²/2 ಬಳಸುತ್ತಾರೆ.",
   "t4.horizon":"cos θ ≈ 1 − θ²/2 ದಿಗಂತ ಸುಮಾರು d² ÷ 2R ಏಕೆ ಇಳಿಯುತ್ತದೆ ಎಂದು ವಿವರಿಸುತ್ತದೆ: 2 m ಎತ್ತರದಿಂದ ಭೂಮಿಯಲ್ಲಿ ಸುಮಾರು 5 km ಕಾಣುತ್ತದೆ.",
-  "t4.market":"ಪ್ರತಿ ಅಂಗಡಿಯವನೂ ಸಿಕ್ಕ ಹಣದ x ಭಾಗವನ್ನು ಮತ್ತೆ ಖರ್ಚು ಮಾಡಿದರೆ, ₹1 ಎಂಬುದು 1 + x + x² + … = 1 ÷ (1 − x) ಖರ್ಚಾಗುತ್ತದೆ.",
+  "t4.market":"ಪ್ರತಿ ಅಂಗಡಿಯವನೂ ಸಿಕ್ಕ ಹಣದ x ಭಾಗವನ್ನು ಮತ್ತೆ ಖರ್ಚು ಮಾಡಿದರೆ, 1 ಎಂಬುದು 1 + x + x² + … = 1 ÷ (1 − x) ಖರ್ಚಾಗುತ್ತದೆ.",
   "t4.bank":"ln(1 + x) ≈ x ನಿಂದ 72 ನಿಯಮ ಬರುತ್ತದೆ: ಹಣ ಸುಮಾರು 72 ÷ (ದರ %) ವರ್ಷಗಳಲ್ಲಿ ದ್ವಿಗುಣವಾಗುತ್ತದೆ.",
   "t5":"ಇಳಿಯುವ ಪದಗಳ ಪರ್ಯಾಯ ಶ್ರೇಢಿಯಲ್ಲಿ (ಚಿಕ್ಕ x ನಲ್ಲಿ sin, cos, ln) ದೋಷ ಬಿಟ್ಟ ಮೊದಲ ಪದವನ್ನು ಮೀರದು — ಆಗಾಗ ಇದು ವೇಗದ ಮಿತಿ.",
   "q1":"ಫಲಕದಲ್ಲಿ: f(x) = {f}, ಘಾತ {n}, ಕೇಂದ್ರ c = {c}. P{n}({x}) ಕಂಡುಹಿಡಿದು ದೋಷಕ್ಕೆ ಮಿತಿ ಕೊಡಿ.",

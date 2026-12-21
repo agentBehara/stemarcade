@@ -28,6 +28,20 @@ vals(p,r,ex){ const L=k=>exT(this,ex,k);
   if(ex.id==='balloon') return [[L('x')+' R',fmt(p.x)+' m'],['dV/dt',fmt(p.r)+' m³/s'],['V',fmt(r.bl.V)+' m³'],['dR/dt',fmt(r.bl.dR,4)+' m/s'],['dA/dt',fmt(r.bl.dA,3)+' m²/s']];
   if(ex.id==='cone') return [[L('s')+' H',fmt(p.s)+' m'],[L('x')+' h',fmt(r.cn.h)+' m'],[L('y')+' ρ',fmt(r.cn.rho)+' m'],['dV/dt',fmt(p.r)+' m³/s'],['dh/dt',fmt(r.cn.dh,4)+' m/s']];
   return [[L('s')+' H',fmt(p.s)+' m'],[L('y'),fmt(PH)+' m'],[L('x')+' x',fmt(p.x)+' m'],['dx/dt',fmt(p.r)+' m/s'],[L('S')+' S',fmt(r.sh.S)+' m'],['dS/dt',fmt(r.sh.dS,3)+' m/s'],[L('tip'),fmt(r.sh.tip,3)+' m/s']]; },
+simple(p,r,ex){ const id=ex.id, R=fmt(p.r), M=(v,d)=>fmt(v,d).replace(/^-/,'−'), out=[], sm=v=>Math.abs(v)<0.001?'less than 0.001':fmt(v,3);
+  out.push({ladder:`A ${fmt(p.s)} m ladder leans on a wall. Its foot is ${fmt(r.ld.xe)} m out and slides away at ${R} m/s (metres each second).`,balloon:`Air is pumped into a round balloon at ${R} m³ each second. Right now its radius is ${fmt(p.x)} m.`,
+    cone:`Water pours into a cone-shaped tank at ${R} m³ each second. The water is ${fmt(r.cn.h)} m deep.`,shadow:`A ${PH} m tall person walks away from a ${fmt(p.s)} m street lamp at ${R} m/s. They are ${fmt(p.x)} m from the lamp.`}[id]);
+  out.push(`<b>Related rates</b>: when two things are tied together by a rule, if one changes, the other must change too. The rule tells us how fast.`);
+  if(id==='ladder'){ out.push(`Rule: foot² + top² = ladder². The top is at √(${fmt(p.s)}² − ${fmt(r.ld.xe)}²) = ${fmt(r.ld.y)} m.`);
+    out.push(`Top's speed = −foot × foot speed ÷ top = −${fmt(r.ld.xe)} × ${R} ÷ ${fmt(r.ld.y)} = <b>${M(r.ld.dy,3)} m/s</b>. Minus means the top slides <b>down</b>, faster and faster as it gets low.`); }
+  else if(id==='balloon'){ out.push(`Rule: volume = 4/3 × π × radius³. The air spreads over the whole surface, 4 × π × ${fmt(p.x)}² m².`);
+    out.push(`Radius grows at ${R} ÷ (4 × π × ${fmt(p.x)}²) = <b>${sm(r.bl.dR)} m/s</b>. A bigger balloon grows more slowly for the same air.`); }
+  else if(id==='cone'){ out.push(`In this cone the water's top radius is half its depth: ${fmt(r.cn.rho)} m. The new water spreads over that circle, π × ${fmt(r.cn.rho)}² m².`);
+    out.push(`Depth rises at ${R} ÷ (π × ${fmt(r.cn.rho)}²) = <b>${sm(r.cn.dh)} m/s</b>. It rises slower as the cone gets wider.`); }
+  else { out.push(`Similar triangles: shadow = ${PH} × distance ÷ (${fmt(p.s)} − ${PH}) = ${fmt(r.sh.S)} m long.`);
+    out.push(`Shadow grows at ${PH} × ${R} ÷ ${fmt(p.s-PH)} = <b>${fmt(r.sh.dS,3)} m/s</b>, the same wherever the person is. Its tip moves at ${fmt(r.sh.tip,3)} m/s.`); }
+  out.push(`Try it: change the given rate and watch the red rate on the board change in step.`);
+  return out; },
 talk(p,r,ex){ const o={s:fmt(p.s),x:fmt(ex.id==='ladder'?r.ld.xe:ex.id==='cone'?r.cn.h:p.x),r:fmt(p.r),y:fmt(r.ld.y),dy:fmt(r.ld.dy,3),dR:fmt(r.bl.dR,4),dA:fmt(r.bl.dA,3),dh:fmt(r.cn.dh,4),rho:fmt(r.cn.rho),S:fmt(r.sh.S),dS:fmt(r.sh.dS,3),tip:fmt(r.sh.tip,3)};
   return [tx('t1.'+ex.id,o),tx('t2'),tx('t3.'+ex.id,o),tx('t4.'+ex.id),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

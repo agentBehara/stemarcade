@@ -24,6 +24,14 @@ calc(p){ const P=Math.round(clamp(+p.p||1,1,64)), s=clamp(+p.s||0,0,100)/100, T=
   return {P,s,T,o,seq,par,ov,Tp,S,lim,eff:S/P}; },
 vals(p,r,ex){ const u=' '+tx('u.'+UNIT[ex.id]);
   return [[tx('v.t1'),fmt(r.T,1)+u],[tx('v.tp',{p:fmt(r.P)}),fmt(r.Tp,1)+u],[tx('v.S'),fmt(r.S,2)+' ×'],[tx('v.lim'),isFinite(r.lim)?fmt(r.lim,1)+' ×':'∞']]; },
+simple(p,r,ex){ const id=ex.id, u=' '+tx('u.'+UNIT[id]), P=r.P, f=v=>fmt(v,1), out=[], who={grading:['teacher','teachers'],render:['core','cores'],weather:['computer','computers'],kitchen:['cook','cooks']}[id];
+  out.push({grading:`Grading a pile of exam papers takes one teacher ${f(r.T)}${u}.`,render:`Rendering a video takes one computer core ${f(r.T)}${u}.`,weather:`A weather forecast takes one computer ${f(r.T)}${u}.`,kitchen:`Cooking a meal takes one cook ${f(r.T)}${u}.`}[id]
+    +(P===1?` With just 1 ${who[0]}, nothing is shared yet.`:` Now ${P} ${who[1]} share the job.`));
+  out.push(`<b>Parallel</b> work splits a job so many workers go at once. But some steps must happen <b>in order</b> (${fmt(r.s*100)} % here), and sharing results takes extra time.`);
+  out.push(`In-order part: ${f(r.seq)}${u}. Shared part: ${f(r.T*(1-r.s))} ÷ ${P} = ${f(r.par)}${u}.${r.ov>0?` Talking time: ${f(r.ov)}${u}.`:''} Total: <b>${f(r.Tp)}${u}</b>.`);
+  out.push(`Speed-up = ${f(r.T)} ÷ ${f(r.Tp)} = <b>${fmt(r.S,2)}</b>${r.S<0.995?' (slower: the talking time costs more than sharing saves!)':' times as fast'}. ${r.s>0?`Even with endless workers it can never beat ${fmt(r.lim,1)} times, because of the in-order part.`:'With no in-order part, more workers keep helping (apart from talking time).'}`);
+  out.push(`Try it: double the number of workers and see the speed-up grow by less than double.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, u=' '+tx('u.'+UNIT[id]), v={p:fmt(r.P),T:fmt(r.T,1)+u,tp:fmt(r.Tp,1)+u,S:fmt(r.S,2),s:fmt(r.s*100),l:isFinite(r.lim)?fmt(r.lim,1):'∞',ov:fmt(r.ov,1)+u,e:fmt(r.eff*100)};
   return [tx('t1.'+id,v),tx(r.s>0?'t2':'t2z',v),tx('t3',v),tx('t4.'+id),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

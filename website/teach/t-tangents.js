@@ -32,6 +32,13 @@ calc(p){ const i=fOf(p), n=(k,d,a,b)=>{ const v=+p[k]; return isFinite(v)?clamp(
 vals(p,r,ex){ const u=UN[ex&&ex.id]!=null?UN[ex.id]:'';
   return [['y',r.f],['x₀, y₀',fmt(r.x0)+(u?' '+u:'')+', '+fmt(r.y0,3)],['f′(x₀)',DL[r.i]+' = '+fmt(r.m,3)],[tx('v.ang'),fmt(r.ang)+'°'],[tx('v.tan'),r.tan],[tx('v.nor'),r.nor],
     ['dy = f′(x₀)·dx',fmt(r.m,3)+' × '+fmt(r.dx)+' = '+fmt(r.dy,4)],[tx('v.ap'),'f('+fmt(r.x1)+') ≈ '+fmt(r.ap,4)],[tx('v.ex'),isFinite(r.ex)?fmt(r.ex,4):'—']]; },
+simple(p,r,ex){ const M=(v,d)=>fmt(v,d).replace(/^-/,'−'), x0=fmt(r.x0), out=[];
+  out.push({hill:`A hill path follows the curve y = ${r.f}. We stand at x = ${x0}.`,headlight:`A road bends along y = ${r.f}. A car is at x = ${x0}; its headlights shine along the tangent.`,sqrt:`We want √${fmt(r.x1)} without a calculator, using the curve y = √x near x = ${x0}.`,area:`A circle's radius is measured as ${x0} cm, but the ruler can be off by ${M(r.dx)} cm. How much does the area (π × r²) change?`}[ex.id]);
+  out.push(`Zoom in on a smooth curve and it looks straight. That straight line is the <b>tangent</b>; its steepness is the slope f′. The <b>normal</b> is the line at right angles to it.`);
+  out.push(`At x = ${x0}, y = ${M(r.y0,3)} and the slope is ${DL[r.i]} = <b>${M(r.m,3)}</b> (the tangent rises at ${M(r.ang)}°). ${r.flat?'The tangent is flat, so the normal stands straight up.':`The normal's slope is −1 ÷ ${M(r.m,3)} = ${M(r.mn,3)}.`}`);
+  out.push(`Because the curve hugs the tangent, a small step of ${M(r.dx)} changes y by about slope × step = ${M(r.m,3)} × ${M(r.dx)} = <b>${M(r.dy,3)}</b>. So f(${fmt(r.x1)}) ≈ ${M(r.ap,3)}${isFinite(r.ex)?` (exact: ${M(r.ex,3)})`:''}.`);
+  out.push(`Try it: make the small change dx bigger and watch the estimate drift away from the exact value.`);
+  return out; },
 talk(p,r,ex){ const o={f:r.f,x0:fmt(r.x0),y0:fmt(r.y0,3),m:fmt(r.m,3),ang:fmt(r.ang),tan:r.tan,nor:r.nor,mn:r.flat?'—':fmt(r.mn,3),dx:fmt(r.dx),dy:fmt(r.dy,4),
     x1:fmt(r.x1),ap:fmt(r.ap,4),ex:isFinite(r.ex)?fmt(r.ex,4):'—',err:isFinite(r.err)?fmt(Math.abs(r.err),4):'—',pc:r.x0>0?fmt(200*Math.abs(r.dx)/r.x0,3):'—'};
   const id=UN[ex&&ex.id]!=null?ex.id:'headlight';

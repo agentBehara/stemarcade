@@ -36,6 +36,19 @@ vals(p,r,ex){ const o=[['f(x)',fstr(p.k,p.n)],['a … b',fmt(r.lo)+' … '+fmt(r
   if(r.mode===4) o.push([tx('v.chord'),fmt(r.chord,3)+' cm'],[tx('v.L'),fmt(r.arc,4)+' cm']);
   else o.push([tx('v.V'),fmt(r.V,4)+' cm³'],[tx('v.cyl'),fmt(Math.PI*Math.max(r.fh,r.fl)*Math.max(r.fh,r.fl)*(r.hi-r.lo),4)+' cm³']);
   return o; },
+simple(p,r,ex){ const m=r.mode, fs=fstr(p.k,p.n), a=fmt(r.lo), b=fmt(r.hi), out=[], V=v=>v<0.01?'less than 0.01':fmt(v);
+  out.push({vase:`A potter spins the curve y = ${fs} to make a vase.`,cone:`The straight line y = ${fs} is spun round to make an ice-cream cone.`,bush:`A metal bushing: the curve y = ${fs} is spun round, with a hole of radius ${fmt(p.c)} cm through the middle.`,wheel:`On a pottery wheel, the curve y = ${fs} is spun around the upright axis to make a dish.`,sculpt:`A sculpture has square slices; each square's side is y = ${fs}.`,cable:`A bridge cable hangs in the curve y = ${fs}.`}[ex.id]
+    +` We look from x = ${a} to x = ${b} cm.`);
+  if(m===4){ out.push(`To measure a curvy line, cut it into many tiny straight pieces and add their lengths (each one is a little slope, found with Pythagoras).`);
+    out.push(`The straight line between the ends is ${fmt(r.chord,2)} cm. The curve itself is longer: <b>${fmt(r.arc,2)} cm</b>.`);
+    out.push(`Try it: make k bigger so the cable sags more, and watch its length grow.`); return out; }
+  out.push(`To find a solid's volume, cut it into very thin slices, find each slice's volume, and add them all up (that adding is an <b>integral</b>).`);
+  out.push(m===0?`Each slice is a thin coin (disc) of radius y: volume π × y² × thickness. Adding them from ${a} to ${b} gives <b>${V(r.V)} cm³</b>.`
+    :m===1?`Each slice is a coin with a hole (a washer): π × (outer² − hole²) × thickness. Adding them gives <b>${V(r.V)} cm³</b>.`
+    :m===2?`Each slice is a thin tube (a shell) of radius x and height y: 2π × x × y × thickness. Adding them gives <b>${V(r.V)} cm³</b>.`
+    :`Each slice is a thin square tile of side y: y × y × thickness. Adding them gives <b>${V(r.V)} cm³</b>.`);
+  out.push(`Try it: move "to x = b" further and watch the solid and its volume grow.`);
+  return out; },
 talk(p,r,ex){ const o={f:fstr(p.k,p.n),a:fmt(r.lo),b:fmt(r.hi),c:fmt(p.c),V:fmt(r.V,4),L:fmt(r.arc,4),C:fmt(r.chord,3),R:fmt(r.fh,3)};
   return [tx('t1.'+r.mode,o),tx('t2.'+r.mode,o),tx('t3.'+r.mode,o),tx('t4.'+ex.id),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

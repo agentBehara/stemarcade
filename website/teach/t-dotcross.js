@@ -38,6 +38,18 @@ vals(p,r,ex){ const U=ex.U||U0;
     ['[a b c] = a·(b × c)',fmt(r.tp)],[tx('v.vol'),fmt(r.vol)+(u3?' '+u3:'')],[tx('v.cop'),tx(Math.abs(r.tp)<1e-9?'c.copy':'c.copn')]]; }
   return [['a',pr(r.ax,r.ay)+' '+U[0]],['b',pr(r.bx,r.by)+' '+U[1]],['|a|, |b|',fmt(r.A)+', '+fmt(r.B)],['a·b',fmt(r.dot)+' '+U[2]],
     ['a × b',fmt(r.cr)+' k '+U[3]],[tx('v.th'),r.ok?fmt(r.th)+'°':'—'],[tx('v.proj'),r.ok?fmt(r.pa):'—'],[tx('v.area'),fmt(r.area)+' '+U[3]]]; },
+simple(p,r,ex){ const U=ex.U||U0, M=v=>fmt(v).replace(/^-/,'−'), P=v=>v<0?'('+M(v)+')':M(v), a=`(${M(r.ax)}, ${M(r.ay)})`, b=`(${M(r.bx)}, ${M(r.by)})`, out=[];
+  if(r.mode===1){ out.push(`Three arrows a, b and c in 3D make the edges of a slanted box.`);
+    out.push(`The <b>triple product</b> a·(b × c) gives the box's volume. If it is 0, the three arrows lie flat in one plane.`);
+    out.push(`a·(b × c) = ${M(r.tp)}, so the volume is <b>${fmt(r.vol)}</b>.${Math.abs(r.tp)<1e-9?' The box is flat: the arrows are in one plane.':''}`);
+    out.push(`Try it: change c's numbers and watch the gold volume change.`); return out; }
+  out.push({mower:`You push a lawn mower with force a = ${a} N, and it moves b = ${b} m.`,spanner:`A spanner arm a = ${a} m is pushed with force b = ${b} N.`,plot:`A farm plot is a slanted box shape (parallelogram) with sides a = ${a} m and b = ${b} m.`,flight:`Two planes fly along paths a = ${a} km and b = ${b} km.`}[ex.id]
+    +` Each arrow (vector) is written as (across, up).`);
+  out.push(`Two ways to multiply arrows: the <b>dot product</b> (how much they point the same way) and the <b>cross product</b> (how much they turn, which also gives the area between them).`);
+  out.push(`Dot: ${P(r.ax)} × ${P(r.bx)} + ${P(r.ay)} × ${P(r.by)} = <b>${M(r.dot)}${ex.id==='mower'?' J':''}</b>.${ex.id==='mower'?' That is the work done.':''}${r.ok?` The angle between them is ${fmt(r.th)}°.`:''}`);
+  out.push(`Cross: ${P(r.ax)} × ${P(r.by)} − ${P(r.ay)} × ${P(r.bx)} = <b>${M(r.cr)}</b>. ${ex.id==='mower'?`Its size, ${fmt(r.area)}, comes from the sideways part of the push, which does no work`:`Its size, ${fmt(r.area)} ${U[3]}, is the ${ex.id==='spanner'?'turning effect (torque)':'area of the parallelogram'}`}${r.dir==='par'?'; 0 means the arrows are parallel':''}.`);
+  out.push(`Try it: make the two arrows point the same way and watch the cross product drop to 0.`);
+  return out; },
 talk(p,r,ex){ const U=ex.U||U0, o={ax:fmt(r.ax),ay:fmt(r.ay),bx:fmt(r.bx),by:fmt(r.by),A:fmt(r.A),B:fmt(r.B),dot:fmt(r.dot),cr:fmt(r.cr),
     area:fmt(r.area),half:fmt(r.area/2),cos:r.ok?fmt(r.cs,3):'—',th:r.ok?fmt(r.th):'—',pf:r.ok?fmt(r.pb):'—',dir:tx('d.'+r.dir)};
   const id=['mower','spanner','plot','flight'].includes(ex.id)?ex.id:'plot';

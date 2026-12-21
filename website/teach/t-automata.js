@@ -46,6 +46,28 @@ vals(p,r,ex){ const m=r.m;
   if(m===2) return [[tx('v.num'),r.s],[tx('v.digits'),fmt(r.d)],[tx('v.rules'),fmt(2*r.d)],[tx('v.depth'),fmt(r.d)]];
   if(m===3) return [[tx('v.tin'),r.b],[tx('v.tout'),r.res],[tx('v.steps'),fmt(r.tm)],[tx('v.check'),fmt(r.n)+' + 1 = '+fmt(r.n+1)]];
   return [['n',fmt(r.n)],[tx('v.csteps'),r.cz.halts?fmt(r.cz.steps):'∞'],[tx('v.max'),fmt(r.cz.max)]]; },
+simple(p,r,ex){ const m=r.m, n=fmt(r.n), pl=(c,a,b)=>fmt(c)+' '+(c===1?a:b), out=[];
+  if(m===0){ out.push(`A modem sends ${n} as the binary code ${r.b} and checks it with a <b>state machine</b>: a tiny machine with just two states, "even" (E) and "odd" (O).`);
+    out.push(`It reads one digit at a time. Each 1 flips the state; each 0 keeps it. At the end, E means an even number of 1s (accepted).`);
+    out.push(`${r.b} has ${pl(r.ones,'one','ones')}, so it ends in state <b>${r.st[r.st.length-1]}</b>: ${r.acc?'<b>accepted</b>':'<b>rejected</b> (odd number of 1s, maybe an error)'}.`);
+    out.push(`Try it: change the number by 1 and watch the final state flip.`); return out; }
+  if(m===1){ out.push(`A PIN must be exactly 6 digits and not start with 0. You typed ${r.s}.`);
+    out.push(`A <b>regular expression</b> is a pattern for text: ^[1-9][0-9]{5}$ means "one digit 1–9, then exactly five digits 0–9".`.replace('{5}','❴5❵'));
+    out.push(r.match?`${r.s} has 6 digits and starts with ${r.s[0]}: it <b>matches</b>.`:`${r.s} has ${pl(r.d,'digit','digits')}${r.d===6?' but starts with 0':''}: it does <b>not match</b>.`);
+    out.push(`Try it: type a 5-digit number and watch the match fail.`); return out; }
+  if(m===2){ out.push(`A calculator must check that ${r.s} is a proper number. Its grammar is written in <b>BNF</b>: rules like "a number is a digit, or a digit followed by a number".`);
+    out.push(`A rule that uses itself (recursion) can describe numbers of any length.`);
+    out.push(`${r.s} has ${pl(r.d,'digit','digits')}, so the "number" rule is used ${r.d} times and the "digit" rule ${r.d} times: <b>${2*r.d} rule uses</b>.`);
+    out.push(`Try it: add a digit and watch the tree grow one level deeper.`); return out; }
+  if(m===3){ out.push(`A <b>Turing machine</b> is a simple machine with an endless tape it can read and write, one cell at a time. Here it adds 1 to ${n} (binary ${r.b}).`);
+    out.push(`It walks right to the end, then back left, turning 1s into 0s until it can write a 1 (like carrying in addition).`);
+    out.push(`Result: <b>${r.res}</b> (that is ${fmt(r.n+1)}) after ${pl(r.tm,'step','steps')}.`);
+    out.push(`Try it: try 7 or 15 (all 1s in binary) and count the extra steps.`); return out; }
+  out.push(`A puzzle program: if n is even, halve it; if odd, do 3n + 1. Repeat until n = 1. Starting at ${n}.`);
+  out.push(`The <b>halting problem</b>: no program can always tell whether another program will stop. Even this simple one has never been proved to stop for every n.`);
+  out.push(r.cz.halts?`For ${n} it does stop, after <b>${pl(r.cz.steps,'step','steps')}</b>, climbing as high as ${fmt(r.cz.max)} on the way.`:`For 0 it never stops: 0 halved is 0 again, forever.`);
+  out.push(`Try it: change n to 26, then 27, then 28, and compare the number of steps: tiny changes, very different journeys.`);
+  return out; },
 talk(p,r,ex){ const m=r.m, o={b:r.b,k:fmt(r.ones),q:r.st[r.st.length-1],s:r.s,d:fmt(r.d),r2:fmt(2*r.d),t:fmt(r.tm),o:r.res,n:fmt(r.n),c:r.cz.halts?fmt(r.cz.steps):'∞',x:fmt(r.cz.max)};
   const t1=m===0?tx(r.acc?'t1.m0a':'t1.m0r',o):m===1?tx(r.match?'t1.m1y':'t1.m1n',o):m===4?tx(r.cz.halts?'t1.m4':'t1.m4z',o):tx('t1.m'+m,o);
   return [t1,tx('t2.m'+m),tx('t3.m'+m),tx('t4.'+ex.id),tx('t5')]; },

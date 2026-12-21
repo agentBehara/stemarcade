@@ -116,6 +116,27 @@ vals(p,r,ex){ const yn=b=>tx(b?'v.yes':'v.no');
   const out=[['n(A), n(B)',r.n+', '+r.m],[tx('v.range'),r.r+' / '+r.m],[tx('v.one'),yn(r.one)],[tx('v.onto'),yn(r.onto)],
     [tx('v.type'),tx('k.'+r.kind)],[tx('v.inv'),yn(r.bij)],[tx('v.tot'),r.m+'^'+r.n+' = '+fmt(r.tot,0)],[tx('v.inj'),fmt(r.inj,0)]];
   if(r.vi===2){ const C=comp(r,ex); out.push(['g∘f',tx('k.'+C.kind)]); } return out; },
+simple(p,r,ex){ const out=[], pl=(v,a,b)=>v+' '+(v===1?a:b);
+  if(r.vi>=5){ const G=r.G;
+    out.push(`Clock arithmetic: on a ${r.n}-hour clock we ${r.vi===6?'multiply':'add'} and wrap around past ${r.n}.${r.vi===6?` We keep only the ${pl(G.N,'number','numbers')} that can be undone: ${G.set}.`:''} These numbers with this rule form a <b>group</b>.`);
+    out.push(`A group needs a "do nothing" number (here ${G.e}) and an "undo" for every number: the undo of ${G.g} is ${G.gi}.`);
+    out.push(`Starting from ${G.g} and repeating the rule, we reach ${G.S.join(', ')}: ${pl(G.o,'number','numbers')}. ${G.o} divides ${G.N} exactly (Lagrange's rule).${G.cyc?' One number can reach them all, so the group is cyclic.':''}`);
+    out.push(`Try it: change m (the starting number) and watch which cells of the table light up.`); return out; }
+  if(r.vi===4){ out.push(`The rule f(x) = x × x ÷ 4 turns ${F4(r.gx)} into ${F4(r.gy)}. The <b>inverse</b> f⁻¹ runs it backwards: ${F4(r.gy)} goes back to ${F4(r.gx)}.`);
+    out.push(`On a graph, the inverse is the <b>mirror image</b> in the line y = x: the point (${F4(r.gx)}, ${F4(r.gy)}) flips to (${F4(r.gy)}, ${F4(r.gx)}).`);
+    out.push(`Try it: move x and watch the two dots stay mirror images across the dashed line.`); return out; }
+  if(r.vi===3){ const R=r.R;
+    out.push(`A <b>relation</b> on the numbers 1 to ${r.n} picks some pairs (a, b) by a rule: "${REL[R.k]}". It picks ${R.pairs} of the ${r.n*r.n} pairs.`);
+    out.push(`Three tests: <b>reflexive</b> (every number relates to itself), <b>symmetric</b> (if a~b then b~a), <b>transitive</b> (if a~b and b~c then a~c).`);
+    out.push(`Here: reflexive ${R.refl?'yes':'no'}, symmetric ${R.sym?'yes':'no'}, transitive ${R.tran?'yes':'no'}. ${R.eqv?'All three pass: an <b>equivalence relation</b>, which sorts things into groups.':'Not all pass, so it is not an equivalence relation.'}`);
+    out.push(`Try it: switch the rule and watch which tests pass.`); return out; }
+  out.push({roll:`${pl(r.n,'student gets','students get')} a roll number from ${r.m} numbers.`,shirt:`${pl(r.n,'student picks','students pick')} a shirt size from ${pl(r.m,'size','sizes')}.`,money:`${pl(r.n,'amount is','amounts are')} converted to amounts in another currency (${pl(r.m,'possible result','possible results')}).`,bill:`${pl(r.n,'price gets','prices get')} tax added to make a bill total (${pl(r.m,'possible total','possible totals')}).`}[ex.id]||`A rule sends each of ${r.n} things to one of ${r.m} things.`);
+  out.push(`A <b>function</b> sends every item in set A to exactly one item in set B. <b>One-one</b>: no two share an answer. <b>Onto</b>: every item of B is used.`);
+  out.push(`${r.r===r.m?`All ${pl(r.m,'item','items')} of B ${r.m===1?'is':'are'} used.`:`Only ${r.r} of the ${r.m} items of B ${r.r===1?'is':'are'} used.`} ${r.one?(r.n===1?'There is only one item, so nothing is shared: one-one.':'All answers are different, so it is one-one.'):`${r.n} items share only ${pl(r.r,'answer','answers')}, so it is not one-one.`} ${r.onto?'So it is onto.':`${r.m-r.r} ${r.m-r.r===1?'item is':'items are'} unused, so it is not onto.`}`);
+  out.push(r.bij?`Both: a perfect pairing (<b>bijection</b>), so it can be run backwards (an inverse exists).`:`Not both, so it cannot be run backwards (no inverse).`);
+  if(r.vi===2) out.push(`Doing one rule and then another (written g∘f, "g after f") makes a new function. Here g∘f is ${tx('k.'+comp(r,ex).kind)}.`);
+  out.push(`Try it: make n(A) equal to n(B) and r equal to both, and watch the arrows pair up perfectly.`);
+  return out; },
 talk(p,r,ex){ if(r.vi>=5){ const G=r.G, o={G:G.Gs+' = '+G.set,op:G.ops,e:G.e,g:G.g,gi:G.gi,S:'⦃'+G.S.join(', ')+'⦄',o:G.o,n:G.N,gens:G.gens.join(', ')};
     return [tx('tg.1',o),tx('tg.2',o),tx('tg.3',o),tx(G.cyc?'tg.4c':'tg.4n',o),tx('t5')]; }
   return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },

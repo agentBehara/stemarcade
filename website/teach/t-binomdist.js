@@ -29,6 +29,15 @@ calc(p){ const n=Math.round(clamp(isFinite(+p.n)?+p.n:10,1,20)), pr=clamp(isFini
   return {n,p:pr,q:1-pr,r,e,P,S:clamp(S,0,1),inS,mu:n*pr,sd:Math.sqrt(n*pr*(1-pr))}; },
 vals(p,r,ex){ return [['n',fmt(r.n)],['p',fmt(r.p,2)],['q = 1 − p',fmt(r.q,2)],['r',fmt(r.r)],[tx('v.ev'),EVS[r.e].replace('r',r.r)],
   [tx('v.P'),fmt(r.S,4)+' ≈ '+fmt(100*r.S,1)+'%'],['np',fmt(r.mu,2)],['σ = √(n·p·q)',fmt(r.sd,3)]]; },
+simple(p,r,ex){ const n=r.n, k=r.r, pc=fmt(r.p*100), out=[], pl=(v,a,b)=>v+' '+(v===1?a:b), P=v=>v<0.0001&&v>0?'less than 0.0001':fmt(v,4), ev=['exactly','at least','at most'][r.e];
+  const sp=s=>String(s).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]), w={freethrow:['basket','baskets'],bulbs:['faulty bulb','faulty bulbs'],seeds:['seed coming up','seeds coming up'],mcq:['right guess','right guesses']}[ex.id];
+  out.push({freethrow:`A player scores ${pc} % of free throws and takes ${pl(n,'shot','shots')}.`,bulbs:`The chance that a bulb is faulty is ${pc} %. A box holds ${pl(n,'bulb','bulbs')}.`,seeds:`The chance that a seed comes up is ${pc} %. We plant ${pl(n,'seed','seeds')}.`,mcq:`A test has ${pl(n,'question','questions')}; a wild guess is right ${pc} % of the time.`}[ex.id]
+    +` What is the chance of <b>${ev} ${k} ${k===1?w[0]:w[1]}</b>?`);
+  out.push(`The same yes/no try, repeated ${pl(n,'time','times')} with the same chance each time, is a <b>binomial</b> setup. Chance of exactly r yeses = (number of orders) × (chance of one order).`);
+  out.push(`Exactly ${k}: C(${n}, ${k}) = ${fmt(C(n,k))} ${C(n,k)===1?'order':'orders'}, each with chance ${fmt(r.p,2)}${sp(k)} × ${fmt(r.q,2)}${sp(n-k)}. Together: ${r.e?'':'<b>'}${P(r.P[k])}${r.e?'':'</b>'} (about ${fmt(100*r.P[k],1)} %).`);
+  if(r.e) out.push(`"${ev[0].toUpperCase()+ev.slice(1)} ${k}" adds the bars from ${r.e===1?`${k} up to ${n}`:`0 up to ${k}`}: <b>${P(r.S)}</b> (about ${fmt(100*r.S,1)} %).`);
+  out.push(`On average expect ${n} × ${fmt(r.p,2)} = ${fmt(r.mu,2)}. Try it: move p and watch the tallest bar slide toward that number.`);
+  return out; },
 talk(p,r,ex){ const o={n:fmt(r.n),p:fmt(r.p,2),q:fmt(r.q,2),r:fmt(r.r),P:fmt(r.S,4),pc:fmt(100*r.S,1),mu:fmt(r.mu,2),sd:fmt(r.sd,2),
     lo:fmt(Math.max(0,r.mu-r.sd),1),hi:fmt(Math.min(r.n,r.mu+r.sd),1),s:exT(this,ex,'s')};
   return [tx('t1.'+r.e,o),tx('t2',o),tx('t3.'+ex.id,o),tx('t4.'+ex.id,o)]; },

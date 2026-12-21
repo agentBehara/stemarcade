@@ -43,6 +43,17 @@ vals(p,r,ex){ const id=ex.id, o=[[tx('v.steps',{c:'O('+CL[r.k]+')'}),bigL(r.L[r.
   else if(id==='password') o.push([tx('v.keys'),'2'+sup(r.n)+' = '+bigL(r.L[5])],[tx('v.all'),tstr(r.L[5])]);
   else o.push(['n²',fmt(r.n*r.n)],['2ⁿ',bigL(r.L[5])]);
   return o; },
+simple(p,r,ex){ const id=ex.id, n=r.n, B=l=>l<7?bigL(l):`a ${fmt(Math.floor(l)+1)}-digit number`, out=[];
+  out.push({race:`Six ways of working race as the input size n grows. We look at n = ${n}.`,contacts:`You search ${n} phone contacts for one name.`,sort:`A teacher sorts ${n} marks into order.`,delivery:`A delivery van must visit ${n} stops and come back.`,password:`A lock uses a ${n}-bit key (${n} on/off switches). A thief tries every key.`}[id]);
+  out.push(`<b>Big-O</b> describes how fast the work grows as the problem gets bigger: steady (1), slow (log n), in step (n), faster (n²) or explosive (2ⁿ).`);
+  out.push(id==='race'?`At n = ${n}: n × n = ${fmt(n*n)} steps, but 2ⁿ = <b>${B(r.L[5])}</b> steps (${tstr(r.L[5])} on a fast computer).`
+    :id==='contacts'?`Checking one by one may take all ${n} steps. Halving a sorted list each time (binary search) needs at most <b>${r.bin}</b>.`
+    :id==='sort'?`Bubble sort (compare neighbours, repeat) uses up to ${fmt(r.bub)} comparisons; merge sort (split, sort, merge) about <b>${fmt(r.mer)}</b>.`
+    :id==='delivery'?(n<3?`With so few stops there is only 1 route.`:`There are ${B(r.rt)} different round trips (${tstr(r.rt)} to check them all). A quick rule, "always go to the nearest stop", takes only about <b>${fmt(r.nn)}</b> steps but may not be the best route.`)
+    :`The number of possible keys is 2ⁿ: <b>${B(r.L[5])}</b>. Trying them all at a billion per second takes ${tstr(r.L[5])}. Each extra bit doubles the time, which is why long keys keep data safe.`);
+  out.push(id==='delivery'||id==='password'?`Growth like this is explosive: a few more ${id==='delivery'?'stops':'bits'} make it far too slow even for computers (<b>intractable</b>).`:`For big n, the slower-growing method wins by a huge margin.`);
+  out.push(`Try it: move n up and watch the ${id==='race'?'2ⁿ lane leave the chart':'numbers grow'}.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, o={n:fmt(r.n),b:fmt(r.bin),u:fmt(r.bub),m:fmt(r.mer),r:r.n<3?'1':bigL(r.rt),a:r.n<3?'—':tstr(r.rt),q:fmt(r.nn),k:bigL(r.L[5]),t:tstr(r.L[5]),s2:fmt(r.n*r.n),c:'O('+CL[r.k]+')',x:bigL(r.L[r.k]),y:tstr(r.L[r.k])};
   return [tx('t1.'+id,o),tx('t2.'+r.k,o),tx('t3.'+id),tx('t4'),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

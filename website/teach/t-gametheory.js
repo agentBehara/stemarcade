@@ -45,6 +45,17 @@ vals(p,r0,e){ const r=this.ex(p,e), S=r.S, L=this.lab(e);
   return a; },
 ex(p,e){ const M=(MAT[e.id]||MAT.penalty).map(r=>r.slice()); M[0][0]=Math.round(p.v); return {M,S:solve(M,p.p)}; },
 lab(e){ const M=MAT[e.id]||MAT.penalty; return {R:M.map((_,i)=>tx('l.'+e.id+'.r'+i)),C:M[0].map((_,j)=>tx('l.'+e.id+'.c'+j))}; },
+simple(p,r0,e){ const r=this.ex(p,e), S=r.S, L=this.lab(e), mo=mi(p.md), f3=v=>fmt(v,3).replace(/^-/,'−'), out=[];
+  out.push({penalty:`A penalty kick: the striker (A) aims left or right; the goalkeeper (B) dives left or right. The table shows A's chance of scoring, in %.`,tennis:`A tennis serve: the server (A) serves wide or at the body; the receiver (B) guesses. The table shows A's points won, in %.`,shops:`Two shops set prices. The table shows how much market share shop A wins.`,cricket:`A batting plan (A) against a bowling plan (B). The table shows runs A gains.`,ads:`Two companies choose adverts. The table shows customers company A wins from B.`}[e.id]
+    +` One side's gain is the other's loss (a <b>zero-sum game</b>).`);
+  if(mo===0){ out.push(`<b>Dominance</b>: if one choice is worse than another in every case, nobody sensible picks it, so cross it out.`);
+    out.push(S.steps.length?`Crossed out: ${S.steps.map(x=>x[0]==='r'?L.R[x[1]]:L.C[x[1]]).join(', ')}. That makes the table smaller and easier to solve.`:`No choice is worse in every case here, so nothing can be crossed out.`); }
+  else if(mo===1||!S.mixed){ out.push(`<b>Play safe</b>: A picks the row whose worst result is best (${S.lo}, "${L.R[S.ri]}"). B picks the column whose worst result for B is least bad (${S.hi}, "${L.C[S.cj]}").`);
+    out.push(S.saddle?`They match (${S.lo}): a <b>saddle point</b>. Neither side wants to switch; the game's value is ${S.lo}.`:`They don't match (${S.lo} ≠ ${S.hi}), so there's no safe single choice: each side should <b>mix</b> its choices at random.`); }
+  else { out.push(`No single choice is safe, so A should <b>mix</b>: choose at random, in the best proportions, so B can't guess.`);
+    out.push(`Best mix: "${L.R[S.i1]}" ${fmt(S.ps*100,1)} % of the time and "${L.R[S.i2]}" ${fmt((1-S.ps)*100,1)} %. Then A is sure of at least <b>${f3(S.V)}</b> on average, whatever B does. Right now (p = ${fmt(p.p)}) A is sure of only ${f3(S.Ep)}.`); }
+  out.push(`Try it: change the top-left number and see whether the best choice changes.`);
+  return out; },
 talk(p,r0,e){ const r=this.ex(p,e), S=r.S, L=this.lab(e), mo=mi(p.md);
   const o={lo:S.lo,hi:S.hi,R:L.R[S.ri],C:L.C[S.cj],seq:S.steps.map(x=>x[0]==='r'?L.R[x[1]]+' ≤ '+L.R[x[2]]:L.C[x[1]]+' ≥ '+L.C[x[2]]).join('; ')||'—',
     ps:fmt(S.ps,4),qs:fmt(1-S.ps,4),V:fmt(S.V,3),pp:fmt(p.p),E:fmt(S.Ep,3),a:Math.round(p.v),R1:S.mixed?L.R[S.i1]:'',R2:S.mixed?L.R[S.i2]:''};

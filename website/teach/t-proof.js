@@ -46,6 +46,20 @@ vals(p,r,ex){ const mo=r.mo;
   if(mo===6) return [['n',String(r.m)],['1 + 2 + … + n',String(r.S)],['n(n + 1) ÷ 2',String(r.S)]];
   if(mo===7) return [['n',String(r.m)],['6ⁿ − 1',String(r.v)],['÷ 5',String(r.q)]];
   return [['n',String(r.m)],['2ⁿ',String(r.a)],['2ⁿ − 1',String(r.b)]]; },
+simple(p,r,ex){ const mo=r.mo, n=r.n, out=[];
+  const S=[
+    ()=>[`Odd house numbers next to each other, like ${r.a} and ${r.b}: is their sum always a multiple of 4?`,`<b>Deduction</b>: start from facts everyone agrees on and follow the steps. Any two neighbouring odd numbers are 2n + 1 and 2n + 3.`,`Their sum is 4n + 4 = 4 × (n + 1), so it is <b>always</b> a multiple of 4. Check: ${r.a} + ${r.b} = ${r.s} = 4 × ${n+1}.`],
+    ()=>[`Can a square number leave remainder 2 when divided by 3?`,`<b>Proof by exhaustion</b>: split into every possible case and check each one. Every number leaves remainder 0, 1 or 2 when divided by 3.`,`Here n = ${n} leaves remainder ${r.r}, and n × n = ${r.sq} leaves remainder <b>${r.rem}</b>. All three cases give 0 or 1, never 2.`],
+    ()=>[`Euler noticed n² + n + 41 gives primes again and again. Is it always prime?`,`<b>Counterexample</b>: one single case where a claim fails proves the claim false, however many cases worked.`,r.pr?`n = ${n}: ${r.v} is prime. It works up to n = ${r.first-1}, but that is not a proof!`:`n = ${n}: ${r.v} = ${r.f.join(' × ')}, <b>not prime</b>. So "always prime" is false. The first failure is n = ${r.first}.`],
+    ()=>[`Is the diagonal of a 1-by-1 square, √2, a fraction p ÷ q?`,`<b>Proof by contradiction</b>: assume the opposite and show it leads to nonsense.`,`If √2 = p ÷ q then p × p = 2 × q × q exactly. With q = ${r.q}, the closest p is ${r.p}, and p² − 2q² = ${r.d}: never 0. (The full proof shows it can never be 0.)`],
+    ()=>[`Online security needs huge primes. Do primes ever run out?`,`<b>Proof by contradiction</b>: suppose there were only a few primes, then build a number they cannot divide.`,`Multiply the first ${r.k} primes and add 1: N = <b>${r.N}</b>. Each of those primes leaves remainder 1, so N's prime factors (${r.f.join(' × ')}) are new. Primes never run out.`],
+    ()=>[`If n × n is even, must n be even?`,`<b>Contrapositive</b>: "if P then Q" means the same as "if not Q then not P". So show: if n is odd, n × n is odd.`,`n = ${n}: n × n = ${r.sq}, which is ${r.odd?'odd, as promised':'even, and n is even too'}.`],
+    ()=>[`A staircase of blocks: 1 + 2 + … + ${r.m}. Is the total always n × (n + 1) ÷ 2?`,`<b>Induction</b>, like dominoes: show the first case is true, and that each true case makes the next one true. Then all fall.`,`1 + 2 + … + ${r.m} = <b>${r.S}</b>, and ${r.m} × ${r.m+1} ÷ 2 = ${r.S}. Adding the next step, ${r.m+1}, keeps the rule true.`],
+    ()=>[`Is 6ⁿ − 1 always a multiple of 5?`,`<b>Induction</b>: true for n = 1 (6 − 1 = 5); and if it is true for one n, multiplying by 6 keeps it true for the next.`,`n = ${r.m}: 6ⁿ − 1 = ${fmt(r.v)} = 5 × ${fmt(r.q)}.`],
+    ()=>[`The Tower of Hanoi grows like powers of 2. A matrix rule says Aⁿ has 2ⁿ and 2ⁿ − 1 in its top row.`,`<b>Induction</b>: check n = 1, then show that multiplying by A once more keeps the pattern.`,`n = ${r.m}: 2ⁿ = ${fmt(r.a)} and 2ⁿ − 1 = <b>${fmt(r.b)}</b> (the Hanoi moves for ${r.m} disks).`]][mo]();
+  out.push(...S);
+  out.push(`Try it: change n and check the pattern still holds${mo===2?' (or find where it breaks)':''}.`);
+  return out; },
 talk(p,r,ex){ const k=MK[r.mo], o={n:r.n,a:r.a,b:r.b,s:r.s,m:r.n+1,r:r.r,sq:r.sq,rem:r.rem,v:r.v,f:r.f?r.f.join(' × '):'',first:r.first,q:r.q,p:r.p,d:r.d,k:r.k,N:r.N,S:r.S,M:r.m};
   return [tx('t1.'+k+(r.mo===2?(r.pr?'p':'c'):r.mo===5?(r.odd?'o':'e'):''),o),tx('t2.'+k,o),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

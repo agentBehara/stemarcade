@@ -42,6 +42,14 @@ vals(p,r,ex){ const rows=[['L₁',eq(r.a1,r.b1,r.c1)],['L₂',eq(r.a2,r.b2,r.c2)
   rows.push([tx('v.d'),fmt(r.d)+' m'],[tx('v.foot'),'('+pt(r.F[0],r.F[1])+')'],[tx('v.ang'),fmt(r.th)+'°']);
   rows.push(r.same?[tx('v.gap'),tx('v.same')]:r.par?[tx('v.gap'),fmt(r.gap)+' m']:[tx('v.int'),'('+pt(r.I[0],r.I[1])+')']);
   return rows; },
+simple(p,r,ex){ const out=[], L1=eq(r.a1,r.b1,r.c1), L2=eq(r.a2,r.b2,r.c2);
+  out.push({house:`A house stands at P(${pt(r.x0,r.y0)}) and a straight road follows ${L1} (units in m).`,rail:`Two railway tracks follow ${L1} and ${L2}.`,roads:`Two roads cross: ${L1} and ${L2}.`,laser:`A laser at P(${pt(r.x0,r.y0)}) points square-on at a wall along ${L1}.`}[ex.id]);
+  if(!r.ok){ out.push(`But a and b cannot both be 0: that is not a line. Change them to draw a line again.`); return out; }
+  out.push(`The <b>shortest</b> way from a point to a line meets it at a right angle (90°). Its length: plug the point into the line's rule, take the size, and divide by √(a² + b²).`);
+  out.push(`|${fp(r.a1)} × ${fp(r.x0)} + ${fp(r.b1)} × ${fp(r.y0)} + ${fp(r.c1)}| ÷ √(${fp(r.a1)}² + ${fp(r.b1)}²) = ${fmt(Math.abs(r.v))} ÷ ${fmt(r.n1)} = <b>${fmt(r.d)} m</b>, meeting the line at F(${pt(r.F[0],r.F[1])}).`);
+  out.push(r.same?`The two lines are the same line.`:r.par?`The two lines are <b>parallel</b>: they never meet and stay <b>${fmt(r.gap)} m</b> apart everywhere.`:`The two lines ${ex.id==='house'||ex.id==='laser'?'on the board (L₁ and L₂) ':''}cross at (${pt(r.I[0],r.I[1]).replace(/-/g,'−')}) at an angle of <b>${fmt(r.th)}°</b>${r.perp?' (a right angle)':''}.`);
+  out.push(`Try it: move P and watch the green distance line stay at 90° to the road.`);
+  return out; },
 talk(p,r,ex){ const u='m';
   if(!r.ok) return [tx('bad'),tx('t2',{f:'—'}),tx('t3.rail'),tx('t4s')];
   const o={p:pt(r.x0,r.y0),a:fp(r.a1),b:fp(r.b1),x:fp(r.x0),y:fp(r.y0),c:fp(r.c1),v:fmt(Math.abs(r.v)),n:fmt(r.n1),d:fmt(r.d),u,f:pt(r.F[0],r.F[1]),

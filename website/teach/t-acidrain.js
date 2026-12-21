@@ -28,16 +28,16 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('v.s'),fmt(r.s)+' µM'],[tx('v.f'),fmt(r.f)+' %'],[tx('v.se'),fmt(r.se)+' µM'],[tx('v.n'),fmt(r.no)+' µM'],['[H⁺]',fmt(r.h)+' µM'],['pH',fmt(r.ph,2)],
   [tx('v.x'),'× '+fmt(r.x)],[tx('v.mg'),fmt(r.mg)+' mg'],[tx('v.k'),tx(r.acid?'w.acid':'w.clean')]]; },
-simple(p,r,ex){ const out=[], ph=fmt(r.ph,2);
-  out.push(({taj:'Rain falls on a white marble monument.',forest:'Rain falls on a forest high in the hills.',plant:'A coal power plant cleans its smoke with a scrubber.',lake:'Rain falls into a lake full of fish.'}[ex.id]||'')
-    +` Smoke has put ${fmt(r.s)} µM of sulphuric acid and ${fmt(r.no)} µM of nitric acid into the rain (µM: a tiny amount per litre).`);
-  out.push('Smoke from coal and fuel turns into <b>acids</b> in clouds. Clean rain has <b>pH</b> 5.6; a lower pH is more acidic.');
-  if(r.f>0) out.push(`The scrubber removes ${fmt(r.f)}% of the sulphur gas, so ${fmt(r.s)} × (100 − ${fmt(r.f)}) ÷ 100 = ${fmt(r.se)} µM of sulphuric acid is left.`);
-  out.push(`Acid in the rain: 2.5 from clean air + 2 × ${fmt(r.se)} (sulphuric acid counts double) + ${fmt(r.no)} = <b>${fmt(r.h)} µM</b>. That is ${fmt(r.x)} times clean rain (every 10 times more acid lowers the pH by 1).`);
-  out.push(r.acid?`So the pH is <b>${ph}</b>, below 5.6: this is <b>acid rain</b>. Each litre can eat away about ${fmt(r.mg)} mg of marble (mg: a thousandth of a gram).`
-    :`So the pH is ${ph}, about the same as clean rain: no acid rain.`);
-  if(ex.id==='lake'&&r.ph<5) out.push('Below pH 5 many fish and their eggs cannot survive.');
-  out.push('Try it: raise "scrubber removes" and watch the pH climb back toward 5.6.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const S=(k,v)=>tx('sw.'+k,v), out=[], ph=fmt(r.ph,2);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  out.push((['taj','forest','plant','lake'].includes(ex.id)?S('i.'+ex.id):'')+' '+S('smoke',{s:fmt(r.s),no:fmt(r.no)}));
+  out.push(S('idea'));
+  if(r.f>0) out.push(S('scrub',{s:fmt(r.s),f:fmt(r.f),se:fmt(r.se)}));
+  out.push(S('acid',{se:fmt(r.se),no:fmt(r.no),h:fmt(r.h),x:fmt(r.x)}));
+  out.push(r.acid?S('acidY',{ph,mg:fmt(r.mg)}):S('acidN',{ph}));
+  if(ex.id==='lake'&&r.ph<5) out.push(S('fish'));
+  out.push(S('try',{f:tx('p.f')}));
   return out; },
 talk(p,r,ex){
   const t2=(r.acid?tx('t2a',{ph:fmt(r.ph,2),x:fmt(r.x),mg:fmt(r.mg)}):tx('t2c',{ph:fmt(r.ph,2)}))+(r.f>0?' '+tx('t2f',{f:fmt(r.f),s:fmt(r.s),se:fmt(r.se)}):'');
@@ -115,6 +115,7 @@ tests:[
 ],
 i18n:{
  en:{
+  "sw.i.taj":"Rain falls on a white marble monument.","sw.i.forest":"Rain falls on a forest high in the hills.","sw.i.plant":"A coal power plant cleans its smoke with a scrubber.","sw.i.lake":"Rain falls into a lake full of fish.","sw.smoke":"Smoke has put {s} µM of sulphuric acid and {no} µM of nitric acid into the rain (µM: a tiny amount per litre).","sw.idea":"Smoke from coal and fuel turns into <b>acids</b> in clouds. Clean rain has <b>pH</b> 5.6; a lower pH is more acidic.","sw.scrub":"The scrubber removes {f}% of the sulphur gas, so {s} × (100 − {f}) ÷ 100 = {se} µM of sulphuric acid is left.","sw.acid":"Acid in the rain: 2.5 from clean air + 2 × {se} (sulphuric acid counts double) + {no} = <b>{h} µM</b>. That is {x} times clean rain (every 10 times more acid lowers the pH by 1).","sw.acidY":"So the pH is <b>{ph}</b>, below 5.6: this is <b>acid rain</b>. Each litre can eat away about {mg} mg of marble (mg: a thousandth of a gram).","sw.acidN":"So the pH is {ph}, about the same as clean rain: no acid rain.","sw.fish":"Below pH 5 many fish and their eggs cannot survive.","sw.try":"Try it: raise \"{f}\" and watch the pH climb back toward 5.6.",
   "name":"Acid Rain & Air Chemistry",
   "fsub":"s = sulphuric acid in rain from SO₂, n = nitric acid from NOₓ, f = share of SO₂ removed by a scrubber; 2.5 µM of H⁺ comes from CO₂ (clean rain, pH 5.6); 1 µM = 10⁻⁶ mol/L",
   "idea":"Burning coal and fuels releases sulphur dioxide (SO₂) and nitrogen oxides (NOₓ). In clouds they react with oxygen and water to make sulphuric and nitric acid, so the rain becomes more acidic than clean rain (pH 5.6). Acid rain eats marble, harms forests and lakes. Scrubbers and cleaner engines cut the gases at the source.",
@@ -142,6 +143,7 @@ i18n:{
   "und.ph":"rain pH {ph} → sulphuric acid"
  },
  es:{
+  "sw.i.taj":"La lluvia cae sobre un monumento de mármol blanco.","sw.i.forest":"La lluvia cae sobre un bosque en lo alto de las colinas.","sw.i.plant":"Una central eléctrica de carbón limpia su humo con un lavador de gases.","sw.i.lake":"La lluvia cae en un lago lleno de peces.","sw.smoke":"El humo ha puesto en la lluvia {s} µM de ácido sulfúrico y {no} µM de ácido nítrico (µM: una cantidad diminuta por litro).","sw.idea":"El humo del carbón y de los combustibles se convierte en <b>ácidos</b> en las nubes. La lluvia limpia tiene <b>pH</b> 5.6; un pH más bajo es más ácido.","sw.scrub":"El lavador elimina el {f}% del gas de azufre, así que quedan {s} × (100 − {f}) ÷ 100 = {se} µM de ácido sulfúrico.","sw.acid":"Ácido en la lluvia: 2.5 del aire limpio + 2 × {se} (el ácido sulfúrico cuenta doble) + {no} = <b>{h} µM</b>. Es {x} veces la lluvia limpia (cada vez que hay 10 veces más ácido, el pH baja 1).","sw.acidY":"Así que el pH es <b>{ph}</b>, menor que 5.6: es <b>lluvia ácida</b>. Cada litro puede desgastar unos {mg} mg de mármol (mg: una milésima de gramo).","sw.acidN":"Así que el pH es {ph}, más o menos como la lluvia limpia: no hay lluvia ácida.","sw.fish":"Por debajo de pH 5 muchos peces y sus huevos no pueden sobrevivir.","sw.try":"Pruébalo: sube \"{f}\" y mira cómo el pH vuelve a subir hacia 5.6.",
   "name":"Lluvia ácida y química del aire",
   "fsub":"s = ácido sulfúrico en la lluvia procedente del SO₂, n = ácido nítrico procedente de los NOₓ, f = parte del SO₂ que elimina un lavador de gases; 2.5 µM de H⁺ vienen del CO₂ (lluvia limpia, pH 5.6); 1 µM = 10⁻⁶ mol/L",
   "idea":"Quemar carbón y combustibles libera dióxido de azufre (SO₂) y óxidos de nitrógeno (NOₓ). En las nubes reaccionan con oxígeno y agua y forman ácido sulfúrico y nítrico, así que la lluvia se vuelve más ácida que la lluvia limpia (pH 5.6). La lluvia ácida desgasta el mármol y daña bosques y lagos. Los lavadores de gases y los motores más limpios reducen los gases en su origen.",
@@ -169,6 +171,7 @@ i18n:{
   "und.ph":"pH de la lluvia {ph} → ácido sulfúrico"
  },
  hi:{
+  "sw.i.taj":"सफ़ेद संगमरमर के एक स्मारक पर बारिश होती है।","sw.i.forest":"पहाड़ों पर ऊँचाई वाले एक जंगल में बारिश होती है।","sw.i.plant":"कोयले का एक बिजलीघर अपने धुएँ को स्क्रबर से साफ़ करता है।","sw.i.lake":"मछलियों से भरी एक झील में बारिश होती है।","sw.smoke":"धुएँ ने बारिश में {s} µM सल्फ्यूरिक अम्ल और {no} µM नाइट्रिक अम्ल मिला दिया है (µM: हर लीटर में बहुत थोड़ी मात्रा)।","sw.idea":"कोयले और ईंधन का धुआँ बादलों में <b>अम्ल</b> बन जाता है। साफ़ बारिश का <b>pH</b> 5.6 होता है; कम pH का मतलब ज़्यादा अम्लीय।","sw.scrub":"स्क्रबर सल्फर गैस का {f}% हटा देता है, इसलिए {s} × (100 − {f}) ÷ 100 = {se} µM सल्फ्यूरिक अम्ल बचता है।","sw.acid":"बारिश में अम्ल: साफ़ हवा से 2.5 + 2 × {se} (सल्फ्यूरिक अम्ल दो बार गिना जाता है) + {no} = <b>{h} µM</b>। यह साफ़ बारिश का {x} गुना है (अम्ल 10 गुना बढ़े तो pH 1 घटता है)।","sw.acidY":"इसलिए pH <b>{ph}</b> है, 5.6 से कम: यह <b>अम्ल वर्षा</b> है। हर लीटर लगभग {mg} mg संगमरमर घोल सकता है (mg: ग्राम का हज़ारवाँ भाग)।","sw.acidN":"इसलिए pH {ph} है, लगभग साफ़ बारिश जितना: अम्ल वर्षा नहीं।","sw.fish":"pH 5 से नीचे बहुत-सी मछलियाँ और उनके अंडे ज़िंदा नहीं रह पाते।","sw.try":"करके देखिए: \"{f}\" बढ़ाइए और pH को फिर से 5.6 की ओर चढ़ते देखिए।",
   "name":"अम्ल वर्षा और वायु रसायन",
   "fsub":"s = SO₂ से वर्षा में बना सल्फ्यूरिक अम्ल, n = NOₓ से बना नाइट्रिक अम्ल, f = स्क्रबर द्वारा हटाया गया SO₂ का भाग; 2.5 µM H⁺ CO₂ से आता है (साफ़ वर्षा, pH 5.6); 1 µM = 10⁻⁶ मोल/L",
   "idea":"कोयला और ईंधन जलाने से सल्फर डाइऑक्साइड (SO₂) और नाइट्रोजन के ऑक्साइड (NOₓ) निकलते हैं। बादलों में ये ऑक्सीजन और पानी से मिलकर सल्फ्यूरिक और नाइट्रिक अम्ल बनाते हैं, इसलिए वर्षा साफ़ वर्षा (pH 5.6) से अधिक अम्लीय हो जाती है। अम्ल वर्षा संगमरमर को घिसती है और जंगलों व झीलों को नुकसान पहुँचाती है। स्क्रबर और साफ़ इंजन इन गैसों को स्रोत पर ही घटाते हैं।",
@@ -196,6 +199,7 @@ i18n:{
   "und.ph":"वर्षा pH {ph} → सल्फ्यूरिक अम्ल"
  },
  te:{
+  "sw.i.taj":"తెల్లని పాలరాతి స్మారకంపై వర్షం పడుతుంది.","sw.i.forest":"కొండల పైభాగంలోని అడవిపై వర్షం పడుతుంది.","sw.i.plant":"బొగ్గు విద్యుత్ కేంద్రం తన పొగను స్క్రబ్బర్‌తో శుభ్రం చేస్తుంది.","sw.i.lake":"చేపలతో నిండిన చెరువులో వర్షం పడుతుంది.","sw.smoke":"పొగ వర్షంలో {s} µM సల్ఫ్యూరిక్ ఆమ్లం, {no} µM నైట్రిక్ ఆమ్లం కలిపింది (µM: లీటరుకు చాలా చిన్న పరిమాణం).","sw.idea":"బొగ్గు, ఇంధనాల పొగ మేఘాలలో <b>ఆమ్లాలుగా</b> మారుతుంది. శుభ్రమైన వర్షం <b>pH</b> 5.6; తక్కువ pH అంటే ఎక్కువ ఆమ్లత్వం.","sw.scrub":"స్క్రబ్బర్ సల్ఫర్ వాయువులో {f}% తొలగిస్తుంది, కాబట్టి {s} × (100 − {f}) ÷ 100 = {se} µM సల్ఫ్యూరిక్ ఆమ్లం మిగులుతుంది.","sw.acid":"వర్షంలో ఆమ్లం: శుభ్రమైన గాలి నుంచి 2.5 + 2 × {se} (సల్ఫ్యూరిక్ ఆమ్లం రెండుసార్లు లెక్కిస్తారు) + {no} = <b>{h} µM</b>. ఇది శుభ్రమైన వర్షానికి {x} రెట్లు (ఆమ్లం 10 రెట్లు పెరిగిన ప్రతిసారి pH 1 తగ్గుతుంది).","sw.acidY":"కాబట్టి pH <b>{ph}</b>, 5.6 కంటే తక్కువ: ఇది <b>ఆమ్ల వర్షం</b>. ప్రతి లీటరు సుమారు {mg} mg పాలరాతిని కరిగించగలదు (mg: గ్రాములో వెయ్యో వంతు).","sw.acidN":"కాబట్టి pH {ph}, దాదాపు శుభ్రమైన వర్షంలాగే: ఆమ్ల వర్షం కాదు.","sw.fish":"pH 5 కంటే తక్కువైతే చాలా చేపలు, వాటి గుడ్లు బతకలేవు.","sw.try":"ప్రయత్నించండి: \"{f}\" పెంచి pH మళ్లీ 5.6 వైపు ఎక్కడం చూడండి.",
   "name":"ఆమ్ల వర్షం, వాయు రసాయనశాస్త్రం",
   "fsub":"s = SO₂ నుండి వర్షంలో ఏర్పడిన సల్ఫ్యూరిక్ ఆమ్లం, n = NOₓ నుండి నైట్రిక్ ఆమ్లం, f = స్క్రబ్బర్ తొలగించే SO₂ భాగం; 2.5 µM H⁺ CO₂ నుండి వస్తుంది (శుభ్రమైన వర్షం, pH 5.6); 1 µM = 10⁻⁶ మోల్/L",
   "idea":"బొగ్గు, ఇంధనాలను మండిస్తే సల్ఫర్ డయాక్సైడ్ (SO₂), నైట్రోజన్ ఆక్సైడ్లు (NOₓ) విడుదలవుతాయి. మేఘాలలో ఇవి ఆక్సిజన్, నీటితో చర్య జరిపి సల్ఫ్యూరిక్, నైట్రిక్ ఆమ్లాలను ఏర్పరుస్తాయి; అందువల్ల వర్షం శుభ్రమైన వర్షం (pH 5.6) కంటే ఎక్కువ ఆమ్లంగా మారుతుంది. ఆమ్ల వర్షం పాలరాయిని అరగదీస్తుంది, అడవులకు, సరస్సులకు హాని చేస్తుంది. స్క్రబ్బర్లు, శుభ్రమైన ఇంజిన్లు ఈ వాయువులను మూలంలోనే తగ్గిస్తాయి.",
@@ -223,6 +227,7 @@ i18n:{
   "und.ph":"వర్షం pH {ph} → సల్ఫ్యూరిక్ ఆమ్లం"
  },
  ta:{
+  "sw.i.taj":"வெள்ளைப் பளிங்கு நினைவுச்சின்னத்தின் மீது மழை பெய்கிறது.","sw.i.forest":"மலைகளில் உயரே உள்ள காட்டில் மழை பெய்கிறது.","sw.i.plant":"ஒரு நிலக்கரி மின் நிலையம் தன் புகையை ஸ்க்ரப்பரால் சுத்தம் செய்கிறது.","sw.i.lake":"மீன்கள் நிறைந்த ஏரியில் மழை பெய்கிறது.","sw.smoke":"புகை மழையில் {s} µM கந்தக அமிலத்தையும் {no} µM நைட்ரிக் அமிலத்தையும் சேர்த்துள்ளது (µM: லிட்டருக்கு மிகச் சிறிய அளவு).","sw.idea":"நிலக்கரி, எரிபொருள் புகை மேகங்களில் <b>அமிலங்களாக</b> மாறுகிறது. சுத்தமான மழையின் <b>pH</b> 5.6; குறைந்த pH என்றால் அதிக அமிலத்தன்மை.","sw.scrub":"ஸ்க்ரப்பர் கந்தக வாயுவில் {f}% ஐ அகற்றுகிறது, எனவே {s} × (100 − {f}) ÷ 100 = {se} µM கந்தக அமிலம் மீதமுள்ளது.","sw.acid":"மழையில் அமிலம்: சுத்தமான காற்றிலிருந்து 2.5 + 2 × {se} (கந்தக அமிலம் இருமுறை எண்ணப்படுகிறது) + {no} = <b>{h} µM</b>. இது சுத்தமான மழையின் {x} மடங்கு (அமிலம் 10 மடங்கு கூடும்போதெல்லாம் pH 1 குறைகிறது).","sw.acidY":"எனவே pH <b>{ph}</b>, 5.6 க்குக் கீழ்: இது <b>அமில மழை</b>. ஒவ்வொரு லிட்டரும் சுமார் {mg} mg பளிங்கை அரிக்கக்கூடும் (mg: ஒரு கிராமில் ஆயிரத்தில் ஒரு பங்கு).","sw.acidN":"எனவே pH {ph}, ஏறக்குறைய சுத்தமான மழை போலவே: அமில மழை இல்லை.","sw.fish":"pH 5 க்குக் கீழ் பல மீன்களும் அவற்றின் முட்டைகளும் உயிர்வாழ முடியாது.","sw.try":"முயன்று பாருங்கள்: \"{f}\" ஐ உயர்த்தி, pH மீண்டும் 5.6 நோக்கி ஏறுவதைப் பாருங்கள்.",
   "name":"அமில மழையும் காற்று வேதியியலும்",
   "fsub":"s = SO₂ இலிருந்து மழையில் உருவாகும் கந்தக அமிலம், n = NOₓ இலிருந்து நைட்ரிக் அமிலம், f = ஸ்க்ரப்பர் அகற்றும் SO₂ பங்கு; 2.5 µM H⁺ CO₂ இலிருந்து வருகிறது (தூய மழை, pH 5.6); 1 µM = 10⁻⁶ மோல்/L",
   "idea":"நிலக்கரியும் எரிபொருள்களும் எரியும்போது சல்பர் டைஆக்சைடு (SO₂), நைட்ரஜன் ஆக்சைடுகள் (NOₓ) வெளியாகின்றன. மேகங்களில் இவை ஆக்சிஜன், நீருடன் வினைபுரிந்து கந்தக அமிலம், நைட்ரிக் அமிலம் ஆகியவற்றை உருவாக்குகின்றன; எனவே மழை தூய மழையை (pH 5.6) விட அதிக அமிலமாகிறது. அமில மழை சலவைக்கல்லை அரிக்கிறது, காடுகளுக்கும் ஏரிகளுக்கும் தீங்கு செய்கிறது. ஸ்க்ரப்பர்களும் தூய இயந்திரங்களும் இந்த வாயுக்களை மூலத்திலேயே குறைக்கின்றன.",
@@ -250,6 +255,7 @@ i18n:{
   "und.ph":"மழை pH {ph} → கந்தக அமிலம்"
  },
  kn:{
+  "sw.i.taj":"ಬಿಳಿ ಅಮೃತಶಿಲೆಯ ಸ್ಮಾರಕದ ಮೇಲೆ ಮಳೆ ಬೀಳುತ್ತದೆ.","sw.i.forest":"ಬೆಟ್ಟಗಳ ಮೇಲಿನ ಕಾಡಿನ ಮೇಲೆ ಮಳೆ ಬೀಳುತ್ತದೆ.","sw.i.plant":"ಕಲ್ಲಿದ್ದಲು ವಿದ್ಯುತ್ ಸ್ಥಾವರ ತನ್ನ ಹೊಗೆಯನ್ನು ಸ್ಕ್ರಬ್ಬರ್‌ನಿಂದ ಶುದ್ಧ ಮಾಡುತ್ತದೆ.","sw.i.lake":"ಮೀನುಗಳಿಂದ ತುಂಬಿದ ಸರೋವರಕ್ಕೆ ಮಳೆ ಬೀಳುತ್ತದೆ.","sw.smoke":"ಹೊಗೆ ಮಳೆಯಲ್ಲಿ {s} µM ಸಲ್ಫ್ಯೂರಿಕ್ ಆಮ್ಲ ಮತ್ತು {no} µM ನೈಟ್ರಿಕ್ ಆಮ್ಲವನ್ನು ಸೇರಿಸಿದೆ (µM: ಲೀಟರ್‌ಗೆ ತುಂಬಾ ಸಣ್ಣ ಪ್ರಮಾಣ).","sw.idea":"ಕಲ್ಲಿದ್ದಲು ಮತ್ತು ಇಂಧನದ ಹೊಗೆ ಮೋಡಗಳಲ್ಲಿ <b>ಆಮ್ಲಗಳಾಗಿ</b> ಬದಲಾಗುತ್ತದೆ. ಶುದ್ಧ ಮಳೆಯ <b>pH</b> 5.6; ಕಡಿಮೆ pH ಎಂದರೆ ಹೆಚ್ಚು ಆಮ್ಲೀಯ.","sw.scrub":"ಸ್ಕ್ರಬ್ಬರ್ ಸಲ್ಫರ್ ಅನಿಲದ {f}% ತೆಗೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ {s} × (100 − {f}) ÷ 100 = {se} µM ಸಲ್ಫ್ಯೂರಿಕ್ ಆಮ್ಲ ಉಳಿಯುತ್ತದೆ.","sw.acid":"ಮಳೆಯಲ್ಲಿ ಆಮ್ಲ: ಶುದ್ಧ ಗಾಳಿಯಿಂದ 2.5 + 2 × {se} (ಸಲ್ಫ್ಯೂರಿಕ್ ಆಮ್ಲವನ್ನು ಎರಡು ಬಾರಿ ಎಣಿಸಲಾಗುತ್ತದೆ) + {no} = <b>{h} µM</b>. ಇದು ಶುದ್ಧ ಮಳೆಯ {x} ಪಟ್ಟು (ಆಮ್ಲ 10 ಪಟ್ಟು ಹೆಚ್ಚಿದಾಗಲೆಲ್ಲ pH 1 ಇಳಿಯುತ್ತದೆ).","sw.acidY":"ಆದ್ದರಿಂದ pH <b>{ph}</b>, 5.6 ಕ್ಕಿಂತ ಕಡಿಮೆ: ಇದು <b>ಆಮ್ಲ ಮಳೆ</b>. ಪ್ರತಿ ಲೀಟರ್ ಸುಮಾರು {mg} mg ಅಮೃತಶಿಲೆಯನ್ನು ಸವೆಸಬಹುದು (mg: ಗ್ರಾಂನ ಸಾವಿರದ ಒಂದು ಭಾಗ).","sw.acidN":"ಆದ್ದರಿಂದ pH {ph}, ಸುಮಾರು ಶುದ್ಧ ಮಳೆಯಷ್ಟೇ: ಆಮ್ಲ ಮಳೆ ಇಲ್ಲ.","sw.fish":"pH 5 ಕ್ಕಿಂತ ಕೆಳಗೆ ಅನೇಕ ಮೀನುಗಳು ಮತ್ತು ಅವುಗಳ ಮೊಟ್ಟೆಗಳು ಬದುಕಲಾರವು.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: \"{f}\" ಹೆಚ್ಚಿಸಿ, pH ಮತ್ತೆ 5.6 ರ ಕಡೆಗೆ ಏರುವುದನ್ನು ನೋಡಿ.",
   "name":"ಆಮ್ಲ ಮಳೆ ಮತ್ತು ವಾಯು ರಸಾಯನಶಾಸ್ತ್ರ",
   "fsub":"s = SO₂ ನಿಂದ ಮಳೆಯಲ್ಲಿ ಉಂಟಾದ ಸಲ್ಫ್ಯೂರಿಕ್ ಆಮ್ಲ, n = NOₓ ನಿಂದ ನೈಟ್ರಿಕ್ ಆಮ್ಲ, f = ಸ್ಕ್ರಬ್ಬರ್ ತೆಗೆಯುವ SO₂ ಭಾಗ; 2.5 µM H⁺ CO₂ ನಿಂದ ಬರುತ್ತದೆ (ಶುದ್ಧ ಮಳೆ, pH 5.6); 1 µM = 10⁻⁶ ಮೋಲ್/L",
   "idea":"ಕಲ್ಲಿದ್ದಲು ಮತ್ತು ಇಂಧನಗಳನ್ನು ಸುಟ್ಟಾಗ ಸಲ್ಫರ್ ಡೈಆಕ್ಸೈಡ್ (SO₂) ಮತ್ತು ನೈಟ್ರೋಜನ್ ಆಕ್ಸೈಡ್‌ಗಳು (NOₓ) ಬಿಡುಗಡೆಯಾಗುತ್ತವೆ. ಮೋಡಗಳಲ್ಲಿ ಇವು ಆಮ್ಲಜನಕ ಮತ್ತು ನೀರಿನೊಂದಿಗೆ ವರ್ತಿಸಿ ಸಲ್ಫ್ಯೂರಿಕ್ ಮತ್ತು ನೈಟ್ರಿಕ್ ಆಮ್ಲ ಮಾಡುತ್ತವೆ; ಆದ್ದರಿಂದ ಮಳೆ ಶುದ್ಧ ಮಳೆಗಿಂತ (pH 5.6) ಹೆಚ್ಚು ಆಮ್ಲೀಯವಾಗುತ್ತದೆ. ಆಮ್ಲ ಮಳೆ ಅಮೃತಶಿಲೆಯನ್ನು ಸವೆಸುತ್ತದೆ, ಕಾಡು ಮತ್ತು ಸರೋವರಗಳಿಗೆ ಹಾನಿ ಮಾಡುತ್ತದೆ. ಸ್ಕ್ರಬ್ಬರ್‌ಗಳು ಮತ್ತು ಶುದ್ಧ ಎಂಜಿನ್‌ಗಳು ಈ ಅನಿಲಗಳನ್ನು ಮೂಲದಲ್ಲೇ ಕಡಿಮೆ ಮಾಡುತ್ತವೆ.",

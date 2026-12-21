@@ -37,6 +37,24 @@ vals(p,r,e){ const mo=r.mo, f=v=>fmt(v,4);
   if(mo<3){ const a=[['E(X)',f(r.mean)],['Va⁠r(X)',f(r.vr)],[tx('v.med'),f(r.med)]]; if(mo===0) a.push([tx('v.mode'),f(r.mode)]); a.push(['P(X ≤ '+fmt(p.x)+')',f(r.P)]); return a; }
   const a=[['λ',fmt(p.L)],['E(X) = Va⁠r(X)',fmt(p.L)],['P(X = '+r.r+')',f(r.pe)],['P(X ≤ '+r.r+')',f(r.P)]];
   if(mo===4) a.push(['n, p',r.n+', '+fmt(r.p,4)],['B: P(X ≤ '+r.r+')',f(r.Pb)],['N: P(X ≤ '+r.r+'.5)',f(r.Pn)]); return a; },
+simple(p,r,e){ const mo=r.mo, x=fmt(p.x), P=v=>fmt(v,3), pc=v=>fmt(v*100,1)+' %', L=fmt(p.L), out=[];
+  if(mo===0){ out.push(`Daily rainfall can be any amount from 0 to ${fmt(r.b)} mm, with a curve showing which amounts are common.`);
+    out.push(`For a measured (continuous) quantity, chance = <b>area under the curve</b>. The whole area is 1 (100 %).`);
+    out.push(`Chance of at most ${x} mm = shaded area = <b>${P(r.P)}</b> (${pc(r.P)}). The most likely amount (peak) is ${fmt(r.mode,2)} mm; the middle value (median) is ${fmt(r.med,2)} mm.`);
+    out.push(`Try it: move x and watch the shaded area and the S-shaped total curve climb toward 1.`); return out; }
+  if(mo===1){ out.push(`You arrive at a bus stop at a random time, so your wait is anywhere from ${fmt(r.a)} to ${fmt(r.b)} minutes.`);
+    out.push(`Every wait is equally likely: the curve is a flat <b>rectangle</b>, ${fmt(r.b-r.a)} wide and 1 ÷ ${fmt(r.b-r.a)} high (area 1).`);
+    out.push(`Chance of waiting at most ${x} min = width × height = <b>${P(r.P)}</b> (${pc(r.P)}). The average wait is ${fmt(r.mean,2)} min.`);
+    out.push(`Try it: move x and watch the shaded part of the rectangle grow.`); return out; }
+  if(mo===2){ out.push(`Calls arrive at a helpline at random, about ${L} each minute on average.`);
+    out.push(`Waiting times follow an <b>exponential</b> curve: short waits are common, long ones rare. Chance of waiting at most x = 1 − e^(−rate × x).`);
+    out.push(`Chance the next call comes within ${x} min = <b>${P(r.P)}</b> (${pc(r.P)}). Average wait: 1 ÷ ${L} = ${fmt(r.mean,2)} min.`);
+    out.push(`Try it: raise the rate λ and watch the curve get steeper.`); return out; }
+  out.push(mo===3?`A team scores ${L} goals per match on average. How likely are exactly ${r.r}?`:`A machine makes ${r.n} items; each has a small chance (${fmt(r.p,3)}) of a fault, so about ${L} faulty on average.`);
+  out.push(`Counts of random, independent events follow the <b>Poisson</b> rule: chance of exactly r = e^(−λ) × λʳ ÷ r!, where λ is the average.`);
+  out.push(mo===3?`Exactly ${r.r}: <b>${P(r.pe)}</b> (${pc(r.pe)}). At most ${r.r}: ${P(r.P)}.`:`At most ${r.r} faulty: exact (binomial) ${P(r.Pb)}, Poisson shortcut ${P(r.P)}, bell-curve shortcut ${P(r.Pn)}. The shortcuts are close when n is large and faults are rare.`);
+  out.push(`Try it: change λ and watch the tallest bar move to about λ.`);
+  return out; },
 talk(p,r,e){ const f=v=>fmt(v,4), o={x:fmt(p.x),P:f(r.P),mean:f(r.mean),med:f(r.med),mode:f(r.mode),vr:f(r.vr),a:fmt(r.a),b:fmt(r.b),h:f(r.h),L:fmt(p.L),r:r.r,pe:f(r.pe),n:r.n,p:fmt(r.p,4),Pb:f(r.Pb),Pn:f(r.Pn),vb:f(r.vb)};
   return [tx('t1.'+MK[r.mo],o),tx('t2.'+MK[r.mo],o),tx('t3'),tx('t4.'+e.id)]; },
 draw(c,W,H,p,r,t,e){

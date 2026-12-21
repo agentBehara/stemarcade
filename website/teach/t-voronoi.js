@@ -41,6 +41,17 @@ vals(p,r0,e){ const R=this.st(p,e), S=R.S, P=i=>NM[i]+'('+S[i].join(', ')+')';
   if(R.mo===2) return [['Q','('+fmt(p.qx)+', '+fmt(p.qy)+')'],[tx('v.near'),NM[R.ni]],[tx('v.dist'),fmt(R.d[R.ni],3)+' km']];
   if(R.mo===3) return [[tx('v.new'),'('+fmt(p.qx)+', '+fmt(p.qy)+')'],[tx('v.newA'),fmt(R.newA,2)+' km²'],[tx('v.lose'),R.lost.map((l,i)=>l>1e-6?NM[i]+' '+fmt(l,2):'').filter(Boolean).join(', ')||'—']];
   return [[tx('v.centre'),'('+fmt(R.lec.c[0],3)+', '+fmt(R.lec.c[1],3)+')'],[tx('v.r'),fmt(R.lec.r,3)+' km'],[tx('v.on'),R.on.map(i=>NM[i]).join(', ')]]; },
+simple(p,r0,e){ const R=this.st(p,e), S=R.S, mo=R.mo, f=v=>fmt(v,2), q=`(${fmt(p.qx)}, ${fmt(p.qy)})`, P=i=>NM[i]+'('+S[i].join(', ')+')', out=[];
+  out.push({pumps:`A village has water pumps at ${S.map((s,i)=>P(i)).join(', ')} (in km).`,towers:`Phone masts stand at ${S.length} places on a 10 km × 8 km map.`,hospital:`A town has ${S.length} hospitals. A home is at Q${q}.`,shops:`${S.length} ice-cream stalls share a park. A new stall opens at ${q}.`,camp:`A field has ${S.length} noisy spots. Where is the quietest place to camp?`}[e.id]);
+  out.push(`A <b>Voronoi diagram</b> splits a map into cells: every point belongs to its <b>nearest</b> site. The border between two sites is the line of points equally far from both (the perpendicular bisector).`);
+  if(mo===0){ out.push(`The border between A and B passes through their midpoint (${fmt(R.bis.mx,2)}, ${fmt(R.bis.my,2)}) at right angles to AB.`);
+    out.push(`Q${q} is ${f(R.dA)} km from A and ${f(R.dB)} km from B, so it belongs to <b>${Math.abs(R.dA-R.dB)<1e-9?'both (it is on the border)':R.dA<R.dB?'A':'B'}</b>.`); }
+  else if(mo===1){ const big=R.areas.indexOf(Math.max(...R.areas)); out.push(`The ${S.length} sites make ${S.length} cells. The biggest cell belongs to <b>${NM[big]}</b> (${f(R.areas[big])} km²): it serves the most land.`); }
+  else if(mo===2) out.push(`From Q${q}, the distances are ${R.d.map((d,i)=>NM[i]+' '+f(d)).join(', ')} km. The nearest is <b>${NM[R.ni]}</b>, so Q is in ${NM[R.ni]}'s cell.`);
+  else if(mo===3) out.push(`The new site takes a cell of <b>${f(R.newA)} km²</b> from its neighbours. Cells far away do not change.`);
+  else out.push(`The quietest spot is the centre of the largest circle with no site inside: (${f(R.lec.c[0])}, ${f(R.lec.c[1])}), <b>${f(R.lec.r)} km</b> from the nearest spots (${R.on.map(i=>NM[i]).join(', ')}).`);
+  out.push(mo===3?`Try it: move the new stall with the x and y sliders and watch the size of its cell change.`:mo===4||mo===1?`Try it: switch the view to "📍 → Pᵢ" and move point Q to find which cell it falls in.`:`Try it: move point Q with the sliders and see which cell it falls in.`);
+  return out; },
 talk(p,r0,e){ const R=this.st(p,e), S=R.S, o={A:'('+S[0].join(', ')+')',B:'('+S[1].join(', ')+')',mx:fmt(R.bis.mx,3),my:fmt(R.bis.my,3),eq:R.bis.eq,q:'('+fmt(p.qx)+', '+fmt(p.qy)+')',dA:fmt(R.dA,3),dB:fmt(R.dB,3),n:S.length,N:NM[R.ni],d:fmt(R.d[R.ni],3),na:fmt(R.newA,2),cx:fmt(R.lec.c[0],3),cy:fmt(R.lec.c[1],3),r:fmt(R.lec.r,3),on:R.on.map(i=>NM[i]).join(', '),big:NM[R.areas.indexOf(Math.max(...R.areas))]};
   return [tx('t1.'+MK[R.mo],o),tx('t2.'+MK[R.mo],o),tx('t3'),tx('t4.'+e.id)]; },
 draw(c,W,H,p,r0,t,e){

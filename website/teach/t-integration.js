@@ -42,6 +42,19 @@ ivals(r){ return [[tx('v.meth'),tx('m.imp')],['f(x)','1 ÷ x^'+fmt(r.pw)],[tx('v
 vals(p,r,ex){ if(r.imp) return this.ivals(r); const F=fnOf(ex), R=r.k*(F.F(r.b)-F.F(0));
   return [[tx('v.meth'),tx('m.'+F.m)],[tx('v.f'),'f('+F.v+') = '+F.fs(fmt(r.k))+' '+exT(this,ex,'fu')],[tx('v.lim'),'0 → '+fmt(r.b)+' '+exT(this,ex,'xu')],
     ['F('+F.v+')',F.st[3].replace(/^= /,'')],[exT(this,ex,'res'),fmt(R)+' '+exT(this,ex,'ru')]]; },
+simple(p,r,ex){ const out=[];
+  if(r.imp){ out.push(`We find the area under the curve y = 1 ÷ x^${fmt(r.pw)} from x = 1 to x = ${fmt(r.B)}. The curve gets lower and lower but never reaches 0.`);
+    out.push(`An <b>improper integral</b> asks: if we keep going forever, does the area add up to a fixed number, or grow without end?`);
+    out.push(`Area so far: <b>${fmt(r.I,3)}</b>. ${r.conv?`Because the power ${fmt(r.pw)} is more than 1, the curve drops fast enough: the total heads for 1 ÷ (${fmt(r.pw)} − 1) = <b>${fmt(r.Lim,3)}</b>.`:`Because the power ${fmt(r.pw)} is 1 or less, the curve drops too slowly: the area <b>grows forever</b>.`}`);
+    out.push(`Try it: set the power to exactly 1, then to 1.5, and compare what happens to the total.`); return out; }
+  const F=fnOf(ex), R=r.k*(F.F(r.b)-F.F(0)), xu=exT(this,ex,'xu'), ru=exT(this,ex,'ru'), b=fmt(r.b);
+  out.push({metro:`A metro train's speed changes over time: speed = ${F.fs(fmt(r.k))} m/s. How far does it go in the first ${b} s?`,tank:`Water flows into a tank at ${F.fs(fmt(r.k))} L/min. How much fills in ${b} min?`,
+    plot:`A field's curved edge has height ${F.fs(fmt(r.k))} m at distance x along the road. What is its area up to ${b} m?`,work:`A gym cable pulls with force ${F.fs(fmt(r.k))} N after x m. How much work (energy, in J) to pull it ${b} m?`}[ex.id]);
+  out.push(`The total is the <b>area under the graph</b> (an integral). The rule is tricky, so we use a trick: ${F.m==='p'?'<b>integration by parts</b>, which splits a product into two easier pieces':'<b>substitution</b>, which renames the messy inside part as one letter u to make it simple'}.`);
+  out.push(`The trick gives the area rule F = ${F.st[3].replace(/^= /,'')}. Then total = ${fmt(r.k)} × (F at ${b} − F at 0).`);
+  out.push(`Total = ${fmt(r.k)} × (${fmt(F.F(r.b),3).replace(/^-/,'−')} − ${F.F(0)<0?'('+fmt(F.F(0),3).replace(/^-/,'−')+')':fmt(F.F(0),3)}) = <b>${fmt(R)} ${ru}</b>.`);
+  out.push(`Try it: move the end slider and watch the shaded area and the total grow.`);
+  return out; },
 talk(p,r,ex){ if(r.imp){ const o={p:fmt(r.pw),b:fmt(r.B),I:fmt(r.I,4),L:fmt(r.Lim,4),q:fmt(1-r.pw),g:fmt(r.conv?r.Lim-r.I:NaN,4),b2:fmt(Ib(r.pw,1000),4)};
     return [tx('t1.imp',o),tx(r.conv?'t2.imp.c':Math.abs(r.pw-1)<1e-9?'t2.imp.1':'t2.imp.d',o),tx('t3.imp',o),tx('t4.imp',o),tx('timp',{b:fmt(Math.max(r.b,1)),v:fmt(1-1/Math.max(r.b,1),4),w:fmt(Math.log(Math.max(r.b,1)),4)})]; }
   return this.talk0(p,r,ex).concat([tx('timp',{b:fmt(Math.max(r.b,1)),v:fmt(1-1/Math.max(r.b,1),4),w:fmt(Math.log(Math.max(r.b,1)),4)})]); },

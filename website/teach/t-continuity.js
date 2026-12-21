@@ -39,6 +39,22 @@ ivals(r){ const I=r.I; return [['[a, b]','['+IA+', '+IB+']'],['f(a)',fmt(I.fa)],
 vals(p,r,ex){ if(r.ivt) return this.ivals(r); const e=ex.c!=null?ex:{c:0,f0:0}, L=e.f0, R=e.f0+r.J, F=e.f0+r.h;
   return [['c',fmt(e.c)+' '+exT(this,ex,'xu')],['f(c⁻)',fmt(L)],['f(c)',fmt(F)],['f(c⁺)',fmt(R)],[tx('v.cont'),tx(r.cont?'v.yes':'v.no')+' · '+tx('k.'+r.kind)],
     ['f′(c⁻)',fmt(r.mL)],['f′(c⁺)',fmt(r.mR)],[tx('v.diff'),tx(r.diff?'v.yes':'v.no')]]; },
+simple(p,r,ex){ const f=v=>fmt(v).replace(/^-/,'−'), out=[];
+  if(r.ivt){ const I=r.I;
+    out.push(`A curve starts at height ${f(I.fa)} (at x = 0) and ends at height ${f(I.fb)} (at x = 4). We ask: does it pass height k = ${f(I.k)}?`);
+    out.push(`<b>Intermediate value idea</b>: if you draw a curve without lifting the pencil (no jumps), it must cross every height between its start and end.`);
+    out.push(!I.between?`${f(I.k)} is not between ${f(I.fa)} and ${f(I.fb)}, so there is no promise.`:I.cont?`No jump, and ${f(I.k)} is between the ends, so it <b>must</b> cross: at x = ${I.cs.map(v=>fmt(v,2)).join(' and ')}.`
+      :I.cs.length?`There is a jump of ${f(Math.abs(I.J))}, so there is no promise, but it happens to cross at x = ${I.cs.map(v=>fmt(v,2)).join(' and ')}.`:`There is a jump of ${f(Math.abs(I.J))} at x = 2, and the curve <b>skips</b> height ${f(I.k)}: the promise breaks without continuity.`);
+    out.push(`Try it: set the jump J to 0 and watch the curve join up and cross the gold line.`); return out; }
+  const e=ex.c!=null?ex:{c:0,f0:0}, c=fmt(e.c), xu=exT(this,ex,'xu'), L=f(e.f0), R=f(e.f0+r.J), F=f(e.f0+r.h);
+  out.push({taxi:`A taxi meter shows ${L} for trips up to ${c} km. Just after ${c} km it shows ${R}.`,tax:`A tax rule changes at an income of ${c} thousand. Just below it the tax is ${L}; just above, ${R}.`,coaster:`Two pieces of roller-coaster track meet ${c} m along. Left piece ends at height ${L}, right piece starts at ${R}.`,abs:`You walk past the school gate. Your distance from it is |x|: it shrinks to 0 at the gate, then grows again.`}[ex.id]);
+  out.push(`A graph is <b>continuous</b> at a point if you can draw through it without lifting your pencil: left height = point height = right height. It is <b>smooth</b> (differentiable) if the slopes also match, with no sharp corner.`);
+  out.push(r.kind==='jump'?`Left ${L}, right ${R}: a <b>jump</b> of ${f(Math.abs(r.J))}. Not continuous, so not smooth either.`
+    :r.kind==='hole'?`Both sides head for ${L}, but the point itself sits at ${F}: a <b>hole</b>. Not continuous.`
+    :r.kind==='corner'?`Heights match (${L}), so it is continuous. But the slopes differ, ${f(r.mL)} and ${f(r.mR)}: a sharp <b>corner</b>, so not smooth.`
+    :`Heights match (${L}) and slopes match (${f(r.mL)}): continuous <b>and</b> smooth.`);
+  out.push(`Try it: move the jump J slider to 0, then make the two slopes equal, and watch the join become smooth.`);
+  return out; },
 talk(p,r,ex){ if(r.ivt){ const I=r.I, o={fa:fmt(I.fa),fb:fmt(I.fb),k:fmt(I.k),J:fmt(Math.abs(I.J)),c:I.cs.map(v=>fmt(v,4)).join(', ')||'—',lo:fmt(f0(IM)),hi:fmt(f0(IM)+I.J)};
     return [tx('i.t1',o),tx('i.t2.'+I.kind,o),tx('i.t3',o),tx('i.t4',o),tx('tivt')]; }
   return this.talk0(p,r,ex).concat([tx('tivt')]); },

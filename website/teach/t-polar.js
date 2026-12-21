@@ -25,6 +25,17 @@ calc(p){ const k=cv(p.cv), [f,fd]=RF(k,p), th=p.th*RAD, r=f(th), rd=fd(th), x=r*
   const full=k===0?(p.k%2?Math.PI*p.a*p.a/4:Math.PI*p.a*p.a/2):k===1?Math.PI*(p.b*p.b+p.a*p.a/2):k===2?Math.PI*p.a*p.a:0.5*p.a*p.a*Math.pow(2*Math.PI,3)/3;
   return {k,f,r,rd,x,y,vert,slope,swept,full,th}; },
 vals(p,r,ex){ return [['θ',fmt(p.th)+'°'],['r',fmt(r.r,4)],['(x, y)','('+fmt(r.x,3)+', '+fmt(r.y,3)+')'],['dr/dθ',fmt(r.rd,4)],['dy/dx',r.vert?'∞':fmt(r.slope,4)],[tx('v.sw'),fmt(r.swept,4)],[tx('v.full.'+r.k),fmt(r.full,4)]]; },
+simple(p,r,ex){ const k=r.k, M=(v,d)=>fmt(v,d).replace(/^-/,'−'), th=fmt(p.th), a=fmt(p.a), out=[];
+  out.push({flower:`A flower is drawn with a "rose" curve.`,mic:`A microphone hears some directions better than others; its pickup pattern is a curve.`,radar:`A radar screen shows where things are by distance and angle.`,coil:`A coiled garden hose lies in a spiral.`}[ex.id]
+    +` The rule on the board is ${P[k]} with a = ${a}${k===0?`, k = ${p.k}`:k===1?`, b = ${fmt(p.b)}`:''}.`);
+  out.push(`<b>Polar</b> coordinates describe a point by how far it is from the centre (r) and which way it points (the angle θ), like radar.`);
+  out.push(`At θ = ${th}°: r = ${M(r.r,3)}. Across x = r × cos θ = ${M(r.x,2)}, up y = r × sin θ = ${M(r.y,2)}.${r.r<-1e-9?' (r is negative, so the point is drawn on the opposite side.)':''}`);
+  out.push(k===0?`This rose has ${p.k%2?p.k:2*p.k} petals (k odd gives k petals, k even gives 2k). Shaded area so far: ${fmt(r.swept,2)}; all petals: <b>${fmt(r.full,2)}</b>.`
+    :k===1?(Math.abs(p.b-p.a)<1e-9?`b = a makes a <b>heart shape</b> (cardioid): it hears nothing from straight behind.`:p.b<p.a?`b is less than a, so there is a small inner loop.`:`b is more than a, so the shape never reaches the centre.`)+` Shaded area so far: ${fmt(r.swept,2)}.`
+    :k===2?`This is a circle through the centre, of diameter 2 × ${a}. Its area is π × ${a}² = <b>${fmt(r.full,2)}</b>.`
+    :`r = a × θ: each full turn moves out by the same amount, so the coils are evenly spaced. Shaded area so far: ${fmt(r.swept,2)}.`);
+  out.push(`Try it: move the angle θ and watch the gold point trace the curve and the yellow area grow.`);
+  return out; },
 talk(p,r,ex){ const o={th:fmt(p.th),r:fmt(r.r,4),x:fmt(r.x,3),y:fmt(r.y,3),s:r.vert?'∞':fmt(r.slope,4),A:fmt(r.swept,4),F:fmt(r.full,4),a:fmt(p.a),b:fmt(p.b),k:p.k,n:p.k%2?p.k:2*p.k,neg:r.r<0?tx('neg'):''};
   const t2=r.k===1?tx(p.b>p.a?'t2.1a':p.b===p.a?'t2.1b':'t2.1c',o):tx('t2.'+r.k,o);
   return [tx('t1',o),t2,tx('t3',o),tx('t4.'+ex.id),tx('t5')]; },

@@ -30,6 +30,22 @@ vals(p,r,ex){ const N=[tx('p.n'),fmt(r.n)];
   if(r.m===1) return [N,['1² + 2² + … + n²',fmt(r.S2)],['n(n + 1)(2n + 1)/6',`${r.n} × ${r.n+1} × ${2*r.n+1} ÷ 6`],[tx('v.small'),fmt(r.n*r.n)]];
   if(r.m===2) return [N,['1 + 2 + … + n',fmt(r.S1)],['1³ + 2³ + … + n³',fmt(r.S3)],['(1 + 2 + … + n)²',fmt(r.S1)+'² = '+fmt(r.S3)]];
   return [['a, b',fmt(r.a)+', '+fmt(r.b)],[tx('v.am'),fmt(r.am)],[tx('v.gm'),fmt(r.gm)],['AM − GM',fmt(r.am-r.gm)]]; },
+simple(p,r,ex){ const n=r.n, m=n+1, k=2*n+1, out=[], ch=x=>n<=4?[...Array(n)].map((_,i)=>x(i+1)).join(' + '):`${x(1)} + ${x(2)} + … + ${x(n)}`;
+  if(r.m===3){ out.push(`A farmer fences a rectangle field ${fmt(r.a)} m by ${fmt(r.b)} m. A square field with the same area would have side √(${fmt(r.a)} × ${fmt(r.b)}).`);
+    out.push(`For two positive numbers, the <b>average</b> (AM, add and halve) is never less than the <b>geometric mean</b> (GM, multiply and take the square root). They are equal only when the numbers are equal.`);
+    out.push(`AM = (${fmt(r.a)} + ${fmt(r.b)}) ÷ 2 = <b>${fmt(r.am)}</b>; GM = √(${fmt(r.a*r.b)}) = <b>${fmt(r.gm)}</b>. ${r.am-r.gm<1e-9?'Equal, because a = b.':'AM is bigger.'}`);
+    out.push(r.am-r.gm<1e-9?`The field is already a square: ${fmt(4*r.gm)} m of fence.`:`So the square needs less fence: ${fmt(4*r.gm)} m instead of ${fmt(2*(r.a+r.b))} m.`);
+    out.push(`Try it: make a and b equal and watch AM and GM become the same.`); return out; }
+  out.push({cans:`Cans are stacked in rows of 1, 2, 3 … up to ${n}.`,tiles:`A floor is a grid ${n} by ${n} tiles. How many squares of every size can you find?`,blocks:`Toy block towers: 1 block, then 2 × 2 × 2, then 3 × 3 × 3 … up to ${n} × ${n} × ${n}.`,field:`We add up a special list of ${n} numbers.`}[ex.id]
+    +` Adding them one by one is slow, so we use a shortcut formula.`);
+  if(r.m===0){ out.push(n>1?`Write 1 + 2 + … + ${n} forwards and backwards: each of the ${n} pairs adds up to ${m}. That is twice the sum.`:`With just one row there is nothing to add, but the shortcut still works.`);
+    out.push(`${ch(i=>i)} = ${n} × ${m} ÷ 2 = <b>${fmt(r.S1)}</b>.`); }
+  else if(r.m===1){ out.push(`Sum of squares (a number times itself): there is a shortcut, n × (n + 1) × (2n + 1) ÷ 6.`);
+    out.push(`${ch(i=>i+'²')} = ${n} × ${m} × ${k} ÷ 6 = <b>${fmt(r.S2)}</b>.${ex.id==='tiles'&&n>1?` That is far more than the ${n*n} small tiles.`:''}`); }
+  else { out.push(`Sum of cubes: amazingly, it equals (1 + 2 + … + n) squared.`);
+    out.push(`1 + 2 + … + ${n} = ${fmt(r.S1)}, so ${ch(i=>i+'³')} = ${fmt(r.S1)} × ${fmt(r.S1)} = <b>${fmt(r.S3)}</b>.`); }
+  out.push(`Try it: add one to n and check that the total grows by exactly the new ${['number','square','cube'][r.m]}.`);
+  return out; },
 talk(p,r,ex){ const o={n:r.n,m:r.n+1,k:2*r.n+1,S:fmt([r.S1,r.S2,r.S3,0][r.m]),T:fmt(r.S1),q:fmt(r.n*r.n),a:fmt(r.a),b:fmt(r.b),am:fmt(r.am),gm:fmt(r.gm),pg:fmt(4*r.gm),pr:fmt(2*(r.a+r.b))};
   return [tx('t1.'+r.m,o),tx('t2.'+r.m,o),tx('t3.'+r.m,o),tx('t4.'+r.m,o)]; },
 draw(c,W,H,p,r,t,ex){

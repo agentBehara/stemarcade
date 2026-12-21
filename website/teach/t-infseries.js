@@ -32,6 +32,17 @@ vals(p,r,ex){ const o=[[tx('v.an'),'a'+r.N+' = '+fmt(r.T[r.N-1],5)],[tx('v.SN'),
   if(r.conv) o.push(['S',fmt(r.L,5)],['|S − S'+r.N+'|',fmt(Math.abs(r.L-r.SN),5)]); else o.push(['S','∞ / —']);
   if(r.k===0) o.push(['|r|',fmt(Math.abs(p.r),3)]); if(r.k===3) o.push(['|aₙ₊₁|',fmt(Math.abs(r.next),5)]); if(r.tail) o.push(['∫',fmt(r.tail[0],5)+' … '+fmt(r.tail[1],5)]);
   return o; },
+simple(p,r,ex){ const k=r.k, N=r.N, M=(v,d)=>fmt(v,d).replace(/^-/,'−'), out=[], a=fmt(p.a), first=r.T.slice(0,Math.min(4,N)).map(v=>M(v,3)).join(' + ')+(N>4?' + …':'');
+  out.push({bounce:`A ball bounces; each bounce reaches a fixed share of the last one.`,dose:`A medicine dose is taken each day and part of it is still in the body the next day. (General science only: always follow the doctor.)`,books:`Books are stacked so each sticks out a bit past the one below.`,tiles:`Square tiles get smaller and smaller.`,walk:`You walk forward, then back a smaller step, then forward again…`}[ex.id]
+    +` The rule on the board is ${S[k]}${k===0?` with first term ${a} and ratio r = ${M(p.r)}`:''}.`);
+  out.push(`An <b>infinite series</b> adds endless terms. Add them one by one: if the running total settles on a number, it <b>converges</b>; if it keeps growing or swinging, it <b>diverges</b>.`);
+  out.push(`First ${N} ${N===1?'term':'terms'}: ${first} = <b>${M(r.SN,3)}</b>.`);
+  out.push(k===0?(r.conv?`r is between −1 and 1, so each term shrinks fast: the total heads for ${a} ÷ (1 − ${M(p.r)}) = <b>${M(r.L,3)}</b>.`:`r is not between −1 and 1, so the terms don't shrink to 0: the total never settles. It diverges.`)
+    :k===1?`The terms shrink toward 0, yet the total keeps growing forever (slowly). It diverges: shrinking terms are not enough.`
+    :k===2?(r.conv?`The power ${fmt(p.p)} is more than 1, so the terms shrink fast enough: the total heads for <b>${M(r.L,3)}</b>.`:`The power ${fmt(p.p)} is 1 or less, so the terms shrink too slowly: it diverges.`)
+    :`The + and − steps cancel more and more, so the total settles near <b>${M(r.L,3)}</b>${r.absC?'':' (only because of the signs: without them it would diverge)'}.`);
+  out.push(`Try it: add more terms with N and watch the red running total ${r.conv?'creep toward the green line':'keep moving'}.`);
+  return out; },
 talk(p,r,ex){ const o={N:r.N,S:fmt(r.SN,5),L:r.conv?fmt(r.L,5):'∞',g:r.conv?fmt(Math.abs(r.L-r.SN),5):'∞',a:fmt(p.a),r:fmt(p.r),p:fmt(p.p),e:fmt(Math.abs(r.next),5),t0:r.tail?fmt(r.tail[0],5):'',t1:r.tail?fmt(r.tail[1],5):''};
   const t2=r.k===0?tx(Math.abs(p.r)<1?'t2.0c':'t2.0d',o):r.k===1?tx('t2.1',o):r.k===2?tx(p.p>1?'t2.2c':'t2.2d',o):tx(p.p>1?'t2.3a':'t2.3c',o);
   return [tx(r.conv?'t1c':'t1d',o),t2,tx('t3.'+r.k),tx('t4.'+ex.id),tx('t5')]; },

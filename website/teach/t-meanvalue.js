@@ -38,6 +38,15 @@ vals(p,r,ex){ const u=uOf(ex);
   const rows=[['f(t)',poly([[r.A,3],[r.B,2],[r.C,1],[r.D,0]],'t')],["f′(t)",poly([[3*r.A,2],[2*r.B,1],[r.C,0]],'t')],['[a, b]','['+fmt(r.lo)+', '+fmt(r.hi)+'] '+u.x]];
   if(r.deg) return rows.concat([[tx('v.m'),tx('deg')]]);
   return rows.concat([['f(a), f(b)',fmt(r.fa)+', '+fmt(r.fb)+' '+u.f],[tx('v.m'),fmt(r.m)+' '+u.r],['c',(r.all?tx('v.all'):r.cs.map(c=>fmt(c)).join(', ')+' '+u.x)],[tx('v.thm'),tx(r.rolle?'v.rolle':'v.mvt')]]); },
+simple(p,r,ex){ const u=uOf(ex), M=v=>fmt(v).replace(/^-/,'−'), a=M(r.lo), b=M(r.hi), out=[];
+  out.push({trip:`A car trip: distance f (in km) after t hours.`,ball:`A ball is thrown up and caught: its height f (in m) after t seconds.`,temp:`The temperature f (in °C) through a day, t hours after midnight.`,toll:`A car passes two toll booths: distance f (in km) after t hours.`}[ex.id||'trip']
+    +` We look from t = ${a} to t = ${b} ${u.x}.`);
+  if(r.deg){ out.push(`But the start and end are the same, so there is no stretch of time to look at. Choose a < b.`); return out; }
+  out.push(`<b>Mean value theorem</b>: for a smooth curve, at some moment the instant rate equals the average rate. Like this: if your trip averaged 60 km/h, the speedometer showed exactly 60 at least once.`);
+  out.push(`Average rate = (${M(r.fb)} − ${r.fa<0?'('+M(r.fa)+')':M(r.fa)}) ÷ ${fmt(r.w)} = <b>${M(r.m)} ${u.r}</b>.${r.rolle?' Start and end are equal, so it is 0: <b>Rolle\'s theorem</b>, there is a moment with slope 0 (a top or bottom).':''}`);
+  out.push(r.all?`The graph is a straight line, so the rate is ${M(r.m)} ${u.r} at every moment.`:`The instant rate equals it at t = <b>${r.cs.map(v=>fmt(v,3).replace(/^-/,'−')).join(' and ')} ${u.x}</b>.${ex.id==='toll'?' So the toll check can prove the car went that fast at some moment.':''}`);
+  out.push(`Try it: move the end b and watch the green "c" point slide to where the tangent is parallel to the chord.`);
+  return out; },
 talk(p,r,ex){ const u=uOf(ex), id=U[ex&&ex.id]?ex.id:'trip';
   const o={a:fmt(r.lo),b:fmt(r.hi),w:fmt(r.w),df:fmt(r.fb-r.fa),m:fmt(r.m),c:r.cs.map(c=>fmt(c)).join(', ')||'—',fp:poly([[3*r.A,2],[2*r.B,1],[r.C,0]],'t'),xu:u.x,fu:u.f,ru:u.r};
   if(r.deg) return [tx('deg'),tx('thy'),tx('t3.gen',o),tx('t4',o)];

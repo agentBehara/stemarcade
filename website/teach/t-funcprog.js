@@ -51,6 +51,16 @@ vals0(p,r,ex){ const m=r.m;
   if(m===2) return [[tx('v.marks'),r.mk.join(', ')],[tx('v.kept',{k:fmt(r.k)}),r.kept.join(', ')||'[ ]'],[tx('v.count'),fmt(r.kept.length)+' / '+fmt(r.n)]];
   if(m===3) return [[tx('v.overs'),r.ov.join(', ')],[tx('v.accs'),r.accs.join(' → ')],[tx('v.total'),fmt(r.total)],[J('max',1),fmt(r.mx)]];
   return [[tx('v.coach'),r.co.join(', ')],[tx('v.len'),fmt(r.n)],[tx('v.tot'),fmt(r.tot)],[tx('v.newl'),'['+r.k+', '+r.co.slice(0,3).join(', ')+(r.n>3?', …':'')+']']]; },
+simple(p,r,ex){ const m=r.m, n=r.n, k=r.k, pl=(c,a,b)=>fmt(c)+' '+(c===1?a:b), L=a=>a.slice(0,5).map(x=>fmt(x,1)).join(', ')+(a.length>5?' and more':''), out=[];
+  out.push([`${pl(n,'day of temperature readings','days of temperature readings')} in °C: ${L(r.tc)}. How many days are hotter than ${k} °F?`,`${pl(n,'price','prices')} in a shop: ${L(r.pr)}. Add ${k} % tax to each.`,`${pl(n,'mark','marks')}: ${L(r.mk)}. Keep only those of ${k} or more.`,`Runs in ${pl(n,'over','overs')} of cricket: ${L(r.ov)}. Find the total, starting from ${k}.`,`A train has ${pl(n,'coach','coaches')} with ${L(r.co)} passengers. A new coach with ${k} people joins at the front.`][m]);
+  out.push(`<b>Functional programming</b> builds programs from small functions that take a list and give back a <b>new</b> list or value, never changing the original.`);
+  out.push([`<b>map</b> turns each reading into °F, <b>filter</b> keeps the hot ones, <b>length</b> counts them: <b>${pl(r.hot,'hot day','hot days')}</b>. Joining functions like this is called composition.`,
+    `<b>map</b> applies the same rule to every item: the total goes from ${fmt(r.sumP)} to <b>${fmt(r.sumO,2)}</b>. The old price list is unchanged.`,
+    `<b>filter</b> keeps the items that pass a test: <b>${fmt(r.kept.length)} of ${n}</b> marks are kept${r.kept.length?`: ${L(r.kept)}`:''}.`,
+    `<b>fold</b> walks along the list carrying a running total: ${k} + ${r.ov.slice(0,4).join(' + ')}${n>4?' + …':''} = <b>${fmt(r.total)}</b>. Folding with "max" instead gives the best over: ${fmt(r.mx)}.`,
+    `A list is a head (first item) plus a tail (the rest). Counting calls itself on the tail until the list is empty: ${pl(n,'coach','coaches')}, ${fmt(r.tot)} passengers. Adding at the front makes a new list of ${n+1} that shares the old coaches.`][m]);
+  out.push(`Try it: change ${['the °F limit','the tax %','the pass mark','the starting total','n'][m]} and watch the gold result update.`);
+  return out; },
 talk(p,r,ex){ const m=r.m, o={n:fmt(r.n),k:fmt(r.k),h:fmt(r.hot),a:fmt(r.sumP),b:fmt(r.sumO,2),c:fmt(r.kept.length),t:fmt(r.total),x:fmt(r.mx),l:fmt(r.n),s:fmt(r.tot),s2:fmt(r.tot+r.k),n1:fmt(r.n+1)};
   return [tx('t1.m'+m,o),tx('t2.m'+m,o),tx('t3.m'+m),tx('t4.'+ex.id),tx('t5')]; },
 cell(c,x,y,w,s,col,fill){ c.fillStyle=fill||THEME.panel; rr(c,x,y,w,34,7); c.fill(); if(col){ c.strokeStyle=col; c.lineWidth=2.5; rr(c,x,y,w,34,7); c.stroke(); } txt(c,s,x+w/2,y+17,THEME.ink,13,'center',w-4); },

@@ -51,6 +51,21 @@ vals(p,r,ex){ if(r.m===3) return [[tx('v.kind'),tx('k.3')],['L₁','r = λ'+tri(
   const dc=r.z?'—':`(${fmt(r.v1[0]/r.n1,3)}, ${fmt(r.v1[1]/r.n1,3)}, ${fmt(r.v1[2]/r.n1,3)})`;
   return [[tx('v.kind'),tx('k.'+r.m)],[L1,tri(r.v1)],[L2,tri(r.v2)],[tx('v.dc'),dc],['a₁a₂ + b₁b₂ + c₁c₂',fmt(r.d)],
     [(r.m===1?'sin θ':'cos θ'),r.z?'—':fmt(r.q,4)],['θ',r.z?'—':fmt(r.th,2)+'°'],[tx('v.spec'),tx(r.z?'s.zero':r.perp?'s.perp'+r.m:r.par?'s.par'+r.m:'s.none')]]; },
+simple(p,r,ex){ const out=[], v1=tri(r.v1), v2=tri(r.v2), m=r.m, ln=u=>fmt(len(u),3), sq=u=>u.map(x=>x<0?'(−'+fmt(-x)+')²':fmt(x)+'²').join(' + '), M=v=>fmt(v).replace(/^-/,'−');
+  out.push({roof:`Two faces of a roof meet at the top ridge.`,laser:`A laser beam hits a flat wall.`,aircraft:`Two aircraft fly on straight paths in 3D space.`,solar:`A solar panel is tilted up from the flat ground.`}[ex.id]
+    +` In 3D, a direction is three numbers (across, along, up).`);
+  if(m===3){ out.push(`Two straight lines in 3D may cross, run side by side, or miss each other completely (<b>skew</b>, like a road under a bridge).`);
+    out.push(r.z?`One direction is all zeros, so there is no line.`:`Line 1 goes through the start in direction ${v1}; line 2 goes through ${tri(r.P)} in direction ${v2}. Their closest gap is <b>${fmt(r.sd,3)}</b>: ${tx('c.'+r.rel)}.`);
+    out.push(`Try it: change line 2's direction and watch the gold gap between the lines change.`); return out; }
+  if(m===4){ out.push(`A flat <b>plane</b> is set by the arrow sticking straight out of it (its <b>normal</b>, ${v2}) and one number (${fmt(r.dd)}).`);
+    out.push(r.n2<1e-9?`The normal is all zeros, so there is no plane.`:`The point ${tri(r.P)} is <b>${fmt(r.pd,3)}</b> from the plane, measured straight along the normal.${Math.abs(r.pd)<1e-9?' It lies on the plane.':''}`);
+    out.push(`Try it: change the point and watch the gold distance change.`); return out; }
+  out.push(`To find the angle, multiply matching numbers and add (the <b>dot product</b>), then divide by the two lengths. ${m===1?'A plane is set by its normal (the arrow straight out of it), so here we use sin instead of cos.':m===2?'Each plane is described by its normal (the arrow straight out of it).':''}`);
+  if(r.z){ out.push(`One set of numbers is all zeros, so there is no direction and no angle.`); }
+  else { out.push(`Dot product: ${M(r.d)}${r.d<0?' (we use its size, '+fmt(-r.d)+')':''}. Lengths: √(${sq(r.v1)}) = ${ln(r.v1)} and √(${sq(r.v2)}) = ${ln(r.v2)}.`);
+    out.push(`${m===1?'sin':'cos'} θ = ${fmt(Math.abs(r.d))} ÷ (${ln(r.v1)} × ${ln(r.v2)}) = ${fmt(r.q,3)}, so the angle is <b>${fmt(r.th,2)}°</b>.${r.perp?(m===1?' The beam runs along the wall.':' They are at right angles.'):r.par?(m===1?' The beam hits the wall straight on.':' They are parallel.'):''}`); }
+  out.push(`Try it: change one of the numbers and watch the gold angle θ in the picture change.`);
+  return out; },
 talk(p,r,ex){ if(r.m>=3){ const F=pforms(r.v2,r.dd), o={L1:'r = λ'+tri(r.v1),L2:'r = '+tri(r.P)+' + μ'+tri(r.v2),c2:cart2(r.P,r.v2),s:fmt(r.S3,3),nn:fmt(r.nn,3),sd:fmt(r.sd,3),st:tx(r.z?'s.zero':'c.'+r.rel),
       P:tri(r.P),e:eqn(r.v2,r.dd),num:fmt(r.num,3),n2:fmt(r.n2,3),pd:fmt(r.pd,3),nf:F.nf,ic:F.ic,r0:F.r0,n:tri(r.v2)};
     if(r.m===3) return [tx('m3.t1',o),tx(r.z?'t1.z':r.par?'m3.t2p':'m3.t2',o),tx('m3.t3',o),tx('m3.t4',o),tx('t3.'+ex.id,{th:fmt(r.th,2)})];

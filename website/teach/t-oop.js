@@ -55,6 +55,28 @@ vals(p,r,ex){ const m=r.m;
   if(m===2) return [[tx('v.sub'),fmt(r.n)],[tx('v.with'),fmt(r.withI)],[tx('v.without'),fmt(r.without)]];
   if(m===3) return [[tx('v.shapes'),fmt(r.n)],[tx('v.size'),fmt(r.v)+' cm'],[tx('v.total'),fmt(r.tot,1)+' cm²']];
   return [[tx('v.mem'),fmt(r.v)],[tx('v.max'),fmt(r.n)],[tx('v.loans'),fmt(r.loans)]]; },
+simple(p,r,ex){ const m=r.m, n=r.n, v=fmt(r.v), pl=(c,a,b)=>fmt(c)+' '+(c===1?a:b), out=[];
+  if(m===0){ out.push(`A school program has one <b>class</b> called Pupil: a blueprint that says every pupil has a name and a mark.`);
+    out.push(`From one blueprint we make many <b>objects</b>, like cookies from one cutter. Each object keeps its own values.`);
+    out.push(`${pl(n,'pupil object is','pupil objects are')} made, storing ${2*n} values (a name and a mark each). Marks: ${r.marks.join(', ')}. With a pass mark of ${v}, <b>${pl(r.pass,'pupil passes','pupils pass')}</b>.`);
+    out.push(`Try it: change the pass mark and watch the green "passed" count change.`); return out; }
+  if(m===1){ out.push(`A bank account object keeps its balance <b>private</b> (hidden). Other code can only use the public "deposit" and "withdraw" buttons.`);
+    out.push(`This is <b>encapsulation</b>: the object guards its own data, so a withdrawal that is too big can be refused.`);
+    out.push(`Starting at 100, ${pl(n,'action takes turns','actions take turns')}: deposit ${v}, withdraw ${fmt(Math.round(1.5*r.v))}, deposit ${v}… That leaves a balance of <b>${fmt(r.bal)}</b>. ${r.ref?`${pl(r.ref,'withdrawal was','withdrawals were')} refused.`:'Nothing was refused.'}`);
+    out.push(`Try it: make the amount bigger and watch withdrawals get refused (red ✘).`); return out; }
+  if(m===2){ out.push(`Bus, car, bike… all are vehicles. A <b>Vehicle</b> class holds what they share: wheels, speed and move().`);
+    out.push(`<b>Inheritance</b>: each subclass ("a Bus is a Vehicle") gets all of that for free and adds only what is new.`);
+    out.push(`With ${pl(n,'subclass','subclasses')}: write ${r.withI} parts instead of ${r.without} if each copied everything. Less copying, fewer mistakes.`);
+    out.push(`Try it: add more subclasses and compare the two numbers.`); return out; }
+  if(m===3){ out.push(`Floor tiles come in shapes: circle, square, triangle, rectangle. Each shape class has its own area() rule.`);
+    out.push(`<b>Polymorphism</b>: one loop asks every tile "what is your area?" and each answers in its own way.`);
+    out.push(`${pl(n,'tile','tiles')} of size ${v} cm ${n===1?'gives':'give'} a total area of <b>${fmt(r.tot,1)} cm²</b>, and the loop never needed to know which shape was which.`);
+    out.push(`Try it: change the size and watch the total update.`); return out; }
+  out.push(`A library system is planned with a <b>UML diagram</b>: boxes for classes (Member, Book, Loan) and lines showing how they connect.`);
+  out.push(`The numbers on the lines (multiplicities) say how many: one member can have up to ${pl(n,'loan','loans')}.`);
+  out.push(`With ${pl(r.v,'member','members')} and up to ${pl(n,'book','books')} each, the system may need up to ${r.v} × ${n} = <b>${fmt(r.loans)} Loan objects</b>.`);
+  out.push(`Try it: change the borrowing limit and watch the maximum number of loans change.`);
+  return out; },
 talk(p,r,ex){ const m=r.m, o={n:fmt(r.n),v:fmt(r.v),k:fmt(r.pass),a:fmt(2*r.n),b:fmt(r.bal),f:fmt(r.ref),w:fmt(r.withI),x:fmt(r.without),t:fmt(r.tot,1),l:fmt(r.loans)};
   return [tx('t1.m'+m,o),tx('t2.m'+m),tx('t3.m'+m),tx('t4.'+ex.id),tx('t5')]; },
 box(c,x,y,w,name,rows,hi){ const h=30+rows.length*22; c.fillStyle=THEME.panel; rr(c,x,y,w,h,8); c.fill(); c.strokeStyle=hi?THEME.gold:THEME.muted; c.lineWidth=hi?3:1.5; rr(c,x,y,w,h,8); c.stroke();

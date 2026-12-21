@@ -34,6 +34,14 @@ elim(p,r){ const a=p.a, b=p.b, c=Math.cos(b*RAD);
   return r.k===0?'y = '+fmt(Math.tan(b*RAD),3)+'x − '+fmt(4.9/(a*a*c*c),4)+'x²':r.k===1?'x² + y² = '+fmt(a*a):r.k===2?'x = R·cos⁻¹(1 − y/R) − √(2Ry − y²)':'y = 2 + '+fmt(Math.tan(b*RAD),3)+'x'; },
 vals(p,r,ex){ const S=r.S; const o=[['t',fmt(r.te,3)+' s'],['r(t) = ⟨x, y⟩','⟨'+fmt(S[0],3)+', '+fmt(S[1],3)+'⟩ m'],['v(t) = ⟨x′, y′⟩','⟨'+fmt(S[2],3)+', '+fmt(S[3],3)+'⟩ m/s'],['|v|',fmt(r.sp,3)+' m/s'],['a(t) = ⟨x″, y″⟩','⟨'+fmt(S[4],3)+', '+fmt(S[5],3)+'⟩ m/s²'],['dy/dx',r.vertical?'∞ ('+tx('v.vert')+')':fmt(r.dydx,4)],['d²y/dx²',r.vertical?'—':fmt(r.d2,4)],[tx('v.L'),fmt(r.L,4)+' m'],[tx('v.elim'),this.elim(p,r)]];
   if(r.k===0) o.splice(1,0,[tx('v.Tf'),fmt(r.Tf,3)+' s']); if(r.k===1||r.k===2) o.splice(1,0,['ω',fmt(r.w,4)+' 1/s']); return o; },
+simple(p,r,ex){ const k=r.k, S=r.S, M=(v,d)=>fmt(v,d).replace(/^-/,'−'), t=fmt(r.te,2), out=[];
+  out.push([`A football is kicked at ${fmt(p.a)} m/s, ${fmt(p.b)}° above the ground.`,`A Ferris wheel seat goes round a circle of radius ${fmt(p.a)} m, once every ${fmt(p.b)} s.`,`A reflector sits on the rim of a bicycle wheel (radius ${fmt(p.a)} m) moving at ${fmt(p.b)} m/s.`,`A drone starts 2 m up and flies straight at ${fmt(p.a)} m/s, climbing at ${fmt(p.b)}°.`][k]
+    +(k===0&&p.T>r.Tf?` It lands after ${fmt(r.Tf,2)} s, so we look at that moment.`:''));
+  out.push(`<b>Parametric</b> motion gives the across position x and the up position y each as a rule in time t, like two clocks running together.`);
+  out.push(`At t = ${t} s: position (${M(S[0],2)}, ${M(S[1],2)}) m. Across speed ${M(S[2],2)} m/s, up speed ${M(S[3],2)} m/s, so the real speed is √(${S[2]<0?'('+M(S[2],2)+')':M(S[2],2)}² + ${S[3]<0?'('+M(S[3],2)+')':M(S[3],2)}²) = <b>${fmt(r.sp,2)} m/s</b>.`);
+  out.push(r.vertical?`The across speed is 0, so the path points straight up or down here.`:`Slope of the path = up speed ÷ across speed = <b>${M(r.dydx,3)}</b>${Math.abs(r.dydx)<0.005?' (flat: the top or bottom of the path)':''}. Distance travelled so far: ${fmt(r.L,2)} m.`);
+  out.push(`Try it: move the time t slider and watch the blue velocity arrow change along the path.`);
+  return out; },
 talk(p,r,ex){ const S=r.S, o={t:fmt(r.te,3),x:fmt(S[0],3),y:fmt(S[1],3),vx:fmt(S[2],3),vy:fmt(S[3],3),s:fmt(r.sp,3),A:fmt(r.acc,3),d:r.vertical?'∞':fmt(r.dydx,4),d2:r.vertical?'—':fmt(r.d2,4),L:fmt(r.L,4),E:this.elim(p,r),a:fmt(p.a),b:fmt(p.b)};
   return [tx('t1',o),tx('t2.'+r.k,o),tx('t3.'+r.k,o),tx('t4.'+ex.id),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){
