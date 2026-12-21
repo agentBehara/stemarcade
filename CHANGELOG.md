@@ -46,3 +46,8 @@ First complete release of STEM Arcade (Physics room).
 - "In simple words" now on 416 topics in English: all grade 6–8 Earth & Space topics and 23 more grade 9–10 maths topics (functions, logs, trig, statistics, Bayes, linear programming and more).
 - Simple words in all 6 languages (English, Spanish, Hindi, Telugu, Tamil, Kannada) for 25 core grade 6–8 physics topics: forces, Newton, friction, Ohm, pressure, density, energy, heat, circuits and more.
 - Extreme slider settings now say plainly when a result can't happen in real life; added safety lines where relevant.
+
+## v1.99.7 — Simple words on all 454 topics (English)
+- "In simple words" is now on all 454 Teacher Board topics in English — grades 6 to 12, all subjects, including 55 grade 11–12 topics (calculus, statistics, matrices, complex numbers, computer science and more).
+- 50 grade 6–8 topics now have simple words in all 6 languages.
+- Removed currency symbols from the derivative-rules and Taylor-series boards.
