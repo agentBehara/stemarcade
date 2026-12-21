@@ -169,6 +169,22 @@ window.TB={T,tr,fmt,clamp,RAD,CF,THEME,arrow,label,rr,sky,readout,person,pick,ri
 
 // ---------- state ----------
 const S={law:null,ex:null,p:{},playing:true,slow:false,t:0,last:0,probSeed:1};
+
+// ---- Fold / unfold panels (data-fold="key"; data-fold-default="closed"; data-fold-mobile="closed") ----
+// The first child element is the heading: clicking it (not its buttons/links) folds the rest. Remembered per panel.
+const FOLD=(()=>{ let st={}; try{ st=JSON.parse(localStorage.getItem('tb_fold')||'{}')||{}; }catch(e){}
+  const save=()=>{ try{ localStorage.setItem('tb_fold',JSON.stringify(st)); }catch(e){} };
+  const small=()=>window.matchMedia&&matchMedia('(max-width: 700px)').matches;
+  const isOpen=el=>{ const k=el.dataset.fold; if(k in st) return st[k]; return !(el.dataset.foldDefault==='closed'||(small()&&el.dataset.foldMobile==='closed')); };
+  function deco(el){ const h=el.firstElementChild; if(!h) return; if(!h.classList.contains('fh')){ h.classList.add('fh'); h.setAttribute('role','button'); h.tabIndex=0;
+      const go=e=>{ if(e.target.closest('button,a,select,input,label,summary')) return; st[el.dataset.fold]=el.classList.contains('folded'); save(); el.classList.toggle('folded'); h.setAttribute('aria-expanded',String(!el.classList.contains('folded'))); };
+      h.addEventListener('click',go); h.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(e); } }); }
+    el.classList.toggle('folded',!isOpen(el)); h.setAttribute('aria-expanded',String(isOpen(el))); }
+  function init(){ document.querySelectorAll('[data-fold]').forEach(el=>{ deco(el); if(!el._fo){ el._fo=new MutationObserver(()=>deco(el)); el._fo.observe(el,{childList:true}); } }); }
+  function all(open){ document.querySelectorAll('[data-fold]').forEach(el=>{ st[el.dataset.fold]=open; }); save(); init(); }
+  return {init,all};
+})();
+window.addEventListener('DOMContentLoaded',()=>FOLD.init()); setTimeout(()=>FOLD.init(),0);
 // read-only test hook for tools/test-topic.js (state, prompt routing)
 window.__tb={state:()=>({id:S.law&&S.law.id,ex:S.ex&&S.ex.id,p:Object.assign({},S.p)}),ask:q=>ask(q)};
 const cv=$('cv'), c=cv.getContext('2d');

@@ -182,6 +182,14 @@ canvas{width:100%;display:block;border-radius:12px;background:#0f1638}
 .vtog button:focus-visible,.chh:focus-visible,.tlink:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .chaps .chcls{margin:12px 2px 6px;font:800 16px 'Baloo 2',Nunito,'Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Tamil','Noto Sans Kannada',sans-serif;color:var(--ink)}
 .chaps .chcls:first-child{margin-top:2px}
+/* fold / unfold panels: click a panel's heading. State is remembered per panel (localStorage tb_fold). */
+[data-fold]>.fh{cursor:pointer;user-select:none;position:relative}
+[data-fold]>.fh::before{content:'▾';display:inline-block;margin-right:6px;font-size:.8em;opacity:.7;transition:transform .15s;vertical-align:middle}
+[data-fold].folded>.fh::before{transform:rotate(-90deg)}
+[data-fold]>.fh:hover{opacity:.92}
+[data-fold].folded>:not(.fh){display:none!important}
+[data-fold].folded{padding-bottom:6px}
+.foldall{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute,#9aa6d1);cursor:pointer;margin-left:6px}
 .simple{background:rgba(94,231,255,.08);border:1px solid rgba(94,231,255,.35);border-radius:12px;padding:10px 14px;margin:6px 0 10px}.simple h4{margin:0 0 6px;font-size:15px;color:var(--accent2)}.simple ol{margin:0;padding-left:22px;font-size:15.5px;line-height:1.6}.simple li{margin:4px 0}
 #talkMore>summary{cursor:pointer;color:var(--mute,#9aa6d1);font-size:13px;margin:4px 0}#talkMore:not(.fold)>summary{display:none}
 .laws .lgrp{flex-basis:100%;margin:10px 2px 2px;color:var(--accent2);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.5px}.laws .lgrp:first-child{margin-top:2px}
@@ -243,7 +251,7 @@ canvas{width:100%;display:block;border-radius:12px;background:#0f1638}
   <div class="understood" id="und" aria-live="polite"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="pathnav" id="pathNav" hidden></div>
-  <div class="card concept" id="conceptCard"><h3 id="lawName" data-t="ui.law">Law</h3><div class="formula" id="formula"></div><p class="idea" id="idea"></p><p class="taught" id="taught"></p></div>
+  <div class="card concept" id="conceptCard" data-fold="concept"><h3 id="lawName" data-t="ui.law">Law</h3><div class="formula" id="formula"></div><p class="idea" id="idea"></p><p class="taught" id="taught"></p></div>
   <div class="board" id="board">
     <div class="stagecard">
       <div class="exs" id="exs"></div>
@@ -256,20 +264,20 @@ canvas{width:100%;display:block;border-radius:12px;background:#0f1638}
         <button class="btn" id="resetBtn" title="Back to this example's own numbers" data-t-title="ui.resetTip" data-t="ui.reset">Reset numbers</button>
       </div>
       <div class="params" id="params"></div>
-      <div class="explain pane" id="explainPane" data-pane="explain"><h3 data-t="ui.explain">Explain it</h3><div class="simple" id="simple" hidden><h4 data-t="ui.simple">💡 In simple words</h4><ol></ol></div><details id="talkMore" open><summary data-t="ui.fullExpl">Full explanation (more detail for teachers and older students)</summary><ol class="talk" id="talk"></ol></details></div>
+      <div class="explain pane" id="explainPane" data-pane="explain" data-fold="explain"><h3 data-t="ui.explain">Explain it</h3><div class="simple" id="simple" hidden><h4 data-t="ui.simple">💡 In simple words</h4><ol></ol></div><details id="talkMore" open><summary data-t="ui.fullExpl">Full explanation (more detail for teachers and older students)</summary><ol class="talk" id="talk"></ol></details></div>
     </div>
     <div class="side" id="sideCol">
       <div class="mtabs" id="mtabs" role="tablist"></div>
-      <div class="card pane" data-pane="vals"><h3 data-t="ui.now">On the board now</h3><div class="vals" id="vals"></div></div>
-      <div class="ind pane" id="ind" data-pane="ind" hidden></div>
-      <div class="card pane games" id="gamesCard" data-pane="games" hidden></div>
+      <div class="card pane" data-pane="vals" data-fold="vals" data-fold-mobile="closed"><h3 data-t="ui.now">On the board now</h3><div class="vals" id="vals"></div></div>
+      <div class="ind pane" id="ind" data-pane="ind" data-fold="ind" data-fold-default="closed" hidden></div>
+      <div class="card pane games" id="gamesCard" data-pane="games" data-fold="games" hidden></div>
     </div>
   </div>
   <div class="probs pane" id="probsPane" data-pane="probs">
-    <div class="head"><h2 data-t="ui.practice">Practice problems</h2><button class="btn" id="newProbs" data-t="ui.newNums">🎲 New numbers</button><button class="btn" id="showAll" data-t="ui.showAll">Show all solutions</button></div>
-    <div class="plist" id="plist"></div>
-    <div class="bank" id="bank" hidden></div>
-    <div class="exam" id="exam" hidden></div>
+    <div data-fold="probs"><div class="head"><h2 data-t="ui.practice">Practice problems</h2><button class="btn" id="newProbs" data-t="ui.newNums">🎲 New numbers</button><button class="btn" id="showAll" data-t="ui.showAll">Show all solutions</button></div>
+    <div class="plist" id="plist"></div></div>
+    <div class="bank" id="bank" data-fold="bank" data-fold-default="closed" hidden></div>
+    <div class="exam" id="exam" data-fold="exam" data-fold-default="closed" hidden></div>
   </div>
   <p class="foot"><b data-t="ui.free">STEM Arcade is free. We never ask for payments, card or bank details, passwords or one-time codes.</b> <a href="/safety" data-t="ui.safety">Free app & scam safety</a></p>
   <p class="foot" data-t="ui.foot">Teacher Board prototype · 7 topics · English. Everything runs in this browser: nothing you type is sent anywhere.</p>
