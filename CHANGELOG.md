@@ -31,3 +31,7 @@ First complete release of STEM Arcade (Physics room).
 ## v1.99.3 — In simple words: 211 topics
 - "In simple words" now on 211 topics (English): physics batches 1–2, chemistry 1–2, biology 1–3, plus Vectors.
 - Fixes: Equilibrium's full explanation now has the right heat direction for evaporation (all 6 languages); an electroplating prompt now opens the electroplating example.
+
+## v1.99.4 — In simple words: 272 topics
+- "In simple words" now on 272 topics (English): all of chemistry and biology batches 1–3, physics batches 1–3, plus Vectors.
+- Fixes: Molecular Orbital Theory showed the wrong ion charge (O₂⁺ instead of O₂⁻) and bond length; the chloroacetic-acid prompt now opens the right example.
