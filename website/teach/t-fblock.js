@@ -36,6 +36,28 @@ examples:[
 calc,
 vals(p,r,ex){ const v=[[tx('v.el'),r.sym+' (Z = '+r.Z+')'],[tx('v.atom'),r.atom],[tx('v.ion'),r.sym+'³⁺: '+r.ion],[tx('v.u'),String(r.u)],['μ',fmt(r.mu,2)+' BM'],
   [tx('v.ox'),r.ox],[tx('v.r'),(r.s?'≈ ':'')+fmt(r.r,1)+' pm']]; if(!r.s) v.push([tx('v.col'),tx('col.'+r.col)]); return v; },
+simple(p,r,ex){ const f1=v=>fmt(Math.round(v*10)/10,1), ab=r.s?'about ':'', ion=r.sym+'³⁺';
+  const NM=[['lanthanum','cerium','praseodymium','neodymium','promethium','samarium','europium','gadolinium','terbium','dysprosium','holmium','erbium','thulium','ytterbium','lutetium'],
+    ['actinium','thorium','protactinium','uranium','neptunium','plutonium','americium','curium','berkelium','californium','einsteinium','fermium','mendelevium','nobelium','lawrencium']];
+  const nm=NM[r.s][r.n], el=`${nm} (${r.sym}), element ${r.Z}`, is=(s,n)=>r.s===s&&r.n===n, out=[], o=OX[r.s][r.n], Nm=nm[0].toUpperCase()+nm.slice(1);
+  const rad=r.s?' All actinoids are <b>radioactive</b>: only trained experts handle them.':is(0,4)?' Promethium is <b>radioactive</b>: only trained experts handle it.':'';
+  if(ex.id==='magnet') out.push((is(0,3)?`Your phone speaker has a tiny, strong magnet made with ${el}.`:`Phone magnets use neodymium, but you picked ${el}.`)+rad);
+  else if(ex.id==='uranium') out.push((is(1,3)?`Power plants split atoms of ${el}, for heat.`:`Power-plant fuel uses uranium, but you picked ${el}.`)+rad);
+  else if(ex.id==='phosphor') out.push((is(0,6)?`The red light in screens and white LEDs comes from ${el}.`:`Red screen light comes from europium, but you picked ${el}.`)+rad);
+  else out.push(`This example walks the row from ${NM[r.s][0]} to ${NM[r.s][14]}. You are at ${el}, number ${r.n+1} of 15.`+rad);
+  out.push(`The ${r.s?'actinoids':'lanthanoids'} are the ${r.s?'second':'first'} row under the main table. Each step adds one proton and one electron to the <b>f orbitals</b>: 7 “rooms”, 2 electrons each.`);
+  const fill=r.n===0?'The rooms are empty, so 0 are <b>unpaired</b> (alone).':r.n===14?'Every room holds a pair, so 0 are <b>unpaired</b> (alone).':r.n===7?'One sits in each room: 7 <b>unpaired</b> (alone), the most possible.':r.n<7?`Each takes an empty room first, so all ${r.n} are <b>unpaired</b> (alone).`:`7 sit one per room, then ${r.n===8?'the 8th pairs':'the other '+(r.n-7)+' pair'} up, so 14 − ${r.n} = ${r.u} ${r.u===1?'is':'are'} <b>unpaired</b> (alone).`;
+  out.push(`${ion} (${r.sym} minus 3 electrons) keeps ${r.n} f electron${r.n===1?'':'s'}. ${fill}`);
+  let m=r.u?`Unpaired electrons are tiny magnets: strength ≈ √(${r.u} × ${r.u+2}) ≈ <b>${fmt(r.mu,2)} BM</b> (unit for atom magnets).`:'With no unpaired electrons, a magnet does not pull it: <b>0 BM</b>.';
+  if(!r.s) m+=r.col==='none'?' In water it is colourless'+(is(0,6)?',':'.'):` In water it looks ${r.col}.`;
+  if(is(0,6)) m+=' but when energy hits it, its f electrons jump and give out red light.';
+  if(r.s) m+=(o.length>1?` ${Nm} can lose ${o.slice(0,-1).join(', ')} or ${o[o.length-1]} electrons (+${o[0]} ${o.length>2?'to':'or'} +${o[o.length-1]}).`:` ${Nm} usually loses just ${o[0]} electrons (${r.ox}).`)+(is(1,3)?' In fuel it is +4.':'');
+  out.push(m);
+  out.push(r.n===0?`It is first in the row, so its ion is the <b>biggest</b>: radius ${ab}${f1(r.r)} pm (pm: a trillionth of a metre).`:
+    `Its radius is ${ab}${f1(r.r)} pm (pm: a trillionth of a metre). That is ${f1(RAD[r.s][0])} − ${f1(r.r)} = ${f1(r.dr)} pm less than ${SYM[r.s][0]}³⁺; more protons pull electrons in, so ions <b>shrink</b> along the row.`);
+  out.push(ex.id==='uranium'?`Try it: switch the series to ${r.s?'4f':'5f'} and compare the gold (lanthanoid) and blue (actinoid) lines on the graph.`:
+    `Try it: set “place in the series” to ${r.n<7?14:0}; watch the 7 boxes and the pink dot on the graph.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{el:r.sym,Z:r.Z,sh:r.sh,n:r.n,u:r.u,mu:fmt(r.mu,2)}),tx('t2.'+r.sh,{r:fmt(r.r,1),d:fmt(r.dr,1),el:r.sym,r0:fmt(RAD[r.s][0],1),a:SYM[r.s][0]}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); const g=t>=999?1:clamp((t%8)/3,0,1);
