@@ -281,7 +281,7 @@ i18n:{
 },
 kw:{
   en:{law:["electrolysis","electrolytic","electroplating","electrolyte","cathode","anode","faraday's laws of electrolysis","faraday constant","96500","96,500"],
-    ex:{plating:["silver plating","silver-plating","plating","chrome"],refining:["copper refining","refining copper","refine","impure copper","pure copper","anode mud"],water:["splitting water","split water","electrolysis of water","water into hydrogen"],smelting:["aluminium","aluminum","smelting","smelter","bauxite","alumina"]},
+    ex:{plating:["silver plating","silver-plating","plating","chrome","electroplating","electroplate","plate","silver"],refining:["copper refining","refining copper","refine","impure copper","pure copper","anode mud"],water:["splitting water","split water","electrolysis of water","water into hydrogen"],smelting:["aluminium","aluminum","smelting","smelter","bauxite","alumina"]},
     param:{I:["current"],t:["time"]},
     silver:["silver"],copper:["copper"],hyd:["hydrogen","splitting water","split water","of water"],alu:["aluminium","aluminum","alumina"],hour:["hora"],minute:["minuto"],second:["segundo"]},
   es:{law:["electrólisis","electrolisis","electrolítica","galvanoplastia","electrolito","cátodo","ánodo","leyes de faraday"],

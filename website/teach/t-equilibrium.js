@@ -57,7 +57,8 @@ simple(p,r,ex){ const f=full(p,ex), s=ex.set, pr=tx('pr.'+ex.id), re=tx('re.'+ex
   return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const f=full(p,ex), s=ex.set, parts=[];
-  if(p.T>s.T) parts.push(tx('rT.up',{dH:ex.dH})); else if(p.T<s.T) parts.push(tx('rT.dn',{dH:ex.dH}));
+  const E=ex.dH>0?'E':''; // dH>0: the forward change takes in heat (e.g. evaporation)
+  if(p.T>s.T) parts.push(tx('rT.up'+E,{dH:ex.dH})); else if(p.T<s.T) parts.push(tx('rT.dn'+E,{dH:ex.dH}));
   if(p.P>s.P) parts.push(tx('rP.up')); else if(p.P<s.P) parts.push(tx('rP.dn'));
   if(p.c>s.c) parts.push(tx('rc.up')); else if(p.c<s.c) parts.push(tx('rc.dn'));
   return [tx('t1',{eq:ex.eq,y:pc(f.y),x:tx('pr.'+ex.id),K:fmt(f.K)}),parts.length?parts.join(' '):tx('r.none'),tx('t3'),tx('t4.'+ex.id,{y:pc(f.y),P:fmt(p.P),T:fmt(p.T)}),
@@ -198,6 +199,7 @@ i18n:{
   "t1":"{eq}: at equilibrium {y}% is {x} (K′ = {K}). Both reactions keep running at equal speed.",
   "rT.up":"Hotter: the forward reaction gives out heat (ΔH = {dH} kJ), so the equilibrium shifts left to soak up the extra heat.",
   "rT.dn":"Cooler: the forward reaction gives out heat (ΔH = {dH} kJ), so the equilibrium shifts right to make up the lost heat.",
+  "rT.upE":"Hotter: the forward change takes in heat (ΔH = +{dH} kJ), so the equilibrium shifts right to use up the extra heat.","rT.dnE":"Cooler: the forward change takes in heat (ΔH = +{dH} kJ), so the equilibrium shifts left, giving out heat to make up for the loss.",
   "rP.up":"Higher pressure: it shifts right, towards the side with fewer gas molecules.",
   "rP.dn":"Lower pressure: it shifts left, towards the side with more gas molecules.",
   "rc.up":"More reactant: it shifts right to use some of it up.","rc.dn":"Less reactant: it shifts left to replace some of it.",
@@ -264,6 +266,7 @@ i18n:{
   "t1":"{eq}: en el equilibrio, el {y}% es {x} (K′ = {K}). Las dos reacciones siguen a la misma velocidad.",
   "rT.up":"Más calor: la reacción directa desprende calor (ΔH = {dH} kJ), así que el equilibrio se desplaza a la izquierda para absorber el calor extra.",
   "rT.dn":"Más frío: la reacción directa desprende calor (ΔH = {dH} kJ), así que el equilibrio se desplaza a la derecha para reponer el calor perdido.",
+  "rT.upE":"Más caliente: el cambio directo absorbe calor (ΔH = +{dH} kJ), así que el equilibrio se desplaza a la derecha para gastar el calor extra.","rT.dnE":"Más frío: el cambio directo absorbe calor (ΔH = +{dH} kJ), así que el equilibrio se desplaza a la izquierda y libera calor para compensar.",
   "rP.up":"Más presión: se desplaza a la derecha, hacia el lado con menos moléculas de gas.",
   "rP.dn":"Menos presión: se desplaza a la izquierda, hacia el lado con más moléculas de gas.",
   "rc.up":"Más reactivo: se desplaza a la derecha para gastar parte de él.","rc.dn":"Menos reactivo: se desplaza a la izquierda para reponer parte de él.",
@@ -330,6 +333,7 @@ i18n:{
   "t1":"{eq}: साम्य पर {y}% {x} है (K′ = {K})। दोनों अभिक्रियाएँ समान गति से चलती रहती हैं।",
   "rT.up":"अधिक ताप: अग्र अभिक्रिया ऊष्मा देती है (ΔH = {dH} kJ), इसलिए साम्य अतिरिक्त ऊष्मा सोखने के लिए बाईं ओर खिसकता है।",
   "rT.dn":"कम ताप: अग्र अभिक्रिया ऊष्मा देती है (ΔH = {dH} kJ), इसलिए साम्य खोई ऊष्मा की भरपाई के लिए दाईं ओर खिसकता है।",
+  "rT.upE":"अधिक गर्म: अग्र परिवर्तन ऊष्मा लेता है (ΔH = +{dH} kJ), इसलिए अतिरिक्त ऊष्मा खपाने के लिए साम्य दाईं ओर खिसकता है।","rT.dnE":"अधिक ठंडा: अग्र परिवर्तन ऊष्मा लेता है (ΔH = +{dH} kJ), इसलिए साम्य बाईं ओर खिसककर ऊष्मा देता है और कमी पूरी करता है।",
   "rP.up":"अधिक दाब: साम्य दाईं ओर, कम गैस अणुओं वाली ओर खिसकता है।",
   "rP.dn":"कम दाब: साम्य बाईं ओर, अधिक गैस अणुओं वाली ओर खिसकता है।",
   "rc.up":"अधिक अभिकारक: साम्य उसे कुछ खर्च करने के लिए दाईं ओर खिसकता है।","rc.dn":"कम अभिकारक: साम्य उसकी भरपाई के लिए बाईं ओर खिसकता है।",
@@ -396,6 +400,7 @@ i18n:{
   "t1":"{eq}: సమతాస్థితిలో {y}% {x} (K′ = {K}). రెండు చర్యలూ ఒకే వేగంతో జరుగుతూనే ఉంటాయి.",
   "rT.up":"ఎక్కువ వేడి: పురోగామి చర్య ఉష్ణాన్ని విడుదల చేస్తుంది (ΔH = {dH} kJ), కాబట్టి అదనపు వేడిని పీల్చుకోవడానికి సమతాస్థితి ఎడమకు జరుగుతుంది.",
   "rT.dn":"తక్కువ వేడి: పురోగామి చర్య ఉష్ణాన్ని విడుదల చేస్తుంది (ΔH = {dH} kJ), కాబట్టి కోల్పోయిన వేడిని భర్తీ చేయడానికి కుడికి జరుగుతుంది.",
+  "rT.upE":"వేడి ఎక్కువ: ముందుకు జరిగే మార్పు ఉష్ణాన్ని గ్రహిస్తుంది (ΔH = +{dH} kJ), కాబట్టి అదనపు ఉష్ణాన్ని వాడుకోవడానికి సమతాస్థితి కుడివైపు జరుగుతుంది.","rT.dnE":"చల్లదనం ఎక్కువ: ముందుకు జరిగే మార్పు ఉష్ణాన్ని గ్రహిస్తుంది (ΔH = +{dH} kJ), కాబట్టి సమతాస్థితి ఎడమవైపు జరిగి ఉష్ణాన్ని విడుదల చేసి లోటును పూడుస్తుంది.",
   "rP.up":"ఎక్కువ పీడనం: తక్కువ వాయు అణువులు ఉన్న కుడి వైపుకు జరుగుతుంది.",
   "rP.dn":"తక్కువ పీడనం: ఎక్కువ వాయు అణువులు ఉన్న ఎడమ వైపుకు జరుగుతుంది.",
   "rc.up":"ఎక్కువ క్రియాజనకం: దాన్ని కొంత వాడుకోవడానికి కుడికి జరుగుతుంది.","rc.dn":"తక్కువ క్రియాజనకం: దాన్ని కొంత భర్తీ చేయడానికి ఎడమకు జరుగుతుంది.",
@@ -462,6 +467,7 @@ i18n:{
   "t1":"{eq}: சமநிலையில் {y}% {x} (K′ = {K}). இரு வினைகளும் ஒரே வேகத்தில் நடந்துகொண்டே இருக்கின்றன.",
   "rT.up":"அதிக வெப்பம்: முன்னோக்கு வினை வெப்பத்தை வெளியிடுகிறது (ΔH = {dH} kJ), எனவே கூடுதல் வெப்பத்தை உறிஞ்ச சமநிலை இடப்பக்கம் நகர்கிறது.",
   "rT.dn":"குறைந்த வெப்பம்: முன்னோக்கு வினை வெப்பத்தை வெளியிடுகிறது (ΔH = {dH} kJ), எனவே இழந்த வெப்பத்தை ஈடுசெய்ய வலப்பக்கம் நகர்கிறது.",
+  "rT.upE":"அதிக வெப்பம்: முன்னோக்கு மாற்றம் வெப்பத்தை உறிஞ்சுகிறது (ΔH = +{dH} kJ), எனவே கூடுதல் வெப்பத்தைச் செலவழிக்கச் சமநிலை வலப்புறம் நகர்கிறது.","rT.dnE":"குளிர்ச்சி: முன்னோக்கு மாற்றம் வெப்பத்தை உறிஞ்சுகிறது (ΔH = +{dH} kJ), எனவே சமநிலை இடப்புறம் நகர்ந்து வெப்பத்தை வெளியிட்டு இழப்பை ஈடுசெய்கிறது.",
   "rP.up":"அதிக அழுத்தம்: குறைவான வாயு மூலக்கூறுகள் உள்ள வலப்பக்கம் நகர்கிறது.",
   "rP.dn":"குறைந்த அழுத்தம்: அதிக வாயு மூலக்கூறுகள் உள்ள இடப்பக்கம் நகர்கிறது.",
   "rc.up":"அதிக வினைபடுபொருள்: அதைச் சற்று பயன்படுத்த வலப்பக்கம் நகர்கிறது.","rc.dn":"குறைந்த வினைபடுபொருள்: அதை ஈடுசெய்ய இடப்பக்கம் நகர்கிறது.",
@@ -528,6 +534,7 @@ i18n:{
   "t1":"{eq}: ಸಮತೋಲನದಲ್ಲಿ {y}% {x} (K′ = {K}). ಎರಡೂ ಕ್ರಿಯೆಗಳು ಒಂದೇ ವೇಗದಲ್ಲಿ ನಡೆಯುತ್ತಲೇ ಇರುತ್ತವೆ.",
   "rT.up":"ಹೆಚ್ಚು ತಾಪ: ಮುಮ್ಮುಖ ಕ್ರಿಯೆ ಉಷ್ಣ ಬಿಡುಗಡೆ ಮಾಡುತ್ತದೆ (ΔH = {dH} kJ), ಆದ್ದರಿಂದ ಹೆಚ್ಚುವರಿ ಉಷ್ಣ ಹೀರಲು ಸಮತೋಲನ ಎಡಕ್ಕೆ ಸರಿಯುತ್ತದೆ.",
   "rT.dn":"ಕಡಿಮೆ ತಾಪ: ಮುಮ್ಮುಖ ಕ್ರಿಯೆ ಉಷ್ಣ ಬಿಡುಗಡೆ ಮಾಡುತ್ತದೆ (ΔH = {dH} kJ), ಆದ್ದರಿಂದ ಕಳೆದ ಉಷ್ಣ ತುಂಬಲು ಬಲಕ್ಕೆ ಸರಿಯುತ್ತದೆ.",
+  "rT.upE":"ಹೆಚ್ಚು ಬಿಸಿ: ಮುಂದಿನ ಬದಲಾವಣೆ ಶಾಖವನ್ನು ಹೀರುತ್ತದೆ (ΔH = +{dH} kJ), ಆದ್ದರಿಂದ ಹೆಚ್ಚುವರಿ ಶಾಖವನ್ನು ಬಳಸಲು ಸಮತೋಲನ ಬಲಕ್ಕೆ ಸರಿಯುತ್ತದೆ.","rT.dnE":"ಹೆಚ್ಚು ತಂಪು: ಮುಂದಿನ ಬದಲಾವಣೆ ಶಾಖವನ್ನು ಹೀರುತ್ತದೆ (ΔH = +{dH} kJ), ಆದ್ದರಿಂದ ಸಮತೋಲನ ಎಡಕ್ಕೆ ಸರಿದು ಶಾಖವನ್ನು ಬಿಡುಗಡೆ ಮಾಡಿ ಕೊರತೆಯನ್ನು ತುಂಬುತ್ತದೆ.",
   "rP.up":"ಹೆಚ್ಚು ಒತ್ತಡ: ಕಡಿಮೆ ಅನಿಲ ಅಣುಗಳಿರುವ ಬಲಭಾಗಕ್ಕೆ ಸರಿಯುತ್ತದೆ.",
   "rP.dn":"ಕಡಿಮೆ ಒತ್ತಡ: ಹೆಚ್ಚು ಅನಿಲ ಅಣುಗಳಿರುವ ಎಡಭಾಗಕ್ಕೆ ಸರಿಯುತ್ತದೆ.",
   "rc.up":"ಹೆಚ್ಚು ಪ್ರತಿವರ್ತಕ: ಅದನ್ನು ಸ್ವಲ್ಪ ಬಳಸಲು ಬಲಕ್ಕೆ ಸರಿಯುತ್ತದೆ.","rc.dn":"ಕಡಿಮೆ ಪ್ರತಿವರ್ತಕ: ಅದನ್ನು ಸ್ವಲ್ಪ ತುಂಬಲು ಎಡಕ್ಕೆ ಸರಿಯುತ್ತದೆ.",
