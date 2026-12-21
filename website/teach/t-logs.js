@@ -73,7 +73,7 @@ simple(p,r,ex){ const out=[], m=s=>String(s).replace('-','−'), bs=p.b==='e'?'e
   if(r.vi===1){ const xv=m(fmt(p.y,2));
     out.push(`Scientists measure something that grows: it starts at 3 and is multiplied by ${base} for each step of x. So y = 3 × ${bs} × ${bs} × … (x times).`);
     out.push('A <b>logarithm</b> (log) is the opposite of a power: log 1,000 = 3 because 10 × 10 × 10 = 1,000. Taking the log of y turns "multiply each step" into "add each step".');
-    out.push(`At x = ${xv}: y ${isInt(p.y)&&p.b!=='e'?'=':'≈'} ${num(r.Y)}, and log y ≈ ${fmt(r.ly,3)}.`);
+    out.push(`At x = ${xv}: y ${isInt(p.y)&&p.b!=='e'?'=':'≈'} ${num(r.Y)}, and log y ≈ ${m(fmt(r.ly,3))}.`);
     out.push(`Left graph: the points curve up steeply. Right graph (it plots log y): the same points lie on a <b>straight line</b> that rises log ${bs} ${p.b==='10'?'=':'≈'} ${fmt(r.lb,3)} for every step of 1 in x.`);
     out.push('Try it: change the base. The right-hand line gets steeper or flatter, but it stays straight.'); return out; }
   const st={quake:`An earthquake has magnitude ${y} on the Richter scale. Each step of 1 means 10 times more shaking.`,

@@ -33,6 +33,17 @@ calc(p){ fix(p); const G=p.L*p.e/100, N=G*(1-p.R/100), t=p.T/100, E=[N,N*t,N*t*t
 vals(p,r,ex){ const lv=levels(p,r,ex);
   return [[tx('v.G'),fmt(r.G)+' kJ/m²'],[tx('v.N'),fmt(r.N)+' kJ/m²'],[tx('v.E'),r.E.map(x=>fmt(x)).join(' → ')],[tx('v.B'),r.B.map(x=>fmt(x)).join(' → ')+' g/m²'],
     [tx('p.pyr'),p.pyr+' '+tx('pm.'+lv.m)+': '+tx(lv.inv?'inv':'up')]]; },
+simple(p,r,ex){ const lv=levels(p,r,ex), F=v=>v>0&&v<0.001?'less than 0.001':fmt(v), ic=ICO[ex.id]||ICO.grass, out=[];
+  out.push({grass:`A grassland: grass is eaten by grasshoppers, frogs eat grasshoppers, snakes eat frogs.`,forest:`A forest: trees feed insects, birds eat the insects, hawks eat the birds.`,sea:`The sea: tiny floating plants (phytoplankton) feed tiny animals, then small fish, then big fish.`,paddy:`A rice field: rats eat rice, snakes eat rats, eagles eat snakes.`}[ex.id]
+    +` Each square metre gets ${fmt(p.L)} kJ of sunlight a day (kJ: kilojoules, a unit of energy).`);
+  out.push(`Energy flows <b>one way</b>, up the food chain. At each step most of it is used for living and lost as heat; only about ${fmt(p.T)} % is passed on.`);
+  out.push(`Plants catch ${fmt(p.e)} % of the light: ${fmt(r.G)} kJ. They use ${fmt(p.R)} % themselves to live, so <b>${F(r.N)} kJ</b> is left as food for everyone else.`);
+  out.push(`Then ${fmt(p.T)} % at each step: plant-eaters get ${F(r.E[1])} kJ, meat-eaters ${F(r.E[2])} kJ, top hunters only <b>${F(r.E[3])} kJ</b>. That is why there are few top hunters.`);
+  out.push(lv.m==='en'?`The energy pyramid is always wide at the bottom, because no level can have more energy than the one that feeds it.`
+    :lv.m==='bio'?`The board shows the <b>mass</b> pyramid (how much living stuff stands at one moment): it is ${lv.inv?'<b>upside down</b> here, because the plants are eaten and regrow very fast':'upright, with more plant mass than animal mass'}.`
+    :`The board shows the <b>numbers</b> pyramid (how many living things): it is ${lv.inv?'<b>upside down</b> here, because one big plant feeds many small animals':'upright, with more plants than plant-eaters'}.`);
+  out.push(`Try it: move the "transfer to next level" slider down and watch the top boxes of the pyramid shrink.`);
+  return out; },
 talk(p,r,ex){ const lv=levels(p,r,ex);
   return [tx('t1',{L:fmt(p.L),e:fmt(p.e),G:fmt(r.G),R:fmt(p.R),N:fmt(r.N)}),tx('t2',{T:fmt(p.T),h:fmt(r.E[1]),c:fmt(r.E[2]),t:fmt(r.E[3])}),
     tx('t3.'+lv.m,{a:fmt(lv.V[0]),b:fmt(lv.V[1]),k:fmt(p.k),s:tx(lv.inv?'inv':'up')}),tx('t4.'+ex.id),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },

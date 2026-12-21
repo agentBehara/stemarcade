@@ -33,6 +33,21 @@ vals(p,r,ex){ const s=this.slots(r), rows=[[tx('v.mode'),tx('m.'+r.m)],['n',fmt(
   if(r.m==='I') rows.push([tx('v.div'),`${fmt(r.n)}! ÷ ${fmt(r.r)}!`]); else rows.push([tx('v.slots'),r.r===0?'1':r.ok?chain(s):'0']); if(r.m==='C'&&r.ok) rows.push([tx('v.div'),`${fmt(r.r)}! = ${big(r.rf)}`]);
   rows.push([tx('v.ways'),big(r.w)]); rows.push([tx('v.all'),`${nP(r.n,r.r)} = ${big(r.P)}, ${nC(r.n,r.r)} = ${big(r.C)}, ${r.n}${sup(r.r)} = ${big(r.R)}`]); return rows; },
 slots(r){ const a=[]; for(let i=0;i<r.r;i++) a.push(r.m==='R'?r.n:r.n-i); return a; },
+simple(p,r,ex){ const n=fmt(r.n), k=fmt(r.r), w=big(r.w), out=[], W=v=>big(v)+(v===1?' way':' ways'), pl=(c,a,b)=>c===1?a:b, prod=r.r?chain(this.slots(r)):'1';
+  out.push({books:`We have ${n} different ${pl(r.n,'book','books')} and ${k} ${r.r===1?'space':'spaces'} on a shelf.`,cricket:`A coach has ${n} ${pl(r.n,'player','players')} and must pick ${k} for the team.`,pin:`A PIN code has ${k} ${r.r===1?'digit':'digits'}, and each digit has ${n} ${r.n===1?'choice':'choices'}.`,handshake:`There ${pl(r.n,'is','are')} ${n} ${pl(r.n,'person','people')} at a party. Each handshake uses ${k} ${r.r===1?'person':'people'}.`}[ex.id]
+    +` The rule on the board is "${tx('m.'+r.m)}".`);
+  out.push(r.m==='P'?`Fill the places one by one and <b>multiply</b> the choices. Each thing can be used once, so every next place has one choice fewer.`
+    :r.m==='C'?`Here only <b>who</b> is picked matters, not the order. So count ordered ways first, then divide out the orders of each group.`
+    :r.m==='R'?`Things can <b>repeat</b>, so every place has all ${n} ${pl(r.n,'choice','choices')}. Multiply them.`
+    :`If some things look <b>the same</b>, swapping them makes no new row. So count all orders, then divide out those swaps.`);
+  if(!r.ok) out.push(r.m==='I'?`But ${k} identical things cannot be more than the ${n} things in all, so the answer is 0.`:`But we need ${k} places and have only ${n} different ${pl(r.n,'thing','things')}, so it is <b>impossible</b>: 0 ways.`);
+  else if(r.r===0&&r.m!=='I') out.push(`With 0 places there is just <b>1</b> way: do nothing.`);
+  else if(r.m==='P') out.push(`${prod} = <b>${W(r.w)}</b>.`);
+  else if(r.m==='R') out.push(`${prod} = <b>${W(r.w)}</b>.`);
+  else if(r.m==='C'){ out.push(`In order: ${prod} = ${big(r.P)}. Each group of ${k} can be ordered in ${W(r.rf)} (${k}! = ${r.r>1?chain([...Array(r.r).keys()].map(i=>r.r-i)):'1'}).`); out.push(`${big(r.P)} ÷ ${big(r.rf)} = <b>${W(r.w)}</b>.`); }
+  else out.push(`All orders of ${n}: ${big(r.nf)}. Swaps of the ${k} same ones: ${big(r.rf)}. ${big(r.nf)} ÷ ${big(r.rf)} = <b>${w}</b> different rows.`);
+  out.push(`Try it: switch the counting rule between ⁿPᵣ and ⁿCᵣ and see how the green "= ways" number changes.`);
+  return out; },
 talk(p,r,ex){ const v={n:fmt(r.n),r:fmt(r.r),prod:r.r?chain(this.slots(r)):'1',w:big(r.w),P:big(r.P),C:big(r.C),R:big(r.R),rf:big(r.rf),pw:r.n+sup(r.r),nr:fmt(Math.max(r.n-r.r,0)),nC:nC(r.n,r.r),nC2:nC(r.n,Math.max(r.n-r.r,0))};
   v.I=big(r.I); v.nf=big(r.nf);
   return [r.ok?tx('t1.'+r.m,v):tx(r.m==='I'?'t1.noneI':'t1.none',v),tx('t2',v),tx('t3.'+r.m,v),tx('t4.'+ex.id),tx('t5p')]; },

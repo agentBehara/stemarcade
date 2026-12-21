@@ -35,6 +35,22 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='wait') return [[tx('v.mu'),'10 '+tx('c.min')],[tx('v.sd'),'10 '+tx('c.min')],['n',fmt(r.n)],[tx('v.se'),fmt(r.seW,2)+' '+tx('c.min')]];
   if(id==='poll') return [[tx('v.p'),pc(r.pp)],['n',fmt(r.n)],[tx('v.se'),pc(r.seP)],['np · n(1 − p)',fmt(r.np,1)+' · '+fmt(r.nq,1)]];
   return [[tx('v.p'),pc(r.pp)],[tx('v.b'),(r.b>0?'+':'')+fmt(r.b)+' %'],['n',fmt(r.n)],[tx('v.se'),pc(r.seB)]]; },
+simple(p,r,ex){ const id=ex.id, S=sim(id,r.n,r.k,id==='archery'?r.pb:r.pp), n=fmt(r.n), k=fmt(r.k), out=[], pp=id==='poll'||id==='archery';
+  const m=pp?pc(S.m):fmt(S.m,2), s=pp?pc(S.sd):fmt(S.sd,2);
+  out.push({dice:`Each group rolls ${n} ${r.n===1?'die':'dice'} and works out the average. We repeat this ${k} times.`,wait:`We record how long ${n} ${r.n===1?'patient waits':'patients wait'} at a clinic and take the average wait. We repeat this ${k} times.`,
+    poll:`In the whole school, ${pc(r.pp)} of students like the new menu. We ask ${n} random ${r.n===1?'student':'students'} and find the share who like it, ${k} times.`,
+    archery:`We guess the share of fans (truly ${pc(r.pp)}) with a survey of ${n} people, ${k} times. Each guess is like an arrow at a target.`}[id]);
+  out.push(`<b>Central Limit Theorem</b>: the averages of many samples pile up around the true value in a <b>bell shape</b>, and bigger samples make the pile narrower.`);
+  out.push(id==='dice'?`One die averages 3.5. Our ${k} averages centre at <b>${m}</b>, with a typical spread of ${s}.`
+    :id==='wait'?`The true average wait is 10 minutes. Our ${k} averages centre at <b>${m} min</b>, with a typical spread of ${s} min.`
+    :id==='poll'?`Our ${k} polls centre at <b>${m}</b>, close to the true ${pc(r.pp)}, with a typical spread of ${s}.`
+    :r.b===0?`The survey is fair (no bias), so the guesses centre at <b>${m}</b>, close to the true ${pc(r.pp)}.`
+    :`The survey is unfair by ${r.b>0?'+':''}${fmt(r.b)} % (<b>bias</b>: it always leans one way), so the guesses centre at ${m}, not at ${pc(r.pp)}.`);
+  out.push(id==='archery'?`A bigger sample makes the arrows land <b>closer together</b>, but it cannot fix a bias. Spread now: ${s}.`
+    :id==='poll'?`Check: we expect ${fmt(r.np,1)} "yes" and ${fmt(r.nq,1)} "no" in each poll. ${r.np>=10&&r.nq>=10?'Both are 10 or more, so the bars form a smooth <b>bell</b>.':'One is below 10, so the bars look lumpy, not like a bell yet.'}`
+    :r.n>=30?`With ${n} in each sample (30 or more), the bars look like a smooth <b>bell</b>.`:`With only ${n} in each sample, the bars ${id==='wait'?'still lean to one side':'are not quite a smooth bell yet'}. Use 30 or more.`);
+  out.push(id==='archery'?`Try it: set the bias to 0 and watch the arrows centre on the bullseye; then raise the sample size and watch them bunch closer.`:`Try it: move the "sample size n" slider up and watch the blue bars get narrower.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, S=sim(id,r.n,r.k,id==='archery'?r.pb:r.pp);
   const v={n:fmt(r.n),k:fmt(r.k),m:id==='poll'||id==='archery'?pc(S.m):fmt(S.m,2),s:id==='poll'||id==='archery'?pc(S.sd):fmt(S.sd,2),
     se:id==='dice'?fmt(r.seD,2):id==='wait'?fmt(r.seW,2):id==='poll'?pc(r.seP):pc(r.seB),p:pc(r.pp),a:fmt(r.np,1),c:fmt(r.nq,1),b:(r.b>0?'+':'')+fmt(r.b)+' %',e:pc(r.pb)};

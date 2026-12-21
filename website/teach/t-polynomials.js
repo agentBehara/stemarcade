@@ -41,33 +41,7 @@ vals(p,r0,ex){ const P=this.poly(p,ex), rows=[['p(x)',P.txt],[tx('v.deg'),String
   if(ex.id==='divide') rows.push(['p('+f2(P.a)+')',f2(P.pa)],[tx('v.quot'),ptxt(P.q)]);
   if(ex.id==='box'){ const x=P.zs.length?Math.min(...P.zs.filter(z=>z>0),6)/3:1; rows.push(['V('+f2(x)+')',f2(evalp(P.cs,x))+' cm³']); }
   return rows; },
-simple(p,r0,ex){ const out=[], P=this.poly(p,ex), id=ex.id, zs=P.zs.map(f2), zl=zs.length>1?zs.slice(0,-1).join(', ')+' and '+zs[zs.length-1]:zs[0], dz=P.uniq.length;
-  const vr=id==='candle'?'t':'x', fx=id==='candle'?'h(t)':id==='box'?'V(x)':'p(x)';
-  out.push({candle:`A candle burns down steadily. Its height after t hours is h(t) = ${P.txt}.`,
-    fountain:`A fountain jet's height is p(x) = ${P.txt}, where x is how far along the ground the water has gone.`,
-    coaster:`A roller-coaster track's height above the ground line is p(x) = ${P.txt}.`,
-    box:`Cut squares of side x cm from the corners of a card sheet and fold up a box. Its volume is V(x) = ${P.fac} cm³ (cubic centimetres).`,
-    divide:`Divide p(x) = ${P.txt} by (x − ${f2(P.a)}).`}[id]);
-  out.push(`A <b>polynomial</b> adds up terms like 3${vr}² or −5. Its <b>degree</b> is the highest power. Its <b>zeros</b> are the values that make it 0: where the graph meets the axis.`);
-  if(Math.abs(P.k)<1e-9){ out.push(`With k = 0 every term is 0, so ${fx} = 0 for every ${vr}: the graph lies flat on the axis.`); out.push('Try it: move k away from 0. The curve comes back.'); return out; }
-  if(id==='candle'){ out.push(`Degree 1: a straight line. Each hour the height changes by ${f2(P.k)}${P.k>0?' (going up, which a burning candle cannot do)':''}.`);
-    out.push(`It is 0 at t = <b>${zs[0]} hours</b>: ${P.zs[0]>0?'the candle is used up then':P.zs[0]<0?'a time before we started, so this candle was already gone':'right at the start'}.`);
-    out.push('Try it: make k steeper (more negative). The candle burns out sooner.'); return out; }
-  if(id==='fountain'){ out.push(`Factor form: ${P.fac}. It is 0 when x = ${zl}${dz===1?' (the same point twice: the curve only touches the ground)':': the water leaves the ground at one and lands at the other'}.${P.k>0?' (With k above 0 the curve opens upward, which a real jet cannot do.)':''}`);
-    out.push(`Check without solving: the zeros add up to ${f2(P.e1)} and multiply to ${f2(P.e2)}.`);
-    out.push('Try it: move the two zeros apart. The jet gets wider and taller.'); return out; }
-  if(id==='coaster'){ out.push(`Factor form: ${P.fac}. The track is at the ground line where x = ${zl}. Degree 3 means at most 3 such points${dz<3?`; here only ${dz} different ${dz===1?'one':'ones'}, because some repeat`:''}.`);
-    out.push(`k = ${f2(P.k)} is ${P.k>0?'above':'below'} 0, so the right end of the track heads <b>${P.k>0?'up':'down'}</b>.`);
-    out.push('Try it: make two zeros equal. The track just touches the ground line there instead of crossing it.'); return out; }
-  if(id==='box'){ const x=P.zs.length?Math.min(...P.zs.filter(z=>z>0),6)/3:1, V=evalp(P.cs,x);
-    out.push(`Multiplying three parts that each contain x once gives degree 1 + 1 + 1 = <b>3</b>. V is 0 when x = ${zl}: no box at those sizes.`);
-    out.push(`For x = ${f2(x)} cm: V = <b>${f2(V)} cm³</b>.${V<0?' (Below 0: this x is not a real box.)':''} Real boxes only come from x between the first two zeros.`);
-    out.push('Try it: move a zero. The shaded strip of sizes that make sense changes.'); return out; }
-  out.push(`The <b>remainder theorem</b>: the remainder is just p(${f2(P.a)}). Put x = ${f2(P.a)} into p(x): remainder = <b>${f2(P.pa)}</b>.`);
-  out.push(`The answer part (quotient) is ${ptxt(P.q)}. ${Math.abs(P.pa)<1e-9?`Remainder 0, so (x − ${f2(P.a)}) is a <b>factor</b> of p(x).`:`The remainder is not 0, so (x − ${f2(P.a)}) is not a factor.`}`);
-  out.push('Try it: set a to one of the zeros. The remainder becomes 0.');
-  return out; },
-simple(p,r0,ex){ const out=[], P=this.poly(p,ex), id=ex.id, zs=P.zs.map(f2), zl=zs.length>1?zs.slice(0,-1).join(', ')+' and '+zs[zs.length-1]:zs[0], dz=P.uniq.length;
+simple(p,r,ex){ const out=[], P=this.poly(p,ex), id=ex.id, zs=P.zs.map(f2), zl=zs.length>1?zs.slice(0,-1).join(', ')+' and '+zs[zs.length-1]:zs[0], dz=P.uniq.length;
   const vr=id==='candle'?'t':'x', fx=id==='candle'?'h(t)':id==='box'?'V(x)':'p(x)';
   out.push({candle:`A candle burns down steadily. Its height after t hours is h(t) = ${P.txt}.`,
     fountain:`A fountain jet's height is p(x) = ${P.txt}, where x is how far along the ground the water has gone.`,

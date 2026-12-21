@@ -39,6 +39,17 @@ calc(p){ const ci=Math.max(0,CL.indexOf(p.C)), n=clamp(Math.round(+p.n||3),3,200
   return {ci,C:[90,95,99][ci],n,p1,p2,m,s,z,df,t,seP,seD,seM,se2}; },
 vals(p,r,ex){ const k=pack(r,ex.id), u=' '+UNIT[ex.id], me=k.cv*k.se;
   return [[k.z?'z*':'t* (df = '+fmt(r.df)+')',fmt(k.cv,3)],['SE',fmt(k.se,3)+u],[tx('v.me'),fmt(me,2)+u],[tx('v.ci'),fmt(k.est-me,2)+' … '+fmt(k.est+me,2)+u]]; },
+simple(p,r,ex){ const id=ex.id, k=pack(r,id), u=' '+UNIT[id], me=k.cv*k.se, lo=k.est-me, hi=k.est+me, cl=CLAIM[id], inside=cl>=lo&&cl<=hi, n=fmt(r.n), f=v=>fmt(v,2).replace(/^-/,'−'), out=[];
+  out.push({poll:`We ask ${n} random students who they will vote for: ${f(k.est)} % say our candidate.`,phone:`We test ${n} phones; their battery lasts ${f(k.est)} h on average (the maker claims 20 h).`,
+    bus:`We check ${n} trips on each of two bus routes. Route A is on time ${fmt(r.p1*100,1)} % of the time, route B ${fmt(r.p2*100,1)} %. A minus B = ${f(k.est)} %.`,
+    react:`${n} players train. Their reaction time gets ${fmt(Math.abs(k.est),2)} ms ${k.est<0?'slower':'faster'} on average (ms: thousandths of a second).`,plants:`${n} plants get fertiliser A and ${n} get B. A's plants are ${fmt(Math.abs(k.est),2)} cm ${k.est<0?'shorter':'taller'} on average (A minus B = ${f(k.est)} cm).`}[id]);
+  out.push(`One sample can't give the exact true answer, so we give a <b>range</b>: our number ± a <b>margin of error</b> (how far off we might be).`);
+  out.push(`Margin = ${fmt(k.cv,3)} (for ${r.C} % sure) × ${fmt(k.se,3)} (the usual wobble between samples) = <b>${f(me)}${u}</b>.`);
+  out.push(`Range: ${f(k.est)} − ${f(me)} to ${f(k.est)} + ${f(me)}, so <b>${f(lo)} to ${f(hi)}${u}</b>. We are ${r.C} % confident the true value is in there.${(id==='poll'&&(lo<0||hi>100))||(id==='bus'&&(lo<-100||hi>100))?' (A share cannot go below 0 % or above 100 %: this sample is too small for the method.)':''}`);
+  out.push(inside?`${fmt(cl)}${u} is <b>inside</b> the range, so ${{poll:'we cannot say the candidate will win',phone:'the 20 h claim could be true',bus:'the two routes might be the same',react:'training might do nothing',plants:'the fertilisers might be the same'}[id]}.`
+    :`${fmt(cl)}${u} is <b>outside</b> the range, so ${{poll:'the candidate really looks ahead',phone:'the 20 h claim looks wrong',bus:'the routes really differ',react:'training really changed the time',plants:'one fertiliser really works better'}[id]}.`);
+  out.push(`Try it: make the sample size n bigger and watch the blue range on the line get narrower.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, k=pack(r,id), u=' '+UNIT[id], me=k.cv*k.se, lo=k.est-me, hi=k.est+me, cl=CLAIM[id];
   const v={c:fmt(r.C),lo:fmt(lo,1)+u,hi:fmt(hi,1)+u,me:fmt(me,2)+u,n:fmt(r.n),cap:fmt(capture(r,id)),cl:fmt(cl)+u};
   const inside=cl>=lo&&cl<=hi;

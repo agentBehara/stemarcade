@@ -32,6 +32,17 @@ calc(p){ const n=clamp(Math.round(p.n),1,12), k=clamp(Math.round(p.k),0,n), row=
 vals(p,r,ex){ const o=[[tx('p.n'),String(r.n)],[tx('p.k'),String(r.k)],[tx('v.row'),r.row.join(', ')],['C('+r.n+', '+r.k+')',fmt(r.c)],[tx('v.sum')+' = 2ⁿ',fmt(r.s)]];
   if(ex.id==='coins') o.push([tx('v.P'),fmt(r.c)+' ÷ '+fmt(r.s)+' = '+fmt(r.P,4)]); else if(ex.id==='area') o.push(['(a + b)'+sup(r.n),expand(r.n,'a','b',7)]);
   return o; },
+simple(p,r,ex){ const n=r.n, k=r.k, m=r.m, c=fmt(r.c), s=fmt(r.s), pl=(v,a,b)=>v+' '+(v===1?a:b), out=[];
+  out.push({coins:`We toss a coin ${pl(n,'time','times')} and ask: how many ways can we get exactly ${pl(k,'head','heads')}?`,grid:`On a street grid we walk ${pl(k,'block','blocks')} east and ${pl(m,'block','blocks')} north. How many shortest routes are there?`,
+    area:`We multiply out (a + b) ${n===1?'once':`${n} times`}, written (a + b)${sup(n)}. How many copies of the piece with ${pl(k,'b','b\'s')} do we get?`,team:`A coach picks ${pl(k,'player','players')} out of ${n}. How many different teams can there be?`}[ex.id]);
+  out.push(`<b>Pascal's triangle</b> answers this. Each number is the sum of the two numbers just above it. Row ${n} is: ${r.row.join(', ')}.`);
+  out.push(`Count from 0 along row ${n}: place number ${k} is <b>${c}</b>. That is "${n} choose ${k}": ${c} ${r.c===1?'way':'ways'} to pick ${k} out of ${n}.`);
+  out.push(ex.id==='coins'?`All results together: ${n===1?'2':`2 × 2 × … (${n} times)`} = ${s}. So the chance is ${c} ÷ ${s} = <b>${fmt(r.P,4)}</b>.`
+    :ex.id==='grid'?`Each route is ${pl(n,'move','moves')}, and we only choose which ${k} of them go east, so there ${r.c===1?'is <b>1 route</b>':`are <b>${c} routes</b>`}.`
+    :ex.id==='area'?`So the term is <b>${term(r.c,n,k,'a','b')}</b>. The whole row adds to ${s}.`
+    :`Choosing the ${pl(m,'player','players')} who sit out gives the same number: ${c}.`);
+  out.push(`Try it: change k and watch the highlighted number move along the row of the triangle.`);
+  return out; },
 talk(p,r,ex){ const o={n:r.n,k:r.k,m:r.m,c:fmt(r.c),s:fmt(r.s),P:fmt(r.P,4),row:r.row.join(', '),k1:r.k+1};
   o.t=r.n+1; o.e='(a + b)'+sup(r.n); o.mt=mids(r.n).map(j=>Tn(r.n,j,'a','b')).join(', '); o.gt=Tn(r.n,r.k,'a','b');
   return [tx('t1',o),tx('t2',o),tx('t3.'+ex.id,o),tx('t4',o),tx(r.n%2?'t5o':'t5e',o),tx('t6',o)]; },

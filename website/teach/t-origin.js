@@ -38,6 +38,18 @@ calc(p){ const a=N(p.a,4000,0.001,AGE), L=N(p.L,45,0.1,1000), f=a/AGE, h=24*(1-f
   return {a,L,f,h,clk:hm(h),d,yrs:a*1e6,ev:ev[1],o2:o2at(a),k40:Math.pow(0.5,a/HL)}; },
 vals(p,r,ex){ const v=[[tx('p.a'),fmt(r.a,2)+' My'],[tx('v.yrs'),fmt(r.yrs,0)],[tx('v.f'),fmt(r.f*100,3)+' %'],[tx('v.clk'),r.clk],[tx('v.d'),fmt(r.d,3)+' m'],[tx('v.ev'),tx('ev.'+r.ev)]], id=exId(ex);
   if(id==='oxygen') v.push([tx('v.o2'),fmt(r.o2,1)+' %']); if(id==='rocks') v.push([tx('v.k40'),fmt(r.k40*100,1)+' %']); return v; },
+simple(p,r,ex){ const id=exId(ex), a=fmt(r.a,2), out=[], sec=r.f*86400, sh=r.f*100<0.001?'less than 0.001 %':fmt(r.f*100,3)+' %';
+  const dist=r.d>=1?fmt(r.d,2)+' m':r.d>=0.01?fmt(r.d*100,1)+' cm':r.d>=0.001?fmt(r.d*1000,1)+' mm':'less than 1 mm';
+  out.push({miller:`Scientists made a model of the early Earth in a flask and got the building blocks of life.`,pasteur:`Pasteur showed that living things only come from other living things.`,marsup:`In Australia, one early pouched animal spread into many kinds, like koalas and kangaroos.`,
+    human:`Our human family tree grew over millions of years.`,day:`Earth is about 4,500 million years old. That is too long to imagine, so we squeeze it into one day.`,oxygen:`Tiny green bacteria slowly filled the air with oxygen.`,rocks:`Very old rocks from Earth, the Moon and meteorites tell us how old Earth is.`}[id]
+    +` We look at a time ${a} million years ago (nearest big event: ${tx('ev.'+r.ev)}).`);
+  out.push(`Idea: make Earth's whole history fit into <b>24 hours</b>, or into a ${fmt(r.L)} m rope, to see how long ago things really were.`);
+  out.push(`Share of history: ${a} ÷ 4,500 = ${sh}. On the 24-hour clock that is <b>${r.clk}</b>${sec<60?`, only ${fmt(sec,sec<1?2:0)} ${sec>=0.995&&sec<1.5?'second':'seconds'} before midnight`:''}.`);
+  out.push(`On the rope, it sits <b>${dist}</b> from the "today" end.${r.f<0.01?' Almost all of history happened long before this.':''}`);
+  if(id==='oxygen') out.push(`At that time the air had about <b>${fmt(r.o2,1)} %</b> oxygen (today: 21 %).`);
+  if(id==='rocks') out.push(`Rocks can be dated: radioactive potassium slowly turns into argon. After ${a} million years, about <b>${fmt(r.k40*100,1)} %</b> of it is left.`);
+  out.push(id==='human'?`Try it: set the time to 65 million years (dinosaurs vanish) and watch the red time on the clock move back.`:`Try it: set the time to 2 million years (early humans) and see how close to midnight the red time on the clock gets.`);
+  return out; },
 talk(p,r,ex){ const id=exId(ex);
   return [tx('t1',{a:fmt(r.a,2),clk:r.clk,L:fmt(r.L),d:fmt(r.d,3),e:tx('ev.'+r.ev)}),tx('t2'),tx('t3.'+id),tx('t4'),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

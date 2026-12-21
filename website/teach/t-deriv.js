@@ -47,6 +47,17 @@ examples:[
 calc(p){ const m=fi(p.fn), f=fF(p,m), y=f(p.x), d=m?p.a*Math.cos(p.x)-p.b*Math.sin(p.x):2*p.a*p.x+p.b, avg=p.x>0?(y-f(0))/p.x:d, d2=m?-p.a*Math.sin(p.x)-p.b*Math.cos(p.x):2*p.a; return {y,d,avg,m,d2,lk:p.vw===VW[1]}; },
 vals(p,r,ex){ const ru=exT(this,ex,'ru'), yu=exT(this,ex,'yu');
   return [[tx('v.f'),'f(t) = '+fS(p,r.m)],[tx('v.d'),'f′(t) = '+dS(p,r.m)],[tx('v.at',{t:fmt(p.x)}),fmt(r.y)+' '+yu],[tx('v.rate'),fmt(r.d)+' '+ru],[tx('v.avg'),fmt(r.avg)+' '+ru]]; },
+simple(p,r,ex){ const E=k=>exT(this,ex,k), t=fmt(p.x), xu=E('xu'), yu=E('yu'), ru=E('ru'), q=E('q'), m=v=>fmt(v).replace(/^-/,'−'), P=v=>v<0?'('+m(v)+')':m(v), out=[];
+  out.push({car:`A car moves along a road. Its distance (in m) after t seconds follows the rule f(t) = ${fS(p,r.m)}.`,tank:`A tank fills with water. The water (in litres, L) after t minutes follows f(t) = ${fS(p,r.m)}.`,
+    tea:`A cup of hot tea cools. Its temperature (in °C) after t minutes follows f(t) = ${fS(p,r.m)}.`,plant:`A plant grows. Its height (in cm) after t days follows f(t) = ${fS(p,r.m)}.`}[ex.id]+` At t = ${t} ${xu} the ${q} is ${m(r.y)} ${yu}.`);
+  out.push(`The <b>derivative</b> is the rate of change right now: how fast the ${q} changes at one instant. On the graph it is the <b>slope</b> (steepness) of the curve at that point.`);
+  out.push(r.m?`For this wavy rule the rate is a × cos t − b × sin t (t in radians) = <b>${m(r.d)} ${ru}</b>.`
+    :`Rule for the rate: 2 × a × t + b = 2 × ${P(p.a)} × ${t} + ${P(p.b)} = <b>${m(r.d)} ${ru}</b>.`);
+  out.push(Math.abs(r.d)<1e-9?`The rate is 0: at this instant the ${q} is not changing (the curve is flat there).`
+    :r.d>0?`Positive, so the ${q} is <b>going up</b> at this moment.${p.x>0?` (The average rate since t = 0 is ${m(r.avg)} ${ru}.)`:''}`
+    :`Negative, so the ${q} is <b>going down</b> at this moment.${p.x>0?` (The average rate since t = 0 is ${m(r.avg)} ${ru}.)`:''}`);
+  out.push(`Try it: move the time t slider and watch the gold "f′" number and the slope line on the curve change.`);
+  return out; },
 talk(p,r,ex){ const k={f:fS(p,r.m),d:dS(p,r.m),c:fmt(p.c),t:fmt(p.x),xu:exT(this,ex,'xu'),a:fmt(p.a),b:p.b<0?'('+fmt(p.b)+')':fmt(p.b),r:fmt(r.d),ru:exT(this,ex,'ru'),q:exT(this,ex,'q'),avg:fmt(r.avg)};
   const pm={v:fmt(r.d,3),a:fmt(r.d2,3),t:fmt(p.x)}, extra=[tx(r.d*r.d2>0?'tpm.up':r.d*r.d2<0?'tpm.down':'tpm.zero',pm),tx('tlink')];
   return [tx('t1',k),tx(r.m?'t2.trig':'t2',k),tx(Math.abs(r.d)<1e-9?'t3.flat':r.d>0?'t3.up':'t3.down',k),tx('t4.'+ex.id,k),tx(r.m?'t5.trig':'t5',k)].concat(extra); },

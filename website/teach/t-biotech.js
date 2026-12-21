@@ -33,6 +33,14 @@ calc(p){ const mk=fixM(p), V=N(p.V,1,0.001,1e6), td=N(p.td,30,1,1e5), t=N(p.t,6,
   return {mk,V,td,t,R,s,g,n,full,crude,rec,fin,steps:[...Array(s+1).keys()].map(i=>crude*Math.pow(R/100,i))}; },
 vals(p,r,ex){ return [[tx('p.m'),tx('m.'+r.mk)],[tx('v.g'),fmt(r.g,1)],[tx('v.n'),sci(r.n)+(r.full?' · '+tx('c.stat'):'')],[tx('v.crude'),fmt(r.crude,2)+' g'],
   [tx('v.rec'),fmt(r.rec*100,1)+' %'],[tx('v.fin'),fmt(r.fin,2)+' g']]; },
+simple(p,r,ex){ const id=exId(ex), out=[], G=v=>v>=1?fmt(v,2)+' g':v>=0.001?fmt(v*1000,2)+' mg':v>=1e-6?fmt(v*1e6,2)+' µg':'almost 0 g';
+  out.push({flask:`A school lab puts a new gene into E. coli bacteria and grows them in a ${fmt(r.V)} L flask.`,tank:`A factory grows bacteria with a new gene in a ${fmt(r.V)} L steel tank (a bioreactor).`,yeast:`A factory grows yeast with a new gene in a ${fmt(r.V)} L tank to make a vaccine protein.`,
+    gun:`Researchers shoot a new gene into plant cells with a "gene gun", then grow the cells in ${fmt(r.V)} L.`,cell:`A tiny needle puts a new gene into animal cells, which then grow in ${fmt(r.V)} L.`}[id]+` The cells copy the gene and make a useful product, like a medicine.`);
+  out.push(`Cells <b>double</b>: 1 becomes 2, then 4, then 8… Here they double every ${fmt(r.td)} minutes.`);
+  out.push(`In ${fmt(r.t)} h: ${fmt(r.t)} × 60 ÷ ${fmt(r.td)} = <b>${fmt(r.g,1)} doublings</b>.${r.full?' That is so many that the cells run out of room and food, so growth stops.':''} That makes about <b>${G(r.crude)}</b> of rough (crude) product.`);
+  out.push(`Cleaning it takes ${r.s} ${r.s===1?'step':'steps'}, and each step keeps only ${fmt(r.R)} %. In the end ${fmt(r.rec*100,1)} % is kept: <b>${G(r.fin)}</b> of pure product.`);
+  out.push(`Try it: make the doubling time shorter and watch the cell count in the bioreactor shoot up.`);
+  return out; },
 talk(p,r,ex){ const id=exId(ex);
   return [tx(r.full?'t1.full':'t1',{t:fmt(r.t),td:fmt(r.td),g:fmt(r.g,1),n:sci(r.n),V:fmt(r.V),c:fmt(r.crude,2),s:r.s,R:fmt(r.R),f:fmt(r.fin,2),rec:fmt(r.rec*100,1)}),
     tx('t2'),tx('t3.'+id),tx('t4'),tx('t5'),tx('t6'),tx('t7.'+r.mk)]; },

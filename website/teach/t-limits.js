@@ -45,6 +45,21 @@ vals(p,r,ex){ const id=MK[r.mode]||ex.id, u=U[id];
   const o=[[lt('la')+' a',fmt(p.a)+(id==='zeno'||id==='poly'?' m':id==='speed'?' s':'')],[lt('ln')+' n',String(r.n)]];
   if(id==='zoom'||id==='speed'||r.mode) o.push(['h = 1/n',fmt(r.h,4)]);
   o.push([tx('v.V'),fmt(r.V[id],4)+u],[tx('v.L'),fmt(r.L[id],4)+u],[tx('v.g'),small(r.g[id])+u]); return o; },
+simple(p,r,ex){ const id=MK[r.mode]||ex.id, a=fmt(p.a), n=r.n, V=fmt(r.V[id],4).replace(/^-/,'−'), Lm=fmt(r.L[id],4), g0=r.g[id], u=U[id], h=fmt(r.h,4), out=[];
+  out.push({zoom:`The rule f(x) = (x³ − ${a}³) ÷ (x − ${a}) breaks at x = ${a}: it gives 0 ÷ 0, which has no answer. So we sneak up close: x = ${a} + 1/${n} = ${fmt(p.a+r.h,4)}.`,
+    zeno:`You walk toward a wall ${a} m away. Each step covers <b>half</b> of what is left. You take ${n} steps.`,
+    poly:`We draw a shape with ${n} equal sides inside a circle of radius ${a} m (m: metres) and find its area.`,
+    speed:`A dropped ball falls 5 × t × t metres in t seconds. We find its average speed just after t = ${a} s, over a tiny time of 1/${n} = ${h} s.`,
+    trig:`We look at sin(${a}x) ÷ x. At x = 0 it is 0 ÷ 0, so we try a tiny x = 1/${n} = ${h}.`,fp:`For f(x) = x × x, the slope at x = ${a} is found from (f(${a} + h) − f(${a})) ÷ h, with a tiny step h = ${h}.`,
+    lh:`We look at (1 − cos ${a}x) ÷ (x × x). At x = 0 it is 0 ÷ 0, so we try a tiny x = ${h}.`,rat:`We look at (√(x² + ${fmt(p.a*p.a,4)}) − ${a}) ÷ x². At x = 0 it is 0 ÷ 0, so we try a tiny x = ${h}.`,
+    sq:`The curve ${a}x² × sin(1/x) wiggles faster and faster near x = 0. We try x = ${h}.`,sqs:`We look at sin x ÷ x near x = 0, where it is 0 ÷ 0. We try x = ${h}.`}[id]);
+  out.push(id==='sq'||id==='sqs'?`<b>Squeeze</b>: if a curve is trapped between two others that meet at the same number, it must go there too.`
+    :`A <b>limit</b> is the number we get closer and closer to, even if we never land exactly on it.`);
+  out.push(`Now the value is <b>${V}${u}</b>. The limit is <b>${Lm}${u}</b>, ${g0<1e-12?'and the gap is too tiny to show.':g0<0.001?`and the gap is less than 0.001${u}.`:`and the gap is only ${fmt(g0,4)}${u}.`}`);
+  out.push({zoom:`The limit is 3 × ${a} × ${a} = ${Lm}.`,zeno:`You never quite touch the wall, but the distance walked heads for ${a} m.`,poly:`More sides hug the circle, so the area heads for π × ${a} × ${a} = ${Lm} m².`,speed:`As the time gets tinier, the average speed heads for 10 × ${a} = ${Lm} m/s: the speed at that instant.`,
+    trig:`As x shrinks, sin(${a}x) ÷ x heads for ${a}.`,fp:`The answer is 2 × ${a} + h, which heads for 2 × ${a} = ${Lm}.`,lh:`It heads for ${a} × ${a} ÷ 2 = ${Lm}.`,rat:`It heads for 1 ÷ (2 × ${a}) = ${Lm}.`,sq:`It is trapped between −${a}x² and ${a}x², which both go to 0, so it goes to 0.`,sqs:`It is trapped between cos x and 1, which both go to 1, so it goes to 1.`}[id]);
+  out.push(`Try it: move the n slider up and watch the gap shrink.`);
+  return out; },
 talk(p,r,ex){ const id=MK[r.mode]||ex.id, o={n:r.n,a:fmt(p.a),V:fmt(r.V[id],4),L:fmt(r.L[id],4),g:small(r.g[id]),h:fmt(r.h,4),x:fmt(p.a+r.h,4)};
   return [tx('t1',o),tx('t2.'+id,o),tx('t3',o),tx('t4.'+id,o),tx('tsq'),tx('tlh')]; },
 draw(c,W,H,p,r,t,ex){

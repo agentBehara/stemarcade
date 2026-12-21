@@ -48,6 +48,23 @@ vals(p,r,ex){ if(r.inf){ const x=r.xe; return [['f(x)','x³ − 6x² + 9x + 1'],
     [ex.id==='tank'?'f″(2), f″(4)':'f″('+fmt(e.xs,3)+')',ex.id==='tank'?'−6, +6':fmt(e.d2,3)],[tx('v.inc'),IV(ex.id,r.k,e).inc],[tx('v.dec'),IV(ex.id,r.k,e).dec]]; },
 _e(r,ex){ const m=M[ex.id]||M.box, lo=m.lo(r.k), hi=m.hi(r.k), ok=r.x>lo-1e-9&&r.x<=hi+1e-9&&!(ex.id==='can'&&r.x<=0), xs=m.best(r.k);
   return {m,lo,hi,ok,xs,fs:m.f(r.k,xs),fx:ok?m.f(r.k,r.x):NaN,dx:ok?m.d(r.k,r.x):NaN,max:m.max,d2:(D2[ex.id]||D2.box)(r.k,xs)}; },
+simple(p,r,ex){ const out=[];
+  if(r.inf){ const x=r.xe, d=this.dI(x), d2=this.d2I(x);
+    out.push(`We study the curve f(x) = x³ − 6x² + 9x + 1 for x from 0 to 5. At x = ${fmt(x)}, f = ${fmt(this.fI(x),3)}.`);
+    out.push(`The <b>slope</b> (f′) says up or down; the <b>bend</b> (f″) says if the curve curls like a cup (up) or a cap (down).`);
+    out.push(`Slope here: ${fmt(d,3)}, so the curve is ${Math.abs(d)<1e-9?'flat (a turning point)':d>0?'going up':'going down'}. Bend: ${fmt(d2,3)}, so it is ${Math.abs(d2)<1e-9?'switching bend (inflection point)':d2>0?'cup-shaped':'cap-shaped'}.`);
+    out.push(`It peaks at (1, 5) and dips to (3, 1); the highest value on 0 to 5 is 21, at the end x = 5.`);
+    out.push(`Try it: move x to 1, 2 and 3 and watch the slope and bend change sign.`); return out; }
+  const E=EX(r,ex), e=this._e(r,E), u=U[E.id], id=M[E.id]?E.id:'box', k=fmt(r.k), xs=fmt(e.xs,3);
+  out.push({box:`From a square sheet ${k} cm wide we cut squares of side x from each corner and fold up an open box.`,fence:`A farmer has ${k} m of fence to make a pen against a wall. Each side going out from the wall is x m.`,
+    can:`A can must hold ${k} mL. Its radius is r cm; the height adjusts so the volume stays the same.`,ball:`A ball is thrown straight up at ${k} m/s. Its height changes with time t.`,tank:`A tank starts at ${k} cm of water. Over 6 hours, water flows in and out, so the level h goes up and down.`}[id]
+    +(e.ok?` Now ${exT(this,E,'x')} = ${fmt(r.x)} ${u[1]} gives ${exT(this,E,'f')} = ${fmt(e.fx)} ${u[2]}.`:` But the ${exT(this,E,'x')} of ${fmt(r.x)} ${u[1]} is not possible here: it must be between ${fmt(e.lo)} and ${isFinite(e.hi)?fmt(e.hi):'any size'}.`));
+  out.push(`At the <b>best</b> point (highest or lowest) the graph is flat for a moment: its slope (rate of change, f′) is <b>0</b>.`);
+  if(e.ok&&id!=='tank') out.push(`Slope now: ${fmt(e.dx,3).replace(/^-/,'−')}. ${Math.abs(e.dx)<1e-6*Math.max(1,Math.abs(e.fs))?'It is 0: you are at the best point!':e.dx>0?(e.max?'Positive, so a bigger value still helps.':'Positive, so a smaller value is better.'):(e.max?'Negative, so a smaller value is better.':'Negative, so a bigger value is better.')}`);
+  out.push(id==='tank'?`The slope is 0 at t = 2 h (a local high) and t = 4 h (a local low). But check the ends too: at t = 6 h the level is ${fmt(e.fs)} cm, the highest of all.`
+    :`Slope = 0 at ${exT(this,E,'x')} = <b>${xs} ${u[1]}</b>, giving the ${e.max?'largest':'smallest'} ${exT(this,E,'f')}: <b>${fmt(e.fs)} ${u[2]}</b>.`);
+  out.push(`Try it: move the ${exT(this,E,'x')} slider and watch the dot on the graph move to the ${e.max?'top':'bottom'} of the curve.`);
+  return out; },
 talk(p,r,ex){ if(r.inf){ const x=r.xe, o={x:fmt(x),d:fmt(this.dI(x),3),d2:fmt(this.d2I(x),3),f:fmt(this.fI(x),3)}; return [tx(this.dI(x)>0?'ti1u':this.dI(x)<0?'ti1d':'ti1s',o),tx(this.d2I(x)>0?'ti2u':this.d2I(x)<0?'ti2d':'ti2p',o),tx('ti3'),tx('ti4'),tx('tevt')]; }
   return this.talk0(p,r,ex).concat([tx('tevt')]); },
 talk0(p,r,ex){ ex=EX(r,ex); const e=this._e(r,ex), u=U[ex.id], o={xn:exT(this,ex,'x'),fn:exT(this,ex,'f'),x:fmt(r.x)+' '+u[1],f:fmt(e.fx)+' '+u[2],d:fmt(e.dx,3),

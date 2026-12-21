@@ -35,6 +35,16 @@ calc(p){ if(!SH.includes(p.sh)) p.sh=SH[0];
   return {L,n,circ,pos,fr,sorted,c:fr.length,small:sorted[sorted.length-1],exp:L*1000/4096}; },
 vals(p,r,ex){ return [[tx('p.L'),fmt(r.L,1)+' kb'],[tx('p.sh'),tx(r.circ?'sh.c':'sh.l')],[tx('p.n'),String(r.n)],[tx('v.c'),String(r.c)],
   [tx('v.fr'),r.sorted.map(x=>fmt(x,2)).join(', ')+' kb'],[tx('v.far'),fmt(r.small,2)+' kb'],[tx('v.exp'),fmt(r.exp,1)]]; },
+simple(p,r,ex){ const id=exId(ex), L=fmt(r.L,1), list=r.sorted.map(x=>fmt(x,2)).join(', '), out=[], pc=r.c===1?'piece':'pieces';
+  out.push({ecori:`We cut a piece of DNA with a "cutting enzyme" called EcoRI, like scissors for DNA.`,plasmid:`A plasmid is a small ring of DNA from bacteria. Scientists open it to carry a new gene.`,gel:`A lab cuts DNA and then sorts the pieces by size on a jelly slab called a gel.`,insulin:`To make human insulin (a medicine for diabetes), the insulin gene is put into a bacteria plasmid.`}[id]
+    +` Our DNA is ${L} kb long (kb: a thousand DNA letters), it is ${r.circ?'a ring':'a straight piece'}, and it has ${r.n} EcoRI ${r.n===1?'site':'sites'} (places it can be cut).`);
+  out.push(`EcoRI only cuts where it finds the letters <b>GAATTC</b>. Each cut leaves short "sticky ends" that can join to other DNA cut the same way.`);
+  out.push(r.n===0?`With no sites there is no cut, so the DNA stays <b>one ${r.circ?'ring':'piece'}</b> of ${L} kb.`
+    :r.circ&&r.n===1?`Cutting a ring once is like snipping a rubber band: it opens into <b>1 straight piece</b> of ${L} kb.`:r.circ?`Cutting a ring is like cutting a rubber band: ${r.n} ${r.n===1?'cut gives':'cuts give'} <b>${r.c} ${pc}</b> (the same number as cuts). Sizes: ${list} kb.`
+    :`Cutting a straight stick: ${r.n} ${r.n===1?'cut gives':'cuts give'} ${r.n} + 1 = <b>${r.c} ${pc}</b>. Sizes: ${list} kb.`);
+  out.push(r.c===1?`On the gel there is just one band of ${fmt(r.small,2)} kb.`:`DNA is pulled through the gel toward the + end. Small pieces slip through faster, so the <b>${fmt(r.small,2)} kb</b> piece travels farthest.`);
+  out.push(`Try it: switch between straight and ring shape with the same number of sites, and count the coloured bands in the "sample" lane of the gel.`);
+  return out; },
 talk(p,r,ex){ const id=exId(ex);
   return [tx(r.circ&&r.n===0?'t1.0':'t1',{L:fmt(r.L,1),sh:tx(r.circ?'sh.c':'sh.l'),n:r.n,c:r.c,list:r.sorted.map(x=>fmt(x,2)).join(', '),s:fmt(r.small,2)}),tx('t2'),tx('t3.'+id),tx('t4',{s:fmt(r.small,2)})]; },
 draw(c,W,H,p,r,t,ex){

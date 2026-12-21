@@ -81,6 +81,33 @@ vals(p,r,ex){ const ty=[tx('v.ord'),'2 × 2 · '+kinds(r.A).map(k=>tx('ty.'+k)).
   if(r.mode==='tr') return [['A',mat(r.A)],['Aᵀ',mat(r.At)],[tx('k.sym'),tx(r.sym?'v.yes':'v.no')],['(AB)ᵀ = BᵀAᵀ',mat(r.ABt)],ty];
   if(r.mode==='pq') return [['A',mat(r.A)],['P = ½(A + Aᵀ)',mat(r.P)],['Q = ½(A − Aᵀ)',mat(r.Q)],[tx('v.c11'),cellTxt(p,0,1,r.C)],ty];
   return [['A',mat(r.A)],['B',mat(r.B)],['C = A '+r.op+' B',mat(r.C)],[tx('v.c11'),cellTxt(p,0,0,r.C)],ty]; },
+simple(p,r,ex){ const A=r.A, B=r.B, C=r.C, f=v=>fmt(v), id=ex.id, out=[], q=(v,a,b)=>fmt(v)+' '+(v===1?a:b);
+  if(r.mode==='mk'){ const M=r.M, P=M.P;
+    out.push(`Two states, S₁ and S₂ (for example sunny and rainy days). Each step, things stay or move with fixed chances.`);
+    out.push(`A <b>transition matrix</b> holds those chances. From S₁: stay ${pc(P[0][0])}, move ${pc(P[1][0])}. From S₂: move ${pc(P[0][1])}, stay ${pc(P[1][1])}.`);
+    out.push(`Start: ${pc(M.x0[0])} in S₁ and ${pc(M.x0[1])} in S₂. After one step: ${pc(M.xs[1][0])} in S₁ and ${pc(M.xs[1][1])} in S₂.`);
+    out.push(`After many steps the shares stop changing: <b>${pc(M.ss[0])}</b> in S₁ (the "steady state").`);
+    out.push(`Try it: change the numbers in matrix A and watch the blue bars move toward the green dashed line.`); return out; }
+  if(r.mode==='tr'||r.mode==='pq'){
+    out.push(`Matrix A is a table of 4 numbers: top row ${f(A[0][0])}, ${f(A[0][1])}; bottom row ${f(A[1][0])}, ${f(A[1][1])}.`);
+    out.push(`The <b>transpose</b> flips the table over its diagonal (top-left to bottom-right): rows become columns.`);
+    if(r.mode==='tr'){ out.push(`So ${f(A[0][1])} (top right) and ${f(A[1][0])} (bottom left) swap places; the diagonal numbers stay.`);
+      out.push(r.sym?`Here both are ${f(A[0][1])}, so the table looks the same flipped: A is <b>symmetric</b>.`:`${f(A[0][1])} ≠ ${f(A[1][0])}, so the flipped table is different: A is <b>not symmetric</b>.`); }
+    else { out.push(`Any table = a <b>symmetric part</b> (same when flipped) + a <b>skew part</b> (turns negative when flipped). Average A and its flip: symmetric part ${mat(r.P)}.`);
+      out.push(`Half the difference: skew part ${mat(r.Q)}. Its diagonal is always 0.`); }
+    out.push(`Try it: make the top-right and bottom-left numbers equal and see what changes.`); return out; }
+  const st={shop:`Stall 1 sells ${q(A[0][0],'pen','pens')} and ${q(A[0][1],'notebook','notebooks')}; stall 2 sells ${f(A[1][0])} and ${f(A[1][1])}. Table B holds the price of each (${f(B[0][0])} and ${f(B[1][0])}) and the profit on each (${f(B[0][1])} and ${f(B[1][1])}).`,
+    league:`Team 1 has ${q(A[0][0],'win','wins')} and ${q(A[0][1],'draw','draws')}; team 2 has ${q(A[1][0],'win','wins')} and ${q(A[1][1],'draw','draws')}. Table B holds the points: ${f(B[0][0])} per win and ${f(B[1][0])} per draw (rule 1).`,
+    routes:`Village 1 has ${q(A[0][0],'road','roads')} to junction 1 and ${f(A[0][1])} to junction 2. Table B counts roads from each junction on to the cities.`,
+    image:`A tiny picture of 4 dots (pixels). Each number is a dot's brightness, from 0 (black) to 255 (white).`};
+  out.push((st[id]||st.shop)+` A <b>matrix</b> is just a table of numbers like this.`);
+  if(r.op==='+'){ out.push(`To <b>add</b> two tables, add the numbers in the same place.`);
+    out.push(`Top-left: ${f(A[0][0])} + ${f(B[0][0])} = <b>${f(C[0][0])}</b>. The same for all 4 places.${id==='image'&&Math.max(...C.flat())>255?' A screen shows anything above 255 as pure white.':''}`); }
+  else { out.push(`To <b>multiply</b>, go along a row of A and down a column of B: multiply the pairs and add.`);
+    out.push(`Top-left: ${f(A[0][0])} × ${f(B[0][0])} + ${f(A[0][1])} × ${f(B[1][0])} = <b>${f(C[0][0])}</b>. ${{shop:'That is the sale value of stall 1.',league:'That is team 1\'s points with rule 1.',routes:'That is the number of ways from village 1 to city 1.',image:''}[id]||''}`);
+    out.push(`Bottom-left: ${f(A[1][0])} × ${f(B[0][0])} + ${f(A[1][1])} × ${f(B[1][0])} = <b>${f(C[1][0])}</b>${{shop:' for stall 2.',league:' for team 2.',routes:' from village 2 to city 1.',image:'.'}[id]||'.'}`); }
+  out.push(`Try it: change the top-left number of A and watch the green line under the tables update.`);
+  return out; },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const C=r.C, k={a11:fmt(p.a11),a12:fmt(p.a12),b11:fmt(p.b11),b21:fmt(p.b21),c11:fmt(C[0][0]),c12:fmt(C[0][1]),c21:fmt(C[1][0]),c22:fmt(C[1][1])};
   const add=r.op==='+', t2=add?(ex.id==='image'?'t2.image':'t2.add'):(ex.id==='image'?'t2.mul':'t2.'+ex.id);

@@ -30,6 +30,14 @@ calc(p){ const P=clamp(Math.round(+p.p||1),1,6), Q=clamp(Math.round(+p.q||1),1,6
   return {P,Q,k,n:P*Q,all,R,nr:R.length,dom,rng,A,B,nrel:Math.pow(2,P*Q)}; },
 vals(p,r,ex){ return [['A ('+exT(this,ex,'a')+')',set(r.A)],['B ('+exT(this,ex,'b')+')',set(r.B)],['n(A × B)',`${r.P} × ${r.Q} = ${r.n}`],
   ['R: '+RELS[r.k],pairs(r.R,6)],['n(R)',fmt(r.nr)],[tx('c.dom'),set(r.dom)],[tx('c.rng'),set(r.rng)],[tx('c.cod'),set(r.B)],[tx('v.nrel'),'2'+sup(r.n)+' = '+fmt(r.nrel)]]; },
+simple(p,r,ex){ const P=r.P, Q=r.Q, rg=v=>v===1?'only 1':'1 to '+v, pl=(v,a,b)=>v+' '+(v===1?a:b), out=[], rd={1:'the first is smaller than the second',2:'both numbers are the same',3:'the two numbers add up to 7',4:'the first number divides the second exactly'}[r.k];
+  out.push({outfit:`You have ${pl(P,'shirt','shirts')} and ${pl(Q,'pair of trousers','pairs of trousers')}. An outfit is one shirt with one pair of trousers.`,dice:`We roll two dice: the first can show ${rg(P)}, the second ${rg(Q)} (pretend the dice are smaller if fewer).`,
+    seats:`A small cinema has ${pl(P,'row','rows')} with ${pl(Q,'seat','seats')} in each row. A seat is named (row, seat number).`,sweets:`We share sweets: ${pl(P,'child','children')} (groups of ${rg(P)}) and bags of ${rg(Q)} sweets.`}[ex.id]);
+  out.push(`An <b>ordered pair</b> (first, second) is like a seat ticket: (2, 3) and (3, 2) are different. Making every possible pair is called the <b>Cartesian product</b>.`);
+  out.push(`Count the pairs: every first choice (${P}) goes with every second choice (${Q}): ${P} × ${Q} = <b>${r.n} pairs</b>.`);
+  if(r.k) out.push(r.nr?`A <b>relation</b> keeps only some pairs by a rule. Rule: ${rd}. That keeps <b>${pl(r.nr,'pair','pairs')}</b>: ${pairs(r.R,6)}.`:`A <b>relation</b> keeps only some pairs by a rule. Rule: ${rd}. No pair passes, so the relation is empty.`);
+  out.push(`Try it: change n(A) by one and watch a whole column of ${pl(Q,'dot','dots')} appear or vanish on the grid.`);
+  return out; },
 talk(p,r,ex){ const o={A:set(r.A),B:set(r.B),p:r.P,q:r.Q,n:r.n,R:pairs(r.R,8),rule:RELS[r.k],nr:r.nr,dom:set(r.dom),rng:set(r.rng),pw:'2'+sup(r.n),nrel:fmt(r.nrel)};
   return [tx('t1',o),tx('t2',o),tx(r.k?(r.nr?'t3':'t3e'):'t3all',o),tx('t4.'+ex.id,o),tx('t5',o)]; },
 draw(c,W,H,p,r,t,ex){

@@ -72,14 +72,14 @@ ovals(r){ const L=a0=>a0.length?a0.map(v=>fmt(v)).join(', '):'—';
   return [['f(x)',r.fs],['g(x)',r.gs],['f '+OPS[r.op]+' g',r.res],[tx('v.excl'),r.excl.length?'x ≠ '+L(r.excl):'—'],[tx('v.va'),L(r.V)],[tx('v.hole'),L(r.H)]]; },
 vals(p,r,ex){ if(r.mode>=3) return this.ovals(r); const l=this.lists(r); return [['f(x)',this.fstr(p,r)],[tx('v.zero'),l.Z],[tx('v.va'),l.V],[tx('v.hole'),l.O],[tx('v.end'),this.endStr(r)],['f('+r.X+')',fmt(r.F,4)],['f(x) ≥ 0',r.sol]]; },
 simple(p,r,ex){ const out=[], L=a=>a.length?a.map(v=>fmt(v)).join(', '):'none';
-  out.push(({cost:'The average cost of one T-shirt falls as you print more of them.',lens:'A lens makes an image; how far away the image forms depends on where the object is.',mix:'Pouring juice into a jug of watery juice changes how strong the drink is.',taps:'Two taps filling a tank together take less time than either one alone.',ramp:'Some graphs end up following a sloping line, like a ramp.'}[ex.id]||'')+' It is one formula divided by another.');
+  out.push(({cost:'The average cost of one T-shirt falls as you print more of them.',lens:'A lens makes an image; how far away the image forms depends on where the object is.',mix:'Pouring juice into a jug of watery juice changes how strong the drink is.',taps:'Two taps filling a tank together take less time than either one alone.',ramp:'Some graphs end up following a sloping line, like a ramp.'}[ex.id]||'')+'');
   out.push('A <b>rational function</b> is a fraction of formulas. Where the top is 0, so is the value (a <b>zero</b>). Where the bottom is 0, you cannot divide: the graph shoots off beside a dashed line (an <b>asymptote</b>).');
   if(r.mode>=3){ const ow={0:'add',1:'subtract',2:'multiply',3:'divide'}[r.op];
     out.push(`f(x) = ${r.fs} and g(x) = ${r.gs}. ${ow[0].toUpperCase()+ow.slice(1)} like ordinary fractions: f ${OPS[r.op]} g = <b>${r.res}</b>. The answer is still one formula over another.`);
     out.push(`x can never be ${r.excl.length>1?r.excl.slice(0,-1).map(v=>fmt(v)).join(', ')+' or '+fmt(r.excl[r.excl.length-1]):fmt(r.excl[0])}, because a bottom would be 0.${r.H.length?` At x = ${L(r.H)} a factor cancels, leaving a <b>hole</b> (one missing point) instead of an asymptote.`:''} Asymptotes: x = ${L(r.V)}.`);
     out.push('Try it: pick another operation. Every answer is again a fraction of formulas.'); return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); }
   const l=this.lists(r);
-  out.push(`f(x) = ${this.fstr(p,r)}. Zeros (top is 0): x = ${l.Z}. Asymptotes (bottom is 0): x = ${l.V}.${r.H.length?` The factor ${fac(p.h)} is on top and bottom, so it cancels, leaving a <b>hole</b> (a missing point) at ${l.O}.`:''}`);
+  out.push(`f(x) = ${this.fstr(p,r)}: one formula divided by another. Zeros (top is 0): x = ${l.Z}. Asymptotes (bottom is 0): x = ${l.V}.${r.H.length?` The factor ${fac(p.h)} is on top and bottom, so it cancels, leaving a <b>hole</b> (a missing point) at ${l.O}.`:''}`);
   out.push((r.end===0?'Far to the left and right the graph flattens toward <b>y = 0</b>: the bottom grows faster than the top.'
     :r.end===1?`Far to the left and right the graph flattens toward <b>y = ${fmt(r.a)}</b>: top and bottom grow equally fast.`
     :`Far to the left and right the graph follows the sloping line <b>${this.endStr(r)}</b>: the top grows faster.`)+` Check: f(${r.X}) ≈ ${fmt(r.F,3)}.`);

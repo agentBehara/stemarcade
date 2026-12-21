@@ -48,6 +48,21 @@ vals(p,r,ex){ const id=ex.id, u=UNIT[id];
   if(id==='freethrow') return [['H₀ · Hₐ','p = '+fmt(r.p0*100,1)+' % · p '+HA[r.tail]+' '+fmt(r.p0*100,1)+' %'],['z',fmt(r.z,3)],[tx('v.p'),pv(r.pz)],[tx('v.dec'),tx(r.pz<r.al?'c.rej':'c.keep')]];
   if(id==='seeds') return [['H₀ · μ',fmt(r.h,1)+' · '+fmt(r.o,1)+' '+u],['α',fmt(r.al,2)],[tx('v.pw'),fmt(r.pw*100,1)+' %'],['β',fmt((1-r.pw)*100,1)+' %']];
   return [['H₀ · Hₐ','μ'+(id==='tutor'?'_d':'')+' = '+fmt(r.h,1)+' · μ '+HA[r.tail]+' '+fmt(r.h,1)],['t (df = '+fmt(r.df)+')',fmt(r.t,3)],[tx('v.p'),pv(r.pt)],[tx('v.dec'),tx(r.pt<r.al?'c.rej':'c.keep')]]; },
+simple(p,r,ex){ const id=ex.id, out=[], PV=v=>v<0.0001?'less than 0.0001':fmt(v,4), f=v=>fmt(v,2).replace(/^-/,'−'), n=fmt(r.n), a=fmt(r.al,2), dir=['different from','more than','less than'][r.tail];
+  if(id==='seeds'){ const pw=fmt(r.pw*100,1), b=fmt((1-r.pw)*100,1);
+    out.push(`Old seeds grow ${fmt(r.h,1)} cm on average. A new fertiliser really makes them grow ${fmt(r.o,1)} cm. We test ${n} plants to see if we notice.`);
+    out.push(`A test can be wrong in two ways: shouting "it works!" when it doesn't (<b>Type I</b>, chance ${fmt(r.al*100)} %), or missing a real change (<b>Type II</b>).`);
+    out.push(`<b>Power</b> is the chance the test catches the real change. Here power = <b>${pw} %</b>, so it misses it ${b} % of the time.`);
+    out.push(r.pw>=0.8?`That is good power (80 % or more).`:`That is low power. A bigger sample or a bigger real change would help.`);
+    out.push(`Try it: drag the sample size n up and watch the power number in the box grow as the two curves pull apart.`); return out; }
+  const pp=id==='freethrow'?r.pz:r.pt, st=id==='freethrow'?r.z:r.t, rej=pp<r.al, h=id==='freethrow'?fmt(r.p0*100,1)+' %':fmt(r.h,1)+(id==='juice'?' mL':''), o=id==='freethrow'?fmt(r.ph*100,1)+' %':fmt(r.o,1)+(id==='juice'?' mL':'');
+  out.push({freethrow:`A player says she scores ${h} of free throws. In ${n} shots she scores ${o}.`,juice:`Juice bottles say ${h}. We measure ${n} bottles: the average is ${o}.`,tutor:`${n} students get tutoring. Their scores go up by ${o} points on average.`}[id]
+    +` Is the claim "${id==='tutor'?(r.h===0?'tutoring does nothing (gain 0)':'the mean gain is '+h):h}" still believable, or is the true value ${dir} it?`);
+  out.push(`We <b>pretend the claim is true</b> and ask: how surprising is our result? A very surprising result means the claim is probably wrong.`);
+  out.push(`Our result is ${fmt(Math.abs(st),2)} "standard errors" (usual wobbles) ${Math.abs(st)<0.005?'from':st>0?'above':'below'} the claim. The chance of a result at least this surprising is the <b>p-value</b>: ${PV(pp)}.`);
+  out.push(rej?`${PV(pp)} is smaller than our cut-off ${a}, so we <b>reject the claim</b>: the evidence is strong.`:`${PV(pp)} is not smaller than our cut-off ${a}, so we <b>keep the claim</b>: the result could easily be luck. (That does not prove it true.)`);
+  out.push(`Try it: make the sample size n bigger and watch the red ${id==='freethrow'?'z':'t'} marker move further into the tail.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, u=UNIT[id];
   if(id==='seeds'){ const v={a:fmt(r.al*100),pw:fmt(r.pw*100,1),b:fmt((1-r.pw)*100,1),n:fmt(r.n),h:fmt(r.h,1),o:fmt(r.o,1)};
     return [tx('t1.seeds',v),tx('t2.seeds'),tx('t3.seeds',v),tx('t4'),tx('t6')]; }

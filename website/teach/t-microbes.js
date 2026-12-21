@@ -29,6 +29,22 @@ examples:[
 calc(p){ fix(p); const m=MK[MODE.indexOf(p.m)], o=OUT[m](p.q,p.e);
   return {m,o,lac:p.q*48,co2:p.q*0.49*p.e/100,bg:p.q*0.04,N:p.q*p.e/100,gone:p.q-o}; },
 vals(p,r){ return [[tx('p.m'),p.m+' '+tx('m.'+r.m)],[tx('vi.'+r.m),tx('vq.'+r.m,{q:fmt(p.q)})],[tx('ve.'+r.m),fmt(p.e)+' %'],[tx('vo.'+r.m),tx('vr.'+r.m,{o:fmt(r.o)})],[tx('v.mic'),tx('mic.'+r.m)]]; },
+simple(p,r,ex){ const m=r.m, q=fmt(p.q), e=fmt(p.e), F=v=>v>0&&v<0.001?'less than 0.001':fmt(v), out=[];
+  const cnt=(v,w,ws)=>{ const n=Math.round(v), ok=Math.abs(v-n)<1e-9; return `${ok?'':'about '}${fmt(n)} ${n===1?w:(ws||w+'s')}`; };
+  out.push({curd:`We make curd at home from ${q} L of milk (L: litres).`,ind:`A factory feeds ${q} kg of sugar to yeast in a huge tank.`,anti:`Bacteria grow on a dish as small spots called colonies: ${cnt(p.q,'colony','colonies')}. A mould called Penicillium grows there too.`,
+    sew:`Dirty sewage water comes into a cleaning plant. Its "dirt score" (BOD: how much oxygen germs need to eat the waste) is ${q} mg/L.`,gas:`A village biogas tank gets ${q} kg of cow dung every day.`,
+    bio:`A cotton field has ${cnt(p.q,'caterpillar')} eating the leaves. The farmer sprays Bt, a helpful germ.`,fert:`A rice crop needs ${q} kg of nitrogen (a plant food) on each hectare (a field 100 m by 100 m).`}[m]);
+  out.push(`Microbes (tiny living things like bacteria and fungi) are not only germs. Here they do useful work: the answer = what goes in × the <b>% they handle</b>.`);
+  out.push({curd:`${q} L of milk has ${fmt(r.lac)} g of milk sugar. Bacteria turn ${e} % of it into <b>${F(r.o)} g</b> of lactic acid, which makes the milk thick and sour.`,
+    ind:`Yeast turns sugar into alcohol (ethanol) and gas. At ${e} % it makes about <b>${F(r.o)} kg</b> of ethanol (half the sugar's mass at most).`,
+    anti:`The mould makes a germ-killer, penicillin. ${e} % of the colonies are killed (${cnt(r.gone,'colony','colonies')}), leaving <b>${cnt(r.o,'colony','colonies')}</b>.`,
+    sew:`Air-loving germs eat the waste and remove ${e} % of it. The water that leaves has a dirt score of <b>${F(r.o)} mg/L</b>.`,
+    gas:`Germs that live without air turn the dung into ${F(r.bg)} m³ of biogas. ${e} % of it is methane: <b>${F(r.o)} m³</b> a day for cooking.`,
+    bio:`Bt makes a poison only for caterpillars; it kills ${e} % of them, leaving <b>${cnt(r.o,'caterpillar')}</b>. No chemical spray needed.`,
+    fert:`Tiny water plants with helpful bacteria supply ${e} % of it = ${F(r.N)} kg, which saves about <b>${F(r.o)} kg</b> of urea fertiliser.`}[m]);
+  out.push(p.e>=100?`At 100 % the microbes handle all of the input.`:`A bigger % means the microbes work better; a bigger input gives a bigger result.`);
+  out.push(`Try it: move the "effect e" slider and watch the number in the right-hand box change.`);
+  return out; },
 talk(p,r,ex){ const a={q:fmt(p.q),e:fmt(p.e),o:fmt(r.o),l:fmt(r.lac),c:fmt(r.co2),g:fmt(r.bg),n:fmt(r.N),k:fmt(r.gone)};
   return [tx('t1.'+r.m,a),tx('t2.'+r.m),tx('t3.'+ex.id),tx('t4'),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H0,p,r,t,ex){ fix(p);

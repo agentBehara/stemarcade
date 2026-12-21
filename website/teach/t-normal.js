@@ -23,6 +23,13 @@ examples:[
 calc(p){ const z=(p.x-p.mu)/p.sd, b=Phi(z); return {z,b,a:1-b}; },
 vals(p,r,ex){ const u=exT(this,ex,'u'), w=v=>fmt(v,2)+(u?' '+u:'');
   return [[exT(this,ex,'what')+': '+tx('p.mu'),w(p.mu)],[tx('p.sd'),w(p.sd)],[tx('p.x'),w(p.x)],['z = (x − μ) ÷ σ',fmt(r.z,2)],[tx('v.below'),pc(r.b)],[tx('v.above'),pc(r.a)],['μ ± σ (68 %)',w(p.mu-p.sd)+' – '+w(p.mu+p.sd)],['μ ± 2σ (95 %)',w(p.mu-2*p.sd)+' – '+w(p.mu+2*p.sd)]]; },
+simple(p,r,ex){ const u=exT(this,ex,'u'), w=v=>fmt(v,2)+(u?' '+u:''), P=v=>v<0.00001?'less than 0.001 %':v>0.99999?'more than 99.999 %':'about '+pc(v), m=v=>fmt(v,2).replace(/^-/,'−'), id=ex.id, out=[];
+  out.push({heights:`We measure the heights of many students.`,marks:`A whole class takes an exam.`,bottles:`A factory machine fills many bottles.`,balls:`A factory makes many cricket balls.`}[id]+` The <b>mean</b> (average) is ${w(p.mu)}, and the <b>standard deviation</b> (how far values usually are from the average) is ${w(p.sd)}. We ask about the value ${w(p.x)}.`);
+  out.push(`Most values sit close to the average and fewer lie far away, so the picture looks like a <b>bell</b>. ${p.mu-p.sd>=0?`About 68 % of values lie between ${w(p.mu-p.sd)} and ${w(p.mu+p.sd)}.`:'About 68 % of values lie within one standard deviation of the average.'}`);
+  out.push(Math.abs(r.z)<0.005?`${w(p.x)} is exactly the average, so it is 0 standard deviations away.`:`Distance from the average: ${fmt(p.x,2)} − ${fmt(p.mu,2)} = ${m(p.x-p.mu)}. Divide by the spread: ${m(p.x-p.mu)} ÷ ${fmt(p.sd,2)} = <b>${m(r.z)}</b>. This "z-score" says ${w(p.x)} is ${fmt(Math.abs(r.z),2)} standard deviations ${r.z>0?'above':'below'} the average.`);
+  out.push(Math.abs(r.z)<0.005?`So exactly <b>half</b> (50 %) of values are below it and half are above it.`:`So <b>${P(r.b)}</b> of values are below ${w(p.x)} and ${P(r.a)} are above it.${Math.abs(r.z)>3?' That is very rare: it is more than 3 spreads away.':''}`);
+  out.push(`Try it: make the standard deviation smaller and watch the pink area under the bell change as the z-score grows.`);
+  return out; },
 talk(p,r,ex){ const u=exT(this,ex,'u'), w=v=>fmt(v,2)+(u?' '+u:''), o={mu:w(p.mu),sd:w(p.sd),x:w(p.x),z:fmt(r.z,2),b:pc(r.b),a:pc(r.a),lo:w(p.mu-p.sd),hi:w(p.mu+p.sd),lo2:w(p.mu-2*p.sd),hi2:w(p.mu+2*p.sd)};
   return [tx('t1',o),tx(r.z>=0?'t2a':'t2b',o),tx('t3',o),tx('t4.'+ex.id,o)]; },
 draw(c,W,H,p,r,t,ex){

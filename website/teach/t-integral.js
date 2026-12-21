@@ -70,6 +70,35 @@ vals0(p,r,ex,tu0){ const tu=eT(ex,'tu'), ru=eT(ex,'ru'), fp='f(t) = '+poly([[p.a
   if(r.m===3) return [['x²/a² + y²/b² = 1','a = '+fmt(r.ea)+' m, b = '+fmt(r.eb)+' m'],['y','(b/a)√(a² − x²)'],[tx('v.quarter'),fmt(r.E/4)+' m²'],[tx('v.area'),'πab = '+fmt(r.E)+' m²']];
   return [[tx('v.f'),fp],[tx('v.F'),'F(t) = '+poly([[p.a/3,3],[p.b/2,2],[p.c,1]])],lim,
     ['F(b) − F(a)',`${fmt(r.Fhi)} − ${r.Flo<0?'('+fmt(r.Flo)+')':fmt(r.Flo)}`],[tx('v.area'),fmt(r.A)+' '+tu],[tx('v.avg'),fmt(r.avg)+' '+ru]]; },
+simple(p,r,ex){ const tu=eT(ex,'tu'), ru=eT(ex,'ru'), xu=eT(ex,'xu'), q=eT(ex,'q'), m=v=>fmt(v).replace(/^-/,'−'), lo=fmt(r.lo), hi=fmt(r.hi), out=[], fp=poly([[p.a,2],[p.b,1],[p.c,0]]);
+  if(r.m===3){ out.push(`A field shaped like an oval (ellipse) is ${fmt(2*r.ea)} m long and ${fmt(2*r.eb)} m wide: half-widths a = ${fmt(r.ea)} m and b = ${fmt(r.eb)} m.`);
+    out.push(`Integration adds up thin strips across the shape. For any oval the strips add up to the simple rule <b>π × a × b</b> (π ≈ 3.14).`);
+    out.push(`Area = 3.14 × ${fmt(r.ea)} × ${fmt(r.eb)} ≈ <b>${fmt(r.E)} m²</b>.${Math.abs(r.ea-r.eb)<1e-9?' With a = b it is a circle: π × r × r.':''}`);
+    out.push(`Try it: make a and b equal and watch the oval become a circle.`); return out; }
+  if(r.m===7){ out.push(`An object moves with speed rule v(t) = ${fp} m/s, from t = ${lo} s to t = ${hi} s. A negative speed means it moves backwards.`);
+    out.push(`Adding up speed × time gives how far it went. Forward counts +, backward counts −.`);
+    out.push(`Net change in position (<b>displacement</b>) = ${m(r.A)} m. Total ground covered (<b>distance</b>, all counted +) = ${fmt(r.D)} m.`);
+    out.push(r.vz.length?`It turns around at t = ${r.vz.map(v=>fmt(v,2)).join(' and ')} s, so the two numbers differ.`:`It never turns around here, so both numbers are the same size.`);
+    out.push(`Try it: move the "c" slider down until the graph dips below the axis, and compare the two numbers.`); return out; }
+  out.push({speed:`A bike's speed changes with time: speed = ${fp} m/s (metres each second).`,tap:`Water flows from a tap at a changing rate: ${fp} L/min (litres each minute).`,solar:`A solar panel's power changes through the day: ${fp} kW (kilowatts) at hour t.`,rain:`Rain falls at a changing rate: ${fp} mm/h (millimetres each hour).`}[ex.id]
+    +` We look from t = ${lo} to t = ${hi} ${xu}.`);
+  out.push(`Rate × time = amount. When the rate keeps changing, cut the time into thin strips and add rate × width for each. That total is the <b>area under the graph</b>.`);
+  if(r.m===4){ out.push(`With ${r.rn} strips, each ${fmt(r.rw,3)} ${xu} wide: using the left edges gives ${m(r.RL)}, the right edges ${m(r.RR)}, the middles ${m(r.RM)} ${tu}.`);
+    out.push(`The exact area is <b>${m(r.A)} ${tu}</b>. More, thinner strips get closer to it.`);
+    out.push(`Try it: move the "n strips" slider up and watch the bars hug the curve.`); return out; }
+  if(r.m===5){ out.push(`The amount collected from t = ${lo} up to t = ${fmt(r.xm)} ${xu} is ${m(r.Fx(r.xm)-r.Flo)} ${tu}; up to t = ${hi} it is ${m(r.A)} ${tu}.`);
+    out.push(`At t = ${fmt(r.xm)} the amount is growing at ${m(r.f(r.xm))} ${ru}: exactly the height of the rate graph there.`);
+    out.push(`Try it: change "to t =" and watch the collected amount grow.`); return out; }
+  if(r.m===2){ out.push(`Here we want the area <b>between</b> two graphs, f and g: add up (top − bottom) for each thin strip.`);
+    out.push(`Area between them from t = ${lo} to ${hi}: <b>${fmt(r.Ab)} ${tu}</b>.${(()=>{ const x=r.roots.filter(v=>v>=r.lo&&v<=r.hi); return x.length?` They cross at t = ${x.map(v=>m(v)).join(' and ')}.`:''; })()}`);
+    out.push(`Try it: change g's constant and watch the shaded gap grow or shrink.`); return out; }
+  if(r.hi-r.lo<1e-9){ out.push(`From ${lo} to ${hi} no time passes, so the total is <b>0 ${tu}</b>.`); out.push(`Try it: move the "to t =" slider away from "from t =" and watch a shaded area appear.`); return out; }
+  out.push(`With 8 strips the sum is ${m(r.S)} ${tu}. The exact total is <b>${m(r.A)} ${tu}</b>.${r.A<0?' It is negative because the graph is mostly below the axis (area below counts as minus).':''}`);
+  out.push(r.m===1?`Split at the middle, t = ${fmt(r.mid)}: ${m(r.A1)} + ${m(r.A2)} = ${m(r.A)}. Going backwards (from ${hi} to ${lo}) flips the sign: ${m(-r.A)}.`
+    :r.m===6?`Average rate = total ÷ time = ${m(r.A)} ÷ ${fmt(r.hi-r.lo)} = <b>${m(r.avg)} ${ru}</b>: a steady rate that gives the same total.`
+    :`That is like a steady ${m(r.avg)} ${ru} for the whole ${fmt(r.hi-r.lo)} ${xu}.`);
+  out.push(`Try it: move the "to t =" slider and watch the shaded area and the total change.`);
+  return out; },
 talk(p,r,ex){ const tu=eT(ex,'tu'), ru=eT(ex,'ru'), xu=eT(ex,'xu'), o={n:r.rn,w:fmt(r.rw,3),L:fmt(r.RL,4),R:fmt(r.RR,4),M:fmt(r.RM,4),T:fmt(r.RT,4),A:fmt(r.A,4),tu,ru,xu,x:fmt(r.xm),Ax:fmt(r.Fx(r.xm)-r.Flo,4),fx:fmt(r.f(r.xm),4),avg:fmt(r.avg,4),D:fmt(r.D,4)};
   o.lo=fmt(r.lo); o.hi=fmt(r.hi); o.w=fmt(r.hi-r.lo); o.c=r.cav.map(v=>fmt(v,3)).join(', ')||'—'; o.z=r.vz.map(v=>fmt(v,3)).join(', '); o.f=poly([[p.a,2],[p.b,1],[p.c,0]]);
   const base=r.m===4?[tx('tr1',o),tx('tr2'),tx('tr3')]:r.m===5?[tx('ta1',o),tx('ta2',o),tx('ta3')]
