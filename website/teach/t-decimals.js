@@ -60,6 +60,33 @@ vals(p,r,ex){ if(!r.std){ const rows=[[tx(ex.id+'.a'),r.a],[tx(ex.id+'.b'),r.b]]
     return rows; }
   return [[tx(ex.id+'.a'),wu(r.a,ex)],[tx(ex.id+'.b'),wu(r.b,ex)],[tx(r.plus?'v.sum':'v.diff'),wu(r.r,ex)],[tx('v.pv'),r.pva],
   [tx('v.r1'),r.a1],[tx('v.r0'),r.a0],[tx('v.cmp'),`${r.a} ${r.cmp} ${r.b}`]]; },
+simple(p,r,ex){ const out=[], id=ex.id, op=p.op, la=tx(id+'.a'), lb=tx(id+'.b');
+  const own={cloth:'×',share:'÷',pack:'÷',jug:'a/b'}[id]||(id==='race'||id==='height'?'−':'+'), me=own===op;
+  if(r.std){ const plus=r.plus;
+    out.push(me?{receipt:`A receipt: rice ${r.a} and vegetables ${r.b}. What is the total?`,race:`Runner 1 finishes in ${r.a} s (seconds), runner 2 in ${r.b} s. How big is the gap?`,rain:`It rained ${r.a} mm (millimetres) on Monday and ${r.b} mm on Tuesday. How much in all?`,height:`Student 1 is ${r.a} m tall, student 2 is ${r.b} m. How much taller is one?`}[id]||`${plus?'Add':'Subtract'} ${r.a} and ${r.b}.`:`${plus?'Add':'Find the difference between'} ${r.a} and ${r.b}.`);
+    out.push('The <b>decimal point</b> splits whole ones from parts: the 1st digit after it counts <b>tenths</b> (1/10), the 2nd counts <b>hundredths</b> (1/100). Line up the points so tenths sit under tenths.');
+    out.push(plus?`Add column by column from the right; 10 hundredths carry over as 1 tenth: ${r.x} + ${r.y} = <b>${wu(r.r,ex)}</b>.`:`Take the smaller from the bigger; borrow 1 tenth as 10 hundredths if needed: ${r.x} − ${r.y} = <b>${wu(r.r,ex)}</b>.${r.A<r.B?' (We swapped them so the bigger comes first.)':''}`);
+    out.push(id==='race'&&me?(r.cmp==='='?'A dead heat: same time.':`The smaller time wins: ${r.A<r.B?'runner 1':'runner 2'}.`):id==='height'&&me?`1 m = 100 cm, so that is ${fmt(R100(r.R),0)} cm.`:`Rounded: ${r.r} is about ${r.r1} (1 decimal place) or ${r.r0} (nearest whole).`);
+    out.push('Try it: move a slider by 0.01 and watch only the hundredths column change.'); return out; }
+  if(op==='×'){
+    out.push(me?`Cloth costs ${r.b} per metre. You buy ${r.a} m. What is the cost?`:`Multiply ${r.a} × ${r.b}.`);
+    out.push('To multiply decimals: ignore the points, multiply as whole numbers, then put back as many <b>decimal places</b> (digits after the point) as both numbers have together.');
+    out.push(`${fmt(r.ia)} × ${fmt(r.ib)} = ${fmt(r.pr)}. Decimal places: ${r.da} + ${r.db} = ${r.pl}, so the answer is <b>${r.res}</b>.`);
+    out.push(`Rough check: round each number first, ${r.ea} × ${r.eb} = ${r.est}. The exact answer should be in the same range.${me?` So the cloth costs <b>${r.res}</b>.`:''}`);
+    out.push('Try it: make the length 1. The cost equals the price of one metre.'); return out; }
+  if(op==='÷'){
+    if(!r.ok){ out.push(`${r.a} ÷ 0: share among nobody?`); out.push('You <b>cannot divide by zero</b>: no number times 0 gives '+r.a+'.'); out.push('Try it: make the second number bigger than 0.'); return out; }
+    out.push(me&&id==='pack'?`${fmt(p.a)} eggs go into trays of ${fmt(p.b)}. How many trays?`:me?`${r.a} is shared equally by ${fmt(p.b)} ${p.b===1?'person':'people'}.`:`Divide ${r.a} ÷ ${r.b}.`);
+    out.push(r.k?`Dividing by a decimal is awkward, so multiply <b>both</b> numbers by ${r.k===1?10:100} to make the divisor whole: ${r.a} ÷ ${r.b} becomes ${r.Nn} ÷ ${r.Dd}. The answer does not change.`:'<b>Long division</b> repeats: divide, multiply, subtract, bring down the next digit. Past the point, keep going with zeros.');
+    const ex2=Math.abs(Math.round(r.v*1000)/1000-r.v)<1e-9?'=':'≈';
+    out.push(`${r.Nn} ÷ ${r.Dd} ${ex2} <b>${r.res}</b>.${id==='share'&&me?` Each person gets <b>${r.res}</b>.`:''}${id==='pack'&&me?(Number.isInteger(r.v)?` Exactly ${r.res} full trays.`:` So ${Math.floor(r.v)} full trays and one part-filled tray.`):''}`);
+    if(r.est!=='0'&&r.est!=='—') out.push(`Check with an estimate: ${r.ea} ÷ ${r.eb} ≈ ${r.est}.`);
+    out.push('Try it: divide by 10 or 100. The point just moves 1 or 2 places left.'); return out; }
+  out.push(me?`A jug holds ${r.n}/${r.d} of a litre. What is that as a decimal?`:`Write the fraction ${r.n}/${r.d} as a decimal (the board uses the nearest whole numbers).`);
+  out.push(`A fraction is a division: ${r.n}/${r.d} means ${r.n} ÷ ${r.d}. Do long division and keep adding zeros after the point.`);
+  out.push(r.L.term?`${r.n} ÷ ${r.d} = <b>${r.res}</b>. The remainder reaches 0, so the decimal <b>stops</b> (terminating).`:!r.res.includes('\u0305')?`${r.n} ÷ ${r.d} ≈ <b>${r.res}</b>, and the digits keep going. The repeating block is longer than the 12 digits shown.`:`${r.n} ÷ ${r.d} = <b>${r.res}</b>. A remainder comes back, so the digits <b>repeat for ever</b>; a bar over a digit marks the repeating part.`);
+  out.push('Decimals stop only when the bottom number is made of 2s and 5s (like 4, 8, 10, 20).');
+  out.push('Try it: set the bottom to 3, then to 8. One repeats, one stops.'); return out; },
 talk(p,r,ex){ const o={a:r.a,b:r.b,x:r.x,y:r.y,r:r.r,pv:r.pva,t:r.dx[4],c:r.cmp,r1:r.r1,r0:r.r0,cm:fmt(R100(r.R),0)};
   if(!r.std){ Object.assign(o,{res:r.res,est:r.est||'',pl:r.pl,ia:r.ia,ib:r.ib,pr:r.pr,k:r.k,N:r.Nn,D:r.Dd,n:r.n,d:r.d});
     const t4=tx('t4.'+({'×':'cloth','÷':'share','a/b':'jug'}[r.op]===ex.id?ex.id:'gen'),o);

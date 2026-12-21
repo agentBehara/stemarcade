@@ -36,6 +36,49 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='pixel') return [[tx('p.b'),fmt(r.b)],[tx('v.colours'),fmt(r.V)],[tx('v.img'),fmt(r.img,2)+' MB']];
   if(id==='sound') return [[tx('p.b'),fmt(r.b)],[tx('v.levels'),fmt(r.V)],[tx('v.snd'),fmt(r.snd,2)+' MB']];
   return [[tx('v.run'),fmt(r.n)],[tx('p.b'),fmt(r.b)],[tx('v.raw'),fmt(r.raw)],[tx('v.rle'),fmt(r.rle)],[tx('v.ratio'),fmt(r.ratio,1)+' : 1']]; },
+simple(p,r,ex){ const out=[], f=(v,d)=>(v<0?'−':'')+fmt(Math.abs(v),d), id=ex.id, n=r.n, b=r.b;
+  const parts=v=>{ const o=[]; for(let k=7;k>=0;k--) if(Math.floor(v/Math.pow(2,k))%2) o.push(Math.pow(2,k)); return o; };
+  const bitW='A <b>bit</b> is a 0 or a 1, like a bulb off or on. In binary each place is worth twice the place to its right: 1, 2, 4, 8, 16, 32, 64, 128.';
+  if(id==='signed'){ const s=bin(n,8), v=sgn8(n);
+    out.push(`A byte (8 bits) holds the pattern ${groups(s)}. Can it mean a negative number?`);
+    out.push('In <b>two\'s complement</b> the leftmost bit counts as <b>−128</b> instead of +128. The other bits count as usual.');
+    out.push(n>=128?`So ${groups(s)} = −128 + ${n-128} = <b>${f(v)}</b> (read without signs it would be ${f(n)}).`:`The leftmost bit is 0, so it is just <b>${f(v)}</b>, a positive number.`);
+    out.push(v===-128?'−128 is special: it has no positive partner, because +128 does not fit in 8 bits.':`To flip its sign: flip every bit and add 1, giving ${groups(bin((256-n)%256,8))} = ${f(-v)}.`);
+    out.push('Try it: set n to 127, then 128. The number jumps from 127 to −128 (overflow).'); return out; }
+  if(id==='parity'){ const P=parOf(n,b);
+    out.push(`We send 7 bits of data, ${P.d}, plus one extra check bit.`);
+    out.push('With <b>even parity</b> the check bit makes the number of 1s even. If one bit flips on the way, the count becomes odd and the error shows.');
+    out.push(`The data has ${ones(P.d)} ones, so the check bit is ${P.pb}. Sent: ${groups(P.sent)}.`);
+    out.push(`Noise flips bit ${P.k+1}: received ${groups(P.got)}, with ${ones(P.got)} ones. ${P.ok?'Even, so it is <b>accepted</b>.':'Odd, so the receiver <b>detects an error</b> and asks again.'}`);
+    out.push('Try it: change b to move the flipped bit. Any single flip is caught; two flips would slip past.'); return out; }
+  if(id==='bulbs'){
+    out.push(`${b} bulbs in a row show the number ${f(n)}.`); out.push(bitW);
+    out.push(r.fit?`${f(n)} = ${parts(n).join(' + ')||'0'}, so the lit bulbs read <b>${groups(r.bits)}</b>.`:`${f(n)} does not fit: ${b} ${b===1?'bit holds':'bits hold'} only 0 to ${f(r.V-1)}. The extra bits are lost (<b>overflow</b>) and only ${f(r.m)} is stored.`);
+    out.push(`With ${b} ${b===1?'bit':'bits'} there are 2 × 2 × … = <b>${f(r.V)}</b> patterns. One more bit doubles it.`);
+    out.push('Try it: set n to 255 with 8 bits. Every bulb is on.'); return out; }
+  if(id==='text'){ const ch=n>=33&&n<=126?String.fromCharCode(n):null;
+    out.push(`Computers store letters as numbers. Code ${f(n)}${ch?` is the character "${ch}"`:' is a space or a hidden control sign'}.`);
+    out.push('A <b>character code</b> table (ASCII, and Unicode for every script) gives each letter a number; the number is stored in bits.');
+    out.push(`${f(n)} = ${parts(n).join(' + ')||'0'}, so it is stored as the byte <b>${groups(bin(n,8))}</b>.`);
+    out.push('Capital "A" is 65 and small "a" is 97: they differ by 32, just one bit.');
+    out.push('Try it: set n to 97. One bulb changes and "A" becomes "a".'); return out; }
+  if(id==='pixel'){
+    out.push(`Each dot (pixel) of a photo stores its colour in ${b} ${b===1?'bit':'bits'}.`);
+    out.push(`${b} bits give <b>${f(r.V)}</b> colours (2 multiplied ${b} ${b===1?'time':'times'}). Screens mix red, green and blue; 8 bits each makes 24 bits.`);
+    out.push(`A 1920 × 1080 photo: 1920 × 1080 × ${b} ÷ 8 ≈ <b>${f(r.img,2)} MB</b> (8 bits = 1 byte; MB = a million bytes).`);
+    out.push('More bits: smoother colours, but bigger files.');
+    out.push('Try it: drop the bits to 4. Colours turn into bands.'); return out; }
+  if(id==='sound'){
+    out.push(`Sound is measured 44,100 times a second, and each measurement (sample) is stored in ${b} ${b===1?'bit':'bits'}.`);
+    out.push(`${b} bits give <b>${f(r.V)}</b> loudness levels; each sample is rounded to the nearest one.`);
+    out.push(`One minute: 44,100 × ${b} ÷ 8 × 60 ≈ <b>${f(r.snd,2)} MB</b>.`);
+    out.push('Too few bits make the steps audible as hiss; more bits sound better but fill more space.');
+    out.push('Try it: set 16 bits (music quality), then 8 (phone quality).'); return out; }
+  out.push(`A row has ${f(n)} pixels of the same colour, ${b} bits each.`);
+  out.push('<b>Compression</b> stores the same data in fewer bits. <b>Run-length</b> coding writes "how many + which colour" instead of every pixel.');
+  out.push(`Plain: ${f(Math.max(1,n))} × ${b} = ${f(r.raw)} bits. Run-length: 8 bits for the count + ${b} for the colour = ${f(r.rle)} bits.${n===0?' (0 pixels: the board counts at least 1.)':''}`);
+  out.push(r.raw>r.rle?`That is about <b>${f(r.ratio,1)} : 1</b> smaller.`:`Here run-length is <b>no smaller</b>: the row is too short to save anything.`);
+  out.push('Try it: set n to 1. Run-length coding makes it bigger, not smaller.'); return out; },
 talk(p,r,ex){ if(ex.id==='signed'||ex.id==='parity'){ const s=bin(r.n,8), v=sgn8(r.n), P=parOf(r.n,r.b), o={s:groups(s),n:fmt(r.n),v:fmt(v),f:groups(flip(s)),m:groups(bin((256-r.n)%256,8)),d:P.d,c:ones(P.d),pb:P.pb,k:P.k+1,g:groups(P.got)};
     return ex.id==='signed'?[tx('t1.signed',o),tx(v===-128?'t2.signedx':'t2.signed',o),tx('t3.signed'),tx('t4'),tx('t5')]:[tx('t1.parity',o),tx(P.ok?'t2.parityok':'t2.parity',o),tx('t3.parity'),tx('t4'),tx('t5')]; }
   const o={n:fmt(r.n),b:fmt(r.b),V:fmt(r.V),s:groups(r.bits),m:fmt(r.m),img:fmt(r.img,2),snd:fmt(r.snd,2),raw:fmt(r.raw),rle:fmt(r.rle),q:fmt(r.ratio,1)};

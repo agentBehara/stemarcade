@@ -28,6 +28,27 @@ calc(p){ const op=p.op||'+', md=op!=='+', ok=!(op==='÷'&&p.j===0), e=op==='×'?
 vals(p,r,ex){ const u=ex.u;
   if(r.md) return [[exT(this,ex,'ls'),sn(p.s)+u],[exT(this,ex,'lj'),sn(p.j)],[exT(this,ex,'le'),r.ok?sn(r.e)+u:'—'],[tx('v.ab'),r.ok?fmt(r.ab)+u:'—'],[tx('v.sign'),r.ok?tx(r.e===0?'zero':r.neg?'negs':'poss'):'—']];
   return [[exT(this,ex,'ls'),sn(p.s)+u],[exT(this,ex,'lj'),sg(p.j)+u],[exT(this,ex,'le'),sn(r.e)+u],[tx('v.ab'),fmt(r.ab)+u],[tx('v.opp'),sn(-r.e)],[tx('v.back'),sg(-p.j)]]; },
+simple(p,r,ex){ const out=[], pn=v=>v<0?'('+sn(v)+')':sn(v), u=ex.u, s=p.s, j=p.j, e=r.e, id=ex.id, n=r.n, st=n===1?'step':'steps';
+  const own={dive:'×',share:'÷'}[id]||'+';
+  if(r.op==='+'){
+    out.push(own!=='+'?`Start at ${sn(s)} and add ${sg(j)}.`:{temp:`At night it is ${sn(s)} °C (degrees Celsius). By noon it ${j>=0?'warms up':'cools down'} by ${fmt(n)} degrees.`,lift:`You are on floor ${sn(s)} (0 is the ground floor; minus floors are basements). The lift goes ${j>=0?'up':'down'} ${fmt(n)} ${n===1?'floor':'floors'}.`,bank:`Your bank balance is ${sn(s)}. You ${j>=0?'put in':'take out'} ${fmt(n)}.`,sea:`You are at ${sn(s)} m (0 m is sea level; minus is under water). You ${j>=0?'go up':'go down'} ${fmt(n)} m.`,tokens:`Start with ${sn(s)} as tokens (green = +1, red = −1) and add ${sg(j)}.`}[id]);
+    out.push(id==='tokens'?'A green and a red token together make <b>0</b> (a zero pair), so they cancel out.':'Picture a <b>number line</b>: zero in the middle, positive numbers above it, negative numbers below. Adding a positive moves up; adding a negative moves down.');
+    out.push(j===0?`A change of 0 means no move: you stay at ${sn(s)}${u}.`:`${sn(s)} + (${sg(j)}) ${j<0?`= ${sn(s)} − ${fmt(n)} `:''}= <b>${sn(e)}${u}</b>: ${fmt(n)} ${st} ${j>0?'up':'down'}${(s<0&&e>0)||(s>0&&e<0)?', crossing zero on the way':''}.`);
+    out.push(id==='bank'&&e<0?`Below zero means you <b>owe</b> the bank ${fmt(r.ab)}.`:id==='lift'&&e<0?`Floor ${sn(e)} is basement ${fmt(r.ab)}.`:id==='sea'&&e<0?`That is ${fmt(r.ab)} m under the water.`:`${sn(e)} is ${fmt(r.ab)} away from zero. To get back to ${sn(s)}, change by ${sg(-j)}.`);
+    out.push('Try it: drag the change slider below zero and watch the arrow turn round.'); return out; }
+  if(r.op==='×'){
+    out.push(own==='×'?`A diver goes ${sn(s)} m every second (minus means down) for ${sn(j)} seconds.`:`Multiply: ${sn(s)} × ${pn(j)}.`);
+    out.push('Multiplying is repeated adding. The size comes from the numbers; the <b>sign</b> follows a rule: <b>same signs</b> give plus, <b>different signs</b> give minus.');
+    out.push(`${fmt(Math.abs(s))} × ${fmt(Math.abs(j))} = ${fmt(r.ab)}. ${e===0?'One number is 0, so the answer is 0.':`Signs ${(s<0)===(j<0)?'are the same':'are different'}, so ${sn(s)} × ${pn(j)} = <b>${sn(e)}${own==='×'?u:''}</b>.`}`);
+    if(own==='×'&&e<0) out.push(`So the diver is ${fmt(r.ab)} m below the surface.`); else if(own==='×'&&j<0) out.push('Negative seconds would mean going back in time: the diver was higher before.');
+    out.push('Try it: flip the sign of one slider. The answer flips sign too.'); return out; }
+  if(!r.ok){ out.push(`${sn(s)} ÷ 0: share among 0 ${own==='÷'?'friends':'groups'}?`); out.push('You <b>cannot divide by zero</b>: no number times 0 gives '+sn(s)+'.'); out.push('Try it: move the second slider away from 0.'); return out; }
+  out.push(own==='÷'?`A debt of ${fmt(Math.abs(s))} (written ${sn(s)}) is shared by ${sn(j)} friends.`:`Divide: ${sn(s)} ÷ ${pn(j)}.`);
+  out.push('Dividing uses the same <b>sign rule</b> as multiplying: same signs give plus, different signs give minus.');
+  const ex2=Math.abs(+fmt(r.ab).replace(/,/g,'')-r.ab)<1e-9?'=':'≈';
+  out.push(`${fmt(Math.abs(s))} ÷ ${fmt(Math.abs(j))} ${ex2} ${fmt(r.ab)}, so ${sn(s)} ÷ ${pn(j)} ${ex2} <b>${sn(e)}</b>. Check: ${sn(e)} × ${pn(j)} ${ex2} ${sn(s)}.`);
+  if(own==='÷') out.push(j<0?'Minus friends makes no real sense; the maths still works, but the story breaks.':e<0?`Each friend owes ${fmt(r.ab)}.`:'A positive share here means each gets money back.');
+  out.push('Try it: make both numbers negative. The answer turns positive.'); return out; },
 talk(p,r,ex){ const o={s:sn(p.s),j:sg(p.j),e:sn(r.e),n:fmt(r.n),ab:fmt(r.ab),u:ex.u,bj:sg(-p.j)};
   if(r.op==='×'){ Object.assign(o,{j:sn(p.j),e:sn(r.e),d:sn(p.s)}); return [tx('t1m',o),tx('t2m',o),tx('t3m',o),tx('t4.'+(ex.id==='dive'?'dive':'mul'),o)]; }
   if(r.op==='÷'){ Object.assign(o,{j:sn(p.j),e:r.ok?sn(r.e):'—'}); return [tx(r.ok?'t1v':'t1z',o),tx('t2v',o),tx('t3v',o),tx('t4.'+(ex.id==='share'?'share':'div'),o)]; }

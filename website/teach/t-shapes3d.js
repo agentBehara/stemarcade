@@ -32,6 +32,31 @@ vals(p,r,ex){ const C=v=>fmt(v)+' cm', A=v=>fmt(v)+' cm²';
   if(ex.id==='blocks') return [[tx('v.cubes'),String(r.cubes)],[tx('v.foot'),r.nx+' × '+r.ny],[tx('v.tall'),String(r.H)]];
   if(ex.id==='ant') return [[tx('v.path')+' 1',C(r.P[0][0])],[tx('v.path')+' 2',C(r.P[1][0])],[tx('v.path')+' 3',C(r.P[2][0])],[tx('v.short'),C(r.P[0][0])]];
   return [[tx('v.faces'),'2 × ('+fmt(r.l*r.w)+' + '+fmt(r.w*r.h)+' + '+fmt(r.h*r.l)+')'],[tx('v.sa'),A(r.box)],[tx('v.vol'),fmt(r.V)+' cm³'],['F, V, E','6, 8, 12']]; },
+simple(p,r,ex){ const out=[], f=fmt, l=f(r.l), w=f(r.w), h=f(r.h), id=ex.id, N=v=>+String(f(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const net='A <b>net</b> is the flat shape you get when you unfold a box along its edges. The <b>surface area</b> (the outside covering) is the total area of the net.';
+  if(id==='gift'){ out.push(`A gift box is ${l} cm long, ${w} cm wide and ${h} cm tall. How much wrapping paper covers it?`); out.push(net);
+    out.push(`It unfolds into 6 rectangles in 3 matching pairs: ${l} × ${w} = ${f(r.l*r.w)}, ${w} × ${h} = ${f(r.w*r.h)}, ${h} × ${l} = ${f(r.h*r.l)} cm².`);
+    out.push(`Add them and double: 2 × (${f(r.l*r.w)} + ${f(r.w*r.h)} + ${f(r.h*r.l)}) ${eq(2*(N(r.l*r.w)+N(r.w*r.h)+N(r.h*r.l)),r.box)} <b>${f(r.box)} cm²</b> (square cm), plus a little overlap.`);
+    out.push('Try it: make all three sides equal. You get a cube: 6 equal squares.'); return out; }
+  if(id==='tent'){ out.push(`A tent is a triangular prism: ${l} cm long, ${w} cm wide at the floor, ${h} cm tall.`); out.push(net);
+    out.push(`Its net: 2 triangle ends and 3 rectangles. The sloping side is ${Math.abs(r.s-N(r.s))<1e-9?'':'about '}${f(r.s)} cm (the long side of a right triangle with ${f(r.w/2)} and ${h}).`);
+    out.push(`Ends: 2 × half × ${w} × ${h} = ${f(r.w*r.h)}. Floor: ${l} × ${w} = ${f(r.l*r.w)}. Two roof sides: 2 × ${l} × ${f(r.s)} ${eq(2*N(r.l)*N(r.s),2*r.l*r.s)} ${f(2*r.l*r.s)}. Total ${eq(N(r.w*r.h)+N(r.l*r.w)+N(2*r.l*r.s),r.tent)} <b>${f(r.tent)} cm²</b> of canvas.`);
+    out.push('Try it: make the tent taller. The roof sides grow.'); return out; }
+  if(id==='pyramid'){ out.push(`A paper pyramid has a square base ${w} cm on each side and is ${h} cm tall.${Math.abs(r.l-r.w)>1e-9?' (Only the breadth slider sets the base.)':''}`); out.push(net);
+    out.push(`Its net: 1 square and 4 triangles. Each triangle's height up the face (slant) is ${Math.abs(r.sl-N(r.sl))<1e-9?'':'about '}${f(r.sl)} cm: the long side of a right triangle with ${f(r.w/2)} and ${h}.`);
+    out.push(`Base: ${w} × ${w} = ${f(r.w*r.w)}. Triangles: 4 × half × ${w} × ${f(r.sl)} ${eq(2*N(r.w)*N(r.sl),2*r.w*r.sl)} ${f(2*r.w*r.sl)}. Total ${eq(N(r.w*r.w)+N(2*r.w*r.sl),r.pyr)} <b>${f(r.pyr)} cm²</b>.`);
+    out.push('Try it: make it taller. The triangles get longer, the base stays the same.'); return out; }
+  if(id==='blocks'){ out.push(`Cubes are stacked on a ${r.nx} by ${r.ny} grid, up to ${r.H} high. How many cubes?`);
+    out.push('An <b>isometric drawing</b> on a dot grid shows three faces at once. The <b>front</b>, <b>side</b> and <b>top views</b> each show only one face, like photos from straight on.');
+    out.push(`Count each column and add: <b>${r.cubes} cubes</b>.`);
+    out.push('The top view with a height written in each square (a "plan") is enough to rebuild the stack.');
+    out.push('Try it: raise the height. Columns grow, and so do the front and side views.'); return out; }
+  const P=r.P;
+  out.push(`An ant on a box ${l} × ${w} × ${h} cm walks from one corner to the opposite corner, staying on the surface.`);
+  out.push('It cannot go through the box. Trick: <b>unfold</b> two faces flat, then the shortest way is a <b>straight line</b> on the net.');
+  out.push(`There are 3 ways to unfold: about ${f(P[0][0])}, ${f(P[1][0])} and ${f(P[2][0])} cm.`);
+  out.push(`The shortest is <b>${f(P[0][0])} cm</b>: across ${f(r[P[0][1]])} and ${f(P[0][2]==='w + h'?r.w+r.h:P[0][2]==='l + h'?r.l+r.h:r.l+r.w)} on the flat net (the long side of that right triangle).`);
+  out.push('Try it: change the height. A different unfolding may become the shortest.'); return out; },
 talk(p,r,ex){ const o={l:fmt(r.l),w:fmt(r.w),h:fmt(r.h),S:fmt(r.box),s:fmt(r.s),T:fmt(r.tent),sl:fmt(r.sl),P:fmt(r.pyr),n:r.cubes,d:fmt(r.P[0][0]),a:r.P[0][1],b:r.P[0][2]};
   if(ex.id==='tent') return [tx('t1.tent',o),tx('t2.euler'),tx('t3.tent'),tx('t4.net')];
   if(ex.id==='pyramid') return [tx('t1.pyr',o),tx('t2.euler'),tx('t3.pyr'),tx('t4.net')];

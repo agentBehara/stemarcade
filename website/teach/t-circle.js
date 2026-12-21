@@ -25,6 +25,16 @@ vals(p,r,ex){ const d=D(ex), u=' '+d.u, u2=' '+d.u+'²';
   if(ex.id==='wheel'||ex.id==='track') rows.push([exT(this,ex,'tot')+' = n × l',d.l(r.L)+u+(ex.id==='wheel'&&r.L>=1000?' = '+fmt(r.L/1000)+' km':'')]);
   else rows.push([exT(this,ex,'tot')+' = n × A',d.a(r.At)+u2],[tx('v.Lt')+' = n × l',d.l(r.L)+u]);
   return rows; },
+simple(p,r,ex){ const out=[], d=D(ex), u=' '+d.u, u2=' '+d.u+'²', th=fmt(p.th), n=p.n, id=ex.id, frc=fmt(r.fr,3), pl=(x,a,b)=>`${fmt(x)} ${x===1?a:b}`;
+  out.push({wheel:`A bicycle wheel has radius ${d.l(p.r)}${u} (centre to rim). It turns ${pl(n,'time','times')}. How far does the bike go?`,pizza:`A round pizza has radius ${d.l(p.r)}${u}. Each slice has an angle of ${th}° (degrees) at the centre, and you eat ${pl(n,'slice','slices')}.`,track:`A running track's bend has radius ${d.l(p.r)}${u} and turns ${th}°. You run ${pl(n,'bend','bends')}.`,clock:`A clock's minute hand is ${d.l(p.r)}${u} long. It turns ${th}° each minute, for ${pl(n,'minute','minutes')}.`}[id]);
+  out.push('The distance round a circle (<b>circumference</b>) is 2 × π × radius, where π (pi) ≈ 3.14. An angle at the centre takes its share out of 360°: that part of the edge is an <b>arc</b>, that part of the area a <b>sector</b>.');
+  out.push(`Circumference: 2 × 3.14 × ${d.l(p.r)} ≈ <b>${d.l(r.C)}${u}</b>.${p.th<360?` ${th}° is ${th} ÷ 360 ${Math.abs(r.fr*1000-Math.round(r.fr*1000))<1e-9?"=":"≈"} ${frc} of a full turn.`:''}`);
+  if(id==='wheel') out.push(p.th>=360?`Each turn rolls one circumference: ${fmt(n)} × ${d.l(r.l)} ≈ <b>${d.l(r.L)}${u}</b>${r.L>=1000?` = ${fmt(r.L/1000)} km`:''}.`:`Only part turns: arc ≈ ${d.l(r.l)}${u} each time, × ${fmt(n)} ≈ <b>${d.l(r.L)}${u}</b>.`);
+  else if(id==='pizza') out.push(`One slice: crust (arc) ≈ ${d.l(r.l)}${u}, pizza (sector) ≈ ${d.a(r.A)}${u2}. ${fmt(n)} ${n===1?'slice':'slices'}: <b>${d.a(r.At)}${u2}</b>.${r.T>360?' (That is more than one whole pizza!)':''}`);
+  else if(id==='track') out.push(`One bend (arc) ≈ ${d.l(r.l)}${u}. ${fmt(n)} ${n===1?'bend':'bends'}: <b>${d.l(r.L)}${u}</b> of curve.`);
+  else out.push(`In ${pl(n,'minute','minutes')} the hand turns ${fmt(r.T)}°. Its tip moves ${d.l(r.L)}${u} and sweeps <b>${d.a(r.At)}${u2}</b>.${r.T>360?' (More than a full turn: it goes round again.)':''}`);
+  out.push(id==='wheel'?'Try it: make the wheel bigger. Each turn goes further.':id==='pizza'?'Try it: set the angle to 90°. Each slice is a quarter of the pizza.':id==='track'?'Try it: move the radius out (an outer lane). The bend gets longer.':'Try it: set 60 minutes. The hand makes one full 360° turn.');
+  return out; },
 talk(p,r,ex){ const d=D(ex), v={r:d.l(p.r),C:d.l(r.C),th:fmt(p.th),fr:fmt(r.fr,3),l:d.l(r.l),A:d.a(r.A),u:d.u,n:fmt(p.n),L:d.l(r.L),km:fmt(r.L/1000),At:d.a(r.At),T:fmt(r.T),tk:fmt(1000/r.C)};
   const tri=0.5*p.r*p.r*Math.sin(p.th*RAD), seg=r.A-tri;
   return [tx('t1',v),tx('t2',v),tx('t3.'+ex.id,v),tx('t4.'+ex.id,v),tx('t5',{A:d.a(r.A),T:d.a(tri),S:d.a(seg),u:d.u}),tx('t6',{C:d.l(r.C),d2:d.l(2*p.r)})]; },

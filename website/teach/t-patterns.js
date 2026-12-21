@@ -46,6 +46,25 @@ calc(p){ const m=mOf(p), n=Math.round(p.n), v=term(m,n), seq=[]; for(let i=1;i<=
     pc:100*Math.pow(0.75,n)}; },
 vals(p,r,ex){ const rows=[[tx('v.seq'),tx('m'+r.m)],['n',String(r.n)],[tx('v.term'),fmt(r.v)],[tx('v.next'),fmt(r.next)],[tx('v.rec'),r.rec],[tx('v.exp'),r.exp]];
   if(r.m===0) rows.push([tx('v.sum'),fmt(r.sq)]); if(r.m===6) rows.push([tx('v.area'),fmt(r.pc,1)+' %']); return rows; },
+simple(p,r,ex){ const out=[], m=r.m, n=r.n, v=fmt(r.v), own=['garden','bowling','chess','sugar','paper','stairs','rangoli',null,'hanoi'][m]===ex.id;
+  const st=own?{garden:`A square flower bed gets a new L-shaped row of path tiles each time. How many tiles in row ${n}?`,bowling:`Bowling pins stand in a triangle: 1 pin, then 2, then 3… How many pins with ${n} ${n===1?'row':'rows'}?`,chess:`A square board with ${n} rows of ${n} squares. How many squares?`,sugar:`Sugar cubes stacked into a big cube, ${n} on each edge. How many cubes?`,paper:`Fold a sheet of paper in half ${n} ${n===1?'time':'times'}. How many layers?`,stairs:`Climb ${n} ${n===1?'stair':'stairs'}, taking 1 or 2 at a time. How many different ways?`,rangoli:`A rangoli triangle: at each stage every coloured triangle is split into 4 and the middle one is left empty. Stage ${n}?`,hanoi:`Tower of Hanoi: move ${n} ${n===1?'disk':'disks'} to another peg, one at a time, never a big disk on a small one. Fewest moves?`}[ex.id]:`The board now shows "${tx('m'+m)}". Find term ${n} (number ${n} in the list).`;
+  out.push(st);
+  out.push(`A <b>pattern</b> follows a rule. The list starts: ${r.seq}.`);
+  const W=[
+    [`Odd numbers go up by 2. Term ${n} = 2 × ${n} − 1 = <b>${v}</b>.`,`Add them all: 1 + 3 + … + ${v} = ${n} × ${n} = ${fmt(r.sq)}. The L-shaped rows always fill a square!`],
+    [`Add 1, then 2, then 3… Term ${n} = ${n} × ${n+1} ÷ 2 = <b>${v}</b>.`,`Why ÷ 2: two copies of the triangle make a ${n} by ${n+1} rectangle.`],
+    [`A square number is n rows of n: ${n} × ${n} = <b>${v}</b>.`,`To get the next one, add an L-shaped border of ${2*n+1}: ${v} + ${2*n+1} = ${fmt(r.next)}.`],
+    [`A cube number is n layers of n × n: ${n} × ${n} × ${n} = <b>${v}</b>.`,`It grows fast because length, width and height all grow.`],
+    [`Each fold <b>doubles</b>: 2 × 2 × … (${n} ${n===1?'two':'twos'}) = <b>${v}</b>.`,`One more fold gives ${fmt(r.next)}. That is why folding more than about 7 times is so hard.`],
+    [`Each number is the sum of the two before it (Virahanka found this about 1,300 years ago). Term ${n} = <b>${v}</b>.`,`Why: your last move is 1 stair or 2 stairs, so add the ways for ${n-1} and for ${n-2} stairs.`],
+    [`Each stage makes <b>3 times</b> as many coloured triangles: 3 × 3 × … (${n} ${n===1?'three':'threes'}) = <b>${v}</b>.`,`Each stage keeps only three quarters of the colour: ${fmt(r.pc,1)}% is left.`],
+    [`Each stage turns every side into 4 smaller sides: 3 × 4 × … = <b>${v}</b> sides.`,`The edge gets longer and longer, but the shape never spreads out of its box.`],
+    [`Move ${n-1} disks aside, move the biggest, move the ${n-1} back. So each extra disk doubles the moves and adds 1: <b>${v}</b> moves.`,`It equals 2 multiplied ${n} times, minus 1.`]][m];
+  if(m===5&&n<3) W[1]=`With so few stairs you can just list them: ${n===1?'only 1 step':'1 + 1, or 2'}.`;
+  if(m===8&&n===1) W[0]='One disk: just move it. <b>1</b> move.';
+  out.push(W[0]); out.push(W[1]);
+  out.push(`Try it: raise n by 1. The next term is ${fmt(r.next)}.`);
+  return out; },
 talk(p,r,ex){ const K=r.key, o={n:r.n,v:fmt(r.v),n1:r.n+1,sq:fmt(r.sq),v1:fmt(r.v-1),v2:fmt(r.next),v3:fmt(r.next),v4:fmt(r.next),pc:fmt(r.pc,1),rec:r.rec,exp:r.exp};
   return [tx('t1',o),tx(K+'.t2',o),tx(K+'.t3',o),tx(K+'.t4',o)]; },
 draw(c,W,H,p,r,t,ex){

@@ -29,6 +29,30 @@ vals(p,r,ex){ if(ex.id==='plot'){ const T=this.tri(p); return [['A, B, C',pt(p.x
   if(ex.id==='circ') return [[tx('v.centre'),pt(p.x1,p.y1)],['P',pt(p.x2,p.y2)],['r',fmt(r.d)],[tx('v.eq'),'(x − ('+fmt(p.x1)+'))² + (y − ('+fmt(p.y1)+'))² = '+fmt(r.d*r.d)]];
   const u=exT(this,ex,'u'), rows=[['A',pt(p.x1,p.y1)],['B',pt(p.x2,p.y2)],[tx('v.d'),fmt(r.d)+U(u)],[tx('v.mid'),pt(r.mx,r.my)],[tx('v.sec',{m:fmt(p.m),n:fmt(p.n)}),pt(r.px,r.py)]];
   if(ex.id==='delivery') rows.push([tx('v.grid'),fmt(r.g)+U(u)]); return rows; },
+simple(p,r,ex){ const f=fmt, out=[], id=ex.id, u=U(exT(this,ex,'u')), N=v=>+String(f(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const A=pt(p.x1,p.y1), B=pt(p.x2,p.y2), ax=Math.abs(r.dx), ay=Math.abs(r.dy);
+  const grid='A point is written (across, up): first how far right, then how far up. Negative means left or down.';
+  if(id==='plot'){ const T=this.tri(p);
+    out.push(`A farm plot is a triangle with corners A${A}, B${B} and C${pt(p.m,p.n)}, in metres.`);
+    out.push(grid);
+    out.push(`Each side is a straight distance, found with a right triangle on the grid: AB = ${f(T.ab)}, BC = ${f(T.bc)}, CA = ${f(T.ca)} m. Fence all round (perimeter): <b>${f(T.P)} m</b>.`);
+    out.push(T.area<1e-9?'The area is <b>0</b>: the three corners lie on one straight line, so there is no real triangle.':`From the corner numbers the board finds the area (the "shoelace" rule): <b>${f(T.area)} m²</b>.${T.right?' The sides fit a² + b² = c² (short side squared plus middle side squared equals long side squared), so it has a square corner.':''}`);
+    out.push('Try it: move corner C (the m and n sliders). Watch the green triangle and its area change.'); return out; }
+  if(id==='circ'){
+    out.push(`A phone tower stands at C${A}. A phone at P${B} is right at the edge of its signal. Distances are in km.`);
+    out.push('A <b>circle</b> is every point the same distance (the <b>radius</b>) from the centre. So the signal edge is a circle round the tower.');
+    out.push(`Radius = straight distance C to P: across ${f(ax)}, up ${f(ay)}. ${f(ax)}² + ${f(ay)}² = ${f(r.dx*r.dx+r.dy*r.dy)} (a number squared means times itself). Square root: ${Math.abs(r.d-N(r.d))<1e-9?'':'≈ '}<b>${f(r.d)} km</b>.`);
+    out.push(r.d<1e-9?'P is on the tower itself, so the radius is 0: no circle at all.':`Any point whose distance from C, squared, is ${f(r.d*r.d)} is on the circle: that is the circle's <b>equation</b>.`);
+    out.push('Try it: move the phone P further away. The blue circle grows.'); return out; }
+  out.push({delivery:`A rider goes from the shop A${A} to a house B${B} on a city grid, in km.`,meet:`Two friends live at A${A} and B${B} (in km) and want to meet halfway.`,road:`A road runs from village A${A} to school B${B}, in km. A bus stop P splits it in the ratio ${f(p.m)} : ${f(p.n)} (${f(p.m)} ${p.m===1?'part':'parts'} from A for every ${f(p.n)} to B).`,treasure:`The map says: walk from the palm A${A} toward the rock B${B} (in m) and dig at the point that splits the path ${f(p.m)} : ${f(p.n)}.`}[id]);
+  out.push(grid);
+  if(r.d<1e-9){ out.push('A and B are the same point, so the distance is 0 and every "halfway" point is that same point.'); out.push('Try it: move B away from A.'); return out; }
+  out.push(`From A to B: ${f(ax)} ${r.dx<0?'left':'right'} and ${f(ay)} ${r.dy<0?'down':'up'}. The straight line is the long side of a right triangle: ${f(ax)}² + ${f(ay)}² = ${f(r.dx*r.dx+r.dy*r.dy)} (squared means times itself), square root ${Math.abs(r.d-N(r.d))<1e-9?'':'≈ '}<b>${f(r.d)}${u}</b>.`);
+  if(id==='delivery') out.push(`But the rider must follow the streets: ${f(ax)} + ${f(ay)} = <b>${f(r.g)}${u}</b>. ${ax<1e-9||ay<1e-9?'Here the house is straight along one street, so both ways match.':'A drone flying straight saves '+f(r.g-r.d)+u+'.'}`);
+  else if(id==='meet') out.push(`Halfway point M: average the across numbers, (${f(p.x1)} + ${f(p.x2)}) ÷ 2 = ${f(r.mx)}, and the up numbers, (${f(p.y1)} + ${f(p.y2)}) ÷ 2 = ${f(r.my)}. Meet at <b>M${pt(r.mx,r.my)}</b>; each walks ${f(r.d/2)}${u}.`);
+  else out.push(p.m<1e-9?`With ${f(p.m)} : ${f(p.n)}, P takes 0 steps from A, so P is just A${A}.`:`Split the path into ${f(p.m)} + ${f(p.n)} = ${f(p.m+p.n)} equal parts and go ${f(p.m)} of them from A: P = <b>${pt(r.px,r.py)}</b>. AP ${eq(N(r.d)*p.m/(p.m+p.n),r.ap)} ${f(r.ap)}${u}, PB ${eq(N(r.d)*p.n/(p.m+p.n),r.pb)} ${f(r.pb)}${u}.`);
+  out.push(id==='delivery'?'Try it: put B on the same street as A (same up number). The street route and the straight line become equal.':id==='meet'?'Try it: move one home. M always stays exactly in the middle.':'Try it: swap m and n. P moves to the other side of the middle.');
+  return out; },
 talk(p,r,ex){ const u=exT(this,ex,'u');
   const t1=tx('t1',{x2:par(p.x2),x1:par(p.x1),y2:par(p.y2),y1:par(p.y1),a:fmt(r.dx*r.dx),b:fmt(r.dy*r.dy),d:fmt(r.d)+U(u)});
   const t2=tx('t2',{m:fmt(p.m),n:fmt(p.n),P:pt(r.px,r.py),M:pt(r.mx,r.my)});

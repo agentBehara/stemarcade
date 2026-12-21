@@ -34,6 +34,30 @@ calc(p){ const a=p.a,b=p.b,c=p.c,d=p.d,m=p.op==='−'?-1:1, L=b*d/gcd(b,d), A=a*
 vals(p,r,ex){ if(r.md) return [[exT(this,ex,'a'),r.f1],[exT(this,ex,'b'),r.f2],[tx(r.o==='×'?'v.prod':'v.quot'),r.ok?r.pn+'/'+r.pd+' = '+r.sm:'—'],[tx('v.dec'),r.ok?fmt(r.v):'—']].concat(r.o==='÷'?[[tx('v.recip'),r.rc]]:[]);
   return [[exT(this,ex,'a'),r.f1+(r.s1!==r.f1?' = '+r.s1:'')],[exT(this,ex,'b'),r.f2+(r.s2!==r.f2?' = '+r.s2:'')],[tx('v.L'),String(r.L)],
   [tx('v.same'),`${r.A}/${r.L} ${r.o} ${r.C}/${r.L}`],[tx('v.res'),`${neg(r.N)}/${r.L}`+(r.sm!==neg(r.N)+'/'+r.L?' = '+r.sm:'')],[tx('v.dec'),fmt(r.v)],[tx('v.cmp'),`${r.f1} ${r.cmp} ${r.f2}`]]; },
+simple(p,r,ex){ const out=[], a=p.a, b=p.b, c=p.c, d=p.d, op=p.op;
+  const W=['','whole','half','third','quarter','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth','twenty-first','twenty-second','twenty-third','twenty-fourth'];
+  const wd=(n,q)=>{ if(q>24) return `${n} ${n===1?'piece':'pieces'} of size 1/${q}`; const w=W[q]; return `${n} ${n===1?w:q===2?'halves':w+'s'}`; };
+  const mixT=s=>{ if(!/ /.test(s)) return s; const [w,q]=s.split(' '); return `${s} (${w.replace('−','minus ')} ${w==='1'?'whole':'wholes'} and ${q})`; };
+  const lab=[exT(this,ex,'a'),exT(this,ex,'b')], u={recipe:' cups',track:' km',ribbon:' m'}[ex.id]||'';
+  out.push({pizza:`Friend 1 eats ${r.f1} of a pizza and friend 2 eats ${r.f2}.`,recipe:`A cake needs ${r.f1} cup of flour and the icing needs ${r.f2} cup.`,fuel:`The fuel tank was ${r.f1} full before a trip and ${r.f2} full after it.`,timetable:`In one school day, maths takes ${r.f1} of the day and science ${r.f2}.`,track:`You run ${r.f1} km, then ${r.f2} km more.`,field:`A farmer plants ${r.f1} of a field's width and ${r.f2} of its height.`,ribbon:`You have ${r.f1} m of ribbon and cut pieces ${r.f2} m long.`}[ex.id]+` (In a/b, b = how many equal parts the whole is cut into, a = how many we take.)`);
+  if(op==='×'){
+    out.push(`<b>Multiplying</b> fractions means taking a part of a part: ${r.f1} of ${r.f2}. Multiply the tops, then multiply the bottoms.`);
+    out.push(`${a} × ${c} = ${r.pn} on top, ${b} × ${d} = ${r.pd} on the bottom: ${r.pn}/${r.pd}${r.sm!==r.pn+'/'+r.pd?` = <b>${mixT(r.sm)}</b>${r.g>1?' (divide top and bottom by '+r.g+')':''}`:''}.`);
+    out.push(r.pn===0?'One of the fractions is 0, so the answer is 0: a part of nothing is nothing.':r.v<Math.min(r.v1,r.v2)?'The answer is smaller than both: taking a part of something less than 1 makes it smaller.':'The answer is not smaller than both, because one fraction is 1 or more.');
+    out.push(ex.id==='field'?'Try it: change a slider. The overlap of the two coloured strips is the planted part.':'Try it: set the second fraction to 1/2. The answer is half of the first.'); return out; }
+  if(op==='÷'){
+    if(!r.ok){ out.push(`The second fraction is ${r.f2} = 0. You <b>cannot divide by zero</b>: "how many pieces of size 0 fit?" has no answer.`); out.push('Try it: make the top of the second fraction (c) at least 1.'); return out; }
+    out.push(`<b>Dividing</b> asks: how many pieces of ${r.f2} fit into ${r.f1}? Flip the second fraction (${r.f2} becomes ${r.rc}) and multiply.`);
+    out.push(`${r.f1} × ${r.rc} = ${r.sm!==r.pn+'/'+r.pd?r.pn+'/'+r.pd+' = ':''}<b>${mixT(r.sm)}</b>.`);
+    out.push(r.pn===0?'Nothing to cut, so 0 pieces.':ex.id==='ribbon'?(Number.isInteger(r.v)?`Exactly ${r.sm} ${r.v===1?'piece':'pieces'}, nothing left over.`:`So ${Math.floor(r.v)} whole ${Math.floor(r.v)===1?'piece':'pieces'}, and a bit of ribbon is left over.`):`So ${r.f2} fits into ${r.f1} that many times.`);
+    out.push('Try it: make the piece smaller. More pieces fit.'); return out; }
+  const plus=op==='+';
+  out.push(`To ${plus?'add':'subtract'} fractions, the parts must be the <b>same size</b>. Cut both into ${r.L} equal parts (${r.L} is the smallest number both ${b} and ${d} go into).`);
+  const sh=(f,n)=>f===n+'/'+r.L?f:`${f} = ${n}/${r.L}`, nm=n=>r.L<=24&&r.L>1?` (${wd(n,r.L)})`:'';
+  out.push(`${sh(r.f1,r.A)}${nm(r.A)} and ${sh(r.f2,r.C)}${nm(r.C)}. Now ${plus?'add':'subtract'} the tops: ${r.A} ${plus?'+':'−'} ${r.C} = ${neg(r.N)}, so ${r.sm!==neg(r.N)+'/'+r.L?neg(r.N)+'/'+r.L+' = ':''}<b>${mixT(r.sm)}${u}</b>.`);
+  out.push(r.N<0?'The answer is below zero: the second fraction was bigger than the first.':r.N===0?'The answer is 0: both fractions are the same amount.':r.v>1&&ex.id==='pizza'&&plus?'That is more than one whole pizza!':`As a decimal that is ${fmt(r.v)}${ex.id==='fuel'&&!plus?' of a tank used on the trip':''}.`);
+  out.push(`Try it: make both bottoms the same (b = d). Then you can ${plus?'add':'subtract'} the tops straight away.`);
+  return out; },
 talk(p,r,ex){ const o={b:p.b,d:p.d,L:r.L,f1:r.f1,f2:r.f2,A:r.A,C:r.C,N:neg(r.N),s:r.sm,cmp:r.cmp,dec:fmt(r.v),pc:fmt(r.v*100),
     lit:fmt(Math.abs(r.v)*40),h:fmt(Math.abs(r.v)*6)};
   if(r.md){ Object.assign(o,{a:p.a,c:p.c,pn:r.pn,pd:r.pd,rc:r.rc,dec:r.ok?fmt(r.v):'—',pc:r.ok?fmt(r.v*100):'—',lit:r.ok?fmt(Math.abs(r.v)*40):'—',h:r.ok?fmt(Math.abs(r.v)*6):'—',

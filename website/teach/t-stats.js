@@ -53,6 +53,33 @@ gtalk(g,ex){ const u=ex.u, k=Math.max(0,g.k), o={N:g.N,sfx:fmt(g.sfx),mean:fmt(g
     ml:fmt(g.lo[g.mi]),mu:fmt(g.lo[g.mi]+g.w),f0:g.f0,f1:g.f1,f2:g.f2,emp:fmt(3*g.med-2*g.mean)};
   if(!g.N) return [tx('g.empty'),tx('t6'),tx('t4.'+ex.id,o),tx('t5f',o)];
   return g.mode===2?[tx('t1g',o),tx('t2g',o),tx('t3g',o),tx('t4.'+ex.id,o),tx('t5g',o),tx('t6')]:[tx('t1f',o),tx('t2f',o),tx('t3f',o),tx('t4.'+ex.id,o),tx('t5f',o),tx('t6')]; },
+simple(p,r,ex){ const f=fmt, u=ex.u||'', out=[], N=v=>+String(f(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const tm=k=>k===1?'1 time':k+' times';
+  if(!r.view){ const g={marks:`These are ${r.n} students' test marks`,cricket:`These are a batter's runs in ${r.n} innings (one turn at batting each)`,rain:`This is the rain each day for ${r.n} days, in mm (millimetres of water)`,shoe:`These are the sizes of ${r.n} pairs of shoes sold today`}[ex.id]||`Here are ${r.n} numbers`;
+    out.push(`${g}: ${list(r.a)}.`);
+    out.push('An <b>average</b> is one number that stands for the whole list. There are three kinds: the <b>mean</b> (share the total equally), the <b>median</b> (the middle one) and the <b>mode</b> (the most common one).');
+    out.push(`Mean: add them all: ${f(r.sum)}${u}. Share among ${r.n}: ${f(r.sum)} ÷ ${r.n} ${eq(N(r.sum)/r.n,r.mean)} <b>${f(r.mean)}${u}</b>.`);
+    out.push(`Median: sort them: ${list(r.s)}. ${r.n%2?`The middle one is <b>${f(r.med)}${u}</b>.`:`Two are in the middle, ${f(r.s[r.n/2-1])} and ${f(r.s[r.n/2])}, so take halfway: <b>${f(r.med)}${u}</b>.`}`);
+    out.push(r.modes.length?`Mode: <b>${this.modeStr(r)}${u}</b> appears most (${tm(r.top)}).${ex.id==='shoe'?' That is the size the shop should stock most.':''}`:`Mode: no value repeats, so there is <b>no mode</b>.`);
+    out.push(ex.id==='cricket'||ex.id==='rain'?'Try it: make one value very big. The mean jumps, but the median hardly moves.':'Try it: drag one value down to 0. Watch which average changes more: mean or median.');
+    return out; }
+  const G=r.g, cls=G.mode===2;
+  if(!G.N){ out.push('Every count (frequency) is 0, so there is no data to average yet.'); out.push('Try it: raise a frequency slider above 0.'); return out; }
+  const own={sleep:1,juice:1,heights:2}[ex.id]===G.mode;
+  const row=G.f.map((v,i)=>cls?`${f(G.lo[i])}–${f(G.lo[i]+G.w)}: ${v}`:`${f(G.x[i])}: ${v}`).join(', ');
+  out.push((own?{sleep:'A class said how many hours they sleep. The table shows hours and how many students said each',juice:'A shop sold juice at different prices. The table shows each price and how many bottles sold at it',heights:'Students were measured in cm and put into groups (class intervals) by height. The table shows each group and how many students are in it'}[ex.id]:cls?'The sliders now count how many values fall in each group (class interval)':'The sliders now count how many times each value appears')+`: ${row}.`);
+  if(!cls){
+    out.push('When values repeat, a <b>frequency table</b> (frequency = how many times) saves writing. For the mean, multiply each value by its count, add up, then divide by the total count.');
+    out.push(`Total of value × count: ${f(G.sfx)}. Total count: ${G.N}. Mean: ${f(G.sfx)} ÷ ${G.N} ${eq(N(G.sfx)/G.N,G.mean)} <b>${f(G.mean)}${u}</b>.`);
+    out.push(`The most common value (mode) is <b>${f(G.x[G.mi])}${u}</b> (${tm(G.top)}). The middle one in order (median) is <b>${f(G.med)}${u}</b>.`);
+    out.push(ex.id==='juice'?'Try it: raise the count of the most expensive bottle. The average price moves up toward it.':'Try it: raise one count. The mean slides toward that value.'); }
+  else {
+    const k=Math.max(0,G.k);
+    out.push(`We do not know each exact value, so we use the <b>middle of each group</b> (class mark) for everyone in it: for ${f(G.lo[0])}–${f(G.lo[0]+G.w)} that is ${f(G.x[0],2)}.`);
+    out.push(`Middle × count, all added: ${f(G.sfx)}. Total count: ${G.N}. Mean: ${f(G.sfx)} ÷ ${G.N} ${eq(N(G.sfx)/G.N,G.mean)} <b>${f(G.mean)}${u}</b>.`);
+    out.push(`The biggest group (modal class) is <b>${f(G.lo[G.mi])}–${f(G.lo[G.mi]+G.w)}${u}</b>. The middle ${own?'student':'value'} (number ${f(G.N/2)} in order) is in ${f(G.lo[k])}–${f(G.lo[k]+G.w)}, so the median is about <b>${f(G.med)}${u}</b>.`);
+    out.push(`Try it: add more ${own?'students':'values'} to one group. The mean and median slide toward that group.`); }
+  return out; },
 talk(p,r,ex){ if(r.view) return this.gtalk(r.g,ex); const n=r.n, u=ex.u;
   const t1=tx('t1',{n,sum:fmt(r.sum),mean:fmt(r.mean),u});
   const t2=n%2?tx('t2.odd',{n,pos:(n+1)/2,med:fmt(r.med),u}):tx('t2.even',{n,i:n/2,j:n/2+1,x:fmt(r.s[n/2-1]),y:fmt(r.s[n/2]),med:fmt(r.med),u});

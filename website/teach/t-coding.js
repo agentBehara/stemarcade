@@ -44,6 +44,50 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='text'){ const d=sid(r.n,r.k); return [[tx('vn.d'),d],[tx('vn.l'),fmt(d.length)],[tx('vn.r'),d.slice(8,11)]]; }
   if(id==='event') return [[tx('v.goal'),fmt(r.n)],[tx('v.presses'),fmt(r.k)],[tx('v.tune'),tx(r.tune?'yes':'no')]];
   return [[tx('v.mark'),fmt(r.k)],[tx('v.right'),tx(r.pass?'pass':'fail')],[tx('v.buggy'),tx(r.bug?'pass':'fail')]]; },
+simple(p,r,ex){ const out=[], f=fmt, id=ex.id, n=r.n, k=r.k, it=(x,a,b)=>`${f(x)} ${x===1?a:b}`;
+  const arrowW='In the code, "←" means "put this value into the box".';
+  if(id==='bill'){
+    out.push(`A shop bill: ${it(n,'item','items')}, each costing ${f(k)}. The program adds them up.`);
+    out.push(`A <b>variable</b> is a named box that holds a number; here the box is called total. A <b>loop</b> repeats lines. ${arrowW}`);
+    out.push(`total starts at 0. The loop runs ${it(n,'time','times')}, adding ${f(k)} each time: ${Array(Math.min(n,4)).fill(f(k)).join(' + ')}${n>4?' + …':''} = <b>${f(r.tot)}</b>.${k===0?' (Free items: the total stays 0.)':''}`);
+    out.push('If we forgot "total ← 0", the box would keep an old value and the bill would be wrong.');
+    out.push('Try it: change the count n. Watch the variables table: total grows one step per loop.'); return out; }
+  if(id==='grid'){
+    out.push(`A ${n} × ${n} multiplication grid. Colour a square only if row × column is at most ${f(k)} and row is not the same as column.`);
+    out.push('<b>Nested loops</b>: a loop inside a loop. The outer one picks a row; the inner one visits every column of that row.');
+    out.push(`That is ${n} × ${n} = ${n*n} checks. The test uses <b>and</b>: both parts must be true.`);
+    out.push(`<b>${it(r.g,'square passes','squares pass')}</b> and ${r.g===1?'gets':'get'} coloured.${r.g===0?' (The limit is too small for any pair.)':''}`);
+    out.push('Try it: raise the limit k. More squares pass the test.'); return out; }
+  if(id==='func'){
+    out.push(`A garden is ${f(n)} m wide and ${f(k)} m long. We want its area and the fence around it.`);
+    out.push('A <b>procedure</b> is a named set of steps we write once and use many times. Its inputs (here width and height) are called <b>parameters</b>.');
+    out.push(`area(${f(n)}, ${f(k)}) does ${f(n)} × ${f(k)} = <b>${f(r.area)} m²</b>. perimeter(${f(n)}, ${f(k)}) does 2 × (${f(n)} + ${f(k)}) = <b>${f(r.per)} m</b>.${k===0?' (A height of 0 is a line, not a garden: area 0.)':''}`);
+    out.push('Any other garden needs only new inputs, not new code.');
+    out.push('Try it: change w or h. The same procedure gives new answers.'); return out; }
+  if(id==='list'){
+    out.push(`A <b>list</b> holds ${it(n,'mark','marks')} in one variable: ${r.M.join(', ')}.`);
+    out.push('One loop visits each mark in turn. It keeps the highest so far ("best") and a running total ("sum").');
+    out.push(`Highest: <b>${f(r.best)}</b>. Sum: ${f(r.sum)}. Average: ${f(r.sum)} ÷ ${n} ${Math.abs(r.avg*10-Math.round(r.avg*10))<1e-9?'=':'≈'} <b>${f(r.avg,1)}</b>.`);
+    out.push('The same loop works for 5 marks or 5,000: no new variables needed.');
+    out.push('Try it: change the length n. The list grows, and the loop simply runs more times.'); return out; }
+  if(id==='event'){
+    out.push(`A button counts presses. When the count reaches ${f(n)}, a tune plays. It has been pressed ${it(k,'time','times')}.`);
+    out.push('An <b>event</b> is something that happens, like a press. The program waits, and each event runs a few lines: count ← count + 1 (add 1 to the count).');
+    out.push(k>=n?`The count reached ${f(n)}, so <b>the tune plays</b>.`:`The count is only ${f(k)}, less than ${f(n)}, so <b>no tune yet</b>: ${it(n-k,'more press','more presses')} needed.`);
+    out.push('Phones, games and smoke alarms all work like this: they react when something happens.');
+    out.push('Try it: set the presses equal to the goal. The tune plays exactly then.'); return out; }
+  if(id==='test'){
+    out.push(`A program says "pass" or "fail" for a test mark. The pass mark is 40 (40 or more passes). The mark here is ${f(k)}.`);
+    out.push('A <b>bug</b> is a mistake in code. The program checks "mark > 40" (more than 40), but it should check "mark ≥ 40" (40 or more).');
+    out.push(`Correct answer: <b>${r.pass?'pass':'fail'}</b>. The buggy program says: <b>${r.bug?'pass':'fail'}</b>. ${r.pass===r.bug?'They agree here, so this test does not catch the bug.':'They disagree: this test <b>catches the bug</b>!'}`);
+    out.push('Good testing tries the edges (39, 40, 41) and extremes (0, 100), not just easy values.');
+    out.push(k===40?'Try it: set the mark to 41. Both say pass, so that test would hide the bug.':'Try it: set the mark to exactly 40. That edge case shows the bug.'); return out; }
+  const d=sid(n,k);
+  out.push(`A school builds a student ID from the year, class ${n} and roll number ${k}: <b>${d}</b>.`);
+  out.push('Text in code is called a <b>string</b>. Joining strings with + glues them end to end; class and roll are padded with zeros so every ID has the same length.');
+  out.push(`The ID has <b>${d.length} characters</b> (letters, digits and dashes). Characters 9 to 11 give the roll part: <b>${d.slice(8,11)}</b>.`);
+  out.push('Taking part of a string like this is called a substring.');
+  out.push('Try it: change the roll number. Only the last part of the ID changes.'); return out; },
 talk(p,r,ex){ const id=ex.id, o={n:fmt(r.n),k:fmt(r.k),t:fmt(r.tot),g:fmt(r.g),a:fmt(r.area),p:fmt(r.per),b:fmt(r.best),v:fmt(r.avg,1),r:tx(r.pass?'pass':'fail'),w:tx(r.bug?'pass':'fail'),u:tx(r.tune?'yes':'no')};
   if(id==='text'){ const d=sid(r.n,r.k); o.d=d; o.l=fmt(d.length); o.r=d.slice(8,11); }
   return [tx('t1.'+id,o),tx('t2.'+id,o),tx('t3.'+id),tx('t4'),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },

@@ -47,6 +47,22 @@ vals(p,r,ex){ const u=exT(this,ex,'u'), w=v=>fmt(v)+u, a=r.a;
   rows.push([tx('v.sd')+' σ',w(a.sd)]);
   if(r.view===3) rows.push([tx('v.bmean'),w(r.b.mean)],[tx('v.sd')+' σ (B)',w(r.b.sd)],[tx('v.diff'),fmt(r.kM,2)+' × '+tx('v.madu')]);
   return rows; },
+simple(p,r,ex){ const f=fmt, u=exT(this,ex,'u'), a=r.a, out=[], w=v=>f(v)+u;
+  const story={plants:`The class measured ${a.n} bean plants after 2 weeks, in cm.`,bus:`${a.n} students timed their trip to school, in minutes.`,jump:`${a.n} long jumps were measured, in cm.`,clinic:`People waited at two clinics, A and B; we note ${a.n} wait times (in minutes) at clinic A.`,stem:`A class wrote a test. Here are ${a.n} marks.`}[ex.id];
+  out.push(story);
+  if(ex.id==='stem'){ const S=STEM(a), lu=S.unit/10;
+    out.push(`A <b>stemplot</b> sorts numbers into rows. The <b>stem</b> (left) is the ${S.unit===10?'tens digit':'hundreds digit'}; each <b>leaf</b> (right) is the next digit${lu===1?'':', in steps of '+f(lu)}. So "7 | 2" means ${f(7*S.unit+2*lu)}.`);
+    out.push(`The marks run from ${f(a.min)} to ${f(a.max)}. Count to the middle: the <b>median</b> (middle mark) is <b>${f(a.med)}</b>.`);
+    out.push(`The middle half of the class scored between ${f(a.q1)} and ${f(a.q3)}. The longest row shows the most common tens group.`);
+    out.push('Try it: move the spread slider. The rows get longer or shorter, and every mark stays visible.'); return out; }
+  out.push(['A <b>dot plot</b> puts one dot above a number line for each value, so piles show what is common.','A <b>histogram</b> groups values into equal ranges (bins) and draws a bar for how many fall in each.','A <b>box plot</b> shows the middle half of the data as a box, with the median (middle value) as a line inside.','To <b>compare two groups</b>, look at how far apart their middles are, and how spread out each group is.'][r.view]);
+  out.push(`Centre: the mean (share equally) is ${w(a.mean)} and the median (middle value) is ${w(a.med)}. ${a.shape==='s'?'They are close, so the data is <b>balanced</b> (symmetric).':a.shape==='r'?'The mean is higher: a few big values make a long tail to the right (<b>skewed right</b>).':'The mean is lower: a few small values make a long tail to the left (<b>skewed left</b>).'}`);
+  if(r.view===1) out.push(`Each bar covers ${w(r.w)}. The tallest bar is ${f(r.b0+r.top*r.w)}–${w(r.b0+(r.top+1)*r.w)}: the most common range.`);
+  else if(r.view===3) out.push(`${ex.id==='clinic'?'Clinic B':'Group B'}'s mean is ${w(r.b.mean)}, ${Math.abs(r.diff)<1e-9?'no gap at all: the two groups match.':'a gap of '+w(Math.abs(r.diff))+(r.diff<0?' (B is lower).':'.')} A typical value sits about ${w(r.madP)} from its group's mean. ${Math.abs(r.diff)<1e-9?'':'The gap is '+f(r.kM,2)+' times that. '}${r.kM<1?'Under 1: the groups overlap a lot.':r.kM>2?'Over 2: the groups are clearly different.':'Between 1 and 2: some real difference, with overlap.'}`);
+  else out.push(`Spread: the middle half of the values lies between ${f(a.q1,1)} and ${f(a.q3,1)+u}, a width of <b>${w(a.iqr)}</b> (the IQR, interquartile range). Bigger width means more spread out.`);
+  if(a.out.length) out.push(`The far value ${a.out.map(f).join(', ')}${u} is an <b>outlier</b>. It pulls the mean, but the median hardly moves, so the median is fairer here.`);
+  out.push(r.view===3?'Try it: change "group B is higher by". The two piles slide apart or together.':'Try it: add an outlier with the slider and watch the mean move while the median stays.');
+  return out; },
 talk(p,r,ex){ if(ex.id==='stem'){ const a=r.a, S=STEM(a), o={n:String(a.n),m:fmt(a.med),lo:fmt(a.min),hi:fmt(a.max),k:String(S.out.length),u:String(S.unit/10)}; return [tx('t1.stem',o),tx('t2.stem',o),tx('t3.stem'),tx('t4.stem')]; }
   const u=exT(this,ex,'u'), a=r.a, o={mean:fmt(a.mean),med:fmt(a.med),u,shape:this.shapeT(a.shape),q1:fmt(a.q1),q3:fmt(a.q3),iqr:fmt(a.iqr),mad:fmt(a.mad),n:a.n,
     w:fmt(r.w),lo:fmt(r.b0+r.top*r.w),hi:fmt(r.b0+(r.top+1)*r.w),f1:fmt(a.f1),f2:fmt(a.f2),diff:fmt(Math.abs(r.diff)),k:fmt(r.kM,2),list:a.out.map(fmt).join(', ')};

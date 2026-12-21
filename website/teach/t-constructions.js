@@ -49,6 +49,50 @@ vals(p,r,ex){ const rows=[[tx('v.mode'),tx('m'+r.m)]];
   else rows.push([tx('v.r'),D(r.a)+' cm'],['OP',D(r.b)+' cm'],['PT = √(OP² − r²)',r.okT?D(r.tl)+' cm':tx('no')],[OTP,'90°']);
   if(r.m===5&&r.ok) rows.push([tx('v.per'),D(r.per)+' cm']);
   return rows; },
+simple(p,r,ex){ const out=[], m=r.m, a=D(r.a), b=D(r.b), c=D(r.c), t=fmt(r.th), own=['bangle','notebook','well','kite','rail','roof',null,'honeycomb','tower'][m]===ex.id;
+  const cmp='A <b>compass</b> keeps one distance fixed, so every arc it draws is made of points the <b>same distance</b> from its point.';
+  if(m===0){ out.push(own?`Draw a bangle: a circle with the compass opened to ${a} cm.`:`Draw a circle of radius ${a} cm.`); out.push(cmp);
+    out.push(`Every point on the circle is ${a} cm from the centre O: that is the <b>radius</b>. Straight across, through O, is the <b>diameter</b>: 2 × ${a} = <b>${D(r.d)} cm</b>.`);
+    out.push('Try it: open the compass wider (raise a). The circle grows.'); return out; }
+  if(m===1){ out.push(own?`Draw a notebook page: a rectangle ${a} cm by ${b} cm.`:`Draw a rectangle ${a} cm by ${b} cm.`); out.push('Use the set square for the square corners (90°) and the compass to mark equal lengths.');
+    out.push(`The two <b>diagonals</b> (corner to opposite corner) are equal: each is about <b>${D(r.diag)} cm</b>, the long side of a right triangle with sides ${a} and ${b}.`);
+    out.push('Carpenters check a frame is a true rectangle by measuring both diagonals.');
+    out.push('Try it: make a = b. It becomes a square.'); return out; }
+  if(m===2){ out.push(own?`Two houses, A and B, are ${a} cm apart on the map. Where can a well go that is equally far from both?`:`Draw the line that cuts AB (${a} cm) in half at a square corner.`); out.push(cmp);
+    out.push('Open the compass to more than half of AB. Draw arcs from A and from B, above and below. Join the two crossing points.');
+    out.push(`That line is the <b>perpendicular bisector</b>: it cuts AB in half (${D(r.h)} cm each side) at 90°. Every point on it is equally far from A and B.`);
+    out.push('Try it: change AB. The line always crosses at the exact middle.'); return out; }
+  if(m===3){ out.push(own?`A kite's nose makes an angle of ${t}° (degrees). The spine must split it exactly in half.`:`Split an angle of ${t}° into two equal halves.`); out.push(cmp);
+    out.push('From the corner O, mark equal distances on both arms. From those marks, draw two equal arcs that cross at X. Join O to X.');
+    out.push(`OX is the <b>angle bisector</b>: ${t}° ÷ 2 = <b>${fmt(r.ht,1)}°</b> on each side.`);
+    out.push('Try it: set the angle to 90°. Bisecting gives 45°.'); return out; }
+  if(m===4){ out.push(own?`A second rail must run parallel to the first, ${b} cm away.`:`Draw a line through P parallel to line l, ${b} cm away.`); out.push('<b>Parallel</b> lines never meet: they stay the same distance apart.');
+    out.push(`Draw any slanted line through P to l. Copy the ${t}° angle it makes with l, at P, with the compass. Equal angles in the same position make the lines <b>parallel</b>.`);
+    out.push(`So the new line stays ${b} cm from l everywhere.`);
+    out.push('Try it: change the angle. The slanted line moves, but the new line stays parallel.'); return out; }
+  if(m===5){ out.push(own?`A roof truss is a triangle with sides ${a}, ${b} and ${c} cm.`:`Draw a triangle with sides ${a}, ${b} and ${c} cm.`); out.push(cmp);
+    out.push(`Draw AB = ${a} cm. From A draw an arc of ${b} cm; from B an arc of ${c} cm. Where they cross is the third corner C.`);
+    out.push(r.ok?`Each side is shorter than the other two added, so the arcs meet: a triangle with perimeter (distance round) <b>${D(r.per)} cm</b>.`:`But one side is <b>not shorter</b> than the other two added, so the arcs never meet: <b>no triangle</b> is possible.`);
+    out.push('Try it: make c bigger than a + b. The arcs stop crossing.'); return out; }
+  if(m===6){ out.push(`Draw a triangle with sides ${a} cm and ${b} cm and an angle of ${t}° (degrees) between them.`); out.push('Two sides and the angle <b>between</b> them fix exactly one triangle.');
+    out.push(`Draw AB = ${a} cm. At A, measure ${t}° with a protractor. Mark AC = ${b} cm along that arm, then join B to C.`);
+    out.push(`The third side BC comes out about <b>${D(r.c3)} cm</b>.`);
+    out.push('Try it: open the angle wider. BC gets longer.'); return out; }
+  if(m===7){ out.push(own?`Bees build hexagons. Draw one inside a circle of radius ${a} cm.`:`Draw a regular hexagon in a circle of radius ${a} cm.`); out.push(cmp);
+    out.push(`Keep the compass at ${a} cm and step round the circle from any point: it fits <b>exactly 6 times</b>. Join the marks.`);
+    out.push(`Each side equals the radius, ${a} cm, so the distance round is 6 × ${a} = <b>${D(r.hp)} cm</b>.`);
+    out.push('Try it: join every other mark. You get an equilateral triangle.'); return out; }
+  if(m===8){ out.push(own?`Three villages sit at the corners of a triangle with sides ${a}, ${b} and ${c} cm. Where should a tower go to be equally far from all three?`:`Find the circle through all three corners of a triangle with sides ${a}, ${b}, ${c} cm.`);
+    if(!r.ok){ out.push(`One side is not shorter than the other two added, so <b>no triangle</b> exists and there is no such circle.`); out.push('Try it: make the longest side shorter than the other two added.'); return out; }
+    out.push('Draw the <b>perpendicular bisectors</b> (lines cutting each side in half at 90°) of two sides. They cross at O.');
+    out.push(`O is equally far from all three corners: about <b>${D(r.R)} cm</b>. A circle of that radius passes through every corner.`);
+    out.push('Try it: make it a right triangle. O moves to the middle of the longest side.'); return out; }
+  out.push(`A circle has radius ${a} cm. A point P is ${b} cm from the centre O. Draw the lines from P that just touch the circle (tangents).`);
+  if(!r.okT){ out.push(`P is ${b} cm from O, not more than the radius ${a} cm: it is <b>on or inside</b> the circle, so no tangent from P can be drawn.`); out.push('Try it: move P further out (b bigger than a).'); return out; }
+  out.push('A <b>tangent</b> touches the circle at one point T, at a right angle (90°) to the radius OT.');
+  out.push('Halve OP to find its middle M. A circle centred at M through O and P cuts the first circle at the two touching points.');
+  out.push(`Each tangent is √(${b}² − ${a}²) ≈ <b>${D(r.tl)} cm</b> (√ means square root; ² means times itself).`);
+  out.push('Try it: move P closer to the circle. The tangents get shorter.'); return out; },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const K=r.key, o={a:D(r.a),b:D(r.b),c:D(r.c),t:fmt(r.th),d:D(r.d),dg:D(r.diag),h:D(r.h),ht:fmt(r.ht,1),c3:D(r.c3),p:D(r.hp),R:D(r.R),L:D(r.tl)};
   return [tx(K+'.t1'+(((r.m===5||r.m===8)&&!r.ok)||(r.m===9&&!r.okT)?'x':''),o),tx(K+'.t2',o),tx(K+'.t3',o),tx(K+'.t4',o)]; },

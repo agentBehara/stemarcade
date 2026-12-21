@@ -26,6 +26,15 @@ calc(p){ const a=Math.round(p.a), b=Math.round(p.b), fa=primes(a), fb=primes(b),
   fa.forEach(x=>{ const i=ob.indexOf(x); if(i>=0){ com.push(x); ob.splice(i,1); } else oa.push(x); });
   const H=gcd(a,b), L=a/H*b; return {a,b,fa,fb,com,oa,ob,H,L,all:[...com,...oa,...ob].sort((x,y)=>x-y),pa:a*b}; },
 vals(p,r,ex){ const u=exT(this,ex,'u'); return [['a',fmt(r.a)+' '+u],['b',fmt(r.b)+' '+u],[tx('v.fa'),pw(r.fa)],[tx('v.fb'),pw(r.fb)],[tx('v.com'),pw(r.com)],[tx('v.H'),fmt(r.H)],[tx('v.L'),fmt(r.L)],[tx('v.chk'),fmt(r.H*r.L)+' = '+fmt(r.pa)]]; },
+simple(p,r,ex){ const out=[], f=fmt, a=r.a, b=r.b, H=r.H, L=r.L, id=ex.id;
+  const ka=L/a, kb=L/b, na=a/H, nb=b/H, pl=(n,w1,w2)=>`${f(n)} ${n===1?w1:w2}`, hasP=/[²³⁴⁵⁶⁷⁸⁹]/.test(pw(r.fa)+pw(r.fb));
+  out.push({bells:`Two bells ring every ${a} and every ${b} minutes. They ring together now. When again?`,sweets:`Pack ${a} toffees and ${b} chocolates into equal boxes, one kind per box, none left over. How big can a box be?`,lights:`Two traffic lights change every ${a} and every ${b} seconds. When do they change together again?`,tiles:`A floor is ${a} cm by ${b} cm. What is the biggest square tile that fits with no cutting?`}[id]);
+  out.push(`Break each number into <b>primes</b> (numbers only 1 and itself divide: 2, 3, 5, 7…): ${a} = ${pw(r.fa)}, ${b} = ${pw(r.fb)}.${hasP?' (2³ means 2 × 2 × 2.)':''}`);
+  out.push(r.com.length?`<b>HCF</b> (highest common factor, the biggest number dividing both): multiply the shared primes${r.com.length>1?`, ${pw(r.com)}`:''} = <b>${f(H)}</b>.`:'They share no primes, so the <b>HCF</b> (highest common factor) is <b>1</b>.');
+  out.push(`<b>LCM</b> (lowest common multiple, the smallest number both go into): every prime, as often as it appears in either: ${pw(r.all)} = <b>${f(L)}</b>.`);
+  out.push(id==='bells'?`So: together after <b>${f(L)} minutes</b> (bell 1 rings ${pl(ka,'time','times')}, bell 2 rings ${pl(kb,'time','times')}).`:id==='lights'?`So: together every <b>${f(L)} seconds</b>.`:id==='sweets'?`So: boxes of <b>${f(H)}</b>, making ${pl(na,'box','boxes')} of toffees and ${pl(nb,'box','boxes')} of chocolates.`:`So: <b>${f(H)} cm</b> tiles, ${pl(na,'tile','tiles')} by ${pl(nb,'tile','tiles')}.${H===1?' (Tiny tiles: the sides share no factor.)':''}`);
+  out.push(a===b?'Try it: the numbers are equal, so HCF = LCM. Move one slider to split them.':'Try it: make one number a multiple of the other (like 6 and 12). The HCF becomes the small one, the LCM the big one.');
+  return out; },
 talk(p,r,ex){ const u=exT(this,ex,'u'), o={a:r.a,b:r.b,fa:pw(r.fa),fb:pw(r.fb),c:pw(r.com),all:pw(r.all),H:r.H,L:r.L,u,na:r.a/r.H,nb:r.b/r.H,ka:r.L/r.a,kb:r.L/r.b};
   return [tx('t1',o),tx('t2',o),tx('t3',o),tx('t4.'+ex.id,o),tx('t5',{a:r.a,b:r.b,H:r.H,na:r.a/r.H,nb:r.b/r.H,s:r.a+r.b})]; },
 draw(c,W,H,p,r,t,ex){

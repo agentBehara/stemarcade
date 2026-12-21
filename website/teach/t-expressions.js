@@ -48,6 +48,48 @@ vals(p,r,ex){ const rows=[[tx('v.mode'),tx('m'+r.m)],['x',N(r.x)]];
   else if(r.m===6) rows.push([tx('v.rule'),r.e],['n',String(r.n)],[tx('v.sticks'),String(r.v)]);
   else rows.push([tx('v.base'),fmt(r.base)],['%',N(r.b)],[tx('v.mul'),fmt(r.mul,2)],[tx('v.total'),fmt(r.v,2)]);
   return rows; },
+simple(p,r,ex){ const out=[], m=r.m, x=r.x, a=r.a, b=r.b, own=['shop','canteen','cricket','grocery','garden','fruit','match','tax'][m]===ex.id;
+  const L='A letter like x stands for a number we can change; "3x" means 3 × x.';
+  if(m===0){ out.push(own?`Notebooks cost ${a} each, plus ${N(b)} for a bag. You buy x notebooks; here x = ${N(x)}.`:`The expression ${r.e}, with x = ${N(x)}.`);
+    out.push(`An <b>expression</b> is a recipe for a number. ${L}`);
+    out.push(`${r.e} has two <b>terms</b> (parts joined by + or −): ${T(a,'x')} (the number in front, ${a}, is the <b>coefficient</b>) and ${N(b)} (a fixed number, the <b>constant</b>).`);
+    out.push(`Put x = ${N(x)}: ${a} × ${P(x)}${S(b)} = <b>${N(r.v)}</b>.${own&&x<0?' (A negative number of notebooks makes no sense in a shop.)':''}`);
+    out.push('Try it: change x. One rule gives the bill for any number of notebooks.'); return out; }
+  if(m===1){ out.push(own?`${N(x)} friends each buy a juice (${a}) and a sandwich (${N(b)}).`:`Compare ${a} + ${N(b)} × ${P(x)} with (${a} + ${N(b)}) × ${P(x)}.`);
+    out.push('<b>Order of operations</b>: brackets first, then × and ÷, then + and −.');
+    out.push(`Without brackets: ${a} + ${P(b)} × ${P(x)} = <b>${N(r.v1)}</b> (only the sandwich is multiplied).`);
+    out.push(`With brackets: (${a} + ${P(b)}) × ${P(x)} = <b>${N(r.v2)}</b>. ${r.v1===r.v2?'Here they happen to match.':'Brackets change the answer, so the bill needs them.'}`);
+    out.push('Try it: change the number of friends. The gap between the two answers grows.'); return out; }
+  if(m===2){ out.push(own?`Two batters score ${N(x)} and ${N(b)}. Another pair scores ${N(r.x1)} and ${N(r.b1)}. Same total?`:`Compare ${N(x)} + ${P(b)} with ${N(r.x1)} + ${P(r.b1)}, without adding.`);
+    out.push('You can often <b>compare</b> two expressions by looking at how they differ, with no adding at all.');
+    out.push(`One number went up by 1 and the other down by 1, so the sums are <b>equal</b> (both ${N(r.s)}).`);
+    out.push(`Also: ${a} × ${P(r.x1)} is exactly ${a} more than ${a} × ${P(x)}: one extra group of ${a}.`);
+    out.push('Try it: move x. The two sums always stay equal.'); return out; }
+  if(m===3){ out.push(own?`At the shop you add up prices ${a}, ${N(x)} and so on.`:`Numbers ${a}, ${N(x)} and ${N(b)}.`);
+    out.push('For + and × you can <b>swap</b> the order and <b>group</b> in any way: the answer is the same.');
+    out.push(`${a} + ${P(x)} = ${P(x)} + ${a} = <b>${N(r.s)}</b>. ${a} × ${P(x)} × ${P(b)} = (${a} × ${P(b)}) × ${P(x)} = <b>${N(r.p)}</b>.`);
+    out.push(`But not for − : ${a} − ${P(b)} = ${N(r.m1)}, while ${P(b)} − ${a} = ${N(r.m2)}.`);
+    out.push('Try it: set b so that a × b is 100. Then the product is easy to do in your head.'); return out; }
+  if(m===4){ out.push(own?`A garden bed is ${a} m wide and (x + ${N(b)}) m long, with x = ${N(x)}.`.replace('+ −','− '):`Expand ${r.fa} with x = ${N(x)}.`);
+    out.push(`The <b>distributive property</b>: a number outside brackets multiplies <b>each</b> term inside. ${L}`);
+    out.push(`${r.fa} = ${a} × x + ${a} × ${P(b)} = <b>${r.ex}</b>.`);
+    out.push(`Check with x = ${N(x)}: ${a} × ${P(x+b)} = ${N(r.v)}, and ${a} × ${P(x)} + ${N(r.ab)} = ${N(r.v)} too.${own&&x+b<=0?' (A length of 0 or less is not a real garden.)':''}`);
+    out.push('Try it: change x. Both forms always give the same area.'); return out; }
+  if(m===5){ out.push(own?`A fruit stall: bags of x apples and loose apples. Expression: ${r.e}.`:`Simplify ${r.e}.`);
+    out.push(`<b>Like terms</b> have the same letter part: x-terms join x-terms, plain numbers join plain numbers. ${L}`);
+    out.push(`x-terms: ${a}x + 2x = ${a+2}x. Numbers: ${N(b)} + 3 = ${N(b+3)}. So it becomes <b>${r.rs}</b>.`);
+    out.push(`Check with x = ${N(x)}: both forms give ${N(r.v)}.`);
+    out.push('Try it: change x. The long form and the short form always agree.'); return out; }
+  if(m===6){ out.push(own?`Matchstick shapes in a row: the first uses ${r.s1}, and each new shape adds ${a}.`:`A pattern that starts at ${r.s0} and adds ${a} for each shape.`);
+    out.push('Write the rule with n, the <b>shape number</b>: start + step × n.');
+    out.push(`Rule: <b>${r.e}</b>. For n = ${r.n}: ${a} × ${r.n} + ${r.s0} = <b>${r.v}</b> matchsticks.${x!==r.n?' (The shape number must be 1 to 40, so the board uses '+r.n+'.)':''}`);
+    out.push(`With 100 matchsticks you can make ${r.k} ${r.k===1?'shape':'shapes'}.`);
+    out.push('Try it: raise x (the shape number). Each step adds the same number of sticks.'); return out; }
+  out.push(own?`${a} ${a===1?'item':'items'} at ${N(x)} each, ${b<0?'with':'plus'} ${b<0?Math.abs(b)+'% off':b+'% tax'} (% means "out of 100").`:`Price ${a} × ${N(x)}, then ${b<0?'take off':'add'} ${Math.abs(b)}% (% means "out of 100").`);
+  out.push(`Rewrite to see the meaning: x ${b<0?'−':'+'} ${Math.abs(b)/100}x = ${fmt(r.mul,2)}x. Multiplying by ${fmt(r.mul,2)} ${b<0?'takes off':'adds'} ${Math.abs(b)}% in one step.`);
+  out.push(`Before tax: ${a} × ${N(x)} = ${fmt(r.base)}. ${b<0?'Taken off':'Tax'}: ${fmt(Math.abs(r.tax),2)}.`);
+  out.push(`Total: ${fmt(r.mul,2)} × ${fmt(r.base)} = <b>${fmt(r.v,2)}</b>.`);
+  out.push('Try it: set the tax to 0. The total equals the price.'); return out; },
 talk(p,r,ex){ const K=r.key, o={x:N(r.x),a:r.a,b:N(r.b),v:N(r.v),e:r.e};
   if(r.m===0) Object.assign(o,{ax:T(r.a,'x'),calc:r.a+' × '+P(r.x)+S(r.b)});
   else if(r.m===1) Object.assign(o,{v1:N(r.v1),v2:N(r.v2),b:P(r.b),x:P(r.x)});

@@ -33,6 +33,23 @@ calc(p){ const view=VIEWS.includes(p.v)?p.v:'▮', V=['a','b','c','d'].map(k=>cl
 vals(p,r,ex){ const u=UNIT[ex.id]||'', nm=i=>tx(ex.id+'.c'+(i+1));
   const o=r.V.map((x,i)=>[ICON[ex.id][i]+' '+nm(i),fmt(x,0)+u+(r.view==='◔'?' · '+fmt(r.ang[i],1)+'°':'')]);
   o.push([tx('v.T'),fmt(r.T,0)+u],[tx('v.big'),nm(r.bi)],[tx(r.view==='☺'?'v.key':'v.pc'),r.view==='☺'?ICON[ex.id][0]+' = '+r.key:nm(0)+' '+fmt(r.pc[0],1)+' %']); return o; },
+simple(p,r,ex){ const out=[], u=UNIT[ex.id]||'', nm=i=>tx(ex.id+'.c'+(i+1)), V=r.V, f0=v=>fmt(v,0), list=V.map((x,i)=>`${nm(i)}: ${f0(x)}${u}`).join(', '), C=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const what={fruits:'Favourite fruits of a class',rain:'Rain each month, in mm (millimetres)',sports:'Points for each house on sports day',budget:'How a family spends its money each month',pets:'Pets the students have',temp:'Temperature through one day, in °C',classes:'Boys and girls in two classes',marks:'How many students scored in each range of marks'}[ex.id];
+  out.push(`${what}. ${C(list)}.`);
+  if(!r.T){ out.push('Every value is 0, so there is nothing to draw yet.'); out.push('Try it: raise one value slider.'); return out; }
+  const v=VKEY[r.view], iv=IV[ex.id]||[0,10,20,30,40];
+  out.push({b:'A <b>bar graph</b> draws one bar per item; the taller the bar, the bigger the number.',p:'A <b>pictograph</b> uses a picture for a fixed number of things (the <b>key</b>), so big numbers fit.',c:'A <b>pie chart</b> is a circle cut into slices; each slice shows a share of the whole. The full circle is 360° (degrees).',t:'A <b>tally</b> counts with strokes: one stroke per item, and the 5th stroke crosses the other four.',l:'A <b>line graph</b> joins the points in order, so you see how a value changes over time.',s:'A <b>stacked bar</b> piles parts on top of each other, so the whole bar is the total.',h:'A <b>histogram</b> is a bar graph for number ranges (intervals); the bars touch because the ranges touch.',i:'A <b>spreadsheet</b> keeps the data in boxes (cells) in rows and columns, and can do the sums for you.'}[v]);
+  if(v==='p'){ const s=V[0]/r.key; out.push(`Key: one ${ICON[ex.id][0]} = ${r.key}. ${C(nm(0))}: ${f0(V[0])} ÷ ${r.key} = ${fmt(s,1)} ${s===1?'picture':'pictures'}${Number.isInteger(s)?'':' (a part picture shows the leftover)'}.`); }
+  else if(v==='c') out.push(`${C(nm(0))}'s slice: ${f0(V[0])} ÷ ${f0(r.T)} × 360 ${Number.isInteger(r.ang[0]*10)?'=':'≈'} <b>${fmt(r.ang[0],1)}°</b>, which is ${fmt(r.pc[0],1)}% of the whole.`);
+  else if(v==='t') out.push(`${C(nm(0))}: ${Math.floor(V[0]/5)} ${Math.floor(V[0]/5)===1?'group':'groups'} of five and ${V[0]%5} more = <b>${f0(V[0])}</b>.`);
+  else if(v==='l'){ const dl=[1,2,3].map(i=>V[i]-V[i-1]), si=dl.indexOf(Math.max(...dl)); out.push(dl[si]>0?`The steepest climb is from ${nm(si)} to ${nm(si+1)}: up <b>${f0(dl[si])}${u}</b>.`:'The line never goes up: every step stays level or falls.'); }
+  else if(v==='s'&&ex.pairs){ const g1=V[0]+V[1], g2=V[2]+V[3]; out.push(`Class 8 has ${f0(g1)}, Class 9 has ${f0(g2)}. Girls make ${fmt(g1?V[1]/g1*100:0,1)}% of Class 8 and ${fmt(g2?V[3]/g2*100:0,1)}% of Class 9.`); }
+  else if(v==='h') out.push(`Each bar covers a range ${fmt(iv[1]-iv[0])} wide. The tallest is <b>${fmt(iv[r.bi])}–${fmt(iv[r.bi+1])}</b>: the most common range.`);
+  else if(v==='i') out.push(`The total cell adds the column: ${f0(r.T)}. A share cell divides: ${f0(V[0])} ÷ ${f0(r.T)} × 100 ≈ ${fmt(r.pc[0],1)}%.`);
+  else out.push(`The tallest bar is <b>${nm(r.bi)}</b> (${f0(r.mx)}${u}). The shortest is ${nm(r.mi)} (${f0(V[r.mi])}${u}).`);
+  out.push(`All together: ${V.map(f0).join(' + ')} = <b>${f0(r.T)}${ex.id==='temp'?'':u}</b>.${ex.id==='temp'?' (Adding temperatures has no real meaning; the average, '+fmt(r.mean,1)+' °C, does.)':` ${C(nm(r.bi))} is the biggest part: ${fmt(r.pc[r.bi],1)}%.`}`);
+  out.push('Try it: switch the chart type. The same numbers, drawn a different way.');
+  return out; },
 talk(p,r,ex){ const nm=i=>tx(ex.id+'.c'+(i+1)), u=UNIT[ex.id]||'';
   const o={n1:nm(0),v1:fmt(r.V[0],0)+u,big:nm(r.bi),vb:fmt(r.mx,0)+u,k:r.key,icon:ICON[ex.id][0],s1:fmt(r.V[0]/r.key,1),T:fmt(r.T,0),a1:fmt(r.ang[0],1),pb:fmt(r.pc[r.bi],1),
     n4:nm(3),d:fmt(r.V[0]-r.V[3],0),mean:fmt(r.mean,1),d2:fmt(r.mx-r.V[3],0),p1:fmt(r.pc[0],1)};

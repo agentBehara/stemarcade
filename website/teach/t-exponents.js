@@ -35,6 +35,26 @@ examples:[
 calc(p){ const B=p.b==='2'||p.b===2?'2':'10', b=+B, k=KK(p), bn=Math.pow(b,p.n/k), v=p.a*bn; return {B,b,k,bn,v,L:Math.log10(v),pw:PW(B,p.n,k),r1:Math.pow(b,1/k)}; },   // B: the base as text (10 when unset)
 vals(p,r,ex){ const u=exT(this,ex,'u');
   const o=[[tx('v.pow'),`${fmt(p.a)} × ${r.pw}`],[r.pw,std(r.bn)],[tx('v.std'),std(r.v)+U(u)],[tx('v.sci'),sci(r.v)+U(u)],[tx('v.dig'),r.v>=1?fmt(Math.floor(r.L)+1):'—']]; if(r.k>1) o.splice(2,0,[`(${r.k===2?'√':r.k===3?'∛':'¹²√'}${r.B})${sup(p.n)}`,std(r.bn)]); return o; },
+simple(p,r,ex){ const f=fmt, u=exT(this,ex,'u'), uu=U(u), B=r.B, n=p.n, k=r.k, out=[], an=Math.abs(n);
+  const st={bacteria:`One germ (bacterium) splits into 2, then each of those splits again, and so on. We start with ${f(p.a)} and count ${n} doublings.`,
+    sun:`The Sun is very far away: about ${f(p.a)} × ${r.pw} m (metres) from Earth.`,
+    virus:`A virus is tiny: about ${f(p.a)} × ${r.pw} m (metres) across.`,
+    storage:`A phone holds ${f(p.a)} × ${r.pw} bytes (a byte stores one letter).`,
+    piano:`A piano key sounds at ${f(p.a)} Hz (hertz: shakes per second). We go ${n} keys up; each key multiplies the sound by the same small amount.`,
+    camera:`A camera lens setting (f-number) starts at ${f(p.a)}. We turn it ${n} stops (clicks); each stop multiplies by the same amount.`}[ex.id];
+  const own=({bacteria:'2/1',sun:'10/1',virus:'10/1',storage:'2/1',piano:'2/12',camera:'2/2'}[ex.id])===B+'/'+k;
+  out.push(own?st:`The board now works out ${f(p.a)} × ${r.pw}${k>1?` (${B} to the power ${n}/${k})`:''}.`);
+  out.push(k>1?`A <b>power</b> means multiplying again and again. Here each step multiplies by the ${k===2?'square root':k===3?'cube root':k+'th root'} of ${B} (a number that, multiplied by itself ${k} times, gives ${B}): about ${f(r.r1,4)}. ${k} steps make ×${B}.`
+    :n<0?`A <b>power</b> counts repeated multiplying. A negative power counts <b>dividing</b>: ${B}${sup(n)} (${B} to the power ${n}) means divide by ${B}, ${an} times.`
+    :`A <b>power</b> counts repeated multiplying: ${B}${sup(n)} (${B} to the power ${n}) means ${n===0?'multiply by '+B+' zero times, which leaves 1':`${B} × ${B} × … (${an} ${an===1?'copy':'copies'} of ${B}) multiplied together`}.`);
+  if(k>1) out.push(`${an} step${an===1?'':'s'}${n<0?' down (dividing)':''}: ${B}^(${n}/${k}) ≈ ${std(r.bn)}. Then ${f(p.a)} × ${std(r.bn)} ≈ <b>${std(r.v)}${uu}</b>.`);
+  else { const sh=+std(r.bn).replace(/,/g,''), sv=+std(r.v).replace(/,/g,''), e=isFinite(sh)&&isFinite(sv)&&Math.abs(p.a*sh-sv)<=1e-9*Math.abs(sv)?'=':'≈';
+    const e0=isFinite(sh)&&Math.abs(r.bn-sh)<=1e-12*r.bn?'=':'≈';
+    out.push(`${B}${sup(n)} ${e0} ${std(r.bn)}. ${r.bn>=1e15?'Times '+f(p.a)+' gives':`So ${f(p.a)} × ${std(r.bn)} ${e}`} <b>${std(r.v)}${uu}</b>.${own&&(ex.id==='bacteria'||ex.id==='storage')&&r.v<1?' (Less than 1 whole '+(ex.id==='storage'?'byte':'germ')+' cannot really exist: the negative power only shows dividing.)':''}${own&&ex.id==='bacteria'&&Math.abs(p.a-Math.round(p.a))>1e-9?' (Real germs come whole, so start with a whole number.)':''}`); }
+  if(r.v>=1e5||r.v<1e-3) out.push(`That has too many zeros to read easily, so we write it in <b>scientific notation</b>: a number from 1 to 10, times a power of 10: <b>${sci(r.v)}${uu}</b>.`);
+  else out.push(`In <b>scientific notation</b> (a number from 1 to 10, times a power of 10) it is ${sci(r.v)}${uu}.`);
+  out.push(!own?`Try it: raise the power by ${k}. The answer grows ${B} times.`:{bacteria:'Try it: add 10 to the power. The count grows about 1,000 times (2¹⁰ = 1,024).',sun:'Try it: lower the power by 1. The distance becomes 10 times smaller.',virus:'Try it: make the power more negative. The size shrinks 10 times per step.',storage:'Try it: add 10 to the power. The storage grows 1,024 times (from MB to GB).',piano:'Try it: set 12 keys up. The sound is exactly twice as high (an octave).',camera:'Try it: add 2 stops. The f-number doubles.'}[ex.id]);
+  return out; },
 talk(p,r,ex){ const u=exT(this,ex,'u'), B=r.B;
   const t1=tx('t1',{a:fmt(p.a),pw:r.pw,std:std(r.v)+U(u),sci:sci(r.v)+U(u)});
   const t2=tx('t2',{p:r.pw,q:PW(B,p.n+2*r.k,r.k),b:B});

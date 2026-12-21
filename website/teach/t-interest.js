@@ -33,6 +33,43 @@ vals(p,r,ex){ const lP=exT(this,ex,'lP'), lr=exT(this,ex,'lr'), ln=exT(this,ex,'
   if(ex.id==='shop') return [[lP,fmt(p.P)],[lr,fmt(p.r)+' %'],[tx('v.after'),m2(r.a)],[tx('v.tax'),fmt(p.x)+' %'],[tx('v.each'),m2(r.fin)],[ln,String(r.items)],[tx('v.total'),m2(r.total)]];
   if(ex.id==='town') return [[lP,fmt(p.P)],[lr,fmt(p.r)+' %'],[ln,fmt(p.n)],[tx('v.pop')+' = P(1 + R/100)ⁿ',fmt(r.pop)],[tx('v.simple'),fmt(p.P+r.SI)]];
   return [[lP,fmt(p.P)],[lr,fmt(p.r)+' %'],[ln,fmt(p.n)],[tx('v.si')+' = P × R × n ÷ 100',m2(r.SI)],[tx('v.asi'),m2(r.Asi)],[tx('v.aci')+' = P(1 + R/100)ⁿ',m2(r.Aci)],[tx('v.ci'),m2(r.CI)],[tx('v.gap'),m2(r.gap)]]; },
+simple(p,r,ex){ const out=[], P=fmt(p.P), R=fmt(p.r), n=p.n, id=ex.id, yr=n===1?'year':'years', pc='% (per cent means "out of 100")';
+  if(id==='bank'){ out.push(`You save ${P} in a bank at ${R}${pc} a year, for ${n} ${yr}.`);
+    out.push('<b>Interest</b> is the extra money the bank pays you. <b>Simple</b> interest pays the same amount every year; <b>compound</b> interest also pays interest on the interest already earned.');
+    out.push(`Simple: ${P} × ${R} ÷ 100 = ${m2(p.P*p.r/100)} a year, × ${n} = <b>${m2(r.SI)}</b>. Total ${m2(r.Asi)}.`);
+    out.push(p.r===0?'At 0% nothing grows: both ways stay at '+P+'.':`Compound: multiply by ${fmt(r.g,3)} each year, ${n} ${n===1?'time':'times'}: <b>${m2(r.Aci)}</b>. That is ${m2(r.gap)} more than simple.`);
+    out.push('Try it: raise the years. The compound line pulls further ahead.'); return out; }
+  if(id==='loan'){ out.push(`You borrow ${P} for a phone at ${R}${pc} a year, and pay it back over ${n} ${yr} (${r.m} months).`);
+    out.push('An <b>EMI</b> is the same payment every month. Each one pays that month\'s interest first; the rest cuts what you still owe.');
+    out.push(p.r===0?`At 0% there is no interest: ${P} ÷ ${r.m} = <b>${m2(r.emi)}</b> a month.`:`Monthly rate: ${R} ÷ 12 = ${fmt(r.i*100,3)}%. The bank's EMI rule then gives <b>${m2(r.emi)}</b> a month.`);
+    out.push(`Total paid: ${m2(r.emi)} × ${r.m} = ${m2(r.tot)}, which is ${P} borrowed + <b>${m2(r.int)}</b> interest.`);
+    out.push('Try it: make the loan longer. The EMI shrinks, but the total interest grows.'); return out; }
+  if(id==='shop'){ out.push(`A jacket is marked ${P}. The shop gives ${R}${pc} off, then adds ${fmt(p.x)}% tax.`);
+    out.push('A percentage is a part out of 100. Find it with: amount × percent ÷ 100.');
+    out.push(`Discount: ${P} × ${R} ÷ 100 = ${m2(r.d)}, so the price drops to ${m2(r.a)}.`);
+    out.push(`Tax: ${m2(r.a)} × ${fmt(p.x)} ÷ 100 = ${m2(r.tax)}, so you pay <b>${m2(r.fin)}</b> each${r.items>1?`, or ${m2(r.total)} for ${r.items}`:''}. ${r.k<1?'Still less than the marked price.':r.k>1?'More than the marked price!':'Exactly the marked price.'}`);
+    out.push('Try it: set the discount and the tax both to 20%. You do not end up back at the marked price.'); return out; }
+  if(id==='town'){ out.push(`A town has ${P} people and grows ${R}% a year. How many after ${n} ${yr}?`);
+    out.push('Growth by a percent each year is <b>compound</b>: each year adds a percent of the <b>new</b>, bigger number.');
+    out.push(`Each year multiply by 1 + ${R}/100 = ${fmt(r.g,3)}. After ${n} ${yr}: about <b>${fmt(r.pop)}</b> people.`);
+    out.push(p.r===0?'At 0% the town stays the same.':`Adding just ${R}% of the starting number each year would give only ${fmt(p.P+r.SI)}. It doubles in about 72 ÷ ${R} ${Math.abs(r.y72*10-Math.round(r.y72*10))<1e-9?"=":"≈"} ${fmt(r.y72,1)} years.`);
+    out.push('Try it: raise the growth rate. The curve bends upward faster.'); return out; }
+  if(id==='tip'){ out.push(`A restaurant bill is ${P}. You add a ${R}${pc} tip and ${r.np} ${r.np===1?'person pays':'people share it'}.`);
+    out.push('Adding a percent: the extra is amount × percent ÷ 100. Or in one step, multiply by 1 + percent/100.');
+    out.push(`Tip: ${P} × ${R} ÷ 100 = ${m2(r.tip)}. Total: ${P} + ${m2(r.tip)} = <b>${m2(r.tt)}</b> (the same as ${P} × ${fmt(1+p.r/100,3)}).`);
+    out.push(r.np>1?`Each pays ${m2(r.tt)} ÷ ${r.np} ${Math.abs(r.pp*100-Math.round(r.pp*100))<1e-6?'=':'≈'} <b>${m2(r.pp)}</b>.`:'One person pays it all.');
+    out.push('Try it: set the tip to 0. The total is just the bill.'); return out; }
+  if(id==='votes'){ out.push(`The winner got ${P} votes, which was ${R}% of all votes. How many votes were there in total?`);
+    if(p.r===0){ out.push('With 0% we cannot work back: any total gives 0 votes at 0%.'); out.push('Try it: raise the percent above 0.'); return out; }
+    out.push('Work backwards: find <b>1%</b> first, then 100%.');
+    out.push(`1%: ${P} ÷ ${R} = ${fmt(p.P/p.r,2)}. 100%: ${fmt(p.P/p.r,2)} × 100 ${Number.isInteger(r.whole)?'=':'≈'} <b>${fmt(r.whole,1)}</b> votes.${Number.isInteger(r.whole)?'':' (Real vote counts are whole numbers, so the percent was rounded.)'}`);
+    out.push(`Check: ${R}% of ${fmt(r.whole,1)} is ${P}.`);
+    out.push('Try it: halve the percent. The total doubles.'); return out; }
+  out.push(`Something truly weighs ${P} g, but the scale shows ${m2(r.meas)} g.`);
+  out.push('<b>Percent error</b> compares the mistake with the true value: error ÷ true value × 100.');
+  out.push(`Error: ${m2(r.meas)} − ${P} = ${m2(r.diff)} g. Percent error: ${m2(r.diff)} ÷ ${P} × 100 = <b>${R}%</b>.`);
+  out.push('The same error matters more on a small amount than on a big one.');
+  out.push('Try it: set the error to 0%. The scale reads exactly right.'); return out; },
 talk(p,r,ex){ const P=fmt(p.P), R=fmt(p.r), n=fmt(p.n), id=ex.id;
   if(id==='tip') return [tx('t1.tip',{P,R,t:m2(r.tip),T:m2(r.tt)}),tx('t2.tip',{P,R,m:fmt(1+p.r/100,3),T:m2(r.tt)}),tx('t3.tip',{n:r.np,e:m2(r.pp)}),tx('t4.tip')];
   if(id==='votes') return [tx(p.r>0?'t1.votes':'t1.vz',{P,R,W:fmt(r.whole,1)}),tx('t2.votes',{P,R}),tx('t3.votes'),tx('t4.votes')];

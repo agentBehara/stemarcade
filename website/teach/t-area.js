@@ -39,6 +39,59 @@ vals(p,r,ex){ if(['leaf','para','trap','split'].includes(ex.id)){ const S=this.s
   if(ex.id==='floor') return base.concat([[lx+' x',fm(p.x)+' m'],[tx('v.area')+' = a × b',fm(r.A)+' m²'],[tx('v.tile')+' = x²',fm(r.T)+' m²'],[tx('v.tiles'),fm(r.tiles)],[tx('v.per'),fm(r.P)+' m']]);
   if(ex.id==='garden') return base.concat([[lx+' x',fm(r.gate)+' m'],[tx('v.per')+' = 2(a + b)',fm(r.P)+' m'],[tx('v.fence')+' = P − x',fm(r.F)+' m'],[tx('v.area'),fm(r.A)+' m²']]);
   return base.concat([[lx+' x',fm(r.xw)+' m'],[tx('v.area')+' = a × b',fm(r.A)+' m²'],[tx('v.win')+' = 2x²',fm(r.Wn)+' m²'],[tx('v.paint'),fm(r.S)+' m²'],[tx('v.litre'),fm(r.L)+' L']]); },
+simple(p,r,ex){ const id=ex.id, f=fm, out=[], N=v=>+String(f(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const sq=' m² (square metres: squares 1 m on each side)';
+  if(['leaf','para','trap','split'].includes(id)){ const S=this.shape(p,ex);
+    if(id==='leaf'){ const c=f(S.cell*1e4);
+      out.push(`A leaf about ${f(p.a*100)} cm long and ${f(p.b*100)} cm wide lies on squared paper. Each little square is ${f(p.x*100)} cm on each side, so it covers ${c} cm² (square centimetres).`);
+      out.push('A leaf has a curved edge, so no simple rule fits. Instead we <b>count squares</b>: count the full ones, and count a square as full if half or more of it is covered. Ignore the smaller bits.');
+      out.push(`Here there are ${S.full} full squares and ${S.half} that are half or more covered: ${S.full} + ${S.half} = ${S.full+S.half} squares.`);
+      out.push(`${S.full+S.half} × ${c} ${eq((S.full+S.half)*N(S.cell*1e4),S.est*1e4)} <b>${f(S.est*1e4)} cm²</b>. The true area is about ${f(S.exact*1e4)} cm², so the count is a good <b>estimate</b> (a careful guess).`);
+      out.push('Try it: make the square side smaller. The grid gets finer and the estimate gets closer to the true area.'); }
+    else if(id==='para'){
+      out.push(`A field is a slanted rectangle (a <b>parallelogram</b>: two pairs of parallel sides). Its base is ${f(p.a)} m and its height (the straight-up distance between top and bottom) is ${f(p.b)} m.`);
+      out.push('Cut the triangle off one end and slide it to the other end. Nothing is lost, and the field becomes a <b>rectangle</b>.');
+      out.push(`So area = base × height = ${f(p.a)} × ${f(p.b)} ${eq(N(p.a)*N(p.b),S.A)} <b>${f(S.A)}${sq}</b>.`);
+      out.push(`Use the straight-up height, not the slanting side (that is longer: about ${f(S.side)} m).`);
+      out.push('Try it: move the slant slider. The field leans more, but the area stays the same.'); }
+    else if(id==='trap'){
+      out.push(`A canal has a sloping cross-section (the shape you see if you cut across it). It is a <b>trapezium</b>: the bottom is ${f(p.a)} m, the top edge is ${f(S.top)} m, and it is ${f(p.b)} m from one to the other.`);
+      out.push('A trapezium has two parallel sides of different lengths. Take their <b>average</b> (add them and halve), then treat it like a rectangle that wide.');
+      const av=(p.a+S.top)/2; out.push(`Average: (${f(p.a)} + ${f(S.top)}) ÷ 2 ${eq((N(p.a)+N(S.top))/2,av)} ${f(av)} m.`);
+      out.push(`Area = ${f(av)} × ${f(p.b)} ${eq(N(av)*N(p.b),S.A)} <b>${f(S.A)}${sq}</b>.`);
+      out.push('Try it: move the slope slider. The top edge changes, and so does the area.'); }
+    else { 
+      out.push(`A plot is shaped like a house: a rectangle ${f(p.a)} m wide and ${f(p.b)} m tall, with a triangle "roof" ${f(p.x)} m high on top.`);
+      out.push('For an odd shape, <b>split it</b> into simple pieces along the dashed line, find each area, then add.');
+      out.push(`Rectangle: ${f(p.a)} × ${f(p.b)} ${eq(N(p.a)*N(p.b),S.rect)} ${f(S.rect)} m². Triangle: half of ${f(p.a)} × ${f(p.x)} ${eq(N(p.a)*N(p.x)/2,S.roof)} ${f(S.roof)} m² (a triangle is half the box around it).`);
+      out.push(`Total: ${f(S.rect)} + ${f(S.roof)} ${eq(N(S.rect)+N(S.roof),S.A)} <b>${f(S.A)}${sq}</b>.`);
+      out.push('Try it: raise the roof slider. Only the triangle part grows.'); }
+    return out; }
+  if(id==='floor'){
+    out.push(`A classroom floor is ${f(p.a)} m long and ${f(p.b)} m wide. We cover it with square tiles ${f(p.x)} m on each side.`);
+    out.push('<b>Area</b> is how many squares cover a flat shape. For a rectangle: length × width.');
+    out.push(`Floor: ${f(p.a)} × ${f(p.b)} ${eq(N(p.a)*N(p.b),r.A)} ${f(r.A)}${sq}. One tile: ${f(p.x)} × ${f(p.x)} ${eq(N(p.x)**2,r.T)} ${f(r.T)} m².`);
+    out.push(`Tiles: ${f(r.A)} ÷ ${f(r.T)} ${eq(N(r.A)/N(r.T),r.n)} ${f(r.n)}. ${Math.abs(r.n-r.tiles)<1e-9?`That is exactly <b>${f(r.tiles)} tiles</b>.`:`Tiles come whole, so round <b>up</b>: <b>${f(r.tiles)} tiles</b> (some get cut).`}`);
+    out.push('Try it: double the tile side. You need about a quarter as many tiles.'); }
+  else if(id==='garden'){
+    out.push(`A garden is ${f(p.a)} m long and ${f(p.b)} m wide. We put a fence round it, but leave a gate ${f(r.gate)} m wide.`);
+    out.push('<b>Perimeter</b> is the distance all the way round the edge. It is a length in m, not m².');
+    out.push(`Walk round: ${f(p.a)} + ${f(p.b)} + ${f(p.a)} + ${f(p.b)} ${eq(2*(N(p.a)+N(p.b)),r.P)} ${f(r.P)} m.`);
+    out.push(`Leave out the gate: ${f(r.P)} − ${f(r.gate)} ${eq(N(r.P)-N(r.gate),r.F)} <b>${f(r.F)} m</b> of fence to buy.${p.x>p.a?' (The gate cannot be wider than the side, so it stops at '+f(p.a)+' m.)':''}`);
+    out.push('Try it: make the garden long and thin. The fence can stay long while the area inside shrinks.'); }
+  else if(id==='pizza'){
+    out.push(`Two round pizzas: a small one ${f(p.a*100)} cm across and a large one ${f(p.b*100)} cm across.`);
+    out.push('The area of a circle is π × radius × radius. π (pi) is about 3.14, and the radius is half the width across.');
+    out.push(`Small: radius ${f(p.a*50)} cm, so 3.14 × ${f(p.a*50)} × ${f(p.a*50)} ≈ ${f(r.Aa)} cm². Large: radius ${f(p.b*50)} cm, so ≈ ${f(r.Ab)} cm².`);
+    out.push(`${f(r.Ab)} ÷ ${f(r.Aa)} ≈ <b>${f(r.ratio)}</b>. ${Math.abs(p.a-p.b)<1e-9?'Same size, so the same amount of pizza.':p.b<p.a?`Here the "large" pizza is really the smaller one, so it has less than the "small" one.`:`The large one is ${f(p.b/p.a)} times as wide but ${f(r.ratio)} times as much pizza, because area grows with width × width.`}`);
+    out.push('Try it: make the large pizza twice as wide as the small one. It holds 4 times as much.'); }
+  else {
+    out.push(`A wall is ${f(p.a)} m wide and ${f(p.b)} m high. It has 2 square windows, each ${f(r.xw)} m on a side. We paint only the wall, not the glass.`);
+    out.push('To find the area to paint, take the whole wall and <b>subtract</b> the parts you skip.');
+    out.push(`Wall: ${f(p.a)} × ${f(p.b)} ${eq(N(p.a)*N(p.b),r.A)} ${f(r.A)} m². Windows: 2 × ${f(r.xw)} × ${f(r.xw)} ${eq(2*N(r.xw)**2,r.Wn)} ${f(r.Wn)} m².`);
+    out.push(`Paint: ${f(r.A)} − ${f(r.Wn)} ${eq(N(r.A)-N(r.Wn),r.S)} <b>${f(r.S)} m²</b>. One litre covers about 10 m² per coat, so 2 coats need about ${f(r.L)} litres.${r.xw<p.x-1e-9?' (Windows can only be so big on this wall, so the board shrinks them to '+f(r.xw)+' m.)':''}`);
+    out.push('Try it: make the windows bigger. The painted area shrinks.'); }
+  return out; },
 talk(p,r,ex){ const id=ex.id;
   if(['leaf','para','trap','split'].includes(id)){ const S=this.shape(p,ex), o={a:fm(p.a),h:fm(p.b),x:fm(p.x),A:fm(S.A),t:fm(S.top),f:S.full,hf:S.half,e:fm((S.est||0)*1e4),r:fm((S.exact||0)*1e4),R:fm(S.rect),T:fm(S.roof)};
     return [tx('t1.'+id,o),tx('t2.'+id,o),tx('t5'),tx('t4')]; }

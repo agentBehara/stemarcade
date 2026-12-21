@@ -25,6 +25,14 @@ examples:[
 calc(p){ const x=clamp(+p.x||0,0,100000), r=rnd(x,step(p.pl)); r.x=x; r.e=Math.abs(r.R-x); r.lo=r.M; r.R2=rnd(x,r.s*10).R; return r; },
 vals(p,r,ex){ const u=exT(this,ex,'u');
   return [[tx('v.x'),F(r.x)+U(u)],[tx('v.pl'),F(r.s)],[tx('v.nb'),F(r.L)+' · '+F(r.U)],[tx('v.M'),FM(r.M)],[tx('v.R'),F(r.R)+U(u)],[tx('v.e'),FM(r.e)]]; },
+simple(p,r,ex){ const out=[], u=U(exT(this,ex,'u')), nm={1000:'thousand',100:'hundred',10:'ten',1:'whole number',0.1:'tenth (1 decimal place)',0.01:'hundredth (2 decimal places)'}[r.s]||F(r.s);
+  out.push({shop:`Your shopping comes to ${F(r.x)}. To check the bill fast, round it to the nearest ${nm}.`,crowd:`About ${F(r.x)} people came to the match. News reports round it to the nearest ${nm}.`,map:`A map says the trip is ${F(r.x)} km. Round it to the nearest ${nm} to plan.`,marks:`A student scored ${F(r.x)} marks. Round it to the nearest ${nm}.`}[ex.id]);
+  out.push('<b>Rounding</b> swaps a number for the nearest "easy" one. Find the two easy numbers on each side, then see which one it is <b>closer</b> to.');
+  out.push(Math.abs(r.x-r.L)<1e-9?`${F(r.x)} is already exactly on a step, so it stays <b>${F(r.R)}${u}</b>.`:`${F(r.x)} sits between ${F(r.L)} and ${F(r.U)}. Halfway is ${FM(r.M)}.`);
+  if(Math.abs(r.x-r.L)>=1e-9) out.push(Math.abs(r.x-r.M)<1e-9?`It is <b>exactly halfway</b>; the rule is to round <b>up</b>: <b>${F(r.R)}${u}</b>.`:r.up?`It is past halfway, so round <b>up</b>: <b>${F(r.R)}${u}</b>.`:`It is below halfway, so round <b>down</b>: <b>${F(r.R)}${u}</b>.`);
+  out.push(`The rounding error (how far we moved) is ${FM(r.e)}${u}. ${ex.id==='shop'?'Small enough for a quick check.':'That is the price of making the number easier.'}`);
+  out.push(`Try it: change "round to the nearest" to a bigger place. The answer gets simpler, but the error can grow.`);
+  return out; },
 talk(p,r,ex){ const o={x:F(r.x),L:F(r.L),U:F(r.U),M:FM(r.M),R:F(r.R),e:FM(r.e),lo:FM(r.lo),s:F(r.s),R2:F(r.R2),s2:F(r.s*10)};
   return [tx('t1',o),tx(r.up?'t2.up':'t2.dn',o),tx('t3',o),tx('t4.'+ex.id,o),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

@@ -33,6 +33,23 @@ calc(p){ const n=Math.max(1,Math.round(p.n)), f=clamp(Math.round(p.f),0,n), k=Ma
 vals(p,r,ex){ const o=[[exT(this,ex,'lf')+' f',fmt(r.f)],[exT(this,ex,'ln')+' n',fmt(r.n)],[tx('v.P')+' = f ÷ n',frac(r.f,r.n)+' ≈ '+fmt(r.P,3)],[tx('v.pc'),fmt(r.P*100,1)+' %'],[tx('v.not'),fmt(r.Q,3)]];
   if(r.ev) o.push(['P(B) = g ÷ n',frac(r.g,r.n)],['P(A ∩ B) = o ÷ n',frac(r.o,r.n)],['P(A ∪ B)',frac(r.u,r.n)+' ≈ '+fmt(r.Pu,3)],[tx('v.kind'),tx(r.me&&r.exh?'k.mx':r.me?'k.me':r.exh?'k.ex':'k.no')],[tx('v.exp'),fmt(r.e,1)],[tx('v.sim'),String(r.s)]);
   else o.push([exT(this,ex,'lk')+' k',fmt(r.k)],[tx('v.Pk',{k:r.k})+' = P^k',fmt(r.Pk,4)],[tx('v.exp'),fmt(r.e,1)],[tx('v.sim'),String(r.s)]); return o; },
+simple(p,r,ex){ const out=[], f=r.f, n=r.n, k=r.k, id=ex.id, fr=frac(f,n), P3=fmt(r.P,3), pl=(x,a,b)=>`${x} ${x===1?a:b}`;
+  const ap=(v,d)=>Math.abs(v-+fmt(v,d))<1e-12?'=':'≈';
+  if(r.ev){
+    out.push(`Out of ${n} equally likely outcomes, event A happens in ${f}, event B in ${r.g}, and ${r.o} of them ${r.o===1?'counts':'count'} for both.`);
+    out.push('<b>Probability</b> = how likely, from 0 (never) to 1 (sure). For "A <b>or</b> B", add the two, but take away the overlap so it is not counted twice.');
+    out.push(`(${f} + ${r.g} − ${r.o}) ÷ ${n} = ${r.u===n?'<b>1</b>':r.u===0?'<b>0</b>':frac(r.u,n)+' '+ap(r.Pu,3)+' <b>'+fmt(r.Pu,3)+'</b>'}.`);
+    out.push(r.me&&r.exh?'No overlap and nothing left out: one of them is <b>sure</b> to happen (probability 1).':r.me?'No overlap: A and B can never happen together, so just add them.':r.exh?'Together they cover every outcome, so "A or B" is <b>sure</b>.':`They share ${r.o}, and some outcomes are in neither.`);
+    out.push('Try it: set the overlap o to 0. The answer is just A + B.'); return out; }
+  const st={dice:`A dice has ${pl(n,'face','faces')}; ${f} of them ${f===1?'wins':'win'}. We roll ${pl(k,'time','times')} and want a win every time.`,coin:`A coin has ${pl(n,'side','sides')}; we want heads (${f} of them). We toss ${pl(k,'time','times')} in a row.`,bag:`A bag has ${pl(n,'ball','balls')}, ${f} red. ${k===1?'We draw one ball.':'We draw '+k+' times, putting the ball back each time.'}`,rain:`On ${f} of ${n} days like this one, it rained. What about ${pl(k,'day','days')} in a row?`,tack:`A thumbtack landed point-up ${f} times in ${n} tosses. It is not symmetric, so we use this data as our guess (model).`}[id];
+  out.push(st);
+  out.push(id==='tack'||id==='rain'?'<b>Probability</b> = how likely, from 0 (never) to 1 (sure). From data we estimate it: times it happened ÷ total tries (the <b>relative frequency</b>).':'<b>Probability</b> = how likely, from 0 (never) to 1 (sure): favourable outcomes ÷ all equally likely outcomes.');
+  out.push(f===0?`${f} ÷ ${n} = <b>0</b>: it is <b>impossible</b>.`:f===n?`${f} ÷ ${n} = <b>1</b>: it is <b>certain</b>.`:`${f} ÷ ${n} = ${fr} ${ap(r.P,3)} <b>${P3}</b>, about ${fmt(r.P*100,1)}%. It does <b>not</b> happen with probability 1 − ${P3} = ${fmt(r.Q,3)}.`);
+  if(k>1) out.push(`${k} in a row: each try is <b>independent</b> (it does not remember the last), so multiply: ${fr} × ${fr}${k>2?' × … ('+k+' times)':''} = ${Math.pow(n,k)<1e7?frac(Math.pow(f,k),Math.pow(n,k))+' '+ap(r.Pk,4)+' ':'about '}<b>${fmt(r.Pk,4)}</b>.`);
+  if(r.vw===1) out.push(`The table lists all ${n*n} pairs of two tries; ${f*f} are "yes" both times: ${f*f}/${n*n} ≈ ${fmt(r.P*r.P,4)}.`);
+  else if(r.vw===2) out.push(`On the tree, multiply along each branch: yes-yes = ${fmt(r.P*r.P,4)}. All four branches add up to 1.`);
+  out.push(`In 100 tries we expect about ${fmt(r.e,1)}; the board's simulation got ${r.s}. More tries get closer.`);
+  out.push('Try it: raise k. Several wins in a row quickly become unlikely.'); return out; },
 talk(p,r,ex){ const T0=this.talk0(p,r,ex); if(!r.vw) return T0; return T0.concat([tx(r.vw===1?'t7.t':'t7.r',{N:r.n*r.n,fv:r.f*r.f,pp:fmt(r.P*r.P,4),pq:fmt(r.P*r.Q,4),qq:fmt(r.Q*r.Q,4)})]); },
 talk0(p,r,ex){ const ss=tx(r.f===0?'t5i':r.f===r.n?'t5s':'t5',{n:r.n,f:r.f,nf:r.n-r.f});
   if(r.ev){ const o={f:r.f,g:r.g,o:r.o,n:r.n,pa:frac(r.f,r.n),pb:frac(r.g,r.n),pab:frac(r.o,r.n),p:frac(r.u,r.n),pp:fmt(r.Pu,3)};

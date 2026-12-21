@@ -21,6 +21,24 @@ calc(p){ const c=Math.hypot(p.a,p.b); return {c,A:p.a*p.a,B:p.b*p.b,C:c*c,ang:Ma
 vals(p,r,ex){ if(ex.id==='box') return [['a, b, h',fmt(p.a)+', '+fmt(p.b)+', '+fmt(p.h)+' m'],[tx('v.d1'),fmt(Math.hypot(p.a,p.b))+' m'],[tx('v.d3'),fmt(Math.hypot(p.a,p.b,p.h))+' m']];
   if(ex.id==='proof') return [['a, b',fmt(p.a)+', '+fmt(p.b)],['(a + b)²',fmt((p.a+p.b)**2)],['4 × ½ab',fmt(2*p.a*p.b)],['c²',fmt(r.C)]];
   return [[exT(this,ex,'la')+' a',fmt(p.a)+' m'],[exT(this,ex,'lb')+' b',fmt(p.b)+' m'],['a²',fmt(r.A)],['b²',fmt(r.B)],['a² + b² = c²',fmt(r.C)],[exT(this,ex,'lc')+' c',fmt(r.c)+' m'],[tx('v.ang'),fmt(r.ang,1)+'°']]; },
+simple(p,r,ex){ const out=[], f=fmt, a=f(p.a), b=f(p.b), id=ex.id, N=v=>+String(f(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const idea='In a <b>right triangle</b> (one square corner), the longest side c is opposite the square corner. <b>Pythagoras</b>: a × a + b × b = c × c. (a² means a × a, "a squared".)';
+  const sq=(c,C)=>`square root of ${f(C)} (the number that times itself gives ${f(C)}) ${Math.abs(c*c-C)<1e-9&&Math.abs(c-N(c))<1e-9?'=':'≈'} <b>${f(c)} m</b>`;
+  if(id==='box'){ const d1=Math.hypot(p.a,p.b), d=Math.hypot(p.a,p.b,p.h);
+    out.push(`A box is ${a} m long, ${b} m wide and ${f(p.h)} m tall. How long a pole fits from a bottom corner to the opposite top corner?`); out.push(idea);
+    out.push(`Floor diagonal first: ${a}² + ${b}² = ${f(p.a*p.a+p.b*p.b)}, so it is ${eq(N(d1)**2,p.a*p.a+p.b*p.b)==='='?'':'about '}${f(d1)} m.`);
+    out.push(p.h>0?`Then a second right triangle stands up from the floor: ${f(d1)}² + ${f(p.h)}² ${eq(N(d1)**2+N(p.h)**2,d*d)} ${f(d*d)}, so the pole is ${Math.abs(d-N(d))<1e-9?'':'about '}<b>${f(d)} m</b>.`:'The height is 0, so the box is flat: the longest pole is just the floor diagonal.');
+    out.push('Try it: make the box taller. The space diagonal grows.'); return out; }
+  if(id==='proof'){ const s=(p.a+p.b)**2, t=2*p.a*p.b;
+    out.push(`Why is Pythagoras true? Take a right triangle with short sides ${a} and ${b}.`); out.push(idea);
+    out.push(`Put four copies inside a big square of side ${a} + ${b}. Its area is (${f(p.a+p.b)})² = ${f(s)}. The four triangles together cover 4 × half × ${a} × ${b} = ${f(t)}.`);
+    out.push(`Left picture: what is left is one square c × c. Right picture: the same space is a × a plus b × b. So c² = ${f(p.a*p.a)} + ${f(p.b*p.b)} = <b>${f(r.C)}</b>.`);
+    out.push('Try it: change a or b. The two leftover areas always match.'); return out; }
+  out.push({ladder:`A ladder leans on a wall. It reaches ${a} m up, with its foot ${b} m from the wall. How long is the ladder?`,tv:`A TV screen is ${a} m tall and ${b} m wide. TV size is measured corner to corner. How long is that?`,park:`A park is ${a} m by ${b} m. How long is the shortcut straight across?`,ramp:`A ramp rises ${a} m over a ground length of ${b} m. How long is the ramp?`}[id]);
+  out.push(idea);
+  out.push(`${a}² ${eq(N(p.a)**2,r.A)} ${f(r.A)} and ${b}² ${eq(N(p.b)**2,r.B)} ${f(r.B)}. Add: ${f(r.A)} + ${f(r.B)} ${eq(N(r.A)+N(r.B),r.C)} ${f(r.C)}.`);
+  out.push(`c is the ${sq(r.c,r.C)}.${id==='park'?` Walking round the edges is ${f(p.a+p.b)} m, so the shortcut saves ${f(p.a+p.b-r.c)} m.`:id==='ramp'?` The ramp rises ${f(p.a/p.b*100,1)} m for every 100 m along: ${p.a/p.b>1/12?'steeper than the usual 1-in-12 rule for wheelchairs.':'gentle enough for a wheelchair (rules say at most about 1 in 12).'}`:''}`);
+  out.push('Try it: set the sides to 5 and 12. The long side comes out exactly 13.'); return out; },
 talk(p,r,ex){ if(ex.id==='proof') return [tx('t1.proof',{s:fmt((p.a+p.b)**2),t:fmt(2*p.a*p.b),C:fmt(r.C)}),tx('t2.proof'),tx('t5'),tx('t4')];
   if(ex.id==='box') return [tx('t1.box',{d1:fmt(Math.hypot(p.a,p.b)),d:fmt(Math.hypot(p.a,p.b,p.h))}),tx('t2.box'),tx('t5'),tx('t4')];
   return [tx('t1',{a:fmt(p.a),A:fmt(r.A),b:fmt(p.b),B:fmt(r.B)}),tx('t2',{A:fmt(r.A),B:fmt(r.B),C:fmt(r.C),c:fmt(r.c)}),

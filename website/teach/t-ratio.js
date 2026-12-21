@@ -26,12 +26,37 @@ examples:[
   {id:'units',set:{a:8,b:20,n:5,c:1,k:MODES[1]},ic:'🛣️',col:'#aed581',col2:'#558b2f'}
 ],
 calc(p){ const m=md(p.k), tp=p.a+p.b+(m==='tri'?p.c:0), part=p.n/tp;
-  return {m,tp,part,s3:(p.c||0)*part,s1:p.a*part,s2:p.b*part,f:p.b/p.a,k:p.n/p.a,P:p.a*p.n,y:m==='share'?p.b*part:m==='dir'?p.n*p.b/p.a:p.n*p.a/p.b}; },
+  return {m,tp,part,s3:(p.c||0)*part,s1:p.a*part,s2:p.b*part,f:p.b/p.a,k:p.n/p.a,P:p.a*p.n,y:m==='share'?p.b*part:(m==='dir'||m==='gr')?p.n*p.b/p.a:p.n*p.a/p.b}; },
 vals(p,r,ex){ const ua=exT(this,ex,'ua'), un=exT(this,ex,'un'), rows=[[tx('v.mode'),tx('m.'+r.m)]];
   if(r.m==='tri') return rows.concat([[tx('v.ratio'),fmt(p.a)+' : '+fmt(p.b)+' : '+fmt(p.c)],[tx('v.part'),fmt(r.part)+U(un)],[tx('v.s1'),fmt(r.s1)+U(un)],[tx('v.s2'),fmt(r.s2)+U(un)],[tx('v.s3'),fmt(r.s3)+U(un)]]);
   if(r.m==='gr') return rows.concat([[tx('v.eq'),'y = '+fmt(r.k)+'x'],[tx('v.pt'),'(1, '+fmt(r.k)+')'],[tx('v.ans'),fmt(p.b)+U(ua)+' ↔ '+fmt(r.y)+U(un)]]);
   if(r.m==='share') return rows.concat([[tx('v.ratio'),simp(p.a,p.b)],[tx('v.part'),fmt(r.part)+U(un)],[tx('v.s1'),fmt(r.s1)+U(un)],[tx('v.s2'),fmt(r.s2)+U(un)]]);
   return rows.concat([[tx('v.pair'),fmt(p.a)+U(ua)+' ↔ '+fmt(p.n)+U(un)],r.m==='dir'?[tx('v.unit'),fmt(r.k)+U(un)]:[tx('v.prod'),fmt(r.P)],[tx('v.ans'),fmt(p.b)+U(ua)+' ↔ '+fmt(r.y)+U(un)]]); },
+simple(p,r,ex){ const f=fmt, out=[], ua=exT(this,ex,'ua'), un=exT(this,ex,'un'), A=U(ua), A1=U({people:'person',minutes:'minute',workers:'worker',parts:'part'}[ua]||ua), Nn=U(un), N=v=>+String(f(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const own={share:'share',recipe:'dir',workers:'inv',speed:'inv',concrete:'tri',water:'gr',units:'dir'}[ex.id]===r.m, m=r.m;
+  if(m==='share'||m==='tri'){ const tri=m==='tri', rat=tri?`${f(p.a)} : ${f(p.b)} : ${f(p.c)}`:`${f(p.a)} : ${f(p.b)}`;
+    out.push(own&&ex.id==='share'?`Asha and Ravi share ${f(p.n)} in the ratio ${f(p.a)} : ${f(p.b)}: for every ${f(p.a)} Asha gets, Ravi gets ${f(p.b)}.`:own?`Builders mix ${f(p.n)} kg of concrete as cement : sand : gravel = ${rat}: ${f(p.a)} scoop of cement for every ${f(p.b)} of sand and ${f(p.c)} of gravel.`:`We share ${f(p.n)}${Nn} in the ratio ${rat} (read "${rat.replace(/ : /g,' to ')}").`);
+    out.push('A <b>ratio</b> splits a total into equal <b>parts</b>. First count the parts, then find what one part is worth.');
+    out.push(`Parts: ${tri?`${f(p.a)} + ${f(p.b)} + ${f(p.c)}`:`${f(p.a)} + ${f(p.b)}`} = ${f(r.tp)}. One part: ${f(p.n)} ÷ ${f(r.tp)} ${eq(N(p.n)/N(r.tp),r.part)} <b>${f(r.part)}${Nn}</b>.`);
+    const nm=own&&ex.id==='share'?['Asha','Ravi']:own?['cement','sand','gravel']:['first','second','third'];
+    out.push(`Shares: ${nm[0]} ${f(p.a)} × ${f(r.part)} ${eq(N(p.a)*N(r.part),r.s1)} <b>${f(r.s1)}${Nn}</b>, ${nm[1]} ${f(p.b)} × ${f(r.part)} ${eq(N(p.b)*N(r.part),r.s2)} <b>${f(r.s2)}${Nn}</b>${tri?`, ${nm[2]} ${f(p.c)} × ${f(r.part)} ${eq(N(p.c)*N(r.part),r.s3)} <b>${f(r.s3)}${Nn}</b>`:''}. ${Math.abs(p.a-p.b)<1e-9&&!tri?'Equal parts, so equal shares.':'Check: the shares add back to '+f(p.n)+'.'}`);
+    out.push(`Try it: raise the total. Every share grows, but the ratio stays ${rat}.`); return out; }
+  if(m==='gr'){ const yb=r.k*p.b;
+    out.push(own?`A steady tap fills ${f(p.n)} L of water in ${f(p.a)} minutes. How much is in the tank after ${f(p.b)} minutes?`:`${f(p.a)}${A} goes with ${f(p.n)}${Nn}. We draw this as a graph.`);
+    out.push('When two amounts are <b>proportional</b>, one is always the same number of times the other. On a graph the points make a <b>straight line through 0</b>: nothing goes with nothing.');
+    out.push(`For each 1${A1}: ${f(p.n)} ÷ ${f(p.a)} ${eq(N(p.n)/N(p.a),r.k)} <b>${f(r.k)}${Nn}</b>. That is the point (1, ${f(r.k)}) on the line (1 across, ${f(r.k)} up).`);
+    out.push(`For ${f(p.b)}${A}: ${f(r.k)} × ${f(p.b)} ${eq(N(r.k)*N(p.b),yb)} <b>${f(yb)}${Nn}</b>.`);
+    out.push('Try it: raise the known amount. The line gets steeper, but it still starts at 0.'); return out; }
+  const dir=m==='dir';
+  const st={recipe:`A recipe uses ${f(p.n)} g of rice for ${f(p.a)} people. How much for ${f(p.b)} people?`,units:`${f(p.a)} km is the same as ${f(p.n)} miles. How many miles is ${f(p.b)} km?`,workers:`${f(p.a)} workers finish a wall in ${f(p.n)} days. How long would ${f(p.b)} workers take?`,speed:`A car at ${f(p.a)} km/h takes ${f(p.n)} hours for a trip. How long at ${f(p.b)} km/h?`}[ex.id];
+  out.push(own?st:`${f(p.a)}${A} goes with ${f(p.n)}${Nn}. What goes with ${f(p.b)}${A}?`);
+  out.push(dir?'In <b>direct proportion</b> both grow together: twice as much of one means twice as much of the other.':'In <b>inverse proportion</b> one grows while the other shrinks: twice as many means half as long. Their product (one times the other) stays the same.');
+  if(dir){ out.push(`For 1${A1}: ${f(p.n)} ÷ ${f(p.a)} ${eq(N(p.n)/N(p.a),r.k)} ${f(r.k)}${Nn} (the <b>unitary method</b>: find the value for one first).`);
+    out.push(`For ${f(p.b)}${A}: ${f(r.k)} × ${f(p.b)} ${eq(N(r.k)*N(p.b),r.y)} <b>${f(r.y)}${Nn}</b>.`); }
+  else { out.push(`Fixed product: ${f(p.a)} × ${f(p.n)} = ${f(r.P)}${ex.id==='workers'&&own?' worker-days (the size of the job)':ex.id==='speed'&&own?' km (the trip length)':''}.`);
+    out.push(`So ${f(r.P)} ÷ ${f(p.b)} ${eq(N(r.P)/N(p.b),r.y)} <b>${f(r.y)}${Nn}</b>. ${p.b>p.a?'More, so it takes less.':p.b<p.a?'Fewer, so it takes more.':'Same number, same answer.'}`); }
+  out.push(`Try it: double the second quantity b. The answer ${dir?'doubles':'halves'}.`);
+  return out; },
 talk(p,r,ex){ const v={a:fmt(p.a),b:fmt(p.b),n:fmt(p.n),tp:fmt(r.tp),p:fmt(r.part),s1:fmt(r.s1),s2:fmt(r.s2),f:fmt(r.f),y:fmt(r.y),k:fmt(r.k),P:fmt(r.P)};
   Object.assign(v,{c:fmt(p.c||0),s3:fmt(r.s3)});
   return [tx('t1.'+r.m,v),tx('t2.'+r.m,v),tx('t3.'+r.m,v),tx('t4.'+ex.id)]; },

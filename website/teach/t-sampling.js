@@ -44,6 +44,26 @@ vals(p,r,ex){ const N=ex.N;
   if(ex.id==='methods'){ const m=clamp(r.n,4,100); return [[tx('v.n'),String(m)],[tx('mt.alloc'),GR.map(([a,b])=>Math.max(1,Math.round(m*(b-a)/100))).join(' + ')],[tx('mt.step'),String(Math.max(1,Math.floor(100/m)))],[tx('mt.rooms'),String(Math.max(1,Math.round(m/10)))]]; }
   if(r.view===2) return [[tx('v.grp'),String(r.n)],[tx('v.ctrl'),r.xa+' ÷ '+r.n+' = '+pc(r.pA)],[tx('v.treat'),r.xb+' ÷ '+r.n+' = '+pc(r.pB)],[tx('v.diff'),pc(r.obs)],[tx('v.shuf'),r.big+' / '+r.k]];
   return [[tx('v.pop'),String(N)],[tx('v.n'),String(r.n)],[tx('v.ph'),r.x0+' ÷ '+r.n+' = '+pc(r.ph)],[tx('v.est'),fmt(r.ph*N)],[tx('v.moe'),'± '+pc(r.moe)],[tx('v.range',{k:r.k}),pc(r.lo)+' – '+pc(r.hi)],[tx('v.true'),r.P+' %']]; },
+simple(p,r,ex){ const out=[], N=ex.N, n=r.n, k=r.k, id=ex.id;
+  if(id==='methods'){ const m=clamp(n,4,100), al=GR.map(([a,b])=>Math.max(1,Math.round(m*(b-a)/100)));
+    out.push(`A school has 100 students in 4 grades and 10 homerooms (rows of 10). We want to ask ${m} of them.`);
+    out.push('A <b>sample</b> is the small group we ask. A good sample is <b>random</b>: chosen by chance, not by who is easy to reach.');
+    out.push(`Four ways: <b>simple random</b> (everyone equally likely); <b>stratified</b> (random within each grade: ${al.join(' + ')}); <b>cluster</b> (${Math.max(1,Math.round(m/10))} whole ${Math.round(m/10)===1?'homeroom':'homerooms'} at random); <b>systematic</b> (every ${Math.max(1,Math.floor(100/m))}th student from a random start).`);
+    out.push('A bigger sample does not fix <b>bias</b> (a lean in one direction), such as only asking keen students who reply online.');
+    out.push('Try it: change the sample size and compare the four pictures.'); return out; }
+  const what={canteen:'students who want the new canteen menu',fish:'fish in the lake that are carp',net:'homes with internet',seeds:'seeds that sprout'}[id];
+  if(r.view===2){
+    out.push(`An experiment: ${n} seeds get no fertiliser, ${n} other seeds get fertiliser. Which seed goes where is decided at random.`);
+    out.push('Random groups mean the <b>only</b> planned difference is the fertiliser, so an experiment can show <b>cause</b>.');
+    out.push(`Sprouted: ${r.xa} of ${n} without (${pc(r.pA)}), ${r.xb} of ${n} with (${pc(r.pB)}). Difference: <b>${pc(r.obs)}</b>.`);
+    out.push(`Could luck alone do that? Shuffling the labels ${k} times gave a gap this big ${r.big} ${r.big===1?'time':'times'}. ${r.big/k<=0.05?'That is rare (5 in 100 or fewer), so the fertiliser <b>probably works</b>.':'That is not rare enough (more than 5 in 100), so the evidence is <b>weak</b>.'}`);
+    out.push('Try it: set the effect to 0. Big gaps become common in the shuffles.'); return out; }
+  const yes={canteen:'said yes',fish:'were carp',net:'had internet',seeds:'sprouted'}[id];
+  out.push(`What share of ${N} ${what.replace(/^(students|fish|homes|seeds)/,'$1')}? Checking all ${N} is too much work, so we pick ${n} at random.`.replace(`${N} students who`,`the ${N} students`).replace(`${N} fish in the lake that are carp`,`the ${N} fish in the lake are carp`).replace(`${N} homes with internet`,`the ${N} homes have internet`).replace(`${N} seeds that sprout`,`the ${N} seeds sprout`));
+  out.push('A <b>random sample</b> gives everyone the same chance to be picked, so its share is a fair guess for the whole group.');
+  out.push(`${r.x0} of ${n} ${yes}: ${r.x0} ÷ ${n} ${Math.abs(r.ph*1000-Math.round(r.ph*1000))<1e-9?'=':'≈'} <b>${pc(r.ph)}</b>. For all ${N}: about ${fmt(r.ph*N)}.`);
+  out.push(r.view===1?`Different samples give different answers: over ${k} samples it ranged from ${pc(r.lo)} to ${pc(r.hi)}. The true share is ${r.P}%.`:`Another sample would give a slightly different answer. The <b>margin of error</b> is about ± ${pc(r.moe)}: the true share (here ${r.P}%) is very likely within that.`);
+  out.push('Try it: raise the sample size n. Answers spread less; four times the sample halves the margin of error.'); return out; },
 talk(p,r,ex){ if(ex.id==='methods'){ const m=clamp(r.n,4,100), o={n:m,a:GR.map(([a,b])=>Math.max(1,Math.round(m*(b-a)/100))).join(', '),s:Math.max(1,Math.floor(100/m)),c:Math.max(1,Math.round(m/10))}; return [tx('t1.methods',o),tx('t2.methods'),tx('t3.methods'),tx('t4.methods'),tx('t5.methods')]; }
   const o={n:r.n,N:ex.N,x:r.x0,ph:pc(r.ph),est:fmt(r.ph*ex.N),P:r.P,k:r.k,lo:pc(r.lo),hi:pc(r.hi),moe:pc(r.moe),sd2:pc(2*r.sd),pa:pc(r.pA),pb:pc(r.pB),d:pc(r.obs),big:r.big};
   const t3=r.view===2?tx(r.big/r.k<=0.05?'t3.2y':'t3.2n',o):tx('t3.'+r.view,o);

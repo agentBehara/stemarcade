@@ -21,6 +21,18 @@ examples:[
 ],
 calc(p){ const d=p.v*p.T; return {d,min:p.T*60,ms:p.v/3.6,pace:60/p.v,half:p.T/2,x:d*3}; },
 vals(p,r,ex){ return [[tx('p.v'),fmt(p.v)+' km/h = '+fmt(r.ms)+' m/s'],[tx('p.T'),fmt(p.T)+' h = '+fmt(r.min)+' '+tx('u.min')],[tx('v.d')+' = s × t',fmt(r.d)+' km']]; },
+simple(p,r,ex){ const f=fmt, out=[], id=ex.id, N=v=>+String(f(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const hrs=`${f(p.T)} ${p.T===1?'hour':'hours'}${p.T<1||Math.abs(p.T-Math.round(p.T))>1e-9?' ('+f(r.min)+' minutes)':''}`;
+  out.push({train:`A train runs at a steady ${f(p.v)} km/h for ${hrs}.`,cycle:`You cycle to school at ${f(p.v)} km/h for ${hrs}.`,flight:`A plane flies at ${f(p.v)} km/h for ${hrs}.`,run:`A runner keeps up ${f(p.v)} km/h for ${hrs}.`,odo:`A car trip takes ${hrs}. The car speeds up and slows down, but on average it does ${f(p.v)} km/h.`,motion:`A train moves in a straight line at ${f(p.v)} km/h for ${hrs}.`}[id]+` (km/h means kilometres covered in each hour.)`);
+  out.push('<b>Speed</b> is how far you go in each hour. So distance = speed × time: every hour adds the same distance again.');
+  out.push(`Distance: ${f(p.v)} × ${f(p.T)} ${eq(N(p.v)*N(p.T),r.d)} <b>${f(r.d)} km</b>.`);
+  if(id==='odo') out.push(`Going backwards: average speed = total distance ÷ total time = ${f(r.d)} ÷ ${f(p.T)} = ${f(p.v)} km/h. The speedometer jumps around, but the odometer (trip counter) only cares about the total.`);
+  else if(id==='motion') out.push('Whether something "moves" depends on what you compare it with: a sleeping passenger is still compared to the train, but moving compared to the trees.');
+  else if(id==='run') out.push(`Runners also use <b>pace</b>: minutes for each km = 60 ÷ ${f(p.v)} ${eq(60/N(p.v),r.pace)} ${f(r.pace)} minutes.`);
+  else if(id==='flight') out.push(`In metres per second: ${f(p.v)} × 1000 ÷ 3600 ${eq(N(p.v)/3.6,r.ms)} ${f(r.ms)} m/s (1 km = 1000 m, 1 hour = 3600 s).`);
+  else out.push(`Turn it round: time = distance ÷ speed. At double the speed, the same ${f(r.d)} km takes half the time: ${f(r.half)} h.`);
+  out.push(id==='motion'?'Try it: look at the three scenes: the train moves in a straight line, the big wheel goes round (circular), and the swing repeats (periodic).':id==='odo'?'Try it: change the time. The dashed curve (stop-and-go traffic) and the straight blue line always end at the same point: same total, same average.':'Try it: move the time slider. The blue line on the graph gets longer, but its slope (steepness = speed) stays the same.');
+  return out; },
 talk(p,r,ex){ const o={v:fmt(p.v),T:fmt(p.T),d:fmt(r.d),mph:fmt(p.v/1.609),ms:fmt(r.ms)};
   if(ex.id==='odo') return [tx('o1',o),tx('o2'),tx('o3',o),tx('o4')];
   if(ex.id==='motion') return [tx('m1',o),tx('m2'),tx('m3'),tx('m4')];

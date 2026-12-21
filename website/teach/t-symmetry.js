@@ -25,6 +25,14 @@ calc(p){ const n=clamp(Math.round(+p.n||1),1,12), mir=p.m!=='✗';
   return {n,mir,L:mir?n:0,ang:360/n,rot:n>1,let1:ONE[n+(mir?'✓':'✗')]||'',same:Object.keys(LET).filter(k=>LET[k][0]===(mir?n:0)&&LET[k][1]===n).join(' ')}; },
 vals(p,r,ex){ return [[tx('v.parts'),String(r.n)],[tx('v.mir'),tx(r.mir?'v.yes':'v.no')],[tx('v.L'),String(r.L)],[tx('v.order'),String(r.n)],[tx('v.ang'),fmt(r.ang,1)+'°'],
   [tx('v.let'),r.same||'—']]; },
+simple(p,r,ex){ const out=[], n=r.n, A=fmt(r.ang,1), pt=n===1?'1 part':n+' identical parts';
+  out.push({rangoli:`A rangoli (a floor pattern) is made of ${pt} round a centre dot.`,butterfly:n===1?'A butterfly is one shape: body in the middle, a wing on each side.':`This butterfly pattern has ${pt}.`,letters:`Capital letters can be symmetric too. This shape has ${pt}.`,hubcap:`A wheel hubcap has ${pt} (spokes) round the middle.`}[ex.id]+` ${n===1?'It is':'Each part is'} ${r.mir?'the same on both sides, like a leaf':'hooked, like a pinwheel blade'}.`);
+  out.push('Two kinds of symmetry: a <b>line of symmetry</b> is a fold line where both halves match like a mirror; <b>rotational symmetry</b> means you can turn the shape less than a full turn and it looks the same.');
+  out.push(r.mir?`Mirror-shaped parts give <b>${r.L} ${r.L===1?'line':'lines'}</b> of symmetry.`:'Hooked parts flip the wrong way in a mirror, so there are <b>0 lines</b> of symmetry.');
+  out.push(r.rot?`Turn it: it fits onto itself ${n} times in one full turn (360°, degrees). The smallest turn is 360 ÷ ${n} ${360%n?'≈':'='} <b>${A}°</b>, and the <b>order</b> is ${n}.`:'Only a full turn (360°) brings it back, so the order is 1: <b>no rotational symmetry</b>.');
+  if(r.same) out.push(`Capital letters like this: ${r.same}.`);
+  out.push(n===1?'Try it: raise the number of parts to 4. Now it also has turning symmetry.':r.mir?'Try it: switch "each part mirror-symmetric?" to ✗. The fold lines vanish, but the turning stays.':'Try it: switch "each part mirror-symmetric?" to ✓. Fold lines appear, one for each part.');
+  return out; },
 talk(p,r,ex){ const o={n:r.n,L:r.L,A:fmt(r.ang,1)};
   return [tx(r.mir?'t1y':'t1n',o),tx(r.rot?'t2':'t2one',o),tx('t3',o),tx('t4.'+ex.id,o)]; },
 draw(c,W,H,p,r,t,ex){

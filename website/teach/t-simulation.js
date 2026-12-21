@@ -28,6 +28,16 @@ calc(p){ const P=clamp(Math.round(+p.p||50),1,99), k=clamp(Math.round(+p.k||1),1
   const hit=[], cum=[]; let x=0; for(let i=0;i<n;i++){ let s=0; for(let j=0;j<k;j++) if(dig(i,j)<P) s++; const h=q===0?s===k:q===1?s>=1:s===1; hit.push(h); if(h) x++; cum.push(x/(i+1)); }
   return {P,k,n,q,view,pr,th,hit,cum,x,ex:x/n}; },
 vals(p,r,ex){ return [[tx('v.p'),r.P+' %'],[tx('v.k'),String(r.k)],[tx('v.rule'),tx('q.'+r.q)],[tx('v.n'),String(r.n)],[tx('v.x'),String(r.x)],[tx('v.exp'),r.x+' ÷ '+r.n+' = '+pc(r.ex)],[tx('v.th'),pc(r.th)],[tx('v.gap'),pc(Math.abs(r.ex-r.th))]]; },
+simple(p,r,ex){ const out=[], P=r.P, k=r.k, n=r.n, id=ex.id, pr=fmt(r.pr,2), q=r.q, pl=(x,a,b)=>`${x} ${x===1?a:b}`;
+  const PT=r.th>0&&r.th<0.0005?'almost 0 %':r.th<1&&r.th>0.9995?'almost 100 %':pc(r.th), qf=fmt(1-r.pr,2), ch=(a,c)=>c<=0?'':Array(c).fill(a).join(' × '), ap=(v)=>Math.abs(v*100-+fmt(v*100,1))<1e-9?'=':'≈';
+  const ev={freethrow:['shot','shots','goes in'],quiz:['guess','guesses','is right'],lights:['light','lights','is green'],donor:['donor','donors','is type O']}[id];
+  const rule=[k===2?'both succeed':'all '+k+' succeed','at least one succeeds','exactly one succeeds'][q];
+  out.push(`Each ${ev[0]} ${ev[2]} with chance ${P}% (${P} in 100). One trial = ${pl(k,ev[0],ev[1])}. A trial counts when ${k===1&&q!==1?'it succeeds':rule}.`);
+  out.push('A <b>simulation</b> pretends with random numbers instead of doing it for real. Run many trials and count: that share is the <b>experimental</b> probability.');
+  out.push(q===0?`Theory: multiply the chances, ${ch(pr,k)} ${(PT.startsWith('almost')?'is':ap(r.th))} <b>${PT}</b>.`:q===1?`Theory: 1 minus the chance that every one fails: 1 − ${k>1?'('+ch(qf,k)+')':qf} ${(PT.startsWith('almost')?'is':ap(r.th))} <b>${PT}</b>.`:k===1?`Theory: with one ${ev[0]}, it is just ${pr} = <b>${PT}</b>.`:`Theory: the one success can be in any of ${k} places; each way has chance ${pr} × ${ch(qf,k-1)}. ${k} × that ${(PT.startsWith('almost')?'is':ap(r.th))} <b>${PT}</b>.`);
+  out.push(`Simulation: ${r.x} of ${n} trials counted, so ${r.x} ÷ ${n} ${ap(r.ex)} <b>${pc(r.ex)}</b>. The gap to theory is ${pc(Math.abs(r.ex-r.th))}.`);
+  out.push(r.view===2?`How the board does it: it picks a random two-digit number 00 to 99 for each ${ev[0]}; 00 to ${d2(P-1)} means success (${P} of the 100 numbers).`:r.view===1?`After 10 trials the guess was ${pc(r.cum[9])}; after ${n} it is ${pc(r.ex)}. More trials wobble less and settle near the theory.`:'Each row of boxes is one trial; a gold frame marks a trial that counts.');
+  out.push('Try it: raise the number of trials. The experimental value usually moves closer to the theory.'); return out; },
 talk(p,r,ex){ const o={p:r.P,p1:d2(r.P-1),k:r.k,rule:tx('q.'+r.q),n:r.n,x:r.x,pe:pc(r.ex),pt:pc(r.th),c10:pc(r.cum[9]),gap:pc(Math.abs(r.ex-r.th))};
   return [tx('t1.'+ex.id,o),tx('t2',o),tx('t3',o),tx('t4.'+r.view,o),tx('t5',o),tx('t6',o),tx('t7s'),tx('t8s')]; },
 draw(c,W,H,p,r,t,ex){ const ph=t>=999?1:(t%9)/9, view=r.view;

@@ -60,6 +60,53 @@ vals(p,r,ex){ const rows=[[tx('v.mode'),tx('m'+r.m)],['n',String(r.n)]];
   else if(r.m===8) rows.push([tx('v.sup'),String(r.cnt)],[tx('v.max'),String(r.mx)]);
   else rows.push(['k',String(r.k)],[tx('v.res'),String(r.k)]);
   return rows; },
+simple(p,r,ex){ const out=[], n=r.n, k=r.k, m=r.m, own=['odo','plate','crates','game','puzzle','stadium','calendar','trick'].indexOf(ex.id)===m, pl=(x,a,b)=>`${x} ${x===1?a:b}`;
+  if(m===0){ out.push(own?`A car's distance meter (odometer) shows ${n}. Reverse the digits and add, again and again, until the number reads the same both ways.`:`Start with ${n}. Reverse the digits and add, until it reads the same both ways.`);
+    out.push('A <b>palindrome</b> reads the same forwards and backwards, like 121 or 4884.');
+    out.push(r.ch.length?r.ch.slice(0,3).map(c=>`${c[0]} + ${c[1]} = ${c[2]}`).join('; ')+(r.ch.length>3?'; …':'')+'.':`${n} already reads the same both ways: no steps needed.`);
+    out.push(r.ok?`Palindrome <b>${r.res}</b> after ${pl(r.s,'step','steps')}.`:`No palindrome after ${r.s} steps. Some numbers, like 196, have never been seen to reach one.`);
+    out.push('Try it: start at 89. It takes 24 steps.'); return out; }
+  if(m===1){ out.push(own?`A bus number plate reads ${n}. Play Kaprekar's game with its 4 digits.`:`Play Kaprekar's game with ${r.d} (4 digits).`);
+    out.push('The game: arrange the digits <b>biggest first</b>, then <b>smallest first</b>, and take one from the other. Repeat with the answer.');
+    if(r.rep){ out.push(`All the digits of ${r.d} are the same, so biggest − smallest = 0 and the game stops.`); out.push('Try it: change one digit. Now it heads for 6174.'); return out; }
+    out.push(r.ch.slice(0,3).map(c=>`${c[0]} − ${c[1]} = ${c[2]}`).join('; ')+(r.ch.length>3?'; …':'')+'.');
+    out.push(`It reaches <b>6174</b> after ${pl(r.s,'step','steps')}, and stays there (7641 − 1467 = 6174). Every 4-digit number with two different digits does this.`);
+    out.push('Try it: use this year. It also ends at 6174.'); return out; }
+  if(m===2){ out.push(own?`A trader has ${n} mangoes to pack in crates of 9. Will they fit exactly?`:`Take the number ${n}.`);
+    out.push('The <b>digit sum</b> adds the digits. A number divides by 3 (or 9) exactly when its digit sum does, because 10, 100, 1000 are each 1 more than a multiple of 9.');
+    out.push(`${String(n).split('').join(' + ')} = ${r.ds}${r.roots.length>1?`, and again down to <b>${r.dr}</b>`:''}.`);
+    out.push(`Divides by 3: <b>${r.d3?'yes':'no'}</b>. By 9: <b>${r.d9?'yes':'no'}</b>. ${n} = 9 × ${r.q9} + ${r.r9}, so ${pl(r.q9,'full crate','full crates')} and ${r.r9} left over.`);
+    out.push('Try it: add 9 to n. The digital root stays the same.'); return out; }
+  if(m===3){ out.push(own?`A class game: start at ${n}. Each student says the next number by the rule.`:`Start at ${n}.`);
+    out.push('Rule: if the number is <b>even</b>, halve it; if <b>odd</b>, times 3 and add 1. Nobody has proved it always reaches 1, but every number tried so far does.');
+    out.push(r.seq.slice(0,8).join(' → ')+(r.seq.length>8?' → …':'.')+' (→ means "becomes")');
+    out.push(n===1?'It starts at 1, so 0 steps.':`It reaches 1 after <b>${pl(r.s,'step','steps')}</b>, climbing as high as ${r.mx}.`);
+    out.push('Try it: start at 27. It climbs past 9,000 before coming down.'); return out; }
+  if(m===4){ out.push(own?`A 3 × 3 puzzle uses nine numbers: ${n}, ${n+k}, ${n+2*k}, … going up by ${k}.`:`A 3 × 3 magic square from ${n}, ${n+k}, ${n+2*k}, … (step ${k}).`);
+    out.push('In a <b>magic square</b> every row, column and diagonal adds to the same <b>magic sum</b>.');
+    out.push(`The centre is the middle (5th) number: ${n} + 4 × ${k} = <b>${r.c}</b>.`);
+    out.push(`Magic sum = 3 × centre = <b>${r.S}</b>, because the three rows share the total of all nine numbers equally.`);
+    out.push('Try it: raise n by 1. Every line still matches; the sum grows by 3.'); return out; }
+  if(m===5){ out.push(own?`A stadium's first row has ${n} seats, and each row has one more. There are ${k} rows.`:`Add ${k} numbers in a row: ${n} + ${n+1} + … + ${r.L}.`);
+    out.push('<b>Consecutive</b> numbers follow each other. Pair the first and last: every pair adds to the same total.');
+    out.push(`Sum = ${k} × (${n} + ${r.L}) ÷ 2 = <b>${r.S}</b>. That is ${k} times the middle value ${fmt(r.avg)}.`);
+    out.push(`It is <b>${r.ev?'even':'odd'}</b>: it holds ${r.o} odd ${r.o===1?'number':'numbers'}, and ${r.ev?'an even count of odd numbers gives an even sum':'an odd count of odd numbers gives an odd sum'}.`);
+    out.push('Try it: add one more row. The sum grows by the next number.'); return out; }
+  if(m===6){ out.push(own&&k===7?`Today is Monday. Which day is it in ${n} days?`:`Divide ${n} by ${k}.`);
+    out.push(`A <b>remainder</b> is what is left after making full groups. Remainders go round like a clock: 0, 1, …, ${k-1}, then 0 again.`);
+    out.push(`${n} = ${k} × ${r.q} + ${r.r}: ${pl(r.q,'full group','full groups')} of ${k} and <b>${r.r} left over</b>.`);
+    if(k===7) out.push(`${pl(r.q,'full week','full weeks')} bring you back to Monday; ${pl(r.r,'more day','more days')} lands on <b>${tx('d'+r.day)}</b>.`);
+    out.push('Try it: add exactly k to n. The remainder does not change.'); return out; }
+  if(m===7){ out.push(own?`A magic trick: think of a number (here ${n}). Double it, add ${2*k}, halve it, then take away your number.`:`Think of ${n}: double, add ${2*k}, halve, subtract ${n}.`);
+    out.push(`${n} → ${r.a} → ${r.b} → ${r.c} → <b>${k}</b> (→ means "becomes").`);
+    out.push(`Why it always works: call the secret number x (a letter for "any number"). x → 2x → 2x + ${2*k} → x + ${k} → ${k}. The x <b>cancels out</b>.`);
+    out.push(`So the answer is always <b>${k}</b>, whatever number you think of.`);
+    out.push('Try it: change n. The answer stays the same.'); return out; }
+  out.push(`A 4 × 6 grid of 2-digit numbers. A <b>supercell</b> is bigger than every neighbour (left, right, up, down).`);
+  out.push('Check each cell against the cells touching its sides.');
+  out.push(`This grid has <b>${r.cnt}</b> supercells: ${r.list}. The biggest number, ${r.mx}, is always one.`);
+  out.push('Two supercells can never touch: one would have to be bigger than the other.');
+  out.push('Try it: change n to get a new grid and count again.'); return out; },
 talk(p,r,ex){ const K=r.key, o={n:r.n,k:r.k};
   if(r.m===0){ Object.assign(o,{s:r.s,p:r.res}); return [tx(r.ok?'pal.t1':'pal.t1x',o),tx('pal.t2',o),tx('pal.t3',o),tx('pal.t4',o)]; }
   if(r.m===1){ Object.assign(o,{s:r.s,d:r.d}); return [tx(r.rep?'kap.t1x':'kap.t1',o),tx('kap.t2',o),tx('kap.t3',o),tx('kap.t4',o)]; }

@@ -28,6 +28,18 @@ calc(p){ const a=Math.max(p.a,1e-9), I=inv(p.k), u=I?p.v*a:p.v/a, y=I?u/Math.max
   return {I,u,y,c,yc:I?u/c:u*c}; },
 vals(p,r,ex){ const ua=exT(this,ex,'ua'), uv=exT(this,ex,'uv');
   return [[tx('v.known'),fr(p.a)+U(ua)+' → '+fr(p.v)+U(uv)],[tx('v.one'),'1 → '+fmt(r.u)+U(uv)],[tx('v.ans'),fr(p.b)+U(ua)+' → '+fmt(r.y)+U(uv)],[tx('v.mode'),tx(r.I?'m.i':'m.d')]]; },
+simple(p,r,ex){ const out=[], f=fmt, id=ex.id, ua=exT(this,ex,'ua'), uv=exT(this,ex,'uv'), V=U(uv), N=v=>+String(f(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const one={pencils:'pencil',workers:'worker',petrol:'litre',recipe:'person',walk:'hour',town:'km²'}[id];
+  const own=(id==='workers')===r.I, A=fr(p.a), B=fr(p.b);
+  const st={pencils:`${A} pencils cost ${f(p.v)}. What do ${B} pencils cost?`,workers:`${A} workers build a wall in ${f(p.v)} days. How long for ${B} workers?`,petrol:`A car goes ${f(p.v)} km on ${A} litres of petrol. How far on ${B} litres?`,recipe:`${A} people need ${f(p.v)} g of rice. How much for ${B} people?`,walk:`You walk ${fr(p.v)} km in ${A} hour. How far in ${B} hour${p.b===1?'':'s'}?`,town:`${f(p.v)} people live on ${A} km² (square kilometres) of land. How many on ${B} km²?`}[id];
+  out.push(own?st:`${A}${U(ua)} goes with ${f(p.v)}${V}, but now as <b>${r.I?'inverse':'direct'}</b> proportion. What goes with ${B}${U(ua)}?`);
+  out.push(r.I?'The <b>unitary method</b>: find the answer for <b>one</b> first. Here more means <b>less</b> (like more workers, fewer days), so one alone needs <b>more</b>: multiply. Then divide by the new amount.':'The <b>unitary method</b>: find the value for <b>one</b> first, then multiply up. More means more.');
+  out.push(r.I?`One ${one}: ${f(p.v)} × ${f(p.a)} ${eq(N(p.v)*N(p.a),r.u)} ${f(r.u)}${V}.`:`One ${one}: ${f(p.v)} ÷ ${f(p.a)}${id==='walk'&&fr(p.a).includes('/')?` (= ${fr(p.v)} × ${fr(1/p.a)})`:''} ${eq(N(p.v)/N(p.a),r.u)} ${f(r.u)}${V}${id==='walk'?' per hour: the speed':''}.`);
+  out.push(r.I?`${B} ${p.b===1?one:ua}: ${f(r.u)} ÷ ${f(p.b)} ${eq(N(r.u)/N(p.b),r.y)} <b>${f(r.y)}${V}</b>.`:`${B} ${p.b===1?one:ua}: ${f(r.u)} × ${f(p.b)} ${eq(N(r.u)*N(p.b),r.y)} <b>${f(r.y)}${V}</b>.`);
+  out.push(own?{pencils:'Shops print this "price of one" (the unit price) so you can compare packs of different sizes.',workers:'The job is the same size: worker-days stay fixed. More workers share it, so each day does more of it.',petrol:'Km per litre is the car\'s mileage: the value of one unit.',recipe:'Cooks scale recipes like this: the amount for one person, times the number of guests.',walk:'Fractions work the same way: dividing by a fraction is multiplying by it flipped over.',town:'People per km² is the population density: it lets us compare a big district with a small town fairly.'}[id]:r.I?`Check: ${f(p.a)} × ${f(p.v)} and ${f(p.b)} × ${f(r.y)} both make ${f(r.u)}: in inverse proportion the product stays the same.`:`Check: ${f(r.y)} ÷ ${f(p.b)} gives back ${f(r.u)} for one.`);
+  if(id==='workers'&&own&&Math.abs(p.a-Math.round(p.a))+Math.abs(p.b-Math.round(p.b))>1e-9) out.push('(Part of a worker is not real: use whole numbers of workers.)');
+  out.push(`Try it: double the new amount b. The answer ${r.I?'halves':'doubles'}.`);
+  return out; },
 talk(p,r,ex){ const o={a:fmt(p.a),v:fmt(p.v),b:fmt(p.b),u:fmt(r.u),y:fmt(r.y),c:fmt(r.c),yc:fmt(r.yc),ua:exT(this,ex,'ua'),uv:exT(this,ex,'uv')};
   const t5=r.I?[]:[tx('t5',{fv:fr(p.v),fa:fr(p.a),ra:fr(1/Math.max(p.a,1e-9)),u:fmt(r.u),ua:o.ua,uv:o.uv})];
   return [tx(r.I?'t1.i':'t1.d',o),tx(r.I?'t2.i':'t2.d',o),tx('t3',o),tx('t4.'+ex.id)].concat(t5); },

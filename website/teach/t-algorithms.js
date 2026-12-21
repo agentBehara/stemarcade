@@ -37,6 +37,39 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='growth'){ const g=G(r.a); return [['n',fmt(r.a)],['n²',fmt(g.q)],['2ⁿ',big(g.e)],[tx('v.time'),dur(g.t)]]; }
   if(id==='sum') return [['n',fmt(r.a)],['1 + 2 + … + n',fmt(r.sum)],[tx('v.loop'),fmt(r.a)],[tx('v.form'),'3']];
   return [[tx('v.cups'),fmt(r.a)],[tx('v.spoons'),fmt(r.b)],[tx('v.acts'),fmt(r.acts)]]; },
+simple(p,r,ex){ const out=[], f=fmt, id=ex.id, a=r.a, b=r.b;
+  out.push('An <b>algorithm</b> is a list of exact steps that always finishes, like a recipe a computer can follow. We compare algorithms by <b>counting steps</b>.');
+  if(id==='euclid'){ const st=r.E.st;
+    out.splice(0,0,`A floor is ${f(a)} by ${f(b)} units. What is the biggest square tile that fits exactly? That size is the HCF (highest common factor) of ${f(a)} and ${f(b)}.`);
+    out.push(`<b>Euclid's method</b>: divide the big number by the small one and keep the remainder (what is left over). Repeat with the small number and the remainder until nothing is left.`);
+    out.push(st.slice(0,3).map(s=>`${f(s[0])} = ${s[1]} × ${f(s[2])} + ${f(s[3])}`).join('; ')+(st.length>3?'; …':'')+'.');
+    out.push(`Remainder 0 after ${r.ns} ${r.ns===1?'step':'steps'}, so the HCF is <b>${f(r.h)}</b>: tiles ${f(r.h)} × ${f(r.h)}.${r.h===1?' (Only 1: the numbers share no factor.)':''}`);
+    out.push('Try it: pick two numbers where one is a multiple of the other. Euclid finishes in one step.'); return out; }
+  if(id==='search'){
+    out.splice(0,0,`A register has ${f(a)} roll numbers in order. We look for number ${f(r.g)}.`);
+    out.push(`<b>One by one</b> from the top: ${f(r.lin)} ${r.lin===1?'check':'checks'}.`);
+    out.push(`<b>Halving</b> (binary search): look at the middle, throw away the half that cannot hold it, repeat. Only <b>${f(r.bin)} ${r.bin===1?'check':'checks'}</b>. It works only if the list is sorted.`);
+    out.push('Try it: double the list size. One by one can take twice as long; halving needs just one more check.'); return out; }
+  if(id==='sort'){
+    out.splice(0,0,`${f(a)} students must line up from shortest to tallest.`);
+    out.push('<b>Bubble sort</b>: compare two neighbours, swap them if the taller is first, and walk down the line again and again.');
+    out.push(`For ${f(a)} students that is up to ${f(a)} × ${f(a-1)} ÷ 2 = <b>${f(r.cmp)} comparisons</b>. A smarter method (merge sort) needs only about ${f(r.mer)}.`);
+    out.push('Try it: double the number of students. Bubble sort needs about four times the work.'); return out; }
+  if(id==='sum'){
+    out.splice(0,0,`Add up 1 + 2 + 3 + … + ${f(a)}.`);
+    out.push(`<b>Loop</b>: start at 0 and add each number in turn: ${f(a)} ${a===1?'addition':'additions'}.`);
+    out.push(`<b>Formula</b>: ${f(a)} × ${f(a+1)} ÷ 2 = <b>${f(r.sum)}</b>, in just 3 operations. Same answer, far fewer steps.`);
+    out.push('Try it: make n bigger. The loop keeps growing; the formula stays at 3 steps.'); return out; }
+  if(id==='flow'){
+    out.splice(0,0,`Make ${f(a)} ${a===1?'cup':'cups'} of tea with ${f(b)} ${b===1?'spoon':'spoons'} of sugar, drawn as a flowchart (a picture of the steps).`);
+    out.push('A flowchart uses three building blocks: boxes in <b>order</b>, a diamond that asks a <b>yes/no</b> question, and an arrow that <b>loops back</b> to repeat.');
+    out.push(`Steps: boil, add leaves, serve (3), plus ${f(a)} pours and ${f(b)} spoons: 3 + ${f(a)} + ${f(b)} = <b>${f(r.acts)} actions</b>.`);
+    out.push('Try it: add a cup. The loop arrow runs one more time.'); return out; }
+  const g=G(a);
+  out.splice(0,0,`A van must visit ${f(a)} stops. Some algorithms take ${f(a)} steps, some ${f(g.q)} (that number times itself), and trying every choice takes 2 multiplied ${f(a)} times = ${big(g.e)}${big(g.e).includes('^')?` (10^${big(g.e).split('^')[1]} means 1 followed by ${big(g.e).split('^')[1]} zeros)`:''}.`);
+  out.push(`At a billion steps a second, that last one takes <b>${g.t<0.01?'less than a hundredth of a second':dur(g.t)}</b>. Growing like ${f(a)} or ${f(g.q)} is <b>reasonable</b>; doubling with every extra stop is <b>unreasonable</b>${g.t<1?' (it is still quick here, but not for long)':''}.`);
+  out.push('A shortcut rule (a heuristic), such as "go to the nearest stop next", gives a good route fast, but not always the best.');
+  out.push('Try it: add one stop. The slowest method doubles its time every time.'); return out; },
 talk(p,r,ex){ const id=ex.id, s0=r.E.st[0];
   const v={a:fmt(r.a),b:fmt(r.b),q:s0[1],r:s0[3],n:r.ns,h:fmt(r.h),l:fmt(r.lin),k:fmt(r.bin),g:fmt(r.g),c:fmt(r.cmp),m:fmt(r.mer),n1:fmt(r.a+1),s:fmt(r.sum),x:fmt(r.acts)};
   if(id==='euclid') v.a=fmt(s0[0]), v.b=fmt(s0[2]);
