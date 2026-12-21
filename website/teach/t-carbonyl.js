@@ -219,6 +219,23 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.c'),r.f+' · M = '+r.M],[tx('v.kind'),tx(r.ald?(r.aro?'w.aroald':'w.ald'):'w.ketone')],[tx('v.mol'),tx('u.mol',{n:fmt(r.mol)})],[tx('v.res'),tx(r.pos?'w.pos'+r.ti:'w.neg')],[tx('v.g'),fmt(r.g)+' g']]; },
+simple(p,r,ex){ const out=[], N=t=>+String(t).replace(/,/g,''), nm=['methanal, or formaldehyde','ethanal','propanone, or acetone','benzaldehyde','vanillin'][r.ci], tn=['Tollens\' reagent (silver ions)','Fehling\'s solution (blue copper ions)','2,4-DNP (an orange-making reagent)'][r.ti];
+  const home={formalin:0,nail:2,vanilla:4,mirror:1}[ex.id];
+  const st={formalin:'Formalin, used to preserve specimens, is formaldehyde in water.',nail:'Nail-polish remover is mostly acetone.',vanilla:'Vanillin gives vanilla its smell.',mirror:'A lab test can coat a tube with a mirror of silver.'}[ex.id]||'';
+  const eq=(a,b)=>Math.abs(a-N(b))<1e-9?'=':'≈';
+  out.push((home===r.ci?st+' ':'')+`Board: ${fmt(r.m)} g of ${nm} (${r.f}), tested with ${tn}.`);
+  out.push('Aldehydes and ketones both have a <b>C=O</b> group. An <b>aldehyde</b> also has an H on that carbon, so a gentle reagent can change it; a <b>ketone</b> has no such H.');
+  out.push(r.ti===2?'2,4-DNP reacts with <b>every</b> C=O group and makes an orange solid, so it shows a C=O is there but not which kind.'
+    :r.pos?(r.ti===0?`${nm.charAt(0).toUpperCase()+nm.slice(1)} is an aldehyde, so it turns the silver ions into shiny metal: a <b>silver mirror</b>.`:`${nm.charAt(0).toUpperCase()+nm.slice(1)} is an aldehyde, so it turns the blue copper ions into a <b>red solid</b> (Cu₂O).`)
+    :r.why==='w.ket'?`${nm.charAt(0).toUpperCase()+nm.slice(1)} is a ketone, with no H on the C=O carbon: <b>no change</b>. That is how the test tells them apart.`
+    :`${nm.charAt(0).toUpperCase()+nm.slice(1)} is an aldehyde, but one on a benzene ring: these do <b>not</b> react with Fehling's solution, so there is no change.`);
+  if(r.pos){ const per=r.ti===0?216:r.Mp, what=r.ti===0?'silver':r.ti===1?'red solid':'orange solid';
+    out.push(`Every ${r.M} g of ${nm.split(',')[0]} gives ${r.ti===0?'2 × 108 = 216':per} g of ${what}${r.ti===2?' (it gains the reagent, minus water)':''}. So ${fmt(r.m)} g gives ${fmt(r.m)} × ${per} ÷ ${r.M} ${eq(N(fmt(r.m))*per/r.M,fmt(r.g))} <b>${fmt(r.g)} g</b>.`); }
+  if(ex.id==='formalin'&&home===r.ci) out.push('Safety: formaldehyde is toxic; it is used only with gloves and good airflow.');
+  if(ex.id==='nail'&&home===r.ci) out.push('Safety: acetone catches fire very easily.');
+  if(ex.id==='mirror') out.push('Safety: a lab test, done with a teacher.');
+  out.push(r.ti===2?'Try it: switch to Tollens\' reagent and see which compounds still react.':'Try it: switch between ethanal and propanone and compare the test tube.');
+  return out; },
 talk(p,r,ex){ const v={m:fmt(r.m),f:r.f,M:r.M,mol:fmt(r.mol),p:fmt(r.pm),g:fmt(r.g),Mp:r.Mp};
   return [tx(r.pos?'t1.'+r.ti:'t1n',v),tx(r.pos?'t2':'t2.'+r.why),tx('t3'),tx('t4.'+ex.id)].concat(xTalk(p,r,ex)); },
 draw(c,W,H,p,r,t,ex){

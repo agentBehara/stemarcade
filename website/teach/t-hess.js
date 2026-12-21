@@ -28,6 +28,22 @@ examples:[
 calc,
 vals(p,r,ex){ return [['ΔH₁',F(r.h1)+' kJ'],['a',F(r.a)],['a × ΔH₁',F(r.s1)+' kJ'],['ΔH₂',F(r.h2)+' kJ'],['b',F(r.b)],['b × ΔH₂',F(r.s2)+' kJ'],
   [tx('v.dh'),F(r.dh)+' kJ'],[tx('v.n'),fmt(r.m)],[tx('v.q'),F(r.q)+' kJ'],[tx('v.k'),tx(r.dh<-0.05?'w.exo':r.dh>0.05?'w.endo':'w.zero')]]; },
+simple(p,r,ex){ const out=[], k=s=>F(s)+' kJ', pz=v=>v<0?'('+F(v)+')':F(v);
+  const st={carbon:'Carbon burns to carbon dioxide in two steps: first to carbon monoxide, then on to carbon dioxide.',
+    warmer:'In a hand warmer, iron powder slowly rusts in two steps.',
+    cooking:'Burning cooking gas (methane): we know step 1, making methane from carbon and hydrogen, and step 2, burning carbon and hydrogen.',
+    ice:'Water to ice, by a detour through steam: we know step 1, water to steam, and step 2, ice to steam.',
+    kiln:'A lime kiln turns limestone into quicklime. We know step 1, making limestone from its elements, and step 2, making quicklime and carbon dioxide from them.',
+    bonds:'A hydrogen bus joins hydrogen and oxygen into steam. Step 1 breaks the hydrogen and oxygen molecules into atoms; step 2 breaks one steam molecule into atoms.'}[ex.id]||'A reaction goes in two steps.';
+  out.push(`${st} Step 1 has a heat change of ${k(r.h1)}, step 2 of ${k(r.h2)} (kJ, kilojoules: amount of heat).`);
+  out.push('<b>Hess\'s law</b>: the total heat change is the same by any route, like reaching the same floor by stairs or by lift. Minus = heat given out, plus = heat taken in.');
+  const use=(n,a,h,s)=>a===0?`Step ${n} is used 0 times, so it adds nothing.`:a<0?`Step ${n} runs <b>backwards</b>${a===-1?'':' '+fmt(-a)+' times'}, so its sign flips: ${F(a)} × ${pz(h)} = ${k(s)}.`
+    :a===1?`Step ${n} is used once: ${k(s)}.`:`Step ${n} is used ${fmt(a)} times: ${fmt(a)} × ${pz(h)} = ${k(s)}.`;
+  out.push(use(1,r.a,r.h1,r.s1)+' '+use(2,r.b,r.h2,r.s2));
+  out.push(`Add them: ${F(r.s1)} + ${pz(r.s2)} = <b>${k(r.dh)}</b>. `+(r.dh<-0.05?'Minus, so heat is <b>given out</b>.':r.dh>0.05?'Plus, so heat must be <b>taken in</b>.':'The steps cancel, so almost no heat goes in or out.'));
+  if(Math.abs(r.dh)>0.05&&Math.abs(r.m-1)>1e-9) out.push(`That is per mole (a fixed count of particles). For ${fmt(r.m)} moles: ${fmt(r.m)} × ${pz(r.dh)} = ${k(r.q)}.`);
+  out.push(`Try it: make "a" ${r.a<0?'positive':'a minus number'} and watch the orange step-1 arrow flip.`);
+  return out; },
 talk(p,r,ex){
   const t2=tx(r.dh<-0.05?'t2x':r.dh>0.05?'t2n':'t2z',{dh:F(r.dh),n:fmt(r.m),q:F(Math.abs(r.q))})+(r.a<0||r.b<0?' '+tx('t2r'):'');
   return [tx('t1',{a:F(r.a),h1:F(r.h1),s1:F(r.s1),b:F(r.b),h2:F(r.h2),s2:F(r.s2),dh:F(r.dh)}),t2,tx('t3'),tx('t4.'+ex.id),tx('t5',{dh:F(r.dh)}),tx('t6'),tx('t7')]; },

@@ -33,6 +33,18 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('v.el'),r.el+' ('+tx('el.'+r.eid)+')'],['c',fmt(r.c,4)+' M'],['Λm',fmt(r.L,1)+' '+UL],['Λ°m',fmt(r.L0,1)+' '+UL],
   [tx('v.a'),fmt(r.a*100,r.weak?2:0)+' %'],['κ',kfmt(r.us)],['G*',fmt(r.k,1)+' cm⁻¹'],[tx('v.G'),fmt(r.G*1000,3)+' mS'],[tx('v.R'),rfmt(r.R)]]; },
+simple(p,r,ex){ const out=[], nm=['potassium chloride','sodium chloride','hydrochloric acid','acetic acid'][r.i], cs=r.c<0.01?`${fmt(r.c*1000,1)} thousandths of a mole per litre`:`${fmt(r.c,3)} M (moles per litre)`, home={tap:1,battery:2,vinegar:3,meter:0}[ex.id], at=home===r.i;
+  const st={tap:'Tap water conducts electricity because of dissolved salts.',battery:'The strong acid in a battery carries big currents.',vinegar:'Vinegar is dilute acetic acid.',meter:'Factories check water purity with a conductivity meter.'}[ex.id]||'';
+  out.push((at?st+' ':'')+`Board: ${nm} (${r.el}) at ${cs}, in a cell with G* = ${fmt(r.k,1)} cm⁻¹ (gap length ÷ plate area).`);
+  out.push('Current flows through a solution because <b>ions</b> (charged particles) move. More ions, and faster ions, make a better conductor.');
+  out.push(r.weak?`Acetic acid is a <b>weak</b> electrolyte: only ${fmt(r.a*100,2)} % of its molecules split into ions here.`
+    :`${nm.charAt(0).toUpperCase()+nm.slice(1)} is a <b>strong</b> electrolyte: it splits fully into ions.`+(r.i===2?' H⁺ ions are the fastest of all, so acids conduct best.':''));
+  out.push(`So the solution's conductivity is κ = <b>${kfmt(r.us)}</b> (${r.us>=1000?'mS: thousandths':'μS: millionths'} of a siemens per cm; higher = current flows more easily). In this cell the resistance is G* ÷ κ = <b>${rfmt(r.R)}</b>.`);
+  out.push('Diluting leaves fewer ions in each cm³, so κ falls, even though each ion then moves a little more freely'+(r.weak?' and more acid splits into ions.':'.'));
+  if(at&&ex.id==='meter') out.push('Meters are checked with 0.01 M potassium chloride, which reads 1413 μS/cm.');
+  if(at&&ex.id==='tap') out.push('Distilled water has almost no ions, so it barely conducts.');
+  out.push('Try it: lower the concentration and watch κ fall and the resistance rise.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{el:r.el,c:fmt(r.c,4),L:fmt(r.L,1),k:kfmt(r.us)}),
   r.weak?tx('t2w',{a:fmt(r.a*100,2),L0:fmt(r.L0,1)}):tx('t2s',{el:r.el,L0:fmt(r.L0,1),A:fmt(r.A,0)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

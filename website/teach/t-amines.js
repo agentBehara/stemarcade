@@ -190,6 +190,17 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.a'),r.f],[PK,fmt(r.pk,2)],['Kb',sci(r.Kb)],['[OH⁻]',sci(r.x)+' M'],['pH',fmt(r.ph,2)],[tx('v.al'),fmt(r.al)+' %']]; },
+simple(p,r,ex){ const out=[], nm=['ammonia','methylamine','dimethylamine','trimethylamine','aniline'][r.i], home={fish:3,dye:4,drug:2,order:1}[ex.id];
+  const st={fish:'The smell of fish comes mostly from trimethylamine.',dye:'Many cloth dyes are made starting from aniline.',drug:'Many medicines contain amine groups.',order:'In the lab we compare how strong different amines are as bases.'}[ex.id]||'';
+  out.push((home===r.i?st+' ':'')+`Board: ${nm} (${r.f}) in water at ${fmt(r.C)} M (moles per litre: how concentrated).`);
+  out.push('An amine is a <b>base</b>: its nitrogen has a spare pair of electrons that grabs H⁺ from water. That leaves OH⁻ behind, which makes the water basic (pH above 7).');
+  out.push(['Ammonia is the reference base.','Its CH₃ group pushes electrons onto the nitrogen, so it grabs H⁺ more easily: stronger than ammonia.','Two CH₃ groups push even more: the strongest base here.',
+    'Three CH₃ groups push electrons, but they crowd the nitrogen, so in water it is a little weaker than dimethylamine (still stronger than ammonia).','The benzene ring pulls the spare pair into itself, so aniline is a much <b>weaker</b> base.'][r.i]
+    +` pKb = ${fmt(r.pk,2)} (a base score: smaller = stronger).`);
+  out.push((r.al<0.1?'Fewer than 1 in 1,000 molecules grab an H⁺':`About ${fmt(r.al,r.al<10?1:0)} in 100 molecules grab an H⁺`)+`, so the pH is <b>${fmt(r.ph,2)}</b>.`);
+  if(ex.id==='fish'&&home===r.i) out.push('Lemon juice turns it into a salt that cannot evaporate, so the smell fades.');
+  out.push(r.i===4?'Try it: pick dimethylamine and watch the pH jump up.':'Try it: pick aniline and watch the pH drop toward 7.');
+  return out; },
 talk(p,r,ex){ const v={c:fmt(r.C),f:r.f,pk:fmt(r.pk,2),kb:sci(r.Kb),x:sci(r.x),ph:fmt(r.ph,2),al:fmt(r.al)};
   return [tx('t1',v),tx('t2.'+r.i),tx('t3'),tx('t4.'+ex.id)].concat(xTalk(p,r,ex)); },
 draw(c,W,H,p,r,t,ex){

@@ -30,6 +30,18 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('v.gas'),r.gas+' ('+tx('g.'+r.gid)+')'],['p',fmt(r.P,2)+' '+BAR],['K_H',fmt(r.kh*1000,3)+' × 10⁻³ '+jf('mol/(L·bar)')],[tx('v.S'),fmt(r.S*1000)+' m'+ML+' = '+mgf(r.mg)],
   ['i·C',fmt(r.osm,3)+' '+OSM],[PI,fmt(r.pi,2)+' '+BAR],[tx('v.h'),fmt(r.h,1)+' m'],[tx('v.ton'),tx('ton.'+r.ton)]]; },
+simple(p,r,ex){ const out=[], gn=tx('g.'+r.gid), N=t=>+String(t).replace(/,/g,''), gasEx=ex.id==='soda'||ex.id==='diver';
+  const st={soda:'A soda bottle is filled with carbon dioxide under pressure.',diver:'A diver deep under water breathes air at high pressure.',ro:'A home water purifier (RO) pushes water through a thin membrane.',drip:'A hospital saline drip must match the strength of blood.'}[ex.id]||'';
+  out.push(`${st} Board: ${gn} at ${fmt(r.P,2)} bar (1 bar ≈ normal air pressure), ${fmt(r.T,0)} °C.`);
+  out.push(`<b>Henry's law</b>: press a gas harder onto a liquid and more dissolves (double the pressure, double the gas); warm liquids hold less. Here about <b>${mgf(r.mg)}</b> dissolves.`
+    +(ex.id==='soda'&&r.gi===0?' Open the bottle: the pressure drops and the extra gas fizzes out.':ex.id==='diver'&&r.gi===1?' Rising too fast lets it form bubbles (the bends), so divers rise slowly.':''));
+  out.push('<b>Osmosis</b>: water moves through a membrane toward the saltier side. The push that stops it is the <b>osmotic pressure</b>.');
+  out.push(`Particles: ${r.i} × ${fmt(r.c,3)} ${Math.abs(r.i*N(fmt(r.c,3))-N(fmt(r.osm,3)))<1e-9?'=':'≈'} ${fmt(r.osm,3)} M. Push = ${fmt(r.osm,3)} × 8.31 × ${fmt(r.K,1)} (kelvin) ÷ 100 ≈ <b>${fmt(r.pi,2)} bar</b>, enough to hold up about ${fmt(r.h,r.h<10?1:0)} m of water.`);
+  out.push(r.ton==='iso'?'That matches blood (about 0.30 M), so blood cells neither swell nor shrink: isotonic.':r.ton==='hypo'?'That is weaker than blood (about 0.30 M), so blood cells in it would swell: hypotonic.':'That is stronger than blood (about 0.30 M), so blood cells in it would shrink: hypertonic.');
+  if(ex.id==='ro') out.push('The purifier\'s pump pushes harder than this, squeezing clean water out of the salty side.');
+  if(ex.id==='drip') out.push('Only trained staff give drips.');
+  out.push(gasEx?'Try it: raise the gas pressure and watch more gas dissolve.':'Try it: raise the concentration and watch the osmotic push grow.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{gas:r.gas,P:fmt(r.P,2),T:fmt(r.T,0),S:fmt(r.S*1000),mg:mgf(r.mg)}),
   tx('t2',{i:r.i,c:fmt(r.c,3),K:fmt(r.K,1),pi:fmt(r.pi,2),h:fmt(r.h,0)})+' '+tx('t2.'+r.ton,{o:fmt(r.osm,3)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

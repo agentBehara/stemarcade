@@ -38,6 +38,19 @@ examples:[
 calc,
 vals(p,r,ex){ return [['ΔH',F(r.dh)+' kJ'],['ΔS',F(r.ds)+' J/K'],['T',fmt(r.T)+' K ('+F(r.C)+' °C)'],['T × ΔS',F(r.tds)+' kJ'],['ΔG',F(r.dg)+' kJ'],
   [tx('v.st'),tx('w.'+r.st)],[tx('v.ts'),isFinite(r.ts)&&r.ts>0?fmt(r.ts)+' K':'—'],[tx('v.cs'),tx('k.'+r.cs)],['K',kS(lgK(r.dg,r.T))]]; },
+simple(p,r,ex){ const out=[], pz=v=>v<0?'('+F(v)+')':F(v), N=t=>+String(t).replace('−','-').replace(/,/g,''), eq=(a,b,c)=>Math.abs(N(a)-N(b)-N(c))<1e-6?'=':'≈';
+  const st={ice:'An ice cube sits in a room. Will it melt by itself?',rust:'An iron nail sits in damp air. Will it rust by itself?',salt:'Salt is stirred into water. Will it dissolve by itself?',
+    cold:'An instant cold pack is squeezed: a salt dissolves in water inside it. Will that happen by itself?',haber:'A factory joins nitrogen and hydrogen into ammonia. Will that happen by itself?'}[ex.id]||'Will this change happen by itself?';
+  out.push(`${st} Heat change ${F(r.dh)} kJ (kilojoules; minus = heat given out), mess change ${F(r.ds)} J/K, temperature ${fmt(r.T)} K (kelvin; ${F(r.C,0)} °C).`);
+  out.push('Two things make a change go by itself: <b>giving out heat</b>, and getting <b>more spread out</b> (entropy, or "mess"). The hotter it is, the more mess counts.');
+  out.push(`Mess part: ${fmt(r.T)} × ${pz(r.ds)} ÷ 1000 = ${F(r.tds)} kJ. Score (Gibbs energy): ${F(r.dh)} − ${pz(r.tds)} ${eq(F(r.dh),F(r.tds),F(r.dg))} <b>${F(r.dg)} kJ</b>.`);
+  out.push(r.st==='yes'?`The score is <b>below zero</b>, so it can happen by itself at this temperature`+(ex.id==='rust'?' (though rusting is slow: "by itself" does not mean fast).':'.')
+    :r.st==='no'?'The score is <b>above zero</b>, so it will not happen by itself here; the opposite change will.'+(ex.id==='haber'?' Factories still run hot for speed, with a catalyst and high pressure.':''):'The score is about zero: the change and its opposite are <b>balanced</b>.');
+  const ts=isFinite(r.ts)&&r.ts>0?fmt(r.ts):null;
+  out.push(r.cs==='always'?'Heat out and more mess both help, so this works at every temperature.':r.cs==='never'?'Heat in and less mess both work against it, so it never happens by itself at any temperature.'
+    :r.cs==='low'?`Heat helps but mess works against it, so it works only when cool: below about ${ts} K.`:`It needs heat but makes more mess, so it works only when hot enough: above about ${ts} K.`);
+  out.push(r.cs==='low'||r.cs==='high'?'Try it: move the temperature slider past '+ts+' K and watch the dot on the ΔG line cross the zero line.':'Try it: move the temperature slider: the dot on the ΔG line moves but never crosses zero. Then try the other sliders.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){
   const k=tx('x.'+r.cs,{ts:isFinite(r.ts)?fmt(Math.abs(r.ts)):'—'});

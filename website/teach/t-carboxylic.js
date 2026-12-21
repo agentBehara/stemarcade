@@ -126,6 +126,19 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.a'),r.f+' · pKₐ = '+fmt(r.pka)],[tx('v.ka'),sci(r.Ka)],[tx('v.al'),fmt(r.al*100)+' %'],['pH',fmt(r.pH)],[tx('v.rel'),tx('u.x',{x:fmt(r.rel)})],[tx('v.y'),fmt(r.y*100)+' %']]; },
+simple(p,r,ex){ const out=[], ai=r.ai, nm=['methanoic acid','ethanoic acid','butanoic acid','chloroethanoic acid','trichloroethanoic acid','benzoic acid','citric acid','aspirin'][ai];
+  const home={vinegar:1,lemon:6,aspirin:7,fruit:2}[ex.id], at=home===ai, pct=r.al*100;
+  const st={vinegar:'Vinegar is ethanoic acid in water.',lemon:'Lemons taste sour because of citric acid.',aspirin:'Aspirin, a pain medicine, is a carboxylic acid.',fruit:'Flavour factories make fruity smells from an acid and an alcohol.'}[ex.id]||'';
+  out.push((at?st+' ':'')+`Board: ${nm} (${r.f}) at ${fmt(r.c)} M (moles per litre) in water.`);
+  out.push('A carboxylic acid gives away H⁺ from its –COOH group. Groups that <b>pull</b> electrons away make that easier (a stronger acid); groups that <b>push</b> electrons in make it harder.');
+  out.push({ref:'Only an H is attached, with no carbon group pushing electrons in, so it is a bit stronger than ethanoic acid.',pI:ai===1?'Its CH₃ group pushes electrons in a little: this is the reference acid.':'Its carbon chain pushes electrons in, so it is a little weaker.',
+    mI:ai===3?'The Cl atom pulls electrons away, so it is stronger.':'Its oxygen-rich groups pull electrons away, so it is stronger.',mI3:'Three Cl atoms pull electrons hard, so it is much stronger.',ar:'The ring next to –COOH pulls electrons slightly, so it is a little stronger.'}[r.ef]
+    +` pKa = ${fmt(r.pka)} (acid score: smaller = stronger)`+(ai===1?'.':r.rel<1?`, a little above ethanoic acid's 4.76.`:`, about <b>${fmt(r.rel)} times</b> as strong as ethanoic acid.`));
+  out.push((pct<0.1?'Fewer than 1 in 1,000 molecules':pct<1?`About ${fmt(pct*10,0)} in 1,000 molecules`:`About ${fmt(pct,0)} in 100 molecules`)+` give away their H⁺, so the pH is <b>${fmt(r.pH)}</b>.`);
+  out.push(`With ethanol, the acid makes a fruity-smelling <b>ester</b>, but the reaction runs both ways and stops part way. With ${fmt(r.n)} mol of ethanol per mol of acid, about <b>${fmt(r.y*100)} %</b> becomes ester; extra ethanol pushes it further.`);
+  if(at&&ex.id==='aspirin') out.push('Take medicines only as a doctor or pharmacist advises.');
+  out.push('Try it: raise the ethanol slider and watch the ester bar grow.');
+  return out; },
 talk(p,r,ex){ const v={f:r.f,c:fmt(r.c),k:fmt(r.pka),al:fmt(r.al*100),ph:fmt(r.pH),x:fmt(r.rel),n:fmt(r.n),y:fmt(r.y*100),e:fmt(r.y)};
   return [tx('t1',v),tx('t2.'+r.ef,v),tx('t3',v),tx('t4.'+ex.id)].concat(xTalk(p,r,ex)); },
 draw(c,W,H,p,r,t,ex){
@@ -390,7 +403,7 @@ i18n:addX({
 }),
 kw:{
   en:{law:["carboxylic acid strength","acidity of carboxylic","esterification yield","ester yield","chloroacetic","chloroethanoic","substituent effect"],
-    ex:{vinegar:["vinegar","ethanoic","acetic"],lemon:["lemon","citric"],aspirin:["aspirin","acetylsalicylic"],fruit:["fruity","pineapple","flavour factory","ester yield","esterification"]},
+    ex:{vinegar:["vinegar","ethanoic","acetic","chloroacetic","chloroethanoic","stronger acid"],lemon:["lemon","citric"],aspirin:["aspirin","acetylsalicylic"],fruit:["fruity","pineapple","flavour factory","ester yield","esterification"]},
     param:{c:["concentration"],n:["ethanol"]},cx:["chloroacetic","chloroethanoic","trichloroacetic","ester yield","esterification yield","citric acid","butanoic","benzoic acid","formic acid","methanoic acid"],
     molar:["molar","mol/l"],moles:["mol ","moles"],a0:["formic","methanoic"],a1:["acetic","ethanoic","vinegar"],a2:["butanoic","butyric"],a3:["chloroacetic","chloroethanoic"],a4:["trichloro"],a5:["benzoic"],a6:["citric","lemon"],a7:["aspirin","acetylsalicylic"]},
   es:{law:["fuerza del ácido carboxílico","acidez de los ácidos carboxílicos","rendimiento del éster","cloroacético","cloroetanoico"],

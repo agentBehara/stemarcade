@@ -59,6 +59,22 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.name'),nameOf(r)],[tx('v.mf'),r.mf],['M',tx('u.gmol',{m:fmt(r.M)})],[tx('v.par'),tx('n.ane',{p:'',s:tx('s'+r.N)})],[tx('v.grp'),r.gi===0||r.gi===6?tx('w.none'):G[r.gi]],[tx('v.dir'),tx(sideOf(r))+' · '+locs(r)]]; },
+simple(p,r,ex){ const out=[], nm=nameOf(r), gi=r.gi, kIn=Math.round(num(p.k,1)), bIn=Math.round(num(p.b,0)), side=tx(sideOf(r));
+  const st={fuel:'Lighter gas is made of small fuel molecules.',alcohol:'Hospitals clean skin with rubbing alcohol.',branch:'Petrol is a mix of chain-shaped molecules, some with side branches.',priority:'Paint thinner contains a solvent molecule with two features.'}[ex.id]||'';
+  out.push(`${st} Every molecule gets one exact name. Here: a chain of ${r.N} carbon${r.N>1?'s':''}`+(gi===0?'':` with a ${G[gi]} group`)+(r.b?' and a small CH₃ side branch (methyl)':'')+'.');
+  const fix=[]; if(r.up) fix.push(`this group needs at least ${gi===1?2:3} carbons, so the board uses ${r.N}`);
+  if([1,2,4,6].includes(gi)&&kIn!==r.k) fix.push((kIn>r.N?`the chain has only ${r.N} carbon${r.N>1?"s":""}`:gi===4?'a >C=O at the end of a chain would be a –CHO group instead':gi===1?'a double bond needs a next carbon to join':`carbon ${kIn} is not possible`)+`, so the board puts the group on carbon ${r.k}`);
+  if(r.nob&&bIn>0) fix.push('the chain is too short for a branch, so the board drops it');
+  else if(bIn>0&&bIn!==r.b) fix.push((bIn<=1||bIn>=r.N?`a branch on carbon ${bIn} would just make the chain longer`:'the C=O carbon has no room for a branch')+`, so the board puts it on carbon ${r.b}`);
+  if(fix.length) out.push('Note: '+fix.join('; ')+'.');
+  out.push(`A name has parts: the <b>root</b> counts carbons in the main chain (${r.N} → "${tx('b'+r.N)}"), and the <b>ending</b> names the main group (`+(gi===0||gi===6?'none → "-ane"':`${G[gi]} → "${tx('sx.'+gi)}"`)+(gi===6?'; Cl only adds the front word "chloro"':'')+').');
+  out.push(r.rev?`The ${G[gi]} carbon is always carbon 1, at the end of the chain, so it needs no number.`+(r.B?` Counting from it, the branch is on carbon ${r.B}.`:'')
+    :gi===0&&!r.B?'There is no group and no branch, so no numbers are needed.'
+    :`Number the carbons from the end that gives `+(gi===0?'the branch':'the group')+` the <b>smallest number</b>: from the ${side}, `+(gi===0?`the branch is on carbon ${r.B}`:`the group is on carbon ${r.P}`+(r.B?` and the branch on carbon ${r.B}`:''))+'.');
+  const wrong=nameOf(r,-r.dir);
+  out.push(`So the name is <b>${nm}</b> (formula ${r.mf}).`+(wrong!==nm?` Counting from the other end would give "${wrong}", which is wrong.`:''));
+  out.push(gi===0?'Try it: choose –OH as the group and watch the ending change to "-ol".':'Try it: move the group along the chain and watch the number in the name change.');
+  return out; },
 talk(p,r,ex){ const nm=nameOf(r), v={name:nm,N:r.N,par:tx('n.ane',{p:'',s:tx('s'+r.N)}),mf:r.mf,M:fmt(r.M),side:tx(sideOf(r)),L:r.P,B:r.B,grp:G[r.gi]};
   const k2=r.gi===0?(r.b?'t2.0b':'t2.0'):r.gi===6?'t2.cl':r.rev?'t2.end':'t2.g';
   const wrong=nameOf(r,-r.dir); return [tx('t1',v),tx(k2,v),wrong!==nm?tx('t3w',{w:wrong,name:nm}):tx('t3p'),tx('t4.'+ex.id)]; },

@@ -47,6 +47,33 @@ vals(p,r,ex){ const u=' MJ/'+tx('mol');
   if(r.mode==='ms') return [[tx('p.el'),r.el],[tx('v.iso'),isoTxt(r)],[tx('v.avg'),fmt(r.avg,2)+' u']];
   if(r.mode==='bl') return [['ε',fmt(r.eps,0)+' M⁻¹ cm⁻¹'],['b',fmt(r.b,1)+' cm'],['c',fmt(r.cu)+' µM'],[tx('v.A'),fmt(r.A,3)],[tx('v.T'),fmt(r.T,1)+' %']];
   return [['λ',lamTxt(r.lam)],[tx('v.E'),sci(r.Ep)+' J'],[tx('v.Emol'),kjTxt(r.kj)],[tx('v.does'),tx('do.'+r.rk)]]; },
+simple(p,r,ex){ const out=[], md=r.mode, home={pes:'pes',mass:'ms',dye:'bl',sun:'em'}[ex.id], at=md===home;
+  if(md==='pes'){ const v=r.peaks[r.peaks.length-1];
+    out.push((at?'In a research lab, s':'S')+`trong light knocks electrons out of ${r.el} atoms (${r.Z} electron${r.Z>1?'s':''} each). Each peak shows how hard one group of electrons is held.`);
+    out.push('Electrons sit in groups (<b>subshells</b>) at different distances from the centre. Inner ones are held tightly and need far more energy to pull out.');
+    out.push(`${r.el} gives ${r.peaks.length} peak${r.peaks.length>1?'s':''}: ${r.cfg} (the small number is how many electrons; a taller peak means more).`);
+    out.push(r.peaks.length>1?`The inner 1s needs ${fmt(r.peaks[0].E)} MJ/mol (megajoules per mole: energy for a big batch of atoms); the outer ${v.s} only ${fmt(v.E)} MJ/mol, so it is the <b>easiest to remove</b>.`
+      :`Its only peak, 1s, needs ${fmt(r.peaks[0].E)} MJ/mol (megajoules per mole: energy for a big batch of atoms).`);
+    out.push('Try it: pick an element with more electrons and watch the 1s peak move to higher energy.'); }
+  else if(md==='ms'){
+    out.push((at?'A space probe carries a mass spectrometer. ':'')+`It weighs the atoms of ${r.el} one by one and sorts them by mass.`);
+    out.push('Atoms of one element can have different masses: these are <b>isotopes</b> (same element, extra neutrons). Each peak is one isotope; its height shows how common it is.');
+    out.push(r.iso.length>1?`${r.el} has ${r.iso.length} isotopes: ${isoTxt(r)}.`:`${r.el} has just one natural isotope: ${isoTxt(r)}.`);
+    out.push(r.iso.length>1?`Average mass = (each mass × its %) added up ÷ 100 = <b>${fmt(r.avg,2)} u</b> (u: atomic mass unit), close to the most common one, ${sup(Math.round(r.top[0]))}${r.el}.`:`So its average mass is simply <b>${fmt(r.avg,2)} u</b> (u: atomic mass unit).`);
+    out.push('Try it: pick Cl and see two peaks give an average of about 35.5.'); }
+  else if(md==='bl'){ const A3=fmt(r.A,3);
+    out.push((at?'A colorimeter shines light through a sports drink to measure its dye. ':'')+`Here: strength of the dye ${fmt(r.eps,0)}, path ${fmt(r.b,1)} cm, amount ${fmt(r.cu)} µM (millionths of a mole per litre).`);
+    out.push('The more dye the light passes through, the more light is soaked up. <b>Absorbance</b> counts this: strength × path × amount.');
+    out.push(`${fmt(r.eps,0)} × ${fmt(r.b,1)} × ${fmt(r.cu)} ÷ 1,000,000 ${A3==='0'?'≈ <b>0</b>':'= <b>'+A3+'</b>'}.`);
+    out.push(r.A>1.5?`That is above 1.5: ${r.T<0.05?'almost no':'only '+fmt(r.T,1)+' % of the'} light gets through, so the reading is unreliable. Dilute the drink with water and measure again.`
+      :r.T>99.5?'Almost all the light gets through: there is too little dye to measure well.':`${fmt(r.T,1)} % of the light gets through. Double the amount of dye and the absorbance doubles.`);
+    out.push('Try it: move the concentration slider and watch the beam fade as it leaves the cup.'); }
+  else { out.push((at?'Sunscreen protects skin from sunlight. ':'')+`The board shows ${tx('rad.'+r.rk)} light with a wavelength of ${lamTxt(r.lam)} (the length of one wave).`);
+    out.push('Light comes in tiny packets called <b>photons</b>. The shorter the wave, the more energy each packet carries.');
+    out.push(`A mole (a huge fixed number) of these photons carries ${r.kj<0.01?fmt(r.kj*1000,2)+' J (joules)':fmt(r.kj,1)+' kJ (kilojoules)'} of energy: enough to make ${{mw:'molecules spin',ir:'bonds vibrate (stretch and bend)',vis:'electrons jump to a higher level',uv:'electrons jump up, and even break bonds'}[r.rk]}.`);
+    out.push(r.rk==='uv'?'UV can break bonds, which is why it burns skin and why sunscreen blocks it.':r.rk==='mw'?'That is how a microwave oven warms food: it spins water molecules.':r.rk==='ir'?'That is the warmth you feel from the sun or a heater.':'The colour that is soaked up is missing, so we see the other colours.');
+    out.push('Try it: pick each kind of light from microwave to UV and watch the energy bar grow.'); }
+  return out; },
 talk(p,r,ex){ const u=' MJ/'+tx('mol');
   if(r.mode==='pes'){ const v=r.peaks[r.peaks.length-1]; return [tx('pes1',{el:r.el,z:r.Z,cfg:r.cfg,n:r.peaks.length}),tx('pes2',{e1:fmt(r.peaks[0].E)+u,s:v.s,ev:fmt(v.E)+u}),tx('pes3'),tx('pes4')]; }
   if(r.mode==='ms') return [tx('ms1',{el:r.el,list:isoTxt(r)}),tx('ms2',{avg:fmt(r.avg,2),top:sup(Math.round(r.top[0]))+r.el}),tx('ms3',{el:r.el}),tx('ms4')];

@@ -40,6 +40,29 @@ examples:[
 calc(p){ return info(p); },
 vals(p,r,ex){ if(r.fi===1) return [[tx('v.sp'),r.f],[tx('v.cls'),tx(r.cls)],[tx('v.ah'),String(r.h)],[tx('v.hs'),String(r.h)],[tx('v.pi'),String(r.n)]];
   return [[tx('v.sp'),r.f],['pKₐ',fmt(r.pk)],['Kₐ',sci(r.Ka)],[tx('v.x'),tx('u.x',{x:r.x>=1e5?sci(r.x):fmt(r.x)})],[tx('v.al'),fmt(r.al*100)+' %'],['pH (0.1 M)',fmt(r.pH)]]; },
+simple(p,r,ex){ const out=[], fi=r.fi, n=r.n, home={phenol:2,benzene:2,carbo:1,radical:1,chloro:0}[ex.id], at=home===fi&&(ex.id==='radical')===!!r.fis;
+  const big=x=>x>=1e9?fmt(x/1e9,1)+' billion':x>=1e6?fmt(x/1e6,1)+' million':fmt(x,0);
+  const st={phenol:'Phenol is a weak acid, but alcohol is not acidic at all. Why?',benzene:'Nitrophenol, a ring molecule, is used in factories to make paracetamol.',
+    carbo:'In a refinery, petrol molecules break and rebuild through carbocations: carbon atoms with a + charge.',chloro:'Factories make chloroacetic acid for weedkillers.',
+    radical:'Sunlight and heat can break chemical bonds.'}[ex.id]||'';
+  if(r.fis){ out.push((at?st+' ':'')+`Here the C–Br bond of ${RG[n]}–Br breaks.`);
+    out.push('A bond is a shared pair of electrons. It can break <b>evenly</b> (each side keeps 1 electron: two radicals, made by heat or light) or <b>unevenly</b> (Br takes both: a + carbocation and Br⁻, in water).');
+    out.push(`The carbon left behind has ${n} CH₃ neighbour${n===1?'':'s'} × 3 H = ${r.h} C–H bonds next door that lend it a little electron help.`);
+    out.push(`More helpers = more stable, so ${n===3?'this one (tertiary) forms most easily':n===0?'the bare CH₃ is the hardest to form':'it sits in the middle of the order'}: tertiary > secondary > primary > methyl.`);
+    out.push('Try it: change the number of groups and watch the helper count change.'); return out; }
+  out.push((at?st+' ':'')+`The board shows <b>${r.f}</b>.`);
+  if(fi===1){ out.push('A carbocation has a carbon that is short of electrons (+). Each CH₃ neighbour pushes in a little electron help from its C–H bonds (hyperconjugation): more helpers, more stable.');
+    out.push(`It has ${n} CH₃ group${n===1?'':'s'} × 3 H = <b>${r.h}</b> helpful C–H bonds: it is a ${tx(r.cls)} carbocation.`);
+    out.push(`Order of stability: tertiary > secondary > primary > methyl. `+(n===3?'This is the most stable one, so it forms most easily.':n===0?'This is the least stable one.':'This one is in between.'));
+    out.push('Try it: change the number of CH₃ groups and watch the bar grow.'); return out; }
+  out.push(fi===0?'Cl atoms grab electrons. Each Cl pulls electrons away from the acid\'s O–H, so the H⁺ leaves more easily and the acid gets <b>stronger</b> (the inductive effect).'
+    :'When phenol gives away H⁺, the leftover − charge spreads around the ring (resonance). –NO₂ groups pull that charge even further, so giving away H⁺ gets <b>easier</b>.');
+  out.push(n===0?`With no ${fi===0?'Cl':'–NO₂'}, this is plain ${fi===0?'ethanoic acid (the acid in vinegar)':'phenol'}: pKa = ${fmt(r.pk)} (an acid score: smaller = stronger).`
+    :`With ${n} ${fi===0?'Cl':'–NO₂'}, pKa = ${fmt(r.pk)} (an acid score: smaller = stronger), down from ${fi===0?'4.76':'10'}. That makes it about <b>${big(r.x)} times</b> as strong as plain ${fi===0?'ethanoic acid':'phenol'}.`);
+  out.push('In a 0.1 M solution, '+(r.al*100<0.1?'fewer than 1 in 1,000 molecules give away their H⁺':`about ${fmt(r.al*100,0)} out of 100 molecules give away their H⁺`)+` (pH ${fmt(r.pH)}).`);
+  if(fi===2&&n===3) out.push('Safety: trinitrophenol (picric acid) can explode; it is only handled by trained staff.');
+  out.push(`Try it: change the number of ${fi===0?'Cl atoms':'–NO₂ groups'} and watch the acid-strength bar grow.`);
+  return out; },
 talk(p,r,ex){ const v={f:r.f,n:r.n,k:fmt(r.pk),x:r.x>=1e5?sci(r.x):fmt(r.x),al:fmt(r.al*100),ph:fmt(r.pH),h:r.h,cls:r.fi===1?tx(r.cls):''};
   return [tx('t1.'+r.fi,v),tx('t2.'+r.fi),tx('t3.'+r.fi),tx('t4.'+ex.id),r.fis?tx('t5f',{r:RG[r.n],h:r.h}):tx('t5'),tx('t6'),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){

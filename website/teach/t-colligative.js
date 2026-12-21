@@ -25,6 +25,22 @@ examples:[
 calc(p){ const P=S[p.s], n=p.g/P.M, b=n/p.w, dtf=P.i*KF*b, dtb=P.i*KB*b; return {P,n,b,dtf,dtb,fp:-dtf,bp:100+dtb}; },
 vals(p,r,ex){ const u=tx('u.molal'); return [[tx('p.s'),tx('s.'+r.P.k)],[tx('v.n'),fmt(r.n)+' '+tx('u.mol')],[tx('v.b'),fmt(r.b)+' '+u],['i',String(r.P.i)],
   ['ΔTf',fmt(r.dtf,2)+' °C'],[tx('v.fp'),fmt(r.fp,2)+' °C'],['ΔTb',fmt(r.dtb,2)+' °C'],[tx('v.bp'),fmt(r.bp,2)+' °C']]; },
+simple(p,r,ex){ const out=[], P=r.P, S=tx('s.'+P.k), N=t=>+String(t).replace('−','-').replace(/,/g,''), g=+p.g, w=+p.w;
+  const eq=(v,s)=>Math.abs(v-N(s))<1e-9?'=':'≈', per100=g/(w*10), sol={nacl:36,cacl:74,suc:200}[P.k], m=v=>(v<0?'−':'')+fmt(Math.abs(v),2);
+  const st={road:'Salt is spread on an icy road.',antifreeze:'Antifreeze (ethylene glycol) is mixed into a car\'s cooling water.',pasta:'Salt goes into pasta water.',icecream:'An old ice-cream maker packs salt around ice.'}[ex.id]||'';
+  const at=P.k===({antifreeze:'gly'}[ex.id]||'nacl');
+  out.push(`${at?st+' ':''}Board: ${fmt(g)} g of ${S} in ${fmt(w)} kg of water.`);
+  if(g<=0){ out.push('Nothing is dissolved: pure water freezes at 0 °C and boils at 100 °C.'); out.push('Try it: add some solute with the mass slider and watch the freezing and boiling marks move apart.'); return out; }
+  out.push('Dissolved particles get in the way of water molecules, so the water must get <b>colder to freeze</b> and <b>hotter to boil</b>. Only the number of particles counts.');
+  if(sol&&per100>sol) out.push(`Careful: only about ${sol} g of ${S} dissolves in 100 g of water, but this is ${fmt(per100,0)} g per 100 g. It cannot all dissolve, so treat the numbers as "what if".`);
+  out.push(`${fmt(g)} g ÷ ${fmt(P.M)} g per mole ${eq(r.n,fmt(r.n))} ${fmt(r.n)} moles (a mole: a fixed count of particles), which is ${fmt(r.b)} moles per kg of water. `+(P.i>1?`Each unit splits into <b>${P.i}</b> particles.`:'Each molecule stays whole.'));
+  out.push(`Freezing point: ${P.i} × 1.86 × ${fmt(r.b)} ${eq(r.dtf,fmt(r.dtf,2))} ${fmt(r.dtf,2)} °C lower, so <b>${m(r.fp)} °C</b>. Boiling point: ${P.i} × 0.512 × ${fmt(r.b)} ${eq(r.dtb,fmt(r.dtb,2))} ${fmt(r.dtb,2)} °C higher, so <b>${fmt(r.bp,2)} °C</b>.`
+    +(P.i*r.b>3&&!(sol&&per100>sol)?' (So strong a mix makes this rule only rough.)':''));
+  if(at&&ex.id==='pasta') out.push('The boiling rise is tiny: the salt is for taste, not faster cooking.');
+  if(at&&ex.id==='antifreeze') out.push('Safety: antifreeze is poisonous; only mechanics handle it.');
+  if(at&&ex.id==='icecream') out.push('The salty ice gets colder than 0 °C and pulls heat out of the cream.');
+  out.push('Try it: raise the mass slider and watch the freezing mark slide below 0 °C.');
+  return out; },
 talk(p,r,ex){ const strong=r.P.i*r.b>3;
   return [tx('t1',{g:fmt(p.g),S:tx('s.'+r.P.k),w:fmt(p.w),n:fmt(r.n),b:fmt(r.b),i:r.P.i,u:tx('u.molal'),mol:tx('u.mol')}),
     tx('t2',{i:r.P.i,b:fmt(r.b),f:fmt(r.dtf,2),fp:fmt(r.fp,2),d:fmt(r.dtb,2),bp:fmt(r.bp,2)})+(strong?' '+tx('t2x'):''),tx('t3'),tx('t4.'+ex.id),

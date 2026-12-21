@@ -30,6 +30,18 @@ examples:[
 calc,
 vals(p,r,ex){ return [['E°',sg(r.E0)+' V'],['n',String(r.n)],['log Q',fmt(r.lq,1)],[tx('v.s'),fmt(r.s,4)+' V'],['E',sg(r.E)+' V'],['ΔG',fmt(r.G,1)+' kJ'],
   [tx('v.k'),'log K = '+fmt(r.lk,1)],[tx('v.dir'),tx('d.'+r.dir)]]; },
+simple(p,r,ex){ const out=[], mv=fmt(r.s*1000,1), N=t=>+String(t).replace('−','-').replace(/,/g,''), lq=r.lq, m=v=>(v<0?'−':'')+fmt(Math.abs(v),1), shV=sg(r.s*lq);
+  const st={battery:'One cell of a car battery makes electricity from lead and acid.',conc:'Two copper strips sit in copper solutions of different strength.',phmeter:'A pH meter reads acidity as a tiny voltage.',rust:'Iron on a ship slowly corrodes in sea water.'}[ex.id]||'';
+  out.push(`${st} Board: E° = ${sg(r.E0)} V (volts: the voltage at standard strength), ${r.n} electron${r.n>1?'s':''} moved each time, ${fmt(r.T,0)} °C.`);
+  out.push('Real voltage depends on what is left. Q compares products to reactants: lots of reactants (small Q) gives <b>more push</b>; products piling up (big Q) gives <b>less</b>. No push left means 0 V: a flat battery.');
+  out.push(`log Q = ${m(lq)} counts tenfold steps: `+(Math.abs(lq)<0.05?'Q = 1, balanced.':lq<0?`products are scarce (Q = ${pow10(lq)}).`:`products have piled up (Q = ${pow10(lq)}).`)
+    +` Each tenfold step shifts the voltage by ${mv} mV (millivolts: thousandths of a volt), so the shift is ${mv} × ${lq<0?'('+m(lq)+')':m(lq)} ≈ ${fmt(r.s*lq*1000,0).replace('-','−')} mV.`);
+  const E3=sg(r.E), c=N(sg(r.E0))-N(shV);
+  out.push(`E = ${sg(r.E0)} − ${r.s*lq<0?'('+shV+')':shV} ${Math.abs(c-N(E3))<0.0005?'=':'≈'} <b>${E3} V</b>. `
+    +(ex.id==='phmeter'?'The meter turns this voltage into a pH reading.':r.dir>0?'Positive: the reaction runs forward by itself, so current can flow.':r.dir<0?'Negative, so it runs backward'+(ex.id==='rust'?': iron dissolves (corrodes).':' instead.'):'Zero: balance (equilibrium), no current.'));
+  if(ex.id==='rust') out.push('Zinc blocks on ship hulls corrode first and protect the steel.');
+  out.push('Try it: move the log Q slider and watch the dot slide along the line; at E = 0 the battery is flat.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{T:fmt(r.T,0),s:fmt(r.s,4),n:r.n}),tx('t2',{E0:sg(r.E0),s:fmt(r.s,4),lq:fmt(r.lq,1),E:sg(r.E)})+' '+tx('t2.'+r.dir,{G:fmt(r.G,1)}),tx('t3'),tx('t4.'+ex.id),
   tx('t5',{n:r.n,E:sg(r.E),G:fmt(r.G,1),G0:fmt(-r.n*F*r.E0/1000,1),lk:fmt(r.lk,1),T:fmt(r.T,0)})]; },
 draw(c,W,H,p,r,t,ex){

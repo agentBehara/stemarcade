@@ -161,6 +161,32 @@ vals(p,r,ex){ const I=info(p.cx), d=I.d;
     ...(r.vw===V1?[[tx('v.salt'),saltOf(I.f,d.z)],[tx('v.pv'),ox(I.o)+' · '+tx('v.sv')+' '+I.cn]]:[]),
     ...(r.vw===V2&&I.fl?[[tx('v.cfg'),cfgOf(I.fl,d.g)+(I.fl.cf!=null?' · '+CFSE+' = '+fmt(I.fl.cf,1)+(d.g==='tet'?' Δₜ':' Δₒ'):'')],[tx('v.un'),I.fl.un+' · μ = '+fmt(I.fl.mu,2)+' BM'],[tx('v.hyb'),I.hyb]]:[]),
     ...(r.vw===V3?[[tx('v.iso'),tx('iso.'+I.iso)]]:[])]; },
+simple(p,r,ex){ const I=info(p.cx), d=I.d, out=[], vw=r.vw, pz=v=>v<0?'('+ox(v).replace('-','−')+')':ox(v);
+  const home={haem:'[Fe(P)(N)(O₂)]',chl:'[Mg(P)]',lab:'[Cu(NH₃)₄]²⁺',fixer:'[Ag(S₂O₃)₂]³⁻',werner:'[Co(NH₃)₆]³⁺',farm:'[Cu(H₂O)₆]²⁺',cisplatin:'[Pt(NH₃)₂Cl₂]'}[ex.id];
+  const st={haem:'Haemoglobin in your blood carries oxygen on an iron ion.',chl:'Chlorophyll, the green of leaves, holds a magnesium ion.',lab:'In a school lab, ammonia turns pale blue copper solution deep blue.',
+    fixer:'Old photo "fixer" washed unused silver out of the film.',werner:'Alfred Werner explained compounds of cobalt and ammonia.',farm:'Blue copper spray protects grapes from fungus.',cisplatin:'Cisplatin is a hospital cancer medicine.'}[ex.id]||'';
+  out.push((I.f===home?st+' ':'')+`The board shows ${I.f}: the metal ion ${d.M} in the middle, with ${I.ligs} around it`+(I.nat?' (P²⁻ is a flat ring that grips with 4 hands).':'.'));
+  out.push('In a <b>complex</b>, molecules or ions called <b>ligands</b> crowd around a metal ion, and each lends it a pair of electrons, like hands holding a ball.');
+  if(vw===V1){ const z=d.z, s=saltOf(I.f,z);
+    out.push(`Werner's idea: ligands inside the square brackets are held tight. Ions outside the brackets float free in water.`);
+    out.push(z>0?`In the salt ${s}, ${z} Cl⁻ ion${z>1?'s sit':' sits'} outside. Silver nitrate turns exactly those ${z} into white solid AgCl; the ones inside stay put.`
+      :z<0?`The complex is negative, so ${-z} K⁺ ion${z<-1?'s sit':' sits'} outside the brackets in ${s}. The ligands inside never come loose.`
+      :`The complex has no charge, so no ions sit outside: it gives no white solid with silver nitrate.`); }
+  else if(vw===V2){ if(!I.fl) out.push(`${d.M} has no d electrons, so the ligands cannot split anything: no colour from the metal. The green comes from the big ring.`);
+    else { const fl=I.fl, full=I.dn>=10||I.dn===0;
+      out.push(`The ligands split the metal's 5 d "rooms" (orbitals) into a lower and a higher set. ${I.strong?'These ligands are strong: a big gap, so electrons pair up low.':'These ligands are weak: a small gap, so electrons spread out.'}`);
+      out.push(`${d.M} here has ${I.dn} d electron${I.dn===1?'':'s'}: ${fl.un} unpaired, so it is ${fl.un?'<b>pulled</b> by a magnet':'<b>not pulled</b> by a magnet'}. `
+        +(full?'No electron can jump across the gap, so it is colourless.':`An electron jumping the gap soaks up some light; we see the rest: <b>${I.col}</b>.`)); } }
+  else if(vw===V3){ out.push(I.iso==='ct'?'Two NH₃ and two Cl⁻ can sit <b>side by side</b> (cis) or <b>opposite</b> (trans). Same parts, different shape: only cis works as the cancer medicine.'
+      :I.iso==='opt'?'Three en rings make a propeller. Its <b>mirror image</b> cannot be laid on top of it, like left and right hands: two different forms.'
+      :I.iso==='nat'?'This is a natural ring complex; its isomers are not covered here.':'All its ligands are alike, so every arrangement is the same: <b>no isomers</b>.'); }
+  else { out.push(`Charge check: metal (x) + ligands = whole complex: x + ${pz(I.sum)} = ${ox(d.z).replace('-','−')}, so the metal's charge is <b>${ox(I.o).replace('-','−')}</b>.`);
+    out.push(`Count the donor "hands": ${I.parts} = <b>${I.cn}</b>, so the shape is ${I.geo}. It looks ${I.col}.`); }
+  if(I.f===home&&ex.id==='haem') out.push('Carbon monoxide grabs this iron even harder than oxygen does, which is why CO gas is so dangerous.');
+  if(I.f===home&&(ex.id==='lab'||ex.id==='werner')) out.push('Safety: school lab only, with a teacher and goggles. Never mix chemicals at home.');
+  if(I.f===home&&ex.id==='farm') out.push('Safety: farm sprays are handled by trained adults with gloves.');
+  out.push(vw===V3?(I.iso==='ct'||I.iso==='opt'?'Try it: pick a complex with all-alike ligands and see the isomers disappear.':'Try it: pick [Pt(NH₃)₂Cl₂] or [Co(en)₃]³⁺ to see isomers.'):'Try it: pick another complex and watch the shape and numbers change.');
+  return out; },
 talk(p,r,ex){ const I=info(p.cx);
   const out=[tx('t1',{f:I.f,m:I.d.M,lig:I.ligs}),tx('t2',{sum:ox(I.sum),z:ox(I.d.z),o:ox(I.o),cn:I.cn,g:I.geo}),tx('t3'),tx('t4.'+ex.id),tx(I.nat?'t5n':'t5',{f:I.f,n:I.name})];
   if(r.vw===V1){ const z=I.d.z; out.push(tx(z>0?'t6w':z<0?'t6wa':'t6wn',{m:I.d.M,o:ox(I.o),cn:I.cn,z:Math.abs(z),s:saltOf(I.f,z)})); out.push(tx('t7w')); }

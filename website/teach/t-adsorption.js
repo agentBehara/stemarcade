@@ -22,6 +22,19 @@ examples:[
 calc(p){ const m=Math.max(0,num(p.m,1)), C=Math.max(0,num(p.C,0)), k=Math.max(0,num(p.k,1)), i=clamp(num(p.i,0.5),0.05,1), q=k*Math.pow(C,i);
   return {m,C,k,i,q,x:q*m/1000,r2:Math.pow(2,i),n:1/i}; },
 vals(p,r,ex){ return [[tx('v.q'),fmt(r.q)+' mg/g'],[tx('v.x'),fmt(r.x)+' g'],[tx('v.n'),fmt(r.n,2)],[tx('v.r2'),'× '+fmt(r.r2,2)],[tx('v.A'),fmt(r.m*(ex.A||1000))+' m²']]; },
+simple(p,r,ex){ const out=[], N=t=>+String(t).replace(/,/g,''), med=ex.id==='filter'?'water':'air';
+  const st={filter:`A school water filter has ${fmt(r.m)} g of black charcoal grains.`,mask:`A factory gas mask has ${fmt(r.m)} g of charcoal in its filter.`,
+    silica:`A shoe box has a ${fmt(r.m)} g packet of silica gel to keep it dry.`,fridge:`A fridge has a box with ${fmt(r.m)} g of charcoal to catch smells.`}[ex.id]||`We have ${fmt(r.m)} g of adsorbent.`;
+  out.push(`${st} The ${med} around it still has ${fmt(r.C)} mg/L of ${ex.id==='silica'?'water vapour':'the unwanted stuff'} (milligrams per litre: how much is left).`);
+  out.push('<b>Adsorption</b>: molecules stick onto the <b>surface</b> of a solid, like dust on a wall (not soaking in, as in a sponge). Tiny holes give one gram a huge surface.');
+  if(r.C<=0){ out.push('With nothing left in the '+med+', there is nothing to stick: the solid holds 0.'); out.push('Try it: raise the concentration slider and watch the dot climb the curve.'); return out; }
+  out.push(`Each gram holds ${fmt(r.k)} × (${fmt(r.C)} to the power ${fmt(r.i,2)}) ${Math.abs(r.k*Math.pow(N(fmt(r.C)),r.i)-N(fmt(r.q)))<1e-9?'=':'≈'} <b>${fmt(r.q)} mg</b>. (${fmt(r.k)} and the power ${fmt(r.i,2)} depend on the substances.)`);
+  out.push(`So all ${fmt(r.m)} g hold ${fmt(r.m)} × ${fmt(r.q)} ÷ 1000 ${Math.abs(r.m*N(fmt(r.q))/1000-N(fmt(r.x)))<1e-9?'=':'≈'} <b>${fmt(r.x)} g</b> in total.`);
+  out.push(r.i>=0.999?'With the power at 1, doubling what is left doubles what sticks: a straight line.':`Doubling what is left does <b>not</b> double what sticks: it grows only ${fmt(r.r2,2)} times, because the free spots fill up.`);
+  if(ex.id==='silica') out.push('Silica gel packets say "do not eat": they are not food.');
+  if(ex.id==='mask') out.push('Safety: trained staff choose and replace gas mask filters.');
+  out.push('Try it: raise the concentration slider and watch the dot climb the bending curve.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{k:fmt(r.k),c:fmt(r.C),i:fmt(r.i,2),q:fmt(r.q),m:fmt(r.m),x:fmt(r.x)}),tx('t2',{r:fmt(r.r2,2)}),tx('t3'),tx('t4.'+ex.id,{a:fmt(r.m*(ex.A||1000))})]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); const g=t>=999?1:clamp((t%8)/3,0,1);

@@ -38,6 +38,28 @@ examples:[
 ],
 calc,
 vals(p,r,ex){ const s=r.s; return [[tx('p.s'),s.f],[tx('v.imf'),tx('imf.'+s.c)],[tx('v.mp'),T0(s.mp)],[tx('v.bp'),isFinite(s.bp)?T0(s.bp):tx('st.d')],[tx('v.st',{T:fmt(r.T,0)}),tx('st.'+r.st)],[tx('v.ty'),tx('ty.'+r.ty)],[tx('v.w'),tx('so.'+s.w)],[tx('v.h'),tx('so.'+s.h)]]; },
+simple(p,r,ex){ const s=r.s, out=[], md=r.mode, i=S.indexOf(s), T0=v=>(v<0?'−':'')+fmt(Math.abs(v),0)+' °C';
+  const nm=['helium','methane','propane','hexane','bromine','iodine','hydrogen chloride','hydrogen sulfide','dimethyl ether','ammonia','ethanol','water','sugar','table salt','copper','quartz sand'][i]||s.f;
+  const home={pond:['bp','H₂O'],grill:['bp','C₃H₈'],sanit:['bp','C₂H₅OH'],solids:['solid','Na'+J+'Cl'],dress:['sol','C₆H₁₄']}[ex.id]||[];
+  const st={pond:'A pond freezes over on a cold day.',grill:'A gas grill runs on propane from a tank.',sanit:'Hand sanitiser is mostly ethanol, which dries fast on your skin.',
+    solids:'Salt, sugar, sand and copper are all solids, but they melt at very different temperatures.',dress:'In salad dressing, oil and water stay in separate layers. Hexane stands in for the oil.'}[ex.id]||'';
+  const pull={L:'only weak "London" pulls (from shifting electrons)',D:'London pulls plus pulls between slightly + and − ends (dipoles)',H:'London and dipole pulls plus strong <b>hydrogen bonds</b>',
+    I:'very strong pulls between + and − ions',M:'metal atoms held in a sea of shared electrons',N:'real bonds joining every atom into one giant net'}[s.c];
+  out.push((md===home[0]&&s.f===home[1]?st+' ':'')+`The board shows <b>${nm}</b> (${s.f}).`);
+  if(md==='bp'){ out.push('Particles pull on each other. The <b>stronger the pull</b>, the hotter it must get before they break free, so the higher it melts and boils.');
+    out.push(`${nm.charAt(0).toUpperCase()+nm.slice(1)} has ${pull}. It melts at ${T0(s.mp)} and `+(isFinite(s.bp)?`boils at ${T0(s.bp)}.`:'breaks down (burns) before it can boil.'));
+    out.push(`At ${T0(r.T)} it is `+(r.st==='s'?`a <b>solid</b>: colder than its melting point.`:r.st==='g'?`a <b>gas</b>: hotter than its boiling point.`:r.st==='d'?'past its melting point, so it <b>breaks down</b>.':`a <b>liquid</b>: between its melting and boiling points.`)
+      +(ex.id==='pond'&&s.f==='H₂O'&&r.st==='s'?' Hydrogen bonds hold ice in an open pattern, so ice floats.':''));
+    out.push('Try it: move the temperature slider past the melting and boiling points.'); }
+  else if(md==='solid'){ out.push('Solids come in four kinds: <b>molecular</b> (weak pulls), <b>ionic</b> (+ and − ions), <b>metallic</b> (metal atoms in shared electrons) and <b>network</b> (one giant web of bonds).');
+    out.push(`${nm.charAt(0).toUpperCase()+nm.slice(1)} is ${r.ty==='ion'?'an':'a'} ${tx('ty.'+r.ty)}, with ${pull}. So it melts at ${T0(s.mp)}`+(r.ty==='mol'?', quite low.':', very high.'));
+    out.push(`Does it carry electricity? ${r.cond==='met'?'Yes, even as a solid.':r.cond==='ion'?'Only when melted or dissolved, when its ions can move.':'No.'}`);
+    out.push('Try it: pick copper, then sugar, and compare the melting points.'); }
+  else { out.push('<b>Like dissolves like</b>. Water is polar (its molecules have slightly + and − ends); hexane and oil are not. Polar mixes with polar, non-polar with non-polar.');
+    out.push(`${nm.charAt(0).toUpperCase()+nm.slice(1)} is ${tx('pol.'+s.c)}.`);
+    out.push((s.w==='o'?'It is the water itself':`In water it <b>${tx('so.'+s.w)}</b>`)+'; '+(s.h==='o'?'it is the hexane itself':`in hexane it <b>${tx('so.'+s.h)}</b>`)+'.'+(ex.id==='dress'&&s.c==='L'?' Oil is like hexane, so it will not mix with water and floats as a layer.':''));
+    out.push('Try it: pick sugar, then iodine, and compare the water and hexane beakers.'); }
+  return out; },
 talk(p,r,ex){ const s=r.s, a={s:s.f,imf:tx('imf.'+s.c),mp:T0(s.mp),bp:isFinite(s.bp)?T0(s.bp):tx('st.d'),T:fmt(r.T,0),st:tx('st.'+r.st),ty:tx('ty.'+r.ty),cond:tx('cond.'+r.cond),w:tx('so.'+s.w),h:tx('so.'+s.h),pol:tx('pol.'+s.c)};
   if(r.mode==='bp') return [tx('b1',a),tx('b2',a),tx('b3'),tx('b4'),tx('x.'+ex.id)];
   if(r.mode==='solid') return [tx('d1',a),tx('d2',a),tx('d3'),tx('d4'),tx('x.'+ex.id)];

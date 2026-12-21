@@ -35,6 +35,23 @@ examples:[
 calc,
 vals(p,r,ex){ const u=tx('tu.'+(ex.tu||'min')); return [[tx('p.o'),String(r.o)],['[A]₀',fmt(r.A0)+' M'],['k',fmt(r.k,3)+' '+ku(r.o,u)],[tx('p.t'),fmt(r.t)+' '+u],
   ['[A]',fmt(r.A,3)+' M'],[tx('v.left'),fmt(100*r.f,1)+' %'],[tx('v.rate'),fmt(r.rate,4)+' M/'+u],['t½',fmt(r.h)+' '+u],[tx('v.avg'),fmt(r.avg,4)+' M/'+u]]; },
+simple(p,r,ex){ const out=[], u=tx('tu.'+(ex.tu||'min')), uw={h:'hours',min:'minutes',d:'days'}[ex.tu||'min'], N=t=>+String(t).replace(/,/g,''), o=r.o;
+  const st={medicine:'A dose of medicine slowly leaves the body.',milk:'Milk slowly turns sour.',peroxide:'In a teacher demo, hydrogen peroxide breaks down into water and oxygen.',
+    radio:'A radioactive substance, like the iodine used in medicine, slowly decays.',jam:'Cooking jam with lemon juice slowly splits the cane sugar.'}[ex.id]||'';
+  out.push(`${st} We start at ${fmt(r.A0)} M (moles per litre: how concentrated it is) and look after ${fmt(r.t)} ${uw}.`);
+  out.push(o===0?'This is <b>zero order</b>: it goes at one steady speed, like a tap dripping, no matter how much is left.'
+    :o===1?'This is <b>first order</b>: the same fraction goes in each stretch of time, so losing half always takes the same time (the <b>half-life</b>).'
+    :'This is <b>second order</b>: it slows down a lot as the stuff runs low, so each half takes longer than the one before.');
+  if(r.t<=0) out.push('At time 0 nothing has reacted yet: 100 % is left.');
+  else if(o===0) out.push(r.A<=0?`It drops ${fmt(r.k,3)} M every ${{h:'hour',min:'minute',d:'day'}[ex.tu||'min']}, so it runs out at ${fmt(r.A0)} ÷ ${fmt(r.k,3)} = ${fmt(r.te)} ${uw}. By ${fmt(r.t)} ${uw} <b>nothing is left</b>.`
+    :`It drops ${fmt(r.k,3)} M every ${{h:'hour',min:'minute',d:'day'}[ex.tu||'min']}: ${fmt(r.A0)} − ${fmt(r.k,3)} × ${fmt(r.t)} ${Math.abs(r.A0-r.k*r.t-N(fmt(r.A,3)))<1e-9?'=':'≈'} <b>${fmt(r.A,3)} M</b> left, which is ${fmt(100*r.f,1)} %.`);
+  else if(o===1){ const n=r.t/r.h; out.push(`Half-life = 0.693 ÷ ${fmt(r.k,3)} ${Math.abs(0.693/N(fmt(r.k,3))-N(fmt(r.h)))<1e-9?'=':'≈'} ${fmt(r.h)} ${uw}. So ${fmt(r.t)} ${uw} is about ${fmt(n,1)} half-lives, and <b>${fmt(100*r.f,1)} %</b> is left (${fmt(r.A,3)} M).`); }
+  else out.push(`The first half-life is 1 ÷ (${fmt(r.k,3)} × ${fmt(r.A0)}) ${Math.abs(r.h-N(fmt(r.h)))<1e-9?'=':'≈'} ${fmt(r.h)} ${uw}, and later ones get longer. After ${fmt(r.t)} ${uw}, <b>${fmt(100*r.f,1)} %</b> is left (${fmt(r.A,3)} M).`);
+  if(ex.id==='medicine') out.push('Always take medicine exactly as a doctor or pharmacist says.');
+  if(ex.id==='peroxide') out.push('Safety: teacher demo with gloves and goggles.');
+  if(ex.id==='jam') out.push('Safety: hot syrup is handled by adults.');
+  out.push('Try it: move the time slider and watch the dot slide down the curve.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const u=tx('tu.'+(ex.tu||'min'));
   const t2=r.o===0?tx('t2o0',{k:fmt(r.k,3),u,te:fmt(r.te)}):r.o===1?tx('t2o1',{u,h:fmt(r.h)}):tx('t2o2',{u,h:fmt(r.h)});

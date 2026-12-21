@@ -29,6 +29,20 @@ examples:[
 calc,
 vals(p,r,ex){ return [['Ea',fmt(r.Ea,0)+' '+KJ],['T₁',fmt(r.T1,0)+' °C = '+fmt(r.K1,1)+' K'],['T₂',fmt(r.T2,0)+' °C = '+fmt(r.K2,1)+' K'],
   ['k₂ ÷ k₁',sci(r.f)],[tx('v.time'),sci(r.tf)+' ×'],[tx('v.b1'),sci(r.b1)],[tx('v.b2'),sci(r.b2)]]; },
+simple(p,r,ex){ const out=[], big=x=>x<1000?fmt(x,x<10?1:0):x<1e6?fmt(Math.round(x/Math.pow(10,Math.floor(Math.log10(x))-1))*Math.pow(10,Math.floor(Math.log10(x))-1)):x<1e9?fmt(x/1e6,1)+' million':x<1e12?fmt(x/1e9,1)+' billion':x<1e15?fmt(x/1e12,1)+' trillion':sci(x)+' (a number with '+Math.floor(Math.log10(x))+' zeros)', T=v=>(v<0?'−':'')+fmt(Math.abs(v),0)+' °C';
+  const st={summer:'Fruit spoils faster on a hot summer day.',fridge:'A fridge keeps milk fresh for longer.',converter:'A car\'s catalytic converter cleans exhaust gas only once it is hot.',altitude:'High on a mountain, water boils below 100 °C, so food cooks slowly.'}[ex.id]||'';
+  out.push(`${st} Board: an energy barrier of ${fmt(r.Ea,0)} kJ/mol (kilojoules per mole: the energy needed to react), comparing ${T(r.T1)} with ${T(r.T2)}.`);
+  out.push('Molecules react only if they crash hard enough to get over the <b>barrier</b> (the activation energy). Warmer molecules move faster, so <b>many more</b> get over: a little warming speeds a reaction up a lot.');
+  const same=Math.abs(r.f-1)<0.005;
+  out.push(same?'Both temperatures are the same, so the speed does not change.'
+    :r.f>1?`Warming from ${T(r.T1)} to ${T(r.T2)} makes the reaction about <b>${big(r.f)} times faster</b>.`
+    :`Cooling from ${T(r.T1)} to ${T(r.T2)} makes the reaction about <b>${big(r.tf)} times slower</b>.`);
+  if(!same){ if(ex.id==='fridge') out.push(`So things kept at the colder temperature last about ${big(Math.max(r.f,r.tf))} times longer.`);
+    else if(ex.id==='altitude') out.push(r.f<1?`So cooking takes about ${big(r.tf)} times as long; a pressure cooker raises the boiling point again.`:'Here the second temperature is hotter, so cooking would be faster.');
+    else if(ex.id==='converter') out.push('That is why most car pollution comes out in the first minutes, before the converter is hot.');
+    else if(ex.id==='summer') out.push('That is why fruit is kept cool and in the shade.'); }
+  out.push(`A higher barrier makes a reaction <b>more sensitive</b> to temperature: try raising Ea and watch the speed-up grow.`);
+  return out; },
 talk(p,r,ex){ const d=Math.abs(r.f-1)<0.005?'0':r.f>1?'1':'-1';
   return [tx('t1',{Ea:fmt(r.Ea,0),T1:fmt(r.T1,0),T2:fmt(r.T2,0),f:sci(r.f)}),tx('t2.'+d,{b1:sci(r.b1),b2:sci(r.b2),t:sci(r.tf)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

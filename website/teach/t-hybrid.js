@@ -42,6 +42,20 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('p.m'),nm(r)],[tx('v.c'),r.c],[tx('v.hyb'),r.hyb],[tx('v.h'),String(r.h)],[tx('v.u'),String(r.u)],[tx('v.ang'),r.ang],[tx('v.sh'),tx('sh.'+r.sh)],
   [tx('v.s'),fmt(r.s,1)+' %'],[tx('v.sg'),String(r.sg)],[tx('v.pi'),String(r.pi)],[tx('v.lp'),String(r.lp)]]; },
+simple(p,r,ex){ const out=[], key=r.m.key, home={gas:['ch4'],fruit:['c2h4'],weld:['c2h2'],carbon:['dia','gra']}[ex.id]||[], net=key==='dia'||key==='gra';
+  const st={gas:'Methane is the gas that burns in a gas stove.',fruit:'Ripe fruit gives off ethene gas, which makes other fruit ripen.',weld:'A welding torch burns ethyne, hot enough to melt steel.',
+    carbon:'Diamond and pencil "lead" (graphite) are both pure carbon, yet one is hard and one is soft.'}[ex.id]||'';
+  const SH={tet:'a tetrahedron (a pyramid with a triangle base)',tp:'a flat triangle',lin:'a straight line',net:'a 3-D net of tetrahedra',layer:'flat layers of hexagons'};
+  out.push((home.includes(key)?st+' ':'')+`The board shows <b>${nm(r)}</b>; we look at ${net?'one carbon atom':key==='c2h4'||key==='c2h2'?'one of its two carbon atoms':'its middle atom, '+r.c}.`);
+  out.push('Before bonding, the atom <b>mixes</b> its electron clouds (orbitals) into equal new ones called hybrids. The hybrids push apart as far as they can, and that sets the shape.');
+  out.push(`${r.c} mixes 1 s cloud + ${r.k} p cloud${r.k>1?'s':''} = ${r.h} hybrids, called <b>${r.hyb}</b>. `+(r.lp?'They point to the corners of a tetrahedron, about 109.5° apart.':`They point ${r.ang} apart: ${SH[r.sh]}.`));
+  if(r.lp) out.push(`${r.lp===1?'One hybrid holds a':'Two hybrids each hold a'} <b>lone pair</b> (2 electrons not in a bond), which pushes harder, so the bond angle squeezes to ${r.ang}: a ${tx('sh.'+r.sh)} molecule.`);
+  else if(r.pi) out.push((r.u>1?`The ${r.u} leftover p clouds overlap side by side and make `:'The leftover p cloud overlaps side by side and makes ')+`${r.pi===1?'an extra bond (a π bond)':r.pi+' extra bonds (π bonds)'}`
+    +(key==='gra'?': its electrons move along the layers, so graphite conducts and its layers slide.':key==='co2'?': two double bonds to the oxygens.':`: that is the ${r.pi===2?'triple':'double'} bond.`));
+  else if(r.u) out.push(`The ${r.u>1?r.u+' leftover p clouds stay':'leftover p cloud stays'} empty, so there are only single bonds.`);
+  else out.push(key==='dia'?'Every carbon bonds to 4 others in a rigid 3-D net, so diamond is the hardest natural material.':'All four bonds are single and equal, so methane is very stable.');
+  out.push(r.lp?'Try it: pick CH₄ and see the angle open back to 109.5°.':'Try it: pick NH₃, then H₂O, and watch lone pairs squeeze the angle.');
+  return out; },
 talk(p,r,ex){ const b=tx('t2',{ang:r.ang,sh:tx('sh.'+r.sh),s:fmt(r.s,1)})+(r.lp?' '+tx('t2lp',{lp:r.lp}):'')+(r.pi?' '+tx('t2pi',{pi:r.pi}):r.u?' '+tx('t2e'):'');
   return [tx('t1',{f:nm(r),c:r.c,k:r.k,h:r.h,hyb:r.hyb,u:r.u}),b,tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

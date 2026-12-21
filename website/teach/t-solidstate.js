@@ -34,6 +34,16 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.t'),tx('t.'+r.i)],['Z',String(r.Z)],[tx('v.r'),fmt(r.r)+' pm'],[tx('v.pe'),fmt(r.pe,1)+' %'],[tx('v.cn'),String(r.cn)],[tx('v.rho'),fmt(r.rho,2)+' g/cm³']]; },
+simple(p,r,ex){ const out=[], t=tx('t.'+r.i), home={salt:2,copper:2,diamond:3,ice:3}[ex.id];
+  const st={salt:'Table salt is made of one tiny box of ions repeated over and over.',copper:'Copper wire is a metal crystal.',diamond:'Diamond is a crystal of carbon.',ice:'Ice on a lake is a crystal of water molecules.'}[ex.id]||'';
+  out.push((home===r.i?st+' ':'')+`Board: a ${t} box with edge a = ${fmt(r.a)} pm (picometres: trillionths of a metre) and molar mass ${fmt(r.M)} g/mol.`);
+  out.push('A crystal is one tiny box (the <b>unit cell</b>) repeated in every direction. Z counts the particles that belong to one box: a corner atom is shared by 8 boxes, a face atom by 2.');
+  out.push(`Here Z = ${['8 corners × ⅛ = <b>1</b>','8 corners × ⅛ + 1 in the middle = <b>2</b>','8 corners × ⅛ + 6 faces × ½ = <b>4</b>','4 (like face-centred) + 4 inside = <b>8</b>'][r.i]}. The spheres fill ${fmt(r.pe,1)} % of the box, each touching ${r.cn} neighbours.`);
+  out.push(`Density = mass of one box ÷ its volume = ${r.Z} × ${fmt(r.M)} ÷ (6.022 × 10²³ × a³, with a in cm) ≈ <b>${fmt(r.rho,2)} g/cm³</b>. `
+    +(r.rho>23?'No real solid is that dense (the densest metal is about 22.6 g/cm³): this slider mix is not real.':r.rho<0.3?'Real crystals are not that light: this slider mix is not real.':r.rho<1?'Less than water (1 g/cm³), so it floats.':'More than water (1 g/cm³), so it sinks.'));
+  if(ex.id==='ice'&&home===r.i) out.push('Ice\'s open pattern is why lakes freeze from the top: the ice floats.');
+  out.push('Try it: make the edge a bigger and watch the density fall.');
+  return out; },
 talk(p,r,ex){ const v={t:tx('t.'+r.i),z:r.Z,a:fmt(r.a),M:fmt(r.M),rho:fmt(r.rho,2),rel:tx('rel.'+r.i),r:fmt(r.r),pe:fmt(r.pe,1),cn:r.cn};
   return [tx('t1',v),tx('t2',v),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

@@ -32,6 +32,19 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('v.sub'),r.sub+(r.on?' ('+r.on+')':'')],[tx('v.o'),String(r.o)],[tx('v.e'),String(r.e)],[tx('v.no'),String(r.no)],[tx('v.ne'),String(r.ne)],
   [tx('v.nodes'),r.an+', '+r.rn],[tx('v.E'),fmt(r.E,2)+' eV'],[tx('v.lam'),r.lo?fmt(r.lam,0)+' nm ('+tx('reg.'+r.reg)+')':tx('w.none')]]; },
+simple(p,r,ex){ const out=[], shp=['a ball','a dumbbell',r.m===0?'a dumbbell with a ring':'a four-leaf clover','a many-lobed shape'][r.l];
+  const st={hyd:'A tube of hydrogen glows when its electron jumps between levels.',na:'A sodium street lamp glows yellow when its outer electron jumps between levels.',
+    shape:'Models show the shapes of the "clouds" where an electron is likely to be.',he:'A helium atom has two electrons sharing one orbital.'}[ex.id]||'';
+  out.push(`${st} Here n = ${r.n}, l = ${r.l}, m = ${ms(r.m)}.`);
+  out.push('Each electron has an <b>address</b>, like floor and room: n = shell (bigger is further out), l = shape (0 s, 1 p, 2 d, 3 f), m = which way the shape points.');
+  if(r.fixed) out.push(`l can be at most n − 1 and m only from −l to +l, so l = ${Math.round(+p.l)}, m = ${ms(Math.round(+p.m))} is impossible: the board uses l = ${r.l}, m = ${ms(r.m)}.`);
+  out.push(`So it is a <b>${r.sub}</b> orbital (${shp}). The ${r.sub} group has 2 × ${r.l} + 1 = ${r.o} orbital${r.o>1?'s':''}; each holds 2 electrons.`);
+  out.push(`Shell ${r.n} has ${r.n} × ${r.n} = ${r.no} orbital${r.no>1?'s':''}: room for <b>${r.ne}</b> electrons.`);
+  if(ex.id==='hyd') out.push(r.lo?`Falling from level ${r.n} to ${r.lo}, the electron gives out light of ${fmt(r.lam,0)} nm (nanometres: sets the colour): ${tx('reg.'+r.reg)}.`:'At level 1 the electron is already at the bottom: it cannot fall, so no light.');
+  if(ex.id==='na') out.push(r.sub==='3p'?'Falling from 3p back to 3s, it gives out yellow light (589 nm).':'The lamp\'s glow comes from 3p falling to 3s: set n = 3, l = 1.');
+  if(ex.id==='he') out.push('Two electrons share one orbital only if they <b>spin</b> opposite ways (Pauli\'s rule), so 3 never fit.');
+  out.push('Try it: raise n and watch the row of orbital boxes grow.');
+  return out; },
 talk(p,r,ex){ const a=(r.fixed?tx('fix',{l:r.l,m:ms(r.m)})+' ':'')+tx('t1',{n:r.n,l:r.l,m:ms(r.m),sub:r.sub,o:r.o,e:r.e});
   const t4=ex.id==='hyd'?(r.lo?tx('t4.hyd',{n:r.n,lo:r.lo,lam:fmt(r.lam,0),reg:tx('reg.'+r.reg)}):tx('t4.hyd0')):tx('t4.'+ex.id);
   return [a,tx('t2',{n:r.n,no:r.no,ne:r.ne,sub:r.sub,an:r.an,rn:r.rn}),tx('t3'),t4]; },

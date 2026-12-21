@@ -32,6 +32,21 @@ calc(p){ const I=info(p); return {k:I.k,dA:I.dA}; },
 vals(p,r,ex){ const I=info(p);
   return [[tx('v.A'),I.A+' · '+tx('u.gmol',{M:fmt(I.M1)})],[tx('v.B'),I.B+' · '+tx('u.gmol',{M:fmt(I.M2)})],[tx('v.k'),'× '+fmt(I.k)],
     [tx('v.d',{x:I.A}),fmt(I.dA)+' cm'],[tx('v.d',{x:I.B}),fmt(I.dB)+' cm'],[tx('v.v',{x:I.A}),fmt(I.v1)+' m/s'],[tx('v.v',{x:I.B}),fmt(I.v2)+' m/s']]; },
+simple(p,r,ex){ const I=info(p), A=I.A, B=I.B, cap=s=>s.charAt(0).toUpperCase()+s.slice(1), out=[], same=Math.abs(I.M1-I.M2)<1e-9;
+  const st={room:`${cap(A)} is opened at one side of a room and ${B} at the other, ${fmt(I.L)} cm away. Which smell travels faster?`,
+    balloon:`Why does a helium balloon go flat faster than an air balloon? We race ${A} against ${B} along a ${fmt(I.L)} cm tube.`,
+    lpg:`A smelly gas is added to cooking gas so you notice a leak. We race ${A} against ${B} across ${fmt(I.L)} cm.`,
+    lab:`In a teacher demo, ${A} starts at one end of a ${fmt(I.L)} cm glass tube and ${B} at the other end.`}[ex.id]||`${cap(A)} and ${B} start from the two ends of a ${fmt(I.L)} cm tube.`;
+  out.push(st+` Masses: ${A} ${fmt(I.M1)} g/mol, ${B} ${fmt(I.M2)} g/mol (grams per mole: how heavy its particles are).`);
+  out.push('<b>Lighter</b> gas particles fly faster, so a light gas spreads (diffuses) faster. To compare two gases, divide their masses and take the square root.');
+  if(same) out.push(`Both weigh ${fmt(I.M1)} g/mol, so they spread at the <b>same speed</b> and meet exactly in the middle, ${fmt(I.dA)} cm from each end.`);
+  else { out.push(I.k>=1?`Square root of (${fmt(I.M2)} ÷ ${fmt(I.M1)}) = <b>${fmt(I.k)}</b>, so ${A} spreads ${fmt(I.k)} times as fast as ${B}.`
+      :`Square root of (${fmt(I.M2)} ÷ ${fmt(I.M1)}) = <b>${fmt(I.k)}</b>, less than 1: ${A} is slower, and ${B} spreads ${fmt(1/I.k)} times as fast.`);
+    out.push(`They meet <b>${fmt(I.dA)} cm</b> from the ${A} end (${fmt(I.dB)} cm from the other end), closer to the slower gas.`+(ex.id==='lab'&&I.M1===17&&I.M2===36.5?' A white ring of a new solid forms there.':'')); }
+  if(ex.id==='lab') out.push('Safety: teacher demo in a fume cupboard only.');
+  if(ex.id==='lpg') out.push('Safety: if you smell gas, touch no switches or flames, open windows and tell an adult.');
+  out.push('Try it: make gas A heavier (first slider) and watch the gold meeting line move toward the A end.');
+  return out; },
 talk(p,r,ex){ const I=info(p);
   return [tx(I.k>=1?'t1':'t1s',{A:I.A,B:I.B,M1:fmt(I.M1),M2:fmt(I.M2),k:fmt(I.k),q:fmt(1/I.k)}),tx('t2',{L:fmt(I.L),d:fmt(I.dA),A:I.A}),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

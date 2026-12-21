@@ -65,6 +65,22 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.rx'),XL('rn',r.i)],[tx('v.r'),r.r],[tx('v.p'),r.pr],[tx('v.n'),tx('u.mol',{n:fmt(r.n,3)})],[tx('v.t'),fmt(r.g)+' g'],[tx('v.a'),fmt(r.a)+' g']]; },
+simple(p,r,ex){ const out=[], N=t=>+String(t).replace(/,/g,''), id=r.id, per=r.Mp, Min=r.M/r.k, eq=(a,b)=>Math.abs(a-N(b))<1e-9?'=':'≈';
+  const home={aspirin:'ko',perfume:'rt',cinnamon:'al',paint:'ca',amtest:'cb',fuel:'wf',citrus:'fi',nobel:'gr'}[ex.id];
+  const st={aspirin:'Pharmacies sell aspirin, made from salicylic acid.',perfume:'Perfume makers need salicylaldehyde.',cinnamon:'Flavours such as cinnamon are built by joining small molecules.',
+    paint:'A paint-resin factory uses a reaction where one chemical splits two ways.',amtest:'A teacher tests whether a liquid contains a certain kind of amine.',fuel:'Toluene is blended into petrol.',
+    citrus:'Biphenyl once kept citrus fruit from going mouldy.',nobel:'Grignard won a Nobel Prize in 1912 for this reaction.'}[ex.id]||'';
+  const what={wf:'sodium joins a benzene ring to a small carbon group: a new carbon–carbon bond',fi:'sodium joins two benzene rings together',gr:'a magnesium compound adds a carbon group to a C=O, giving an alcohol',
+    rt:'a –CHO group is put onto the ring of phenol',ko:'carbon dioxide puts a –COOH group onto the ring of phenol',al:'two small aldehyde molecules join into one',
+    ca:'methanal splits: half becomes an alcohol, half an acid salt',ga:'a pure amine (a nitrogen compound) is built step by step',ho:'an amide loses one carbon and becomes an amine',cb:'an amine with chloroform gives a foul-smelling product, used as a test'}[id];
+  out.push((home===id?st+' ':'')+`Board: ${/'s /.test(XL('rn',r.i))?'':'the '}<b>${XL('rn',r.i)}</b>, starting from ${fmt(r.m)} g of ${r.r}.`);
+  out.push(`Some reactions are so useful they carry the name of the chemist who found them. In this one, ${what}.`);
+  out.push(`The recipe: every ${r.k===1?r.M:'2 × '+r.M+' = '+fmt(2*r.M)} g of ${r.r} can give at most ${r.Mp} g of ${r.pr}. So ${fmt(r.m)} g gives at most ${fmt(r.m)} × ${r.Mp} ÷ ${fmt(Min)} ${eq(N(fmt(r.m))*per/Min,fmt(r.g))} <b>${fmt(r.g)} g</b>.`);
+  out.push(r.y>=100?`At 100 % yield you would get all ${fmt(r.g)} g. Real reactions almost always lose some.`
+    :`Real reactions lose some. At ${fmt(r.y)} % yield (the share you really collect): ${fmt(r.g)} × ${fmt(r.y)} ÷ 100 ${eq(N(fmt(r.g))*r.y/100,fmt(r.a))} <b>${fmt(r.a)} g</b>.`);
+  out.push(id==='cb'?'Safety: the product is toxic and smells awful, so only a teacher does this, with tiny amounts in a fume cupboard.':'Safety: these chemicals are reactive or toxic; only trained people use them, in a lab. Never at home.');
+  out.push('Try it: move the yield slider and watch the actual yield change.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(r.m),r:r.r,n:fmt(r.n,3),k:r.k,p:r.pr,g:fmt(r.g),t:fmt(r.tn,3),y:fmt(r.y),a:fmt(r.a)}),tx('t2.'+r.id),tx('t3'),tx('t4.'+r.id),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); c.fillStyle=THEME.panel; rr(c,16,16,270,370,14); c.fill(); rr(c,300,16,644,370,14); c.fill();

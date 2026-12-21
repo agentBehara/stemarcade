@@ -41,6 +41,22 @@ examples:[
 calc,
 vals(p,r,ex){ const x=r.x; return [[tx('v.ox'),x.ox+': '+x.oe+' '+sg(x.of)+' → '+sg(x.ot)],[tx('v.red'),x.red+': '+x.re+' '+sg(x.rf)+' → '+sg(x.rt)],
   [tx('v.e'),r.eo+' e⁻ · '+r.er+' e⁻'],[tx('v.ratio'),x.a+' : '+x.b],[tx('v.med'),tx('med.'+x.med)],['m(ox)',fmt(r.m,2)+' '+MM],[tx('v.rm'),fmt(r.rm,3)+' '+MM+' = '+fmt(r.mg,1)+' mg']]; },
+simple(p,r,ex){ const x=r.x, out=[], i=r.i, home={titration:[0,1],breath:[2],rust:[3],bleach:[4]}[ex.id]||[];
+  const on=[['permanganate','iron(II)'],['permanganate','oxalate'],['dichromate','alcohol (ethanol)'],['oxygen','iron'],['chlorine','chlorine']][i];
+  const st={titration:'In the school lab, purple permanganate is dripped from a burette into a solution until a pink colour stays.',breath:'Old police breath testers used orange dichromate, which turns green when it meets alcohol.',
+    rust:'An iron nail rusts in damp air.',bleach:'Factories make bleach by bubbling chlorine into cold sodium hydroxide.'}[ex.id]||'';
+  const N=t=>+String(t).replace(/,/g,''), rm=fmt(r.rm,3), eq=Math.abs(N(fmt(r.m,2))*x.b/x.a-N(rm))<1e-9?'=':'≈';
+  out.push((home.includes(i)?st+' ':'')+(x.half?`The board shows chlorine (${x.ox}) reacting with itself in a base.`:`The board shows ${on[0]} (${x.ox}) reacting with ${on[1]} (${x.red}).`));
+  out.push('In <b>redox</b>, electrons move: one substance <b>loses</b> them (oxidised), the other <b>gains</b> them (reduced). Lost = gained, always. The oxidation number is a charge score that tracks this.');
+  out.push(x.half?`Chlorine does both jobs: one Cl₂ gains ${r.eo} electrons (oxidation number 0 → −1) and another loses ${r.er} (0 → +1).`
+    :`Each ${x.ox} gains ${r.eo} electron${r.eo>1?'s':''} (${x.oe}: ${sg(x.of)} → ${sg(x.ot)}). Each ${x.red} loses ${r.er} (${x.re}: ${sg(x.rf)} → ${sg(x.rt)}).`);
+  out.push(x.a===x.b?`The numbers already match, so they react <b>1 : 1</b>.`:`To match, ${x.a} × ${r.eo} = ${x.b} × ${r.er} = ${r.E} electrons. So <b>${x.a} ${x.ox}</b> react${x.a===1?'s':''} with <b>${x.b} ${x.red}</b>.`);
+  out.push(`You used ${fmt(r.m,2)} mmol (millimoles: a counted amount) of ${x.ox}. ${x.half?`For those to gain electrons, another ${rm} mmol of Cl₂ must lose them.`:`${fmt(r.m,2)} × ${x.b}${x.a===1?'':' ÷ '+x.a} ${eq} <b>${rm} mmol</b> of ${x.red} is used up.`}`);
+  if(ex.id==='titration') out.push('Safety: lab only, with a teacher, goggles on.');
+  if(ex.id==='breath') out.push('Safety: dichromate is toxic; it is only used in labs and factories.');
+  if(ex.id==='bleach') out.push('Safety: never mix household bleach with other cleaners.');
+  out.push('Try it: pick another reaction and see how the electron counts change the ratio.');
+  return out; },
 talk(p,r,ex){ const x=r.x; return [tx('t1',{ox:x.ox,oe:x.oe,of:sg(x.of),ot:sg(x.ot),eo:r.eo,red:x.red,re:x.re,rf:sg(x.rf),rt:sg(x.rt),er:r.er}),
   tx('t2',{a:x.a,b:x.b,E:r.E,m:fmt(r.m,2),rm:fmt(r.rm,3),red:x.red,mg:fmt(r.mg,1)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

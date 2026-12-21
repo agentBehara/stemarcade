@@ -39,6 +39,18 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.mech'),me(r)+' / '+ms(r)],[tx('v.e'),fmt(r.e*100,0)+' %'],[tx('v.maj'),r.maj],[tx('v.mm'),fmt(r.gS)+' g'],[tx('v.sub'),r.sub+': '+fmt(r.gU)+' g']]; },
+simple(p,r,ex){ const out=[], home={lab:[1,true],tyre:[3,true],med:[0,false],fuel:[2,true]}[ex.id]||[], at=home[0]===r.i&&home[1]===r.alc;
+  const st={lab:'In a teacher demo, a bromine compound is heated with a strong base.',tyre:'Factories need the alkene used to make rubber for tyre tubes.',
+    med:'A medicine lab wants an alcohol, but a side reaction gets in the way.',fuel:'Branched alkenes help petrol burn smoothly.'}[ex.id]||'';
+  out.push((at?st+' ':'')+`Board: ${fmt(r.m)} g of ${r.s}, with KOH dissolved in ${r.alc?'alcohol (strong base, little water)':'water'}, at ${fmt(r.T)} °C.`);
+  out.push('In <b>elimination</b>, the base pulls an H off one carbon while Br leaves the next, so a C=C <b>double bond</b> forms (an alkene). The rival path, <b>substitution</b>, swaps Br for OH.');
+  out.push(`Alcohol, heat and crowded carbons favour elimination; water and cool favour substitution. In this teaching model about <b>${fmt(r.e*100,0)} %</b> eliminates (${r.e1?'E1: two steps':'E2: one step'}) and ${100-Math.round(r.e*100)} % is substituted.`);
+  out.push(r.min?`Two alkenes can form. The one with more groups around the double bond is more stable and wins (Saytzeff's rule): ${r.maj}, ${fmt(r.sz*100,0)} % of the alkene.`
+    :`Every H that can leave gives the same alkene, so only one forms: ${r.maj}.`);
+  out.push(`From ${fmt(r.m)} g you get about <b>${fmt(r.gS)} g</b> of ${r.maj} (lighter, since H and Br leave).`+(r.e<0.005?' (Almost nothing: here substitution wins.)':''));
+  if(ex.id==='lab') out.push('Safety: teacher demo in a fume cupboard; ethanol burns and KOH is corrosive.');
+  out.push(r.alc?'Try it: switch to KOH in water and watch the alkene share drop.':'Try it: switch to KOH in alcohol and raise the temperature: more alkene.');
+  return out; },
 talk(p,r,ex){ const v={m:fmt(r.m),s:r.s,b:r.b,T:fmt(r.T),e:fmt(r.e*100,0),u:fmt(r.u*100,0),me:me(r),ms:ms(r),g:fmt(r.gS),a:r.maj,p:fmt(r.sz*100,0),h:r.min||''};
   return [tx('t1',v),r.min?tx('t2',v):tx('t2one',v),tx(r.e1?'t3.e1':'t3.e2'),tx('t4'),tx('t5.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

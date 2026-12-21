@@ -30,6 +30,19 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.mech'),r.sn1?'SN1':'SN2'],[tx('v.law'),r.sn1?'k[R–Br]':'k[R–Br][OH⁻]'],[tx('v.k'),sci(r.k)+(r.sn1?' s⁻¹':' M⁻¹ s⁻¹')],[tx('v.rate'),sci(r.rate)+' M s⁻¹'],[tx('v.stereo'),tx(r.sn1?'w.rac':'w.inv')]]; },
+simple(p,r,ex){ const out=[], tiny=/× 10/.test(sci(r.rate)+sci(r.k))?' (10⁻³ = one thousandth)':'', nm=['bromomethane (CH₃–Br)','a 1° bromide (its carbon has 1 carbon neighbour)','a 2° bromide (2 carbon neighbours)','a 3° bromide (3 carbon neighbours: crowded)'][r.i];
+  const st={alcohol:'Factories turn haloalkanes into alcohols with hydroxide (OH⁻).',drug:'Drug chemists use this reaction to attach small groups to molecules.',
+    model:'A ball-and-stick model shows how this molecule flips over.',tert:'A crowded haloalkane reacts in a different way.'}[ex.id]||'';
+  out.push(`${({alcohol:1,drug:0,model:2,tert:3}[ex.id]===r.i?st+' ':'')}Board: ${nm} at ${fmt(r.A)} M, with OH⁻ at ${fmt(r.B)} M (M: moles per litre).`);
+  out.push('In <b>substitution</b>, OH⁻ swaps in for Br. OH⁻ is pulled toward the carbon holding Br, which is slightly positive.');
+  if(!r.sn1){ out.push('This carbon is not too crowded, so OH⁻ pushes in from the <b>back</b> as Br leaves: <b>one step</b> (SN2), flipping the molecule like an umbrella. More carbon neighbours block the back, so CH₃ > 1° > 2° in speed.');
+    out.push(`Speed = k × ${fmt(r.A)} × ${fmt(r.B)} = ${sci(r.rate)} M per second, with k = ${sci(r.k)}${tiny}. Both count: double the OH⁻ and it doubles to ${sci(r.r2)}.`);
+    out.push('Try it: change the OH⁻ slider and watch the rate change with it.'); }
+  else { out.push('Three groups crowd the carbon, so OH⁻ cannot get in from the back. Instead Br leaves first (slow), leaving a flat + carbon; then OH⁻ joins (fast): <b>two steps</b> (SN1).');
+    out.push(`Speed = k × ${fmt(r.A)} = ${sci(r.rate)} M per second, with k = ${sci(r.k)}${tiny}. The OH⁻ amount does <b>not</b> count: it only joins in the fast second step.`);
+    out.push('The flat carbon can be hit from either side, so you get a 50 : 50 mix of both shapes.');
+    out.push('Try it: move the OH⁻ slider: the rate stays the same. Then move the haloalkane slider.'); }
+  return out; },
 talk(p,r,ex){ const v={s:r.s,k:sci(r.k),a:fmt(r.A),b:fmt(r.B),r:sci(r.rate),r2:sci(r.r2),h:fmt(r.h)};
   return r.sn1?[tx('t1b',v),tx('t2b',v),tx('t3b'),tx('t4.'+ex.id)]:[tx('t1a',v),tx('t2a',v),tx('t3a'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

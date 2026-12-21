@@ -187,6 +187,26 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.c'),r.f+' · M = '+r.M],[tx('v.kind'),tx('w.cls.'+r.cls)],[tx('v.pka'),r.oh?fmt(r.pka):tx('w.noh')],[tx('v.mol'),tx('u.mol',{n:fmt(r.n)})],[tx('v.res'),tx(r.res,{v:fmt(r.V),g:fmt(r.g)})]]; },
+simple(p,r,ex){ const out=[], N=t=>+String(t).replace(/,/g,''), eq=(a,b)=>Math.abs(a-N(b))<1e-9?'=':'≈', ci=r.ci;
+  const nm=['methanol','ethanol','propan-2-ol','2-methylpropan-2-ol','phenol','4-nitrophenol','diethyl ether'][ci], Nm=nm.charAt(0).toUpperCase()+nm.slice(1);
+  const home={sanit:1,phenol:4,ether:6,meth:0}[ex.id], at=home===ci;
+  const st={sanit:'Hand sanitiser is mostly ethanol.',phenol:'Phenol was one of the first antiseptics in hospitals.',ether:'Ether was once used to put patients to sleep for surgery.',meth:'Methanol looks like drinking alcohol but is a poison.'}[ex.id]||'';
+  out.push((at?st+' ':'')+`Board: ${fmt(r.m)} g of ${nm} (${r.f}) with ${['sodium metal','sodium hydroxide solution','Lucas reagent (zinc chloride in strong hydrochloric acid)'][r.ri]}.`);
+  if(r.ri===0){ out.push('Sodium takes the H from an <b>O–H</b> group, and hydrogen gas bubbles off. Any O–H will do; an ether has none.');
+    out.push(r.ok?`Every 2 × ${r.M} g of ${nm} gives 22,400 mL of hydrogen (at standard conditions), so ${fmt(r.m)} g gives ${fmt(r.m)} × 22,400 ÷ ${2*r.M} ${eq(N(fmt(r.m))*22400/(2*r.M),fmt(r.V))} <b>${fmt(r.V)} mL</b> of gas.`
+      :`${Nm} has no O–H (its oxygen sits between two carbons), so <b>nothing happens</b>. That is why ether can be dried over sodium.`); }
+  else if(r.ri===1){ out.push('Only a fairly strong acid gives its H to sodium hydroxide. <b>Phenols</b> are acidic enough; alcohols are weaker acids than water, and ethers have no O–H.');
+    out.push(r.ok?`${Nm} reacts: every ${r.M} g uses 40 g of sodium hydroxide, so ${fmt(r.m)} g uses ${fmt(r.m)} × 40 ÷ ${r.M} ${eq(N(fmt(r.m))*40/r.M,fmt(r.g))} <b>${fmt(r.g)} g</b>, making a salt that dissolves.`
+      :`${Nm} is ${r.oh?'an alcohol, too weak an acid':'an ether, with no O–H'}, so <b>nothing happens</b>.`); }
+  else { out.push('Lucas reagent swaps –OH for –Cl, and the new chloride makes the liquid <b>cloudy</b>. Crowded alcohols (3°) do it at once, 2° in about 5 minutes, 1° hardly at all.');
+    out.push(r.ok?`${Nm} is a ${r.cls==='t'?'3° alcohol: cloudy <b>at once</b>':'2° alcohol: cloudy in <b>about 5 minutes</b>'}. Every ${r.M} g gives ${fmt(r.Mp)} g of chloride, so ${fmt(r.m)} g gives ${fmt(r.m)} × ${fmt(r.Mp)} ÷ ${r.M} ${eq(N(fmt(r.m))*r.Mp/r.M,fmt(r.g))} <b>${fmt(r.g)} g</b>.`
+      :`${Nm} ${r.cls==='p'?(ci===0?'behaves like a 1° alcohol: no cloudiness at room temperature':'is a 1° alcohol: no cloudiness at room temperature'):r.cls==='ph'?'is a phenol, which does not give this test':'is an ether, with no –OH to swap'}, so <b>no change</b>.`); }
+  if(r.ri===0) out.push('Safety: sodium reacts violently with water; only a teacher handles it.');
+  if(at&&ex.id==='meth') out.push('Safety: even a little methanol swallowed can blind or kill. Never drink unknown spirits; anyone exposed needs a doctor at once.');
+  else if(at&&(ex.id==='sanit'||ex.id==='ether')) out.push(`Safety: ${nm} catches fire easily; keep it away from flames.`);
+  else if(at&&ex.id==='phenol') out.push('Safety: pure phenol burns skin; only trained people handle it.');
+  out.push('Try it: keep the compound and switch the reagent, then compare what happens.');
+  return out; },
 talk(p,r,ex){ const v={m:fmt(r.m),f:r.f,n:fmt(r.n),h:fmt(r.h),v:fmt(r.V),g:fmt(r.g),k:r.oh?fmt(r.pka):'—'};
   const k1=r.ri===0?(r.ok?'t1.na':'t1.nae'):r.ri===1?(r.ok?'t1.oh':'t1.ohn'):(r.sp===2?'t1.lf':r.sp===1?'t1.ls':'t1.ln');
   const k2=r.cls==='ph'?'t2.ph':r.cls==='e'?'t2.e':'t2.al';

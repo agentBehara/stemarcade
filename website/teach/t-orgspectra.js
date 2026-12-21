@@ -337,6 +337,36 @@ vals(p,r,ex){ const C=r.C, v=[[tx('p.md'),tx('mode.'+r.md)],[tx('p.cmp'),tx('cmp
   else if(r.md==='ms') v.push([tx('v.Mp'),'m/z = '+C.M],[tx('v.base'),'m/z = '+r.base[0]+' ('+F(C.fr[r.base[0]]||'')+')']);
   else v.push([tx('v.Rf'),fmt(r.Rf,2)],[tx('v.tR'),fmt(r.tR,2)+' '+MIN]);
   return v; },
+simple(p,r,ex){ const C=r.C, cn=tx('cmp.'+C.k), out=[], md=r.md, home={breath:'ir',nail:'c13',fruity:'h1',forensic:'ms',leaf:'chr',sport:'chr'}[ex.id];
+  const st={breath:'A police breath tester shines infrared light through a driver\'s breath to check for alcohol.',nail:'A lab checks what is in nail-polish remover.',
+    fruity:'A lab studies the chemical that gives a pear its fruity smell.',forensic:'A forensic lab tests an unknown liquid found at a scene.',
+    leaf:'In a school lab, the colours of a leaf are separated on a strip of coated plastic (a TLC plate).',sport:'An anti-doping lab tests an athlete\'s sample.'}[ex.id]||'';
+  out.push((md===home?st+' ':'')+`The board shows the <b>${tx('mode.'+md)}</b>`+(md==='chr'&&ex.id==='leaf'?'.':` of ${cn} (${F(C.f)}).`));
+  if(md==='ir'){ out.push('Infrared is invisible "heat light". Each kind of bond between atoms soaks up its own kind of infrared, given as a wavenumber in cm⁻¹ (waves per centimetre).');
+    out.push(r.hit.length?`At ${fmt(r.k)} cm⁻¹ the <b>${r.hit.map(B=>B[2]).join(' and ')}</b> bond soaks up light, so the line dips down.`:`At ${fmt(r.k)} cm⁻¹ no bond in ${cn} soaks up light, so the line stays high.`);
+    out.push(`${cn.charAt(0).toUpperCase()+cn.slice(1)} has dips for: `+C.ir.map(([b])=>{ const B=BANDS.find(x=>x[3]===b); return B[2]+' ('+B[0]+'–'+B[1]+')'; }).join(', ')+'.'+(r.fp?' Below 1500 is the "fingerprint" zone, different for every compound.':'')+(ex.id==='breath'?' A deeper C–H dip means more alcohol.':''));
+    out.push('Try it: move the wavenumber slider onto a dip and see which bond it names.'); }
+  else if(md==='c13'){ const nc={eth:2,acid:2,ket:3,ald:3,est:4,amn:2}[C.k], n=C.c13.length;
+    out.push('Carbon NMR scans the carbon atoms with a strong magnet. Each <b>different kind</b> of carbon gives one peak; carbons in identical spots share a peak.');
+    out.push(`${cn.charAt(0).toUpperCase()+cn.slice(1)} has ${nc} carbons`+(nc>n?` but only ${n} kinds (some sit in identical spots), so <b>${n} peaks</b>.`:`, all different, so <b>${n} peaks</b>.`));
+    out.push(`They sit at ${C.c13.map(a=>a[0]).join(', ')} ${PPM} (ppm: the position on the scale). Carbons joined to oxygen sit further along, at bigger numbers.`);
+    out.push('Try it: pick another compound and count its peaks.'); }
+  else if(md==='h1'){ const nm=['single','double','triple','quadruple','fivefold'];
+    out.push('Hydrogen NMR scans the hydrogen atoms. Each kind of hydrogen gives a peak; a <b>bigger</b> peak means more hydrogens; a peak <b>splits</b> into (neighbour hydrogens + 1) lines.');
+    out.push(`${cn.charAt(0).toUpperCase()+cn.slice(1)} gives ${C.h1.length} peak${C.h1.length>1?'s':''}: `+C.h1.map(a=>`at ${a[0]} ${PPM}, ${a[1]} H, ${a[2]} neighbours → ${a[2]+1} line${a[2]?'s':''}`).join('; ')+'.');
+    out.push(`Sizes compare as ${C.h1.map(a=>a[1]).join(' : ')}, the same as the hydrogen counts.`);
+    out.push('Try it: pick another compound and see how the peaks split.'); }
+  else if(md==='ms'){ const f=C.fr[r.base[0]]||'';
+    out.push('A mass spectrometer breaks molecules into pieces and weighs them. m/z is the mass of each piece; the tallest bar is the most common piece.');
+    out.push(`The last peak, at m/z = <b>${C.M}</b>, is the whole molecule, so ${cn} has mass ${C.M}.`);
+    out.push(`The tallest peak, at m/z = ${r.base[0]}, is the piece ${F(f)}: ${C.M} − ${r.base[0]} = ${C.M-r.base[0]} broke off.`);
+    out.push('Try it: pick propanone, then propanal: both weigh 58, but their pieces differ.'); }
+  else { out.push('In chromatography a liquid (the solvent) creeps up a strip and carries each substance its own distance. Rf = spot distance ÷ solvent distance.');
+    if(p.ds>p.df) out.push(`A spot can never pass the solvent, so ${fmt(p.ds)} cm is impossible here: the board stops it at the front, ${fmt(r.df)} cm. Rf = <b>1</b>.`);
+    else out.push(`The spot moved ${fmt(r.ds)} cm and the solvent ${fmt(r.df)} cm: ${fmt(r.ds)} ÷ ${fmt(r.df)} = <b>${fmt(r.Rf,2)}</b>. `+(r.Rf>0.7?'Near 1: it travels almost with the solvent.':r.Rf<0.3?'Small: it sticks to the strip.':'It travels part of the way.'));
+    if(ex.id!=='leaf') out.push(`In gas chromatography (a long heated tube) ${cn} comes out after ${fmt(r.tR,2)} minutes; each substance has its own time.`);
+    out.push('Try it: move the spot distance slider and watch the spot and the Rf change.'); }
+  return out; },
 talk(p,r,ex){ const C=r.C, cn=tx('cmp.'+C.k);
   const o={k:fmt(r.k),b:r.hit.length?r.hit.map(B=>B[2]+' ('+tx('b.'+B[3])+')').join(', '):tx('v.none'),c:cn,n:0,list:'',ratio:'',M:C.M,f:F(C.fr[r.base[0]]||''),ds:fmt(r.ds),df:fmt(r.df),rf:fmt(r.Rf,2),tr:fmt(r.tR,2)};
   if(r.md==='ir') o.list=C.ir.map(([b])=>{ const B=BANDS.find(x=>x[3]===b); return B[2]+' '+B[0]+'–'+B[1]; }).join(', ');

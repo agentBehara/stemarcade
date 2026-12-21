@@ -190,6 +190,19 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.f'),r.F],[tx('v.k'),tx(r.k)],[tx('v.m'),tx('u.gmol',{M:fmt(r.M,1)})],[tx('v.pcl'),fmt(r.pcl,1)+' %'],[tx('v.r'),r.R==null?'—':'R-'+r.R],[tx('v.o3'),r.cl?'≈ '+fmt(r.o3):'0']]; },
+simple(p,r,ex){ const out=[], clIn=Math.round(+p.cl||0), fIn=Math.round(+p.f||0);
+  const st={fridge:'Old fridges used gases like this to carry heat out.',ozone:'Old spray cans used gases like this to push the spray out.',chloroform:'Labs use liquids like chloroform as solvents.',pvc:'PVC pipes are long chains with chlorine on them; here is a small piece.'}[ex.id]||'';
+  const fam={'k.alk':'a plain <b>alkane</b> (no halogen)','k.cfc':'a <b>CFC</b> (only carbon, chlorine and fluorine)','k.hcfc':'an <b>HCFC</b> (a CFC that still has some H)','k.hfc':'an <b>HFC</b> (fluorine and hydrogen, no chlorine)','k.pfc':'a <b>perfluorocarbon</b> (all F)','k.chl':'a <b>chloroalkane</b> (chlorine, no fluorine)'}[r.k];
+  out.push(`${st} The board: ${r.n} carbon${r.n>1?'s':''}, ${r.cl} chlorine (Cl) and ${r.f} fluorine (F) atoms.`);
+  out.push(`A <b>haloalkane</b> is a carbon chain with some H atoms swapped for halogens such as Cl or F. A chain of ${r.n} carbon${r.n>1?'s':''} has 2 × ${r.n} + 2 = ${r.S} places to fill.`);
+  if(clIn>r.cl||fIn>r.f) out.push(`Only ${r.S} places exist, so ${clIn} Cl and ${fIn} F cannot all fit: the board uses ${r.cl} Cl and ${r.f} F.`);
+  out.push(`${r.S} − ${r.cl} − ${r.f} = ${r.h} place${r.h===1?' is':'s are'} left for H, so the formula is <b>${r.F}</b>. It is ${fam}.`);
+  out.push(r.cl?`High in the sky, UV light frees the Cl, and each Cl atom breaks ozone (our UV shield) again and again: ${r.cl===1?'this one Cl':'these '+r.cl+' Cl'} could destroy about <b>${fmt(r.o3)}</b> ozone molecules.`
+    :'No chlorine, so it cannot free Cl atoms: it does <b>not</b> harm the ozone layer.');
+  if(ex.id==='chloroform') out.push('Safety: chloroform is harmful to breathe; only trained people use it, in a fume cupboard.');
+  if(ex.id==='pvc') out.push('Safety: never burn plastic waste; burning PVC gives toxic gases.');
+  out.push(r.cl?'Try it: set chlorine to 0 and watch the ozone count drop to zero.':'Try it: add chlorine atoms and watch the ozone counter appear.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{n:r.n,s:r.S,cl:r.cl,fl:r.f,h:r.h,f:r.F}),r.cl?tx('t2o',{cl:r.cl,o:fmt(r.o3)}):tx('t2n'),tx('t3'),tx('t4.'+ex.id)].concat(xTalk(p,r,ex)); },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); const g=clamp((t%8)/3,0,1), nX=r.cl+r.f, done=t>=999?nX:Math.floor(g*nX+1e-9);

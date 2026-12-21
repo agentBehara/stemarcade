@@ -20,7 +20,7 @@ const CH={'-2':'²⁻','-1':'⁻','0':'','1':'⁺','2':'²⁺'}, SUP='⁰¹²³�
 const num=(v,d)=>isFinite(+v)?+v:d;
 function mo(mi,q){ const Z=mi+1, e=clamp(2*Z-q,0,20), qe=2*Z-e, ord=Z>=8?ORD_B:ORD_A; let left=e, nb=0, na=0, un=0; const fill={};
   for(const k of ord){ const [,deg,bond]=LV[k], put=Math.min(left,2*deg); left-=put; fill[k]=put; if(bond) nb+=put; else na+=put; un+=put<=deg?put:2*deg-put; }
-  const sp=MOL[mi]+(CH[String(-qe)]!=null?CH[String(-qe)]:''), d=DATA[sp]||null;
+  const sp=MOL[mi]+(CH[String(qe)]!=null?CH[String(qe)]:''), d=DATA[sp]||null;
   const cfg=ord.filter(k=>fill[k]).map(k=>LV[k][0]+String(fill[k]).replace(/\d/g,x=>SUP[x])).join(' ');
   return {Z,e,q:qe,ord,fill,nb,na,un,bo:(nb-na)/2,sp,len:d?d[0]:0,en:d?d[1]:0,cfg:cfg||'—'}; }
 function info(p){ let mi=MOL.indexOf(p.m); if(mi<0) mi=7; const q=clamp(Math.round(num(p.q,0)),-2,2); return Object.assign({mi},mo(mi,q)); }
@@ -39,6 +39,18 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('v.sp'),r.sp],[tx('v.e'),String(r.e)],[tx('v.nb'),r.nb+' / '+r.na],[tx('v.bo'),fmt(r.bo)],[tx('v.un'),String(r.un)],[tx('v.mag'),tx(r.e===0||r.bo<=0?'w.none':r.un?'w.para':'w.dia')],[tx('v.len'),r.len?r.len+' pm':'—']]; },
+simple(p,r,ex){ const out=[], home={oxygen:['O₂',0],nitrogen:['N₂',0],helium:['He₂',0],ions:['O₂',null]}[ex.id]||[], m=MOL[r.mi];
+  const at=m===home[0]&&(home[1]===null||home[1]===r.q), sp=m+(CH[String(r.q)]||''), d=DATA[sp], len=d?d[0]:0;   // species from the electron count (charge = r.q)
+  const st={oxygen:'Liquid oxygen sticks to a strong magnet, but liquid nitrogen runs straight through.',nitrogen:'The nitrogen in air hardly ever reacts.',helium:'Hydrogen gas is made of H₂ pairs, but helium in a balloon is single atoms.',
+    ions:'Breathing kits for miners use oxygen ions: O₂ with an electron added or removed.'}[ex.id]||'';
+  out.push((at?st+' ':'')+`Here: <b>${sp}</b>, with ${r.e} electron${r.e===1?'':'s'} in total.`);
+  out.push('When two atoms meet, their electrons move into shared "rooms" (molecular orbitals). <b>Bonding</b> rooms glue the atoms together; <b>antibonding</b> rooms (marked *) push them apart. Rooms fill from the lowest, 2 electrons each.');
+  if(r.e===0){ out.push('With no electrons at all, there is nothing to glue the atoms: no bond.'); }
+  else { out.push(`${r.nb} electron${r.nb===1?' is':'s are'} in bonding rooms and ${r.na} in antibonding rooms. Bond order = (${r.nb} − ${r.na}) ÷ 2 = <b>${fmt(r.bo)}</b> (1 = single bond, 2 = double, 3 = triple).`);
+    out.push(r.bo<=0?`Bond order 0: the push cancels the glue, so ${sp} does not hold together.`
+      :(r.un?`${r.un} electron${r.un>1?'s are':' is'} alone (unpaired), so ${sp} is <b>pulled toward a magnet</b>.`:`All electrons are in pairs, so ${sp} is <b>not pulled</b> by a magnet.`)+(len?` Its bond is ${len} pm long (pm: trillionths of a metre); a higher bond order means a shorter, stronger bond.`:'')); }
+  out.push('Try it: change the charge to add or remove an electron and watch the bond order change.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const v={sp:r.sp,e:r.e,nb:r.nb,na:r.na,bo:fmt(r.bo),u:r.un,len:r.len,en:r.en};
   const k2=r.bo<=0?'t2.no':r.un?'t2.para':'t2.dia';

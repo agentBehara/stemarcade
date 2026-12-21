@@ -31,6 +31,21 @@ calc,
 vals(p,r,ex){ const A=tx(ex.id+'.A'), B=tx(ex.id+'.B');
   return [[tx('v.pa',{a:A}),fmt(r.pA,2)+' kPa'],[tx('v.pb',{b:B}),fmt(r.pB,2)+' kPa'],[tx('v.P'),fmt(r.P,2)+' kPa'],[tx('v.xa',{a:A}),fmt(100*r.x,1)+' %'],[tx('v.ya',{a:A}),fmt(100*r.y,1)+' %'],
     [tx('v.low'),fmt(r.low,1)+' %'],[tx('v.dev'),tx('dv.'+r.dv)+' · Σ x·P° = '+fmt(r.Pid,2)+' kPa'],...(r.az!=null?[[tx('v.az'),'x(A) ≈ '+fmt(r.az,2)+' · P = '+fmt(r.Paz,2)+' kPa']]:[])]; },
+simple(p,r,ex){ const out=[], A=tx(ex.id+'.A'), B=tx(ex.id+'.B'), N=t=>+String(t).replace(/,/g,''), eq=(a,b)=>Math.abs(a-N(b))<1e-9?'=':'≈', Ac=A.charAt(0).toUpperCase()+A.slice(1);
+  const st={perfume:'Perfume is mostly ethanol with a little scent oil.',salt:'Salty water has to get hotter before it boils.',drink:'Above a drink of alcohol and water, the air holds both vapours.',
+    distil:'A factory separates benzene and toluene by distilling.',sanitizer:'A factory makes ethanol for hand sanitiser from an ethanol–water mix.',acetone:'In a lab demo, acetone and chloroform are mixed.'}[ex.id]||'';
+  out.push(`${st} Board: the liquid is ${fmt(100*r.x,1)} % ${A} and ${fmt(100*r.xb,1)} % ${B} (shares of the molecules).`);
+  out.push('Molecules escape from a liquid\'s surface and push on the space above: <b>vapour pressure</b> (in kPa, kilopascals). In a mix, each liquid pushes only by its <b>share</b> (Raoult\'s law).');
+  if(r.x>=1) out.push(`This is pure ${A}, so the pressure is just its own: <b>${fmt(r.P,2)} kPa</b>.`);
+  else if(r.x<=0) out.push(r.nv?`100 % ${B} is not a liquid mix at all, and ${B} gives off no vapour: the pressure is <b>0 kPa</b>. This end of the slider is not a real solution.`:`There is no ${A} at all, so the pressure is just ${B}'s own: <b>${fmt(r.P,2)} kPa</b>.`);
+  else if(r.nv) out.push(`${B.charAt(0).toUpperCase()+B.slice(1)} does not evaporate, so only ${A} pushes: ${fmt(r.x,2)} × ${fmt(r.pa,2)} ${eq(N(fmt(r.x,2))*N(fmt(r.pa,2)),fmt(r.P,2))} <b>${fmt(r.P,2)} kPa</b>, which is ${fmt(r.low,1)} % lower than pure ${A}.`+(ex.id==='salt'?' So it must get hotter than 100 °C to boil.':''));
+  else { const ideal=r.dv===0;
+    out.push(ideal?`${Ac}: ${fmt(r.x,2)} × ${fmt(r.pa,2)} ${eq(N(fmt(r.x,2))*N(fmt(r.pa,2)),fmt(r.pA,2))} ${fmt(r.pA,2)} kPa. ${B.charAt(0).toUpperCase()+B.slice(1)}: ${fmt(r.xb,2)} × ${fmt(r.pb,2)} ${eq(N(fmt(r.xb,2))*N(fmt(r.pb,2)),fmt(r.pB,2))} ${fmt(r.pB,2)} kPa. Total: <b>${fmt(r.P,2)} kPa</b>.`
+      :`Raoult's simple rule would give ${fmt(r.Pid,2)} kPa, but this mix is not ideal: the real total is <b>${fmt(r.P,2)} kPa</b>, `+(r.dv===1?'higher: the two kinds hold each other weakly, so more escape.':'lower: the two kinds hold each other tightly, so fewer escape.'));
+    out.push(`The vapour above is ${fmt(100*r.y,1)} % ${A}, while the liquid is ${fmt(100*r.x,1)} %: the vapour is richer in the liquid that escapes more easily.`+(r.az!=null?` At about ${fmt(100*r.az,0)} % ${A} the vapour matches the liquid (an azeotrope): distilling cannot get past it.`:'')); }
+  if(ex.id==='acetone') out.push('Safety: teacher demo in a fume cupboard; chloroform is harmful to breathe.');
+  out.push('Try it: slide the share of A and watch the total pressure move along the graph line.');
+  return out; },
 talk(p,r,ex){ const A=tx(ex.id+'.A'), B=tx(ex.id+'.B'), v={a:A,b:B,x:fmt(r.x,2),xb:fmt(r.xb,2),pa:fmt(r.pa,2),pb:fmt(r.pb,2),pA:fmt(r.pA,2),pB:fmt(r.pB,2),P:fmt(r.P,2),y:fmt(100*r.y,1),xa:fmt(100*r.x,1),d:fmt(r.low,1)};
   return [tx('t1',v),tx(r.nv?'t2n':'t2',v),tx('t3'),tx('t4.'+ex.id),tx('t5.'+r.dv,{P:fmt(r.P,2),Pid:fmt(r.Pid,2)}),r.az!=null?tx(r.dv===1?'t6p':'t6m',{az:fmt(r.az,2),a:A}):tx('t6n')]; },
 draw(c,W,H,p,r,t,ex){
