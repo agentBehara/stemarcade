@@ -41,3 +41,8 @@ First complete release of STEM Arcade (Physics room).
 - Games: each game now has a "📘 Teach it on the Teacher Board" panel linking to the matching board topics (all 281 games).
 - "In simple words": 346 topics in English (physics, chemistry complete; biology 1–3; maths 1–2); Vectors in all 6 languages.
 - Fixes: trapezium base angles; ratio y = kx answer; tiny lakh/crore values; magnet neutral points at 90° dip.
+
+## v1.99.6 — Simple words on 416 topics; 25 core topics in 6 languages
+- "In simple words" now on 416 topics in English: all grade 6–8 Earth & Space topics and 23 more grade 9–10 maths topics (functions, logs, trig, statistics, Bayes, linear programming and more).
+- Simple words in all 6 languages (English, Spanish, Hindi, Telugu, Tamil, Kannada) for 25 core grade 6–8 physics topics: forces, Newton, friction, Ohm, pressure, density, energy, heat, circuits and more.
+- Extreme slider settings now say plainly when a result can't happen in real life; added safety lines where relevant.
