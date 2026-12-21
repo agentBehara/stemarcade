@@ -1,0 +1,13 @@
+determinants
+continuity
+integration
+planes3d
+binomdist
+dotcross
+relations
+tangents
+meanvalue
+partialfrac
+revolution
+infseries
+taylor

@@ -1,0 +1,14 @@
+magmatter
+biotsavart
+gauss
+potential
+emfcells
+kirchhoff
+galvanometer
+transistor
+lcr
+cyclotron
+photoelectric
+debroglie
+bohr
+binding

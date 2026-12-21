@@ -39,7 +39,8 @@ simple(p,r,ex){ const f=v=>fmt(Math.round(v*10)/10), u=' '+ex.u, unit={N:'N (new
   else if(ex.id==='plane') out.push(`The plane flies ${dir(p.thA)} at ${f(p.A)}${u}, and the wind pushes it ${dir(p.thB)} at ${f(p.B)}${u}. Both happen at the same time.`);
   else out.push(`The drone flies ${f(p.A)}${u} ${dir(p.thA)}, then ${f(p.B)}${u} ${dir(p.thB)}.`);
   out.push('A <b>vector</b> is an arrow: its <b>length</b> says how much, its <b>direction</b> says which way. To add two arrows, draw the second one starting where the first one ends.');
-  if(r.d<1){ out.push(`They point the <b>same way</b>, so they simply add: ${f(p.A)} + ${f(p.B)} = <b>${f(r.R)}${u}</b>.`); }
+  if(p.A<1e-9||p.B<1e-9){ out.push(`One arrow has length 0, so it adds nothing: the total is just the other arrow, <b>${f(r.R)}${u}</b>, pointing ${dir(r.th)}.`); }
+  else if(r.d<1){ out.push(`They point the <b>same way</b>, so they simply add: ${f(p.A)} + ${f(p.B)} = <b>${f(r.R)}${u}</b>.`); }
   else if(Math.abs(r.d-180)<1){ const big=p.A>=p.B?0:1;
     out.push(`They point in <b>opposite directions</b>, so they fight each other. Take the smaller from the bigger: ${f(Math.max(p.A,p.B))} − ${f(Math.min(p.A,p.B))} = <b>${f(r.R)}${u}</b>.`);
     out.push(r.R<1e-9?`The pulls cancel out: the total is 0, so nothing moves.`:(ex.id==='tug'?`That leftover ${f(r.R)}${u} is the <b>resultant</b>: the one pull that does the same job as both teams together. It points ${dir(r.th)}, so the rope slides toward ${who[big]}. If both teams pulled equally hard, the leftover would be 0 and the rope would not move.`:`That leftover ${f(r.R)}${u} is the <b>resultant</b>, pointing ${dir(r.th)}.`)); }
