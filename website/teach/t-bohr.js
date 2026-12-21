@@ -28,6 +28,19 @@ calc(p){ const Z=clamp(Math.round(+p.Z||1),1,3), lo=lowOf(p), hi=Math.max(clamp(
   return {Z,lo,hi,Eu,El,Eph,lam,ion,lim,r:0.0529*hi*hi/Z,r1:0.0529/Z,band:lam<380?'uv':lam>750?'ir':'vis'}; },
 vals(p,r,ex){ return [[tx('v.jump'),'n = '+r.hi+' → n = '+r.lo],[tx('v.Eu'),fmt(r.Eu,3)+' eV'],[tx('v.El'),fmt(r.El,3)+' eV'],[tx('v.Eph'),fmt(r.Eph,3)+' eV'],
   [tx('v.lam'),fmt(r.lam)+' nm · '+tx('b.'+r.band)],[tx('v.ser'),tx('s.'+r.lo)],[tx('v.r'),fmt(r.r,3)+' nm'],[tx('v.ion'),fmt(r.ion,2)+' eV']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', m=s=>String(s).replace(/-/g,'−');
+  const Z=r.Z, z2=Z*Z, hi=r.hi, lo=r.lo, Eu=fmt(r.Eu,3), El=fmt(r.El,3), Eph=fmt(r.Eph,3), lam=fmt(r.lam);
+  const atom=['hydrogen (1 electron)','helium that has lost one electron (He⁺)','lithium that has lost two electrons (Li²⁺)'][Z-1];
+  out.push({lamp:`A school lamp makes ${atom} glow.`,star:`Starlight passes through ${atom} in a star's outer layer.`,uv:`A space telescope studies ultraviolet light from ${atom}.`,foil:`Rutherford fired alpha particles at gold foil and found that an atom is mostly empty, with a tiny nucleus. Here we look at ${atom}.`}[id]
+    +(id==='star'?` Its electron can jump between level ${lo} and level ${hi}.`:` Its electron jumps from level ${hi} down to level ${lo}.`));
+  out.push(`The electron may only sit on certain <b>energy levels</b>, like rungs of a ladder (n = 1, 2, 3…). Dropping a rung, it gives out one <b>photon</b> (packet of light) carrying exactly the difference.`);
+  const f=(n,E)=>`level ${n}: −13.6${Z>1?' × '+z2:''} ÷ ${n*n} ${eq(-13.6*z2/(n*n),E)} ${m(E)} eV`;
+  out.push(`Energy of ${f(hi,Eu)}; ${f(lo,El)} (eV, electron-volts: tiny energy units; minus means held by the atom).`);
+  out.push(`Photon = ${m(Eu)} − (${m(El)}) ${eq(pr(Eu)-pr(El),Eph)} <b>${Eph} eV</b>, so its wavelength = 1,240 ÷ ${Eph} ${eq(1240/pr(Eph),lam)} <b>${lam} nm</b> (billionths of a metre): `
+    +(r.band==='uv'?'<b>ultraviolet</b>, too violet to see.':r.band==='ir'?'<b>infrared</b>, too red to see.':'<b>visible</b> light.')
+    +(id==='star'?` Climbing back up, the cool gas <b>absorbs</b> this same wavelength, leaving a dark line in starlight.`:''));
+  out.push(`Try it: change the upper level and watch the line jump to a new colour in the spectrum.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex);
   return [tx('t1',{hi:r.hi,lo:r.lo,E:fmt(r.Eph,3),L:fmt(r.lam),band:tx('b.'+r.band)}),
     tx('t2',{hi:r.hi,lo:r.lo,Eu:fmt(r.Eu,3),El:fmt(r.El,3),ser:tx('s.'+r.lo),lim:fmt(r.lim)}),

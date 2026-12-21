@@ -26,6 +26,24 @@ calc(p){ const n=clamp(Math.round(+p.n||1),1,6), E=Math.max(+p.E||0.5,0.01), r1=
 vals(p,r,ex){ const v=[[tx('v.Et'),fmt(r.Et)+' V'],[tx('v.rt'),fmt(r.rt,3)+' Ω'],[tx('v.I'),fmt(r.I)+' A'],[tx('v.V'),fmt(r.V)+' V'],[tx('v.lost'),fmt(r.lost)+' V'],[tx('v.P'),fmt(r.P)+' W'],[tx('v.eff'),fmt(r.eff,1)+' %'],[tx('v.Isc'),fmt(r.Isc)+' A']];
   if(idOf(ex)==='pot') v.push([tx('v.l1'),r.l1<=LPOT?fmt(r.l1,3)+' m':tx('c.off')],[tx('v.l2'),r.l2<=LPOT?fmt(r.l2,3)+' m':tx('c.off')]);
   return v; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const n=r.n, E=fmt(p.E), ri=fmt(p.r,3), R=fmt(p.R), Et=fmt(r.Et), rt=fmt(r.rt,3), I=fmt(r.I), V=fmt(r.V), L=fmt(r.lost);
+  const cells=n===1?(id==='car'?`a ${E} V battery`:`one ${E} V cell`):`${n} cells of ${E} V each`, load={torch:'bulb',car:'starter motor',toy:'motor',pot:'resistor'}[id];
+  out.push({torch:`An old torch uses ${cells} (V, volts: the push). Each cell has ${ri} Ω inside (Ω, ohms: slows the flow). The bulb is ${R} Ω.`,
+    car:`A car has ${cells} (V, volts: the push) with ${ri} Ω inside (Ω, ohms: slows the flow). The starter motor is only ${R} Ω.`,
+    toy:`A toy car runs on ${cells} (V, volts: the push), each with ${ri} Ω inside (Ω, ohms: slows the flow). Its motor is ${R} Ω.`,
+    pot:`In the lab, ${cells} (V, volts: the push), with ${ri} Ω inside (Ω, ohms: slows the flow), is tested on a long wire and a ${R} Ω resistor.`}[id]);
+  out.push(`A cell's full push is its <b>EMF</b>. But each cell has some resistance <b>inside</b>, which uses up part of the push before it reaches the ${load}.`);
+  out.push((n>1?`In a line the cells add up: push ${n} × ${E} ${eq(n*p.E,Et)} ${Et} V, inside resistance ${n} × ${ri} ${eq(n*p.r,rt)} ${rt} Ω. `:'')+`Current = ${Et} ÷ (${R} + ${rt}) ${eq(pr(Et)/(p.R+pr(rt)),I)} <b>${I} A</b> (amperes: the flow).`);
+  out.push(`Lost inside = ${I} × ${rt} ${eq(pr(I)*pr(rt),L)} ${L} V, so the ${load} gets only ${Et} − ${L} ${eq(pr(Et)-pr(L),V)} <b>${V} V</b>. `
+    +(r.eff<50?`More push is lost inside than used: the ${load} gets a poor share.`:r.eff>95?`Almost all the push reaches the ${load}.`:''));
+  if(id==='torch') out.push(`That is why an old cell makes the bulb glow <b>dim</b>: its inside resistance has grown.`);
+  else if(id==='car') out.push(`The huge current makes the lights <b>dim</b> while the engine cranks.`);
+  else if(id==='pot') out.push(r.l1<=LPOT?`The wire has 0.5 V on every metre. The cell alone balances at ${Et} ÷ 0.5 ${eq(pr(Et)/0.5,fmt(r.l1,3))} <b>${fmt(r.l1,3)} m</b>; with the resistor on, at ${fmt(r.V,3)} ÷ 0.5 ${eq(r.V/0.5,fmt(r.l2,3))} ${fmt(r.l2,3)} m.`:`The wire holds only 2 V over 4 m, less than ${Et} V, so the balance point falls off the end of the wire. Use one cell or a stronger driver cell.`);
+  if(r.Et>50) out.push(`Above 50 V a shock can kill: only a licensed electrician should work with it.`);
+  else if(id==='car') out.push(`A car battery can push hundreds of amperes: a spanner across it can burn. Leave it to a mechanic.`);
+  out.push(id==='pot'?`Try it: lower the resistor and watch the green balance mark l₂ slide left.`:`Try it: raise the inside resistance and watch the green V on the meter fall.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), a={n:r.n,E:fmt(r.Et),r:fmt(r.rt,3),R:fmt(p.R),I:fmt(r.I),V:fmt(r.V),L:fmt(r.lost),eff:fmt(r.eff,1),Isc:fmt(r.Isc),l1:fmt(r.l1,3),l2:fmt(r.l2,3),Ip:fmt(r.Ipar),Ec:fmt(p.E)};
   return [tx('t1',a),tx('t2',a),tx('t3',a),tx(id==='pot'&&r.l1>LPOT?'t4.potoff':'t4.'+id,a)]; },
 draw(c,W,H,p,r,t,ex){

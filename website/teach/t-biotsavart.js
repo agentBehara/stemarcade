@@ -34,6 +34,27 @@ vals(p,r,ex){ const rows=[[tx('v.B'),fB(r.B)],[tx('v.E'),fmt(r.E)+' ×']];
   if(r.k===1) rows.push([tx('v.m'),fmt(r.m,4)+' A·m²']);
   if(r.k===4) rows.push([tx('v.F'),fN(r.F)],[tx('v.att'),tx('v.attY')]);
   rows.push([tx('v.dir'),tx(r.k===0||r.k===4?'v.circ':r.k===3?'v.ring':'v.axis')]); return rows; },
+simple(p,r,ex){ const id=idOf(ex), k=r.k, out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const I=fmt(p.I), R=fmt(p.r,3), N=fmt(p.N), L=fmt(p.L), n=fmt(r.n), Bu=r.B*1e6, Bs=fmt(Bu>=1000?+Bu.toPrecision(3):Bu), Bb=fB(r.B), E=fmt(r.E);
+  const home=[0,1,2,2,3,4][IDS.indexOf(id)], dev=home===k?{cable:'An overhead power cable',speaker:'A loudspeaker coil',bell:"A school bell's coil",mri:"A hospital scanner's coil",toroid:"A charger's choke",busbar:'A factory switchboard'}[id]:'This circuit', amp=`${I} A (amperes: how much electricity flows)`;
+  out.push([`${dev} carries ${amp} in a straight line. We check the magnetic field ${R} m away.`,
+    `${dev} is a loop of ${N} turn${p.N==1?'':'s'}, ${R} m in radius, carrying ${amp}. We check the field at its centre.`,
+    `${dev} is a long coil of ${N} turn${p.N==1?'':'s'} packed into ${L} m, carrying ${amp}. We check the field inside.`,
+    `${dev} is a ring-shaped coil (a doughnut) of ${N} turn${p.N==1?'':'s'}, ${R} m from its centre, carrying ${amp}.`,
+    `${dev} has two long bars ${R} m apart, each carrying ${amp} the same way.`][k]);
+  out.push(`An electric current makes a <b>magnetic field</b>: invisible rings circling the wire (right thumb along the current, fingers curl the way the field goes).`+(k===1||k===2||k===3?` Wind the wire into turns and the rings <b>add up</b>.`:''));
+  const sh=(f,v)=>`${f} ${eq(v,Bs)} <b>${Bs} µT</b>`+(Bb!==Bs+' µT'?` = ${Bb}`:'')+` (µT, microteslas: units of magnetic strength`+(/mT/.test(Bb)?'; 1 mT = 1,000 µT':/ T$/.test(Bb)?'; 1 T, tesla = 1,000,000 µT':'')+`).`;
+  if(k===0||k===4) out.push(`For a straight wire, field = 0.2 × current ÷ distance: `+sh(`0.2 × ${I} ÷ ${R}`,0.2*p.I/pr(R))+(k===0?` Twice as far away, it is half as strong.`:''));
+  else if(k===1) out.push(`At a loop's centre, field = 0.628 × turns × current ÷ radius: `+sh(`0.628 × ${N} × ${I} ÷ ${R}`,0.628*p.N*p.I/pr(R)));
+  else if(k===2) out.push(`Turns per metre = ${N} ÷ ${L} ${eq(p.N/p.L,n)} ${n}. Field inside = 1.26 × turns per metre × current: `+sh(`1.26 × ${n} × ${I}`,1.26*pr(n)*p.I));
+  else out.push(`Inside the ring, field = 0.2 × turns × current ÷ radius: `+sh(`0.2 × ${N} × ${I} ÷ ${R}`,0.2*p.N*p.I/pr(R))+` Outside the ring it is almost 0.`);
+  if(k===4) out.push(`Each bar sits in the other's field, so every metre is pulled with ${Bs} ÷ 1,000,000 × ${I} ${eq(r.F/({'N/m':1,'mN/m':1e-3,'µN/m':1e-6}[fN(r.F).split(' ')[1]]),fN(r.F).split(' ')[0])} <b>${fN(r.F)}</b> (newtons: units of force, per metre of bar${/mN/.test(fN(r.F))?'; mN = thousandths of a newton':/µN/.test(fN(r.F))?'; µN = millionths of a newton':''}). Same-way currents <b>attract</b>.`);
+  else if(r.B>50) out.push(`${Bb} is far stronger than the best lab magnets: just a what-if.`);
+  else out.push(r.E<0.01?`That is less than a hundredth of Earth's field (50 µT): a compass would not notice it.`:r.E<1?`That is only ${E} times Earth's field (50 µT), too weak to swing a compass much.`:`That is <b>${E} times</b> Earth's field (50 µT), so a compass nearby would swing to follow it.`);
+  if(id==='cable'||id==='busbar') out.push(`Power cables and switchboards carry deadly voltages: keep away; only licensed electricians work on them.`);
+  else if(id==='mri') out.push(`Scanner magnets pull metal hard: only trained staff decide what goes near them.`);
+  out.push(k===4?`Try it: double the distance and watch the pink force arrows shrink to half.`:k===2?`Try it: double the turns and watch the blue bar (compared with Earth) grow twice as long.`:`Try it: double the current and watch the pink field value double.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), o={I:fmt(p.I),r:fmt(p.r,3),N:fmt(p.N),L:fmt(p.L),n:fmt(r.n),B:fB(r.B),E:fmt(r.E),B2:fB(r.B2)};
   o.F=fN(r.F); o.m=fmt(r.m,4);
   const out=[tx(['t1w','t1l','t1s','t1t','t1p'][r.k],o),tx(['t2w','t2l','t2s','t2t','t2p'][r.k],o),tx('t3.'+id),tx('t4.'+id,o)];

@@ -29,6 +29,17 @@ examples:[
 calc(p){ const E=1240/p.lam, ke=E-p.phi, emit=ke>0; return {E,EJ:E*1.602,f14:3000/p.lam,ke,emit,l0:1240/p.phi,spd:emit?593*Math.sqrt(ke):0}; },
 vals(p,r,ex){ return [[tx('v.E'),fmt(r.E,2)+' eV ('+fmt(r.EJ,2)+' × 10⁻¹⁹ J)'],[tx('v.f'),fmt(r.f14,2)+' × 10¹⁴ Hz'],[tx('v.phi'),fmt(p.phi,2)+' eV'],[tx('v.l0'),fmt(r.l0)+' nm'],
   [tx('v.ke'),r.emit?fmt(r.ke,2)+' eV':tx('v.none')],[tx('v.v0'),r.emit?fmt(r.ke,2)+' V':'—'],[tx('v.spd'),r.emit?fmt(r.spd)+' km/s':'—']]; },
+simple(p,r,ex){ const out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const lam=fmt(p.lam), E=fmt(r.E,2), phi=fmt(p.phi,2), ke=fmt(r.ke,2), l0=fmt(r.l0), kind=p.lam<380?'ultraviolet (too violet to see)':p.lam>750?'infrared (too red to see)':'visible';
+  out.push({calc:`A solar calculator's cell gets ${kind} light of ${lam} nm`,door:`A shop door sensor gets an ${kind} beam of ${lam} nm`,meter:`A stadium light meter gets ${kind} light of ${lam} nm`,night:`A night-vision tube gets faint ${kind} light of ${lam} nm`}[ex.id]
+    +` (nm, nanometres: billionths of a metre; the wavelength sets the colour) at ${fmt(p.I)}% brightness.`);
+  out.push(`Light comes in tiny packets, <b>photons</b>. One photon gives all its energy to one electron, but freeing the electron costs an "exit fee", the work function: ${phi} eV (electron-volts: tiny energy units).`);
+  out.push(`Photon energy = 1,240 ÷ ${lam} ${eq(1240/p.lam,E)} <b>${E} eV</b>. Shorter wavelength, bigger packet.`);
+  if(r.emit) out.push(`${E} − ${phi} ${eq(pr(E)-pr(phi),ke)} <b>${ke} eV</b> is left over, so electrons fly out with up to ${ke} eV, about ${fmt(r.spd)} km/s. Brighter light frees <b>more</b> electrons, not faster ones.`);
+  else out.push(`${E} eV is <b>less</b> than the ${phi} eV fee, so <b>no electrons</b> come out, however bright the light. Only light shorter than 1,240 ÷ ${phi} ${eq(1240/p.phi,l0)} ${l0} nm works.`);
+  if(p.lam<380) out.push(`Ultraviolet light harms eyes and skin: never look at a UV lamp.`);
+  out.push(r.emit?`Try it: make the wavelength longer than ${l0} nm and watch "no electrons!" appear.`:`Try it: make the wavelength shorter than ${l0} nm and watch electrons fly from the metal.`);
+  return out; },
 talk(p,r,ex){ const a={lam:fmt(p.lam),E:fmt(r.E,2),phi:fmt(p.phi,2),ke:fmt(r.ke,2),I:fmt(p.I),l0:fmt(r.l0)};
   return [tx(r.emit?'t1':'t1n',a), tx(r.emit?'t2':'t2n',a), tx('t3',a), tx('t4.'+ex.id), tx('t5'), tx(r.emit?'t6':'t6n',{I:fmt(p.I),v:fmt(r.ke,2),f0:fmt(r.l0>0?3000/r.l0:0,2)})]; },
 draw(c,W,H,p,r,t,ex){

@@ -27,8 +27,8 @@ function drawBar(c,r,t,done){
   [[cx+130,cy,0],[cx-130,cy,0],[cx,cy-110,Math.PI],[cx+95,cy-80,-0.9],[cx-95,cy-80,0.9],[cx+95,cy+80,0.9],[cx-95,cy+80,-0.9]].forEach(([x,y,a])=>{ const w=done?0:0.08*Math.sin(t*3+x);
     c.fillStyle=THEME.panel; c.beginPath(); c.arc(x,y,15,0,7); c.fill(); c.save(); c.translate(x,y); c.rotate(a+w); c.fillStyle='#e53935'; c.beginPath(); c.moveTo(12,0); c.lineTo(0,-4); c.lineTo(0,4); c.closePath(); c.fill(); c.fillStyle='#90a4ae'; c.beginPath(); c.moveTo(-12,0); c.lineTo(0,-4); c.lineTo(0,4); c.closePath(); c.fill(); c.restore(); });
   // neutral points on the equatorial line, distance from the cbrt rule (drawn on a log-ish scale)
-  const ry=clamp(70+260*r.rn,90,200); [cy-ry,cy+ry].forEach(y=>{ c.strokeStyle=THEME.gold; c.lineWidth=3; c.beginPath(); c.moveTo(cx-8,y-8); c.lineTo(cx+8,y+8); c.moveTo(cx+8,y-8); c.lineTo(cx-8,y+8); c.stroke(); });
-  label(c,tx('c.neutral')+' · '+fmt(r.rn*100)+' cm',cx+120,cy-ry,THEME.gold,13);
+  const ry=clamp(70+260*r.rn,90,200); if(r.BH>=0.5) [cy-ry,cy+ry].forEach(y=>{ c.strokeStyle=THEME.gold; c.lineWidth=3; c.beginPath(); c.moveTo(cx-8,y-8); c.lineTo(cx+8,y+8); c.moveTo(cx+8,y-8); c.lineTo(cx-8,y+8); c.stroke(); });
+  if(r.BH>=0.5) label(c,tx('c.neutral')+' · '+fmt(r.rn*100)+' cm',cx+120,cy-ry,THEME.gold,13); // no flat field at the poles → no neutral points
   arrow(c,470,470,540,470,THEME.vel,null,4); label(c,'B_H = '+fBu(r.BH),470,446,THEME.vel,13); label(c,tx('c.north'),560,490,THEME.muted,12);
   label(c,'m = '+MB+' A·m²',cx,cy+56,ink,14);
 }
@@ -65,9 +65,31 @@ calc(p){ const B=clamp(+p.B||45,1,100), d=clamp(+p.dip||0,0,90), D=clamp(+p.D||0
   const H=B*1e-6/MU0, rn=Math.cbrt(1e-7*MB/(Math.max(BH,0.5)*1e-6));
   return {B,d,D,k,chi,BH,BV,tan:d<89.99?Math.tan(d*RAD):Infinity,lat:Math.atan(Math.tan(Math.min(d,89.9)*RAD)/2)/RAD,mu,Bin:mu*B,M:chi*B*1e-6/MU0,H,rn,tq:MB*BH*1e-6}; },
 vals(p,r,ex){
-  if(ex&&ex.bar) return [[tx('v.m'),MB+' A·m²'],[tx('v.BH'),fBu(r.BH)],[tx('v.rn'),fmt(r.rn*100)+' cm'],[tx('v.Bax'),'400 µT'],[tx('v.tq'),sci(r.tq)+' N·m']];
+  if(ex&&ex.bar) return [[tx('v.m'),MB+' A·m²'],[tx('v.BH'),fBu(r.BH)],[tx('v.rn'),r.BH<0.5?'—':fmt(r.rn*100)+' cm'],[tx('v.Bax'),'400 µT'],[tx('v.tq'),sci(r.tq)+' N·m']];
   return [[tx('v.H'),fmt(r.H)+' A/m'],[tx('v.M'),sci(r.M)+' A/m'],[tx('v.BH'),fBu(r.BH)],[tx('v.BV'),fBu(r.BV)],[tx('v.tan'),fmt(r.tan)],[tx('v.D'),fmt(Math.abs(r.D))+'° '+tx(r.D>0?'v.E':r.D<0?'v.W':'v.zero')],
   [tx('v.mu'),sci(r.mu)],[tx('v.Bin'),fBu(r.Bin)],[tx('v.type'),tx('m.'+KEYS[r.k])]]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const B=fmt(r.B), d=fmt(r.d), BH=fmt(r.BH), BV=fmt(r.BV), c3=fmt(Math.cos(r.d*RAD),3), s3=fmt(Math.sin(r.d*RAD),3), D=fmt(Math.abs(r.D));
+  const ut='µT (microteslas: units of magnetic strength)';
+  out.push({compass:`A hiker's compass lines up with Earth's magnetic field. Here the field is ${B} ${ut}, tilted ${d}° below level.`,
+    dip:`In the lab, a dip needle (a magnet that can tilt up and down) settles ${d}° below level. Earth's field here is ${B} ${ut}.`,
+    fridge:`A fridge magnet sticks to a steel door. Around it, Earth's own field is ${B} ${ut}, tilted ${d}° below level.`,
+    levitate:`A small magnet floats above a very cold superconductor. Earth's field nearby is ${B} ${ut}, tilted ${d}° below level.`,
+    bar:`A bar magnet lies on the lab table with its N pole facing north. Earth's field here is ${B} ${ut}, tilted ${d}° below level.`,
+    hyst:`Transformer iron and magnet steel get magnetised over and over. Earth's field here is ${B} ${ut}, tilted ${d}° below level.`}[id]);
+  out.push(`Earth acts like a giant <b>bar magnet</b>. Its field points north but also tips into the ground; that tilt is the <b>dip</b>.`);
+  if(r.d<0.01) out.push(`A dip of 0° means the field lies flat (the magnetic equator): the flat part is all ${B} µT and the downward part is 0.`);
+  else if(r.d>89.99) out.push(`A dip of 90° means the field points straight down (a magnetic pole): the flat part is 0, so a compass cannot pick a direction.`);
+  else out.push(`Split it: flat part = ${B} × cos ${d}° (${c3}) ${eq(pr(B)*pr(c3),BH)} <b>${BH} µT</b>; downward part = ${B} × sin ${d}° (${s3}) ${eq(pr(B)*pr(s3),BV)} ${BV} µT. (cos, sin: calculator buttons for the flat and upright shares of a tilted arrow.)`);
+  if(id==='bar') out.push(r.BH<0.5?`With no flat part, nothing cancels the magnet's field: there is no real neutral point here.`:`${fmt(r.rn*100)} cm from its centre (gold ✕) the magnet's field equals Earth's ${BH} µT but points the other way, so they cancel: a <b>neutral point</b>, where a compass does not turn.`);
+  else if(id==='hyst') out.push(`Magnetise iron, then switch off: some magnetism stays. Hard steel keeps a lot (wide loop): good permanent magnets. Soft iron keeps little (thin loop) and wastes less heat: good transformers.`);
+  else { if(id==='compass') out.push(r.D===0?`Here the compass points exactly to true north (the North Pole on a map).`:`The compass points ${D}° ${r.D>0?'east':'west'} of true north (the map's North Pole): the magnetic poles are not at the map poles.`);
+    out.push([`A <b>superconductor</b> pushes the field out completely (0 µT inside), so a magnet above it floats on a cushion of field.`,
+      `This material (like water) pushes the field out a tiny bit, so it is weakly pushed away.`,
+      `This material (like aluminium) pulls the field in a tiny bit, so it is weakly pulled.`,
+      `<b>Iron</b>-like (ferromagnetic) material gathers field lines about 1,000 times more: ${fBu(r.Bin)} inside (mT, milliteslas: 1,000 µT each), so it is strongly pulled.`][r.k]); }
+  out.push(id==='bar'?`Try it: move the dip slider and watch the gold neutral points move as the blue flat part changes.`:id==='hyst'?`Try it: watch the gold dot go round the pink loop; compare its width with the thin blue loop.`:`Try it: move the dip slider and watch the blue flat arrow shrink and the orange downward arrow grow.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), o={B:fmt(r.B),d:fmt(r.d),BH:fmt(r.BH),BV:fmt(r.BV),chi:MATS[r.k],mu:sci(r.mu),Bin:fBu(r.Bin),D:fmt(Math.abs(r.D)),lat:fmt(r.lat)};
   o.H=fmt(r.H); o.M=sci(r.M); o.BH=fmt(r.BH); o.rn=fmt(r.rn*100); o.tq=sci(r.tq);
   const t5=tx('t5',o);

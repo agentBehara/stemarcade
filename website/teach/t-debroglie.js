@@ -29,6 +29,18 @@ calc(p){ const k=kindOf(p), m=MASS[k], v=Math.max(+p.v||1,1), mom=m*v, lam=H6/mo
   return {k,m,v,mom,lam,KJ,KeV:KJ/QE,ratio:lam/1e-10,wave:lam>1e-12&&lam<1e-8}; },
 vals(p,r,ex){ return [[tx('v.k'),tx('k.'+KEY[r.k])],[tx('v.m'),sci(r.m)+' kg'],[tx('v.v'),sci(r.v)+' m/s'],[tx('v.p'),sci(r.mom)+' kg·m/s'],[tx('v.lam'),fL(r.lam)],
   [tx('v.ke'),r.k==='🏏'?sci(r.KJ)+' J':sci(r.KeV)+' eV'],[tx('v.ratio'),sci(r.ratio)]]; },
+simple(p,r,ex){ const id=idOf(ex), k=r.k, out=[], ball=k==='🏏';
+  const name={'e⁻':'an electron (e⁻)','p⁺':'a proton (p⁺)','n⁰':'a neutron (n⁰)','🏏':'a cricket ball (160 g)'}[k], v=fmt(r.v);
+  const lam=fL(r.lam), nm=/nm/.test(lam), ez=s=>{ const m=/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/.exec(s); if(!m) return ''; const n=m[1].split('').map(ch=>SUPD[ch]!=null?SUPD[ch]:'').join(''); return ` (10⁻${m[1].replace('⁻','')} means: divide by 1 followed by ${n} zeros)`; };
+  out.push({micro:`A hospital electron microscope fires ${name}`,ball:`A bowler sends ${name}`,crystal:`In a lab, ${name} is fired at a crystal`,neutron:`A research reactor sends out ${name}`}[id]+` at ${v} m/s (metres every second).`);
+  out.push(`Every moving thing is also a tiny <b>wave</b>. Its wavelength (the gap between wave crests) = Planck's number ÷ (mass × speed). More mass or more speed means a <b>shorter</b> wave.`);
+  out.push(`Planck's number is tiny: 6.63 × 10⁻³⁴${ez('10⁻³⁴')}. So the wavelength is `+(ball?`6.63 × 10⁻³⁴ ÷ (0.16 × ${v}) ≈ `:'')+`<b>${lam}</b>`+(nm?` (nm: billionths of a metre)`:ez(lam)===ez('10⁻³⁴')?'':ez(lam))+`.`);
+  out.push(r.wave?`That is about ${sci(r.ratio)} times the size of an atom, like the gaps between atoms in a crystal. So these particles <b>spread out like waves</b> (diffraction)`+(id==='micro'?`, and short waves let the microscope see viruses.`:'.')
+    :ball||r.lam<1e-12?`That is far smaller than an atom, even than a nucleus. Nothing has gaps that small, so the wave can <b>never be noticed</b>: it acts like an ordinary ${ball?'ball':'particle'}.`
+    :`That is much longer than the gaps between atoms, so a crystal would not spread it into a pattern.`);
+  if(id==='neutron') out.push(`Reactors are run only by trained staff behind thick shielding.`);
+  out.push(`Try it: double the speed and watch the blue wavelength λ halve.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex);
   return [tx('t1',{k:tx('k.'+KEY[r.k]),m:sci(r.m),v:sci(r.v),p:sci(r.mom),L:fL(r.lam)}),
     tx(r.lam>=1e-12?'t2w':'t2s',{r:sci(r.ratio)}), tx('t3'), tx('t4.'+id,{L:fL(r.lam)})]; },

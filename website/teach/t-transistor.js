@@ -29,6 +29,22 @@ calc(p){ const Eg=clamp(+p.Eg||1.12,0.1,6), b=clamp(+p.beta||100,10,500), IB=cla
   return {Eg,b,IB,d,bIB,IC,sat,IE,VCE,lam:1240/Eg,ins:Eg>3,ratio:Math.exp(-(Eg-1.12)/(2*KT)),dIC:b*10/1000}; },
 vals(p,r,ex){ return [[tx('v.cls'),tx(r.ins?'v.ins':'v.semi')],[tx('v.lam'),fmt(r.lam)+' nm'],[tx('v.ratio'),sci(r.ratio)+' ×'],[tx('v.dop'),tx('d.'+r.d)],
   [tx('v.IC'),fmt(r.IC)+' mA'],[tx('v.IE'),fmt(r.IE)+' mA'],[tx('v.VCE'),fmt(r.VCE)+' V'],[tx('v.state'),tx(r.sat?'v.on':'v.act')]]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const Eg=fmt(r.Eg), lam=fmt(r.lam), b=fmt(r.b), IB=fmt(r.IB), bIB=fmt(r.bIB), IC=fmt(r.IC);
+  const uA=`${IB} µA (microamperes: millionths of an ampere)`;
+  out.push({chip:`A phone chip holds billions of tiny silicon transistors. One gets ${uA} at its control pin, the base.`,
+    solar:`A rooftop solar cell is silicon, like the transistor beside it, which gets ${uA} at its base (control pin).`,
+    amp:`A school amplifier feeds a microphone's tiny signal, ${uA}, to a transistor's base (control pin).`,
+    zener:`A charger keeps its output steady with a Zener diode and a transistor, which gets ${uA} at its base (control pin).`}[id]);
+  out.push(`To carry current, an electron must jump an energy <b>step</b>, the band gap: ${Eg} eV (electron-volts, tiny energy units). `
+    +(r.ins?`Over 3 eV is too big: an <b>insulator</b>.`:`That is small: a <b>semiconductor</b>.`)
+    +{i:'',n:' Phosphorus atoms (n-type) add free electrons.',p:' Boron atoms (p-type) add "holes" that act like + charges.'}[r.d]
+    +` Light can free them only at wavelengths below 1,240 ÷ ${Eg} ${eq(1240/r.Eg,lam)} ${lam} nm (nanometres: billionths of a metre).`);
+  out.push(`A <b>transistor</b> is a tap: a small base current controls a collector current ${b} times bigger: ${b} × ${IB} µA ${eq(r.b*r.IB/1000,bIB)} <b>${bIB} mA</b> (thousandths of an ampere).`);
+  out.push(r.sat?`But the 9 V supply and 1 kΩ load allow only ${fmt(SAT)} mA, so the transistor is a fully <b>ON switch</b>.`
+    :`That is under the ${fmt(SAT)} mA limit, so it <b>amplifies</b>: 10 µA more in gives ${fmt(r.dIC)} mA more out.`);
+  out.push(r.sat?`Try it: lower the base current until the label changes from "switch ON" to "amplifying".`:`Try it: raise the base current and watch I_C grow ${b} times as fast, until it hits ${fmt(SAT)} mA.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), o={Eg:fmt(r.Eg),cls:tx(r.ins?'v.ins':'v.semi'),lam:fmt(r.lam),IB:fmt(r.IB),b:fmt(r.b),IC:fmt(r.IC),IE:fmt(r.IE),bIB:fmt(r.bIB),sat:fmt(SAT),dIC:fmt(r.dIC)};
   return [tx('t1.'+r.d,o),tx(r.sat?'t2sat':'t2act',o),tx('t3.'+id),tx('t4.'+id,o)]; },
 draw(c,W,H,p,r,t,ex){

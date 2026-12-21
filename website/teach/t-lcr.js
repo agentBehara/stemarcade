@@ -56,6 +56,27 @@ vals(p,r,ex){
   if(r.m>0) return [[tx('v.Z'),fO(r.Z)],[tx('v.I'),fA(r.I)],[tx('v.ph'),fmt(r.ph,1)+'° · '+tx(r.ph>0.5?'c.lag':r.ph<-0.5?'c.lead':'c.step')],[tx('v.pf'),fmt(r.pf,2)],[tx('v.P'),fmt(r.P,r.P<1?4:2)+' W']];
   return [[tx('v.pf'),fmt(r.pf,2)],[tx('v.XL'),fO(r.XL)],[tx('v.XC'),fO(r.XC)],[tx('v.Z'),fO(r.Z)],[tx('v.I'),fA(r.I)],[tx('v.ph'),fmt(r.ph,1)+'° · '+tx(r.ph>0.5?'c.lag':r.ph<-0.5?'c.lead':'c.step')],
   [tx('v.f0'),fmt(r.f0)+' Hz'],[tx('v.Q'),fmt(r.Q,1)],[tx('v.P'),fmt(r.P,r.P<1?4:2)+' W']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const R=fmt(p.R), L=fmt(p.L,3), C=fmt(p.C,4), F=fmt(p.f), V=fmt(p.V,1), of=x=>x>=100?fmt(x):x>=0.01?fmt(x,2):fmt(+x.toPrecision(2),8), xl=of(r.XL), xc=of(r.XC), Z=of(r.Z), f0=fmt(r.f0);
+  const n=s=>pr(s), I=fA(r.I);
+  if(ex.osc){ out.push(`A coil (${L} mH, millihenries: how strongly it resists changes in current) and a capacitor (${C} µF, microfarads: how much charge it stores) are joined in a loop. The capacitor starts charged to ${V} V.`);
+    out.push(`The capacitor empties through the coil, then the coil's push refills it the <b>other way</b>, again and again, like a swing. Energy keeps swapping between the blue and orange bars; the green total stays ${fmt(r.U*1e6,2)} µJ (millionths of a joule).`);
+    out.push(`Swings per second = 5,033 ÷ √(${L} × ${C}) ≈ <b>${f0} Hz</b> (hertz: times per second). (√ is the calculator's square-root button.)`);
+    out.push(`Radio transmitters and metal detectors use such a loop, topping it up each swing because the resistance slowly drains it.`);
+    out.push(`Try it: make the capacitor 4 times bigger and watch the gold f₀ halve.`); return out; }
+  const what={radio:"A radio's tuning circuit",cooktop:"An induction cooktop's coil circuit",choke:"A tube light with its choke",detector:"A metal detector's coil circuit",heater:"A room heater element",regulator:"An old fan regulator's choke"}[id]||'A circuit';
+  out.push(`${what} runs on AC at ${F} Hz (the current swings back and forth ${p.f==1?'once':F+' times'} a second) and ${V} V (volts: the push). `
+    +['In a line: R = '+R+' Ω (ohms: slows the flow), a '+L+' mH coil and a '+C+' µF capacitor (mH, µF: their sizes).',`Here it acts as a pure resistor of ${R} Ω (ohms: slows the flow).`,`Here it acts as a pure coil of ${L} mH (millihenries).`,`Here it acts as a pure capacitor of ${C} µF (microfarads).`][r.m]);
+  out.push(`On AC, a <b>coil</b> blocks fast swings and a <b>capacitor</b> blocks slow ones.`);
+  if(r.m===0){ out.push(`Coil blocks 6.28 × ${F} × ${L} ÷ 1,000 ≈ ${xl} Ω; capacitor 1,000,000 ÷ (6.28 × ${F} × ${C}) ≈ ${xc} Ω. They partly cancel: total = √(${R}² + (${xl} − ${xc})²) ≈ <b>${Z} Ω</b> (√: square-root button).`);
+    out.push(`Current = ${V} ÷ ${Z} ≈ <b>${I}</b> (${/mA/.test(I)?'mA: thousandths of an ampere':/µA/.test(I)?'µA: millionths of an ampere':'A, amperes: the flow'}). `+(Math.abs(r.ph)<0.5?`Coil and capacitor cancel: this is <b>resonance</b>, the biggest current.`:`The biggest current comes at <b>resonance</b>, ${f0} Hz, where they cancel fully.`)); }
+  else if(r.m===1) out.push(`A resistor blocks the same at every frequency. Current = ${V} ÷ ${R} ≈ <b>${I}</b> (A, amperes: the flow), in step with the push, and all ${fmt(r.P,r.P<1?4:2)} W turns to <b>heat</b>.`);
+  else if(r.m===2) out.push(`Coil: 6.28 × ${F} × ${L} ÷ 1,000 ≈ ${xl} Ω, so current = ${V} ÷ ${xl} ≈ <b>${I}</b>. The coil stores energy and gives it back each swing: almost <b>no power is used</b>.`);
+  else out.push(`Capacitor: 1,000,000 ÷ (6.28 × ${F} × ${C}) ≈ ${xc} Ω, so current = ${V} ÷ ${xc} ≈ <b>${I}</b>. It fills and empties each swing: almost <b>no power is used</b>.`);
+  if(r.I>1000) out.push(`${I} would melt wires or blow fuses first: just a what-if.`);
+  if(p.V>50) out.push(`Above 50 V AC can kill: only a licensed electrician opens mains circuits.`);
+  out.push(r.m===0?`Try it: slide the frequency to ${f0} Hz and watch the gold current peak on the curve.`:`Try it: raise the frequency and watch the gold current ${r.m===1?'stay the same':r.m===2?'fall':'rise'}.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), t5=tx('t5',{tan:Math.abs(r.ph)>=89.9?'∞':fmt(Math.tan(r.ph*Math.PI/180),2),ph:fmt(r.ph,1)}), t6=tx('t6',{pf:fmt(r.pf,2),P:fmt(r.P,r.P<1?4:2)});
   if(ex&&ex.osc) return [tx('t1o',{f0:fmt(r.f0),T:fmt(r.T*1000,3)}),tx('t2o',{U:fmt(r.U*1e6,2),Im:fA(r.Im)}),tx('t3o'),tx('t4.tank')];
   if(r.m>0) return [tx(['','tR','tL','tC'][r.m],{XL:fmt(r.XL,2),XC:fmt(r.XC,2),I:fA(r.I),P:fmt(r.P,r.P<1?4:2),f:fmt(p.f)}),t6,t5,tx('t4.'+id,{f0:fmt(r.f0),Q:fmt(r.Q,1),XL:fmt(r.XL),I:fA(r.I),pf:fmt(r.pf,2)})];

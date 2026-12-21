@@ -47,6 +47,23 @@ calc(p){ const m=modeOf(p), G=Math.max(+p.G||1,1), Ig=Math.max(+p.Ig||0.01,0.01)
 vals(p,r,ex){ const tq=ex&&ex.tq?[[tx('v.tau'),fmt(r.tau*1e6,3)+' × 10⁻⁶ N·m']]:[]; return tq.concat(r.m==='A'
   ?[[tx('v.S'),r.ok?fR(r.S):tx('v.none')],[tx('v.RA'),fR(r.Rm)],[tx('v.Ig'),fI(r.Ig)],[tx('v.Is'),fI(r.Is)],[tx('v.rangeA'),fmt(r.X)+' A']]
   :[[tx('v.R'),r.ok?fR(r.R):tx('v.none')],[tx('v.RV'),fR(r.Rm)],[tx('v.Ig'),fI(r.Ig)],[tx('v.Vg'),sig(r.Vg)+' V'],[tx('v.rangeV'),fmt(r.X)+' V']]); },
+simple(p,r,ex){ const id=idOf(ex), A=r.m==='A', out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', on=s=>{ const [a,b]=s.split(' '); return pr(a)*({'Ω':1,'kΩ':1e3,'MΩ':1e6}[b]||1); }, eqR=(x,s)=>Math.abs(x-on(s))<=1e-9*Math.max(1,x)?'=':'≈';
+  const G=fmt(r.G), Ig=fI(r.Ig), IgA=sig(r.Ig), X=fmt(r.X)+(A?' A':' V');
+  const who={lab:'A school lab meter',multi:'An analog multimeter',dash:"A car's dashboard meter",convert:'A spare meter',coil:'A meter'}[id];
+  out.push(`${who} has a <b>galvanometer</b>: a needle on a tiny coil of ${G} Ω (ohms: how much it slows the flow). The needle reaches the end of its scale with only ${Ig}`+(/mA|µA/.test(Ig)?` (${/mA/.test(Ig)?'mA: thousandths':'µA: millionths'} of an ampere)`:'')+`. We want it to read up to ${X}${A?' (amperes: current)':' (volts: push)'}.`);
+  if(A){ out.push(`To measure a big current, let most of it go <b>around</b> the coil through a side path, the <b>shunt</b>, like a wide road beside a narrow lane.`);
+    if(!r.ok) out.push(`${X} is not more than the coil's own ${Ig}, so no shunt is needed: the meter can read it alone.`);
+    else { const Is=r.Is>=1?fmt(+r.Is.toPrecision(4),3):sig(r.Is); out.push(`The shunt must carry ${fmt(r.X)} − ${IgA} ${eq(r.X-pr(IgA),Is)} ${Is} A. Shunt = ${IgA} × ${G} ÷ ${Is} ${eqR(pr(IgA)*r.G/pr(Is),fR(r.S))} <b>${fR(r.S)}</b>, a tiny resistance.`);
+      if(!ex.tq) out.push(`Only ${sig(100*r.frac)}% of the current passes the coil. The whole ammeter is just ${fR(r.Rm)}, so it hardly disturbs the circuit: connect it <b>in line</b> (series).`); } }
+  else { out.push(`To measure a big push, add a big resistor <b>in line</b> with the coil, so only a tiny current flows.`);
+    if(!r.ok) out.push(`The coil alone already reads up to ${IgA} × ${G} ${eq(pr(IgA)*r.G,sig(r.Vg))} ${sig(r.Vg)} V, which covers ${X}: no extra resistor is needed.`);
+    else { out.push(`Alone, the coil reads only ${IgA} × ${G} ${eq(pr(IgA)*r.G,sig(r.Vg))} ${sig(r.Vg)} V. Extra resistor = ${fmt(r.X)} ÷ ${IgA} − ${G} ${eqR(r.X/pr(IgA)-r.G,fR(r.R))} <b>${fR(r.R)}</b>`+(/kΩ|MΩ/.test(fR(r.R))?` (${/MΩ/.test(fR(r.R))?'MΩ: million':'kΩ: thousand'} ohms)`:'')+`.`);
+      out.push(`The whole voltmeter is ${fR(r.Rm)}, so connected <b>across</b> a part (parallel) it takes almost no current.`); } }
+  if(ex.tq) out.push(`Inside, a magnet twists the coil: twist = turns × current × area (m²) × field (teslas) = 100 × ${IgA} × 0.0002 × 0.2 ${eq(pr(IgA)*4e-3*1e6,fmt(r.tau*1e6,3))} ${fmt(r.tau*1e6,3)} millionths of a N·m. A spring balances it, so the needle angle shows the current.`);
+  if(r.X>50&&!A) out.push(`Above 50 V electricity can kill: high-voltage work is only for a licensed electrician.`);
+  else if(A&&r.X>=30) out.push(`Currents this big heat wires fast: only a trained electrician or mechanic wires such meters.`);
+  out.push(A?`Try it: raise the range and watch the orange shunt value get even smaller.`:`Try it: raise the range and watch the orange resistor value grow.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), o={G:fmt(r.G),Ig:fI(r.Ig),X:fmt(r.X),S:fR(r.S),R:fR(r.R),Rm:fR(r.Rm),Is:fI(r.Is||0),Vg:sig(r.Vg||0),pc:sig(100*r.frac)};
   const t1=r.m==='A'?(r.ok?tx('t1a',o):tx('t1an',o)):(r.ok?tx('t1v',o):tx('t1vn',o));
   return [t1,tx(r.m==='A'?'t2a':'t2v',o),tx('t3.'+id),tx('t4.'+id,o),tx('t5',{tau:fmt(r.tau*1e6,3),Ig:fI(r.Ig)})]; },

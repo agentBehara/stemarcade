@@ -30,6 +30,22 @@ calc(p){ const P=PARTS[partOf(p)], v=Math.max(+p.v||0.01,0.01)*1e6, B=Math.max(+
   const r=P.m*v/(q*B), T=2*Math.PI*P.m/(q*B), f=1/T, KE=0.5*P.m*v*v, F=q*v*B;
   return {m:P.m,q:P.q,sgn:Math.sign(P.q),r,T,f,KE,eV:KE/E,F,r2:2*r}; },
 vals(p,r,ex){ return [[tx('v.r'),fL(r.r)],[tx('v.f'),sci(r.f)+' Hz'],[tx('v.T'),sci(r.T)+' s'],[tx('v.KE'),sci(r.eV)+' eV'],[tx('v.F'),sci(r.F)+' N'],[tx('v.dir'),tx(r.sgn>0?'v.cw':'v.acw')]]; },
+simple(p,r,ex){ const id=idOf(ex), pt=partOf(p), out=[], pr=x=>+String(x).replace(/,/g,'');
+  const big=x=>{ const g=+x.toPrecision(3); return g>=1e9?fmt(g/1e9)+' billion':g>=1e6?fmt(g/1e6)+' million':fmt(g); };
+  const name={'e⁻':'an electron (e⁻)','p⁺':'a proton (p⁺)','α²⁺':'an alpha particle (α²⁺, a helium nucleus)','¹²C⁺':'a carbon-12 ion (¹²C⁺)'}[pt];
+  const k=PARTS[pt].m*1e9/Math.abs(PARTS[pt].q), ks=fmt(+k.toPrecision(3),k<0.01?5:undefined), v=fmt(p.v), B=fmt(p.B), rm=r.r;
+  out.push({accel:`In a research cyclotron, ${name} moves`,aurora:`High above the poles, ${name} from the Sun moves`,spectro:`In a mass spectrometer, ${name} moves`,crt:`In an old TV tube, ${name} moves`}[id]
+    +` at ${v} million m/s through a magnetic field of ${fBm(p.B)}`+{T:' (T, teslas: units of magnetic strength).',mT:' (mT, milliteslas: thousandths of a tesla, the unit of magnetic strength).','µT':' (µT, microteslas: millionths of a tesla, the unit of magnetic strength).'}[fBm(p.B).split(' ')[1]]);
+  out.push(`A magnetic field pushes a moving charge <b>sideways</b>, at right angles to its path, so it keeps turning in a <b>circle</b> (${r.sgn>0?'clockwise for a + charge':'anticlockwise for a − charge'} here).`);
+  out.push(`For ${pt}, radius = ${ks} × speed ÷ field in mT = ${ks} × ${v} ÷ ${B} ≈ ${fmt(+rm.toPrecision(3),9)} m`+(fL(rm)===fmt(rm)+' m'?'':` = <b>${fL(rm)}</b>`)+`. A stronger field makes a smaller circle.`);
+  out.push(`It goes round about <b>${big(r.f)} times a second</b>, whatever its speed: a faster particle takes a bigger circle in the same time.`);
+  out.push({accel:`Each lap, a voltage gap gives it a push; it now carries ${big(r.eV)} eV (electron-volts: tiny energy units). Accelerators make radiation: only trained staff run them.`,
+    aurora:`Such spirals guide the Sun's particles to the poles, where they make the air glow.`,
+    spectro:`A heavier ¹³C⁺ ion at the same speed curves with ${fL(r.r*13/12)}, so the two land in different places: that shows what a sample is made of.`,
+    crt:`Coils bend the beam like this to sweep the bright spot across the screen.`}[id]);
+  if(rm>1000&&id!=='aurora') out.push(`A circle ${fL(rm)} wide would not fit in any lab: just a what-if.`);
+  out.push(`Try it: double the speed and watch the orange radius r double while the gold frequency stays put.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), o={pt:partOf(p),v:fmt(p.v),B:fBm(p.B),r:fL(r.r),r2:fL(r.r2),f:sci(r.f),KE:sci(r.eV),r13:fL(r.r*13/12)};
   return [tx('t1',o),tx('t2',o),tx('t3.'+id),tx('t4.'+id,o)]; },
 draw(c,W,H,p,r,t,ex){

@@ -42,6 +42,27 @@ calc(p){ const R1=Math.max(p.R1,1e-3), R2=Math.max(p.R2,1e-3), R3=Math.max(p.R3,
   return {V,I1,I2,I3,P3:I3*I3*R3,VB,VD,Vbd,Ig,Xb,Is,IP:E1/(R1+R2),IR:E1/(R3+R4),bal:Math.abs(R4-Xb)<=Xb*0.002}; },
 vals(p,r,ex){ if(isBridge(ex)) return [[tx('v.Vbd'),fVv(r.Vbd)],[tx('v.Ig'),fA(r.Ig)],[tx('v.Xb'),fmt(r.Xb,2)+' Ω'],[tx('v.bal'),tx(r.bal?'c.yes':'c.no')],[tx('v.Is'),fA(r.Is)]];
   return [[tx('v.I1'),fA(r.I1)],[tx('v.I2'),fA(r.I2)+(r.I2<0?' · '+tx('c.chg'):'')],[tx('v.I3'),fA(r.I3)],[tx('v.V'),fVv(r.V)],[tx('v.P3'),fmt(r.P3,2)+' W']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], eq=(x,v)=>Math.abs(x-parseFloat(String(v).replace(/,/g,'')))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', m=s=>String(s).replace(/-/g,'−'), f3=x=>m(fmt(x,3)), f2=x=>fmt(x,2);
+  if(isBridge(ex)){ const E=fmt(p.E1,1), P=f2(p.R1), Q=f2(p.R2), R=f2(p.R3), X=f2(p.R4);
+    out.push(id==='strain'?`A strain gauge (its resistance grows as its beam stretches) is arm X = ${X} Ω of a bridge with P = ${P}, Q = ${Q}, R = ${R} Ω (ohms: how much each slows the flow) on a ${E} V supply (volts: the push).`
+      :`A lab bridge: P = ${P}, Q = ${Q}, R = ${R} Ω and unknown X = ${X} Ω (ohms: how much each slows the flow) on a ${E} V cell (volts: the push), with a current meter G across the middle.`);
+    out.push(`<b>Kirchhoff's rules</b>: current into a joint = current out; round a loop, push gained = push used. A bridge has two paths side by side; G joins their middles, B and D.`);
+    if(p.E1===0) out.push(`With a 0 V supply nothing flows at all. The balance rule below does not depend on the supply voltage.`);
+    else out.push(`B sits at ${E} × ${Q} ÷ (${P} + ${Q}) ${eq(p.E1*p.R2/(p.R1+p.R2),fVv(r.VB))} ${fVv(r.VB)}; D sits at ${E} × ${X} ÷ (${R} + ${X}) ${eq(p.E1*p.R4/(p.R3+p.R4),fVv(r.VD))} ${fVv(r.VD)}. Difference: <b>${m(fVv(r.Vbd))}</b>, so G reads ${m(fA(r.Ig))}`+(/m|µ/.test(fVv(r.Vbd)+fA(r.Ig))?' (m = thousandths, µ = millionths).':'.'));
+    out.push(r.bal?`The bridge is <b>balanced</b>: P ÷ Q = R ÷ X, so B and D match and no current flows through G.`:`Not balanced. Balance needs X = R × Q ÷ P = ${R} × ${Q} ÷ ${P} ${Math.abs(p.R3*p.R2/p.R1-+f2(r.Xb).replace(/,/g,''))<1e-9?'=':'≈'} <b>${f2(r.Xb)} Ω</b>; then G would read 0.`
+      +(id==='strain'?` Tiny stretches give this small output, which is amplified.`:''));
+    out.push(`Try it: slide X until G reads zero and "balanced" appears.`);
+    return out; }
+  const E1=fmt(p.E1,1), E2=fmt(p.E2,1), R1=f2(p.R1), R2=f2(p.R2), R3=f2(p.R3), V=f3(r.V);
+  out.push(id==='car'?`A car's alternator (${E1} V, through ${R1} Ω of wiring) and its battery (${E2} V, ${R2} Ω inside) both feed the headlamps (${R3} Ω). V: volts, the push; Ω: ohms, how much it slows the flow.`
+    :`A torch has a new cell (${E1} V, ${R1} Ω inside) and an old cell (${E2} V, ${R2} Ω inside) side by side, lighting a ${R3} Ω bulb. V: volts, the push; Ω: ohms, how much it slows the flow.`);
+  out.push(`<b>Kirchhoff's rules</b>: at a joint, current in = current out (like water where pipes split); round a loop, push gained = push used.`);
+  if(p.E1===0&&p.E2===0){ out.push(`Both pushes are 0, so no current flows anywhere.`); }
+  else { out.push(`Solving both rules gives ${V} V across the ${id==='car'?'lamps':'bulb'}. Then: ${id==='car'?'lamps':'bulb'} ${V} ÷ ${R3} ≈ <b>${f3(r.I3)} A</b> (amperes: the flow); source 1 (${E1} − ${V}) ÷ ${R1} ≈ ${f3(r.I1)} A; source 2 (${E2} − ${V}) ÷ ${R2} ≈ ${f3(r.I2)} A.`);
+    out.push(`Junction check: ${f3(r.I1)} + (${f3(r.I2)}) ≈ ${f3(r.I3)} A. `+(r.I2<-1e-6?(id==='car'?`The minus sign means current flows <b>into</b> the battery: it is being <b>charged</b>.`:`The minus sign means current flows <b>into</b> the old cell, wasting energy: replace both cells together.`):r.I1<-1e-6?`Here source 1 is the one being pushed backwards (charged).`:`Both sources help feed the load.`)); }
+  if(id==='car') out.push(`A car battery can push hundreds of amperes: never touch both terminals with a metal tool.`);
+  out.push(r.I2<0?`Try it: raise E₂ and watch I₂ turn from pink (being charged) to blue.`:`Try it: lower E₂ and watch I₂ turn pink and negative.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex);
   if(isBridge(ex)) return [tx('t1b',{Ig:fA(r.Ig),V:fVv(r.Vbd)}), tx('t2b',{pq:fmt(p.R1/p.R2,3),rx:fmt(p.R3/p.R4,3),X:fmt(r.Xb,2)}), tx('t3b'), tx('t4.'+id,{V:fVv(r.Vbd),X:fmt(r.Xb,2)})];
   return [tx('t1',{I1:fmt(r.I1,3),I2:fmt(r.I2,3),I3:fmt(r.I3,3)}), tx('t2',{E1:fmt(p.E1,2),a:fmt(r.I1*p.R1,3),b:fmt(r.I3*p.R3,3)}), tx('t3'), tx('t4.'+id,{I2:fA(Math.abs(r.I2)),I3:fA(r.I3)})]; },

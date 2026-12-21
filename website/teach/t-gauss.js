@@ -30,6 +30,23 @@ calc(p){ const Q=(+p.q||0)*1e-6, r=Math.max(+p.r||0.01,0.01), o={Q,r};
 vals(p,r,ex){ const id=idOf(ex), E=r['E_'+id], u=id==='wire'?' µC/m':id==='sheet'?' µC/m²':' µC';
   return [[tx('v.q.'+id),fmt(p.q)+u],[tx('v.enc'),sci(encl(id,r.Q,r.r)*1e6)+(id==='wire'?' µC (1 m)':id==='sheet'?' µC (1 m²)':' µC')],[tx('v.flux'),sci(r['F_'+id])+' N·m²/C'],
     [tx('v.E'),sci(Math.abs(E))+' V/m'],[tx('v.dir'),tx(E>0?'c.out':E<0?'c.in':'c.none')],[tx('v.F'),sci(Math.abs(E)*1e-9)+' N']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', E=r['E_'+id], aE=Math.abs(E), q=fmt(Math.abs(p.q)), R=fmt(p.r), sg=p.q<0?'negative':'positive';
+  const pl=x=>fmt(x>=1e5?+x.toPrecision(3):x), Es=pl(aE), vm='V/m (volts per metre: how hard the electric push is at that spot)';
+  out.push({sphere:`A metal ball 0.1 m in radius holds ${q} µC (microcoulombs: millionths of a coulomb, the unit of charge) of ${sg} charge. We check the field ${R} m from its centre.`,
+    wire:`A long wire holds ${q} µC (microcoulombs: millionths of a coulomb, the unit of charge) of ${sg} charge on every metre. We check the field ${R} m from it.`,
+    sheet:`A big flat sheet holds ${q} µC (microcoulombs: millionths of a coulomb, the unit of charge) of ${sg} charge on every square metre. We check ${R} m away.`,
+    cage:`Lightning dumps ${q} µC (microcoulombs: millionths of a coulomb, the unit of charge) on a car's metal shell (about 1.5 m from the car's centre). We check ${R} m from the centre.`}[id]);
+  out.push(`Imagine a closed <b>bubble</b> (the gold Gaussian surface) around the spot. <b>Gauss's law</b>: the field lines poking out of it depend only on the charge <b>inside</b> the bubble.`);
+  if(p.q===0) out.push(`With no charge there are no field lines: the field is 0.`);
+  else if((id==='sphere'&&r.r<RS)||(id==='cage'&&r.r<RC)) out.push(`${R} m is <b>inside</b> the metal ${id==='cage'?'shell':'ball'}. The charge all sits on the outer skin, so a bubble here holds none: the field inside is <b>0</b>.`+(id==='cage'?` That is why people inside the car are safe.`:''));
+  else if(id==='wire') out.push(`Field = 17,980 × charge per metre ÷ distance = 17,980 × ${q} ÷ ${R} ${eq(17980*pr(q)/pr(R),Es)} <b>${Es} ${vm}</b>. Twice as far away gives half.`);
+  else if(id==='sheet') out.push(`Field = 56,497 × charge per square metre = 56,497 × ${q} ${eq(56497*pr(q),Es)} <b>${Es} ${vm}</b>. It is the <b>same at any distance</b>, because the lines run straight and never spread.`);
+  else out.push(`Outside, it acts as if all the charge sat at the centre. Field = 8,990 × charge ÷ (distance × distance) = 8,990 × ${q} ÷ (${R} × ${R}) ${eq(8990*pr(q)/pr(R)/pr(R),Es)} <b>${Es} ${vm}</b>.`);
+  if(aE>3e6) out.push(`Air sparks above about 3,000,000 V/m, so this much charge would leak away as sparks: just a what-if.`);
+  else if(aE>0) out.push(`The field points <b>${E>0?'outward':'inward'}</b>, because the charge is ${sg}.`);
+  if(id==='cage') out.push(`In a thunderstorm, shelter in a car or a building, never under a tree, and don't touch metal parts.`);
+  out.push(id==='sheet'?`Try it: move the distance slider and see that the gold V/m value on the graph stays the same.`:`Try it: move the distance slider and watch the gold V/m value on the graph change.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), E=r['E_'+id], a={q:fmt(p.q),r:fmt(p.r),E:sci(Math.abs(E)),F:sci(r['F_'+id])};
   const k=(id==='sphere'||id==='cage')?(E===0?'t1.in':'t1.pt'):'t1.'+id;
   return [tx(k,a),tx('t2',a),tx('t3'),tx('t4.'+id,a)]; },

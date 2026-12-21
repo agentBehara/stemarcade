@@ -106,6 +106,36 @@ vals(p,r,ex){
   const pl=!!(ex&&ex.plates), V=pl?r.pV:r.sV, E=pl?r.pE:r.sE;
   return [[tx('v.Q'),sci(r.Q)+' C'],[tx(pl?'v.Vp':'v.V'),fV(V)],[tx('v.E'),sci(Math.abs(E))+' V/m'],[tx('v.dir'),tx(E>0?(pl?'c.right':'c.out'):E<0?(pl?'c.left':'c.in'):'c.none')],
     [tx('v.F'),sci(1e-9*Math.abs(E))+' N'],[tx(pl?'v.Up':'v.U'),sci(pl?0.5*Math.abs(r.Q*V):1e-9*V)+' J']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], u=un(p.unit), q=fmt(Math.abs(p.q)), R=fmt(p.r,3), neg=p.q<0, pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const pn=x=>{ const a=Math.abs(x), s=x<0?'−':''; if(a===0) return '0'; if(a<0.001) return 'less than 0.001'; if(a<1e5) return s+fmt(a); const g=+a.toPrecision(3); return s+(g<1e6?fmt(g):g<1e9?fmt(g/1e6)+' million':g<1e12?fmt(g/1e9)+' billion':fmt(g/1e12)+' trillion'); };
+  const kU={nC:'8.99','µC':'8,990',C:'8,990,000,000'}[u], uw={nC:'nC (nanocoulombs: billionths of a coulomb, the unit of charge)','µC':'µC (microcoulombs: millionths of a coulomb, the unit of charge)',C:'C (coulombs: the unit of charge)'}[u];
+  out.push({dome:`A school dome generator holds ${q} ${uw}${neg?' of negative charge':''}. Point P is ${R} m from its centre.`,
+    lightning:`A thundercloud holds ${q} ${uw}${neg?' of negative charge':''}. The ground point P is ${R} m away.`,
+    plates:`Two metal plates ${R} m apart hold +${q} and −${q} ${uw}.`,
+    comb:`A comb run through dry hair picks up ${q} ${uw}${neg?' of negative charge':''}. A bit of paper is ${R} m away.`,
+    dipole:`A <b>dipole</b> is a + and − pair: ±${q} ${uw}, 2 cm apart. Point P is ${fmt(r.rd,3)} m from the middle.`,
+    torque:`In a microwave oven, plates holding ±${q} ${uw} make a field. A water molecule (a tiny + and − pair) sits at 60° to it.`,
+    system:`Three charges, +q, +q and −q, with q = ${q} ${uw}, sit at the corners of a triangle with sides ${R} m.`}[id]);
+  out.push(`<b>Potential</b> (volts) is like height on a hill: the energy each bit of charge has at a spot. The <b>field</b> (volts per metre) is how steep the hill is: how hard a charge is pushed.`);
+  let Eh;
+  if(ex.dip){ Eh=Math.abs(r.dE); out.push(`At P: potential ≈ ${pn(r.dV)} V, field ≈ ${pn(Eh)} V/m. On the middle line between the charges the + and − cancel exactly: potential <b>0</b>.`);
+    out.push(`Far away the + and − almost cancel, so the field fades much faster than for one charge: twice as far gives about <b>8 times</b> weaker.`); }
+  else if(ex.tq){ Eh=Math.abs(r.pE); out.push(`The field between the plates is ${pn(Eh)} V/m. It pulls the + and − ends opposite ways, so the molecule <b>twists</b> to line up.`);
+    out.push(`The twist is tiny: ${sci(r.tau)} N·m`+(r.tau>0&&r.tau<0.01?` (10${String(Math.floor(Math.log10(r.tau))).split('').map(ch=>SUP[ch]||ch).join('')} means: divide by 1 followed by ${-Math.floor(Math.log10(r.tau))} zeros)`:'')+`. The field flips billions of times a second; the twisting <b>heats the food</b>.`); }
+  else if(ex.sys){ Eh=r.yE; out.push(`Potentials add as plain numbers: +q + q − q leaves one q. Each corner is ${pn(r.yd)} m from the centre, so V = ${kU} × ${q} ÷ ${pn(r.yd)} ${eq(pr(kU)*p.q/pr(pn(r.yd)),pn(r.yV))} <b>${pn(r.yV)} V</b>.`);
+    out.push(`The group's energy is ${pn(r.yU)} J (joules): <b>negative</b>, so you must do work to pull the charges apart.`); }
+  else if(ex.plates){ Eh=Math.abs(r.pE); out.push(`Between plates the field is the <b>same everywhere</b>: ${pn(Eh)} V/m. Potential difference = field × gap = ${pn(Eh)} × ${R} ${eq(pr(pn(Eh))*p.r,pn(r.pV))} <b>${pn(r.pV)} V</b>.`);
+    out.push(`With the same charge, a wider gap gives a bigger voltage but the same field.`); }
+  else { Eh=Math.abs(r.sE); if(p.q===0) out.push(`With no charge there is no hill: potential and field are 0.`);
+    else { out.push(`Potential = ${kU} × charge ÷ distance = ${kU} × ${neg?'(−'+q+')':q} ÷ ${R} ${eq(pr(kU)*p.q/p.r,pn(r.sV))} <b>${pn(r.sV)} V</b>`+(Math.abs(r.sV)>=1e3&&Math.abs(r.sV)<1e9?` (${fV(r.sV).replace('-','−')}).`:'.'));
+      out.push(`Field = potential ÷ distance ≈ <b>${pn(Eh)} V/m</b>, pointing ${neg?'in towards':'out from'} the charge. Twice as far: potential halves, field drops to a quarter.`); } }
+  if(Eh>3e6) out.push(`Air sparks above about 3,000,000 V/m, so the charge would leak away as sparks: just a what-if.`);
+  if(id==='dome') out.push(`Sparks can jump from the dome: only the teacher runs this machine.`);
+  else if(id==='lightning') out.push(`In a storm, go indoors or into a car; never shelter under a tree.`);
+  else if(id==='torque') out.push(`Never run a microwave empty or with metal inside.`);
+  else if(ex.plates&&Math.abs(r.pV)>50) out.push(`Above 50 V a charged capacitor can give a dangerous shock: only a licensed electrician handles it.`);
+  out.push(ex.dip?`Try it: move the distance slider and watch the pink field value at P fall fast.`:ex.tq?`Try it: raise the charge and watch the pink twist value grow.`:ex.sys?`Try it: double the side length and watch the energy value halve.`:ex.plates?`Try it: widen the gap and watch the potential difference grow while the pink field stays the same.`:`Try it: double the distance and watch the blue V value halve.`);
+  return out.map(x=>x.replace(/[≈=] less than/g,'is less than')); },
 talk(p,r,ex){ const id=idOf(ex), pl=!!(ex&&ex.plates), qs=fmt(p.q)+' '+un(p.unit);
   const t1=pl?tx('t1p',{E:sci(Math.abs(r.pE)),d:fmt(p.r,3),V:fV(r.pV)}):tx('t1',{r:fmt(p.r,3),q:qs,V:fV(r.sV),E:sci(Math.abs(r.sE)),dir:tx(r.sE>0?'c.out':r.sE<0?'c.in':'c.none')});
   const t2=pl?tx('t2p',{V2:fV(2*r.pV),E:sci(Math.abs(r.pE))}):tx('t2',{V2:fV(r.sV/2),E4:sci(Math.abs(r.sE)/4)});

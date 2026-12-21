@@ -27,6 +27,22 @@ calc(p){ const key=nucOf(p), d=NUC[key], N=d.A-d.Z, m=clamp(+p.m||1,0.01,1000);
   const dm=d.Z*MH+N*MN-d.M, BE=dm*UC, per=BE/d.A, n=m/d.A*NA, E=n*BE*MEVJ;
   return {key,Z:d.Z,A:d.A,N,M:d.M,dm,BE,per,n,E,coal:E/COAL/1000,gap:8.79-per}; },
 vals(p,r,ex){ const u=tx('c.mev'); return [[tx('v.ZN'),r.Z+' + '+r.N],[tx('v.dm'),fmt(r.dm,5)+' u'],[tx('v.BE'),fmt(r.BE)+' '+u],[tx('v.per'),fmt(r.per,2)+' '+u],[tx('v.E'),sci(r.E)+' J'],[tx('v.coal'),sci(r.coal)+' t'],[tx('v.R'),fmt(1.2*Math.cbrt(r.A),2)+' fm']]; },
+simple(p,r,ex){ const id=idOf(ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const big=x=>{ const g=+x.toPrecision(3); return g>=1e12?fmt(g/1e12)+' trillion':g>=1e9?fmt(g/1e9)+' billion':g>=1e6?fmt(g/1e6)+' million':fmt(g); };
+  const name={'²H':'deuterium (heavy hydrogen)','⁴He':'helium-4','¹²C':'carbon-12','¹⁶O':'oxygen-16','⁵⁶Fe':'iron-56','²³⁵U':'uranium-235'}[r.key], mg=fmt(clamp(+p.m||1,0.01,1000));
+  const dm=fmt(r.dm,5), BE=fmt(r.BE), per=fmt(r.per,2);
+  out.push({sun:`In the Sun, light nuclei fuse (join).`,reactor:`In a power-station reactor, heavy nuclei split.`,iron:`Iron is the most tightly held-together nucleus.`,helium:`Radioactive rocks shoot out helium nuclei (alpha particles).`}[id]
+    +` Here: ${r.key}, ${name}: ${r.Z} proton${r.Z>1?'s':''} + ${r.N} neutron${r.N>1?'s':''}; sample ${mg} g.`);
+  out.push(`Surprise: the parts weigh <b>more</b> apart than joined. The missing mass became the energy gluing them: the <b>binding energy</b>.`);
+  out.push(`Parts: ${r.Z} × 1.007825 + ${r.N} × 1.008665 − ${fmt(r.M,6)} ${eq(r.Z*MH+r.N*MN-r.M,dm)} ${dm} u missing (u: atomic mass unit). Energy = ${dm} × 931.5 ${eq(pr(dm)*931.5,BE)} <b>${BE} MeV</b> (million electron-volts), or ${BE} ÷ ${r.A} ${eq(pr(BE)/r.A,per)} ${per} MeV per particle.`);
+  out.push(r.key==='⁵⁶Fe'?`Iron sits at the <b>top</b> of the curve (8.79): joining or splitting it gives no energy.`
+    :r.A<56?`That is below iron's 8.79, so <b>fusing</b> light nuclei into bigger ones releases energy, as in the Sun.`
+    :`That is below iron's 8.79, so <b>splitting</b> this heavy nucleus into middle-sized ones releases energy, as in a reactor.`);
+  out.push(`Pulling apart every nucleus in ${mg} g would take about ${big(r.E)} J (joules), like burning ${big(r.coal)} tonnes of coal.`);
+  if(id==='sun') out.push(`Never look straight at the Sun: it damages eyes.`);
+  else if(id==='reactor'||id==='helium') out.push(`Radioactive materials are handled only by trained staff.`);
+  out.push(`Try it: switch nucleus and watch the pink dot move along the curve; iron-56 sits at the peak.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), u=tx('c.mev'), o={nuc:r.key,Z:r.Z,N:r.N,dm:fmt(r.dm,5),BE:fmt(r.BE),per:fmt(r.per,2),m:fmt(clamp(+p.m||1,0.01,1000)),E:sci(r.E),coal:sci(r.coal),u};
   return [tx('t1',o),tx(r.key==='⁵⁶Fe'?'t2fe':r.A<56?'t2lo':'t2hi',o),tx('t3.'+id),tx('t4.'+id,o),tx('t5',{nuc:r.key,A:r.A,R:fmt(1.2*Math.cbrt(r.A),2)}),tx('t6',{Z:r.Z,N:r.N,A:r.A,u})]; },
 draw(c,W,H,p,r,t,ex){
