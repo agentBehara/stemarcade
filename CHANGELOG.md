@@ -35,3 +35,9 @@ First complete release of STEM Arcade (Physics room).
 ## v1.99.4 — In simple words: 272 topics
 - "In simple words" now on 272 topics (English): all of chemistry and biology batches 1–3, physics batches 1–3, plus Vectors.
 - Fixes: Molecular Orbital Theory showed the wrong ion charge (O₂⁺ instead of O₂⁻) and bond length; the chloroacetic-acid prompt now opens the right example.
+
+## v1.99.5 — Fold panels, game→board links, 346 simple topics
+- Teacher Board: every panel can fold and unfold — click its heading (▾/▸). The choice is remembered. Industry, practice bank and exam-style panels start folded; on phones "On the board now" starts folded too, so the board fits the screen.
+- Games: each game now has a "📘 Teach it on the Teacher Board" panel linking to the matching board topics (all 281 games).
+- "In simple words": 346 topics in English (physics, chemistry complete; biology 1–3; maths 1–2); Vectors in all 6 languages.
+- Fixes: trapezium base angles; ratio y = kx answer; tiny lakh/crore values; magnet neutral points at 90° dip.
