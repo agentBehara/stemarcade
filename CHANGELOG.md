@@ -21,3 +21,6 @@ First complete release of STEM Arcade (Physics room).
 ## v1.99.0 — 14 new Earth & Space topics
 - Earth & Space: 14 new topics (English only for now): Earthquakes & Seismic Waves, Volcanoes, Minerals & Rock Identification, Geologic Time & Radiometric Dating, Soil, Oceans (currents and tides), Air Masses & Fronts, Groundwater & Aquifers, the Ozone Layer, Topographic Maps, Energy Resources & Power Generation, Water Pollution, Land Use, Seasons & Solar Angle. The tab now has 30 topics, with AP Environmental Science (23) first in the US and All views.
 - Curriculum links: the new topics show in the US (NGSS, AP Environmental Science), India (NCERT science where taught), UK and IB views.
+
+## v1.99.1 — In simple words (pilot)
+- Teacher Board: new "In simple words" box at the top of Explain it — short steps in everyday words using the numbers on the board. The full explanation folds underneath for teachers and older students. Pilot topic: Vectors (tug of war, boat, plane, drone). English.
