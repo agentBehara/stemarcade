@@ -20,7 +20,7 @@
       box.hidden=false;
       box.innerHTML='<h3>'+(L[l]||L.en)+'</h3><p class="gt-sub">'+(S[l]||S.en)+'</p><ul>'+ts.map(t=>'<li><a href="teach.html?t='+encodeURIComponent(t)+'&lang='+encodeURIComponent(l)+'">'+esc(NAME[t]||t)+' →</a></li>').join('')+'</ul>';
     }).catch(()=>{}); }
-  const css=document.createElement('style'); css.textContent='.gteach h3{margin:0 0 2px}.gteach .gt-sub{margin:0 0 6px;font-size:12.5px;opacity:.75}.gteach ul{margin:0;padding-left:18px}.gteach li{margin:3px 0}.gteach a{font-weight:700;text-decoration:none}.gteach a:hover{text-decoration:underline}';
+  const css=document.createElement('style'); css.textContent='.gteach{order:99}.gteach h3{margin:0 0 2px}.gteach .gt-sub{margin:0 0 6px;font-size:12.5px;opacity:.75}.gteach ul{margin:0;padding-left:18px}.gteach li{margin:3px 0}.gteach a{font-weight:700;text-decoration:none;color:#38bdf8}body.light .gteach a{color:#0b63b6}.gteach a:hover{text-decoration:underline}';
   document.head.appendChild(css);
   window.addEventListener('hashchange',()=>setTimeout(render,60));
   const watch=()=>{ const u=document.getElementById('gUses'); if(u&&window.MutationObserver) new MutationObserver(()=>setTimeout(render,30)).observe(u,{childList:true}); render(); };
