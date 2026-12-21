@@ -26,6 +26,23 @@ examples:[
 calc(p){ const R=clamp(+p.R||1,1,1e6), U=clamp(+p.U||0,0,1e6), g=clamp(+p.g||0,0,100);
   const yrs=U>0?R/U:Infinity, msy=g/100*R/4, s=sim(R,U,g); return {R,U,g,yrs,msy,ok:U<=msy,pts:s.pts,dead:s.dead,end:s.pts[100]}; },
 vals(p,r,ex){ return [[tx('p.R'),fmt(r.R)],[tx('p.U'),fmt(r.U)],[tx('v.yrs'),fmt(r.yrs,0)],[tx('p.g'),fmt(r.g)+' %'],[tx('v.msy'),fmt(r.msy,1)],[tx('v.fate'),r.ok?tx('c.ok'):tx('c.gone',{n:fmt(r.dead||100)})],[tx('v.end'),fmt(r.end,0)]]; },
+simple(p,r,ex){ const R=fmt(r.R), U=fmt(r.U), g=fmt(r.g), y=r.yrs<1?'less than 1 year':fmt(r.yrs,0)+(Math.round(r.yrs)===1?' year':' years'), eq=Number.isInteger(r.yrs)?'=':'≈', m=fmt(r.msy,1), id=ex.id, out=[];
+  out.push({sort:`A resource (something from nature we use) has ${R} units, and we use ${U} units a year.`,
+    fossil:`A country has ${R} units of coal or oil left and burns ${U} units a year.`,
+    air:`Think of clean air in a city as ${R} units; pollution uses up ${U} units a year, and nature cleans ${g} % a year.`,
+    water:`A town's lake and wells hold ${R} units of fresh water; people use ${U} units a year, and rain refills ${g} % a year.`,
+    soil:`A field has ${R} units of topsoil (the rich top layer); erosion takes ${U} units a year, and it rebuilds only ${g} % a year.`,
+    forest:`A forest has ${R} units of trees; ${U} units are cut each year, and it regrows ${g} % a year.`,
+    energy:`A region has ${R} units of an energy source and uses ${U} units a year.`}[id]);
+  out.push(id==='fossil'?`Coal, oil and gas took millions of years to form from buried plants and sea life: they are <b>non-renewable</b>. Once used, they are gone.`
+    :id==='energy'?`Coal and gas run out and release much carbon dioxide; sun and wind are <b>renewable</b> and release very little, but depend on the weather.`
+    :id==='air'?`Air is a mix: about 78 % nitrogen, 21 % oxygen, 1 % argon and 0.04 % carbon dioxide. Nature cleans air, but only so fast: it is <b>renewable</b> only if we do not foul it faster.`
+    :`<b>Renewable</b> resources regrow (forests, fish, water); <b>non-renewable</b> ones do not (coal, oil, metal ores). Even renewables run out if we take more than they regrow.`);
+  out.push(r.U<=0?`With no use at all, it never runs out.`:`If nothing regrows: years left = ${R} ÷ ${U} ${r.yrs<1?'=':eq} <b>${y}</b>.`);
+  out.push(r.g<=0?`It does not regrow at all (0 % a year), so it ${r.U>0?'will run out':'just stays as it is'}.`
+    :`It regrows ${g} % a year, so the safe amount to take is about ${g} % × ${R} ÷ 4 ≈ <b>${m} a year</b>. ${r.ok?`Taking ${U} is within that: it <b>stays healthy</b> for ever.`:`Taking ${U} is more than that: it is <b>used up</b> in about ${fmt(r.dead||100)} years.`}`);
+  out.push(r.g<=0?`Try it: raise the regrowth slider above 0 and watch the stock line start to recover.`:`Try it: move the "used per year" slider below ${m} and watch the stock line stop falling.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{R:fmt(r.R),U:fmt(r.U),y:fmt(r.yrs,0),g:fmt(r.g),m:fmt(r.msy,1),f:r.ok?tx('c.ok'):tx('c.gone',{n:fmt(r.dead||100)})}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t, RO=[tx('v.yrs')+': '+fmt(r.yrs,0),tx('v.msy')+': '+fmt(r.msy,1)];

@@ -25,6 +25,19 @@ calc(p){ const CI=clamp(+p.CI||1,0.1,1000), N=clamp(+p.N||1000,100,5e6), dmap=cl
   const D=dmap*N/100, rise=n*CI, g=rise/D; return {CI,N,dmap,n,D,rise,g,pct:g*100,deg:ang(g),one:rise>0?D/rise:Infinity,cmkm:N/100000}; },
 vals(p,r,ex){ return [[tx('p.N'),'1 : '+fmt(r.N)],[tx('v.cm'),'1 cm = '+fmt(r.N/100)+' m'],[tx('p.dmap'),fmt(r.dmap,1)+' cm'],[tx('v.D'),fmt(r.D)+' m'],
   [tx('p.CI'),fmt(r.CI)+' m'],[tx('p.n'),fmt(r.n)],[tx('v.rise'),fmt(r.rise)+' m'],[tx('v.g'),fmt(r.pct,1)+' % · '+fmt(r.deg,1)+'°'+(r.rise>0?' · 1 in '+fmt(r.one,0):'')]]; },
+simple(p,r,ex){ const N=fmt(r.N), d=fmt(r.dmap,1), D=fmt(r.D), n=fmt(r.n), CI=fmt(r.CI), R=fmt(r.rise), g=fmt(r.pct,1), a=fmt(r.deg,1), id=ex.id, out=[];
+  out.push({hike:`You plan a hike up a hill. On the map the trail is ${d} cm long and crosses ${n} contour line${r.n===1?'':'s'}.`,
+    school:`On a map of your school neighbourhood, the walk from the gate to the playground is ${d} cm and crosses ${n} contour line${r.n===1?'':'s'}.`,
+    valley:`On the map a stream runs down a valley. We follow it ${d} cm on the map, crossing ${n} contour line${r.n===1?'':'s'}.`,
+    road:`A mountain road climbs a hill. On the map it is ${d} cm long and crosses ${n} contour line${r.n===1?'':'s'}.`}[id]
+    +` The map scale is 1 : ${N}.`);
+  out.push(`A <b>contour line</b> joins places at the same height; each line is ${CI} m higher than the last (the contour interval). Lines <b>close together</b> mean a steep slope.`);
+  out.push(`Scale 1 : ${N} means 1 cm on the map is ${fmt(r.N/100)} m on the ground. So ${d} cm × ${fmt(r.N/100)} = <b>${D} m</b>. Height gained: ${n} × ${CI} = <b>${R} m</b>.`);
+  out.push(r.rise<=0?`No contour lines are crossed, so the path is <b>flat</b>: gradient 0 %.`
+    :`Gradient = ${R} ÷ ${D} × 100 ≈ <b>${g} %</b> (${r.deg<0.05?'less than 0.1°':'about '+a+'°'}), so you climb 1 m for every ${fmt(r.one,0)} m forward. ${id==='road'?(r.pct>8?'That is steeper than mountain highways (6–8 %): the road needs zigzag bends.':'That is gentle enough for buses and trucks.'):r.pct>30?'That is very steep: take care.':r.pct<5?'That is gentle.':''}`);
+  if(id==='valley') out.push(`Where contours cross a stream they make a <b>V pointing uphill</b>; the water flows the other way, out of the V.`);
+  out.push(`Try it: move the contour lines crossed slider and watch the gradient change.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{N:fmt(r.N),d:fmt(r.dmap,1),D:fmt(r.D),n:fmt(r.n),CI:fmt(r.CI),R:fmt(r.rise),g:fmt(r.pct,1),a:fmt(r.deg,1)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t;

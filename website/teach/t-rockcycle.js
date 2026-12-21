@@ -28,6 +28,25 @@ calc(p){ const d=clamp(+p.d||0,0,100), r=clamp(+p.r||0,0,100), ka=clamp(+p.ka||0
   const T=15+25*d, P=27*d, m=r*ka, s=stage(d); return {d,r,ka,T,P,atm:P*1000/101.3,m,st:ST[s],si:s,cr:clamp(0.05+d*0.25,0.05,10),years:ka*1000}; },
 vals(p,r,ex){ return [[tx('p.d'),fmt(r.d,1)+' km'],[tx('v.T'),fmt(r.T,0)+' °C'],[tx('v.P'),fmt(r.P,0)+' '+MPA+' (≈ '+fmt(r.atm,0)+' × '+tx('v.air')+')'],[tx('v.st'),tx('st.'+r.st)],
   [tx('p.r'),fmt(r.r,2)+' mm'],[tx('p.ka'),fmt(r.ka)],[tx('v.m'),fmt(r.m,1)+' m']]; },
+simple(p,r,ex){ const d=fmt(r.d,1), T=fmt(r.T,0), P=fmt(r.P,0), rr_=fmt(r.r,2), ka=fmt(r.ka), m=fmt(r.m,r.m<1?2:1), kaS=r.ka>=1000?`${ka} thousand years (${fmt(r.ka/1000)} million)`:`${ka} thousand years`, st=tx('st.'+r.st), id=ex.id, out=[];
+  const deep=r.d<0.25?`At the surface (0 km deep) the rock is at about 15 °C, with only air pressing on it. Here rock is broken up by weather and carried away.`
+    :`Every km down adds about 25 °C and 27 MPa (megapascals) of pressure. At ${d} km: 15 + 25 × ${d} ${Number.isInteger(r.T)?"=":"≈"} <b>${T} °C</b>, and 27 × ${d} ≈ ${P} MPa, about ${fmt(r.atm,0)} times air pressure. What happens here — <b>${st}</b>.`;
+  const wear=`Wearing away (or piling up) ${rr_} mm a year for ${kaS}: ${rr_} × ${ka} = <b>${m} m</b> (1 mm a year for 1000 years makes 1 m).`;
+  out.push({cycle:`Follow a piece of rock ${d} km below the ground, where it is hot and squeezed.`,igneous:`Hot melted rock, called <b>magma</b>, sits in a chamber ${d} km underground.`,
+    sediment:`A river drops mud and sand in a lake, ${rr_} mm a year, for ${ka} thousand years. The oldest layers are now ${d} km deep.`,
+    metamorphic:`A layer of rock is buried ${d} km deep, under the weight of all the rock above it.`,
+    weathering:`On a hillside, frost, plant roots and rain slowly break a rock apart: about ${rr_} mm a year for ${ka} thousand years.`,
+    canyon:`A river cuts down into rock about ${rr_} mm a year, for ${ka} thousand years.`}[id]);
+  out.push({cycle:`Rocks are always <b>recycled</b>: melted rock cools into igneous rock, rock wears into sand and mud, buried mud becomes sedimentary rock, and heat and pressure make metamorphic rock.`,
+    igneous:`<b>Igneous</b> rock forms when magma cools. Cooling slowly underground gives big crystals (granite); fast at the surface gives tiny ones (basalt).`,
+    sediment:`New layers settle on top of older ones. Their weight presses them and minerals glue them into <b>sedimentary</b> rock, like sandstone. The bottom layer is the oldest.`,
+    metamorphic:`Deep heat and pressure change rock <b>without melting</b> it: limestone becomes marble, shale becomes slate.`,
+    weathering:`<b>Weathering</b> breaks rock into pieces. Water in cracks freezes and grows about 9 % bigger, pushing the crack wider like a wedge.`,
+    canyon:`<b>Erosion</b> is wind, water or ice carrying broken rock away. A fast river with sand in it scrapes its bed deeper, year after year.`}[id]);
+  out.push(id==='weathering'||id==='canyon'||id==='sediment'?wear:deep);
+  if(id==='cycle') out.push(wear);
+  out.push(`Try it: ${id==='weathering'||id==='canyon'?'raise the time slider and watch how much rock is worn away':'move the depth slider and watch what happens to the rock in the right panel change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{d:fmt(r.d,1),T:fmt(r.T,0),P:fmt(r.P,0),s:tx('st.'+r.st),r:fmt(r.r,2),ka:fmt(r.ka),m:fmt(r.m,1)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t, RO=[tx('p.d')+': '+fmt(r.d,1)+' km · '+fmt(r.T,0)+' °C',tx('v.st')+': '+tx('st.'+r.st)];

@@ -24,6 +24,38 @@ calc(p){ const d=clamp(+p.d||1,0.1,1e5), H=clamp(+p.H||21.5,1,100), tl=clamp(+p.
   const v=H*d, z=v/C, lam=656.3*(1+z), age=9.46e18/H/3.156e16, ev=EV.filter(e=>e[0]<=tl+1e-9).pop()[1];
   return {d,H,tl,v,z,lam,age,ev}; },
 vals(p,r,ex){ return [[tx('p.d'),fmt(r.d)],[tx('p.H'),fmt(r.H,1)+' km/s'],[tx('v.v'),fmt(r.v,0)+' km/s'],[tx('v.z'),fmt(r.z,4)+' ('+fmt(r.z*100,2)+' %)'],[tx('v.lam'),fmt(r.lam,1)+' nm'],[tx('v.age'),fmt(r.age,1)],[tx('p.tl'),fmt(r.tl,1)+' · '+tx(r.ev)]]; },
+simple(p,r,ex){ const d=fmt(r.d), H=fmt(r.H,1), v=fmt(r.v,0), z=fmt(r.z*100,2), lam=fmt(r.lam,1), age=fmt(r.age,1), tl=fmt(r.tl,1), id=ex.id, out=[];
+  const eq=Math.abs(r.v-Math.round(r.v))<1e-9?'=':'≈', near=Math.abs(r.age-13.8)<0.5, agec=near?'close to the measured 13.8 billion years':'but measurements give 13.8 billion years, so the real H is near 21.5';
+  const speed=`Speed = H × distance = ${H} × ${d} ${eq} <b>${v} km/s</b> (kilometres every second) away from us.`;
+  if(id==='redshift'||id==='hubble'){
+    out.push(id==='redshift'?`A galaxy is ${d} million light-years away (light-year: how far light goes in a year). Its hydrogen light should be at 656.3 nm (nm: a tiny unit of wavelength, the length of a light wave).`
+      :`A galaxy is ${d} million light-years away. The <b>Hubble constant</b> H = ${H} says: every extra million light-years adds ${H} km/s of speed.`);
+    out.push(id==='redshift'?`Space is <b>expanding</b>, like a balloon being blown up. Light crossing it gets stretched to longer, redder waves: a <b>redshift</b>.`
+      :`Space is <b>expanding</b>, like bread rising with raisins in it: every raisin moves away from every other, and far ones move away fastest.`);
+    out.push(speed);
+    out.push(id==='redshift'?`That stretches the light by ${v} ÷ 299,792 (the speed of light) ≈ ${z} %, so the 656.3 nm line arrives at <b>${lam} nm</b>, ${r.lam>700?'pushed past red into infrared that our eyes cannot see':'shifted toward red'}.`
+      :`Run the expansion backwards: everything was together about 1 ÷ H ≈ <b>${age} billion years</b> ago, ${agec}.`);
+    out.push(id==='redshift'?`Try it: move the distance slider and watch the red lines slide further.`:`Try it: make H bigger. Speeds go up, and the age from 1 ÷ H gets smaller.`); }
+  else if(id==='cmb'){
+    out.push(`The whole sky glows faintly with <b>microwaves</b> (radio-like waves), the same from every direction. The board is at ${tl} billion years after the Big Bang.`);
+    out.push(`About 380,000 years after the <b>Big Bang</b> (the hot, dense start of the universe), it cooled enough for light to fly free. That old light is still arriving.`);
+    out.push(`Space has stretched that light so much that today it is only 2.7 K (2.7 degrees above the coldest possible temperature).`);
+    out.push(`Tiny hot and cold spots in it were the <b>seeds</b> of the galaxies. Today the universe is 13.8 billion years old.`);
+    out.push(`Try it: move the time slider and watch the stage change: now it is "${tx(r.ev)}".`); }
+  else if(id==='timeline'){
+    out.push(`We are ${tl} billion years after the <b>Big Bang</b> (the hot, dense start of the universe). At this time: <b>${tx(r.ev)}</b>.`);
+    out.push(`The universe started tiny and hot, and has been <b>expanding</b> and cooling ever since, like a cloud of gas spreading out.`);
+    out.push(`First came hydrogen and helium, then free light at 380,000 years, the first stars, galaxies, and the Sun and Earth at 9.2 billion years. Today is 13.8 billion years.`);
+    out.push(`From H = ${H}, the age is about 1 ÷ H ≈ ${age} billion years, ${agec}.`);
+    out.push(`Try it: move the time slider from 0 to 13.8 and watch each stage on the timeline light up.`); }
+  else {
+    out.push(`A galaxy (a huge group of stars, gas and dust held by gravity) is ${d} million light-years away. Its light left it ${d} million years ago.`);
+    out.push(`Galaxies come as spirals like our Milky Way, smooth ellipticals and irregular ones. Far galaxies move away from us because space is <b>expanding</b>.`);
+    out.push(speed);
+    out.push(r.d<10?`But this galaxy is close. Near us, <b>gravity</b> wins over the expansion: Andromeda (2.5 million light-years away) is actually moving toward us.`
+      :`The farther the galaxy, the faster it moves away. Twice as far means twice as fast.`);
+    out.push(`Try it: move the distance slider and watch the speed in the right panel grow.`); }
+  return out; },
 talk(p,r,ex){ return [tx('t1',{d:fmt(r.d),v:fmt(r.v,0),z:fmt(r.z*100,2),lam:fmt(r.lam,1),age:fmt(r.age,1),tl:fmt(r.tl,1),e:tx(r.ev)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t, RO=[tx('v.v')+': '+fmt(r.v,0)+' km/s','z = '+fmt(r.z,4)];

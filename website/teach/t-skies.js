@@ -50,6 +50,39 @@ calc(p){ const d=clamp(+p.day||1,1,365), lat=clamp(+p.lat||0,-66,66), a=clamp(+p
   return {d,lat,a,dec,len,alt,th,lit,amp,range:1.6*amp,toFull,toNew,solar:dn<=1.2,lunar:Math.abs(a-LM/2)<=1.2,ph:phk(a),spread:1/Math.sin(Math.max(alt,1)*RAD)}; },
 vals(p,r,ex){ return [[tx('p.day'),fmt(r.d)+' ('+dateS(r.d)+')'],[tx('p.lat'),latS(r.lat)],[tx('v.dec'),latS(r.dec)],[tx('v.len'),fmt(r.len,1)+' h'],[tx('v.alt'),fmt(r.alt,1)+'°'],
   [tx('p.age'),fmt(r.a,1)],[tx('v.lit'),fmt(r.lit)+' % · '+tx('ph.'+r.ph)],[tx('v.ecl'),tx(r.solar?'c.solar':r.lunar?'c.lunar':'c.none')],[tx('v.tide'),fmt(r.range,1)+' m']]; },
+simple(p,r,ex){ const out=[], f1=v=>fmt(v,1), id=ex.id;
+  if(!MOONEX.includes(id)){ const date=dateS(r.d), lat=latS(r.lat), dec=latS(r.dec), gap=f1(Math.abs(r.lat-r.dec)), L=f1(r.len), alt=f1(r.alt);
+    out.push(id==='seasons'?`It is ${date} (day ${fmt(r.d)} of the year). You live at latitude ${lat} (latitude: how far north or south of the equator you are).`
+      :`On ${date} (day ${fmt(r.d)} of the year) you watch the Sun rise and set at latitude ${lat} (latitude: how far north or south of the equator you are).`);
+    out.push(id==='seasons'?`Earth's axis (the line it spins around) is <b>tilted</b> 23.4°. Through the year, first one half of Earth leans toward the Sun, then the other: that makes the <b>seasons</b>.`
+      :`Earth <b>spins</b> once every 24 hours: the half facing the Sun has day, the other half night. Earth's tilt makes summer days longer and winter days shorter.`);
+    out.push(`Today the noon Sun is straight overhead at latitude ${dec}. You are ${gap}° away from that, so your noon Sun height is 90 − ${gap} = <b>${alt}°</b> above the horizon.`);
+    const kind=r.len>12.2?'longer than the night, like summer':r.len<11.8?'shorter than the night, like winter':'about the same as the night, like at an equinox (day and night equal)';
+    out.push(id==='seasons'?`Daylight lasts <b>${L} hours</b>, ${kind}. A high Sun heats more, because its light lands on a small patch. Here each sunbeam is spread over ${f1(r.spread)} times the area of an overhead Sun.`
+      :`Daylight lasts <b>${L} hours</b>, so night lasts 24 − ${L} = ${f1(24-r.len)} hours. The day is ${kind}.`);
+    out.push(`Try it: move the day of the year slider and watch the gold "Sun overhead" line and the daylight hours change.`);
+    return out; }
+  const a=f1(r.a), lit=r.lit<0.05?'almost 0':fmt(r.lit), ph=tx('ph.'+r.ph), newNow=r.a<0.3||r.a>LM-0.3, fullNow=Math.abs(r.a-LM/2)<0.3, wax=r.a<LM/2;
+  const when=newNow?`It is new moon right now; full moon comes in ${f1(r.toFull)} days.`:fullNow?`It is full moon right now; new moon comes in ${f1(r.toNew)} days.`:`Full moon comes in ${f1(r.toFull)} days and new moon in ${f1(r.toNew)} days.`;
+  if(id==='phases'){
+    out.push(`The Moon is ${a} days old (days since the last new moon). Tonight ${lit} % of the disc we see is lit: a <b>${ph}</b>.`);
+    out.push(`The Sun always lights <b>half</b> of the Moon. As the Moon goes round Earth in 29.5 days, we see more or less of that lit half. Earth's shadow does not cause phases.`);
+    out.push(newNow||fullNow?when:`The lit part is ${wax?'growing each night (<b>waxing</b>)':'shrinking each night (<b>waning</b>)'}. ${when}`);
+    out.push(`Try it: move the Moon's age slider and watch the Moon picture and its phase name change.`); }
+  else if(id==='solar'||id==='lunar'){ const sol=id==='solar', yes=sol?r.solar:r.lunar;
+    out.push(sol?`The Moon is ${a} days old (days since the last new moon). Could the Sun be hidden today? (${ph})`:`The Moon is ${a} days old (days since the last new moon). Could the Moon go dark and red tonight? (${ph})`);
+    out.push(sol?`A <b>solar eclipse</b> happens when the Moon passes exactly between the Sun and Earth, so the Moon's shadow falls on Earth. That can only happen near <b>new moon</b>.`
+      :`A <b>lunar eclipse</b> happens when Earth is exactly between the Sun and the Moon, so the Moon moves through Earth's shadow. That can only happen near <b>full moon</b>.`);
+    out.push(yes?`Here the Moon is close to ${sol?'new':'full'} moon, so the three can line up: the board shows a ${sol?'solar':'lunar'} eclipse. It does not happen every month, because the Moon's path is tilted a little.`
+      :`Here the Moon is not near ${sol?'new':'full'} moon, so Sun, Earth and Moon are not in a line: <b>no eclipse</b> now. ${when}`);
+    out.push(sol?`Safety: never look at the Sun, even during an eclipse. Use certified eclipse glasses or a pinhole projector.`:`A lunar eclipse is safe to watch with bare eyes.`);
+    out.push(`Try it: move the Moon's age slider to ${sol?'0':'15'} and watch the label under the Moon change to "${sol?'solar':'lunar'} eclipse".`); }
+  else { const kind=r.amp>1.2?'spring':r.amp<0.8?'neap':'medium';
+    out.push(`At the beach, the sea rises and falls twice a day. The Moon is ${a} days old (${ph}), and the tide range (gap between high and low water) is about <b>${f1(r.range)} m</b> (metres).`);
+    out.push(`The Moon's pull stretches the oceans into two <b>bulges</b>. Earth turns under them, so we get two high tides a day. The Sun pulls too, a bit less than half as much.`);
+    out.push(kind==='spring'?`Near new or full moon the Sun and Moon pull in a line and help each other: a big <b>spring tide</b>.`:kind==='neap'?`Near a half moon the Sun and Moon pull at right angles and partly cancel: a small <b>neap tide</b>.`:`The Sun and Moon are partly lined up, so this is a <b>medium tide</b>: between the biggest (spring) and smallest (neap) tides.`);
+    out.push(`Try it: move the Moon's age slider to 7 (half moon) and then to 15 (full moon), and watch the tide range change.`); }
+  return out; },
 talk(p,r,ex){ const m=MOONEX.includes(ex.id);
   return [m?tx('t1m',{a:fmt(r.a,1),lit:fmt(r.lit),ph:tx('ph.'+r.ph),f:fmt(r.toFull,1),n:fmt(r.toNew,1)}):tx('t1s',{d:fmt(r.d),date:dateS(r.d),dec:latS(r.dec),lat:latS(r.lat),h:fmt(r.len,1),alt:fmt(r.alt,1)}),
     tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },

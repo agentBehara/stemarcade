@@ -40,6 +40,19 @@ calc(p){ let sa=clamp(+p.sa||0,0,100), cl=clamp(+p.cl||0,0,100); if(sa+cl>100){ 
   const rain=clamp(+p.rain||0,0,500), run=Math.max(0,rain-inf), soak=Math.min(rain,inf); return {sa,cl,si,cls,inf,rain,run,soak,vol:run*10,erod:clamp(si/60,0.2,1.3)*(1-cl/150)}; },
 vals(p,r,ex){ return [[tx('p.sa'),fmt(r.sa,0)+' %'],[tx('v.si'),fmt(r.si,0)+' %'],[tx('p.cl'),fmt(r.cl,0)+' %'],[tx('v.cls'),tx('k.'+r.cls)],[tx('v.inf'),fmt(r.inf)+' mm/h'],
   [tx('p.rain'),fmt(r.rain)+' mm/h'],[tx('v.run'),fmt(r.run)+' mm/h'],[tx('v.vol'),fmt(r.vol)+' m³']]; },
+simple(p,r,ex){ const sa=fmt(r.sa,0), cl=fmt(r.cl,0), si=fmt(r.si,0), k=tx('k.'+r.cls), inf=fmt(r.inf), rain=fmt(r.rain), id=ex.id, out=[];
+  out.push({profile:`We dig a pit in the school garden and look at the soil from top to bottom.`,texture:`We shake garden soil with water in a jar and let it settle into layers.`,
+    water:`Rain falls on the school sports field at ${rain} mm an hour (mm/h).`,erosion:`Heavy rain of ${rain} mm an hour falls on a sloping farm field.`}[id]
+    +` The soil is ${sa} % sand and ${cl} % clay.`);
+  out.push(id==='profile'?`Soil forms very slowly as rock breaks down and plants, worms and fungi add dark rotting matter. It builds <b>layers</b>: dark topsoil, then subsoil, broken rock, and bedrock.`
+    :id==='texture'?`Soil grains come in three sizes: gritty <b>sand</b> (biggest), smooth <b>silt</b>, and sticky <b>clay</b> (tiniest). Their mix is the soil's <b>texture</b>.`
+    :`Water soaks in through the gaps between grains. Big sand gaps let it in fast; tiny clay gaps let it in slowly. Rain that cannot soak in <b>runs off</b>.`);
+  out.push(`${(+p.sa)+(+p.cl)>100?'Sand and clay cannot add up to more than 100 %, so the board scales them down. ':''}Silt = 100 − ${sa} − ${cl} = ${si} %. On the texture triangle this mix is a <b>${k}</b>, which soaks up about ${inf} mm of water an hour.`);
+  if(id!=='texture') out.push(r.rain<=0?`With no rain, there is nothing to soak in and <b>no runoff</b>.`:r.rain<=r.inf?`Rain at ${rain} mm/h is ${r.rain<r.inf?'slower than':'equal to'} ${inf} mm/h, so it all <b>soaks in</b>: no runoff.`
+    :`Runoff = ${rain} − ${inf} = <b>${fmt(r.run)} mm/h</b>. On one hectare (100 m × 100 m) that is ${fmt(r.vol)} m³ of water rushing off each hour${id==='erosion'?', carrying soil with it. Terraces, cover crops and mulch slow it down':''}.`);
+  if(id==='profile') out.push(`It can take up to 1000 years to form 1 cm of soil, so topsoil is precious.`);
+  out.push(`Try it: ${id==='texture'?'move the sand and clay sliders and watch the dot move on the texture triangle':'raise the clay slider and watch the runoff grow'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{sa:fmt(r.sa,0),si:fmt(r.si,0),cl:fmt(r.cl,0),k:tx('k.'+r.cls),i:fmt(r.inf),rain:fmt(r.rain),run:fmt(r.run),vol:fmt(r.vol)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?4:t, RO=[], dark=clamp(0.25+r.cl/160,0,0.9), soilCol=`rgb(${150-90*dark|0},${110-70*dark|0},${70-45*dark|0})`;

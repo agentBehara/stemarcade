@@ -67,6 +67,31 @@ vals(p,r,ex){ if(r.vi===1){ const bs=p.b==='e'?'e':p.b; return [['y = a · bˣ',
   if(p.b===OWN[ex.id]){ if(ex.id==='quake') o.push([tx('v.mag'),fmt(p.y,2)]); else if(ex.id==='sound') o.push([tx('v.db'),fmt(p.y*10,1)+' dB']);
     else if(ex.id==='ph') o.push(['pH',fmt(-p.y,2)]); else o.push([tx('v.dbl'),fmt(p.y,2)],[tx('v.yrs'),fmt(p.y*Math.log(2)/Math.log(1.1),1)]); }
   o.push([tx('v.slope'),num(1/(r.x*Math.log(r.B)))]); return o; },
+simple(p,r,ex){ const out=[], m=s=>String(s).replace('-','−'), bs=p.b==='e'?'e':p.b, y=m(fmt(p.y,2)), own=p.b===OWN[ex.id];
+  const exact=p.b!=='e'&&isInt(p.y)&&(p.b==='10'||isInt(r.x*1e4)&&r.x<1e7), eqA=p.b!=='e'&&isInt(p.y)?'=':'≈', eq=exact?'=':'≈', X=num(r.x);
+  const base=p.b==='e'?'e (a special number, about 2.718)':bs;
+  if(r.vi===1){ const xv=m(fmt(p.y,2));
+    out.push(`Scientists measure something that grows: it starts at 3 and is multiplied by ${base} for each step of x. So y = 3 × ${bs} × ${bs} × … (x times).`);
+    out.push('A <b>logarithm</b> (log) is the opposite of a power: log 1,000 = 3 because 10 × 10 × 10 = 1,000. Taking the log of y turns "multiply each step" into "add each step".');
+    out.push(`At x = ${xv}: y ${isInt(p.y)&&p.b!=='e'?'=':'≈'} ${num(r.Y)}, and log y ≈ ${fmt(r.ly,3)}.`);
+    out.push(`Left graph: the points curve up steeply. Right graph (it plots log y): the same points lie on a <b>straight line</b> that rises log ${bs} ${p.b==='10'?'=':'≈'} ${fmt(r.lb,3)} for every step of 1 in x.`);
+    out.push('Try it: change the base. The right-hand line gets steeper or flatter, but it stays straight.'); return out; }
+  const st={quake:`An earthquake has magnitude ${y} on the Richter scale. Each step of 1 means 10 times more shaking.`,
+    sound:`A sound is ${m(fmt(p.y*10,1))} dB (decibels: how loud a sound is). Each extra 10 dB means 10 times more sound energy.`,
+    ph:`A liquid has pH ${m(fmt(-p.y,2))} (pH tells how acidic it is). Each step of 1 means 10 times more or less acid.`,
+    growth:p.y<0?`An amount of bacteria or money halves ${fmt(-p.y,2)} ${p.y===-1?'time':'times'} (that is ${y} doublings). How big does it get?`:`An amount of bacteria or money doubles ${y} ${p.y===1?'time':'times'}. How many times bigger does it get?`}[ex.id];
+  out.push(own?st:`The base is now ${base}. The board asks: what power of ${bs} gives the number on the scale?`);
+  out.push('A <b>logarithm</b> (log) is the opposite of a power. It asks: how many times must you multiply the base by itself to reach a number?');
+  out.push(p.y<0?`A negative power means divide: ${bs} to the power ${y} ${eqA} 1 ÷ ${num(1/r.x)} ${eq} <b>${X}</b>. So the log of ${X} is ${y}.`
+    :p.y===0?`Any base to the power 0 is 1, so the log of <b>1</b> is 0.`
+    :`${bs} to the power ${y} ${eq} <b>${X}</b>${isInt(p.y)&&p.y<=6&&p.b!=='e'&&p.y>1?` (${Array(p.y).fill(bs).join(' × ')})`:''}. So the log of ${X} in base ${bs} is ${y}.`);
+  if(own){ const ph=-p.y;
+    out.push(ex.id==='quake'?`So magnitude ${y} shakes ${X} times as much as a tiny reference wave. Going up 1 means 10 times more shaking.`
+      :ex.id==='sound'?`So ${m(fmt(p.y*10,1))} dB is ${X} times the energy of the faintest sound we can hear.${p.y<0?' Below 0 dB we cannot hear it at all.':p.y>=8.5?' Sounds this loud damage hearing: use ear protection.':''}`
+      :ex.id==='ph'?`pH ${m(fmt(ph,2))} is ${ph<7?'an <b>acid</b>':ph>7?'a <b>base</b> (alkaline)':'<b>neutral</b>, like pure water'}.${ph<0||ph>14?' (Real liquids are almost always between pH 0 and 14.)':''} Never taste or test unknown liquids at home.`
+      :`So ${y} doublings make it ${X} times as big${p.y<0?' (smaller than at the start)':''}. The log counts the doublings.`); }
+  else out.push(`One more step up the log scale multiplies by ${bs}: ${X} × ${bs} ${exact?'=':'≈'} ${num(r.x1)}, and the log becomes ${m(fmt(r.y1,2))}.`);
+  out.push(`Try it: raise y by 1. The number gets ${bs} times bigger.`); return out; },
 talk(p,r,ex){ if(r.vi===1){ const o={b:p.b==='e'?'e':p.b,x:fmt(p.y,2),Y:num(r.Y),ly:fmt(r.ly,3),lb:fmt(r.lb,3)}; return [tx('sl.t1',o),tx('sl.t2',o),tx('sl.t3',o)].concat(GAT.call(this,p,r,ex),this.talkB(p,r,ex).slice(0,1)); }
   return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const o={b:p.b,y:fmt(p.y,2),x:num(r.x),x1:num(r.x1),y1:fmt(r.y1,2),db:fmt(p.y*10,1),ph:fmt(-p.y,2),yr:fmt(p.y*Math.log(2)/Math.log(1.1),1)};

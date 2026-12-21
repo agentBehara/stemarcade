@@ -32,6 +32,24 @@ calc(p){ const m=clamp(+p.m||0,0,5000), V=clamp(+p.V||0,0.01,1000), H=clamp(+p.H
   return {m,V,H,rho,M,id:M[0],mH:M[1],mR:M[2],tools,below:MOHS.filter((k,i)=>i+1<H),above:MOHS.filter((k,i)=>i+1>H)}; },
 vals(p,r,ex){ return [[tx('p.m'),fmt(r.m)+' g'],[tx('p.V'),fmt(r.V)+' mL = '+fmt(r.V)+' cm³'],[tx('v.rho'),fmt(r.rho,2)+' g/cm³'],[tx('p.H'),fmt(r.H,1)],
   [tx('v.scr'),r.tools.length?r.tools.map(k=>tx('tool.'+k)).join(', '):tx('v.none')],[tx('v.id'),tx('m.'+r.id)+' ('+fmt(r.mH,1)+', '+fmt(r.mR,2)+' g/cm³)'],[tx('v.streak'),tx('s.'+r.id)],[tx('v.luster'),tx('l.'+r.M[5])]]; },
+simple(p,r,ex){ const m=fmt(r.m,1), V=fmt(r.V), rho=fmt(r.rho,2), H=fmt(r.H,1), min=tx('m.'+r.id), id=ex.id, out=[];
+  const tools=r.tools.map(k=>tx('tool.'+k));
+  out.push({mohs:`In the lab you test a mineral sample: it has mass ${m} g (grams) and hardness ${H} on the Mohs scale.`,
+    gold:`You find a shiny golden nugget of ${m} g (grams). Is it real gold or pyrite, "fool's gold"?`,
+    streak:`On a field trip you pick up a dark rock of ${m} g and rub it on a rough white tile (a <b>streak plate</b>).`,
+    uses:`Here is a mineral sample of ${m} g with hardness ${H}. Which everyday things is it used for?`}[id]);
+  out.push(id==='mohs'?`<b>Hardness</b>: a harder mineral scratches a softer one. The Mohs scale goes from 1 (talc, softest) to 10 (diamond, hardest).`
+    :id==='gold'?`<b>Density</b> is how heavy a mineral is for its size: mass ÷ volume. It stays the same for big and small pieces, so it gives the mineral away.`
+    :id==='streak'?`The <b>streak</b> (colour of a mineral's powder) and <b>luster</b> (how it shines) help name it, even when two minerals look alike.`
+    :`<b>Minerals</b> are natural solids with a fixed recipe and neat crystals. Rocks are mixtures of them, and we dig them up to make everyday things.`);
+  out.push(`Dropped in water it pushes up ${V} mL (1 mL = 1 cm³), so density = ${m} ÷ ${V} ≈ <b>${rho} g/cm³</b>.${r.rho>22?' No real mineral is that dense (gold, one of the densest, is 19.3): check the measurements.':r.rho<1.5?' That is too light for a real mineral: check the measurements.':''}`);
+  out.push(id==='mohs'?(tools.length?`With hardness ${H}, it is scratched by: ${tools.join(', ')}. Best match: <b>${min}</b>.`:`With hardness ${H}, none of the field tools can scratch it. Best match: <b>${min}</b>.`)
+    :id==='gold'?`Gold is 19.3 g/cm³, pyrite only about 5. The best match here is <b>${min}</b> (${fmt(r.mR,2)} g/cm³).`
+    :id==='streak'?`Best match: <b>${min}</b>, streak: ${tx('s.'+r.id)}; luster: ${tx('l.'+r.M[5])}.`
+    :`Best match: <b>${min}</b>. It is used for: ${tx('u.'+r.id)}.`);
+  if(id==='mohs') out.push(`Safety: scratch an unseen spot and wear eye protection.`);
+  out.push(`Try it: ${id==='mohs'?'move the hardness slider and watch which tools can still scratch it':'change the water displaced slider and watch the best match change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(r.m),V:fmt(r.V),rho:fmt(r.rho,2),H:fmt(r.H,1),min:tx('m.'+r.id),st:tx('s.'+r.id)}),tx('t2.'+ex.id),tx('t3.'+ex.id),ex.id==='uses'?tx('t4.uses',{min:tx('m.'+r.id),u:tx('u.'+r.id)}):tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?3:t, RO=[], M=r.M;

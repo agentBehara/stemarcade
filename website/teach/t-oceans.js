@@ -29,6 +29,26 @@ calc(p){ const T=clamp(+p.T,-2,40), S=clamp(+p.S,0,45), day=clamp(+p.day||0,0,30
   return {T,S,day,R,d,sig:d-1000,fate:fate(d),E,f,range:R*f,spring:R*(1+K),neap:R*(1-K),tank:rho(20,35)}; },
 vals(p,r,ex){ return [[tx('p.T'),fmt(r.T,1)+' °C'],[tx('p.S'),fmt(r.S,1)+' g/kg'],[tx('v.rho'),fmt(r.d,1)+' kg/m³'],[tx('v.fate'),tx('f.'+r.fate)],
   [tx('p.day'),fmt(r.day,1)],[tx('v.range'),fmt(r.range,2)+' m'],[tx('v.sn'),fmt(r.spring,2)+' m · '+fmt(r.neap,2)+' m'],[tx('v.next'),'12 h 25 min']]; },
+simple(p,r,ex){ const T=fmt(r.T,1), S=fmt(r.S,1), d=fmt(r.d,1), id=ex.id, out=[];
+  if(id==='tides'){ const R=fmt(r.R,1), rg=fmt(r.range,2), day=fmt(r.day,1), kind=r.f>1.3?'spring':r.f<0.7?'neap':'mid';
+    out.push(`At a harbour, the sea rises and falls twice a day. Today is ${day} days after new moon. The Moon alone would make a tide range (high minus low water) of ${R} m.`);
+    out.push(`The Moon's pull makes two <b>bulges</b> of water; Earth turns under them, so high tides come about 12 h 25 min apart. The Sun pulls too, about 46 % as strongly as the Moon.`);
+    out.push(kind==='spring'?`Near new or full moon, Sun and Moon pull in a line and add up: a <b>spring tide</b>. Range ≈ ${R} × ${fmt(r.f,2)} ≈ <b>${rg} m</b>.`
+      :kind==='neap'?`Near a half moon, Sun and Moon pull at right angles and partly cancel: a <b>neap tide</b>. Range ≈ ${R} × ${fmt(r.f,2)} ≈ <b>${rg} m</b>.`
+      :`Sun and Moon are partly lined up, so the tide is in between. Range ≈ ${R} × ${fmt(r.f,2)} ≈ <b>${rg} m</b>.`);
+    out.push(`This month the tide swings between ${fmt(r.spring,2)} m (spring) and ${fmt(r.neap,2)} m (neap).`);
+    out.push(`Try it: move the days since new moon slider to 7.5 and then to 15, and watch the tidal range change.`); return out; }
+  out.push({upwelling:`Wind blows along a coast and pushes the surface water out to sea. Cold water from below rises up to replace it.`,
+    conveyor:`Near the poles, icy winds cool the sea, and freezing sea ice leaves its salt behind in the water.`,
+    tank:`In a clear tank of room-temperature water, we gently pour coloured water and watch where it goes.`}[id]
+    +` This water is ${T} °C with ${S} g of salt in each kg (g/kg).`);
+  out.push(`<b>Density</b> is how heavy a fixed amount of water is (kg in 1 m³). Colder or saltier water is <b>denser</b>, so it sinks under lighter water.`);
+  out.push(`Here the density is about <b>${d} kg/m³</b> (fresh water is 1000). Each extra gram of salt adds about 0.78; warming takes some away.`);
+  out.push(r.fate==='deep'?`That is at least 1027.8, as heavy as deep ocean water, so it would <b>sink to the deep ocean</b>${id==='conveyor'?' and creep along the floor for centuries: the ocean conveyor':''}.`
+    :r.fate==='mid'?`That is between 1025.8 and 1027.8, so it would <b>sink to middle depths</b>, not all the way down.`
+    :`That is below 1025.8, light enough to <b>stay at the surface</b>${id==='upwelling'?'; the upwelled water warms and spreads, bringing food for fish':''}.`);
+  out.push(`Try it: lower the temperature or raise the salinity slider and watch the water sink deeper.`);
+  return out; },
 talk(p,r,ex){ const a={T:fmt(r.T,1),S:fmt(r.S,1),d:fmt(r.d,1),f:tx('f.'+r.fate),day:fmt(r.day,1),R:fmt(r.R,1),rg:fmt(r.range,2)};
   return [tx(ex.id==='tides'?'t1t':'t1',a),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

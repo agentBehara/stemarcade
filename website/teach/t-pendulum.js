@@ -21,15 +21,14 @@ calc(p){ const T=per(p.L,p.g); return {T,f:1/T,n:60/T,TE:per(p.L,9.8)}; },
 vals(p,r,ex){ return [[tx('v.T'),fmt(r.T)+' s'],[tx('v.f'),fmt(r.f)+' Hz'],[tx('v.n'),fmt(r.n)],[tx('v.TE'),fmt(r.TE)+' s']]; },
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r,ex){ const L=fmt(p.L), g=fmt(p.g), out=[];
-  out.push({swing:`A playground swing hangs on ropes ${L} m (metres) long.`,
-    clock:`A grandfather clock has a pendulum ${L} m long.`,
-    moon:`A pendulum ${L} m long swings on the Moon, where gravity is weak.`,
-    bell:`A temple bell hangs on a rope ${L} m long.`}[ex.id]);
-  out.push(`A pendulum's <b>period</b> is the time for one full swing, there and back. It depends only on the <b>length</b> and on gravity (g = ${g} m/s² here), not on how heavy it is.`);
-  out.push(`Working: ${L} ÷ ${g} = ${fmt(p.L/p.g)}. Its square root is ${fmt(Math.sqrt(p.L/p.g))}. Times 6.28 (that is 2 × π) gives <b>${fmt(r.T)} s</b> (seconds) for one swing.`);
-  out.push(`So it makes about ${fmt(r.n)} full swings every minute. A longer pendulum swings more slowly; four times the length doubles the time.`+(ex.id==='moon'?` On Earth the same pendulum would take only ${fmt(r.TE)} s.`:''));
-  out.push(`Try it: make the length longer and watch the ⏱ timer count fewer swings.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const L=fmt(p.L), g=fmt(p.g), out=[], S=(k,v)=>tx('sw.'+k,v), v={L,g,x:fmt(p.L/p.g),sq:fmt(Math.sqrt(p.L/p.g)),T:fmt(r.T),n:fmt(r.n),TE:fmt(r.TE)};
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  if(['swing','clock','moon','bell'].includes(ex.id)) out.push(S(ex.id,v));
+  out.push(S('idea',v));
+  out.push(S('calc',v));
+  out.push(S('perMin',v)+(ex.id==='moon'?' '+S('earth',v):''));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const o={L:fmt(p.L),g:fmt(p.g),T:fmt(r.T),n:fmt(r.n),T4:fmt(2*r.T),L4:fmt(4*p.L),TE:fmt(r.TE)};
   return [tx('t1',o),tx('t2',o),tx('t3.'+ex.id),tx('t4.'+ex.id,o),tx('t5'),tx('t6',o)]; },
@@ -115,6 +114,7 @@ tests:[
 ],
 i18n:{
  en:{
+  "sw.swing":"A playground swing hangs on ropes {L} m (metres) long.","sw.clock":"A grandfather clock has a pendulum {L} m long.","sw.moon":"A pendulum {L} m long swings on the Moon, where gravity is weak.","sw.bell":"A temple bell hangs on a rope {L} m long.","sw.idea":"A pendulum's <b>period</b> is the time for one full swing, there and back. It depends only on the <b>length</b> and on gravity (g = {g} m/s² here), not on how heavy it is.","sw.calc":"Working: {L} ÷ {g} = {x}. Its square root is {sq}. Times 6.28 (that is 2 × π) gives <b>{T} s</b> (seconds) for one swing.","sw.perMin":"So it makes about {n} full swings every minute. A longer pendulum swings more slowly; four times the length doubles the time.","sw.earth":"On Earth the same pendulum would take only {TE} s.","sw.try":"Try it: make the length longer and watch the ⏱ timer count fewer swings.",
   "name":"Simple Pendulum",
   "t5":"Before pendulum clocks, people used sundials (the shadow of a stick), water clocks (water dripping from a pot, like India's ghati) and sand-glasses. Galileo saw that a swinging lamp always takes the same time; pendulum clocks came from this.","t6":"Units of time: 60 seconds = 1 minute, 60 minutes = 1 hour, 24 hours = 1 day. The SI unit of time is the second (s). This pendulum: {T} s per swing, {n} swings a minute.",
   "fsub":"T = time period for one full swing, there and back (s) · L = length from the pivot to the centre of the bob (m) · g = gravity (m/s²)",
@@ -141,6 +141,7 @@ i18n:{
   "c.n":"{n} swings","c.moon":"Moon: g = {g} m/s²","c.earth":"Earth","c.L":"length L (m)","c.T":"period T (s)"
  },
  es:{
+  "sw.swing":"Un columpio del parque cuelga de cuerdas de {L} m (metros) de largo.","sw.clock":"Un reloj de pie tiene un péndulo de {L} m de largo.","sw.moon":"Un péndulo de {L} m de largo oscila en la Luna, donde la gravedad es débil.","sw.bell":"Una campana de templo cuelga de una cuerda de {L} m de largo.","sw.idea":"El <b>período</b> de un péndulo es el tiempo de una oscilación completa, ida y vuelta. Depende solo de la <b>longitud</b> y de la gravedad (aquí g = {g} m/s²), no de cuánto pesa.","sw.calc":"Cálculo: {L} ÷ {g} = {x}. Su raíz cuadrada es {sq}. Por 6,28 (es decir, 2 × π) da <b>{T} s</b> (segundos) por oscilación.","sw.perMin":"Así que hace unas {n} oscilaciones completas cada minuto. Un péndulo más largo oscila más despacio; cuatro veces la longitud duplica el tiempo.","sw.earth":"En la Tierra el mismo péndulo tardaría solo {TE} s.","sw.try":"Pruébalo: haz más larga la longitud y mira cómo el cronómetro ⏱ cuenta menos oscilaciones.",
   "name":"Péndulo simple",
   "t5":"Antes de los relojes de péndulo se usaban relojes de sol (la sombra de un palo), relojes de agua (agua que gotea de una vasija, como el ghati de la India) y relojes de arena. Galileo vio que una lámpara que oscila tarda siempre lo mismo; de ahí nacieron los relojes de péndulo.","t6":"Unidades de tiempo: 60 segundos = 1 minuto, 60 minutos = 1 hora, 24 horas = 1 día. La unidad SI de tiempo es el segundo (s). Este péndulo: {T} s por oscilación, {n} oscilaciones por minuto.",
   "fsub":"T = periodo de una oscilación completa, ida y vuelta (s) · L = longitud del punto de giro al centro de la masa (m) · g = gravedad (m/s²)",
@@ -167,6 +168,7 @@ i18n:{
   "c.n":"{n} oscilaciones","c.moon":"Luna: g = {g} m/s²","c.earth":"Tierra","c.L":"longitud L (m)","c.T":"periodo T (s)"
  },
  hi:{
+  "sw.swing":"खेल के मैदान का झूला {L} m (मीटर) लंबी रस्सियों पर लटका है।","sw.clock":"एक बड़ी दीवार-घड़ी का लोलक {L} m लंबा है।","sw.moon":"{L} m लंबा लोलक चंद्रमा पर झूलता है, जहाँ गुरुत्व कमज़ोर है।","sw.bell":"मंदिर की घंटी {L} m लंबी रस्सी पर लटकी है।","sw.idea":"लोलक का <b>आवर्तकाल</b> एक पूरे दोलन, जाने और लौटने, का समय है। यह केवल <b>लंबाई</b> और गुरुत्व (यहाँ g = {g} m/s²) पर निर्भर करता है, इस पर नहीं कि वह कितना भारी है।","sw.calc":"हल: {L} ÷ {g} = {x}। इसका वर्गमूल {sq} है। 6.28 (यानी 2 × π) से गुणा करने पर एक दोलन के लिए <b>{T} s</b> (सेकंड) मिलते हैं।","sw.perMin":"यानी यह हर मिनट लगभग {n} पूरे दोलन करता है। लंबा लोलक धीरे झूलता है; चार गुना लंबाई से समय दोगुना होता है।","sw.earth":"पृथ्वी पर यही लोलक केवल {TE} s लेता।","sw.try":"करके देखिए: लंबाई बढ़ाइए और ⏱ टाइमर को कम दोलन गिनते देखिए।",
   "name":"सरल लोलक",
   "t5":"लोलक घड़ियों से पहले लोग धूपघड़ी (छड़ी की छाया), जलघड़ी (घड़े से टपकता पानी, जैसे भारत की घटिका) और रेतघड़ी से समय नापते थे। गैलीलियो ने देखा कि झूलता दीपक हर बार बराबर समय लेता है; इसी से लोलक घड़ियाँ बनीं।","t6":"समय के मात्रक: 60 सेकंड = 1 मिनट, 60 मिनट = 1 घंटा, 24 घंटे = 1 दिन। समय का SI मात्रक सेकंड (s) है। यह लोलक: एक दोलन {T} s, एक मिनट में {n} दोलन।",
   "fsub":"T = एक पूरे दोलन (जाना और लौटना) का आवर्तकाल (s) · L = धुरी से गोलक के केंद्र तक लंबाई (m) · g = गुरुत्वीय त्वरण (m/s²)",
@@ -193,6 +195,7 @@ i18n:{
   "c.n":"{n} दोलन","c.moon":"चंद्रमा: g = {g} m/s²","c.earth":"पृथ्वी","c.L":"लंबाई L (m)","c.T":"आवर्तकाल T (s)"
  },
  te:{
+  "sw.swing":"ఆటస్థలంలోని ఊయల {L} m (మీటర్లు) పొడవైన తాళ్ళకు వేలాడుతోంది.","sw.clock":"ఒక పెద్ద గోడ గడియారం లోలకం {L} m పొడవు.","sw.moon":"{L} m పొడవైన లోలకం గురుత్వం బలహీనంగా ఉండే చంద్రునిపై ఊగుతుంది.","sw.bell":"ఒక గుడి గంట {L} m పొడవైన తాడుకు వేలాడుతోంది.","sw.idea":"లోలకం <b>ఆవర్తన కాలం</b> అంటే ఒక పూర్తి డోలనానికి, అటు వెళ్ళి తిరిగి రావడానికి, పట్టే కాలం. అది <b>పొడవు</b> మీద, గురుత్వం (ఇక్కడ g = {g} m/s²) మీద మాత్రమే ఆధారపడుతుంది, అది ఎంత బరువుందో దానిపై కాదు.","sw.calc":"లెక్క: {L} ÷ {g} = {x}. దాని వర్గమూలం {sq}. 6.28 (అంటే 2 × π) తో గుణిస్తే ఒక డోలనానికి <b>{T} s</b> (సెకన్లు) వస్తుంది.","sw.perMin":"కాబట్టి అది ప్రతి నిమిషం సుమారు {n} పూర్తి డోలనాలు చేస్తుంది. పొడవైన లోలకం నెమ్మదిగా ఊగుతుంది; నాలుగు రెట్ల పొడవు కాలాన్ని రెట్టింపు చేస్తుంది.","sw.earth":"భూమిపై అదే లోలకానికి కేవలం {TE} s పడుతుంది.","sw.try":"ప్రయత్నించండి: పొడవును పెంచి ⏱ టైమర్ తక్కువ డోలనాలు లెక్కించడం చూడండి.",
   "name":"లఘు లోలకం",
   "t5":"లోలక గడియారాల కంటే ముందు ప్రజలు సూర్య గడియారం (కర్ర నీడ), నీటి గడియారం (కుండ నుండి కారే నీరు, మన ఘటిక) మరియు ఇసుక గడియారంతో కాలాన్ని కొలిచేవారు. ఊగే దీపం ప్రతిసారీ సమాన కాలం తీసుకుంటుందని గెలీలియో గమనించాడు; దాని నుండే లోలక గడియారాలు వచ్చాయి.","t6":"కాలానికి ప్రమాణాలు: 60 సెకన్లు = 1 నిమిషం, 60 నిమిషాలు = 1 గంట, 24 గంటలు = 1 రోజు. కాలానికి SI ప్రమాణం సెకను (s). ఈ లోలకం: ఒక డోలనానికి {T} s, నిమిషానికి {n} డోలనాలు.",
   "fsub":"T = ఒక పూర్తి డోలనానికి (వెళ్ళి తిరిగి రావడం) ఆవర్తన కాలం (s) · L = ఆధార బిందువు నుండి గోళం కేంద్రం వరకు పొడవు (m) · g = గురుత్వ త్వరణం (m/s²)",
@@ -219,6 +222,7 @@ i18n:{
   "c.n":"{n} డోలనాలు","c.moon":"చంద్రుడు: g = {g} m/s²","c.earth":"భూమి","c.L":"పొడవు L (m)","c.T":"ఆవర్తన కాలం T (s)"
  },
  ta:{
+  "sw.swing":"விளையாட்டு மைதான ஊஞ்சல் {L} m (மீட்டர்) நீளக் கயிறுகளில் தொங்குகிறது.","sw.clock":"ஒரு பெரிய சுவர்க் கடிகாரத்தின் ஊசல் {L} m நீளம்.","sw.moon":"{L} m நீள ஊசல் ஈர்ப்பு பலவீனமான நிலவில் ஆடுகிறது.","sw.bell":"ஒரு கோயில் மணி {L} m நீளக் கயிற்றில் தொங்குகிறது.","sw.idea":"ஊசலின் <b>அலைவு நேரம்</b> என்பது ஒரு முழு அலைவுக்கு, போய்த் திரும்ப, ஆகும் நேரம். அது <b>நீளத்தையும்</b> ஈர்ப்பையும் (இங்கே g = {g} m/s²) மட்டுமே சார்ந்தது, அது எவ்வளவு கனம் என்பதை அல்ல.","sw.calc":"கணக்கு: {L} ÷ {g} = {x}. அதன் வர்க்கமூலம் {sq}. 6.28 (அதாவது 2 × π) ஆல் பெருக்கினால் ஓர் அலைவுக்கு <b>{T} s</b> (விநாடி) கிடைக்கிறது.","sw.perMin":"எனவே அது ஒவ்வொரு நிமிடமும் சுமார் {n} முழு அலைவுகள் செய்கிறது. நீளமான ஊசல் மெதுவாக ஆடுகிறது; நான்கு மடங்கு நீளம் நேரத்தை இரு மடங்காக்கும்.","sw.earth":"பூமியில் அதே ஊசலுக்கு {TE} s மட்டுமே ஆகும்.","sw.try":"முயன்று பாருங்கள்: நீளத்தைக் கூட்டி, ⏱ நேரமானி குறைவான அலைவுகளை எண்ணுவதைப் பாருங்கள்.",
   "name":"தனி ஊசல்",
   "t5":"ஊசல் கடிகாரங்களுக்கு முன், மக்கள் சூரியக் கடிகாரம் (குச்சியின் நிழல்), நீர்க் கடிகாரம் (பானையிலிருந்து சொட்டும் நீர், நம் நாழிகை வட்டில்), மணல் கடிகாரம் ஆகியவற்றால் நேரத்தை அளந்தனர். ஆடும் விளக்கு ஒவ்வொரு முறையும் சம நேரம் எடுப்பதைக் கலிலியோ கவனித்தார்; அதிலிருந்து ஊசல் கடிகாரங்கள் வந்தன.","t6":"நேர அலகுகள்: 60 விநாடிகள் = 1 நிமிடம், 60 நிமிடங்கள் = 1 மணி, 24 மணி = 1 நாள். நேரத்தின் SI அலகு விநாடி (s). இந்த ஊசல்: ஓர் அலைவுக்கு {T} s, நிமிடத்திற்கு {n} அலைவுகள்.",
   "fsub":"T = ஒரு முழு அலைவுக்கான (சென்று திரும்புதல்) அலைவு நேரம் (s) · L = தொங்கு புள்ளியிலிருந்து குண்டின் மையம் வரை நீளம் (m) · g = ஈர்ப்பு முடுக்கம் (m/s²)",
@@ -245,6 +249,7 @@ i18n:{
   "c.n":"{n} அலைவுகள்","c.moon":"நிலவு: g = {g} m/s²","c.earth":"பூமி","c.L":"நீளம் L (m)","c.T":"அலைவு நேரம் T (s)"
  },
  kn:{
+  "sw.swing":"ಆಟದ ಮೈದಾನದ ಉಯ್ಯಾಲೆ {L} m (ಮೀಟರ್) ಉದ್ದದ ಹಗ್ಗಗಳಿಗೆ ನೇತಾಡುತ್ತಿದೆ.","sw.clock":"ಒಂದು ದೊಡ್ಡ ಗೋಡೆ ಗಡಿಯಾರದ ಲೋಲಕ {L} m ಉದ್ದ.","sw.moon":"{L} m ಉದ್ದದ ಲೋಲಕ ಗುರುತ್ವ ದುರ್ಬಲವಾಗಿರುವ ಚಂದ್ರನ ಮೇಲೆ ತೂಗಾಡುತ್ತದೆ.","sw.bell":"ಒಂದು ದೇವಾಲಯದ ಗಂಟೆ {L} m ಉದ್ದದ ಹಗ್ಗಕ್ಕೆ ನೇತಾಡುತ್ತಿದೆ.","sw.idea":"ಲೋಲಕದ <b>ಆವರ್ತ ಕಾಲ</b> ಎಂದರೆ ಒಂದು ಪೂರ್ಣ ಆಂದೋಲನಕ್ಕೆ, ಹೋಗಿ ಹಿಂದಿರುಗಲು, ಬೇಕಾದ ಸಮಯ. ಅದು <b>ಉದ್ದ</b> ಮತ್ತು ಗುರುತ್ವದ (ಇಲ್ಲಿ g = {g} m/s²) ಮೇಲೆ ಮಾತ್ರ ಅವಲಂಬಿಸಿದೆ, ಅದು ಎಷ್ಟು ಭಾರ ಎಂಬುದರ ಮೇಲಲ್ಲ.","sw.calc":"ಲೆಕ್ಕ: {L} ÷ {g} = {x}. ಅದರ ವರ್ಗಮೂಲ {sq}. 6.28 (ಅಂದರೆ 2 × π) ರಿಂದ ಗುಣಿಸಿದರೆ ಒಂದು ಆಂದೋಲನಕ್ಕೆ <b>{T} s</b> (ಸೆಕೆಂಡು) ಸಿಗುತ್ತದೆ.","sw.perMin":"ಆದ್ದರಿಂದ ಅದು ಪ್ರತಿ ನಿಮಿಷ ಸುಮಾರು {n} ಪೂರ್ಣ ಆಂದೋಲನಗಳನ್ನು ಮಾಡುತ್ತದೆ. ಉದ್ದದ ಲೋಲಕ ನಿಧಾನವಾಗಿ ತೂಗುತ್ತದೆ; ನಾಲ್ಕು ಪಟ್ಟು ಉದ್ದ ಸಮಯವನ್ನು ಎರಡರಷ್ಟು ಮಾಡುತ್ತದೆ.","sw.earth":"ಭೂಮಿಯ ಮೇಲೆ ಅದೇ ಲೋಲಕಕ್ಕೆ ಕೇವಲ {TE} s ಬೇಕಾಗುತ್ತಿತ್ತು.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಉದ್ದವನ್ನು ಹೆಚ್ಚಿಸಿ ⏱ ಟೈಮರ್ ಕಡಿಮೆ ಆಂದೋಲನಗಳನ್ನು ಎಣಿಸುವುದನ್ನು ನೋಡಿ.",
   "name":"ಸರಳ ಲೋಲಕ",
   "t5":"ಲೋಲಕ ಗಡಿಯಾರಗಳಿಗಿಂತ ಮೊದಲು ಜನರು ಸೂರ್ಯ ಗಡಿಯಾರ (ಕೋಲಿನ ನೆರಳು), ನೀರಿನ ಗಡಿಯಾರ (ಮಡಕೆಯಿಂದ ತೊಟ್ಟಿಕ್ಕುವ ನೀರು, ನಮ್ಮ ಘಟಿಕೆ) ಮತ್ತು ಮರಳು ಗಡಿಯಾರದಿಂದ ಸಮಯ ಅಳೆಯುತ್ತಿದ್ದರು. ತೂಗಾಡುವ ದೀಪ ಪ್ರತಿ ಬಾರಿ ಸಮಾನ ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುವುದನ್ನು ಗೆಲಿಲಿಯೋ ಗಮನಿಸಿದರು; ಅದರಿಂದ ಲೋಲಕ ಗಡಿಯಾರಗಳು ಬಂದವು.","t6":"ಸಮಯದ ಏಕಮಾನಗಳು: 60 ಸೆಕೆಂಡು = 1 ನಿಮಿಷ, 60 ನಿಮಿಷ = 1 ಗಂಟೆ, 24 ಗಂಟೆ = 1 ದಿನ. ಸಮಯದ SI ಏಕಮಾನ ಸೆಕೆಂಡು (s). ಈ ಲೋಲಕ: ಒಂದು ಆಂದೋಲನಕ್ಕೆ {T} s, ನಿಮಿಷಕ್ಕೆ {n} ಆಂದೋಲನಗಳು.",
   "fsub":"T = ಒಂದು ಪೂರ್ಣ ಆಂದೋಲನದ (ಹೋಗಿ ಹಿಂತಿರುಗುವುದು) ಆವರ್ತ ಕಾಲ (s) · L = ತೂಗುಬಿಂದುವಿನಿಂದ ಗುಂಡಿನ ಕೇಂದ್ರದವರೆಗಿನ ಉದ್ದ (m) · g = ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ (m/s²)",

@@ -29,6 +29,32 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='tests') return [[tx('v.tests'),fmt(r.k)],[tx('v.pass'),fmt(r.pass)],[tx('v.fail'),fmt(r.fail)]];
   if(id==='api') return [[tx('v.feat'),fmt(r.k)],[tx('v.own'),fmt(r.own)],[tx('v.lib'),fmt(r.lib)]];
   return [[tx('v.bugs'),fmt(r.k)],[tx('v.revs'),fmt(r.n)],[tx('v.caught'),fmt(r.caught)],[tx('v.left'),fmt(r.left)]]; },
+simple(p,r,ex){ const out=[], id=ex.id, pl=(n,a,b)=>n+' '+(n===1?a:b);
+  if(id==='cycle'){ out.push(`A team of ${r.n} ${r.n===1?'person':'people'} builds a school canteen app in ${pl(r.k,'short round','short rounds')} of 2 weeks each.`);
+    out.push('Software is built in a <b>cycle</b>: ask users what they need, plan, write the code, test it, release it, then listen and improve.');
+    out.push(`${r.k} ${r.k===1?'round':'rounds'} × 2 weeks = <b>${r.weeks} weeks</b>. Each round ends with a working, tested app that users can try.`);
+    out.push('Small rounds catch mistakes early: users say what is wrong before the team builds too much of the wrong thing.');
+    out.push('Try it: add more rounds. The app gets better step by step, and the weeks add up.'); return out; }
+  if(id==='git'){ out.push(`${r.n} ${r.n===1?'programmer works':'programmers work'} on a game together. Each makes ${pl(r.k,'saved change','saved changes')} (commits) this sprint.`);
+    out.push('<b>Version control</b> keeps every saved change, so the team can share work, see who changed what, and undo mistakes.');
+    out.push(`Changes: ${r.n} × ${r.k} = <b>${r.commits} commits</b>. Pairs of people who may need to talk: ${r.n} × ${r.n-1} ÷ 2 = <b>${r.paths}</b>.`);
+    out.push(r.n<2?'Working alone, there is nobody to clash with, but also nobody to check your work.':'More people means many more pairs to keep in step, so clear messages and small changes matter.');
+    out.push('Try it: double the team. The number of pairs grows much faster than the team.'); return out; }
+  if(id==='tests'){ out.push(`A ticket price rule (price depends on age) is checked with ${pl(r.k,'test','tests')}. Each test gives an age and the price it should get.`);
+    out.push('A <b>test</b> runs the code with an input and compares the result with the expected answer. Good tests try normal ages, edge ages (like exactly 60) and wrong input (like −3).');
+    out.push(`${r.pc}% of ${r.k} ${Number.isInteger(r.k*r.pc/100)?'pass':'is about '+r.pass}: <b>${r.pass} pass</b>, <b>${r.fail} fail</b>.`);
+    out.push(r.fail?'Each failing test points to a bug (a mistake in the code). Find it, fix it, then run all the tests again.':'Every test passes. That is good, but only as good as the tests you wrote.');
+    out.push('Try it: lower the pass rate. More tests turn red, each one a bug to fix.'); return out; }
+  if(id==='api'){ out.push(`A weather app needs ${pl(r.k,'feature','features')}, like maps and temperatures.`);
+    out.push('A <b>library</b> is tested code you can reuse. An <b>API</b> is a set of requests another program understands, like "weather for this city?".');
+    out.push(`From scratch: about ${r.k} × 500 = ${fmt(r.own)} lines. With a library and an API: about ${r.k} × 40 = ${fmt(r.lib)} lines.`);
+    out.push(`That saves about <b>${fmt(r.saved)} lines</b>. Read the documentation, credit the source and check the licence.`);
+    out.push('Try it: add features. The lines saved grow with every feature.'); return out; }
+  out.push(`A program has ${pl(r.k,'bug','bugs')} (${r.k===1?'a mistake':'mistakes'}). ${pl(r.n,'reviewer reads','reviewers read')} the code before it is released.`);
+  out.push('In a <b>code review</b>, other programmers read the change line by line. A second pair of eyes catches mistakes the writer missed.');
+  out.push(`They catch ${r.pc}% of ${r.k}${Number.isInteger(r.k*r.pc/100)?'':' (about '+r.caught+')'}: <b>${r.caught} found</b> before release, <b>${r.left} left</b> for users to meet.`);
+  out.push('Some bugs stop the program running, some crash it, and some quietly give wrong answers. Tests and reviews find different kinds.');
+  out.push('Try it: raise the share caught. Fewer bugs slip through to users.'); return out; },
 talk(p,r,ex){ const id=ex.id, v={n:fmt(r.n),k:fmt(r.k),w:fmt(r.weeks),pa:fmt(r.paths),c:fmt(r.commits),ps:fmt(r.pass),f:fmt(r.fail),o:fmt(r.own),l:fmt(r.lib),s:fmt(r.saved),ca:fmt(r.caught),le:fmt(r.left),p:fmt(r.pc)};
   return [tx('t1.'+id,v),tx('t2.'+id),tx('t3'),tx('t4'),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

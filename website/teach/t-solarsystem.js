@@ -33,6 +33,33 @@ calc(p){ const n=clamp(Math.round(+p.n||3),1,8), D=clamp(+p.D||22,1,1000), i=n-1
   return {n,D,i,a,km,lt,T:YR[i],days:YR[i]*365.25,dia:DI[i],mDist,mSize,nep:30.05*1.496e8*k/100,prox:4.24*9.46e12*k/1e5}; },
 vals(p,r,ex){ return [[tx('p.n'),fmt(r.n)+' · '+pn(r.n)],[tx('v.dist'),fmt(r.a,2)+' AU = '+fmt(r.km,0)+' '+tx('u.mkm')],[tx('v.dia'),fmt(r.dia)+' km'],[tx('v.year'),fmt(r.T,2)+' ('+fmt(r.days,0)+' '+tx('u.d')+')'],
   [tx('v.lt'),fmt(r.lt,1)+' '+tx('u.min')],[tx('v.mod',{D:fmt(r.D)}),fmt(r.mSize,1)+' mm · '+fmt(r.mDist,1)+' m'],[tx('v.prox'),fmt(r.prox,0)+' km']]; },
+simple(p,r,ex){ const P=pn(r.n), a=fmt(r.a,2), lt=fmt(r.lt,1), D=fmt(r.D), s=fmt(r.mSize,1), m=fmt(r.mDist,1), T=fmt(r.T,2), dd=fmt(r.days,0), id=ex.id, out=[];
+  const light=`Light covers 1 AU (the Sun–Earth distance, 149.6 million km) in about 8.3 minutes. ${P} is ${a} AU from the Sun, so sunlight takes ${a} × 8.3 ≈ <b>${lt} min</b> to get there.`;
+  const model=`Shrink the Sun to a ${D} cm ball (cm: centimetres). Then ${P} is a tiny <b>${s} mm</b> bead (mm: millimetres) about <b>${m} m</b> away.`;
+  const year=`One year on ${P} (one trip round the Sun) lasts ${T} Earth year${r.T===1?"":"s"}, which is ${dd} days.`;
+  if(id==='scale'){ out.push(`You build a model of the solar system on a sports field. The Sun is a ball ${D} cm wide, and you look at planet ${r.n}: ${P}.`);
+    out.push(`Space is mostly <b>empty</b>: the planets are tiny, and the gaps between them are huge.`); out.push(model);
+    out.push(`In this model, even the nearest star (after the Sun) would be about ${fmt(r.prox,0)} km away!`); }
+  else if(id==='orbits'){ out.push(`${P} is planet number ${r.n} from the Sun, ${a} AU away (AU: the Sun–Earth distance, 149.6 million km).`);
+    out.push(`The Sun's <b>gravity</b> (its pull) keeps bending each planet's path into a loop round the Sun, called an <b>orbit</b>.`);
+    out.push(year); out.push(`Far planets have a longer loop and move more slowly, because the Sun's pull is weaker far away. So their years are longer.`); }
+  else if(id==='sky'){ out.push(`On a dark night you see many stars. ${P} looks like a steady bright star that slowly moves against them.`);
+    out.push(`Stars are distant <b>suns</b>. They seem to turn across the sky because Earth spins. The <b>Pole Star</b> sits almost above Earth's axis, so it stays nearly still and shows north.`);
+    out.push(`Planets do not make light: we see sunlight bouncing off them. ${light}`); }
+  else if(id==='moon'){ out.push(`Our Moon goes round Earth, 384 400 km away. Light from the Moon reaches us in only about 1.3 seconds.`);
+    out.push(`The Moon is Earth's only natural <b>satellite</b> (something that circles a planet). It has no air, no liquid water, and its pull is about 1/6 of Earth's.`);
+    out.push(`Compare with the planets: ${light}`); }
+  else if(id==='small'){ out.push(`Besides planets, the Sun has many <b>small bodies</b>. Here the board also shows ${P}, ${a} AU from the Sun.`);
+    out.push(`Asteroids are rocky pieces, most between Mars and Jupiter. Comets are icy balls that grow glowing tails near the Sun. A <b>meteor</b> (shooting star) is a speck burning up in our air.`);
+    out.push(year); }
+  else if(id==='mission'){ out.push(`Space agencies send satellites round Earth and probes to other worlds, such as ${P}, ${a} AU from the Sun.`);
+    out.push(`Radio messages travel at the <b>speed of light</b> (300 000 km every second). Even so, space is so big that messages take minutes to reach the planets.`);
+    out.push(light); out.push(`That is why a rover on another planet cannot be driven live with a joystick: each command arrives minutes late.`); }
+  else { out.push(`Our Sun is one star among a few hundred billion in the <b>Milky Way</b> galaxy (a huge group of stars).`);
+    out.push(`A <b>light-year</b> is a distance: how far light goes in one year, 9.46 million million km. The nearest star is 4.2 light-years away.`);
+    out.push(model); out.push(`In the same model, the nearest star would be about ${fmt(r.prox,0)} km away.`); }
+  out.push(`Try it: move the planet number slider and watch ${id==='scale'||id==='galaxy'?'the model size and distance':'the sunlight time and the year length'} change in the right panel.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{p:pn(r.n),a:fmt(r.a,2),km:fmt(r.km,0),lt:fmt(r.lt,1),T:fmt(r.T,2),D:fmt(r.D),s:fmt(r.mSize,1),m:fmt(r.mDist,1)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t;

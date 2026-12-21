@@ -33,6 +33,21 @@ calc(p){ const lat=clamp(+p.lat||0,-90,90), day=clamp(Math.round(+p.day||1),1,36
 vals(p,r,ex){ return [[tx('p.lat'),fmt(Math.abs(r.lat),1)+'° '+(r.lat>=0?'N':'S')],[tx('p.day'),fmt(r.day,0)+' ('+date(r.day)+')'],[tx('p.tilt'),fmt(r.eps,1)+'°'],
   [tx('v.dec'),fmt(r.dec,1)+'°'],[tx('v.h'),r.h>0?fmt(r.h,1)+'°':tx('v.below')],[tx('v.len'),fmt(r.len,1)+' h'],[tx('v.spread'),r.hp>0.6?fmt(r.spread,2)+' m²':'—'],
   [tx('v.ground'),fmt(r.ground,0)+' W/m²'],[tx('v.Q'),fmt(r.Q,0)+' W/m²'],[tx('v.shadow'),r.shadow<1e3?fmt(r.shadow,2)+' m':'—']]; },
+simple(p,r,ex){ const L=fmt(Math.abs(r.lat),1)+'° '+(r.lat>=0?'N':'S'), d=date(r.day), dec=Math.abs(r.dec)<0.05?'0° (the equator)':fmt(Math.abs(r.dec),1)+'° '+(r.dec>0?'N':'S'), h=fmt(r.h,1), gap=fmt(Math.abs(r.lat-r.dec),1), len=fmt(r.len,1), id=ex.id, out=[];
+  out.push(`It is ${d} (day ${fmt(r.day,0)} of the year) at latitude ${L} (how far north or south of the equator). Earth's axis is tilted ${fmt(r.eps,1)}°.`);
+  out.push({beam:`Shine a torch straight down: a small bright spot. Tilt it: the same light spreads into a bigger, <b>dimmer</b> patch. A low Sun does the same to sunlight.`,
+    daylength:`Because Earth is <b>tilted</b>, the half leaning toward the Sun gets long days and the other half short days. Far from the equator the swing is biggest.`,
+    orbit:`Seasons come from Earth's <b>tilt</b>, not its distance from the Sun. In June the north half leans toward the Sun; in December the south half does.`,
+    energy:`How much sunlight a place gets depends on how <b>high</b> the Sun climbs and how <b>long</b> it stays up.`}[id]);
+  out.push(r.eps<0.05?`With no tilt, the noon Sun is always overhead at the equator, so there are <b>no seasons</b>. Here the noon Sun is 90 − ${gap} = <b>${h}°</b> high.`
+    :`Today the noon Sun is overhead at latitude ${dec}. You are ${gap}° from there, so the noon Sun is ${r.h>0?`90 − ${gap} = <b>${h}°</b> high`:`below the horizon: it <b>never rises</b> today (polar night)`}.`);
+  out.push(r.h<=0?`With no sunrise, day length is 0 h and the ground gets no sunlight: deep winter.`
+    :id==='beam'?`A 1 m² beam spreads over <b>${fmt(r.spread,2)} m²</b> of ground, giving about ${fmt(r.ground,0)} W/m² (watts on each square metre) at noon on a clear day.`
+    :id==='orbit'?`Daylight lasts ${len} h. Earth's distance changes sunlight by only ${fmt(Math.abs(r.E0-1)*100,1)} % today, far too little to make seasons.`
+    :id==='energy'?`Daylight lasts ${len} h, so the 24-hour average sunlight above the air is about <b>${fmt(r.Q,0)} W/m²</b> (watts on each square metre).`
+    :r.len>=23.95?`The Sun <b>never sets</b>: 24 hours of daylight (midnight Sun).`:`Daylight lasts <b>${len} hours</b>; night lasts 24 − ${len} = ${fmt(24-r.len,1)} hours.`);
+  out.push(`Try it: ${id==='beam'?'move the day slider to December and watch the beam spread out':id==='orbit'?'set the tilt slider to 0 and watch the seasons disappear':'move the latitude slider toward a pole and watch the day length change'}.`);
+  return out; },
 talk(p,r,ex){ const L=fmt(Math.abs(r.lat),1)+'° '+(r.lat>=0?'N':'S');
   return [tx(r.h>0?'t1':'t1.dark',{L,d:date(r.day),dec:fmt(r.dec,1),h:fmt(r.h,1),s:fmt(r.spread,2),g:fmt(r.ground,0),len:fmt(r.len,1),Q:fmt(r.Q,0)}),
     tx('t2.'+ex.id,{e:fmt(r.eps,1),pct:fmt((r.E0-1)*100,1)}),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },

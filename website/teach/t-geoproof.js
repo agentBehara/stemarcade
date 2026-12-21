@@ -36,6 +36,32 @@ vals(p,r,ex){ const A=v=>fmt(v,1)+'°', M=v=>fmt(v)+' m';
   if(ex.id==='well') return [['AB',M(r.s)],['AM = MB',M(r.s/2)],['PM',M(r.hP)],['PA = PB',M(r.PA)]];
   if(ex.id==='truss') return [['AB',M(r.s)],['BC, CA',M(r.bc)+', '+M(r.ca)],['∠A, ∠B, ∠C',[r.a1,r.a2,r.a3].map(A).join(', ')]];
   return [[tx('v.med')+' AD',M(r.med)],['AG',M(r.AG)],['GD',M(r.GD)],['AG : GD','2 : 1']]; },
+simple(p,r,ex){ const out=[], A=v=>fmt(v,1)+'°', M=v=>fmt(v)+' m', id=ex.id;
+  const idea='A <b>proof</b> is a chain of steps. Each new fact needs a reason: something we were given, a definition, or a rule already proved. How the picture looks is never a reason.';
+  if(id==='scissors'){ out.push(`Scissor blades cross like an X. One angle between them is ${A(r.a1)} (degrees).`); out.push(idea);
+    out.push(`Angles side by side on a straight line add to 180°: the next angle is 180 − ${fmt(r.a1,1)} = ${A(180-r.a1)}.`);
+    out.push(`The angle opposite also sits next to that ${A(180-r.a1)} angle, so it is 180 − ${fmt(180-r.a1,1)} = <b>${A(r.a1)}</b>. Opposite angles are always <b>equal</b>.`);
+    out.push('Try it: open the scissors to 90°. All four angles become 90°.'); return out; }
+  if(id==='roof'){ out.push(`A roof frame is a triangle. Its two bottom angles are ${A(r.a1)} and ${A(r.a2)}.`); out.push(idea);
+    out.push('Draw a line through the top corner, parallel to the bottom (never meeting it). The two angles beside the top copy the bottom angles, and all three angles there make a straight line: 180°.');
+    out.push(`So the top angle is 180 − ${fmt(r.a1,1)} − ${fmt(r.a2,1)} = <b>${A(r.a3)}</b>. Every triangle's angles add up to 180°.`);
+    out.push('Try it: make both bottom angles bigger. The top angle gets smaller to keep the total at 180°.'); return out; }
+  if(id==='easel'){ out.push(`An easel has two equal legs, each ${M(r.s)} (metres), with ${A(r.a1)} between them at the top.`); out.push(idea);
+    out.push('Split the top angle in half with a line down the middle. The two halves are <b>congruent</b> (exactly the same shape and size): equal leg, equal half-angle and a shared middle line.');
+    out.push(`So the two bottom angles are equal: (180 − ${fmt(r.a1,1)}) ÷ 2 = <b>${A(r.iso.b)}</b> each.`);
+    out.push('Try it: open the top angle wider. Both bottom angles shrink together, always equal.'); return out; }
+  if(id==='well'){ out.push(`Two houses, A and B, are ${M(r.s)} (metres) apart. A well P is dug on the line that crosses AB at its middle, at a right angle.`); out.push(idea);
+    out.push(`The two triangles P-middle-A and P-middle-B are <b>congruent</b> (exactly the same shape and size): equal halves of ${M(r.s/2)}, a right angle each, and a shared side.`);
+    out.push(`So the well is the same distance from both houses: PA = PB ≈ <b>${M(r.PA)}</b>. Fair for both!`);
+    out.push('Try it: change the angle. P moves up or down the middle line, but stays equally far from A and B.'); return out; }
+  if(id==='truss'){ out.push(`A bridge frame uses triangles with sides ${M(r.s)}, ${M(r.bc)} and ${M(r.ca)} (metres).`); out.push(idea);
+    out.push('If two triangles have the same three sides, they are <b>congruent</b> (exactly the same shape and size). This is the side-side-side rule.');
+    out.push(`So these three lengths fix the angles too: ${A(r.a1)}, ${A(r.a2)} and ${A(r.a3)}. A triangle frame <b>cannot change shape</b>, which is why bridges use triangles.`);
+    out.push('Try it: change the angles. A new triangle appears, but each set of three sides gives only one shape.'); return out; }
+  out.push(`A median joins a corner of a triangle to the middle of the opposite side. Median AD is ${M(r.med)} (metres) long.`); out.push(idea);
+  out.push('The three medians all cross at one point G, the <b>centroid</b>: the balance point of a triangle-shaped plate. The proof uses similar triangles (same shape, different size).');
+  out.push(`G cuts the median 2 : 1: AG ≈ ${M(r.AG)} and GD ≈ ${M(r.GD)}. AG is <b>twice</b> GD.`);
+  out.push('Try it: change the angles. The triangle changes, but G always splits every median 2 : 1.'); return out; },
 talk(p,r,ex){ const o={a:fmt(r.a1,1),b:fmt(180-r.a1,1),c:fmt(r.a2,1),d:fmt(r.a3,1),s:fmt(r.s),e:fmt(r.iso.b,1),P:fmt(r.PA),m:fmt(r.med),g:fmt(r.AG),q:fmt(r.GD),bc:fmt(r.bc),ca:fmt(r.ca),
     abd:V3('A','B','D'),acd:V3('A','C','D'),pma:V3('P','M','A'),pmb:V3('P','M','B'),gde:V3('G','D','E'),gab:V3('G','A','B'),abc:V3('A','B','C'),pqr:V3('P','Q','R')};
   const n=NSTEP[ex.id], steps=[]; for(let i=1;i<=n;i++) steps.push(tx('r.'+ex.id+'.'+i,o));

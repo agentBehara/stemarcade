@@ -30,6 +30,22 @@ calc(p){ const m=PROP[p.mat]?p.mat:'fine sand', P=PROP[m], dh=clamp(+p.dh||0.1,0
   const i=dh/L, q=P.K*i, v=q/(P.n/100), tt=L/v; return {m,K:P.K,n:P.n,Sy:P.Sy,dh,L,i,q,v,tt,ty:yrs(tt),held:P.n*10,drain:P.Sy*10}; },
 vals(p,r,ex){ return [[tx('p.mat'),tx('m.'+r.m)],[tx('v.K'),fmt(r.K,r.K<0.01?4:2)+' m/day'],[tx('v.n'),fmt(r.n)+' %'],[tx('v.Sy'),fmt(r.Sy)+' %'],[tx('v.i'),fmt(r.i,4)],
   [tx('v.v'),fmt(r.v,r.v<0.01?6:3)+' m/day'],[tx('v.tt'),r.ty>=1?fmt(r.ty,1)+' '+tx('u.yr'):fmt(r.tt,1)+' '+tx('u.day')],[tx('v.held'),fmt(r.held)+' L · '+fmt(r.drain)+' L']]; },
+simple(p,r,ex){ const m=tx('m.'+r.m), dh=fmt(r.dh,1), L=fmt(r.L), id=ex.id, out=[];
+  const spd=r.v>=0.1?`${fmt(r.v,r.v<10?2:1)} m a day`:r.v>=0.001?`${fmt(r.v*1000,1)} mm a day`:r.v*365.25>=0.001?`${fmt(r.v*365250,1)} mm a year`:`less than 1 mm a year`;
+  const ty=r.ty, tt=ty<1?`${fmt(r.tt,0)} day${Math.round(r.tt)===1?'':'s'}`:ty<1e6?`${fmt(ty,ty<10?1:0)} years`:ty<1e9?`${fmt(ty/1e6,1)} million years`:`${fmt(ty/1e9,1)} billion years`;
+  out.push({well:`A village well is dug into ${m}. The water level drops ${dh} m over ${L} m toward the well.`,
+    plume:`Fuel leaks from a tank into ${m}, ${L} m uphill from a drinking-water well. The water level drops ${dh} m along the way.`,
+    artesian:`Rain soaks into a ${m} layer in the hills, trapped between clay layers. Its water level drops ${dh} m over ${L} m to a deep well.`,
+    jar:`We test ${m} in a jar of 1000 mL (1 litre), then imagine water seeping ${L} m through it with a ${dh} m drop in level.`}[id]);
+  out.push(id==='jar'?`<b>Porosity</b> is how much of the material is empty space between grains. Not all of that water can drain out: some clings to the grains.`
+    :`Groundwater is not an underground lake: it fills tiny gaps between grains. It flows from high water level to low, fast through gravel, very slowly through clay.`);
+  out.push(id==='jar'?`${m} is ${fmt(r.n)} % pore space: 1 m³ holds ${fmt(r.held)} L of water, but only ${fmt(r.drain)} L (${fmt(r.Sy)} %) drains out to a well.`
+    :`Slope = ${dh} ÷ ${L}: a drop of ${fmt(r.i*1000,r.i<0.001?3:1)} m for every 1000 m. Water speed = how easily it passes (${r.K<0.01?fmt(r.K*1000,1)+' mm':fmt(r.K,2)+' m'} a day) × slope ÷ pore share (${fmt(r.n)} %) ≈ <b>${spd}</b>.`);
+  out.push(id==='jar'?`Water creeps through ${m} at about ${spd}, so crossing ${L} m takes about ${tt}.`
+    :id==='plume'?`So the fuel reaches the well in about <b>${tt}</b>. Pollution moves with the water: that is why wells are kept far from tanks and dumps.`
+    :`So the water takes about <b>${tt}</b> to travel ${L} m.${id==='well'?' Pumping faster than this refills it makes the water table sink into a cone around the well.':' Old water like this is renewed very slowly.'}`);
+  out.push(`Try it: switch the aquifer material between clay and gravel and watch the travel time change hugely.`);
+  return out; },
 talk(p,r,ex){ const tt=r.ty>=1?fmt(r.ty,1)+' '+tx('u.yr'):fmt(r.tt,1)+' '+tx('u.day');
   return [tx('t1',{m:tx('m.'+r.m),dh:fmt(r.dh,1),L:fmt(r.L),v:fmt(r.v,r.v<0.01?6:3),tt,n:fmt(r.n),Sy:fmt(r.Sy)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

@@ -43,6 +43,21 @@ calc(p){ const [P,Q]=PQ(p), m=clamp(Math.round(+p.m)||1,1,10), n=clamp(Math.roun
   return {P,Q,D,f,d,m,n,R,M,ext,inf}; },
 vals(p,r,ex){ const u=' '+U(ex); return [['P',`(${tri(r.P)})`],['Q',`(${tri(r.Q)})`],['Δx, Δy, Δz',tri(r.D)+u],[tx('v.f'),fmt(r.f)+u],[tx('v.d'),fmt(r.d)+u],
   ['m : n',r.m+' : '+r.n],[tx(r.ext?'v.Re':'v.R'),r.inf?tx('noR'):`(${tri(r.R)})`],[tx('v.mid'),`(${tri(r.M)})`],[tx('v.pv'),'OP = '+vec(r.P)],[tx('v.pq'),'OQ − OP = '+vec(r.D)],[tx('v.oct'),'P: '+where(r.P)+';  Q: '+where(r.Q)]]; },
+simple(p,r,ex){ const out=[], u=U(ex), id=ex.id, g=v=>fmt(z0(v)), q=v=>Math.abs(v*100-Math.round(v*100))<1e-6?'=':'≈', sq=v=>fmt(z0(v)*z0(v));
+  const un={m:'m = metres',km:'km = kilometres','Å':'Å = ångströms, tiny units for atoms'}[u]||u;
+  out.push({drone:`A drone flies from its charging pad P(${tri(r.P)}) to a ceiling lamp Q(${tri(r.Q)}).`,
+    building:`A cable runs inside a building from a bottom corner P(${tri(r.P)}) to a top corner Q(${tri(r.Q)}).`,
+    flight:`A plane takes off at P(${tri(r.P)}) and climbs to a cruise point Q(${tri(r.Q)}).`,
+    molecule:`In a salt crystal, ion A sits at P(${tri(r.P)}) and ion B at Q(${tri(r.Q)}).`,
+    robot:`A robot arm's gripper is at P(${tri(r.P)}) and a box is at Q(${tri(r.Q)}).`}[id]+` The three numbers are along, across and up, in ${u} (${un}).`);
+  out.push('In space every point needs <b>three</b> numbers. The straight-line distance is <b>Pythagoras used twice</b>: once across the floor, once going up.');
+  out.push(`Steps from P to Q: ${g(r.D[0])}, ${g(r.D[1])} and ${r.D[2]<0?g(-r.D[2])+' down':g(r.D[2])+' up'}. Floor gap: square root of (${sq(r.D[0])} + ${sq(r.D[1])}) ${q(r.f)} ${fmt(r.f)} ${u}.`);
+  out.push(`Add the climb: square root of (${fmt(r.f)}² + ${sq(r.D[2])}) ${q(r.d)} <b>${fmt(r.d)} ${u}</b>.${r.d<1e-9?' P and Q are the same point.':''}`);
+  out.push(r.inf?'With m = n there is no outside point that splits the line that way: it would be infinitely far away.'
+    :r.ext?`R splits the line ${r.m} : ${r.n} from <b>outside</b> the segment: R = (${tri(r.R)}), on the line beyond the ${r.m>r.n?'Q':'P'} end.`
+    :r.m===r.n?`The halfway point R = (${tri(r.R)}).`:`R is ${r.m}/${r.m+r.n} of the way from P to Q: R = (${tri(r.R)}).`);
+  out.push('Try it: set both up numbers (z) to 0. The problem becomes a flat map, and Pythagoras is needed only once.');
+  return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,ex){ const u=U(ex);
   return [tx('t1',{p:tri(r.P),q:tri(r.Q),dx:fmt(z0(r.D[0])),dy:fmt(z0(r.D[1])),dz:fmt(z0(r.D[2])),u}),
     tx('t2',{f:fmt(r.f),dz:fmt(Math.abs(r.D[2])),d:fmt(r.d),u}),

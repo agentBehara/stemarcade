@@ -18,18 +18,17 @@ examples:[
 ],
 calc(p){ const V2=p.P1*p.V1/p.P2; return {V2,k:p.P1*p.V1}; },
 vals(p,r){ return [['P₁',fmt(p.P1)+' kPa'],['V₁',fmt(p.V1)+' mL'],['P₂',fmt(p.P2)+' kPa'],['V₂ = P₁V₁ ÷ P₂',fmt(r.V2)+' mL'],[tx('v.k'),fmt(r.k)],[tx('v.f'),'× '+fmt(r.V2/p.V1,2)]]; },
-simple(p,r,ex){ const P1=fmt(p.P1), V1=fmt(p.V1), P2=fmt(p.P2), f=r.V2/p.V1, out=[];
-  out.push({syringe:`A sealed syringe holds ${V1} mL (millilitres) of air at ${P1} kPa (kilopascals: how hard the gas presses). You move the plunger until the pressure is ${P2} kPa.`,
-    diver:`Deep underwater, a diver breathes out a ${V1} mL (millilitre) bubble where the pressure is ${P1} kPa (kilopascals: how hard it presses). The bubble floats to where the pressure is ${P2} kPa.`,
-    pump:`A bicycle pump holds ${V1} mL (millilitres) of air at ${P1} kPa (kilopascals: how hard the gas presses). Moving the handle changes the pressure to ${P2} kPa.`,
-    balloon:`A weather balloon holds ${V1} mL (millilitres) of gas at ${P1} kPa (kilopascals: how hard the gas presses). High in the sky the pressure is ${P2} kPa.`}[ex.id]);
-  out.push('<b>Boyle\'s law</b>: for the same gas at the same temperature, pressure × volume stays the same. Squeeze a gas into half the space and it presses twice as hard.');
-  out.push(`Start: pressure × volume = ${P1} × ${V1} = <b>${fmt(r.k)}</b>. This number does not change.`);
-  out.push(`New volume = ${fmt(r.k)} ÷ ${P2} = <b>${fmt(r.V2)} mL</b>. `+(f>1.0005?`The gas spreads out to ${fmt(f,2)} times its start, because the pressure on it fell.`
-    :f<0.9995?`The gas is squeezed to ${fmt(f,2)} × its start size, because the pressure on it rose.`:'The pressure did not change, so neither does the volume.'));
-  if(ex.id==='diver'&&f>1.0005) out.push('That is why divers must breathe out as they rise: air in the lungs grows too.');
-  if(ex.id==='balloon'&&f>1.0005) out.push('That is why weather balloons keep swelling as they rise, until they burst.');
-  out.push('Try it: raise the new pressure and watch the gas squeeze smaller; lower it and watch it grow.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const P1=fmt(p.P1), V1=fmt(p.V1), P2=fmt(p.P2), f=r.V2/p.V1, out=[], S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const o={P1,V1,P2,k:fmt(r.k),V2:fmt(r.V2),f:fmt(f,2)};
+  out.push(S('ex.'+ex.id,o));
+  out.push(S('law'));
+  out.push(S('start',o));
+  out.push(S('newV',o)+' '+S(f>1.0005?'grow':f<0.9995?'squeeze':'same',o));
+  if(ex.id==='diver'&&f>1.0005) out.push(S('diver'));
+  if(ex.id==='balloon'&&f>1.0005) out.push(S('balloon'));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const f=r.V2/p.V1; return [tx('t1',{P1:fmt(p.P1),V1:fmt(p.V1),k:fmt(r.k)}),tx(f<1?'t2s':'t2e',{k:fmt(r.k),P2:fmt(p.P2),V2:fmt(r.V2),f:fmt(f,2)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
@@ -104,6 +103,7 @@ tests:[
 // every string, by language; keys are written without the "boyle." prefix
 i18n:{
  en:{
+  "sw.ex.syringe":"A sealed syringe holds {V1} mL (millilitres) of air at {P1} kPa (kilopascals: how hard the gas presses). You move the plunger until the pressure is {P2} kPa.","sw.ex.diver":"Deep underwater, a diver breathes out a {V1} mL (millilitre) bubble where the pressure is {P1} kPa (kilopascals: how hard it presses). The bubble floats to where the pressure is {P2} kPa.","sw.ex.pump":"A bicycle pump holds {V1} mL (millilitres) of air at {P1} kPa (kilopascals: how hard the gas presses). Moving the handle changes the pressure to {P2} kPa.","sw.ex.balloon":"A weather balloon holds {V1} mL (millilitres) of gas at {P1} kPa (kilopascals: how hard the gas presses). High in the sky the pressure is {P2} kPa.","sw.law":"<b>Boyle's law</b>: for the same gas at the same temperature, pressure × volume stays the same. Squeeze a gas into half the space and it presses twice as hard.","sw.start":"Start: pressure × volume = {P1} × {V1} = <b>{k}</b>. This number does not change.","sw.newV":"New volume = {k} ÷ {P2} = <b>{V2} mL</b>.","sw.grow":"The gas spreads out to {f} times its start, because the pressure on it fell.","sw.squeeze":"The gas is squeezed to {f} × its start size, because the pressure on it rose.","sw.same":"The pressure did not change, so neither does the volume.","sw.diver":"That is why divers must breathe out as they rise: air in the lungs grows too.","sw.balloon":"That is why weather balloons keep swelling as they rise, until they burst.","sw.try":"Try it: raise the new pressure and watch the gas squeeze smaller; lower it and watch it grow.",
   "name":"Boyle's Law",
   "fsub":"same gas, same temperature:  V₂ = P₁V₁ ÷ P₂",
   "idea":"For a fixed amount of gas at constant temperature, pressure and volume are inversely proportional.",
@@ -130,6 +130,7 @@ i18n:{
   "und.depth":"depth {d} m → P₁ ≈ {p} kPa","und.rises":"rises to the surface (100 kPa)","und.squeezed":"squeezed to {v} mL → P₂ = {p} kPa"
  },
  es:{
+  "sw.ex.syringe":"Una jeringa cerrada contiene {V1} mL (mililitros) de aire a {P1} kPa (kilopascales: cuánto empuja el gas). Mueves el émbolo hasta que la presión es {P2} kPa.","sw.ex.diver":"Bajo el agua, un buzo suelta una burbuja de {V1} mL (mililitros) donde la presión es {P1} kPa (kilopascales: cuánto empuja). La burbuja sube hasta donde la presión es {P2} kPa.","sw.ex.pump":"Un inflador de bicicleta contiene {V1} mL (mililitros) de aire a {P1} kPa (kilopascales: cuánto empuja el gas). Al mover el mango, la presión cambia a {P2} kPa.","sw.ex.balloon":"Un globo meteorológico contiene {V1} mL (mililitros) de gas a {P1} kPa (kilopascales: cuánto empuja el gas). En lo alto del cielo la presión es {P2} kPa.","sw.law":"<b>Ley de Boyle</b>: para el mismo gas a la misma temperatura, presión × volumen se mantiene igual. Si aprietas un gas en la mitad de espacio, empuja el doble.","sw.start":"Inicio: presión × volumen = {P1} × {V1} = <b>{k}</b>. Este número no cambia.","sw.newV":"Volumen nuevo = {k} ÷ {P2} = <b>{V2} mL</b>.","sw.grow":"El gas se expande a {f} veces su tamaño inicial, porque bajó la presión sobre él.","sw.squeeze":"El gas se comprime a {f} × su tamaño inicial, porque subió la presión sobre él.","sw.same":"La presión no cambió, así que el volumen tampoco.","sw.diver":"Por eso los buzos deben soltar aire al subir: el aire de los pulmones también crece.","sw.balloon":"Por eso los globos meteorológicos se hinchan más y más al subir, hasta que revientan.","sw.try":"Pruébalo: sube la presión nueva y mira cómo el gas se comprime; bájala y mira cómo crece.",
   "name":"Ley de Boyle",
   "fsub":"mismo gas, misma temperatura:  V₂ = P₁V₁ ÷ P₂",
   "idea":"Para una cantidad fija de gas a temperatura constante, la presión y el volumen son inversamente proporcionales.",
@@ -156,6 +157,7 @@ i18n:{
   "und.depth":"profundidad {d} m → P₁ ≈ {p} kPa","und.rises":"sube a la superficie (100 kPa)","und.squeezed":"comprimido a {v} mL → P₂ = {p} kPa"
  },
  hi:{
+  "sw.ex.syringe":"एक बंद सिरिंज में {P1} kPa (किलोपास्कल: गैस कितनी ज़ोर से दबाती है) पर {V1} mL (मिलीलीटर) हवा है। आप पिस्टन को तब तक खिसकाते हैं जब तक दाब {P2} kPa न हो जाए।","sw.ex.diver":"पानी में गहरे, एक गोताखोर {V1} mL (मिलीलीटर) का बुलबुला छोड़ता है जहाँ दाब {P1} kPa (किलोपास्कल: कितनी ज़ोर से दबाता है) है। बुलबुला ऊपर वहाँ तक आता है जहाँ दाब {P2} kPa है।","sw.ex.pump":"साइकिल के पंप में {P1} kPa (किलोपास्कल: गैस कितनी ज़ोर से दबाती है) पर {V1} mL (मिलीलीटर) हवा है। हैंडल चलाने से दाब {P2} kPa हो जाता है।","sw.ex.balloon":"मौसम गुब्बारे में {P1} kPa (किलोपास्कल: गैस कितनी ज़ोर से दबाती है) पर {V1} mL (मिलीलीटर) गैस है। आसमान में ऊपर दाब {P2} kPa है।","sw.law":"<b>बॉयल का नियम</b>: एक ही गैस और एक ही ताप पर दाब × आयतन वही रहता है। गैस को आधी जगह में दबाइए तो वह दोगुनी ज़ोर से दबाती है।","sw.start":"शुरू में: दाब × आयतन = {P1} × {V1} = <b>{k}</b>। यह संख्या नहीं बदलती।","sw.newV":"नया आयतन = {k} ÷ {P2} = <b>{V2} mL</b>।","sw.grow":"गैस फैलकर शुरुआत की {f} गुना हो जाती है, क्योंकि उस पर दाब घट गया।","sw.squeeze":"गैस दबकर शुरुआती आकार की {f} × रह जाती है, क्योंकि उस पर दाब बढ़ गया।","sw.same":"दाब नहीं बदला, इसलिए आयतन भी नहीं बदलता।","sw.diver":"इसीलिए गोताखोरों को ऊपर आते समय साँस छोड़नी चाहिए: फेफड़ों की हवा भी फैलती है।","sw.balloon":"इसीलिए मौसम गुब्बारे ऊपर जाते-जाते फूलते रहते हैं, जब तक फट न जाएँ।","sw.try":"करके देखिए: नया दाब बढ़ाइए और गैस को छोटा होते देखिए; घटाइए और उसे बढ़ते देखिए।",
   "name":"बॉयल का नियम",
   "fsub":"वही गैस, वही ताप:  V₂ = P₁V₁ ÷ P₂",
   "idea":"स्थिर ताप पर गैस की निश्चित मात्रा का दाब और आयतन एक-दूसरे के व्युत्क्रमानुपाती होते हैं।",
@@ -182,6 +184,7 @@ i18n:{
   "und.depth":"गहराई {d} m → P₁ ≈ {p} kPa","und.rises":"सतह तक ऊपर आता है (100 kPa)","und.squeezed":"{v} mL तक दबाया → P₂ = {p} kPa"
  },
  te:{
+  "sw.ex.syringe":"మూసిన సిరంజిలో {P1} kPa (కిలోపాస్కల్: వాయువు ఎంత గట్టిగా నొక్కుతుంది) వద్ద {V1} mL (మిల్లీలీటర్లు) గాలి ఉంది. పీడనం {P2} kPa అయ్యే వరకు మీరు పిస్టన్‌ను కదిలిస్తారు.","sw.ex.diver":"నీటి లోతులో ఒక గజ ఈతగాడు పీడనం {P1} kPa (కిలోపాస్కల్: ఎంత గట్టిగా నొక్కుతుంది) ఉన్న చోట {V1} mL (మిల్లీలీటర్) బుడగను వదులుతాడు. బుడగ పీడనం {P2} kPa ఉన్న చోటికి పైకి తేలుతుంది.","sw.ex.pump":"సైకిల్ పంపులో {P1} kPa (కిలోపాస్కల్: వాయువు ఎంత గట్టిగా నొక్కుతుంది) వద్ద {V1} mL (మిల్లీలీటర్లు) గాలి ఉంది. హ్యాండిల్ కదిలిస్తే పీడనం {P2} kPa కి మారుతుంది.","sw.ex.balloon":"వాతావరణ బెలూన్‌లో {P1} kPa (కిలోపాస్కల్: వాయువు ఎంత గట్టిగా నొక్కుతుంది) వద్ద {V1} mL (మిల్లీలీటర్లు) వాయువు ఉంది. ఆకాశంలో పైన పీడనం {P2} kPa.","sw.law":"<b>బాయిల్ నియమం</b>: ఒకే వాయువుకు ఒకే ఉష్ణోగ్రత వద్ద పీడనం × ఘనపరిమాణం మారదు. వాయువును సగం చోటులోకి నొక్కితే అది రెట్టింపు గట్టిగా నొక్కుతుంది.","sw.start":"మొదట: పీడనం × ఘనపరిమాణం = {P1} × {V1} = <b>{k}</b>. ఈ సంఖ్య మారదు.","sw.newV":"కొత్త ఘనపరిమాణం = {k} ÷ {P2} = <b>{V2} mL</b>.","sw.grow":"వాయువు మొదటిదానికి {f} రెట్లు విస్తరిస్తుంది, ఎందుకంటే దానిపై పీడనం తగ్గింది.","sw.squeeze":"వాయువు మొదటి పరిమాణంలో {f} × కి కుంచించుకుపోతుంది, ఎందుకంటే దానిపై పీడనం పెరిగింది.","sw.same":"పీడనం మారలేదు, కాబట్టి ఘనపరిమాణమూ మారదు.","sw.diver":"అందుకే గజ ఈతగాళ్లు పైకి వస్తూ గాలి వదలాలి: ఊపిరితిత్తుల్లోని గాలి కూడా పెరుగుతుంది.","sw.balloon":"అందుకే వాతావరణ బెలూన్లు పైకి వెళ్తూ పగిలే వరకు ఉబ్బుతూనే ఉంటాయి.","sw.try":"ప్రయత్నించండి: కొత్త పీడనం పెంచి వాయువు చిన్నదవడం చూడండి; తగ్గించి అది పెరగడం చూడండి.",
   "name":"బాయిల్ నియమం",
   "fsub":"అదే వాయువు, అదే ఉష్ణోగ్రత:  V₂ = P₁V₁ ÷ P₂",
   "idea":"స్థిర ఉష్ణోగ్రత వద్ద నిర్దిష్ట పరిమాణంలోని వాయువు పీడనం, ఘనపరిమాణం విలోమానుపాతంలో ఉంటాయి.",
@@ -209,6 +212,7 @@ i18n:{
   "und.depth":"లోతు {d} m → P₁ ≈ {p} kPa","und.rises":"ఉపరితలానికి వస్తుంది (100 kPa)","und.squeezed":"{v} mL కు కుదించారు → P₂ = {p} kPa"
  },
  ta:{
+  "sw.ex.syringe":"மூடிய ஊசிக்குழலில் {P1} kPa (கிலோபாஸ்கல்: வாயு எவ்வளவு வலுவாக அழுத்துகிறது) அழுத்தத்தில் {V1} mL (மில்லிலிட்டர்) காற்று உள்ளது. அழுத்தம் {P2} kPa ஆகும் வரை நீங்கள் உந்தியை நகர்த்துகிறீர்கள்.","sw.ex.diver":"நீருக்கடியில் ஆழத்தில், அழுத்தம் {P1} kPa (கிலோபாஸ்கல்: எவ்வளவு வலுவாக அழுத்துகிறது) உள்ள இடத்தில் ஒரு முக்குளிப்பவர் {V1} mL (மில்லிலிட்டர்) குமிழியை வெளியிடுகிறார். குமிழி அழுத்தம் {P2} kPa உள்ள இடத்துக்கு மிதந்து வருகிறது.","sw.ex.pump":"மிதிவண்டிப் பம்பில் {P1} kPa (கிலோபாஸ்கல்: வாயு எவ்வளவு வலுவாக அழுத்துகிறது) அழுத்தத்தில் {V1} mL (மில்லிலிட்டர்) காற்று உள்ளது. கைப்பிடியை நகர்த்தினால் அழுத்தம் {P2} kPa ஆக மாறுகிறது.","sw.ex.balloon":"வானிலை பலூனில் {P1} kPa (கிலோபாஸ்கல்: வாயு எவ்வளவு வலுவாக அழுத்துகிறது) அழுத்தத்தில் {V1} mL (மில்லிலிட்டர்) வாயு உள்ளது. வானில் உயரே அழுத்தம் {P2} kPa.","sw.law":"<b>பாயில் விதி</b>: அதே வாயுவுக்கு அதே வெப்பநிலையில் அழுத்தம் × கனஅளவு மாறாது. வாயுவைப் பாதி இடத்தில் அழுத்தினால் அது இரு மடங்கு வலுவாக அழுத்தும்.","sw.start":"தொடக்கம்: அழுத்தம் × கனஅளவு = {P1} × {V1} = <b>{k}</b>. இந்த எண் மாறாது.","sw.newV":"புதிய கனஅளவு = {k} ÷ {P2} = <b>{V2} mL</b>.","sw.grow":"வாயு தொடக்கத்தின் {f} மடங்காக விரிகிறது, ஏனெனில் அதன் மீதான அழுத்தம் குறைந்தது.","sw.squeeze":"வாயு தொடக்க அளவின் {f} × ஆகச் சுருங்குகிறது, ஏனெனில் அதன் மீதான அழுத்தம் உயர்ந்தது.","sw.same":"அழுத்தம் மாறவில்லை, எனவே கனஅளவும் மாறாது.","sw.diver":"அதனால்தான் முக்குளிப்பவர்கள் மேலே வரும்போது மூச்சை வெளியிட வேண்டும்: நுரையீரலில் உள்ள காற்றும் விரிகிறது.","sw.balloon":"அதனால்தான் வானிலை பலூன்கள் உயரச் செல்லச் செல்ல வெடிக்கும் வரை உப்பிக்கொண்டே இருக்கின்றன.","sw.try":"முயன்று பாருங்கள்: புதிய அழுத்தத்தை உயர்த்தி வாயு சுருங்குவதைப் பாருங்கள்; குறைத்து அது விரிவதைப் பாருங்கள்.",
   "name":"பாயில் விதி",
   "fsub":"அதே வாயு, அதே வெப்பநிலை:  V₂ = P₁V₁ ÷ P₂",
   "idea":"மாறா வெப்பநிலையில், குறிப்பிட்ட அளவு வாயுவின் அழுத்தமும் கனஅளவும் எதிர்விகிதத்தில் இருக்கும்.",
@@ -236,6 +240,7 @@ i18n:{
   "und.depth":"ஆழம் {d} m → P₁ ≈ {p} kPa","und.rises":"மேற்பரப்புக்கு வருகிறது (100 kPa)","und.squeezed":"{v} mL ஆக அழுத்தப்பட்டது → P₂ = {p} kPa"
  },
  kn:{
+  "sw.ex.syringe":"ಮುಚ್ಚಿದ ಸಿರಿಂಜ್‌ನಲ್ಲಿ {P1} kPa (ಕಿಲೋಪ್ಯಾಸ್ಕಲ್: ಅನಿಲ ಎಷ್ಟು ಬಲವಾಗಿ ಒತ್ತುತ್ತದೆ) ಒತ್ತಡದಲ್ಲಿ {V1} mL (ಮಿಲಿಲೀಟರ್) ಗಾಳಿ ಇದೆ. ಒತ್ತಡ {P2} kPa ಆಗುವವರೆಗೆ ನೀವು ಪಿಸ್ಟನ್ ಸರಿಸುತ್ತೀರಿ.","sw.ex.diver":"ನೀರಿನ ಆಳದಲ್ಲಿ, ಒತ್ತಡ {P1} kPa (ಕಿಲೋಪ್ಯಾಸ್ಕಲ್: ಎಷ್ಟು ಬಲವಾಗಿ ಒತ್ತುತ್ತದೆ) ಇರುವಲ್ಲಿ ಒಬ್ಬ ಮುಳುಗುಗಾರ {V1} mL (ಮಿಲಿಲೀಟರ್) ಗುಳ್ಳೆ ಬಿಡುತ್ತಾನೆ. ಗುಳ್ಳೆ ಒತ್ತಡ {P2} kPa ಇರುವಲ್ಲಿಗೆ ತೇಲಿ ಬರುತ್ತದೆ.","sw.ex.pump":"ಸೈಕಲ್ ಪಂಪ್‌ನಲ್ಲಿ {P1} kPa (ಕಿಲೋಪ್ಯಾಸ್ಕಲ್: ಅನಿಲ ಎಷ್ಟು ಬಲವಾಗಿ ಒತ್ತುತ್ತದೆ) ಒತ್ತಡದಲ್ಲಿ {V1} mL (ಮಿಲಿಲೀಟರ್) ಗಾಳಿ ಇದೆ. ಹಿಡಿಯನ್ನು ಸರಿಸಿದರೆ ಒತ್ತಡ {P2} kPa ಗೆ ಬದಲಾಗುತ್ತದೆ.","sw.ex.balloon":"ಹವಾಮಾನ ಬಲೂನ್‌ನಲ್ಲಿ {P1} kPa (ಕಿಲೋಪ್ಯಾಸ್ಕಲ್: ಅನಿಲ ಎಷ್ಟು ಬಲವಾಗಿ ಒತ್ತುತ್ತದೆ) ಒತ್ತಡದಲ್ಲಿ {V1} mL (ಮಿಲಿಲೀಟರ್) ಅನಿಲ ಇದೆ. ಆಕಾಶದಲ್ಲಿ ಎತ್ತರದಲ್ಲಿ ಒತ್ತಡ {P2} kPa.","sw.law":"<b>ಬಾಯ್ಲ್‌ನ ನಿಯಮ</b>: ಅದೇ ಅನಿಲಕ್ಕೆ ಅದೇ ತಾಪದಲ್ಲಿ ಒತ್ತಡ × ಗಾತ್ರ ಬದಲಾಗುವುದಿಲ್ಲ. ಅನಿಲವನ್ನು ಅರ್ಧ ಜಾಗದಲ್ಲಿ ಒತ್ತಿದರೆ ಅದು ಎರಡರಷ್ಟು ಬಲವಾಗಿ ಒತ್ತುತ್ತದೆ.","sw.start":"ಆರಂಭ: ಒತ್ತಡ × ಗಾತ್ರ = {P1} × {V1} = <b>{k}</b>. ಈ ಸಂಖ್ಯೆ ಬದಲಾಗುವುದಿಲ್ಲ.","sw.newV":"ಹೊಸ ಗಾತ್ರ = {k} ÷ {P2} = <b>{V2} mL</b>.","sw.grow":"ಅನಿಲ ಆರಂಭದ {f} ಪಟ್ಟು ಹರಡುತ್ತದೆ, ಏಕೆಂದರೆ ಅದರ ಮೇಲಿನ ಒತ್ತಡ ಇಳಿಯಿತು.","sw.squeeze":"ಅನಿಲ ಆರಂಭಿಕ ಗಾತ್ರದ {f} × ಗೆ ಕುಗ್ಗುತ್ತದೆ, ಏಕೆಂದರೆ ಅದರ ಮೇಲಿನ ಒತ್ತಡ ಏರಿತು.","sw.same":"ಒತ್ತಡ ಬದಲಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಗಾತ್ರವೂ ಬದಲಾಗುವುದಿಲ್ಲ.","sw.diver":"ಅದಕ್ಕೇ ಮುಳುಗುಗಾರರು ಮೇಲೆ ಬರುವಾಗ ಉಸಿರು ಬಿಡಬೇಕು: ಶ್ವಾಸಕೋಶದ ಗಾಳಿಯೂ ಹಿಗ್ಗುತ್ತದೆ.","sw.balloon":"ಅದಕ್ಕೇ ಹವಾಮಾನ ಬಲೂನ್‌ಗಳು ಮೇಲೆ ಹೋಗುತ್ತಾ ಒಡೆಯುವವರೆಗೂ ಉಬ್ಬುತ್ತಲೇ ಇರುತ್ತವೆ.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಹೊಸ ಒತ್ತಡ ಏರಿಸಿ ಅನಿಲ ಕುಗ್ಗುವುದನ್ನು ನೋಡಿ; ಇಳಿಸಿ ಅದು ಬೆಳೆಯುವುದನ್ನು ನೋಡಿ.",
   "name":"ಬಾಯ್ಲ್‌ನ ನಿಯಮ",
   "fsub":"ಅದೇ ಅನಿಲ, ಅದೇ ತಾಪ:  V₂ = P₁V₁ ÷ P₂",
   "idea":"ಸ್ಥಿರ ತಾಪದಲ್ಲಿ ನಿರ್ದಿಷ್ಟ ಪ್ರಮಾಣದ ಅನಿಲದ ಒತ್ತಡ ಮತ್ತು ಗಾತ್ರ ವಿಲೋಮ ಅನುಪಾತದಲ್ಲಿರುತ್ತವೆ.",

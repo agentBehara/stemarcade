@@ -28,6 +28,30 @@ calc(p){ const d=clamp(+p.d||1,0.1,10), A=clamp(+p.A||0,0,0.99), h=clamp(+p.h||0
   return {d,A,h,lat,T0,Tg,liquid:Tg>0&&Tg<100,Th:airT(h),p:101.3*Math.exp(-h/7.6),ly:layer(h),oz:h>=15&&h<=35,sun,abs:sun*(1-A),refl:sun*A}; },
 vals(p,r,ex){ return [[tx('p.d'),fmt(r.d,2)+' AU'],[tx('p.A'),fmt(r.A,2)+' ('+fmt(r.A*100)+' %)'],[tx('v.T0'),fmt(r.T0,1)+' °C'],[tx('v.Tg'),fmt(r.Tg,1)+' °C'],
   [tx('p.h'),fmt(r.h)+' km · '+tx('ly.'+r.ly)],[tx('v.Th'),fmt(r.Th,1)+' °C'],[tx('v.p'),fmt(r.p,r.p<1?3:1)+' kPa'],[tx('v.abs',{lat:fmt(r.lat)}),fmt(r.abs,0)+' W/m²']]; },
+simple(p,r,ex){ const d=fmt(r.d,2), A=fmt(r.A,2), Ap=fmt(r.A*100), T0=fmt(r.T0,1), Tg=fmt(r.Tg,1), h=fmt(r.h), Th=fmt(r.Th,1), pr=fmt(r.p,r.p<1?3:1), L=tx('ly.'+r.ly), id=ex.id, out=[];
+  const temp=`With no air, a planet ${d} AU from the Sun that reflects ${Ap} % of sunlight would average ${T0} °C. A heat blanket of air like Earth's adds about 33: ${T0} + 33 = <b>${Tg} °C</b>.`;
+  const water=r.liquid?`That is between 0 and 100 °C, so water stays <b>liquid</b>: life is possible.`:r.Tg>=100?`That is 100 °C or more: water would <b>boil away</b>.`:`That is below 0 °C: water would <b>freeze</b>.`;
+  if(id==='spheres'){ out.push(`Look at Earth as one big machine with four parts: rock, water, air and life.`);
+    out.push(`They are called <b>spheres</b>: geosphere (rock), hydrosphere (water), atmosphere (air) and biosphere (life). Energy from the Sun and water and carbon keep moving between them.`);
+    out.push(`Example: rain (water) wears rock into soil; plants (life) take carbon dioxide from the air and give out oxygen.`); out.push(temp+' '+water); }
+  else if(id==='layers'||id==='ozone'){
+    out.push(id==='layers'?`A weather balloon rises ${h} km (kilometres) above the ground. There the air is ${Th} °C, and the air pressure is ${pr} kPa (101.3 kPa at sea level).`
+      :`High above the poles, at ${h} km up, the air is ${Th} °C. Here we look at the <b>ozone</b> layer, a gas that shields us.`);
+    out.push(id==='layers'?`The air has <b>layers</b>. In the lowest one, where all weather happens, air cools as you go up. Higher layers can warm again.`
+      :`Ozone sits about 15 to 35 km up. It soaks up most of the Sun's <b>ultraviolet</b> (UV) light, which causes sunburn and eye damage.`);
+    out.push(`At ${h} km you are in the <b>${L}</b>. ${r.h<0.5?'This is ground level, where the air is thickest.':r.p<50?'The air is so thin that you could not breathe there.':'The air is thinner than at the ground.'}`);
+    out.push(id==='ozone'?(r.oz?`So you are inside the <b>ozone layer</b>. Old sprays and fridge gases (CFCs) thinned it; a world agreement banned them, and it is now slowly healing.`:`You are outside the ozone layer (15 to 35 km). CFC gases from old sprays thinned it; now banned, the layer is slowly healing.`)
+      :`Half of all the air lies below about 5.5 km. That is why mountain tops are cold and the air there is thin.`); }
+  else if(id==='albedo'){ const s=fmt(r.sun,0);
+    out.push(`At latitude ${fmt(r.lat)}° (how far from the equator), the noon Sun gives about ${s} W/m² (watts of power on each square metre). The ground reflects ${Ap} % of it.`);
+    out.push(`<b>Albedo</b> is the share of sunlight a surface bounces back. Snow and clouds reflect a lot; ocean and forest absorb most. Near the poles, sunlight is also spread thin.`);
+    out.push(`Absorbed = ${s} × (1 − ${A}) ≈ <b>${fmt(r.abs,0)} W/m²</b>; the other ${fmt(r.refl,0)} W/m² is reflected.`);
+    out.push(`So the equator heats up more than the poles. That uneven heating drives winds and ocean currents.`); }
+  else { out.push(`A planet circles a star at ${d} AU (AU: Earth's distance from the Sun). Is it in the <b>Goldilocks zone</b>: not too hot, not too cold?`);
+    out.push(`Too close to the star, water boils away. Too far, it freezes. In between, water stays liquid, and life as we know it needs <b>liquid water</b>.`);
+    out.push(temp); out.push(water); }
+  out.push(`Try it: ${id==='layers'||id==='ozone'?'move the height slider and watch the layer name and temperature change':id==='albedo'?'raise the albedo slider and watch the absorbed sunlight fall':'move the distance slider and watch the label above the planet change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx(ex.id==='layers'||ex.id==='ozone'?'t1a':ex.id==='albedo'?'t1b':'t1',{d:fmt(r.d,2),A:fmt(r.A,2),T0:fmt(r.T0,1),T:fmt(r.Tg,1),h:fmt(r.h),Th:fmt(r.Th,1),p:fmt(r.p,r.p<1?3:1),L:tx('ly.'+r.ly),lat:fmt(r.lat),s:fmt(r.sun,0),a:fmt(r.abs,0)}),
   tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

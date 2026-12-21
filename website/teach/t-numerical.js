@@ -60,6 +60,40 @@ vals(p,r,e){ const mo=r.mo;
   if(mo===1||mo===2) return [['x₀',fmt(r.a,3)],['n',String(r.xs.length-1)],['xₙ',fmt(r.x,6)],['f(xₙ)',fmt(r.fx,6)],...(mo===1?[["g′(xₙ)",fmt(r.gd,3)]]:[]),[tx('v.state'),r.bad?tx('w.fail'):r.conv?tx('w.conv'):tx('w.more')]];
   if(mo<6) return [['a → b',fmt(r.a,3)+' → '+fmt(r.b,3)],['n, h',r.N+', '+fmt(r.h,3)],[tx('v.est'),fmt(r.est,5)],[tx('v.exact'),fmt(r.exa,5)],[tx('v.err'),fmt(r.err,5)]];
   return [['h',fmt(r.h,3)],['xₙ',fmt(r.X,3)],['yₙ ('+tx('v.euler')+')',fmt(r.Y,5)],['y = 2eˣ − x − 1',fmt(r.E,5)],[tx('v.err'),fmt(r.err,5)]]; },
+simple(p,r,ex){ const out=[], mo=r.mo, k=r.k, f3=v=>fmt(v,3), f4=v=>fmt(v,3), f5=v=>Math.abs(v)<0.01&&v!==0?fmt(v,4):fmt(v,3), q=v=>Math.abs(parseFloat(fmt(v,3).replace(/,/g,''))-v)<1e-9?'=':'≈', y='y = '+FN[k];
+  if(mo===0){ out.push(`We look for an x that makes ${FN[k]} equal to 0, somewhere between x = ${f3(r.a)} and x = ${f3(r.b)}.`);
+    out.push('Such an x is a <b>root</b>. If the value is below 0 at one end and above 0 at the other (a <b>sign change</b>), a smooth graph must cross 0 in between.');
+    out.push(`f(${f3(r.a)}) ${q(r.fa)} ${f4(r.fa)} and f(${f3(r.b)}) ${q(r.fb)} ${f4(r.fb)}.`);
+    out.push(r.ch?'One is below 0 and one above: a root is <b>trapped</b> between them.':'Both have the same sign: <b>no sign change</b>. There may be no root inside, or two that cancel out.');
+    out.push('Try it: make the gap h smaller while keeping a sign change. The root is trapped more and more tightly.'); return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); }
+  if(mo===1||mo===2){ const xs=r.xs.slice(0,4).map(f4).join(', ')+(r.xs.length>4?', …':'');
+    out.push(mo===1?`To solve ${FN[k]} = 0, we start at x = ${f3(r.a)} and apply the rule x → ${GS[k]} again and again (up to ${r.n} times).`:`A phone solves ${FN[k]} = 0 by starting from a guess, x = ${f3(r.a)}, and improving it up to ${r.n} times.`);
+    out.push(mo===1?'<b>Iteration</b>: feed each answer back into the rule. If the numbers settle down, they settle on a root (where the value is 0).':'<b>Newton–Raphson</b>: from a guess, slide down the tangent (the line that just touches the curve) to where it meets 0. That point is the next guess.');
+    out.push(`The guesses: ${xs}${r.bad?'':`${r.xs.length>4?' → '+fmt(r.x,3):''}. Check: f(${fmt(r.x,3)}) ≈ ${Math.abs(r.fx)<5e-4?'0':fmt(r.fx,3)}.`}`);
+    out.push(r.bad?(r.bad==='flat'?'The tangent became flat, so it never meets 0: the method <b>fails</b>. Pick another start.':'The guesses run away to huge numbers: the method <b>fails</b> from this start.')
+      :r.conv?`f is almost 0, so the root is about <b>${fmt(r.x,3)}</b>.${mo===1?` It settles because the rule changes slowly there (its slope ${fmt(r.gd,3)} is between −1 and 1).`:''}`
+      :'f is not close to 0 yet: more steps are needed, or the guesses are not settling.');
+    out.push(mo===1?'Try it: start from a different x. The guesses still settle on the same root, or wander off.':'Try it: change the start. Newton usually gets there in very few steps, but a bad start can send it away.');
+    return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); }
+  if(mo<6){ out.push(`We want the area under ${y} from x = ${f3(r.a)} to x = ${f3(r.b)}, like the area of a field measured in strips.`);
+    out.push(mo===3?`Cut it into ${r.N} strips, each ${f3(r.h)} wide. Treat each strip as a <b>trapezium</b> (a strip with a straight, slanted top) and add them up.`
+      :mo===4?`Cut it into ${r.N} strips (always an even number), each ${f3(r.h)} wide. <b>Simpson's rule</b> gives pairs of strips curved tops, so it fits curves very well.`
+      :`Cut it into ${r.N} strips, each ${f3(r.h)} wide. Each strip is a <b>rectangle</b> as tall as the curve at the strip's middle.`);
+    out.push(`Estimate ≈ <b>${fmt(r.est,3)}</b>. The exact answer is ${fmt(r.exa,3)}, so the error is ${f5(r.err)}.${r.exa<0?' (Area below the x-axis counts as negative.)':''}`);
+    if(mo!==4) out.push(r.cv>0?`Here the curve bends upward, so ${mo===3?'slanted tops sit a little above it: a slight overestimate':'middle heights sit a little below it: a slight underestimate'}.`:`Here the curve bends downward, so ${mo===3?'slanted tops sit a little below it: a slight underestimate':'middle heights sit a little above it: a slight overestimate'}.`);
+    out.push('Try it: use more strips. The error shrinks fast.'); return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); }
+  if(mo===6){ out.push('A growth model: the slope at each point is x + y, and we start at y = 1 when x = 0.');
+    out.push('<b>Euler\'s method</b> walks along the slope in small steps: new y = old y + step × slope.');
+    out.push(`Step 1: slope = 0 + 1 = 1, so y = 1 + ${f3(r.h)} × 1 = ${f4(r.ys[1])}. Repeat ${r.n} ${r.n===1?'time':'times'} to reach x = ${f3(r.X)}: y ≈ <b>${fmt(r.Y,3)}</b>.`);
+    out.push(`The exact answer is ${fmt(r.E,3)}, so Euler is ${f5(r.err)} too low: each step follows the old slope, while the true curve keeps getting steeper.`);
+    out.push('Try it: halve the step size h. The error roughly halves.'); return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); }
+  const E=r.E, kind={ss:'spirals in to the middle, like a bump that dies away',us:'spirals outward: the swing grows',cen:'goes round in closed loops forever',sad:'comes in one way and shoots off another',sn:'heads straight into the middle',un:'moves away from the middle'}[E.ty];
+  out.push(r.so?`A car's suspension is a spring: x is how far it is pushed, y how fast it moves. Here ${sysEq(r.A).join(' and ')} (′ means "rate of change").`:`Two linked tanks: x and y change together: ${sysEq(r.A).join(' and ')} (′ means "rate of change").`);
+  out.push('Each quantity\'s rate of change depends on the other, so both are stepped together. <b>Euler\'s method</b>: new value = old value + step × rate.');
+  out.push(`Start at (${f3(r.x0)}, 1). After ${r.n} ${r.n===1?'step':'steps'} of ${f3(r.h)}: (${f4(r.xu)}, ${f4(r.yu)}). The exact path ends at (${f4(r.xe)}, ${f4(r.ye)}): off by ${f4(r.err)}.`);
+  out.push(`Over time the point <b>${kind}</b>.`);
+  out.push('Try it: make h smaller. The Euler dots hug the exact path more closely.');
+  return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,e){ if(r.mo===7){ const E=r.E, o={eq:SYS[r.s],l:E.cx?fmt(E.p,3)+' ± '+fmt(E.q,3)+'i':fmt(E.l1,3)+' '+tx('w.and')+' '+fmt(E.l2,3),ty:tx('ty.'+E.ty),tr:fmt(E.tr,3),det:fmt(E.det,3),h:fmt(r.h,3),n:r.n,T:fmt(r.T,3),err:fmt(r.err,4),x:fmt(r.xu,4),y:fmt(r.yu,4)};
     return [tx(r.so?'ts.1so':'ts.1',o),tx('ts.2',o),tx('ts.3.'+E.ty,o),tx('ts.4',o),tx('t4.'+(e.id==='tanks'?'tanks':'spring'))]; }
   const mo=r.mo, o={a:fmt(r.a,3),b:fmt(r.b,3),fa:fmt(r.fa,4),fb:fmt(r.fb,4),F:FN[r.k],G:GS[r.k],n:r.n,x:fmt(r.x,6),gd:fmt(r.gd,3),N:r.N,h:fmt(r.h,3),est:fmt(r.est,5),exa:fmt(r.exa,5),err:fmt(r.err,5),Y:fmt(r.Y,5),E:fmt(r.E,5),X:fmt(r.X,3)};

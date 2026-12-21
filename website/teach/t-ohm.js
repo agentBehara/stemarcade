@@ -20,15 +20,14 @@ vals(p,r){ return [[tx('v.V'),fmt(p.V)+' V'],[tx('v.R'),fmt(p.R)+' Ω'],[tx('v.I
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r,ex){ const V=fmt(p.V), R=fmt(p.R), I=r.I<0.1?fmt(r.I*1000)+' mA':fmt(r.I)+' A', P=r.P<1?fmt(r.P*1000)+' mW':fmt(r.P)+' W', out=[];
-  out.push({torch:`A torch uses ${V} V (volts: how hard the cells push the electricity) on a bulb with ${R} Ω of resistance (ohms: how much it holds the flow back).`,
-    led:`A ${V} V battery (volts: how hard it pushes the electricity) lights an LED through a ${R} Ω resistor (ohms: how much it holds the flow back).`,
-    kettle:`A kettle on ${V} V mains (volts: how hard the electricity is pushed) has a heater of ${R} Ω (ohms: how much it holds the flow back).`,
-    charger:`A charger gives ${V} V (volts: how hard it pushes the electricity) to a phone that acts like ${R} Ω (ohms: how much it holds the flow back).`}[ex.id]);
-  out.push(`<b>Current</b> is how much electricity flows. A bigger push (voltage) gives more current; more <b>resistance</b> gives less. Current = voltage ÷ resistance.`);
-  out.push(`${V} ÷ ${R} = <b>${I}</b> `+(r.I<0.1?`(mA, milliamperes: thousandths of an ampere).`:`(A, amperes).`));
-  out.push(`Power, how fast energy turns into light or heat, is voltage × current = <b>${P}</b> `+(r.P<1?`(mW, milliwatts: thousandths of a watt).`:`(W, watts).`)+({led:` The resistor keeps the current small so the LED is not damaged.`,kettle:` Mains electricity is dangerous: never open a kettle or touch its wires.`}[ex.id]||''));
-  out.push(`Try it: double the voltage slider and watch the current "I =" double.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const V=fmt(p.V), R=fmt(p.R), I=r.I<0.1?fmt(r.I*1000)+' mA':fmt(r.I)+' A', P=r.P<1?fmt(r.P*1000)+' mW':fmt(r.P)+' W', out=[], S=(k,v)=>tx('sw.'+k,v), v={V,R,I,P};
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  if(['torch','led','kettle','charger'].includes(ex.id)) out.push(S(ex.id,v));
+  out.push(S('idea'));
+  out.push(S(r.I<0.1?'curmA':'curA',v));
+  out.push(S(r.P<1?'powmW':'powW',v)+(ex.id==='led'||ex.id==='kettle'?' '+S(ex.id+'2'):''));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [`I = V ÷ R = ${fmt(p.V)} ÷ ${fmt(p.R)} = ${r.I<0.1?fmt(r.I*1000)+' mA':fmt(r.I)+' A'}.`,tx('t2'),tx('t3',{P:r.P<1?fmt(r.P*1000)+' mW':fmt(r.P)+' W'}),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
@@ -85,6 +84,7 @@ tests:[
 // every string, by language; keys are written without the "ohm." prefix
 i18n:{
  en:{
+  "sw.torch":"A torch uses {V} V (volts: how hard the cells push the electricity) on a bulb with {R} Ω of resistance (ohms: how much it holds the flow back).","sw.led":"A {V} V battery (volts: how hard it pushes the electricity) lights an LED through a {R} Ω resistor (ohms: how much it holds the flow back).","sw.kettle":"A kettle on {V} V mains (volts: how hard the electricity is pushed) has a heater of {R} Ω (ohms: how much it holds the flow back).","sw.charger":"A charger gives {V} V (volts: how hard it pushes the electricity) to a phone that acts like {R} Ω (ohms: how much it holds the flow back).","sw.idea":"<b>Current</b> is how much electricity flows. A bigger push (voltage) gives more current; more <b>resistance</b> gives less. Current = voltage ÷ resistance.","sw.curmA":"{V} ÷ {R} = <b>{I}</b> (mA, milliamperes: thousandths of an ampere).","sw.curA":"{V} ÷ {R} = <b>{I}</b> (A, amperes).","sw.powmW":"Power, how fast energy turns into light or heat, is voltage × current = <b>{P}</b> (mW, milliwatts: thousandths of a watt).","sw.powW":"Power, how fast energy turns into light or heat, is voltage × current = <b>{P}</b> (W, watts).","sw.led2":"The resistor keeps the current small so the LED is not damaged.","sw.kettle2":"Mains electricity is dangerous: never open a kettle or touch its wires.","sw.try":"Try it: double the voltage slider and watch the current \"I =\" double.",
   "name":"Ohm's Law",
   "fsub":"V = I·R;   power P = V·I",
   "idea":"The current through a resistor is proportional to the voltage across it, if its temperature stays the same.",
@@ -103,6 +103,7 @@ i18n:{
   "s4a":"The resistor takes the rest: {V} − 2 = {d} V"
  },
  es:{
+  "sw.torch":"Una linterna usa {V} V (voltios: cuánto empujan las pilas la electricidad) en una bombilla con {R} Ω de resistencia (ohmios: cuánto frena el paso).","sw.led":"Una batería de {V} V (voltios: cuánto empuja la electricidad) enciende un LED a través de un resistor de {R} Ω (ohmios: cuánto frena el paso).","sw.kettle":"Un hervidor conectado a la red de {V} V (voltios: cuánto se empuja la electricidad) tiene un calentador de {R} Ω (ohmios: cuánto frena el paso).","sw.charger":"Un cargador da {V} V (voltios: cuánto empuja la electricidad) a un celular que se comporta como {R} Ω (ohmios: cuánto frena el paso).","sw.idea":"La <b>corriente</b> es cuánta electricidad pasa. Un empuje mayor (voltaje) da más corriente; más <b>resistencia</b> da menos. Corriente = voltaje ÷ resistencia.","sw.curmA":"{V} ÷ {R} = <b>{I}</b> (mA, miliamperios: milésimas de amperio).","sw.curA":"{V} ÷ {R} = <b>{I}</b> (A, amperios).","sw.powmW":"La potencia, lo rápido que la energía se convierte en luz o calor, es voltaje × corriente = <b>{P}</b> (mW, milivatios: milésimas de vatio).","sw.powW":"La potencia, lo rápido que la energía se convierte en luz o calor, es voltaje × corriente = <b>{P}</b> (W, vatios).","sw.led2":"El resistor mantiene pequeña la corriente para que el LED no se dañe.","sw.kettle2":"La electricidad de la red es peligrosa: nunca abras un hervidor ni toques sus cables.","sw.try":"Pruébalo: duplica el control del voltaje y mira cómo la corriente \"I =\" se duplica.",
   "name":"Ley de Ohm",
   "fsub":"V = I·R;   potencia P = V·I",
   "idea":"La corriente en un resistor es proporcional al voltaje entre sus extremos, si su temperatura no cambia.",
@@ -121,6 +122,7 @@ i18n:{
   "s4a":"El resistor toma el resto: {V} − 2 = {d} V"
  },
  hi:{
+  "sw.torch":"एक टॉर्च {R} Ω प्रतिरोध (ओम: वह बहाव को कितना रोकता है) वाले बल्ब पर {V} V (वोल्ट: सेल बिजली को कितनी ज़ोर से धकेलते हैं) लगाती है।","sw.led":"{V} V की बैटरी (वोल्ट: वह बिजली को कितनी ज़ोर से धकेलती है) {R} Ω के प्रतिरोधक (ओम: वह बहाव को कितना रोकता है) से होकर एक LED जलाती है।","sw.kettle":"{V} V मेन बिजली (वोल्ट: बिजली को कितनी ज़ोर से धकेला जाता है) पर चलने वाली केतली का हीटर {R} Ω (ओम: वह बहाव को कितना रोकता है) का है।","sw.charger":"एक चार्जर फ़ोन को {V} V (वोल्ट: वह बिजली को कितनी ज़ोर से धकेलता है) देता है, और फ़ोन {R} Ω (ओम: वह बहाव को कितना रोकता है) जैसा काम करता है।","sw.idea":"<b>धारा</b> बताती है कि कितनी बिजली बहती है। बड़ा धक्का (विभवांतर) ज़्यादा धारा देता है; ज़्यादा <b>प्रतिरोध</b> कम धारा देता है। धारा = विभवांतर ÷ प्रतिरोध।","sw.curmA":"{V} ÷ {R} = <b>{I}</b> (mA, मिलीएम्पियर: एम्पियर का हज़ारवाँ भाग)।","sw.curA":"{V} ÷ {R} = <b>{I}</b> (A, एम्पियर)।","sw.powmW":"शक्ति, यानी ऊर्जा कितनी तेज़ी से प्रकाश या ऊष्मा में बदलती है, = विभवांतर × धारा = <b>{P}</b> (mW, मिलीवाट: वाट का हज़ारवाँ भाग)।","sw.powW":"शक्ति, यानी ऊर्जा कितनी तेज़ी से प्रकाश या ऊष्मा में बदलती है, = विभवांतर × धारा = <b>{P}</b> (W, वाट)।","sw.led2":"प्रतिरोधक धारा को छोटा रखता है ताकि LED खराब न हो।","sw.kettle2":"मेन बिजली खतरनाक है: केतली को कभी मत खोलिए और उसके तारों को मत छुइए।","sw.try":"करके देखिए: विभवांतर का स्लाइडर दोगुना कीजिए और धारा \"I =\" को दोगुना होते देखिए।",
   "name":"ओम का नियम",
   "fsub":"V = I·R;   शक्ति P = V·I",
   "idea":"यदि ताप समान रहे, तो किसी प्रतिरोधक में विद्युत धारा उसके सिरों के विभवांतर के समानुपाती होती है।",
@@ -139,6 +141,7 @@ i18n:{
   "s4a":"बाकी विभवांतर प्रतिरोधक लेता है: {V} − 2 = {d} V"
  },
  te:{
+  "sw.torch":"ఒక టార్చి {R} Ω నిరోధం (ఓమ్‌లు: అది ప్రవాహాన్ని ఎంత అడ్డుకుంటుంది) ఉన్న బల్బుపై {V} V (వోల్టులు: సెల్స్ విద్యుత్తును ఎంత గట్టిగా నెడతాయి) వాడుతుంది.","sw.led":"{V} V బ్యాటరీ (వోల్టులు: అది విద్యుత్తును ఎంత గట్టిగా నెడుతుంది) {R} Ω నిరోధకం (ఓమ్‌లు: అది ప్రవాహాన్ని ఎంత అడ్డుకుంటుంది) ద్వారా ఒక LED ని వెలిగిస్తుంది.","sw.kettle":"{V} V మెయిన్ విద్యుత్ (వోల్టులు: విద్యుత్తును ఎంత గట్టిగా నెడతారు) పై పనిచేసే కెటిల్ హీటర్ {R} Ω (ఓమ్‌లు: అది ప్రవాహాన్ని ఎంత అడ్డుకుంటుంది).","sw.charger":"ఒక ఛార్జర్ ఫోన్‌కు {V} V (వోల్టులు: అది విద్యుత్తును ఎంత గట్టిగా నెడుతుంది) ఇస్తుంది, ఫోన్ {R} Ω (ఓమ్‌లు: అది ప్రవాహాన్ని ఎంత అడ్డుకుంటుంది) లాగా పనిచేస్తుంది.","sw.idea":"<b>విద్యుత్ ప్రవాహం</b> అంటే ఎంత విద్యుత్ ప్రవహిస్తుంది. పెద్ద తోపు (పొటెన్షియల్ భేదం) ఎక్కువ ప్రవాహం ఇస్తుంది; ఎక్కువ <b>నిరోధం</b> తక్కువ ఇస్తుంది. ప్రవాహం = పొటెన్షియల్ భేదం ÷ నిరోధం.","sw.curmA":"{V} ÷ {R} = <b>{I}</b> (mA, మిల్లీఆంపియర్లు: ఆంపియర్‌లో వెయ్యో వంతు).","sw.curA":"{V} ÷ {R} = <b>{I}</b> (A, ఆంపియర్లు).","sw.powmW":"సామర్థ్యం, అంటే శక్తి ఎంత వేగంగా కాంతిగా లేదా వేడిగా మారుతుంది, = పొటెన్షియల్ భేదం × ప్రవాహం = <b>{P}</b> (mW, మిల్లీవాట్లు: వాట్‌లో వెయ్యో వంతు).","sw.powW":"సామర్థ్యం, అంటే శక్తి ఎంత వేగంగా కాంతిగా లేదా వేడిగా మారుతుంది, = పొటెన్షియల్ భేదం × ప్రవాహం = <b>{P}</b> (W, వాట్లు).","sw.led2":"నిరోధకం ప్రవాహాన్ని చిన్నగా ఉంచుతుంది, కాబట్టి LED పాడవదు.","sw.kettle2":"మెయిన్ విద్యుత్ ప్రమాదకరం: కెటిల్‌ను ఎప్పుడూ తెరవకండి, దాని తీగలను తాకకండి.","sw.try":"ప్రయత్నించండి: పొటెన్షియల్ భేదం స్లైడర్‌ను రెట్టింపు చేసి ప్రవాహం \"I =\" రెట్టింపు కావడం చూడండి.",
   "name":"ఓమ్ నియమం",
   "fsub":"V = I·R;   సామర్థ్యం P = V·I",
   "idea":"ఉష్ణోగ్రత మారకపోతే, నిరోధకం గుండా వెళ్ళే విద్యుత్ ప్రవాహం దాని చివరల మధ్య పొటెన్షియల్ భేదానికి అనులోమానుపాతంలో ఉంటుంది.",
@@ -157,6 +160,7 @@ i18n:{
   "s4a":"మిగిలినది నిరోధకం తీసుకుంటుంది: {V} − 2 = {d} V"
  },
  ta:{
+  "sw.torch":"ஒரு டார்ச் {R} Ω மின்தடை (ஓம்: அது ஓட்டத்தை எவ்வளவு தடுக்கிறது) உள்ள விளக்கில் {V} V (வோல்ட்: மின்கலங்கள் மின்சாரத்தை எவ்வளவு வலுவாகத் தள்ளுகின்றன) பயன்படுத்துகிறது.","sw.led":"{V} V மின்கலம் (வோல்ட்: அது மின்சாரத்தை எவ்வளவு வலுவாகத் தள்ளுகிறது) {R} Ω மின்தடையாக்கி (ஓம்: அது ஓட்டத்தை எவ்வளவு தடுக்கிறது) வழியாக ஒரு LED ஐ எரிய வைக்கிறது.","sw.kettle":"{V} V வீட்டு மின்சாரத்தில் (வோல்ட்: மின்சாரம் எவ்வளவு வலுவாகத் தள்ளப்படுகிறது) இயங்கும் கெட்டிலின் வெப்பமூட்டி {R} Ω (ஓம்: அது ஓட்டத்தை எவ்வளவு தடுக்கிறது).","sw.charger":"ஒரு மின்னேற்றி கைப்பேசிக்கு {V} V (வோல்ட்: அது மின்சாரத்தை எவ்வளவு வலுவாகத் தள்ளுகிறது) தருகிறது, கைப்பேசி {R} Ω (ஓம்: அது ஓட்டத்தை எவ்வளவு தடுக்கிறது) போலச் செயல்படுகிறது.","sw.idea":"<b>மின்னோட்டம்</b> என்பது எவ்வளவு மின்சாரம் பாய்கிறது என்பது. பெரிய தள்ளல் (மின்னழுத்தம்) அதிக மின்னோட்டம் தருகிறது; அதிக <b>மின்தடை</b> குறைவாகத் தருகிறது. மின்னோட்டம் = மின்னழுத்தம் ÷ மின்தடை.","sw.curmA":"{V} ÷ {R} = <b>{I}</b> (mA, மில்லிஆம்பியர்: ஆம்பியரில் ஆயிரத்தில் ஒரு பங்கு).","sw.curA":"{V} ÷ {R} = <b>{I}</b> (A, ஆம்பியர்).","sw.powmW":"திறன், அதாவது ஆற்றல் எவ்வளவு வேகமாக ஒளியாக அல்லது வெப்பமாக மாறுகிறது, = மின்னழுத்தம் × மின்னோட்டம் = <b>{P}</b> (mW, மில்லிவாட்: வாட்டில் ஆயிரத்தில் ஒரு பங்கு).","sw.powW":"திறன், அதாவது ஆற்றல் எவ்வளவு வேகமாக ஒளியாக அல்லது வெப்பமாக மாறுகிறது, = மின்னழுத்தம் × மின்னோட்டம் = <b>{P}</b> (W, வாட்).","sw.led2":"மின்தடையாக்கி மின்னோட்டத்தைச் சிறியதாக வைக்கிறது, எனவே LED சேதமடையாது.","sw.kettle2":"வீட்டு மின்சாரம் ஆபத்தானது: கெட்டிலை ஒருபோதும் திறக்காதீர்கள், அதன் கம்பிகளைத் தொடாதீர்கள்.","sw.try":"முயன்று பாருங்கள்: மின்னழுத்த நகர்த்தியை இரு மடங்காக்கி, மின்னோட்டம் \"I =\" இரு மடங்காவதைப் பாருங்கள்.",
   "name":"ஓம் விதி",
   "fsub":"V = I·R;   திறன் P = V·I",
   "idea":"வெப்பநிலை மாறாதிருந்தால், மின்தடையாக்கி வழியே பாயும் மின்னோட்டம் அதன் முனைகளுக்கு இடையிலான மின்னழுத்தத்துக்கு நேர்விகிதத்தில் இருக்கும்.",
@@ -175,6 +179,7 @@ i18n:{
   "s4a":"மீதியை மின்தடையாக்கி எடுத்துக்கொள்கிறது: {V} − 2 = {d} V"
  },
  kn:{
+  "sw.torch":"ಒಂದು ಟಾರ್ಚ್ {R} Ω ರೋಧ (ಓಮ್: ಅದು ಹರಿವನ್ನು ಎಷ್ಟು ತಡೆಯುತ್ತದೆ) ಇರುವ ಬಲ್ಬಿನ ಮೇಲೆ {V} V (ವೋಲ್ಟ್: ಸೆಲ್‌ಗಳು ವಿದ್ಯುತ್ತನ್ನು ಎಷ್ಟು ಬಲವಾಗಿ ತಳ್ಳುತ್ತವೆ) ಬಳಸುತ್ತದೆ.","sw.led":"{V} V ಬ್ಯಾಟರಿ (ವೋಲ್ಟ್: ಅದು ವಿದ್ಯುತ್ತನ್ನು ಎಷ್ಟು ಬಲವಾಗಿ ತಳ್ಳುತ್ತದೆ) {R} Ω ರೋಧಕದ (ಓಮ್: ಅದು ಹರಿವನ್ನು ಎಷ್ಟು ತಡೆಯುತ್ತದೆ) ಮೂಲಕ ಒಂದು LED ಉರಿಸುತ್ತದೆ.","sw.kettle":"{V} V ಮುಖ್ಯ ವಿದ್ಯುತ್ (ವೋಲ್ಟ್: ವಿದ್ಯುತ್ತನ್ನು ಎಷ್ಟು ಬಲವಾಗಿ ತಳ್ಳಲಾಗುತ್ತದೆ) ಮೇಲೆ ಕೆಲಸ ಮಾಡುವ ಕೆಟಲ್‌ನ ಹೀಟರ್ {R} Ω (ಓಮ್: ಅದು ಹರಿವನ್ನು ಎಷ್ಟು ತಡೆಯುತ್ತದೆ).","sw.charger":"ಒಂದು ಚಾರ್ಜರ್ ಫೋನಿಗೆ {V} V (ವೋಲ್ಟ್: ಅದು ವಿದ್ಯುತ್ತನ್ನು ಎಷ್ಟು ಬಲವಾಗಿ ತಳ್ಳುತ್ತದೆ) ನೀಡುತ್ತದೆ, ಫೋನ್ {R} Ω (ಓಮ್: ಅದು ಹರಿವನ್ನು ಎಷ್ಟು ತಡೆಯುತ್ತದೆ) ರೀತಿ ವರ್ತಿಸುತ್ತದೆ.","sw.idea":"<b>ವಿದ್ಯುತ್ ಪ್ರವಾಹ</b> ಎಂದರೆ ಎಷ್ಟು ವಿದ್ಯುತ್ ಹರಿಯುತ್ತದೆ. ದೊಡ್ಡ ತಳ್ಳುವಿಕೆ (ವಿಭವಾಂತರ) ಹೆಚ್ಚು ಪ್ರವಾಹ ನೀಡುತ್ತದೆ; ಹೆಚ್ಚು <b>ರೋಧ</b> ಕಡಿಮೆ ನೀಡುತ್ತದೆ. ಪ್ರವಾಹ = ವಿಭವಾಂತರ ÷ ರೋಧ.","sw.curmA":"{V} ÷ {R} = <b>{I}</b> (mA, ಮಿಲಿಆಂಪಿಯರ್: ಆಂಪಿಯರ್‌ನ ಸಾವಿರದ ಒಂದು ಭಾಗ).","sw.curA":"{V} ÷ {R} = <b>{I}</b> (A, ಆಂಪಿಯರ್).","sw.powmW":"ಸಾಮರ್ಥ್ಯ, ಅಂದರೆ ಶಕ್ತಿ ಎಷ್ಟು ವೇಗವಾಗಿ ಬೆಳಕು ಅಥವಾ ಶಾಖವಾಗಿ ಬದಲಾಗುತ್ತದೆ, = ವಿಭವಾಂತರ × ಪ್ರವಾಹ = <b>{P}</b> (mW, ಮಿಲಿವ್ಯಾಟ್: ವ್ಯಾಟ್‌ನ ಸಾವಿರದ ಒಂದು ಭಾಗ).","sw.powW":"ಸಾಮರ್ಥ್ಯ, ಅಂದರೆ ಶಕ್ತಿ ಎಷ್ಟು ವೇಗವಾಗಿ ಬೆಳಕು ಅಥವಾ ಶಾಖವಾಗಿ ಬದಲಾಗುತ್ತದೆ, = ವಿಭವಾಂತರ × ಪ್ರವಾಹ = <b>{P}</b> (W, ವ್ಯಾಟ್).","sw.led2":"ರೋಧಕ ಪ್ರವಾಹವನ್ನು ಚಿಕ್ಕದಾಗಿ ಇಡುತ್ತದೆ, ಆದ್ದರಿಂದ LED ಹಾಳಾಗುವುದಿಲ್ಲ.","sw.kettle2":"ಮುಖ್ಯ ವಿದ್ಯುತ್ ಅಪಾಯಕಾರಿ: ಕೆಟಲ್ ಅನ್ನು ಎಂದಿಗೂ ತೆರೆಯಬೇಡಿ, ಅದರ ತಂತಿಗಳನ್ನು ಮುಟ್ಟಬೇಡಿ.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ವಿಭವಾಂತರ ಸ್ಲೈಡರ್ ಅನ್ನು ಎರಡರಷ್ಟು ಮಾಡಿ ಪ್ರವಾಹ \"I =\" ಎರಡರಷ್ಟಾಗುವುದನ್ನು ನೋಡಿ.",
   "name":"ಓಮ್‌ನ ನಿಯಮ",
   "fsub":"V = I·R;   ಸಾಮರ್ಥ್ಯ P = V·I",
   "idea":"ತಾಪ ಬದಲಾಗದಿದ್ದರೆ, ರೋಧಕದ ಮೂಲಕ ಹರಿಯುವ ವಿದ್ಯುತ್ ಪ್ರವಾಹವು ಅದರ ತುದಿಗಳ ನಡುವಿನ ವಿಭವಾಂತರಕ್ಕೆ ನೇರ ಅನುಪಾತದಲ್ಲಿರುತ್ತದೆ.",

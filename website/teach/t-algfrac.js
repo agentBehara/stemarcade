@@ -62,6 +62,25 @@ chk(r,x){ return r.k<5?[r.org(x),r.sim(x)]:[r.lhs(x),r.rhs(x)]; },
 vals(p,r,ex){ const xs=r.X.map(v=>fmt(v)).join(', '), x=r.cand[0], c=this.chk(r,x);
   if(r.k<5) return [[tx('v.expr'),r.E],[tx('v.res'),r.res],[tx('v.excl'),xs],[tx('v.chk',{x}),fmt(c[0],4)+' = '+fmt(c[1],4)]];
   return [[tx('v.eq'),r.E],[tx('v.clear'),r.k===5?r.eq:r.quad],[tx('v.sol'),r.none?tx('c.none'):r.res],[tx('v.excl'),xs]]; },
+simple(p,r,ex){ const out=[], k=r.k, X=r.X.map(v=>fmt(v)), xl=X.length>1?X.slice(0,-1).join(', ')+' or '+X[X.length-1]:X[0];
+  const st={plots:'Two garden plots share the same width, so we compare their areas with a fraction.',trip:'A cycle trip there and back: time = distance ÷ speed, so each part is a fraction.',share:'A bill shared among friends: each pays the bill ÷ the number of people.',gears:'Gear ratios multiply together, and gears that appear twice cancel.',exam:'A classic exam question with algebraic fractions.',boat:'A boat goes with and against the current: time = distance ÷ speed for each part.',run:'A training plan: run part of the way and cycle the rest in one hour.'}[ex.id]||'';
+  out.push(`${st} The board shows: <b>${r.E}</b>.`);
+  out.push(['An <b>algebraic fraction</b> has letters in it, like 3 ÷ (x + 2). To simplify, find a <b>factor</b> (a bracket that multiplies) on both top and bottom, and cancel it.',
+    'To add, give both fractions the same bottom (a <b>common denominator</b>), just like 1/2 + 1/3 = 3/6 + 2/6 = 5/6.',
+    'To subtract, give both fractions the same bottom (a <b>common denominator</b>), just like 1/2 − 1/3 = 3/6 − 2/6 = 1/6.',
+    'To multiply, multiply the tops and the bottoms. A <b>factor</b> (a bracket that multiplies) on both top and bottom cancels.',
+    'To divide, flip the second fraction upside down and <b>multiply</b>, just like 3 ÷ ½ = 3 × 2.',
+    'To solve, multiply both sides by every bottom. The fractions <b>disappear</b>, leaving an ordinary equation.',
+    'To solve, multiply every term (the 1 too) by every bottom. The fractions <b>disappear</b>, leaving an equation with x².'][k]);
+  if(k<5){ const x=r.cand[0], c=this.chk(r,x);
+    out.push(`Working: ${line(r.L[1])} ${line(r.L[2])}. So the answer is <b>${r.res}</b>.`);
+    out.push(`Check at x = ${x}: the question and the answer both give ${fmt(c[0],4)}. x can never be ${xl}, because a bottom would be 0.`);
+    out.push(k===0?'Try it: set q equal to r. Everything cancels and the answer is 1.':'Try it: change p and q. The common bottom changes with them.'); }
+  else { out.push(`Clear the fractions: ${r.k===5?r.eq:r.quad}.`);
+    out.push(r.none?(k===5?'The x terms cancel out, so there is <b>no single solution</b>.':`This has no allowed answer${r.rej&&r.rej.length?`: ${r.rej.map(v=>fmt(v,3)).join(', ')} would make a bottom 0, so it is thrown out`:''}.`)
+      :`So <b>${r.res}</b>.${r.rej&&r.rej.length?` (${r.rej.map(v=>fmt(v,3)).join(', ')} is thrown out: it makes a bottom 0.)`:''} x can never be ${xl}, because a bottom would be 0.`);
+    out.push('Try it: put the answer back into the fractions. Both sides come out equal.'); }
+  return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,ex){ const k=r.k, x=r.cand[0], c=this.chk(r,x), o={f:r.f,R:r.res,X:r.X.map(v=>fmt(v)).join(', '),x,L:fmt(c[0],4),E:k===5?r.eq:r.quad,s:r.sols.map(v=>fmt(v,3)).join(', ')||'—',D:r.f,b:r.b};
   const t1=(k===5||k===6)&&r.none?'t1.'+k+'n':'t1.'+k;
   return [tx(t1,o),tx('t2.'+k,o),tx('t3.'+k,o),tx('t4.'+ex.id),tx('t5',o)]; },

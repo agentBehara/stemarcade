@@ -76,6 +76,29 @@ calc(p){ const I=clamp(+p.I||0,1,2000), e=clamp(+p.e||0,0,0.99), U=2*I/(2-e), B=
 vals(p,r,ex){ if(ex.id==='albedo') return [[tx('p.I'),fmt(r.I)+' W/m²'],[tx('p.e'),fmt(r.e,2)],[tx('v.T'),fmt(r.T,1)+' °C'],[tx('v.dnf'),fmt(r.dnf,1)+' °C'],[tx('v.dfb'),fmt(r.dfb,1)+' °C'],[tx('v.ice'),fmt(r.f0*100,0)+' % → '+fmt(r.f1*100,0)+' %'],[tx('v.Ia'),fmt(r.Ia,0)+' W/m²']];
   if(ex.id==='project') return [[tx('p.C'),fmt(r.C)],[tx('v.ratio'),fmt(r.C/280,2)],[tx('v.dC'),'+'+fmt(r.dC,1)+' °C'],[tx('v.now'),'+'+fmt(r.dNow,1)+' °C'],[tx('v.sc'),tx('c.'+r.sc)],[tx('v.T'),fmt(r.T,1)+' °C']];
   return [[tx('p.I'),fmt(r.I)+' W/m²'],[tx('p.e'),fmt(r.e,2)+' ('+fmt(r.e*100)+' %)'],[tx('v.U'),fmt(r.U,0)+' W/m²'],[tx('v.B'),fmt(r.B,0)+' W/m²'],[tx('v.T0'),fmt(r.T0,1)+' °C'],[tx('v.T'),fmt(r.T,1)+' °C'],[tx('v.dT'),'+'+fmt(r.dT,1)+' °C']]; },
+simple(p,r,ex){ const I=fmt(r.I), e=fmt(r.e,2), ep=fmt(r.e*100), U=fmt(r.U,0), B=fmt(r.B,0), T=fmt(r.T,1), T0=fmt(r.T0,1), d=fmt(r.dT,1), id=ex.id, out=[];
+  if(id==='project'){ const x=fmt(r.C/280,2), k=fmt(Math.log2(r.C/280),2);
+    out.push(`Suppose carbon dioxide (CO₂) in the air reaches ${fmt(r.C)} ppm by 2100 (ppm: parts per million, how many CO₂ bits in every million bits of air). In 1850 it was 280 ppm.`);
+    out.push(`More CO₂ makes Earth's heat <b>blanket</b> thicker. Each time CO₂ <b>doubles</b>, the planet slowly warms by about 3 °C.`);
+    out.push(r.C<=280?`${fmt(r.C)} ÷ 280 = 1: no extra CO₂, so <b>no extra warming</b>.`:`${fmt(r.C)} ÷ 280 = ${x}, which is ${k} doublings. Warming ≈ 3 × ${k} ≈ <b>+${fmt(r.dC,1)} °C</b> in the long run, from CO₂ alone.`);
+    out.push(`Compare: the 1.5 °C goal and the 2 °C limit. This is a "${tx('c.'+r.sc)}" path; the future depends on how much CO₂ people emit.`);
+    out.push(`Try it: move the CO₂ slider and watch the red bar on the thermometer pass the 1.5 °C and 2 °C lines.`); return out; }
+  if(id==='albedo'){
+    out.push(`Sea ice covers ${fmt(r.f0*100,0)} % of this model planet. The heat blanket (greenhouse gases) holds back ${ep} % of the heat rays.`);
+    out.push(`White ice <b>reflects</b> sunlight; dark ocean <b>absorbs</b> it. Warming melts ice, the darker sea absorbs more, and that warms it more: a <b>feedback loop</b>.`);
+    out.push(Math.abs(r.dnf)<0.05?`The blanket is at the normal 0.78 level, so there is no change and the ice stays at ${fmt(r.f0*100,0)} %.`
+      :`The blanket alone changes the temperature by ${r.dnf>0?'+':''}${fmt(r.dnf,1)} °C. Then ice cover goes from ${fmt(r.f0*100,0)} % to ${fmt(r.f1*100,0)} %, and the total becomes <b>${r.dfb>0?'+':''}${fmt(r.dfb,1)} °C</b>.`);
+    out.push(`So the loop makes the change ${r.dnf>=0?'bigger':'bigger the other way too: more ice, more cooling'}.`);
+    out.push(`Try it: move the blanket slider up and down, and compare the two bars at the bottom right.`); return out; }
+  out.push({car:`A car is parked in strong sun.`,glass:`A glasshouse farm grows seedlings in cool weather.`,co2:`Sunlight warms the whole Earth.`,ice:`Sunlight warms Earth, and mountain glaciers are melting.`}[id]
+    +` The ground absorbs ${I} W/m² of sunlight (W/m²: watts, power, on each square metre). The ${id==='car'||id==='glass'?'glass':'air'} holds back ${ep} % of the heat rays.`);
+  out.push(`Sunlight passes in easily. The warm ground sends out invisible <b>heat rays</b>, but ${id==='car'||id==='glass'?'glass':'greenhouse gases like CO₂ and water vapour'} catch some and send part back down, like a <b>blanket</b>.`);
+  out.push(r.e<0.005?`With 0 % held back there is no blanket: heat rays = sunlight = ${I} W/m², and the ground stays at <b>${T} °C</b>.`
+    :`Heat rays from the ground = 2 × ${I} ÷ (2 − ${e}) ≈ ${U} W/m², and ${B} W/m² come back down. With no blanket it would be ${T0} °C; now it is <b>${T} °C</b>, ${d} °C warmer.`);
+  out.push({car:`Safety: a closed car can pass 50 °C inside within an hour. Never leave a child or a pet in a parked car.`,glass:`That warmth helps plants grow early. On hot days farmers open vents so the glasshouse does not overheat.`,
+    co2:`CO₂ has risen from about 285 ppm in 1850 to about 420 ppm today, mostly from burning coal, oil and gas. A thicker blanket means a warmer Earth.`,ice:`Earth has warmed about 1.2 °C since the 1800s. Most mountain glaciers are shrinking, and melting land ice raises the sea.`}[id]);
+  out.push(`Try it: move the "blanket absorbs" slider to 0 and watch the temperature drop.`);
+  return out; },
 talk(p,r,ex){ if(ex.id==='albedo') return [tx('t1a',{e:fmt(r.e,2),n:fmt(r.dnf,1),f:fmt(r.dfb,1),i0:fmt(r.f0*100,0),i1:fmt(r.f1*100,0)}),tx('t2'),tx('t3.albedo'),tx('t4.albedo')];
   if(ex.id==='project') return [tx('t1p',{C:fmt(r.C),x:fmt(r.C/280,2),d:fmt(r.dC,1),s:tx('c.'+r.sc)}),tx('t2p'),tx('t3.project'),tx('t4.project')];
   return [tx('t1',{I:fmt(r.I),e:fmt(r.e*100),B:fmt(r.B,0),U:fmt(r.U,0),T:fmt(r.T,1),d:fmt(r.dT,1)}),tx('t2'),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },

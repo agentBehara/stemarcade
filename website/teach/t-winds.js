@@ -27,6 +27,24 @@ calc(p){ const P=clamp(+p.p||101.3,50,110), dp=clamp(+p.dp||0,0,20), v=clamp(+p.
   return {P,dp,v,ms,q,F1:P,palm:P*10,kg:P*10/9.8,col:P*1000/9800,hg:P/101.325*760,door:q*2,cat:imd(v)}; },
 vals(p,r,ex){ return [[tx('p.p'),fmt(r.P,1)+' kPa'],[tx('v.F1'),fmt(r.F1,1)+' kN'],[tx('v.palm'),fmt(r.palm,0)+' N (≈ '+fmt(r.kg,0)+' kg)'],[tx('v.hg'),fmt(r.hg,0)+' mm'],
   [tx('p.dp'),fmt(r.dp,1)+' kPa'],[tx('p.v'),fmt(r.v)+' km/h = '+fmt(r.ms,1)+' m/s'],[tx('v.q'),fmt(r.q,0)+' Pa'],[tx('v.cat'),tx('cat.'+r.cat)+' · '+us(r.v)]]; },
+simple(p,r,ex){ const P=fmt(r.P,1), dp=fmt(r.dp,1), v=fmt(r.v), ms=fmt(r.ms,1), q=fmt(r.q,0), c=tx('cat.'+r.cat), id=ex.id, out=[];
+  out.push({pressure:`Air has weight, so it presses on you all the time. Here the air pressure is ${P} kPa (kilopascals; 101.3 kPa is normal at sea level).`,
+    breeze:`At the beach, the land and the sea warm up differently. The pressure gap between them is ${dp} kPa, and the breeze blows at ${v} km/h.`,
+    fronts:`A cold air mass meets a warm one (air mass: a huge body of air with the same temperature and wetness). The pressure gap is ${dp} kPa; wind ${v} km/h.`,
+    cyclone:`A storm spins over a warm sea. In its centre the pressure has dropped to ${P} kPa, ${dp} kPa below the air around it. Winds reach ${v} km/h.`,
+    global:`The equator gets the most heat from the Sun. The pressure gap between hot and cool belts is ${dp} kPa, giving steady winds of ${v} km/h.`}[id]);
+  out.push(id==='pressure'?`<b>Pressure</b> = push ÷ area. We are not crushed because air presses equally from all sides and our body pushes back.`
+    :`Warm air rises and leaves <b>low pressure</b>; cool air from <b>high pressure</b> rushes in. That moving air is <b>wind</b>. A bigger pressure gap makes a stronger wind.`);
+  out.push(id==='pressure'?`On each square metre the air pushes ${P} × 1000 = ${fmt(r.P*1000,0)} N (newtons), about ${fmt(r.P,1)} kN. On your palm (0.01 m²) that is ${fmt(r.palm,0)} N, like ${fmt(r.kg,0)} kg resting on it!`
+    :r.v<0.5?`With no wind, the air is calm and pushes nothing extra on walls.`
+    :`${v} km/h = ${v} ÷ 3.6 ≈ ${ms} m/s. The wind's push on a wall = 0.6 (half the mass of 1 m³ of air) × ${ms} × ${ms} ≈ <b>${q} Pa</b> (pascals: newtons on each square metre).`);
+  if(id==='cyclone'||r.cat>=1) out.push(r.cat===0?`At ${v} km/h this is below storm strength: <b>no storm</b> yet.`:`At ${v} km/h, India's weather office calls it a <b>${c}</b>.${r.cat>=3?' Safety: follow official warnings, move away from the coast when told, and stay indoors away from windows.':''}`);
+  else if(id==='breeze') out.push(`By day the land heats faster, so the breeze blows from sea to land; at night it turns round. The monsoon is the same idea, giant-sized.`);
+  else if(id==='fronts') out.push(`At the front, the lighter warm air is pushed up, cools, and its water vapour turns into clouds and rain.`);
+  else if(id==='global') out.push(`Earth's spin bends moving air, making the trade winds and westerlies. These winds also push ocean currents along.`);
+  else out.push(`A barometer (pressure meter) would read ${fmt(r.hg,0)} mm of mercury. Falling pressure often means rain or a storm is coming.`);
+  out.push(`Try it: ${id==='pressure'?'move the air pressure slider and watch the push on 1 m² change':'raise the wind speed slider and watch the storm class in the right panel change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{p:fmt(r.P,1),F:fmt(r.F1,1),kg:fmt(r.kg,0),dp:fmt(r.dp,1),v:fmt(r.v),q:fmt(r.q,0),c:tx('cat.'+r.cat)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t, RO=[];

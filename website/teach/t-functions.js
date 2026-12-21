@@ -78,6 +78,32 @@ shRows(r,ex){ const fx=v=>fmt(v,2);
   if(r.sh===3) return [[tx('v.tr'),'g(x) = '+(r.a===1?'':fmt(r.a)+'·')+'f₀(x '+(r.hh>=0?'−':'+')+' '+Math.abs(r.hh)+') '+(r.b>=0?'+':'−')+' '+fmt(Math.abs(r.b))]];
   return [[tx('v.story'),tx('story.sum',{t:fmt(this.stT(r)),d:fmt(r.a*this.stT(r))})]]; },
 stT(r){ return clamp(r.x,1,20); },
+simple(p,r,ex){ const out=[], pz=(t,v)=>v<0?'('+t+')':t, f=v=>fmt(v), eq=v=>Math.abs(parseFloat(fmt(v).replace(/,/g,''))-v)<1e-9?'=':'≈', f2=v=>fmt(v,2), X=f(r.x), id=ex.id, k=r.k;
+  const ux=id==='plant'?' days':UX[id]?' '+UX[id]:'', uy=UY[id]?' '+UY[id]:'';
+  out.push({taxi:`A taxi ride is ${X} km (kilometres). The fare rule turns the distance into the price.`,
+    temp:`A thermometer reads ${X} °C. The rule turns it into °F, the other temperature scale.`,
+    vending:`You put ${X} into a vending machine. The rule says how many snacks come out.`,
+    plant:`A plant is ${X} days old. The rule gives its height in cm.`,
+    ball:'We read the key points of a graph: where it crosses the axes, and its highest and lowest points.',
+    phone:'A phone uses more and more data each week. Its graph shows data used against weeks.',
+    ramp:'A skate ramp has a V shape. We can slide and stretch its graph.',
+    walk:'You walk to a shop, wait there, then walk home. The graph shows how far from home you are.'}[id]||'A rule turns each input into an output.');
+  out.push('A <b>function</b> is a rule machine: put in a number (the input x), get exactly one number out (the output). The <b>domain</b> is the inputs allowed; the <b>range</b> is the outputs you can get.');
+  const help=['','','√ means square root. ','⌊ ⌋ means round down to a whole number. ','|x| means x without its minus sign. ','sgn gives 1 for a positive x, −1 for a negative x and 0 for 0. ','',''][k];
+  if(r.sh===4){ const t1=this.stT(r);
+    out.push(`Walking away: ${f(r.a)} m (metres) each minute for ${f(t1)} min, so ${f(r.a)} × ${f(t1)} = <b>${f(r.a*t1)} m</b> from home. The graph <b>rises</b>.`);
+    out.push(`At the shop for 5 min: the distance does not change, so the graph is <b>flat</b>. Walking back to minute ${f(2*t1+5)}: the graph <b>falls</b> to 0.`);
+    out.push('Try it: change the speed a. The rising and falling pieces get steeper or gentler.'); }
+  else { if(r.inD) out.push(r.o?`${help}Put in x = ${X}: f(${X}) ${eq(r.fx)} ${f(r.fx)}. The board ${['','adds','subtracts','multiplies by','divides by'][r.o]} x: ${r.hn}(${X}) ${eq(r.y)} <b>${f(r.y)}${uy}</b>.`
+      :`${help}Put in x = ${X}${ux}: f(${X}) = ${k===7?'':subStr(k,r.a,r.b,r.x)+' '+eq(r.y)+' '}<b>${f(r.y)}${uy}</b>.`);
+    else out.push(`x = ${X} is outside the domain (${r.dom}), so there is <b>no output</b>.${(k===2||k===3)&&r.x<0?' This rule cannot take a negative number.':r.hole&&r.x===0?' You cannot divide by 0.':''}`);
+    if(r.sh===1) out.push(`Key points: it crosses the x-axis at ${r.zs.length?r.zs.map(f2).join(', '):'no point'}${isFinite(r.yi)?` and the y-axis at ${f2(r.yi)}`:''}. Highest value ${r.mx?f2(r.mx[1]):'none'}, lowest ${r.mn?f2(r.mn[1]):'none'}.`);
+    else if(r.sh===2) out.push(isFinite(r.aroc)?`Average rate of change from x = ${f(r.D0)} to x = ${f(r.x1)}: (${f2(r.F(r.x1))} − ${pz(f2(r.F(r.D0)),r.F(r.D0))}) ÷ (${f(r.x1)} − ${pz(f(r.D0),r.D0)}) ${Math.abs(r.aroc*100-Math.round(r.aroc*100))<1e-6?'=':'≈'} <b>${f2(r.aroc)}</b>. That is the slope of the line joining the two points.`:'The input sits at the start of the domain, so there is no gap to measure a rate of change over. Move x further along.');
+    else if(r.sh===3) out.push(`The dashed curve is the starting shape. The new graph slides ${r.hh>0?r.hh+' right':r.hh<0?(-r.hh)+' left':'0 sideways'}, moves ${r.b>=0?'up':'down'} ${f(Math.abs(r.b))} and is ${r.a===1?'not stretched':'stretched '+f(r.a)+' times taller'}.`);
+    else { const shape=['a straight line','a U shape (two inputs can share one output)','a curve that grows more and more slowly','a staircase that jumps in whole steps','a V shape','three flat pieces with jumps at 0','a curve with no point at x = 0','a flat line: every input gives '+f(r.b)][k];
+      out.push(`${r.o?'The new graph combines f and x':'The graph is '+shape}. Domain: ${r.dom}. Range: ${k===7&&!r.o?'just '+f(r.b):r.rng}${r.rng.includes('∞')?' (∞ means it goes on forever)':''}.`); }
+    out.push(['Try it: slide the input x. The output on the graph moves with it.','Try it: change b. The graph moves up or down, and the crossing points move too.','Try it: move x further along. The rate of change changes on a curve, but not on a straight line.','Try it: move the shift h. The whole graph slides left or right.'][r.sh]); }
+  return out.map(s=>s.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const T0=this.talk0(p,r,ex); if(!r.sh) return T0; const fx=v=>fmt(v,2), t1=this.stT(r);
   const inc=r.runs.filter(q=>q[2]>0).map(q=>fx(q[0])+' – '+fx(q[1])).join(', ')||tx('none'), dec=r.runs.filter(q=>q[2]<0).map(q=>fx(q[0])+' – '+fx(q[1])).join(', ')||tx('none');

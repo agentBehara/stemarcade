@@ -38,6 +38,23 @@ vals(p,r,ex){ const S=solve(p,ex);
   return [['Z',`${fmt(p.p)}x + ${fmt(p.q)}y (${tx('c.'+ex.goal)})`],[exT(this,ex,'r1'),rs(S.R[0])],[exT(this,ex,'r2'),rs(S.R[1])],
     [tx('v.corners'),S.C.length?S.C.map(q=>pt(...q)).join(' '):'—'],[tx('v.best'),S.best?pt(...S.best):'—'],['Z '+tx('c.'+ex.goal),fmt(S.Zb)],
     [exT(this,ex,'lx')+' x · '+exT(this,ex,'ly')+' y',S.best?fmt(S.best[0])+' · '+fmt(S.best[1]):'—']]; },
+simple(p,r,ex){ const out=[], S=solve(p,ex), P=fmt(p.p), Q=fmt(p.q), L=fmt(p.L), id=ex.id, mx=ex.goal==='max';
+  const N={factory:['tables','chairs','earns'],diet:['servings of food X','servings of food Y','costs'],transport:['small trucks','large trucks','cost'],farm:['hectares of wheat','hectares of rice','earn']}[id]||['x','y','gives'];
+  out.push({factory:`A workshop makes tables and chairs. A table earns ${P}, a chair ${Q}. Limits: 2 × tables + chairs ≤ ${L} carpentry hours, and tables + 3 × chairs ≤ 45 finishing hours. Most money?`,
+    diet:`A diet uses two foods. A serving of X costs ${P}, of Y ${Q}. Needs: 3 × X + Y ≥ ${L} of nutrient A, and X + 2 × Y ≥ 18 of nutrient B. Cheapest plan?`,
+    transport:`Small trucks cost ${P} each, large ones ${Q}. Limits: 4 × small + 10 × large ≥ ${L} tonnes carried, and small + large ≤ 12 drivers. Cheapest plan?`,
+    farm:`A farm grows wheat and rice. A hectare of wheat earns ${P}, of rice ${Q}. Limits: wheat + rice ≤ ${L} hectares of land, and 2 × wheat + 5 × rice ≤ 160 water units. Most money?`}[id]);
+  out.push('Each limit cuts the graph in two. The points that obey <b>all</b> limits form the shaded <b>feasible region</b>: the allowed plans. The best plan always sits at a <b>corner</b> of it.');
+  if(S.kind==='inf'){ out.push('Here no point obeys every limit at once, so there is no shaded region and <b>no plan works</b>.');
+    out.push('Try it: change the limit L. The shaded region comes back.'); return out; }
+  const Z=q=>fmt(S.Z(q)), list=S.C.slice(0,5).map(q=>`${pt(...q)} gives ${Z(q)}`).join('; ');
+  out.push(`Check the total at each corner (x = ${N[0]}, y = ${N[1]}): ${list}.`);
+  const b=S.best, whole=b&&Number.isInteger(+fmt(b[0]))&&Number.isInteger(+fmt(b[1]))&&Math.abs(b[0]-Math.round(b[0]))<1e-6&&Math.abs(b[1]-Math.round(b[1]))<1e-6;
+  const tie=b&&S.C.filter(q=>q!==b&&Math.abs(S.Z(q)-S.Zb)<1e-9).map(q=>pt(...q))[0];
+  if(S.kind==='unb'&&mx) out.push('The region runs off the graph, so the total can keep growing: there is <b>no largest</b> value.');
+  else out.push(`The ${mx?'largest':'smallest'} is <b>${fmt(S.Zb)}</b> at ${pt(...b)}: ${fmt(b[0])} ${N[0]} and ${fmt(b[1])} ${N[1]}.${whole?'':' Real plans need whole numbers, so check the whole-number points nearby.'}${tie?` ${tie} gives the same, so both corners (and the edge between them) are best.`:''}`);
+  out.push(`Try it: change p (what one ${N[0].replace(/s(?= of|$)/,'')} ${N[2].replace(/s$/,'')+(N[2].endsWith('s')?'s':'s')}). The best corner (gold) can jump to another corner.`);
+  return out; },
 talk(p,r,ex){ const S=solve(p,ex), b=S.best||[NaN,NaN], u1=S.R[0].a*b[0]+S.R[0].b*b[1];
   const v={corners:S.C.length?S.C.map(q=>pt(...q)).join(', '):'—',Z:fmt(S.Zb),x:fmt(b[0]),y:fmt(b[1]),goal:tx('c.'+ex.goal),u1:fmt(u1),L:fmt(p.L),p:fmt(p.p),q:fmt(p.q)};
   return [tx('t1',v),tx('t2',v),tx('t3.'+ex.id,v),tx('t4'),tx(S.kind==='unb'?(ex.goal==='max'?'f.unbx':'f.unb'):'f.'+S.kind,v),tx('f.sol')]; },

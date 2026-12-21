@@ -33,12 +33,14 @@ vals(p,r,ex){ const id=ex.id, t=r.T[id], b=t.indexOf(Math.max(...t));
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r,ex){ const id=ex.id, t=r.T[id], b=t.indexOf(Math.max(...t)), tie=t.filter(x=>x===t[b]).length>1, s=SC[id][b], k=i=>tx(id+'.k'+i), dn=i=>{ const q=tx(id+'.d'+i).split(': '); return q.length>1?`design ${q[0]} (${q.slice(1).join(': ')})`:q[0]; }, out=[];
-  out.push(`Task: ${tx('ex.'+id).replace(/^\S+\s/,'').toLowerCase()}. Three designs are rated 1 to 5 on three goals: ${k(1)}, ${k(2)} and ${k(3)}.`);
-  out.push(`A <b>weight</b> says how much a goal matters (0 to 5; "${k(3)}" is fixed at 2). Score = weight × rating for each goal, added up.`);
-  out.push(`For ${dn(b+1)}: ${r.w1} × ${s[0]} + ${r.w2} × ${s[1]} + 2 × ${s[2]} = <b>${t[b]}</b>.`+(r.w1===0||r.w2===0?` A weight of 0 means that goal does not count at all.`:''));
-  out.push(`All scores: A ${t[0]}, B ${t[1]}, C ${t[2]}. `+(tie?`A <b>tie</b>: test more or add a goal to decide.`:`The highest is <b>${dn(b+1)}</b>: the best balance for what we care about. It must still meet every limit (cost, size, time).`));
-  out.push(`Try it: move the weight of "${k(1)}" and watch the "best balance" line change.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const id=ex.id, t=r.T[id], b=t.indexOf(Math.max(...t)), tie=t.filter(x=>x===t[b]).length>1, s=SC[id][b], k=i=>tx(id+'.k'+i), S=(key,v)=>tx('sw.'+key,v), dn=i=>{ const q=tx(id+'.d'+i).split(': '); return q.length>1?S('dn',{x:q[0],d:q.slice(1).join(': ')}):q[0]; }, out=[];
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  out.push(S('task',{task:tx('ex.'+id).replace(/^\S+\s/,'').toLowerCase(),k1:k(1),k2:k(2),k3:k(3)}));
+  out.push(S('weight',{k3:k(3)}));
+  out.push(S('score',{dn:dn(b+1),w1:r.w1,w2:r.w2,s0:s[0],s1:s[1],s2:s[2],t:t[b]})+(r.w1===0||r.w2===0?' '+S('zero'):''));
+  out.push(S('all',{a:t[0],b:t[1],c:t[2]})+' '+(tie?S('tie'):S('best',{dn:dn(b+1)})));
+  out.push(S('try',{k1:k(1)}));
   return out; },
 talk(p,r,ex){ const id=ex.id, t=r.T[id], b=t.indexOf(Math.max(...t)), tie=t.filter(x=>x===t[b]).length>1;
   const o={k1:tx(id+'.k1'),k2:tx(id+'.k2'),k3:tx(id+'.k3'),w1:r.w1,w2:r.w2,a:t[0],b:t[1],c:t[2],d:tx(id+'.d'+(b+1))};
@@ -129,6 +131,7 @@ tests:[
 ],
 i18n:{
  en:{
+  "sw.dn":"design {x} ({d})","sw.task":"Task: {task}. Three designs are rated 1 to 5 on three goals: {k1}, {k2} and {k3}.","sw.weight":"A <b>weight</b> says how much a goal matters (0 to 5; \"{k3}\" is fixed at 2). Score = weight × rating for each goal, added up.","sw.score":"For {dn}: {w1} × {s0} + {w2} × {s1} + 2 × {s2} = <b>{t}</b>.","sw.zero":"A weight of 0 means that goal does not count at all.","sw.all":"All scores: A {a}, B {b}, C {c}.","sw.tie":"A <b>tie</b>: test more or add a goal to decide.","sw.best":"The highest is <b>{dn}</b>: the best balance for what we care about. It must still meet every limit (cost, size, time).","sw.try":"Try it: move the weight of \"{k1}\" and watch the \"best balance\" line change.",
   "name":"Engineering Design: Criteria, Constraints & Decision Matrix",
   "fsub":"S = score of a design, r = its rating (1–5) on each criterion, w = how much that criterion matters; the highest S balances the trade-offs best — if it also meets every constraint",
   "idea":"Engineers solve problems step by step: define the problem with criteria (what success looks like) and constraints (limits such as cost, size, time, safety), generate many ideas, build and test, compare the options fairly with a weighted decision matrix, then improve and test again. Changing the weights shows the trade-offs.",
@@ -178,6 +181,7 @@ i18n:{
   "c.s1":"define","c.s2":"ideas","c.s3":"build, test","c.s4":"evaluate","c.s5":"improve","c.repeat":"repeat the loop","c.crit":"criterion","c.win":"best balance"
  },
  es:{
+  "sw.dn":"el diseño {x} ({d})","sw.task":"Tarea: {task}. Se califican tres diseños del 1 al 5 en tres objetivos: {k1}, {k2} y {k3}.","sw.weight":"Un <b>peso</b> dice cuánto importa un objetivo (de 0 a 5; \"{k3}\" está fijo en 2). Puntuación = peso × calificación de cada objetivo, todo sumado.","sw.score":"Para {dn}: {w1} × {s0} + {w2} × {s1} + 2 × {s2} = <b>{t}</b>.","sw.zero":"Un peso de 0 significa que ese objetivo no cuenta para nada.","sw.all":"Todas las puntuaciones: A {a}, B {b}, C {c}.","sw.tie":"Un <b>empate</b>: prueba más o añade un objetivo para decidir.","sw.best":"La más alta es <b>{dn}</b>: el mejor equilibrio para lo que nos importa. Aun así debe cumplir todos los límites (costo, tamaño, tiempo).","sw.try":"Pruébalo: mueve el peso de \"{k1}\" y mira cómo cambia la línea del \"mejor equilibrio\".",
   "name":"Diseño de ingeniería: criterios, restricciones y matriz de decisión",
   "fsub":"S = puntuación de un diseño, r = su valoración (1–5) en cada criterio, w = cuánto importa ese criterio; la S más alta equilibra mejor las ventajas y desventajas, si además cumple todas las restricciones",
   "idea":"Los ingenieros resuelven problemas paso a paso: definen el problema con criterios (cómo se ve el éxito) y restricciones (límites de costo, tamaño, tiempo, seguridad), generan muchas ideas, construyen y prueban, comparan las opciones con una matriz de decisión ponderada y luego mejoran y vuelven a probar. Cambiar los pesos muestra los compromisos.",
@@ -227,6 +231,7 @@ i18n:{
   "c.s1":"definir","c.s2":"ideas","c.s3":"construir, probar","c.s4":"evaluar","c.s5":"mejorar","c.repeat":"repetir el ciclo","c.crit":"criterio","c.win":"mejor equilibrio"
  },
  hi:{
+  "sw.dn":"डिज़ाइन {x} ({d})","sw.task":"काम: {task}। तीन डिज़ाइनों को तीन लक्ष्यों पर 1 से 5 तक अंक दिए जाते हैं: {k1}, {k2} और {k3}।","sw.weight":"<b>भार</b> बताता है कि कोई लक्ष्य कितना मायने रखता है (0 से 5; \"{k3}\" 2 पर तय है)। अंक = हर लक्ष्य के लिए भार × रेटिंग, सब जोड़कर।","sw.score":"{dn} के लिए: {w1} × {s0} + {w2} × {s1} + 2 × {s2} = <b>{t}</b>।","sw.zero":"0 भार का मतलब है कि वह लक्ष्य बिल्कुल नहीं गिना जाता।","sw.all":"सभी अंक: क {a}, ख {b}, ग {c}।","sw.tie":"<b>बराबरी</b>: फ़ैसले के लिए और परखिए या एक लक्ष्य जोड़िए।","sw.best":"सबसे ज़्यादा <b>{dn}</b> के हैं: जिसकी हमें परवाह है उसके लिए सबसे अच्छा संतुलन। फिर भी उसे हर सीमा (लागत, आकार, समय) पूरी करनी होगी।","sw.try":"करके देखिए: \"{k1}\" का भार खिसकाइए और \"सबसे अच्छा संतुलन\" वाली पंक्ति बदलते देखिए।",
   "name":"अभियांत्रिकी डिज़ाइन: मानदंड, बाधाएँ और निर्णय तालिका",
   "fsub":"S = डिज़ाइन का अंक, r = हर मानदंड पर उसकी रेटिंग (1–5), w = वह मानदंड कितना महत्वपूर्ण है; सबसे बड़ा S लाभ-हानि का सबसे अच्छा संतुलन है — अगर वह हर बाधा भी पूरी करे",
   "idea":"अभियंता समस्याएँ चरण-दर-चरण हल करते हैं: मानदंड (सफलता कैसी दिखेगी) और बाधाओं (लागत, आकार, समय, सुरक्षा जैसी सीमाएँ) के साथ समस्या परिभाषित करते हैं, कई विचार सोचते हैं, बनाकर परखते हैं, भारित निर्णय तालिका से विकल्पों की निष्पक्ष तुलना करते हैं, फिर सुधारकर दोबारा परखते हैं। भार बदलने से लाभ-हानि का संतुलन दिखता है।",
@@ -276,6 +281,7 @@ i18n:{
   "c.s1":"परिभाषित","c.s2":"विचार","c.s3":"बनाओ, परखो","c.s4":"मूल्यांकन","c.s5":"सुधारो","c.repeat":"चक्र दोहराओ","c.crit":"मानदंड","c.win":"सबसे अच्छा संतुलन"
  },
  te:{
+  "sw.dn":"డిజైన్ {x} ({d})","sw.task":"పని: {task}. మూడు డిజైన్లకు మూడు లక్ష్యాలపై 1 నుంచి 5 వరకు రేటింగ్ ఇస్తారు: {k1}, {k2}, {k3}.","sw.weight":"<b>భారం</b> ఒక లక్ష్యం ఎంత ముఖ్యమో చెబుతుంది (0 నుంచి 5; \"{k3}\" 2 వద్ద స్థిరం). స్కోరు = ప్రతి లక్ష్యానికి భారం × రేటింగ్, అన్నీ కలిపి.","sw.score":"{dn} కోసం: {w1} × {s0} + {w2} × {s1} + 2 × {s2} = <b>{t}</b>.","sw.zero":"భారం 0 అంటే ఆ లక్ష్యం అస్సలు లెక్కలోకి రాదు.","sw.all":"అన్ని స్కోర్లు: అ {a}, ఆ {b}, ఇ {c}.","sw.tie":"<b>సమానం</b>: నిర్ణయించడానికి ఇంకా పరీక్షించండి లేదా ఒక లక్ష్యం చేర్చండి.","sw.best":"అత్యధికం <b>{dn}</b>: మనం పట్టించుకునే వాటికి ఉత్తమ సమతుల్యత. అయినా అది ప్రతి పరిమితిని (ఖర్చు, పరిమాణం, సమయం) తీర్చాలి.","sw.try":"ప్రయత్నించండి: \"{k1}\" భారాన్ని కదిలించి \"ఉత్తమ సమతుల్యత\" పంక్తి మారడం చూడండి.",
   "name":"ఇంజనీరింగ్ డిజైన్: ప్రమాణాలు, పరిమితులు, నిర్ణయ పట్టిక",
   "fsub":"S = డిజైన్ స్కోరు, r = ప్రతి ప్రమాణంపై దాని రేటింగ్ (1–5), w = ఆ ప్రమాణం ఎంత ముఖ్యం; అత్యధిక S లాభనష్టాల ఉత్తమ సమతుల్యత — అది ప్రతి పరిమితినీ నెరవేర్చితే",
   "idea":"ఇంజనీర్లు సమస్యలను దశలవారీగా పరిష్కరిస్తారు: ప్రమాణాలు (విజయం ఎలా ఉంటుంది), పరిమితులు (ఖర్చు, పరిమాణం, సమయం, భద్రత వంటి హద్దులు)తో సమస్యను నిర్వచిస్తారు, చాలా ఆలోచనలు సృష్టిస్తారు, నిర్మించి పరీక్షిస్తారు, భారిత నిర్ణయ పట్టికతో ఎంపికలను న్యాయంగా పోలుస్తారు, తర్వాత మెరుగుపరిచి మళ్ళీ పరీక్షిస్తారు. భారాలు మార్చితే లాభనష్టాల సమతుల్యత కనిపిస్తుంది.",
@@ -325,6 +331,7 @@ i18n:{
   "c.s1":"నిర్వచించు","c.s2":"ఆలోచనలు","c.s3":"నిర్మించు, పరీక్షించు","c.s4":"మూల్యాంకనం","c.s5":"మెరుగుపరచు","c.repeat":"చక్రం మళ్ళీ","c.crit":"ప్రమాణం","c.win":"ఉత్తమ సమతుల్యత"
  },
  ta:{
+  "sw.dn":"வடிவமைப்பு {x} ({d})","sw.task":"பணி: {task}. மூன்று வடிவமைப்புகளுக்கு மூன்று இலக்குகளில் 1 முதல் 5 வரை மதிப்பீடு தரப்படுகிறது: {k1}, {k2}, {k3}.","sw.weight":"<b>எடை</b> ஓர் இலக்கு எவ்வளவு முக்கியம் என்று சொல்கிறது (0 முதல் 5; \"{k3}\" 2 இல் நிலையானது). மதிப்பெண் = ஒவ்வோர் இலக்குக்கும் எடை × மதிப்பீடு, எல்லாம் கூட்டி.","sw.score":"{dn} எனில்: {w1} × {s0} + {w2} × {s1} + 2 × {s2} = <b>{t}</b>.","sw.zero":"எடை 0 என்றால் அந்த இலக்கு கணக்கிலேயே வராது.","sw.all":"எல்லா மதிப்பெண்களும்: அ {a}, ஆ {b}, இ {c}.","sw.tie":"<b>சமநிலை</b>: முடிவு செய்ய மேலும் சோதியுங்கள் அல்லது ஓர் இலக்கைச் சேருங்கள்.","sw.best":"மிக அதிகம் <b>{dn}</b>: நாம் அக்கறை கொள்வதற்குச் சிறந்த சமநிலை. இருந்தாலும் அது ஒவ்வொரு வரம்பையும் (செலவு, அளவு, நேரம்) நிறைவேற்ற வேண்டும்.","sw.try":"முயன்று பாருங்கள்: \"{k1}\" இன் எடையை நகர்த்தி, \"சிறந்த சமநிலை\" வரி மாறுவதைப் பாருங்கள்.",
   "name":"பொறியியல் வடிவமைப்பு: அளவுகோல்கள், கட்டுப்பாடுகள், முடிவு அட்டவணை",
   "fsub":"S = வடிவமைப்பின் மதிப்பெண், r = ஒவ்வொரு அளவுகோலிலும் அதன் தரம் (1–5), w = அந்த அளவுகோல் எவ்வளவு முக்கியம்; அதிகபட்ச S நன்மை தீமைகளின் சிறந்த சமநிலை — அது எல்லாக் கட்டுப்பாடுகளையும் நிறைவேற்றினால்",
   "idea":"பொறியாளர்கள் சிக்கல்களைப் படிப்படியாகத் தீர்க்கிறார்கள்: அளவுகோல்கள் (வெற்றி எப்படி இருக்கும்), கட்டுப்பாடுகள் (செலவு, அளவு, நேரம், பாதுகாப்பு போன்ற வரம்புகள்) கொண்டு சிக்கலை வரையறுக்கிறார்கள், பல யோசனைகளை உருவாக்குகிறார்கள், கட்டிச் சோதிக்கிறார்கள், எடையிட்ட முடிவு அட்டவணையால் தேர்வுகளை நியாயமாக ஒப்பிடுகிறார்கள், பிறகு மேம்படுத்தி மீண்டும் சோதிக்கிறார்கள். எடைகளை மாற்றினால் நன்மை தீமைச் சமநிலை தெரியும்.",
@@ -374,6 +381,7 @@ i18n:{
   "c.s1":"வரையறு","c.s2":"யோசனைகள்","c.s3":"கட்டு, சோதி","c.s4":"மதிப்பிடு","c.s5":"மேம்படுத்து","c.repeat":"சுழற்சியை மீண்டும் செய்","c.crit":"அளவுகோல்","c.win":"சிறந்த சமநிலை"
  },
  kn:{
+  "sw.dn":"ವಿನ್ಯಾಸ {x} ({d})","sw.task":"ಕೆಲಸ: {task}. ಮೂರು ವಿನ್ಯಾಸಗಳಿಗೆ ಮೂರು ಗುರಿಗಳ ಮೇಲೆ 1 ರಿಂದ 5 ರವರೆಗೆ ಅಂಕ ನೀಡಲಾಗುತ್ತದೆ: {k1}, {k2} ಮತ್ತು {k3}.","sw.weight":"<b>ತೂಕ</b> ಒಂದು ಗುರಿ ಎಷ್ಟು ಮುಖ್ಯ ಎಂದು ಹೇಳುತ್ತದೆ (0 ರಿಂದ 5; \"{k3}\" 2 ರಲ್ಲಿ ಸ್ಥಿರ). ಅಂಕ = ಪ್ರತಿ ಗುರಿಗೆ ತೂಕ × ರೇಟಿಂಗ್, ಎಲ್ಲವನ್ನೂ ಕೂಡಿಸಿ.","sw.score":"{dn} ಗೆ: {w1} × {s0} + {w2} × {s1} + 2 × {s2} = <b>{t}</b>.","sw.zero":"ತೂಕ 0 ಎಂದರೆ ಆ ಗುರಿ ಲೆಕ್ಕಕ್ಕೇ ಬರುವುದಿಲ್ಲ.","sw.all":"ಎಲ್ಲ ಅಂಕಗಳು: ಅ {a}, ಆ {b}, ಇ {c}.","sw.tie":"<b>ಸಮಬಲ</b>: ನಿರ್ಧರಿಸಲು ಇನ್ನಷ್ಟು ಪರೀಕ್ಷಿಸಿ ಅಥವಾ ಒಂದು ಗುರಿ ಸೇರಿಸಿ.","sw.best":"ಅತ್ಯಧಿಕ <b>{dn}</b>: ನಮಗೆ ಮುಖ್ಯವಾದುದಕ್ಕೆ ಉತ್ತಮ ಸಮತೋಲನ. ಆದರೂ ಅದು ಪ್ರತಿ ಮಿತಿಯನ್ನು (ವೆಚ್ಚ, ಗಾತ್ರ, ಸಮಯ) ಪೂರೈಸಬೇಕು.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: \"{k1}\" ನ ತೂಕ ಸರಿಸಿ \"ಉತ್ತಮ ಸಮತೋಲನ\" ಸಾಲು ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.",
   "name":"ಎಂಜಿನಿಯರಿಂಗ್ ವಿನ್ಯಾಸ: ಮಾನದಂಡ, ನಿರ್ಬಂಧ, ನಿರ್ಧಾರ ಕೋಷ್ಟಕ",
   "fsub":"S = ವಿನ್ಯಾಸದ ಅಂಕ, r = ಪ್ರತಿ ಮಾನದಂಡದಲ್ಲಿ ಅದರ ರೇಟಿಂಗ್ (1–5), w = ಆ ಮಾನದಂಡ ಎಷ್ಟು ಮುಖ್ಯ; ಅತಿಹೆಚ್ಚು S ಲಾಭನಷ್ಟಗಳ ಉತ್ತಮ ಸಮತೋಲನ — ಅದು ಎಲ್ಲ ನಿರ್ಬಂಧಗಳನ್ನೂ ಪೂರೈಸಿದರೆ",
   "idea":"ಎಂಜಿನಿಯರ್‌ಗಳು ಸಮಸ್ಯೆಗಳನ್ನು ಹಂತ ಹಂತವಾಗಿ ಬಗೆಹರಿಸುತ್ತಾರೆ: ಮಾನದಂಡ (ಯಶಸ್ಸು ಹೇಗಿರುತ್ತದೆ) ಮತ್ತು ನಿರ್ಬಂಧಗಳೊಂದಿಗೆ (ವೆಚ್ಚ, ಗಾತ್ರ, ಸಮಯ, ಸುರಕ್ಷತೆಯಂತಹ ಮಿತಿಗಳು) ಸಮಸ್ಯೆಯನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುತ್ತಾರೆ, ಅನೇಕ ಆಲೋಚನೆಗಳನ್ನು ರೂಪಿಸುತ್ತಾರೆ, ನಿರ್ಮಿಸಿ ಪರೀಕ್ಷಿಸುತ್ತಾರೆ, ತೂಕದ ನಿರ್ಧಾರ ಕೋಷ್ಟಕದಿಂದ ಆಯ್ಕೆಗಳನ್ನು ನ್ಯಾಯವಾಗಿ ಹೋಲಿಸುತ್ತಾರೆ, ನಂತರ ಸುಧಾರಿಸಿ ಮತ್ತೆ ಪರೀಕ್ಷಿಸುತ್ತಾರೆ. ತೂಕ ಬದಲಿಸಿದರೆ ಲಾಭನಷ್ಟದ ಸಮತೋಲನ ಕಾಣುತ್ತದೆ.",

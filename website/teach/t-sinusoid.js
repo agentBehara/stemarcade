@@ -27,6 +27,17 @@ calc(p){ const i=fOf(p), A=Math.max(0.01,+p.A||0.01), T=Math.max(0.1,+p.T||1), D
   return {i,A,T,D,f:1/T,mx:D+A,mn:D-A,pk:PK[i]*T,y4:D+A*G[i](TAU/4),eq:EQ(i,A,T,D)}; },
 vals(p,r,ex){ const u=exT(this,ex,'u'), tu=exT(this,ex,'tu'), U=s=>s?' '+s:'';
   return [[tx('v.eq'),r.eq],[tx('p.A'),fmt(r.A)+U(u)],[tx('p.T'),fmt(r.T)+U(tu)],[tx('v.f'),fmt(r.f,4)+' / '+tu],[tx('p.D'),'y = '+fmt(r.D)+U(u)],[tx('v.range'),fmt(r.mn)+' … '+fmt(r.mx)+U(u)]]; },
+simple(p,r,ex){ const out=[], id=ex.id, A=fmt(r.A), T=fmt(r.T), D=fmt(r.D), q=v=>Math.abs(parseFloat(fmt(v).replace(/,/g,''))-v)<1e-9?'=':'≈';
+  const W={ferris:['m','metres','s','seconds'],tide:['m','metres','h','hours'],daylight:['h','hours','d','days'],pedal:['m','metres','s','seconds']}[id]||['','','',''], u=' '+W[0], tu=' '+W[2];
+  out.push({ferris:`A Ferris wheel seat goes up and down as the wheel turns. Its middle height is ${D} m (${W[1]}), and one turn takes ${T} s (${W[3]}).`,
+    tide:`The water in a harbour rises and falls. Its middle level is ${D} m (${W[1]}), and one full rise and fall takes ${T} h (${W[3]}).`,
+    daylight:`The hours of daylight change through the year. The middle amount is ${D} h (${W[1]}) a day, and the pattern repeats every ${T} d (${W[3]}).`,
+    pedal:`A bicycle pedal goes round and round. Its middle height is ${D} m (${W[1]}), and one turn takes ${T} s (${W[3]}).`}[id]);
+  out.push('A <b>sine curve</b> is a smooth repeating wave. Three numbers set it: the <b>midline</b> (middle level), the <b>amplitude</b> (how far it swings above and below) and the <b>period</b> (time for one cycle).');
+  out.push(`Amplitude ${A}: highest ${D} + ${A} ${q(r.mx)} <b>${fmt(r.mx)}${u}</b>, lowest ${D} − ${A} ${q(r.mn)} <b>${fmt(r.mn)}${u}</b>.${r.mn<0&&id!=='tide'?' (Below 0, which this real thing cannot do.)':id==='daylight'&&r.mx>24?' (A day only has 24 hours, so this is not real.)':''}`);
+  out.push(`Top to bottom takes half a period: ${T} ÷ 2 ${q(r.T/2)} ${fmt(r.T/2)}${tu}. ${['It starts at the midline going up, so its first top is at','It starts at the top, at','It starts at the bottom, so its first top is at'][r.i]} t = ${fmt(r.pk)}${tu}.`);
+  out.push('Try it: double the period. The waves stretch out sideways, but the top and bottom stay the same.');
+  return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,ex){ const u=exT(this,ex,'u'), tu=exT(this,ex,'tu'), o={A:fmt(r.A),T:fmt(r.T),D:fmt(r.D),mx:fmt(r.mx),mn:fmt(r.mn),f:fmt(r.f,4),u,tu,pk:fmt(r.pk),h:fmt(r.T/2)};
   return [tx('t1',o),tx('t2',o),tx('t5',o),tx('t3.'+ex.id,o),tx('t4.'+ex.id,o)]; },
 draw(c,W,H,p,r,t,ex){

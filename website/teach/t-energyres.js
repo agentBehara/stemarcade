@@ -35,6 +35,21 @@ vals(p,r,ex){ const R=REAL[ex.id], rows=[[tx('p.C'),fmt(r.C)+' MW'],[tx('v.E'),f
   else if(ex.id==='solar') rows.push([tx('v.panel'),fmt(r.panel,2)+' km²'],[tx('v.land'),fmt(r.land,2)+' km²']);
   else rows.push([tx('v.nT'),fmt(r.nT,0)],[tx('v.D'),fmt(r.D,0)+' m']);
   rows.push([tx('v.real'),R[0]+'–'+R[1]+' %'+(r.eta>R[1]?' · '+tx('v.high'):r.eta<R[0]?' · '+tx('v.low'):'')]); return rows; },
+simple(p,r,ex){ const C=fmt(r.C), cf=fmt(r.cf,0), E=fmt(r.E), h=fmt(r.hours,0), eta=fmt(r.eta,0), id=ex.id, R=REAL[id], out=[];
+  out.push({coal:`A coal power station`,nuclear:`A nuclear power station`,solar:`A solar farm`,wind:`A wind farm`}[id]
+    +` has a <b>capacity</b> of ${C} MW (megawatts: its full power). It runs on average at ${cf} % of that (its capacity factor) and is ${eta} % efficient.`);
+  out.push({coal:`Burning coal boils water into steam, which spins a turbine and a generator.`,nuclear:`Splitting uranium atoms makes heat, which boils water into steam to spin a generator.`,
+    solar:`Solar panels turn sunlight straight into electricity, with no moving parts.`,wind:`Wind turns the blades, and the blades turn a generator.`}[id]
+    +` No plant turns <b>all</b> its energy into electricity: the rest is lost as ${tx('w.'+id)}.`);
+  out.push(`A year has 8760 hours. Electricity = ${C} × ${cf} % × 8760 ÷ 1000 ≈ <b>${E} GWh</b> (gigawatt-hours) a year, enough for about ${fmt(r.homes,0)} homes (about 10,500 kWh each).`);
+  out.push(`Energy in = ${E} ÷ ${eta} % ≈ ${fmt(r.Ein)} GWh, so ${fmt(r.waste)} GWh is not turned into electricity. `
+    +({coal:`That needs about ${fmt(r.coalT/1e6,2)} million tonnes of coal and releases about ${fmt(r.co2/1e6,2)} million tonnes of carbon dioxide.`,
+      nuclear:`That needs only about ${fmt(r.uKg,0)} kg of uranium-235, instead of ${fmt(r.coalT/1e6,2)} million tonnes of coal, and no carbon dioxide while running.`,
+      solar:r.panel<0.1?`In bright sun it needs about ${fmt(r.panel*1e6,0)} m² of panels, about ${fmt(r.land*1e6,0)} m² of land.`:`In bright sun it needs about ${fmt(r.panel,2)} km² of panels, about ${fmt(r.land,2)} km² of land.`,
+      wind:`It needs about ${fmt(r.nT,0)} turbine${r.nT===1?'':'s'} of 3 MW, each rotor about ${fmt(r.D,0)} m across.`}[id]));
+  if(r.eta>R[1]) out.push(`Note: ${eta} % is more efficient than real plants of this kind reach (${R[0]}–${R[1]} %).`);
+  out.push(`Try it: move the capacity factor slider and watch the homes supplied change.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{C:fmt(r.C),cf:fmt(r.cf,0),E:fmt(r.E),h:fmt(r.hours,0),homes:fmt(r.homes,0),eta:fmt(r.eta,0),w:fmt(r.waste),wl:tx('w.'+ex.id)}),
   tx('t2.'+ex.id,{eta:fmt(r.eta,0),coal:fmt(r.coalT/1e6,2),co2:fmt(r.co2/1e6,2),u:fmt(r.uKg,0),A:fmt(r.panel,2),L:fmt(r.land,2),n:fmt(r.nT,0),D:fmt(r.D,0)}),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

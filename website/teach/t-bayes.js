@@ -26,6 +26,25 @@ calc(p){ const a=clamp(+p.pa||0,0,100)/100, ba=clamp(+p.pba||0,0,100)/100, bn=cl
   return {a,ba,bn,AB,NB,PB,post,ok:PB>0,nA,TP,FN:nA-TP,nN,FP,TN:nN-FP,tB:TP+FP}; },
 vals(p,r,ex){ return [[tx('v.A'),'A: '+exT(this,ex,'A')],[tx('v.B'),'B: '+exT(this,ex,'B')],['P(A)',pc(r.a)],['P(B | A)',pc(r.ba)],['P(B | A′)',pc(r.bn)],
   [tx('v.pb')+' P(B)',pc(r.PB)],[tx('v.post')+' P(A | B)',r.ok?pc(r.post):tx('v.never')],[tx('v.count'),'A∩B = '+r.TP+' · A′∩B = '+r.FP]]; },
+simple(p,r,ex){ const out=[], P=v=>fmt(v)+'%', pa=P(+p.pa), pb=P(+p.pba), pn=P(+p.pbn), id=ex.id;
+  // [plural noun, singular noun, are-A (plural), is-A (singular), the clue, show-clue (plural), shows-clue (singular)]
+  const N={medical:['people','person','have the condition','has the condition','a positive test','test positive','tests positive'],
+    rain:['days','day','are rainy','is rainy','a rain forecast','get a rain forecast','gets a rain forecast'],
+    spam:['emails','email','are spam','is spam','the word "winner"','contain "winner"','contains "winner"'],
+    factory:['items','item','come from the old machine','comes from the old machine','a fault','are faulty','is faulty']}[id]||['cases','case','are A','is A','the clue B','show B','shows B'];
+  const A=n=>n===1?N[3]:N[1+1], B=n=>n===1?N[6]:N[5], nn=n=>n===1?N[1]:N[0];
+  out.push({medical:`A screening test checks people for a health condition. ${pa} of people have it (% means "out of 100"). The test is positive for ${pb} of people who have it, and by mistake for ${pn} of people who do not.`,
+    rain:`It rains on ${pa} of days (% means "out of 100"). The forecast says rain on ${pb} of rainy days, but also on ${pn} of dry days.`,
+    spam:`${pa} of emails are spam (% means "out of 100"). The word "winner" is in ${pb} of spam emails and in ${pn} of normal ones.`,
+    factory:`An old machine makes ${pa} of a factory's items (% means "out of 100"). ${pb} of its items are faulty, but only ${pn} of the new machine's items.`}[id]);
+  out.push(`When you know the clue happened, count <b>only</b> the cases with that clue. Then ask: how many of those really ${N[2]}?`);
+  out.push(`Picture 1000 ${N[0]}: ${r.nA} ${A(r.nA)}, and ${r.TP} of ${r.nA===1?'them':'those'} ${B(r.TP)}. Of the other ${r.nN}, ${r.FP} ${B(r.FP)} too.`);
+  if(!r.ok) out.push(`With these numbers no ${N[1]} ever shows ${N[4]}, so the question cannot be answered.`);
+  else if(r.tB===0) out.push(`Out of 1000, not one shows ${N[4]}: it is that rare. Worked out exactly, the chance is about <b>${fmt(r.post*100,1)}%</b>.`);
+  else { const c=r.TP/r.tB*100, cs=fmt(c,1), ex2=Math.abs(c*10-Math.round(c*10))<1e-9, diff=Math.abs(+fmt(r.post*100,1).replace(/,/g,'')-+cs.replace(/,/g,''))>0.05;
+    out.push(`So ${r.tB} ${nn(r.tB)} ${r.tB===1?'shows':'show'} ${N[4]}, and ${r.TP} of them really ${A(r.TP)}: ${r.TP} ÷ ${r.tB} ${ex2?'=':'≈'} <b>${cs}%</b>.${diff?` (The exact rule gives ${fmt(r.post*100,1)}%; the picture rounds to whole ${N[0]}.)`:''}${id==='medical'?' A positive screening test is not a diagnosis: a doctor does more tests.':''}`); }
+  out.push(id==='medical'?'Try it: make the condition more common. The chance after a positive test climbs fast.':`Try it: set the third slider to 0 (no false alarms). Then every ${N[1]} with ${N[4]} really ${N[3]}.`);
+  return out; },
 talk(p,r,ex){ const o={nA:r.nA,TP:r.TP,nN:r.nN,FP:r.FP,tB:r.tB,post:pc(r.post),pa:pc(r.a),pba:pc(r.ba),rest:pc(1-r.post)};
   return [tx('t1',o),tx(r.ok?'t2':'t2z',o),tx('t3.'+ex.id,o),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){

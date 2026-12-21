@@ -27,6 +27,19 @@ calc(p){ const lat=clamp(+p.lat||0,0,90), el=clamp(+p.el||0,0,9000), k=clamp(+p.
   const T0=27-0.0071*lat*lat, T=T0-6.5*el/1000, rng=3+0.5*lat*(0.35+0.65*Math.min(1,k/1000));
   return {lat,el,k,T0,T,rng,hot:T+rng/2,cold:T-rng/2,z:zone(lat,el),sun:Math.cos(lat*RAD)*100}; },
 vals(p,r,ex){ return [[tx('p.lat'),fmt(r.lat)+'°'],[tx('p.el'),fmt(r.el)+' m'],[tx('p.k'),fmt(r.k)+' km'],[tx('v.T'),fmt(r.T,1)+' °C'],[tx('v.hot'),fmt(r.hot,1)+' °C'],[tx('v.cold'),fmt(r.cold,1)+' °C'],[tx('v.z'),tx('z.'+r.z)],[tx('v.sun'),fmt(r.sun,0)+' %']]; },
+simple(p,r,ex){ const lat=fmt(r.lat), el=fmt(r.el), km=fmt(r.el/1000,2), k=fmt(r.k), T0=fmt(r.T0,1), T=fmt(r.T,1), z=tx('z.'+r.z), id=ex.id, out=[];
+  out.push({zones:`Pick a place at latitude ${lat}° (how far north or south of the equator it is), ${el} m above the sea and ${k} km from the coast.`,
+    weather:`A town lies at latitude ${lat}°, ${el} m above the sea and ${k} km inland. Today might be rainy or hot, but what is it usually like?`,
+    ocean:`A city lies at latitude ${lat}°, ${k} km from the sea. The sea and its currents (rivers of moving sea water) shape its climate.`,
+    mountain:`A hill town lies ${el} m above the sea at latitude ${lat}°, ${k} km from the coast.`,
+    change:`A place at latitude ${lat}° has a usual climate. But the whole Earth is slowly warming.`}[id]);
+  out.push(id==='weather'?`<b>Weather</b> is the air today; <b>climate</b> is the average weather over about 30 years. Climate depends mostly on latitude, height and the sea.`
+    :id==='change'?`<b>Climate change</b>: Earth's average has warmed about 1.2 °C since 1850–1900, mainly from carbon dioxide released by burning coal, oil and gas.`
+    :`Near the equator the Sun shines more directly, so it is warmer. Air also cools about 6.5 °C for every 1000 m you climb, and the sea keeps coasts mild.`);
+  out.push(`Our simple model: at sea level, 27 − 0.0071 × ${lat} × ${lat} ≈ ${T0} °C.${r.el>0?` Climbing ${km} km takes off 6.5 × ${km}: ${T0} − ${fmt(6.5*r.el/1000,1)} ≈ <b>${T} °C</b> a year on average.`:` That is the <b>yearly average</b>.`}`);
+  out.push(`The warmest month is about ${fmt(r.hot,1)} °C and the coldest about ${fmt(r.cold,1)} °C${r.k>=500?': far from the sea, summers and winters are more extreme':r.k<=50?': the nearby sea keeps them closer together':''}. This is a <b>${z}</b> climate.`);
+  out.push(`Try it: ${id==='mountain'?'raise the height slider and watch the gold temperature label on the mountain drop':id==='ocean'||id==='weather'?'move the distance from the sea slider and watch the warmest and coldest months spread apart':'move the latitude slider and watch the climate zone change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{lat:fmt(r.lat),el:fmt(r.el),k:fmt(r.k),T:fmt(r.T,1),h:fmt(r.hot,1),c:fmt(r.cold,1),z:tx('z.'+r.z)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t, RO=[tx('v.T')+': '+fmt(r.T,1)+' °C',tx('v.z')+': '+tx('z.'+r.z)];

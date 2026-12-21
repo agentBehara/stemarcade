@@ -30,6 +30,26 @@ calc(p){ const I=ISO[p.iso]||ISO['U-238'], f=clamp(+p.f||100,0.01,100), n=Math.l
   return {iso:ISO[p.iso]?p.iso:'U-238',I,f,n,age,DP,D:100-f,Ma:age/1e6,old:age>EARTH,ok:age>=I.lo&&age<=I.hi}; },
 vals(p,r,ex){ return [[tx('p.iso'),r.iso+' → '+r.I.d],[tx('v.T'),yrs(r.I.T)],[tx('p.f'),fmt(r.f,1)+' %'],[tx('v.D'),fmt(r.D,1)+' %'],[tx('v.DP'),fmt(r.DP,2)],
   [tx('v.n'),fmt(r.n,2)],[tx('v.age'),yrs(r.age)],[tx('v.range'),yrs(r.I.lo)+' – '+yrs(r.I.hi)],[tx('v.ok'),r.old?tx('c.old'):r.ok?tx('c.ok'):tx('c.out')]]; },
+simple(p,r,ex){ const f=fmt(r.f,1), n=fmt(r.n,2), T=yrs(r.I.T), a=yrs(r.age), id=ex.id, out=[];
+  const name={'C-14':'carbon-14','K-40':'potassium-40','U-238':'uranium-238'}[r.iso];
+  out.push({layers:`A canyon wall shows rock layers with a volcanic ash bed. We date the ash with the ${name} clock: ${f} % of its ${r.iso} atoms are left.`,
+    ratio:`A tiny crystal started with only ${r.iso} atoms (the <b>parent</b>). Now ${f} % are left; the rest, ${fmt(r.D,1)} %, have turned into ${r.I.d} (the <b>daughter</b>).`,
+    choose:`A museum wants to date a sample. We try the ${name} clock: ${f} % of the ${r.iso} atoms are left.`,
+    timescale:`A rock is dated with the ${name} clock: ${f} % of its ${r.iso} atoms are left. Where does it fit in Earth's 4.6-billion-year story?`}[id]);
+  out.push(id==='layers'?`Lower layers are <b>older</b>. For an age in years we use the <b>half-life</b>: the time for half of the radioactive atoms to change. For ${r.iso} it is ${T}.`
+    :`Radioactive atoms change at a steady rate. The <b>half-life</b> is the time for half of them to change. For ${r.iso} it is ${T}.`);
+  out.push(r.f>=100?`All the parent atoms are still there: no half-lives have passed, so the age is <b>0</b> (it just formed).`
+    :`Halving from 100 % down to ${f} % (100 → 50 → 25 …) takes ${n} steps, so ${r.n<1?`less than one half-life has passed (<b>${n}</b> of one)`:r.n<1.005?'<b>1 half-life</b> has passed':`<b>${n} half-lives</b> have passed`}. Age = ${n} × ${T} ≈ <b>${a}</b>.`);
+  let chk=r.old?`That is older than Earth itself (4.6 billion years): <b>impossible</b>, so this reading or clock is wrong.`
+    :r.ok?`That is inside the range this clock can date (${yrs(r.I.lo)} to ${yrs(r.I.hi)}), so the answer is trustworthy.`
+    :`But this clock only works from ${yrs(r.I.lo)} to ${yrs(r.I.hi)}, so we should <b>choose another clock</b>.`;
+  if(id==='choose') chk+=` Carbon-14 only works on things that were once alive.`;
+  if(id==='layers'&&!r.old) chk+=` Layers below the ash are older than ${a}; layers above are younger.`;
+  if(id==='timescale'&&!r.old){ const Ma=r.age/1e6, per=Ma<=538.8?PER.filter(q=>q[1]>=Ma).pop():null, eon=EONS.find(e=>Ma<=e[1]&&Ma>e[2])||EONS[3];
+    chk+=per?` It formed in the <b>${tx('pr.'+per[0])}</b> period.`:` It formed in the <b>${tx('e.'+eon[0])}</b> eon, before animals with shells.`; }
+  out.push(chk);
+  out.push(`Try it: switch the clock to another isotope with the same ${f} % left, and watch the age change a lot.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{f:fmt(r.f,1),iso:r.iso,d:r.I.d,n:fmt(r.n,2),T:yrs(r.I.T),a:yrs(r.age)})+(r.old?' '+tx('t1old'):''),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?99:t, RO=[];

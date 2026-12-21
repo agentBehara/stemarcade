@@ -70,6 +70,26 @@ calc(p){ const a=p.th*RAD, s=z(Math.sin(a)), c=z(Math.cos(a)); return {vi:vOf(p)
 vals(p,r,ex){ if(r.vi===1) return [['θ',fmt(p.th)+'°'],['cos θ',fmt(r.c,3)],[tx('f.sec'),RU(r.sec)],['sin θ',fmt(r.s,3)],[tx('f.csc'),RU(r.csc)],['tan θ',RU(r.tn)],[tx('f.cot'),RU(r.cot)],[tx('f.id'),RU(r.sec*r.sec)]];
   return [['θ',fmt(p.th)+'°'],['sin θ',fmt(r.s,3)],['cos θ',fmt(r.c,3)],['sin²θ',fmt(r.s2,3)],['cos²θ',fmt(r.c2,3)],['sin²θ + cos²θ',fmt(r.s2+r.c2,3)],['tan θ',fmt(r.tn,3)],
   [tx('p.r')+' r',fmt(p.r)+' m'],[exT(this,ex,'ly')+' y',fmt(r.y)+' m'],[exT(this,ex,'lx')+' x',fmt(r.x)+' m']]; },
+simple(p,r,ex){ const out=[], ex3=v=>Math.abs(parseFloat(fmt(v,3))-v)<1e-9, pz=(t,v)=>v<0?'('+t+')':t, th=fmt(p.th), R=fmt(p.r), s=fmt(r.s,3), c=fmt(r.c,3), id=ex.id;
+  out.push({ferris:`A Ferris wheel seat is ${R} m (metres) from the hub (the centre), turned ${th}° (degrees) round from the level line.`,
+    ramp:`A ramp ${R} m (metres) long rises at an angle of ${th}° (degrees) from the ground.`,
+    crane:`A crane arm ${R} m (metres) long is raised ${th}° (degrees) from flat.`,
+    buoy:`A buoy bobbing on a wave moves like a point going round a circle of radius ${R} m (metres). Right now it is at ${th}° (degrees).`}[id]||`A point is ${R} m from the centre at ${th}°.`);
+  if(r.vi===1){
+    out.push('<b>sin</b> (sine) and <b>cos</b> (cosine) tell how far up and how far across the point is, for each metre of radius. Their <b>flips</b> (1 ÷ them) have their own names: sec = 1 ÷ cos, csc = 1 ÷ sin, cot = cos ÷ sin.');
+    out.push(`At ${th}°: cos ${ex3(r.c)?'=':'≈'} ${c} and sin ${ex3(r.s)?'=':'≈'} ${s}. So sec = ${RU(r.sec)}, csc = ${RU(r.csc)} and cot = ${RU(r.cot)}.`);
+    out.push(isFinite(r.sec)&&isFinite(r.csc)?'Flipping swaps big and small: a small cos gives a big sec. Because cos is never bigger than 1, sec is never between −1 and 1.'
+      :`Here ${!isFinite(r.sec)?'cos':'sin'} is 0, and 1 ÷ 0 is impossible, so ${!isFinite(r.sec)?'sec':'csc and cot'} ${!isFinite(r.sec)?'is':'are'} <b>not defined</b>. The graph shows a dashed line there (an asymptote: a line the curve never touches).`);
+    out.push('Try it: move the angle close to 90°. sec shoots up beside the dashed line.');
+  } else {
+    const L={ferris:['above the hub','sideways from the hub'],ramp:['of rise','along the ground'],crane:['of tip height','of reach'],buoy:['above calm water','sideways']}[id]||['up','across'];
+    const sum=+fmt(r.s2,3)+ +fmt(r.c2,3), eq=Math.abs(sum-1)<1e-9?'=':'≈';
+    out.push('<b>sin</b> (sine): how far <b>up</b> the point is for each metre of radius. <b>cos</b> (cosine): how far <b>across</b>. Their squares always add up to exactly 1.');
+    out.push(`Up: ${R} × sin ${th}° ${ex3(r.s)?'=':'≈'} ${R} × ${s} ${ex3(r.s)&&ex3(r.y)?'=':'≈'} <b>${fmt(r.y)} m</b> ${L[0]}. Across: ${R} × ${c} ${ex3(r.c)&&ex3(r.x)?'=':'≈'} ${fmt(r.x)} m ${L[1]}.${r.y<0||r.x<0?' A minus sign means below or to the left.':''}`);
+    out.push(`Check: ${pz(s,r.s)} × ${pz(s,r.s)} + ${pz(c,r.c)} × ${pz(c,r.c)} ${ex3(r.s)&&ex3(r.c)?'=':'≈'} ${fmt(r.s2,3)} + ${fmt(r.c2,3)} ${eq} <b>1</b>. It is Pythagoras: up² + across² = radius², shrunk to a circle of radius 1.${id==='ramp'&&p.th>5?' Real wheelchair ramps stay gentle, about 5° or less, to be safe.':''}`);
+    out.push('Try it: turn the angle all the way round. sin and cos change, even turn negative, but their squares still add up to 1.');
+  }
+  return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,ex){ if(r.vi===1){ const o={th:fmt(p.th),c:fmt(r.c,3),s:fmt(r.s,3),sec:RU(r.sec),csc:RU(r.csc),cot:RU(r.cot)}; return [tx('rv.t1',o),tx('rv.t2',o),tx('rv.t3',o),tx('rv.t4')].concat(this.talkB(p,r,ex).slice(0,1),GAT.call(this,p,r,ex)); }
   return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ return [tx('t1',{th:fmt(p.th),s:fmt(r.s,3),c:fmt(r.c,3),s2:fmt(r.s2,3),c2:fmt(r.c2,3)}),

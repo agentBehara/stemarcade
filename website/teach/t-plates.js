@@ -26,6 +26,27 @@ calc(p){ const v=clamp(+p.v||0,0,50), My=clamp(+p.My||0,0,5000), dist=clamp(+p.d
   const D=v*My*10, tp=dist/VP, ts=dist/VS; return {v,My,dist,D,tp,ts,lag:ts-tp,age:v>0?dist/(v*10):0,hum:v*80}; },
 vals(p,r,ex){ return [[tx('p.v'),fmt(r.v,1)+' cm'],[tx('p.My'),fmt(r.My,1)],[tx('v.D'),fmt(r.D,0)+' km'],[tx('v.hum'),fmt(r.hum,0)+' cm'],
   [tx('p.dist'),fmt(r.dist)+' km'],[tx('v.tp'),fmt(r.tp,1)+' s'],[tx('v.ts'),fmt(r.ts,1)+' s'],[tx('v.lag'),fmt(r.lag,1)+' s'],[tx('v.age'),fmt(r.age,1)]]; },
+simple(p,r,ex){ const v=fmt(r.v,1), My=fmt(r.My,1), D=fmt(r.D,r.D<10?1:0), dist=fmt(r.dist), tp=fmt(r.tp,1), ts=fmt(r.ts,1), lag=fmt(r.lag,1), id=ex.id, out=[];
+  const move=`Moving ${v} cm a year (${r.v<=5?'about as fast as fingernails grow':'faster than fingernails grow'}) for ${My} million years: ${v} × ${My} × 10 ≈ <b>${D} km</b> (1 cm a year for 1 million years makes 10 km).`;
+  const quake=`P-waves go about 6 km/s: ${dist} ÷ 6 ≈ ${tp} s. S-waves go about 3.5 km/s: ${dist} ÷ 3.5 ≈ ${ts} s. The S-wave comes <b>${lag} s later</b>.`;
+  out.push({layers:`An earthquake ${dist} km away sends shaking waves through Earth. Scientists use them to see inside, like an X-ray.`,
+    drift:`South America and Africa fit together like puzzle pieces. Their plates move apart ${v} cm a year (cm: centimetres).`,
+    spreading:`Under the ocean, a ridge (an underwater mountain chain) makes new sea floor. The plates spread ${v} cm a year; we look ${dist} km from the ridge.`,
+    boundaries:`Two plates push into each other at ${v} cm a year, for ${My} million years.`,
+    quake:`An earthquake strikes ${dist} km from a recording station (a seismograph). Where was it?`,
+    convection:`Deep inside Earth, hot rock rises very slowly and cooler rock sinks, carrying plates along at ${v} cm a year.`}[id]);
+  out.push({layers:`Earth has <b>layers</b>: a thin rocky crust, a hot mantle that flows very slowly, a liquid outer core and a solid inner core. S-waves cannot pass through liquid.`,
+    drift:`Earth's outer shell is broken into <b>plates</b> that move. Long ago all continents were joined as one supercontinent, <b>Pangaea</b>; the same fossils on both sides show it.`,
+    spreading:`At the ridge, magma (melted rock) rises, cools into new crust and pushes the plates apart: <b>seafloor spreading</b>. Rock gets older the farther it is from the ridge.`,
+    boundaries:`Where plates meet they can pull apart, slide past, or <b>crash together</b>. A crash folds the rock up into mountains, like the Himalaya.`,
+    quake:`Rock snaps and sends two kinds of waves. Fast <b>P-waves</b> arrive first, slower <b>S-waves</b> later. The gap between them tells the distance.`,
+    convection:`This slow stirring is <b>convection</b>, like soup heating in a pot: hot stuff rises, cool stuff sinks, in big loops.`}[id]);
+  if(id==='quake'||id==='layers') out.push(quake);
+  if(id==='spreading') out.push(r.v>0?`Age of the floor here = ${dist} km ÷ (${v} × 10 km per million years) ≈ <b>${fmt(r.age,1)} million years</b>.`:`With no spreading, no new floor is made.`);
+  if(id!=='quake') out.push(move);
+  if(id==='quake') out.push(`So every second of delay means about 8.4 km of distance: ${lag} × 8.4 ≈ ${fmt(r.lag*8.4,0)} km. Three stations together find the exact spot.`);
+  out.push(`Try it: ${id==='quake'||id==='layers'?'move the distance slider and watch the S − P delay grow':'move the speed or time slider and watch the distance moved change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{v:fmt(r.v,1),My:fmt(r.My,1),D:fmt(r.D,0),dist:fmt(r.dist),tp:fmt(r.tp,1),ts:fmt(r.ts,1),lag:fmt(r.lag,1)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t, RO=[];

@@ -26,6 +26,31 @@ calc(p){ const M=clamp(+p.M||0,0,10), rain=clamp(+p.rain||0,0,2000), d=clamp(+p.
   return {M,rain,d,E,tnt,amp,tt,tc,V,warn,tf,safe:d>=10}; },
 vals(p,r,ex){ return [[tx('p.M'),fmt(r.M,1)],[tx('v.E'),sci(r.E)+' J ≈ '+sci(r.tnt)+' '+tx('u.t')],[tx('v.amp'),fmt(r.amp,r.amp<1?3:0)+' ×'],[tx('p.d'),fmt(r.d)+' km'],
   [tx('v.tt'),fmt(r.tt,1)+' h'],[tx('v.tc'),fmt(r.tc,0)+' h'],[tx('v.warn'),fmt(r.warn,0)+' s'],[tx('p.rain'),fmt(r.rain)+' mm'],[tx('v.V'),sci(r.V)+' m³']]; },
+simple(p,r,ex){ const M=fmt(r.M,1), d=fmt(r.d), id=ex.id, out=[];
+  const hm=h=>h<1?`${fmt(h*60,0)} minutes`:`${fmt(h,h<10?1:0)} hours`, big=x=>x<1?fmt(x*1000,0)+' kg':x<1e6?fmt(x,0)+' tonnes':x<1e9?fmt(x/1e6,1)+' million tonnes':fmt(x/1e9,1)+' billion tonnes';
+  const amp=r.amp>=1?`${fmt(r.amp,0)} times the shaking`:`only 1/${fmt(1/r.amp,0)} of the shaking`;
+  const mag=`A magnitude ${M} quake releases energy like about <b>${big(r.tnt)} of TNT</b> (an explosive). Each step up in magnitude means 10 times more shaking and about 32 times more energy, so this has ${amp} of a magnitude 5.`;
+  if(id==='quake'){ out.push(`An earthquake of magnitude ${M} (a number for how big it is) hits a town.`);
+    out.push(`Earthquakes cannot be stopped or predicted to the day. Most harm comes from <b>buildings that fall</b>; strong, braced buildings stay up.`);
+    out.push(mag); out.push(`Safety: <b>drop, cover, hold on</b> under a sturdy table, keep away from windows, and go outside only after the shaking stops.`); }
+  else if(id==='flood'){ out.push(`${fmt(r.rain)} mm of rain falls in one day on a town of 10 km² (square kilometres).`);
+    out.push(`A <b>flood</b> happens when rain falls faster than the ground can soak it up. Roofs and roads send water straight into drains and rivers.`);
+    out.push(r.rain<=0?`With no rain, no water runs off and there is no flood risk from rain today.`:`Rain on the town = ${fmt(r.rain)} ÷ 1000 m × 10,000,000 m² = ${fmt(r.rain*10000)} m³. If 60 % runs off, about <b>${fmt(r.V)} m³</b> rushes into drains and rivers.`);
+    out.push(`Safety: never walk or drive through flood water: 15 cm of moving water can knock a person down.`); }
+  else if(id==='cyclone'){ out.push(`A cyclone (a huge spinning storm) is ${d} km from the coast, moving about 15 km/h, with ${fmt(r.rain)} mm of rain expected.`);
+    out.push(`Satellites and computer models <b>forecast</b> its path days ahead. The earlier people move to shelters, the more lives are saved.`);
+    out.push(`Time to reach the coast = distance ÷ speed = ${d} ÷ 15 ≈ <b>${hm(r.tc)}</b> to get ready.`);
+    out.push(`Safety: follow official warnings, keep a kit (water, food, medicines, torch, papers), and move to a shelter when told.`); }
+  else if(id==='volcano'){ out.push(`A village lies ${d} km from an active volcano. Small earthquakes (magnitude ${M}) shake under it.`);
+    out.push(`Before an eruption, rising magma (melted rock) causes small quakes, makes the ground <b>swell</b> and changes the gases. Scientists watch all three.`);
+    out.push(r.safe?`At ${d} km, the village is outside the 10 km danger zone, so it is <b>safer</b>, but ash can still fall there.`:`At ${d} km, the village is inside the 10 km danger zone: it must <b>evacuate</b> (leave) when a warning comes.`);
+    out.push(`Safety: always obey exclusion zones; hot gas flows, ash and mudflows move very fast.`); }
+  else { out.push(`A magnitude ${M} earthquake under the ocean starts a <b>tsunami</b> (a giant wave) ${d} km from the coast.`);
+    out.push(`In deep ocean the wave is low but races at about 713 km/h, as fast as a jet plane. Near the shore it slows down and piles up into a high wall of water.`);
+    out.push(`Time to reach the coast = ${d} ÷ 713 ≈ <b>${hm(r.tt)}</b>. Warning centres use this time to tell people to move.`);
+    out.push(`Safety: if the sea suddenly pulls far back after a strong quake, run to <b>high ground</b> at once; do not wait for a warning.`); }
+  out.push(`Try it: ${id==='flood'?'move the rain slider and watch the runoff in the right panel':id==='quake'?'raise the magnitude by 1 and see the energy jump about 32 times':'move the distance slider and watch the warning time change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{M:fmt(r.M,1),tnt:sci(r.tnt),amp:fmt(r.amp,r.amp<1?3:0),d:fmt(r.d),tt:fmt(r.tt,1),tc:fmt(r.tc,0),rain:fmt(r.rain),V:sci(r.V)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t, RO=[];

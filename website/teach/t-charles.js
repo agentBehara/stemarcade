@@ -22,15 +22,16 @@ examples:[
 calc(p){ const K1=p.T1+ZK, K2=p.T2+ZK, V2=p.V1*K2/K1; return {K1,K2,V2,k:p.V1/K1,f:V2/p.V1,P2:320*K2/K1}; },
 vals(p,r,ex){ const v=[['V₁',fmt(p.V1)+' L'],['T₁',fmt(p.T1)+' °C = '+fmt(r.K1)+' K'],['T₂',fmt(p.T2)+' °C = '+fmt(r.K2)+' K'],['V₂ = V₁ × T₂ ÷ T₁',fmt(r.V2)+' L'],[tx('v.k'),fmt(r.k,4)+' L/K'],[tx('v.f'),'× '+fmt(r.f,3)]];
   if(ex.id==='tyre') v.push([tx('v.p'),'320 → '+fmt(r.P2)+' kPa']); return v; },
-simple(p,r,ex){ const V1=fmt(p.V1), T1=fmt(p.T1), T2=fmt(p.T2), out=[];
-  out.push({balloon:`The ${V1} L (litres) of air in a hot-air balloon changes from ${T1} °C to ${T2} °C as the burner is used.`,freezer:`A balloon holding ${V1} L (litres) of air at ${T1} °C goes into a freezer at ${T2} °C.`,
-    tyre:`The ${V1} L (litres) of air in a car tyre goes from ${T1} °C to ${T2} °C as the day and the road change.`,bread:`The gas bubbles in a loaf of dough (${V1} L, litres) go from ${T1} °C to ${T2} °C in the oven.`}[ex.id]);
-  out.push('<b>Charles\'s law</b>: a gas expands when warmed and shrinks when cooled. Use the <b>kelvin</b> scale: kelvin = °C + 273 (0 K is the coldest possible).');
-  out.push(`In kelvin: ${T1} + 273 = ${fmt(r.K1)} K, and ${T2} + 273 = ${fmt(r.K2)} K.`);
-  out.push(`New volume = ${V1} × ${fmt(r.K2)} ÷ ${fmt(r.K1)} = <b>${fmt(r.V2)} L</b>. `+(r.f>1.0005?`Warmer, so the gas expands to ${fmt(r.f,3)} times its start.`
-    :r.f<0.9995?`Colder, so the gas shrinks to ${fmt(r.f,3)} × its start.`:'Same temperature, so the volume stays the same.'));
-  if(ex.id==='tyre') out.push(`A real tyre can hardly stretch, so its <b>pressure</b> changes instead: about 320 → ${fmt(r.P2)} kPa (kilopascals). Check tyres when they are cold.`);
-  out.push('Try it: drag the new temperature and watch the dot slide along the straight line.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const V1=fmt(p.V1), T1=fmt(p.T1), T2=fmt(p.T2), out=[], S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const o={V1,T1,T2,K1:fmt(r.K1),K2:fmt(r.K2),V2:fmt(r.V2),f:fmt(r.f,3),P2:fmt(r.P2)};
+  out.push(S('ex.'+ex.id,o));
+  out.push(S('law'));
+  out.push(S('kelvin',o));
+  out.push(S('newV',o)+' '+S(r.f>1.0005?'warm':r.f<0.9995?'cold':'same',o));
+  if(ex.id==='tyre') out.push(S('tyre',o));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{T1:fmt(p.T1),K1:fmt(r.K1),T2:fmt(p.T2),K2:fmt(r.K2)}),
   tx(r.f>1.0005?'t2e':r.f<0.9995?'t2s':'t2n',{V1:fmt(p.V1),K1:fmt(r.K1),K2:fmt(r.K2),V2:fmt(r.V2),f:fmt(r.f,3)}),
@@ -134,6 +135,7 @@ tests:[
 ],
 i18n:{
  en:{
+  "sw.ex.balloon":"The {V1} L (litres) of air in a hot-air balloon changes from {T1} °C to {T2} °C as the burner is used.","sw.ex.freezer":"A balloon holding {V1} L (litres) of air at {T1} °C goes into a freezer at {T2} °C.","sw.ex.tyre":"The {V1} L (litres) of air in a car tyre goes from {T1} °C to {T2} °C as the day and the road change.","sw.ex.bread":"The gas bubbles in a loaf of dough ({V1} L, litres) go from {T1} °C to {T2} °C in the oven.","sw.law":"<b>Charles's law</b>: a gas expands when warmed and shrinks when cooled. Use the <b>kelvin</b> scale: kelvin = °C + 273 (0 K is the coldest possible).","sw.kelvin":"In kelvin: {T1} + 273 = {K1} K, and {T2} + 273 = {K2} K.","sw.newV":"New volume = {V1} × {K2} ÷ {K1} = <b>{V2} L</b>.","sw.warm":"Warmer, so the gas expands to {f} times its start.","sw.cold":"Colder, so the gas shrinks to {f} × its start.","sw.same":"Same temperature, so the volume stays the same.","sw.tyre":"A real tyre can hardly stretch, so its <b>pressure</b> changes instead: about 320 → {P2} kPa (kilopascals). Check tyres when they are cold.","sw.try":"Try it: drag the new temperature and watch the dot slide along the straight line.",
   "name":"Charles's Law",
   "fsub":"same gas, same pressure; T in kelvin (K = °C + 273)",
   "idea":"At constant pressure, the volume of a fixed amount of gas is proportional to its kelvin temperature.",
@@ -162,6 +164,7 @@ i18n:{
   "a4":"V₂ ≈ {v} L, not {w} L"
  },
  es:{
+  "sw.ex.balloon":"Los {V1} L (litros) de aire de un globo aerostático pasan de {T1} °C a {T2} °C al usar el quemador.","sw.ex.freezer":"Un globo con {V1} L (litros) de aire a {T1} °C entra en un congelador a {T2} °C.","sw.ex.tyre":"Los {V1} L (litros) de aire de una llanta de coche pasan de {T1} °C a {T2} °C según cambian el día y la carretera.","sw.ex.bread":"Las burbujas de gas de una masa de pan ({V1} L, litros) pasan de {T1} °C a {T2} °C en el horno.","sw.law":"<b>Ley de Charles</b>: un gas se expande al calentarse y se encoge al enfriarse. Usa la escala <b>kelvin</b>: kelvin = °C + 273 (0 K es lo más frío posible).","sw.kelvin":"En kelvin: {T1} + 273 = {K1} K, y {T2} + 273 = {K2} K.","sw.newV":"Volumen nuevo = {V1} × {K2} ÷ {K1} = <b>{V2} L</b>.","sw.warm":"Más caliente, así que el gas se expande a {f} veces su volumen inicial.","sw.cold":"Más frío, así que el gas se encoge a {f} × su volumen inicial.","sw.same":"Misma temperatura, así que el volumen no cambia.","sw.tyre":"Una llanta real casi no se estira, así que lo que cambia es su <b>presión</b>: de unos 320 → {P2} kPa (kilopascales). Revisa las llantas cuando estén frías.","sw.try":"Pruébalo: arrastra la temperatura nueva y mira cómo el punto se desliza por la línea recta.",
   "name":"Ley de Charles",
   "fsub":"mismo gas, misma presión; T en kelvin (K = °C + 273)",
   "idea":"A presión constante, el volumen de una cantidad fija de gas es proporcional a su temperatura en kelvin.",
@@ -190,6 +193,7 @@ i18n:{
   "a4":"V₂ ≈ {v} L, no {w} L"
  },
  hi:{
+  "sw.ex.balloon":"गरम हवा के गुब्बारे की {V1} L (लीटर) हवा बर्नर चलाने से {T1} °C से {T2} °C हो जाती है।","sw.ex.freezer":"{T1} °C पर {V1} L (लीटर) हवा वाला एक गुब्बारा {T2} °C वाले फ़्रीज़र में जाता है।","sw.ex.tyre":"कार के टायर की {V1} L (लीटर) हवा दिन और सड़क बदलने पर {T1} °C से {T2} °C हो जाती है।","sw.ex.bread":"गुँधे आटे के गैस बुलबुले ({V1} L, लीटर) ओवन में {T1} °C से {T2} °C हो जाते हैं।","sw.law":"<b>चार्ल्स का नियम</b>: गैस गरम करने पर फैलती है और ठंडी करने पर सिकुड़ती है। <b>केल्विन</b> पैमाना इस्तेमाल कीजिए: केल्विन = °C + 273 (0 K सबसे ठंडा संभव ताप है)।","sw.kelvin":"केल्विन में: {T1} + 273 = {K1} K, और {T2} + 273 = {K2} K।","sw.newV":"नया आयतन = {V1} × {K2} ÷ {K1} = <b>{V2} L</b>।","sw.warm":"ज़्यादा गरम, इसलिए गैस फैलकर शुरुआत की {f} गुना हो जाती है।","sw.cold":"ज़्यादा ठंडी, इसलिए गैस सिकुड़कर शुरुआत की {f} × रह जाती है।","sw.same":"ताप वही, इसलिए आयतन भी वही रहता है।","sw.tyre":"असली टायर मुश्किल से फैलता है, इसलिए उसका <b>दाब</b> बदलता है: लगभग 320 → {P2} kPa (किलोपास्कल)। टायर ठंडे हों तब जाँचिए।","sw.try":"करके देखिए: नया ताप खींचिए और बिंदु को सीधी रेखा पर खिसकते देखिए।",
   "name":"चार्ल्स का नियम",
   "fsub":"वही गैस, वही दाब; T केल्विन में (K = °C + 273)",
   "idea":"स्थिर दाब पर किसी निश्चित मात्रा की गैस का आयतन उसके केल्विन ताप के समानुपाती होता है।",
@@ -218,6 +222,7 @@ i18n:{
   "a4":"V₂ ≈ {v} L, {w} L नहीं"
  },
  te:{
+  "sw.ex.balloon":"వేడిగాలి బెలూన్‌లోని {V1} L (లీటర్లు) గాలి బర్నర్ వాడటంతో {T1} °C నుంచి {T2} °C కి మారుతుంది.","sw.ex.freezer":"{T1} °C వద్ద {V1} L (లీటర్లు) గాలి ఉన్న బెలూన్ {T2} °C ఫ్రీజర్‌లోకి వెళ్తుంది.","sw.ex.tyre":"కారు టైరులోని {V1} L (లీటర్లు) గాలి రోజు, రోడ్డు మారడంతో {T1} °C నుంచి {T2} °C కి మారుతుంది.","sw.ex.bread":"రొట్టె పిండిలోని వాయు బుడగలు ({V1} L, లీటర్లు) ఓవెన్‌లో {T1} °C నుంచి {T2} °C కి మారతాయి.","sw.law":"<b>చార్లెస్ నియమం</b>: వాయువు వేడిచేస్తే వ్యాకోచిస్తుంది, చల్లబరిస్తే సంకోచిస్తుంది. <b>కెల్విన్</b> స్కేలు వాడండి: కెల్విన్ = °C + 273 (0 K సాధ్యమైనంత అతి చల్లనిది).","sw.kelvin":"కెల్విన్‌లో: {T1} + 273 = {K1} K, {T2} + 273 = {K2} K.","sw.newV":"కొత్త ఘనపరిమాణం = {V1} × {K2} ÷ {K1} = <b>{V2} L</b>.","sw.warm":"ఎక్కువ వేడి, కాబట్టి వాయువు మొదటిదానికి {f} రెట్లు వ్యాకోచిస్తుంది.","sw.cold":"ఎక్కువ చల్లన, కాబట్టి వాయువు మొదటిదానిలో {f} × కి సంకోచిస్తుంది.","sw.same":"అదే ఉష్ణోగ్రత, కాబట్టి ఘనపరిమాణం మారదు.","sw.tyre":"నిజమైన టైరు దాదాపు సాగదు, కాబట్టి దాని బదులు దాని <b>పీడనం</b> మారుతుంది: సుమారు 320 → {P2} kPa (కిలోపాస్కల్). టైర్లు చల్లగా ఉన్నప్పుడే తనిఖీ చేయండి.","sw.try":"ప్రయత్నించండి: కొత్త ఉష్ణోగ్రతను లాగి చుక్క సరళ రేఖ వెంట జారడం చూడండి.",
   "name":"చార్లెస్ నియమం",
   "fsub":"అదే వాయువు, అదే పీడనం; T కెల్విన్‌లో (K = °C + 273)",
   "idea":"స్థిర పీడనం వద్ద నిర్దిష్ట పరిమాణంలోని వాయువు ఘనపరిమాణం దాని కెల్విన్ ఉష్ణోగ్రతకు అనులోమానుపాతంలో ఉంటుంది.",
@@ -246,6 +251,7 @@ i18n:{
   "a4":"V₂ ≈ {v} L, {w} L కాదు"
  },
  ta:{
+  "sw.ex.balloon":"வெப்பக்காற்று பலூனில் உள்ள {V1} L (லிட்டர்) காற்று எரிப்பான் பயன்படுத்தும்போது {T1} °C இலிருந்து {T2} °C ஆக மாறுகிறது.","sw.ex.freezer":"{T1} °C இல் {V1} L (லிட்டர்) காற்றுள்ள ஒரு பலூன் {T2} °C உறைவிப்பானுக்குள் செல்கிறது.","sw.ex.tyre":"காரின் டயரில் உள்ள {V1} L (லிட்டர்) காற்று நாளும் சாலையும் மாறும்போது {T1} °C இலிருந்து {T2} °C ஆகிறது.","sw.ex.bread":"ரொட்டி மாவிலுள்ள வாயுக் குமிழிகள் ({V1} L, லிட்டர்) அடுப்பில் {T1} °C இலிருந்து {T2} °C ஆகின்றன.","sw.law":"<b>சார்லஸ் விதி</b>: வாயு சூடாக்கினால் விரிகிறது, குளிர்வித்தால் சுருங்குகிறது. <b>கெல்வின்</b> அளவைப் பயன்படுத்துங்கள்: கெல்வின் = °C + 273 (0 K என்பது இயன்ற மிகக் குளிர்).","sw.kelvin":"கெல்வினில்: {T1} + 273 = {K1} K, {T2} + 273 = {K2} K.","sw.newV":"புதிய கனஅளவு = {V1} × {K2} ÷ {K1} = <b>{V2} L</b>.","sw.warm":"அதிகச் சூடு, எனவே வாயு தொடக்கத்தின் {f} மடங்காக விரிகிறது.","sw.cold":"அதிகக் குளிர், எனவே வாயு தொடக்கத்தின் {f} × ஆகச் சுருங்குகிறது.","sw.same":"அதே வெப்பநிலை, எனவே கனஅளவு மாறாது.","sw.tyre":"உண்மையான டயர் அரிதாகவே நீளும், எனவே அதற்குப் பதில் அதன் <b>அழுத்தம்</b> மாறுகிறது: சுமார் 320 → {P2} kPa (கிலோபாஸ்கல்). டயர்கள் குளிர்ந்திருக்கும்போது சரிபாருங்கள்.","sw.try":"முயன்று பாருங்கள்: புதிய வெப்பநிலையை இழுத்து, புள்ளி நேர்க்கோட்டில் நழுவுவதைப் பாருங்கள்.",
   "name":"சார்லஸ் விதி",
   "fsub":"அதே வாயு, அதே அழுத்தம்; T கெல்வினில் (K = °C + 273)",
   "idea":"மாறா அழுத்தத்தில், குறிப்பிட்ட அளவு வாயுவின் கனஅளவு அதன் கெல்வின் வெப்பநிலைக்கு நேர்விகிதத்தில் இருக்கும்.",
@@ -274,6 +280,7 @@ i18n:{
   "a4":"V₂ ≈ {v} L, {w} L அல்ல"
  },
  kn:{
+  "sw.ex.balloon":"ಬಿಸಿಗಾಳಿ ಬಲೂನ್‌ನ {V1} L (ಲೀಟರ್) ಗಾಳಿ ಬರ್ನರ್ ಬಳಸಿದಾಗ {T1} °C ನಿಂದ {T2} °C ಗೆ ಬದಲಾಗುತ್ತದೆ.","sw.ex.freezer":"{T1} °C ನಲ್ಲಿ {V1} L (ಲೀಟರ್) ಗಾಳಿಯಿರುವ ಬಲೂನ್ {T2} °C ಫ್ರೀಜರ್‌ಗೆ ಹೋಗುತ್ತದೆ.","sw.ex.tyre":"ಕಾರಿನ ಟೈರ್‌ನ {V1} L (ಲೀಟರ್) ಗಾಳಿ ದಿನ ಮತ್ತು ರಸ್ತೆ ಬದಲಾದಂತೆ {T1} °C ನಿಂದ {T2} °C ಗೆ ಹೋಗುತ್ತದೆ.","sw.ex.bread":"ಬ್ರೆಡ್ ಹಿಟ್ಟಿನ ಅನಿಲ ಗುಳ್ಳೆಗಳು ({V1} L, ಲೀಟರ್) ಒಲೆಯಲ್ಲಿ {T1} °C ನಿಂದ {T2} °C ಗೆ ಹೋಗುತ್ತವೆ.","sw.law":"<b>ಚಾರ್ಲ್ಸ್ ನಿಯಮ</b>: ಅನಿಲ ಬಿಸಿಮಾಡಿದಾಗ ಹಿಗ್ಗುತ್ತದೆ, ತಣ್ಣಗಾಗಿಸಿದಾಗ ಕುಗ್ಗುತ್ತದೆ. <b>ಕೆಲ್ವಿನ್</b> ಮಾಪನ ಬಳಸಿ: ಕೆಲ್ವಿನ್ = °C + 273 (0 K ಸಾಧ್ಯವಾದ ಅತ್ಯಂತ ತಣ್ಣನೆಯದು).","sw.kelvin":"ಕೆಲ್ವಿನ್‌ನಲ್ಲಿ: {T1} + 273 = {K1} K, ಮತ್ತು {T2} + 273 = {K2} K.","sw.newV":"ಹೊಸ ಗಾತ್ರ = {V1} × {K2} ÷ {K1} = <b>{V2} L</b>.","sw.warm":"ಹೆಚ್ಚು ಬಿಸಿ, ಆದ್ದರಿಂದ ಅನಿಲ ಆರಂಭದ {f} ಪಟ್ಟು ಹಿಗ್ಗುತ್ತದೆ.","sw.cold":"ಹೆಚ್ಚು ತಣ್ಣಗೆ, ಆದ್ದರಿಂದ ಅನಿಲ ಆರಂಭದ {f} × ಗೆ ಕುಗ್ಗುತ್ತದೆ.","sw.same":"ಅದೇ ತಾಪ, ಆದ್ದರಿಂದ ಗಾತ್ರ ಬದಲಾಗುವುದಿಲ್ಲ.","sw.tyre":"ನಿಜವಾದ ಟೈರ್ ಅಷ್ಟೇನೂ ಹಿಗ್ಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಬದಲಿಗೆ ಅದರ <b>ಒತ್ತಡ</b> ಬದಲಾಗುತ್ತದೆ: ಸುಮಾರು 320 → {P2} kPa (ಕಿಲೋಪ್ಯಾಸ್ಕಲ್). ಟೈರ್‌ಗಳು ತಣ್ಣಗಿರುವಾಗ ಪರೀಕ್ಷಿಸಿ.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಹೊಸ ತಾಪವನ್ನು ಎಳೆದು ಚುಕ್ಕೆ ನೇರ ರೇಖೆಯ ಮೇಲೆ ಜಾರುವುದನ್ನು ನೋಡಿ.",
   "name":"ಚಾರ್ಲ್ಸ್ ನಿಯಮ",
   "fsub":"ಅದೇ ಅನಿಲ, ಅದೇ ಒತ್ತಡ; T ಕೆಲ್ವಿನ್‌ನಲ್ಲಿ (K = °C + 273)",
   "idea":"ಸ್ಥಿರ ಒತ್ತಡದಲ್ಲಿ ನಿರ್ದಿಷ್ಟ ಪ್ರಮಾಣದ ಅನಿಲದ ಗಾತ್ರವು ಅದರ ಕೆಲ್ವಿನ್ ತಾಪಕ್ಕೆ ನೇರ ಅನುಪಾತದಲ್ಲಿರುತ್ತದೆ.",

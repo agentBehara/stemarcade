@@ -27,6 +27,17 @@ examples:[
 calc(p){ const A=aqi(p.c), k=band(A), d=p.c*p.b*p.t; return {A,k,d}; },
 vals(p,r,ex){ return [[tx('p.c'),'PM2.5 = '+fmt(p.c)+' μg/m³'],[tx('v.aqi'),fmt(Math.round(r.A),0)],[tx('v.cat'),tx('cat'+r.k)],[tx('p.t'),fmt(p.t)+' h'],[tx('p.b'),fmt(p.b)+' m³/h'],
   [tx('v.air'),fmt(p.b*p.t)+' m³'],[tx('v.dose'),fmt(r.d)+' μg']]; },
+simple(p,r,ex){ const c=fmt(p.c), A=fmt(Math.round(r.A),0), cat=tx('cat'+r.k), V=fmt(p.b*p.t), out=[];
+  const b=p.c>=380?null:BP.find(b=>p.c<=b[1])||BP[5];
+  out.push({traffic:`At a busy traffic junction`,stubble:`During crop-stubble burning season`,factory:`Near a factory chimney`,stove:`In a kitchen with a wood stove`}[ex.id]
+    +`, the air holds ${c} μg of PM2.5 in each m³ (μg: a millionth of a gram; m³: a box of air 1 m on each side). You stay ${fmt(p.t)} h.`);
+  out.push(`<b>PM2.5</b> are smoke specks so tiny they reach deep into your lungs. The <b>Air Quality Index</b> (AQI) turns their level into one number from 0 to 500, with a colour: higher is worse.`);
+  out.push(b?`${c} lies between ${b[0]} and ${b[1]} μg/m³, so the AQI lies between ${b[2]} and ${b[3]}: AQI = <b>${A}</b>, "${cat}".`
+    :`${c} μg/m³ is above 380, the top of the scale, so the AQI is stuck at its maximum: <b>500</b>, "${cat}".`);
+  out.push(`You breathe ${fmt(p.b)} m³ of air per hour × ${fmt(p.t)} h = ${V} m³. PM2.5 breathed in = ${c} × ${V} = <b>${fmt(r.d)} μg</b>.`);
+  out.push(['Air this clean is fine for everyone.','Most people are fine; very sensitive lungs may feel it a little.','People with asthma, small children and older adults should cut down long, hard exercise outdoors.','Move sport indoors; people with asthma should follow their doctor\'s advice.','Stay indoors as much as possible; a well-fitting N95 mask outdoors helps. See a doctor if breathing is hard.','Stay indoors with windows shut; anyone with breathing trouble should see a doctor.'][r.k]);
+  out.push(`Try it: lower the PM2.5 slider and watch the AQI pointer move to a greener band.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{c:fmt(p.c),A:fmt(Math.round(r.A),0),cat:tx('cat'+r.k)}),tx('t2',{b:fmt(p.b),t:fmt(p.t),V:fmt(p.b*p.t),d:fmt(r.d)}),tx('h'+r.k),tx('t4.'+ex.id)]; },
 draw(c,W,H0,p,r,t,ex){
   const id=ex.id, fin=t>=999, tt=fin?0:t, ph=fin?1:clamp((t%8)/5,0,1), dens=clamp(p.c/500,0,1);

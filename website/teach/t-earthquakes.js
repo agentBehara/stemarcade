@@ -34,6 +34,24 @@ calc(p){ const d=clamp(+p.d||0,0,5000), h=clamp(+p.h||0,0,700), M=clamp(+p.M||0,
 vals(p,r,ex){ const v=[[tx('p.d'),fmt(r.d)+' km'],[tx('p.h'),fmt(r.h)+' km'],[tx('v.R'),fmt(r.R)+' km'],[tx('v.tp'),fmt(r.tp,1)+' s'],[tx('v.ts'),fmt(r.ts,1)+' s'],[tx('v.lag'),fmt(r.lag,1)+' s'],
   [tx('p.M'),fmt(r.M,1)],[tx('v.E'),sci(r.E)+' J'],[tx('v.tnt'),sci(r.tnt)+' t'],[tx('v.yr'),r.yr]];
   if(ex.id==='warning') v.push([tx('v.warn'),r.warn>0?fmt(r.warn,1)+' s':tx('c.blind')]); return v; },
+simple(p,r,ex){ const d=fmt(r.d), h=fmt(r.h), R=fmt(r.R), tp=fmt(r.tp,1), ts=fmt(r.ts,1), lag=fmt(r.lag,1), M=fmt(r.M,1), id=ex.id, out=[];
+  const big=x=>x<1?fmt(x*1000,0)+' kg':x<1e6?fmt(x,0)+' tonnes':x<1e9?fmt(x/1e6,1)+' million tonnes':fmt(x/1e9,1)+' billion tonnes';
+  const times=`The waves travel ${R} km from the focus. P-waves go about 6 km/s: ${R} ÷ 6 ≈ ${tp} s. S-waves go about 3.5 km/s: ${R} ÷ 3.5 ≈ ${ts} s.`;
+  out.push({waves:`A magnitude ${M} earthquake starts ${h} km underground (the <b>focus</b>), ${d} km from a school's seismometer (a machine that records shaking).`,
+    locate:`Station A records an earthquake. It does not know where it was yet; the quake was really ${d} km away and ${h} km deep.`,
+    magnitude:`A magnitude ${M} earthquake (magnitude: a number for its size) strikes ${d} km from a town.`,
+    warning:`An earthquake starts ${d} km from a school. Sensors near it send an alert about 5 s after it begins.`}[id]);
+  out.push({waves:`Rock suddenly slips and sends out waves. Fast <b>P-waves</b> (push–pull) arrive first, slower <b>S-waves</b> (side to side) next, then surface waves that shake most.`,
+    locate:`The gap between the P-wave and the S-wave tells the <b>distance</b>: about 8.4 km for every second of gap. One station gives a circle; <b>three circles</b> meet at the epicentre.`,
+    magnitude:`Magnitude grows in big jumps: one step up means 10 times bigger waves and about <b>32 times more energy</b>.`,
+    warning:`Alerts travel by radio and phone at the speed of light, much faster than the damaging <b>S-waves</b>. So places farther away get a few seconds to take cover.`}[id]);
+  if(id==='magnitude'){ out.push(`It releases energy like about <b>${big(r.tnt)} of TNT</b> (an explosive). Worldwide, about ${r.yr.replace(/ /g,',')} quake${r.yr==='1'?'':'s'} in the magnitude ${r.M>=8?'8 or more':fmt(Math.floor(r.M))} range happen${r.yr==='1'?'s':''} each year.`);
+    out.push(`Damage depends on more than magnitude: depth (${h} km), distance (${d} km), soil and, above all, how well buildings are built.`); }
+  else { out.push(times); out.push(id==='warning'?(r.warn>0?`The S-wave arrives at ${ts} s; the alert came at 5 s. So the school gets ${ts} − 5 ≈ <b>${fmt(r.warn,1)} s</b> of warning: enough to drop, cover and hold on.`:`The S-wave arrives at ${ts} s, before the alert at 5 s. The school is in the <b>blind zone</b>: no warning, so drop, cover and hold on as soon as shaking starts.`)
+      :`The gap is ${ts} − ${tp} ≈ <b>${lag} s</b>. Distance ≈ 8.4 × ${lag} ≈ ${fmt(r.lag*8.4,0)} km${id==='locate'?', matching the real distance from the focus':''}.`); }
+  if(id==='waves'||id==='magnitude') out.push(`Safety: when shaking starts, drop, cover under a sturdy desk and hold on, away from windows.`);
+  out.push(`Try it: ${id==='magnitude'?'raise the magnitude by 1 and watch the energy jump about 32 times':'move the distance slider and watch the S − P delay change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{M:fmt(r.M,1),h:fmt(r.h),d:fmt(r.d),tp:fmt(r.tp,1),ts:fmt(r.ts,1),lag:fmt(r.lag,1),E:sci(r.E),tnt:sci(r.tnt)}),tx('t2.'+ex.id),tx('t3.'+ex.id),
   ex.id==='warning'?tx('t4.warning',{w:r.warn>0?fmt(r.warn,0):'0'}):tx('t4.'+ex.id,{yr:r.yr,M:r.M>=8?'8+':fmt(Math.floor(r.M))})]; },
 draw(c,W,H,p,r,t,ex){

@@ -28,15 +28,15 @@ vals(p,r,ex){ return [[tx('v.F'),fmt(p.F)+' N'],[tx('v.m'),fmt(r.m)+' kg'],[tx('
   [tx('v.state'),r.x>ex.lim?tx('v.over'):tx('v.ok')]]; },
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r,ex){ const F=fmt(p.F), k=fmt(p.k), out=[];
-  out.push({market:`A shopkeeper hangs ${F} N (newtons: how hard it pulls down) of vegetables on a spring balance. That is the weight of about ${fmt(r.m)} kg.`,
-    car:`A car's load pushes down on its spring with ${F} N (newtons: how hard it pushes).`,
-    trampoline:`A jumper lands on a trampoline, pushing down with ${F} N (newtons: how hard it pushes).`,
-    bungee:`A bungee jumper pulls the cord with ${F} N (newtons: how hard it pulls).`}[ex.id]);
-  out.push(`A spring stretches (or squashes) <b>in step</b> with the force: double the force, double the stretch. Its <b>stiffness</b> here is ${k} N/m: it needs ${k} N to stretch 1 metre.`);
-  out.push(p.F===0?`With no force, there is no stretch at all: 0 m.`:`Stretch = force ÷ stiffness: ${F} ÷ ${k} = <b>${fmt(r.x)} m</b>, that is ${fmt(r.cm)} cm.`);
-  out.push(r.x>ex.lim?`Warning: that is past the <b>elastic limit</b> (${fmt(ex.lim)} m for this one). It will not spring back to its old shape, and the rule stops working.`:`That is within the elastic limit (${fmt(ex.lim)} m), so it springs back when the force is removed. `+({market:`Equal marks on the scale work because each kilogram stretches it the same amount.`,car:`Stiff car springs only dip a little under a heavy load.`,trampoline:`The springs store ${fmt(r.E)} J (joules) of energy and give it back to bounce the jumper up.`,bungee:`A soft cord stretches a long way and stops the jumper gently.`}[ex.id]));
-  out.push(`Try it: raise the load slider and watch the dot on the straight-line graph climb toward the "elastic limit" line.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const F=fmt(p.F), k=fmt(p.k), out=[], S=(k,v)=>tx('sw.'+k,v), v={F,k,m:fmt(r.m),x:fmt(r.x),cm:fmt(r.cm),lim:fmt(ex.lim),E:fmt(r.E)};
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const ids=['market','car','trampoline','bungee'];
+  if(ids.includes(ex.id)) out.push(S(ex.id,v));
+  out.push(S('idea',v));
+  out.push(p.F===0?S('zero'):S('calc',v));
+  out.push(r.x>ex.lim?S('over',v):S('within',v)+(ids.includes(ex.id)?' '+S(ex.id+'2',v):''));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{F:fmt(p.F),k:fmt(p.k),x:fmt(r.x),cm:fmt(r.cm)}),
   r.x>ex.lim?tx('t2b',{x:fmt(r.x),lim:fmt(ex.lim)}):tx('t2',{x2:fmt(2*r.x),F2:fmt(2*p.F),lim:fmt(ex.lim)}),
@@ -139,6 +139,7 @@ tests:[
 // every string, by language; keys are written without the "hooke." prefix
 i18n:{
  en:{
+  "sw.market":"A shopkeeper hangs {F} N (newtons: how hard it pulls down) of vegetables on a spring balance. That is the weight of about {m} kg.","sw.car":"A car's load pushes down on its spring with {F} N (newtons: how hard it pushes).","sw.trampoline":"A jumper lands on a trampoline, pushing down with {F} N (newtons: how hard it pushes).","sw.bungee":"A bungee jumper pulls the cord with {F} N (newtons: how hard it pulls).","sw.idea":"A spring stretches (or squashes) <b>in step</b> with the force: double the force, double the stretch. Its <b>stiffness</b> here is {k} N/m: it needs {k} N to stretch 1 metre.","sw.zero":"With no force, there is no stretch at all: 0 m.","sw.calc":"Stretch = force ÷ stiffness: {F} ÷ {k} = <b>{x} m</b>, that is {cm} cm.","sw.over":"Warning: that is past the <b>elastic limit</b> ({lim} m for this one). It will not spring back to its old shape, and the rule stops working.","sw.within":"That is within the elastic limit ({lim} m), so it springs back when the force is removed.","sw.market2":"Equal marks on the scale work because each kilogram stretches it the same amount.","sw.car2":"Stiff car springs only dip a little under a heavy load.","sw.trampoline2":"The springs store {E} J (joules) of energy and give it back to bounce the jumper up.","sw.bungee2":"A soft cord stretches a long way and stops the jumper gently.","sw.try":"Try it: raise the load slider and watch the dot on the straight-line graph climb toward the \"elastic limit\" line.",
   "name":"Hooke's Law",
   "fsub":"F = kx: stretch x grows in step with the load F, up to the elastic limit",
   "idea":"A spring stretches in proportion to the force on it: double the load, double the stretch.",
@@ -163,6 +164,7 @@ i18n:{
   "c.load":"load F (N)","c.stretch":"stretch x (m)","c.lim":"elastic limit","c.over":"⚠ beyond the elastic limit"
  },
  es:{
+  "sw.market":"Un tendero cuelga {F} N (newtons: cuánto tira hacia abajo) de verduras en una balanza de resorte. Es el peso de unos {m} kg.","sw.car":"La carga de un coche empuja hacia abajo su resorte con {F} N (newtons: cuánto empuja).","sw.trampoline":"Un saltador cae sobre una cama elástica y empuja hacia abajo con {F} N (newtons: cuánto empuja).","sw.bungee":"Un saltador de puenting tira de la cuerda con {F} N (newtons: cuánto tira).","sw.idea":"Un resorte se estira (o se aplasta) <b>al mismo paso</b> que la fuerza: doble fuerza, doble alargamiento. Su <b>rigidez</b> aquí es {k} N/m: necesita {k} N para estirarse 1 metro.","sw.zero":"Sin fuerza no hay ningún alargamiento: 0 m.","sw.calc":"Alargamiento = fuerza ÷ rigidez: {F} ÷ {k} = <b>{x} m</b>, es decir, {cm} cm.","sw.over":"Atención: eso pasa el <b>límite elástico</b> ({lim} m en este caso). No volverá a su forma de antes y la regla deja de cumplirse.","sw.within":"Eso está dentro del límite elástico ({lim} m), así que vuelve a su forma cuando se quita la fuerza.","sw.market2":"Las marcas iguales en la escala funcionan porque cada kilogramo lo estira lo mismo.","sw.car2":"Los resortes rígidos de un coche solo bajan un poco con una carga pesada.","sw.trampoline2":"Los resortes guardan {E} J (julios) de energía y la devuelven para lanzar al saltador hacia arriba.","sw.bungee2":"Una cuerda blanda se estira mucho y frena al saltador con suavidad.","sw.try":"Pruébalo: sube el control de la carga y mira cómo el punto de la gráfica en línea recta sube hacia la línea del \"límite elástico\".",
   "name":"Ley de Hooke",
   "fsub":"F = kx: el alargamiento x crece igual que la carga F, hasta el límite elástico",
   "idea":"Un resorte se alarga en proporción a la fuerza que lo estira: doble carga, doble alargamiento.",
@@ -187,6 +189,7 @@ i18n:{
   "c.load":"carga F (N)","c.stretch":"alargamiento x (m)","c.lim":"límite elástico","c.over":"⚠ pasa el límite elástico"
  },
  hi:{
+  "sw.market":"एक दुकानदार कमानीदार तुला पर {F} N (न्यूटन: वह कितनी ज़ोर से नीचे खींचती है) की सब्ज़ियाँ लटकाता है। यह लगभग {m} kg का भार है।","sw.car":"कार का भार उसकी स्प्रिंग को {F} N (न्यूटन: वह कितनी ज़ोर से धकेलता है) से नीचे दबाता है।","sw.trampoline":"एक कूदने वाला ट्रैम्पोलिन पर गिरता है और {F} N (न्यूटन: वह कितनी ज़ोर से धकेलता है) से नीचे दबाता है।","sw.bungee":"एक बंजी कूदने वाला रस्सी को {F} N (न्यूटन: वह कितनी ज़ोर से खींचता है) से खींचता है।","sw.idea":"स्प्रिंग बल के <b>साथ-साथ</b> खिंचती (या दबती) है: दोगुना बल, दोगुना खिंचाव। यहाँ इसकी <b>कठोरता</b> {k} N/m है: इसे 1 मीटर खींचने के लिए {k} N चाहिए।","sw.zero":"बल न हो तो खिंचाव बिल्कुल नहीं होता: 0 m।","sw.calc":"खिंचाव = बल ÷ कठोरता: {F} ÷ {k} = <b>{x} m</b>, यानी {cm} cm।","sw.over":"सावधान: यह <b>प्रत्यास्थता सीमा</b> ({lim} m, इस वस्तु के लिए) से आगे है। यह अपने पुराने आकार में वापस नहीं आएगी, और नियम काम करना बंद कर देता है।","sw.within":"यह प्रत्यास्थता सीमा ({lim} m) के अंदर है, इसलिए बल हटाने पर यह वापस अपने आकार में आ जाती है।","sw.market2":"तुला पर बराबर निशान इसलिए काम करते हैं क्योंकि हर किलोग्राम उसे बराबर खींचता है।","sw.car2":"कार की कठोर स्प्रिंगें भारी भार में भी थोड़ी ही दबती हैं।","sw.trampoline2":"स्प्रिंगें {E} J (जूल) ऊर्जा जमा करती हैं और उसे लौटाकर कूदने वाले को ऊपर उछालती हैं।","sw.bungee2":"नरम रस्सी बहुत दूर तक खिंचती है और कूदने वाले को धीरे से रोकती है।","sw.try":"करके देखिए: भार का स्लाइडर बढ़ाइए और सीधी रेखा वाले ग्राफ़ पर बिंदु को \"प्रत्यास्थता सीमा\" रेखा की ओर चढ़ते देखिए।",
   "name":"हुक का नियम",
   "fsub":"F = kx: प्रत्यास्थता सीमा तक खिंचाव x भार F के अनुपात में बढ़ता है",
   "idea":"स्प्रिंग पर लगे बल के अनुपात में उसका खिंचाव होता है: भार दोगुना, खिंचाव दोगुना।",
@@ -211,6 +214,7 @@ i18n:{
   "c.load":"भार F (N)","c.stretch":"खिंचाव x (m)","c.lim":"प्रत्यास्थता सीमा","c.over":"⚠ प्रत्यास्थता सीमा से आगे"
  },
  te:{
+  "sw.market":"ఒక దుకాణదారుడు స్ప్రింగ్ త్రాసుపై {F} N (న్యూటన్లు: అది ఎంత గట్టిగా కిందికి లాగుతుంది) కూరగాయలు వేలాడదీస్తాడు. అది సుమారు {m} kg బరువు.","sw.car":"కారు భారం దాని స్ప్రింగ్‌ను {F} N (న్యూటన్లు: అది ఎంత గట్టిగా నెడుతుంది) తో కిందికి నొక్కుతుంది.","sw.trampoline":"ఒక దూకేవారు ట్రాంపోలిన్‌పై పడి {F} N (న్యూటన్లు: అది ఎంత గట్టిగా నెడుతుంది) తో కిందికి నొక్కుతారు.","sw.bungee":"ఒక బంజీ దూకేవారు తాడును {F} N (న్యూటన్లు: అది ఎంత గట్టిగా లాగుతుంది) తో లాగుతారు.","sw.idea":"స్ప్రింగ్ బలంతో <b>సమానుపాతంలో</b> సాగుతుంది (లేదా నొక్కుకుపోతుంది): బలం రెట్టింపైతే సాగుదల రెట్టింపు. ఇక్కడ దాని <b>బిగువు</b> {k} N/m: దాన్ని 1 మీటరు సాగదీయడానికి {k} N కావాలి.","sw.zero":"బలం లేకపోతే సాగుదల అసలే ఉండదు: 0 m.","sw.calc":"సాగుదల = బలం ÷ బిగువు: {F} ÷ {k} = <b>{x} m</b>, అంటే {cm} cm.","sw.over":"జాగ్రత్త: ఇది <b>స్థితిస్థాపక అవధి</b> ({lim} m, ఈ వస్తువుకు) దాటింది. అది తన పాత ఆకారానికి తిరిగి రాదు, నియమం పనిచేయడం ఆగిపోతుంది.","sw.within":"ఇది స్థితిస్థాపక అవధి ({lim} m) లోపలే ఉంది, కాబట్టి బలం తీసేయగానే అది తిరిగి తన ఆకారానికి వస్తుంది.","sw.market2":"ప్రతి కిలోగ్రామూ దాన్ని సమానంగా సాగదీస్తుంది కాబట్టి త్రాసుపై సమాన గుర్తులు పనిచేస్తాయి.","sw.car2":"బిగువైన కారు స్ప్రింగ్‌లు బరువైన భారం కింద కూడా కొంచెమే దిగుతాయి.","sw.trampoline2":"స్ప్రింగ్‌లు {E} J (జౌల్‌లు) శక్తిని నిల్వ చేసి, దాన్ని తిరిగి ఇచ్చి దూకేవారిని పైకి ఎగరేస్తాయి.","sw.bungee2":"మెత్తని తాడు చాలా దూరం సాగి దూకేవారిని మెల్లగా ఆపుతుంది.","sw.try":"ప్రయత్నించండి: భారం స్లైడర్‌ను పెంచి, సరళ రేఖ గ్రాఫ్‌పై చుక్క \"స్థితిస్థాపక అవధి\" రేఖ వైపు ఎక్కడం చూడండి.",
   "name":"హుక్ నియమం",
   "fsub":"F = kx: స్థితిస్థాపక అవధి వరకు సాగుదల x భారం F కి అనులోమానుపాతంలో పెరుగుతుంది",
   "idea":"స్ప్రింగ్‌పై పనిచేసే బలానికి అనులోమానుపాతంలో అది సాగుతుంది: భారం రెట్టింపైతే సాగుదల రెట్టింపు.",
@@ -235,6 +239,7 @@ i18n:{
   "c.load":"భారం F (N)","c.stretch":"సాగుదల x (m)","c.lim":"స్థితిస్థాపక అవధి","c.over":"⚠ స్థితిస్థాపక అవధి దాటింది"
  },
  ta:{
+  "sw.market":"ஒரு கடைக்காரர் சுருள்வில் தராசில் {F} N (நியூட்டன்: அது எவ்வளவு வலுவாகக் கீழே இழுக்கிறது) காய்கறிகளைத் தொங்கவிடுகிறார். அது சுமார் {m} kg எடை.","sw.car":"காரின் சுமை அதன் சுருள்வில்லை {F} N (நியூட்டன்: அது எவ்வளவு வலுவாகத் தள்ளுகிறது) விசையுடன் கீழே அழுத்துகிறது.","sw.trampoline":"குதிப்பவர் டிராம்போலினில் விழுந்து {F} N (நியூட்டன்: அது எவ்வளவு வலுவாகத் தள்ளுகிறது) விசையுடன் கீழே அழுத்துகிறார்.","sw.bungee":"பஞ்சி குதிப்பவர் கயிற்றை {F} N (நியூட்டன்: அது எவ்வளவு வலுவாக இழுக்கிறது) விசையுடன் இழுக்கிறார்.","sw.idea":"சுருள்வில் விசைக்கு <b>இணையாக</b> நீள்கிறது (அல்லது சுருங்குகிறது): இரு மடங்கு விசை, இரு மடங்கு நீட்சி. இங்கே அதன் <b>விறைப்பு</b> {k} N/m: அதை 1 மீட்டர் நீட்ட {k} N தேவை.","sw.zero":"விசை இல்லையென்றால் நீட்சியே இல்லை: 0 m.","sw.calc":"நீட்சி = விசை ÷ விறைப்பு: {F} ÷ {k} = <b>{x} m</b>, அதாவது {cm} cm.","sw.over":"எச்சரிக்கை: இது <b>மீட்சி எல்லையை</b> ({lim} m, இந்தப் பொருளுக்கு) தாண்டிவிட்டது. அது பழைய வடிவத்துக்குத் திரும்பாது, விதியும் வேலை செய்வதை நிறுத்தும்.","sw.within":"இது மீட்சி எல்லைக்குள் ({lim} m) உள்ளது, எனவே விசையை நீக்கியதும் அது திரும்பி விடுகிறது.","sw.market2":"ஒவ்வொரு கிலோகிராமும் அதைச் சம அளவு நீட்டுவதால் தராசில் சம இடைவெளிக் குறிகள் வேலை செய்கின்றன.","sw.car2":"விறைப்பான கார் சுருள்வில்கள் கனமான சுமையிலும் சிறிது மட்டுமே இறங்குகின்றன.","sw.trampoline2":"சுருள்வில்கள் {E} J (ஜூல்) ஆற்றலைச் சேமித்து, அதைத் திருப்பித் தந்து குதிப்பவரை மேலே எழுப்புகின்றன.","sw.bungee2":"மென்மையான கயிறு நீண்ட தூரம் நீண்டு குதிப்பவரை மெதுவாக நிறுத்துகிறது.","sw.try":"முயன்று பாருங்கள்: சுமை நகர்த்தியை உயர்த்தி, நேர்கோட்டு வரைபடத்தில் புள்ளி \"மீட்சி எல்லை\" கோட்டை நோக்கி ஏறுவதைப் பாருங்கள்.",
   "name":"ஹூக் விதி",
   "fsub":"F = kx: மீட்சி எல்லை வரை நீட்சி x சுமை F க்கு நேர்விகிதத்தில் கூடுகிறது",
   "idea":"சுருள்வில் தன் மீது செயல்படும் விசைக்கு நேர்விகிதத்தில் நீள்கிறது: சுமை இருமடங்கானால் நீட்சியும் இருமடங்கு.",
@@ -259,6 +264,7 @@ i18n:{
   "c.load":"சுமை F (N)","c.stretch":"நீட்சி x (m)","c.lim":"மீட்சி எல்லை","c.over":"⚠ மீட்சி எல்லையைத் தாண்டியது"
  },
  kn:{
+  "sw.market":"ಒಬ್ಬ ಅಂಗಡಿಯವನು ಸ್ಪ್ರಿಂಗ್ ತಕ್ಕಡಿಯ ಮೇಲೆ {F} N (ನ್ಯೂಟನ್: ಅದು ಎಷ್ಟು ಬಲವಾಗಿ ಕೆಳಗೆ ಎಳೆಯುತ್ತದೆ) ತರಕಾರಿಗಳನ್ನು ನೇತುಹಾಕುತ್ತಾನೆ. ಅದು ಸುಮಾರು {m} kg ತೂಕ.","sw.car":"ಕಾರಿನ ಭಾರ ಅದರ ಸ್ಪ್ರಿಂಗ್ ಅನ್ನು {F} N (ನ್ಯೂಟನ್: ಅದು ಎಷ್ಟು ಬಲವಾಗಿ ತಳ್ಳುತ್ತದೆ) ಬಲದಿಂದ ಕೆಳಗೆ ಒತ್ತುತ್ತದೆ.","sw.trampoline":"ಜಿಗಿಯುವವನು ಟ್ರ್ಯಾಂಪೊಲಿನ್ ಮೇಲೆ ಬಿದ್ದು {F} N (ನ್ಯೂಟನ್: ಅದು ಎಷ್ಟು ಬಲವಾಗಿ ತಳ್ಳುತ್ತದೆ) ಬಲದಿಂದ ಕೆಳಗೆ ಒತ್ತುತ್ತಾನೆ.","sw.bungee":"ಬಂಜಿ ಜಿಗಿಯುವವನು ಹಗ್ಗವನ್ನು {F} N (ನ್ಯೂಟನ್: ಅದು ಎಷ್ಟು ಬಲವಾಗಿ ಎಳೆಯುತ್ತದೆ) ಬಲದಿಂದ ಎಳೆಯುತ್ತಾನೆ.","sw.idea":"ಸ್ಪ್ರಿಂಗ್ ಬಲದೊಂದಿಗೆ <b>ಸಮಾನುಪಾತದಲ್ಲಿ</b> ಹಿಗ್ಗುತ್ತದೆ (ಅಥವಾ ಕುಗ್ಗುತ್ತದೆ): ಎರಡರಷ್ಟು ಬಲ, ಎರಡರಷ್ಟು ವಿಸ್ತರಣೆ. ಇಲ್ಲಿ ಅದರ <b>ಬಿಗಿತ</b> {k} N/m: ಅದನ್ನು 1 ಮೀಟರ್ ಹಿಗ್ಗಿಸಲು {k} N ಬೇಕು.","sw.zero":"ಬಲ ಇಲ್ಲದಿದ್ದರೆ ವಿಸ್ತರಣೆಯೇ ಇಲ್ಲ: 0 m.","sw.calc":"ವಿಸ್ತರಣೆ = ಬಲ ÷ ಬಿಗಿತ: {F} ÷ {k} = <b>{x} m</b>, ಅಂದರೆ {cm} cm.","sw.over":"ಎಚ್ಚರಿಕೆ: ಇದು <b>ಸ್ಥಿತಿಸ್ಥಾಪಕ ಮಿತಿ</b>ಯನ್ನು ({lim} m, ಈ ವಸ್ತುವಿಗೆ) ದಾಟಿದೆ. ಅದು ತನ್ನ ಹಳೆಯ ಆಕಾರಕ್ಕೆ ಮರಳುವುದಿಲ್ಲ, ನಿಯಮ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.","sw.within":"ಇದು ಸ್ಥಿತಿಸ್ಥಾಪಕ ಮಿತಿಯ ({lim} m) ಒಳಗಿದೆ, ಆದ್ದರಿಂದ ಬಲ ತೆಗೆದಾಗ ಅದು ಮತ್ತೆ ತನ್ನ ಆಕಾರಕ್ಕೆ ಮರಳುತ್ತದೆ.","sw.market2":"ಪ್ರತಿ ಕಿಲೋಗ್ರಾಂ ಅದನ್ನು ಸಮವಾಗಿ ಹಿಗ್ಗಿಸುವುದರಿಂದ ತಕ್ಕಡಿಯ ಮೇಲಿನ ಸಮ ಗುರುತುಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ.","sw.car2":"ಬಿಗಿಯಾದ ಕಾರಿನ ಸ್ಪ್ರಿಂಗ್‌ಗಳು ಭಾರವಾದ ಹೊರೆಯಲ್ಲೂ ಸ್ವಲ್ಪ ಮಾತ್ರ ಇಳಿಯುತ್ತವೆ.","sw.trampoline2":"ಸ್ಪ್ರಿಂಗ್‌ಗಳು {E} J (ಜೂಲ್) ಶಕ್ತಿಯನ್ನು ಸಂಗ್ರಹಿಸಿ, ಅದನ್ನು ಹಿಂದಿರುಗಿಸಿ ಜಿಗಿಯುವವನನ್ನು ಮೇಲಕ್ಕೆ ಚಿಮ್ಮಿಸುತ್ತವೆ.","sw.bungee2":"ಮೃದುವಾದ ಹಗ್ಗ ತುಂಬಾ ದೂರ ಹಿಗ್ಗಿ ಜಿಗಿಯುವವನನ್ನು ನಿಧಾನವಾಗಿ ನಿಲ್ಲಿಸುತ್ತದೆ.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಭಾರದ ಸ್ಲೈಡರ್ ಅನ್ನು ಹೆಚ್ಚಿಸಿ, ಸರಳ ರೇಖೆಯ ಗ್ರಾಫ್ ಮೇಲಿನ ಚುಕ್ಕೆ \"ಸ್ಥಿತಿಸ್ಥಾಪಕ ಮಿತಿ\" ರೇಖೆಯ ಕಡೆಗೆ ಏರುವುದನ್ನು ನೋಡಿ.",
   "name":"ಹುಕ್‌ನ ನಿಯಮ",
   "fsub":"F = kx: ಸ್ಥಿತಿಸ್ಥಾಪಕ ಮಿತಿಯವರೆಗೆ ವಿಸ್ತರಣೆ x ಭಾರ F ಗೆ ನೇರ ಅನುಪಾತದಲ್ಲಿ ಹೆಚ್ಚುತ್ತದೆ",
   "idea":"ಸ್ಪ್ರಿಂಗ್ ತನ್ನ ಮೇಲಿನ ಬಲಕ್ಕೆ ನೇರ ಅನುಪಾತದಲ್ಲಿ ಹಿಗ್ಗುತ್ತದೆ: ಭಾರ ಎರಡರಷ್ಟಾದರೆ ವಿಸ್ತರಣೆಯೂ ಎರಡರಷ್ಟು.",

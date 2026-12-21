@@ -26,6 +26,16 @@ calc(p){ const a=Math.max(0,+p.a||0), f=Math.max(0,+p.f||0), D=Math.max(1,Math.r
   return {a,f,D,n,E,F:E/n,T:E/TREE,day:a*f/n}; },
 vals(p,r,ex){ const u=tx('u.'+ex.id);
   return [[tx('p.a'),fmt(r.a)+' '+u],[tx('p.f'),tx('v.fu',{f:fmt(r.f),u})],[tx('p.D'),fmt(r.D)],[tx('p.n'),fmt(r.n)],[tx('v.E'),fmt(r.E,0)+' kg CO₂'],[tx('v.F'),fmt(r.F,1)+' kg CO₂'],[tx('v.day'),fmt(r.day,2)+' kg CO₂'],[tx('v.T'),fmt(Math.ceil(r.T))]]; },
+simple(p,r,ex){ const u=tx('u.'+ex.id), a=fmt(r.a), f=fmt(r.f), D=fmt(r.D), n=fmt(r.n), E=fmt(r.E,r.E<10?1:0), F=fmt(r.F,r.F<0.1?2:1), T=fmt(Math.ceil(r.T)), id=ex.id, out=[];
+  const ppl=r.n===1?'1 person':`${n} people`, dys=r.D===1?'1 day':`${D} days`;
+  out.push({bus:`A school bus drives ${a} km a day for ${dys} a year, shared by ${ppl}.`,home:`A home uses ${a} kWh of electricity a day (kWh: units on the power bill) for ${dys}, shared by ${ppl}.`,
+    food:`A family buys ${a} kg of food a day that has travelled to the market, for ${dys}, shared by ${ppl}.`,trees:`A family car drives ${a} km a day for ${dys}, shared by ${ppl}.`}[id]
+    +` Each ${u} gives ${f} kg of carbon dioxide (CO₂).`);
+  out.push(`A <b>carbon footprint</b> is how much CO₂ (a gas that warms the planet) our activities put into the air. Total = amount a day × CO₂ per unit × days, then shared out.`);
+  out.push(`${a} × ${f} × ${D} ≈ <b>${E} kg</b> of CO₂ a year for everyone together.${r.n>1?` Shared by ${n}: ${E} ÷ ${n} ≈ <b>${F} kg</b> each.`:''}`);
+  out.push(r.E<1e-9?`That is no CO₂ at all, so no trees are needed to take it up.`:`A grown tree takes up about 21 kg of CO₂ a year, so ${E} ÷ 21 means about <b>${T} tree${T==='1'?'':'s'}</b> growing all year.`);
+  out.push(`Try it: change the people sharing slider or the CO₂ per unit slider, and compare the bars: which cuts each person's CO₂ most?`);
+  return out; },
 talk(p,r,ex){ const u=tx('u.'+ex.id);
   return [tx('t1',{a:fmt(r.a),u,f:fmt(r.f),D:fmt(r.D),E:fmt(r.E,0),n:fmt(r.n),F:fmt(r.F,1)}),tx('t2',{E:fmt(r.E,0),T:fmt(Math.ceil(r.T))}),tx('t3.'+ex.id),tx('t4'),tx('t5',{F:fmt(r.F,1),T:fmt(r.F*10000/1000,1)}),tx('t6')]; },
 draw(c,W,H0,p,r,t,ex){

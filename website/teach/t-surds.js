@@ -34,6 +34,33 @@ calc(p){ const n=clamp(Math.round(+p.n||2),1,100000), m=Math.max(+p.m||1,0.0001)
 vals(p,r,ex){ if(ex.id==='share'||ex.id==='family'){ const m=Math.max(1,Math.round(+p.m||1)), d=DEC(m,r.n); return [[tx('v.frac'),m+'/'+r.n],[tx('v.dec'),DTXT(d)],[tx('v.kind'),tx(d.term?'c.term':'c.rec',{k:d.len})],['√'+r.n,(r.sq?tx('v.rat'):tx('v.irr'))+' = '+r.n+'^(1/2)']]; }
   const u=U[ex.id]?' '+U[ex.id]:'';
   return [[tx('p.n'),fmt(r.n)],[tx('p.m'),fmt(r.m)],[tx('v.sq'),fmt(r.k*r.k)],[tx('v.simp'),S(r.m,r.n)===S(r.c,r.r)?S(r.c,r.r):S(r.m,r.n)+' = '+S(r.c,r.r)],['≈',fmt(r.v,4)+u],[tx('v.type'),tx(r.sq?'v.rat':'v.irr')]]; },
+simple(p,r,ex){ const out=[], n=r.n, M=Math.max(1,Math.round(+p.m||1));
+  if(ex.id==='share'){ const d=DEC(M,n), long=d.dg.length>14, dt=long?d.ip+'.'+d.dg.slice(0,12).join('')+'…':DTXT(d);
+    out.push(`${M} ${M===1?'cake is':'cakes are'} shared equally by ${n} people. Each person gets ${M} ÷ ${n}.`);
+    out.push('Dividing always gives a decimal that either <b>stops</b> or <b>repeats</b> a block of digits forever.');
+    out.push(d.term?`${M} ÷ ${n} = <b>${dt}</b>. It stops, because ${n} is built only from 2s and 5s when you split it into factors.`
+      :d.len>0?`${M} ÷ ${n} = <b>${dt}</b>. The remainders start coming back, so a block of ${d.len} ${d.len===1?'digit':'digits'} (gold, with a line on top) repeats forever.`
+      :`${M} ÷ ${n} = <b>${dt}</b>. It never stops; its repeating block is so long that it does not fit on the board.`);
+    out.push('Every fraction stops or repeats. A decimal that never stops and never repeats, like √2 (square root of 2) or π, is <b>irrational</b>: not a fraction.');
+    out.push('Try it: set n to 8, then to 7. 1 ÷ 8 stops; 1 ÷ 7 repeats.'); return out; }
+  if(ex.id==='family'){ const whole=Number.isInteger(M/n), q=fmt((2*M+1)/(2*n),4);
+    out.push(`Where do these numbers belong: ${M}, 0, −${M}, ${M}/${n}, √${n} (square root of ${n}) and π? The boxes inside boxes are number families.`);
+    out.push('<b>Natural</b> numbers count: 1, 2, 3… Add 0 to get <b>whole</b> numbers. Add negatives to get <b>integers</b>. Add fractions to get <b>rational</b> numbers. Add the rest, like π, to get <b>real</b> numbers.');
+    out.push(`${M} is in every box. −${M} is an integer but not a whole number. ${M}/${n} is rational${whole?` (it equals ${M/n}, a whole number)`:''}. √${n} is ${r.sq?`${r.k}, a whole number`:'irrational: no fraction equals it exactly'}.`);
+    out.push(`Between ${M}/${n} and ${M+1}/${n} sits ${q}. There is always another fraction in between, no matter how close two fractions are.`);
+    out.push('Try it: set n to a square number like 9. √n moves into the inner boxes.'); return out; }
+  const u=U[ex.id]?' '+U[ex.id]:'', E=S(r.m,r.n), sE=S(r.c,r.r), A=fmt(r.m*r.a,3), B=fmt(r.m*r.b,3);
+  out.push({tile:`A floor tile is ${A} cm by ${B} cm (cm = centimetres). Its diagonal (corner to corner) is ${E} cm.`,
+    paper:`A sheet of paper has a short side of ${fmt(r.m)} cm (centimetres). Its long side is ${E} cm.`,
+    gate:`A farm gate is ${A} m by ${B} m (m = metres). The diagonal brace that keeps it from sagging is ${E} m long.`,
+    numline:`We want to mark ${E} exactly on the number line, using a right-angled triangle with sides ${A} and ${B}.`}[ex.id]);
+  out.push('√ means <b>square root</b>: the number that times itself gives the number inside. A <b>surd</b> is a square root that is not a whole number or fraction.');
+  out.push(r.sq?`${n} = ${r.k} × ${r.k}, so √${n} = ${r.k}: a whole number, <b>not a surd</b>.`
+    :r.k>1?`Find the biggest square number inside ${n}: ${n} = ${r.k*r.k} × ${r.r}. Take its root out front: √${n} = ${r.m===1?'<b>':''}${r.k}√${r.r}${r.m===1?'</b>.':`, so ${E} = <b>${sE}</b>.`}`
+    :`${n} has no square number inside it (other than 1), so ${E} is already as simple as it gets.`);
+  out.push(r.sq?`So the length is exactly <b>${fmt(r.v,3)}${u}</b>.`:`As a decimal, ${sE} ≈ <b>${fmt(r.v,3)}${u}</b>. The digits never end and never repeat, so a ruler can only get close.`);
+  out.push(ex.id==='numline'?'Try it: watch the dashed arc swing the gold line down onto the number line. Then set n to 16: it lands on a whole number.':'Try it: set n to a square number like 16. The root comes out whole.');
+  return out; },
 talk(p,r,ex){ const T5=tx('t5'), T6=tx('t6',{n:r.n,v:fmt(Math.sqrt(r.n),4)});
   if(ex.id==='share'){ const m=Math.max(1,Math.round(+p.m||1)), d=DEC(m,r.n); return [tx(d.term?'t1.term':'t1.rec',{m,n:r.n,d:DTXT(d),k:d.len}),tx('t2.share'),T5,T6]; }
   if(ex.id==='family'){ const m=Math.max(1,Math.round(+p.m||1)); return [tx('t1.fam',{m,n:r.n,q:fmt((2*m+1)/(2*r.n),4)}),tx('t2.fam'),T5,T6]; }

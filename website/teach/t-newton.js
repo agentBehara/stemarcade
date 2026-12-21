@@ -24,17 +24,16 @@ vals(p,r){ return [[tx('v.m'),fmt(p.m)+' kg'],[tx('v.F'),fmt(p.F)+' N'],[tx('v.f
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r,ex){ const m=fmt(p.m), F=fmt(p.F), fr=fmt(r.fr), out=[];
-  out.push({trolley:`You push a ${m} kg shopping trolley with ${F} N (newtons: how hard you push).`,
-    skater:`A ${m} kg ice skater is pushed with ${F} N (newtons: how hard the push is).`,
-    car:`A ${m} kg car pulls away. Its wheels push it forward with ${F} N (newtons: how hard the push is).`,
-    crate:`You push a ${m} kg crate across a carpet with ${F} N (newtons: how hard you push).`}[ex.id]);
-  out.push(`<b>Friction</b> pushes back. What is left over, the <b>net force</b>, speeds it up: speed-up = net force ÷ mass.`);
-  out.push(`Friction = grip number (how rough the surface is) × mass × gravity = ${fmt(p.mu)} × ${m} × ${fmt(p.g)} = <b>${fr} N</b>.`+(p.mu===0?` With a grip number of 0 there is no friction at all.`:''));
-  if(r.net>0){ out.push(`Net force: ${F} − ${fr} = ${fmt(r.net)} N. Speed-up: ${fmt(r.net)} ÷ ${m} = <b>${fmt(r.a)} m/s²</b>, so it gains ${fmt(r.a)} m/s (metres per second) every second.`);
-    out.push(`After 3 seconds it is going ${fmt(r.v3)} m/s and has moved ${fmt(r.x3)} m.`); }
-  else out.push(`The push (${F} N) is not more than friction (${fr} N), so friction simply matches the push. There is no net force: it <b>stays still</b>.`);
-  out.push(`Try it: raise the mass slider and watch the speed-up "a =" in the corner get smaller.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const m=fmt(p.m), F=fmt(p.F), fr=fmt(r.fr), out=[], S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const v={m,F,fr,mu:fmt(p.mu),g:fmt(p.g),net:fmt(r.net),a:fmt(r.a),v3:fmt(r.v3),x3:fmt(r.x3)};
+  if(['trolley','skater','car','crate'].includes(ex.id)) out.push(S(ex.id,v));
+  out.push(S('idea'));
+  out.push(S(p.mu===0?'fric0':'fric',v));
+  if(r.net>0){ out.push(S('net',v)); out.push(S('after3',v)); }
+  else out.push(S('still',v));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{mu:fmt(p.mu),m:fmt(p.m),g:fmt(p.g),fr:fmt(r.fr)}),
     r.net>0?tx('t2',{F:fmt(p.F),fr:fmt(r.fr),net:fmt(r.net),m:fmt(p.m),a:fmt(r.a)}):tx('t2b',{F:fmt(p.F),fr:fmt(r.fr)}),
@@ -102,6 +101,7 @@ tests:[
 // every string, by language; keys are written without the "newton." prefix
 i18n:{
  en:{
+  "sw.trolley":"You push a {m} kg shopping trolley with {F} N (newtons: how hard you push).","sw.skater":"A {m} kg ice skater is pushed with {F} N (newtons: how hard the push is).","sw.car":"A {m} kg car pulls away. Its wheels push it forward with {F} N (newtons: how hard the push is).","sw.crate":"You push a {m} kg crate across a carpet with {F} N (newtons: how hard you push).","sw.idea":"<b>Friction</b> pushes back. What is left over, the <b>net force</b>, speeds it up: speed-up = net force ÷ mass.","sw.fric":"Friction = grip number (how rough the surface is) × mass × gravity = {mu} × {m} × {g} = <b>{fr} N</b>.","sw.fric0":"Friction = grip number (how rough the surface is) × mass × gravity = {mu} × {m} × {g} = <b>{fr} N</b>. With a grip number of 0 there is no friction at all.","sw.net":"Net force: {F} − {fr} = {net} N. Speed-up: {net} ÷ {m} = <b>{a} m/s²</b>, so it gains {a} m/s (metres per second) every second.","sw.after3":"After 3 seconds it is going {v3} m/s and has moved {x3} m.","sw.still":"The push ({F} N) is not more than friction ({fr} N), so friction simply matches the push. There is no net force: it <b>stays still</b>.","sw.try":"Try it: raise the mass slider and watch the speed-up \"a =\" in the corner get smaller.",
   "t5":"First law (inertia): with zero net force a body stays at rest or keeps moving at constant velocity. Here the net force is {net} N, so the velocity {w}.",
   "w0":"does not change",
   "w1":"changes every second",
@@ -135,6 +135,7 @@ i18n:{
   "und.surface":"surface: {s} (μ = {mu})"
  },
  es:{
+  "sw.trolley":"Empujas un carrito de compras de {m} kg con {F} N (newtons: cuánta fuerza haces).","sw.skater":"Un patinador sobre hielo de {m} kg recibe un empujón de {F} N (newtons: cuánta fuerza tiene el empujón).","sw.car":"Un auto de {m} kg arranca. Sus ruedas lo empujan hacia delante con {F} N (newtons: cuánta fuerza tiene el empuje).","sw.crate":"Empujas una caja de {m} kg sobre una alfombra con {F} N (newtons: cuánta fuerza haces).","sw.idea":"La <b>fricción</b> empuja hacia atrás. Lo que sobra, la <b>fuerza neta</b>, lo acelera: aceleración = fuerza neta ÷ masa.","sw.fric":"Fricción = número de agarre (qué tan áspera es la superficie) × masa × gravedad = {mu} × {m} × {g} = <b>{fr} N</b>.","sw.fric0":"Fricción = número de agarre (qué tan áspera es la superficie) × masa × gravedad = {mu} × {m} × {g} = <b>{fr} N</b>. Con un número de agarre de 0 no hay nada de fricción.","sw.net":"Fuerza neta: {F} − {fr} = {net} N. Aceleración: {net} ÷ {m} = <b>{a} m/s²</b>, así que gana {a} m/s (metros por segundo) cada segundo.","sw.after3":"Después de 3 segundos va a {v3} m/s y ha avanzado {x3} m.","sw.still":"El empuje ({F} N) no es mayor que la fricción ({fr} N), así que la fricción simplemente iguala el empuje. No hay fuerza neta: <b>se queda quieto</b>.","sw.try":"Pruébalo: sube el control de la masa y mira cómo la aceleración \"a =\" de la esquina se hace más pequeña.",
   "t5":"Primera ley (inercia): con fuerza neta cero un cuerpo sigue en reposo o se mueve con velocidad constante. Aquí la fuerza neta es {net} N, así que la velocidad {w}.",
   "w0":"no cambia",
   "w1":"cambia cada segundo",
@@ -168,6 +169,7 @@ i18n:{
   "und.surface":"superficie: {s} (μ = {mu})"
  },
  hi:{
+  "sw.trolley":"आप {m} kg की शॉपिंग ट्रॉली को {F} N (न्यूटन: आप कितनी ज़ोर से धकेलते हैं) से धकेलते हैं।","sw.skater":"{m} kg के बर्फ पर स्केटर को {F} N (न्यूटन: धक्का कितना ज़ोरदार है) से धकेला जाता है।","sw.car":"{m} kg की कार चल पड़ती है। उसके पहिए उसे {F} N (न्यूटन: धक्का कितना ज़ोरदार है) से आगे धकेलते हैं।","sw.crate":"आप {m} kg के बक्से को कालीन पर {F} N (न्यूटन: आप कितनी ज़ोर से धकेलते हैं) से धकेलते हैं।","sw.idea":"<b>घर्षण</b> पीछे की ओर धकेलता है। जो बचता है, यानी <b>परिणामी बल</b>, वही उसे तेज़ करता है: त्वरण = परिणामी बल ÷ द्रव्यमान।","sw.fric":"घर्षण = पकड़ संख्या (सतह कितनी खुरदरी है) × द्रव्यमान × गुरुत्व = {mu} × {m} × {g} = <b>{fr} N</b>।","sw.fric0":"घर्षण = पकड़ संख्या (सतह कितनी खुरदरी है) × द्रव्यमान × गुरुत्व = {mu} × {m} × {g} = <b>{fr} N</b>। पकड़ संख्या 0 हो तो घर्षण बिल्कुल नहीं होता।","sw.net":"परिणामी बल: {F} − {fr} = {net} N। त्वरण: {net} ÷ {m} = <b>{a} m/s²</b>, यानी हर सेकंड इसकी चाल {a} m/s (मीटर प्रति सेकंड) बढ़ती है।","sw.after3":"3 सेकंड बाद इसकी चाल {v3} m/s है और यह {x3} m चल चुका है।","sw.still":"धक्का ({F} N) घर्षण ({fr} N) से ज़्यादा नहीं है, इसलिए घर्षण बस धक्के के बराबर हो जाता है। कोई परिणामी बल नहीं: यह <b>अपनी जगह रुका रहता है</b>।","sw.try":"करके देखिए: द्रव्यमान का स्लाइडर बढ़ाइए और कोने में त्वरण \"a =\" को छोटा होते देखिए।",
   "t5":"पहला नियम (जड़त्व): परिणामी बल शून्य हो तो वस्तु विराम में रहती है या नियत वेग से चलती रहती है। यहाँ परिणामी बल {net} N है, इसलिए वेग {w}।",
   "w0":"नहीं बदलता",
   "w1":"हर सेकंड बदलता है",
@@ -201,6 +203,7 @@ i18n:{
   "und.surface":"सतह: {s} (μ = {mu})"
  },
  te:{
+  "sw.trolley":"మీరు {m} kg షాపింగ్ ట్రాలీని {F} N (న్యూటన్లు: మీరు ఎంత గట్టిగా నెడతారు) తో నెడతారు.","sw.skater":"{m} kg మంచుపై స్కేటర్‌ను {F} N (న్యూటన్లు: తోపుడు ఎంత గట్టిది) తో నెడతారు.","sw.car":"{m} kg కారు బయలుదేరుతుంది. దాని చక్రాలు దాన్ని {F} N (న్యూటన్లు: తోపుడు ఎంత గట్టిది) తో ముందుకు నెడతాయి.","sw.crate":"మీరు {m} kg పెట్టెను తివాచీపై {F} N (న్యూటన్లు: మీరు ఎంత గట్టిగా నెడతారు) తో నెడతారు.","sw.idea":"<b>ఘర్షణ</b> వెనక్కి నెడుతుంది. మిగిలినది, అంటే <b>నికర బలం</b>, దాన్ని వేగవంతం చేస్తుంది: త్వరణం = నికర బలం ÷ ద్రవ్యరాశి.","sw.fric":"ఘర్షణ = పట్టు సంఖ్య (ఉపరితలం ఎంత గరుకుగా ఉంది) × ద్రవ్యరాశి × గురుత్వం = {mu} × {m} × {g} = <b>{fr} N</b>.","sw.fric0":"ఘర్షణ = పట్టు సంఖ్య (ఉపరితలం ఎంత గరుకుగా ఉంది) × ద్రవ్యరాశి × గురుత్వం = {mu} × {m} × {g} = <b>{fr} N</b>. పట్టు సంఖ్య 0 అయితే ఘర్షణ అసలే ఉండదు.","sw.net":"నికర బలం: {F} − {fr} = {net} N. త్వరణం: {net} ÷ {m} = <b>{a} m/s²</b>, అంటే ప్రతి సెకనుకు దాని వేగం {a} m/s (సెకనుకు మీటర్లు) పెరుగుతుంది.","sw.after3":"3 సెకన్ల తర్వాత అది {v3} m/s వేగంతో వెళ్తుంది, {x3} m దూరం కదిలింది.","sw.still":"తోపుడు ({F} N) ఘర్షణ ({fr} N) కంటే ఎక్కువ కాదు, కాబట్టి ఘర్షణ తోపుడుకు సమానమవుతుంది. నికర బలం లేదు: అది <b>కదలకుండా ఉంటుంది</b>.","sw.try":"ప్రయత్నించండి: ద్రవ్యరాశి స్లైడర్‌ను పెంచి, మూలలో త్వరణం \"a =\" తగ్గడం చూడండి.",
   "t5":"మొదటి నియమం (జడత్వం): నికర బలం సున్నా అయితే వస్తువు నిశ్చలంగానే ఉంటుంది లేదా స్థిర వేగంతో కదులుతూనే ఉంటుంది. ఇక్కడ నికర బలం {net} N, కాబట్టి వేగం {w}.",
   "w0":"మారదు",
   "w1":"ప్రతి సెకనుకు మారుతుంది",
@@ -234,6 +237,7 @@ i18n:{
   "und.surface":"ఉపరితలం: {s} (μ = {mu})"
  },
  ta:{
+  "sw.trolley":"நீங்கள் {m} kg கடைத் தள்ளுவண்டியை {F} N (நியூட்டன்: எவ்வளவு வலுவாகத் தள்ளுகிறீர்கள்) விசையுடன் தள்ளுகிறீர்கள்.","sw.skater":"{m} kg பனிச்சறுக்கு வீரர் {F} N (நியூட்டன்: தள்ளுதல் எவ்வளவு வலுவானது) விசையுடன் தள்ளப்படுகிறார்.","sw.car":"{m} kg கார் புறப்படுகிறது. அதன் சக்கரங்கள் அதை {F} N (நியூட்டன்: தள்ளுதல் எவ்வளவு வலுவானது) விசையுடன் முன்னே தள்ளுகின்றன.","sw.crate":"நீங்கள் {m} kg பெட்டியைக் கம்பளத்தின் மேல் {F} N (நியூட்டன்: எவ்வளவு வலுவாகத் தள்ளுகிறீர்கள்) விசையுடன் தள்ளுகிறீர்கள்.","sw.idea":"<b>உராய்வு</b> பின்னோக்கித் தள்ளுகிறது. மீதமிருப்பது, அதாவது <b>நிகர விசை</b>, அதை வேகப்படுத்துகிறது: முடுக்கம் = நிகர விசை ÷ நிறை.","sw.fric":"உராய்வு = பிடிப்பு எண் (பரப்பு எவ்வளவு சொரசொரப்பானது) × நிறை × ஈர்ப்பு = {mu} × {m} × {g} = <b>{fr} N</b>.","sw.fric0":"உராய்வு = பிடிப்பு எண் (பரப்பு எவ்வளவு சொரசொரப்பானது) × நிறை × ஈர்ப்பு = {mu} × {m} × {g} = <b>{fr} N</b>. பிடிப்பு எண் 0 என்றால் உராய்வே இல்லை.","sw.net":"நிகர விசை: {F} − {fr} = {net} N. முடுக்கம்: {net} ÷ {m} = <b>{a} m/s²</b>, அதாவது ஒவ்வொரு விநாடியும் அதன் வேகம் {a} m/s (விநாடிக்கு மீட்டர்) கூடுகிறது.","sw.after3":"3 விநாடிகளுக்குப் பிறகு அது {v3} m/s வேகத்தில் செல்கிறது, {x3} m நகர்ந்துள்ளது.","sw.still":"தள்ளுதல் ({F} N) உராய்வை ({fr} N) விட அதிகமில்லை, எனவே உராய்வு தள்ளுதலுக்குச் சமமாகிறது. நிகர விசை இல்லை: அது <b>அசையாமல் நிற்கிறது</b>.","sw.try":"முயன்று பாருங்கள்: நிறை நகர்த்தியை உயர்த்தி, மூலையில் உள்ள முடுக்கம் \"a =\" குறைவதைப் பாருங்கள்.",
   "t5":"முதல் விதி (நிலைமம்): நிகர விசை சுழி என்றால் பொருள் ஓய்வில் இருக்கும் அல்லது மாறா திசைவேகத்தில் இயங்கும். இங்கு நிகர விசை {net} N, எனவே திசைவேகம் {w}.",
   "w0":"மாறாது",
   "w1":"ஒவ்வொரு வினாடியும் மாறும்",
@@ -267,6 +271,7 @@ i18n:{
   "und.surface":"பரப்பு: {s} (μ = {mu})"
  },
  kn:{
+  "sw.trolley":"ನೀವು {m} kg ಶಾಪಿಂಗ್ ಟ್ರಾಲಿಯನ್ನು {F} N (ನ್ಯೂಟನ್: ನೀವು ಎಷ್ಟು ಬಲವಾಗಿ ತಳ್ಳುತ್ತೀರಿ) ಬಲದಿಂದ ತಳ್ಳುತ್ತೀರಿ.","sw.skater":"{m} kg ಮಂಜುಗಡ್ಡೆಯ ಸ್ಕೇಟರ್‌ನನ್ನು {F} N (ನ್ಯೂಟನ್: ತಳ್ಳುವಿಕೆ ಎಷ್ಟು ಬಲವಾಗಿದೆ) ಬಲದಿಂದ ತಳ್ಳಲಾಗುತ್ತದೆ.","sw.car":"{m} kg ಕಾರು ಹೊರಡುತ್ತದೆ. ಅದರ ಚಕ್ರಗಳು ಅದನ್ನು {F} N (ನ್ಯೂಟನ್: ತಳ್ಳುವಿಕೆ ಎಷ್ಟು ಬಲವಾಗಿದೆ) ಬಲದಿಂದ ಮುಂದೆ ತಳ್ಳುತ್ತವೆ.","sw.crate":"ನೀವು {m} kg ಪೆಟ್ಟಿಗೆಯನ್ನು ಜಮಖಾನೆಯ ಮೇಲೆ {F} N (ನ್ಯೂಟನ್: ನೀವು ಎಷ್ಟು ಬಲವಾಗಿ ತಳ್ಳುತ್ತೀರಿ) ಬಲದಿಂದ ತಳ್ಳುತ್ತೀರಿ.","sw.idea":"<b>ಘರ್ಷಣೆ</b> ಹಿಂದಕ್ಕೆ ತಳ್ಳುತ್ತದೆ. ಉಳಿದದ್ದು, ಅಂದರೆ <b>ನಿವ್ವಳ ಬಲ</b>, ಅದನ್ನು ವೇಗಗೊಳಿಸುತ್ತದೆ: ವೇಗೋತ್ಕರ್ಷ = ನಿವ್ವಳ ಬಲ ÷ ದ್ರವ್ಯರಾಶಿ.","sw.fric":"ಘರ್ಷಣೆ = ಹಿಡಿತ ಸಂಖ್ಯೆ (ಮೇಲ್ಮೈ ಎಷ್ಟು ಒರಟಾಗಿದೆ) × ದ್ರವ್ಯರಾಶಿ × ಗುರುತ್ವ = {mu} × {m} × {g} = <b>{fr} N</b>.","sw.fric0":"ಘರ್ಷಣೆ = ಹಿಡಿತ ಸಂಖ್ಯೆ (ಮೇಲ್ಮೈ ಎಷ್ಟು ಒರಟಾಗಿದೆ) × ದ್ರವ್ಯರಾಶಿ × ಗುರುತ್ವ = {mu} × {m} × {g} = <b>{fr} N</b>. ಹಿಡಿತ ಸಂಖ್ಯೆ 0 ಆದರೆ ಘರ್ಷಣೆ ಇರುವುದೇ ಇಲ್ಲ.","sw.net":"ನಿವ್ವಳ ಬಲ: {F} − {fr} = {net} N. ವೇಗೋತ್ಕರ್ಷ: {net} ÷ {m} = <b>{a} m/s²</b>, ಅಂದರೆ ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಅದರ ವೇಗ {a} m/s (ಸೆಕೆಂಡಿಗೆ ಮೀಟರ್) ಹೆಚ್ಚುತ್ತದೆ.","sw.after3":"3 ಸೆಕೆಂಡುಗಳ ನಂತರ ಅದು {v3} m/s ವೇಗದಲ್ಲಿ ಹೋಗುತ್ತಿದೆ ಮತ್ತು {x3} m ಚಲಿಸಿದೆ.","sw.still":"ತಳ್ಳುವಿಕೆ ({F} N) ಘರ್ಷಣೆಗಿಂತ ({fr} N) ಹೆಚ್ಚಿಲ್ಲ, ಆದ್ದರಿಂದ ಘರ್ಷಣೆ ತಳ್ಳುವಿಕೆಗೆ ಸಮವಾಗುತ್ತದೆ. ನಿವ್ವಳ ಬಲ ಇಲ್ಲ: ಅದು <b>ನಿಂತಲ್ಲೇ ಇರುತ್ತದೆ</b>.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ದ್ರವ್ಯರಾಶಿ ಸ್ಲೈಡರ್ ಅನ್ನು ಹೆಚ್ಚಿಸಿ, ಮೂಲೆಯಲ್ಲಿರುವ ವೇಗೋತ್ಕರ್ಷ \"a =\" ಕಡಿಮೆಯಾಗುವುದನ್ನು ನೋಡಿ.",
   "t5":"ಮೊದಲ ನಿಯಮ (ಜಡತ್ವ): ನಿವ್ವಳ ಬಲ ಶೂನ್ಯವಾದರೆ ವಸ್ತು ವಿರಾಮದಲ್ಲೇ ಇರುತ್ತದೆ ಅಥವಾ ಸ್ಥಿರ ವೇಗದಲ್ಲಿ ಚಲಿಸುತ್ತಲೇ ಇರುತ್ತದೆ. ಇಲ್ಲಿ ನಿವ್ವಳ ಬಲ {net} N, ಆದ್ದರಿಂದ ವೇಗ {w}.",
   "w0":"ಬದಲಾಗುವುದಿಲ್ಲ",
   "w1":"ಪ್ರತಿ ಸೆಕೆಂಡ್ ಬದಲಾಗುತ್ತದೆ",

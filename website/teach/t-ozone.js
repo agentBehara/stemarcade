@@ -31,6 +31,21 @@ calc(p){ const DU=clamp(+p.DU||300,50,700), el=clamp(+p.el||0,0,90), yr=clamp(Ma
   return {DU,el,yr,mu,uvi,burn,mm:DU/100,cl,st:stage(yr),hole:DU<220,left:Math.max(0,2066-yr)}; },
 vals(p,r,ex){ return [[tx('p.DU'),fmt(r.DU)+' DU = '+fmt(r.mm,2)+' mm'],[tx('p.el'),fmt(r.el)+'°'],[tx('v.uvi'),fmt(r.uvi,1)+' · '+tx('lv.'+lev(r.uvi))],
   [tx('v.burn'),r.burn>600?tx('v.long'):fmt(r.burn,0)+' min'],[tx('p.yr'),String(r.yr)],[tx('v.cl'),fmt(r.cl*100,0)+' %'],[tx('v.st'),tx('st.'+r.st)],[tx('v.hole'),tx(r.hole?'yes':'no')]]; },
+simple(p,r,ex){ const DU=fmt(r.DU), mm=fmt(r.mm,2), el=fmt(r.el), u=fmt(r.uvi,1), lv=tx('lv.'+lev(r.uvi)), id=ex.id, out=[];
+  const burn=r.burn>600?`there is <b>no burn risk</b> right now`:`fair skin can burn in about <b>${fmt(r.burn,0)} minutes</b>`;
+  out.push({uv:`A day at the beach: the Sun is ${el}° above the horizon, and the ozone overhead is ${DU} DU (Dobson units).`,
+    chapman:`High in the sky, 15–35 km up, the ozone layer is ${DU} DU thick (Dobson units), with the Sun ${el}° high.`,
+    cfc:`It is ${r.yr}. Chlorine from old fridge and spray gases (CFCs) has drifted high into the sky, and the ozone is down to ${DU} DU.`,
+    hole:`It is spring over Antarctica in ${r.yr}. The ozone overhead is ${DU} DU, and the Sun is only ${el}° high.`}[id]);
+  out.push({uv:`<b>Ozone</b> is a gas high in the sky that soaks up harmful <b>UV</b> (ultraviolet) sunlight. Less ozone, or a higher Sun, lets more UV reach us.`,
+    chapman:`Strong UV splits oxygen, and the pieces join oxygen to make <b>ozone</b>. Ozone then soaks up UV and splits again. Made and broken all the time, it stays balanced.`,
+    cfc:`Each chlorine atom breaks ozone again and again without being used up: one atom can destroy about <b>100,000</b> ozone molecules.`,
+    hole:`In the cold, dark polar winter, icy clouds help chlorine destroy ozone fast when spring sunlight returns: an <b>ozone hole</b> opens.`}[id]);
+  out.push(`${DU} DU means all the ozone, squashed down to the ground, would be a layer only ${mm} mm thick! With the Sun ${el}° high, the UV index is about <b>${u}</b> (${lv}): ${burn}.`);
+  out.push(id==='uv'||id==='chapman'?(r.uvi>=3?`Safety: at UV index 3 or more, use shade at midday, a hat, sunglasses and sunscreen (SPF 30 or more).`:`At this low UV index, a little sun is fine and even helps your body make vitamin D.`)
+    :`${r.hole?`Below 220 DU counts as an ozone <b>hole</b>, and ${DU} is below that.`:`An ozone hole means below 220 DU; ${DU} is not that low.`} In ${r.yr} chlorine was ${fmt(r.cl*100,0)} % of its peak: ${tx('st.'+r.st)}. A world treaty (the Montreal Protocol, 1987) banned CFCs.`);
+  out.push(`Try it: ${id==='uv'||id==='chapman'?'lower the ozone slider and watch the UV index rise':'move the year slider and watch the chlorine level fall after 2000'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{DU:fmt(r.DU),mm:fmt(r.mm,2),el:fmt(r.el),u:fmt(r.uvi,1),lv:tx('lv.'+lev(r.uvi)),b:r.burn>600?tx('v.long'):fmt(r.burn,0)+' min',yr:String(r.yr),cl:fmt(r.cl*100,0),st:tx('st.'+r.st)}),
   tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

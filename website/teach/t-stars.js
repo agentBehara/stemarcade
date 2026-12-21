@@ -27,6 +27,23 @@ calc(p){ const M=clamp(+p.M||1,0.05,100), a=clamp(+p.a||0,0,20), d=clamp(+p.d||1
   const t=10*Math.pow(M,-2.5), L=Math.pow(M,3.5), T=Math.max(2500,5800*Math.sqrt(M)), st=stage(M,a,t);
   return {M,a,d,t,L,T,st,fate:M<8?'wd':M<25?'ns':'bh',km:d*9.46,b:L/(d*d),core:M<8?2:7}; },
 vals(p,r,ex){ return [[tx('p.M'),fmt(r.M,1)],[tx('v.t'),sci(r.t)],[tx('v.L'),sci(r.L)+' ×'],[tx('v.T'),fmt(r.T,0)+' K'],[tx('p.a'),fmt(r.a,2)],[tx('v.st'),tx('s.'+r.st)],[tx('v.fate'),tx('s.'+r.fate)],[tx('p.d'),fmt(r.d)+' · '+fmt(r.km,0)+' × 10¹² km']]; },
+simple(p,r,ex){ const M=fmt(r.M,1), su=r.M===1?'Sun':'Suns', t=r.t<1?fmt(r.t*1000,r.t<0.01?1:0)+' million':fmt(r.t,1)+' billion', L=Math.abs(r.L-1)<0.05?'as bright as':r.L<1?'1/'+fmt(1/r.L,0)+' as bright as':fmt(r.L,r.L<10?1:0)+' times as bright as', a=fmt(r.a,2), d=fmt(r.d), id=ex.id, out=[];
+  const col=r.T>20000?'blue':r.T>10000?'blue-white':r.T>7000?'white':r.T>5500?'yellow-white':r.T>4000?'orange':'red';
+  const ag=r.a<0.005?'It has only just formed: its age':`Its age (${a} billion years)`, st=tx('s.'+r.st), fate=tx('s.'+r.fate);
+  out.push({sun:`Our Sun is a <b>star</b>: a ball of hot gas. This star has a mass of ${M} ${su} (mass: how much matter it holds) and is ${a} billion years old.`,
+    life:`Follow a star of ${M} ${su} (mass: how much matter it holds) through its life. Right now it is ${a} billion years old.`,
+    hr:`Astronomers sort stars by colour and brightness. Here is a star of ${M} ${su} (mass: how much matter it holds), ${a} billion years old.`,
+    elements:`A star of ${M} ${su} (mass: how much matter it holds) is cooking new elements (kinds of atoms) inside it. It is ${a} billion years old.`,
+    distance:`You see a star of ${M} ${su} (mass: how much matter it holds) in the night sky. It is ${d} light-year${r.d===1?'':'s'} away (light-year: how far light goes in one year).`}[id]);
+  out.push(id==='elements'?`In the hot centre, <b>fusion</b> squeezes small atoms together into bigger ones: hydrogen into helium, then carbon and oxygen. Only very heavy stars go on to iron.`
+    :`In its hot centre, <b>fusion</b> joins hydrogen into helium and gives out the energy that makes it shine. Its <b>mass</b> decides its brightness, colour and life.`);
+  out.push(`This star is about ${L} the Sun, with a ${col} surface of ${fmt(r.T,0)} K (kelvin; the Sun: 5800 K). Heavy stars burn fuel fast: it shines steadily for about <b>${t} years</b>.`);
+  if(id==='distance') out.push(`Its light left it <b>${d} year${r.d===1?'':'s'} ago</b>: we see the star as it was then. Farther stars look dimmer: twice as far looks 4 times fainter.`);
+  else out.push(r.st==='ms'?`${ag} is less than its steady life, so it is still a steady <b>${st}</b>. In the end it will become a ${fate}.`
+    :r.st==='giant'||r.st==='super'?`${ag} is past its steady life: the fuel in the centre is running low, so it has swollen into a <b>${st}</b>. Next it will become a ${fate}.`
+    :`${ag} is well past its steady life. The star has died and left a <b>${st}</b>.${r.st==='ns'||r.st==='bh'?(id==='elements'?' It exploded as a supernova, which threw its new elements into space.':' It ended in a huge explosion, a supernova.'):''}`);
+  out.push(id==='distance'?`Try it: move the distance slider and watch the gold "light left" label change.`:`Try it: move the mass slider past 8, then past 25, and watch "how it will end" change.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{M:fmt(r.M,1),L:sci(r.L),T:fmt(r.T,0),t:sci(r.t),a:fmt(r.a,2),s:tx('s.'+r.st),d:fmt(r.d)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t, RO=[tx('p.M')+': '+fmt(r.M,1),tx('v.st')+': '+tx('s.'+r.st)];

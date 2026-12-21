@@ -26,6 +26,22 @@ calc(p){ const a=+p.a||0, b=+p.b||0, c=+p.c||0, s=(a+b+c)/2, sa=s-a, sb=s-b, sc=
 vals(p,r,ex){ if(ex.id==='temple'){ const Q=this.bq(p); return [['a, b, c, d',[p.a,p.b,p.c,p.d].map(v=>fmt(v)).join(', ')+' m'],[tx('v.s')+' s',fmt(Q.s)+' m'],[tx('v.area')+' A',Q.ok?fmt(Q.A)+' m²':tx('c.no')]]; }
   return [[tx('p.a'),fmt(p.a)+' m'],[tx('p.b'),fmt(p.b)+' m'],[tx('p.c'),fmt(p.c)+' m'],[tx('v.per'),fmt(r.per)+' m'],[tx('v.s')+' s',fmt(r.s)+' m'],
   ['s − a · s − b · s − c',fmt(r.sa)+' · '+fmt(r.sb)+' · '+fmt(r.sc)],[tx('v.area')+' A',r.ok?fmt(r.A)+' m²':tx('c.no')]]; },
+simple(p,r,ex){ const out=[], g=v=>fmt(v).replace('-','−'), ab=v=>q(v)==='='?'':'about ', a=fmt(p.a), b=fmt(p.b), c=fmt(p.c), d=fmt(p.d), q=v=>Math.abs(v*100-Math.round(v*100))<1e-6?'=':'≈';
+  if(ex.id==='temple'){ const Q=this.bq(p), s=Q.s;
+    out.push(`A temple courtyard has four sides: ${a} m, ${b} m, ${c} m and ${d} m (m = metres). Its four corners lie on one circle (the dashed circle).`);
+    out.push('<b>Brahmagupta\'s rule</b> finds the area (the space inside, in m², square metres) from the four sides alone. It works only when the corners lie on a circle.');
+    out.push(`Half the perimeter: (${a} + ${b} + ${c} + ${d}) ÷ 2 = ${fmt(s)}. Take each side away from it: ${[p.a,p.b,p.c,p.d].map(v=>g(s-v)).join(', ')}.`);
+    out.push(Q.ok?`Multiply those four: ${ab(Q.P)}${fmt(Q.P)}. The area is its square root (the number that times itself gives it): ${ab(Q.A)}<b>${fmt(Q.A)} m²</b>.`:'One of those gaps is 0 or less: the longest side is at least as long as the other three together, so these sides <b>cannot make</b> a four-sided shape.');
+    out.push('Try it: make side d as short as it goes. The courtyard becomes almost a triangle, and the rule is almost Heron\'s rule for triangles.'); return out; }
+  const what={park:'A park',sail:'A boat sail',plot:'A plot of farm land',gable:'A roof gable (the triangle at the end of a roof)'}[ex.id]||'A shape';
+  const ask={park:'How much ground does it cover?',sail:'How much cloth does it need?',plot:'How much land is it?',gable:'How much wall needs paint?'}[ex.id]||'';
+  out.push(`${what} is a triangle with sides ${a} m, ${b} m and ${c} m (m = metres). ${ask}`);
+  out.push('<b>Heron\'s rule</b> finds a triangle\'s area (the space inside, in m², square metres) from its three sides alone. No height is needed.');
+  out.push(`Half the perimeter: (${a} + ${b} + ${c}) ÷ 2 = ${fmt(r.s)}. Take each side away from it: ${g(r.sa)}, ${g(r.sb)} and ${g(r.sc)}.`);
+  if(r.ok) out.push(`Multiply all four: ${fmt(r.s)} × ${fmt(r.sa)} × ${fmt(r.sb)} × ${fmt(r.sc)} ${q(r.P)} ${fmt(r.P)}. The area is its square root (the number that times itself gives it): ${ab(r.A)}<b>${fmt(r.A)} m²</b>.`);
+  else out.push(`One gap is ${r.badv<0?'below 0':'0'}: the two shorter sides add up to ${fmt(r.per-r.L)} m, ${r.badv<0?'less than':'only as much as'} the longest side, ${fmt(r.L)} m. They ${r.badv<0?'cannot meet':'lie flat in a line'}, so there is <b>no triangle</b>.`);
+  out.push(r.ok?'Try it: make side c almost as long as a and b together. The triangle gets flat and the area shrinks toward 0.':'Try it: make side c shorter than the other two together. The triangle closes again.');
+  return out; },
 talk(p,r,ex){ if(ex.id==='temple'){ const Q=this.bq(p); return [tx('t1.bg',{s:fmt(Q.s),A:fmt(Q.A)}),tx('t2.bg'),tx('t3.bg'),tx('t4')]; }
   const o={a:fmt(p.a),b:fmt(p.b),c:fmt(p.c),s:fmt(r.s),sa:fmt(r.sa),sb:fmt(r.sb),sc:fmt(r.sc),A:fmt(r.A),k:r.bad,v:fmt(r.badv),
     kg:fmt(r.A/40),ha:fmt(r.A/10000,3),L:fmt(r.A/10),m:fmt(r.A*0.8)};

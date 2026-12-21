@@ -31,6 +31,21 @@ calc(p){ const a=Math.max(0.1,+p.a||0.1), r=clamp(+p.r||0,-60,150), d=+p.d||0, x
 vals(p,r,ex){ const u=exT(this,ex,'u');
   return [[tx('v.model'),'y = '+fmt(r.a)+' · '+fmt(r.b,3)+'ˣ'],[tx('v.b'),fmt(r.b,3)+' ('+(r.r>=0?'+':'')+fmt(r.r)+' %)'],[tx('v.y',{x:r.x}),big(r.y)+u],[tx('v.lin'),'y = '+fmt(r.a)+' '+sg(r.d)+'x → '+big(r.lin)+u],
     [tx(r.grow?'v.dbl':'v.half'),r.flat?'—':fmt(r.dbl,2)+' '+exT(this,ex,'step')],[tx('v.cross'),r.cross>0?String(r.cross):'—'],[tx('v.sub'),fmt(r.bm,4)+' ('+fmt((r.bm-1)*100,2)+' %)']]; },
+simple(p,r,ex){ const out=[], id=ex.id, a=fmt(r.a), b=fmt(r.b,3), R=fmt(Math.abs(r.r)), x=r.x, D=fmt(Math.abs(r.d));
+  const st={bacteria:'hour',savings:'year',medicine:'hour',car:'year'}[id]||'step', pl=(n,w)=>n+' '+(n===1?w:w+'s'), u={bacteria:' bacteria',savings:'',medicine:' mg',car:' thousand'}[id]||'';
+  const chg=r.flat?'stays the same':r.grow?`grows by ${R}%`:`shrinks by ${R}%`, ap=v=>Math.abs(v*10-Math.round(v*10))<1e-9?'':'about ';
+  const start={bacteria:`A school lab dish starts with ${a} bacteria.`,savings:`You save ${a}.`,medicine:`A patient gets ${a} mg (milligrams) of a medicine.`,car:`A new car is worth ${a} thousand.`}[id]||`We start with ${a}.`;
+  out.push(`${start} Each ${st} the amount ${chg} (per cent means "out of 100"). We compare it with a plan that ${r.d>=0?'adds':'takes away'} the same ${D}${u} each ${st}.`);
+  out.push('<b>Linear</b> change adds the same amount every step. <b>Exponential</b> change multiplies by the same number every step.');
+  out.push(r.flat?`At 0% the multiplier is exactly 1, so the amount stays at <b>${a}${u}</b>.`:`Multiplier: 1 ${r.r>=0?'+':'−'} ${R} ÷ 100 = ${b}. After ${pl(x,st)}: multiply ${a} by ${b}, ${x} ${x===1?'time':'times'}: ${Math.abs(r.y*100-Math.round(r.y*100))<1e-6&&r.y<1e6?'':'about '}<b>${big(r.y)}${u}</b>.`);
+  const hl=r.flat?'':` It ${r.grow?'doubles':'halves'} ${ap(r.dbl)}every ${Math.abs(r.dbl-1)<1e-9?st:fmt(r.dbl,1)+' '+st+'s'}.`;
+  if(r.view===0){ out.push(`The straight line: ${a} ${r.d>=0?'+':'−'} ${D} × ${x} = ${big(r.lin).replace('-','−')}${u}${r.lin<0?' (below 0, which a real amount cannot be)':''}. `+(r.grow?(r.cross>0?`The curve passes the line at ${st} ${r.cross} (gold circle), then races ahead.`:'The curve is ahead of the line the whole time.'):'')+hl);
+    out.push('Try it: raise the rate. The curve bends up faster and passes the straight line sooner.'); }
+  else if(r.view===1){ out.push(`In the table, the linear column changes by the same ${D} each row. The exponential column is multiplied by the same ${b} each row.${hl}`);
+    out.push('Try it: set the rate to 0. The exponential column stops changing.'); }
+  else { out.push(`The dashed line y = x is a mirror. The curve's mirror image is the <b>logarithm</b>: it answers "how many ${st}s to reach this amount?"${hl}`);
+    out.push('Try it: move the rate below 0 and above 0. The curve and its mirror image flip direction.'); }
+  return out; },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const u=exT(this,ex,'u'), o={a:fmt(r.a),b:fmt(r.b,3),r:fmt(Math.abs(r.r)),x:r.x,y:big(r.y),d:fmt(r.d),L:big(r.lin),u,c:r.cross,h:fmt(r.dbl,2),st:exT(this,ex,'step'),bm:fmt(r.bm,4),rm:fmt((r.bm-1)*100,2)};
   const t1=r.flat?tx('t1.flat',o):tx(r.grow?'t1.g':'t1.d',o);

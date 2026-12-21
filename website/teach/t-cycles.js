@@ -24,6 +24,16 @@ examples:[
 calc(p){ const out=p.rs+p.bu, net=out-p.ph, rest=Math.max(0,p.nn-p.nf);
   return {out,net,co2:net*44/12,ret:p.ph>0?out/p.ph*100:Infinity,store:p.ph-p.rs,rest,urea:rest/0.46,nshare:p.nn>0?Math.min(1,p.nf/p.nn)*100:100}; },
 vals(p,r){ return [[tx('v.net'),sgn(r.net)+' t'],[tx('v.co2'),sgn(r.co2)+' t'],[tx('v.ret'),p.ph>0?fmt(r.ret,0)+' %':'—'],[tx('v.store'),sgn(r.store)+' t'],[tx('p.nf'),fmt(p.nf)+' kg'],[tx('v.rest'),fmt(r.rest)+' kg'],[tx('v.urea'),fmt(r.urea,0)+' kg']]; },
+simple(p,r,ex){ const P=fmt(p.ph), R=fmt(p.rs), B=fmt(p.bu), n=fmt(Math.abs(r.net),1), co2=fmt(Math.abs(r.co2),1), out=[];
+  out.push(`Each year, on one hectare of ${{forest:'forest',farm:'farm with beans or peas',city:'busy city',ocean:'ocean'}[ex.id]} (100 m × 100 m): ${ex.id==='ocean'?'plankton (tiny sea plants)':'plants'} take in ${P} t of carbon (t: tonnes), breathing and rotting give back ${R} t, and burning adds ${B} t.`);
+  out.push(`Carbon goes round in a <b>cycle</b>: plants take it from the air by <b>photosynthesis</b> (making food with sunlight); breathing, rotting and burning put it back.`);
+  out.push(Math.abs(r.net)<0.005?`Change in the air = ${R} + ${B} − ${P} = <b>0</b>. What goes out is exactly taken back: the air stays balanced.`
+    :r.net>0?`Change in the air = ${R} + ${B} − ${P} = <b>+${n} t</b> of carbon. The air gains carbon, which is ${co2} t of carbon dioxide.`
+    :`Change in the air = ${R} + ${B} − ${P} = <b>−${n} t</b>. This place takes carbon out of the air and stores it ${ex.id==='ocean'?'in the sea':'in plants and soil'}: a <b>carbon sink</b>, removing ${co2} t of carbon dioxide.`);
+  out.push(r.rest<=0?`Nitrogen: bacteria <b>fix</b> (turn air nitrogen into plant food) ${fmt(p.nf)} kg; plants need ${fmt(p.nn)} kg. That is enough: <b>no fertiliser</b> is needed.`
+    :`Nitrogen: bacteria <b>fix</b> (turn air nitrogen into plant food) ${fmt(p.nf)} kg; plants need ${fmt(p.nn)} kg. ${fmt(p.nn)} − ${fmt(p.nf)} = <b>${fmt(r.rest)} kg</b> must come from rot or fertiliser (about ${fmt(r.urea,0)} kg of urea).`);
+  out.push(`Try it: raise the burning slider and watch the "air gains" label grow in the carbon picture.`);
+  return out; },
 talk(p,r,ex){ const a={P:fmt(p.ph),R:fmt(r.out),n:fmt(Math.abs(r.net),1),co2:fmt(Math.abs(r.co2),1)};
   return [tx(r.net>0?'t1a':'t1b',a),tx('t2',{f:fmt(p.nf),u:fmt(p.nn),x:fmt(r.rest),urea:fmt(r.urea,0)}),tx('t3.'+ex.id),tx('t4'),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

@@ -47,6 +47,21 @@ calc(p){ const i=fOf(p), v0=+p.v, v=isFinite(v0)?clamp(v0,-3,3):0, n0=Math.round
 vals(p,r,ex){ const ad=r.ok?fmt(r.a/RAD)+'°':'—';
   return [[tx('v.eq'),r.f+' x = '+fmt(r.v,3)],[tx('v.pv'),r.ok?'α = '+piS(r.a)+' = '+ad:tx('none')],[tx('v.sols'),r.ok?r.sols.map(piS).join(', '):'—'],
     [tx('v.gen'),r.ok?GEN(r):'—'],['n = '+r.n,r.ok?'x = '+piS(r.xn)+(r.i===1&&isFinite(r.xn2)&&Math.abs(r.xn2-r.xn)>1e-9?', '+piS(r.xn2):''):'—'],[tx('v.deg'),r.ok?r.sols.map(x=>fmt(x/RAD)+'°').join(', '):'—']]; },
+simple(p,r,ex){ const out=[], id=EXS.includes(ex&&ex.id)?ex.id:'board', v=fmt(r.v,3).replace('-','−'), f=r.f, eq=`${f} x = ${v}`;
+  const nat={clock:'cos',ferris:'sin',wave:'sin'}[id], fit=nat===f;
+  out.push(({clock:fit?`A clock's minute hand: its tip is r × cos x above the centre, where x is its angle from 12. When is ${eq}?`:'A clock\'s minute hand turns all hour, through every angle x.',
+    ferris:fit?`A Ferris wheel seat is 10 × sin x metres above the axle, where x is the seat's angle. When is ${eq}?`:'A Ferris wheel seat turns through every angle x.',
+    board:`On the board: find every angle x with ${eq}.`,
+    wave:fit?`The sea level is 2 × sin x metres, where x tracks how far through a wave we are. When is ${eq}?`:'A sea wave goes through every angle x, again and again.'}[id])+(id==='board'||fit?'':` We solve ${eq}.`));
+  out.push('Angles here are in <b>radians</b>: a full turn is 2π (π ≈ 3.14), so π is half a turn, 180°. The circle repeats every turn, so the equation has <b>many</b> answers.');
+  if(!r.ok){ out.push(`${f} x is always between −1 and 1, so ${eq} has <b>no answer</b> at all.`);
+    out.push('Try it: move v back between −1 and 1. The answers appear on the circle.'); return out; }
+  out.push(`One answer comes from the calculator: x ${piS(r.a).includes('π')||r.a===0?'=':'≈'} ${piS(r.a)} (${fmt(r.a/RAD)}°). In one turn the answers are <b>${r.sols.map(piS).join(', ')}</b> (${r.sols.map(x=>fmt(x/RAD)+'°').join(', ')}). ${r.i===2?'tan repeats every half turn.':r.sols.length===1?'Here the two points meet in one.':r.i===0?'Two points on the circle sit at the same height.':'Two points on the circle sit the same distance across.'}`);
+  const xn=piS(r.xn)+(r.i===1&&isFinite(r.xn2)&&Math.abs(r.xn2-r.xn)>1e-9?' and '+piS(r.xn2):'');
+  out.push(`Adding whole ${r.i===2?'half turns (π)':'turns (2π)'} gives more answers forever. The board's choice n = ${r.n} gives x = ${xn}.`
+    +(id==='clock'&&fit?` On the clock that is ${EXR(r,ex)} minutes past the hour.`:id==='wave'&&fit?` If one wave takes 10 s, that is ${EXR(r,ex)} s into each wave.`:id==='ferris'&&fit?` The seat is then ${fmt(10*r.v,3).replace('-','−')} m from the axle.`:''));
+  out.push(r.i===2?'Try it: tan can take any value: slide v far up. There is still one answer each half turn.':'Try it: set v to 1. The two answers in a turn merge into one.');
+  return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const id=EXS.includes(ex&&ex.id)?ex.id:'board';
   const o={f:r.f,v:fmt(r.v,3),a:r.ok?piS(r.a):'—',ad:r.ok?fmt(r.a/RAD):'—',sols:r.ok?r.sols.map(piS).join(', '):'—',gen:r.ok?GEN(r):'—',n:r.n,xn:r.ok?piS(r.xn):'—',

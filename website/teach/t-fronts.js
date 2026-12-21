@@ -33,6 +33,23 @@ calc(p){ const T=clamp(+p.T,-40,50), Td=Math.min(clamp(+p.Td,-50,40),T), d=clamp
   return {T,Td,sp,base,RH,d,v,hrs,am,cool:Td<+p.Td}; },
 vals(p,r,ex){ return [[tx('p.T'),fmt(r.T,1)+' °C'],[tx('p.Td'),fmt(r.Td,1)+' °C'],[tx('v.sp'),fmt(r.sp,1)+' °C'],[tx('v.base'),fmt(r.base,0)+' m'],[tx('v.RH'),fmt(r.RH,0)+' %'],
   [tx('v.am'),r.am+' · '+tx('am.'+r.am)],[tx('p.d'),fmt(r.d)+' km'],[tx('p.v'),fmt(r.v)+' km/h'],[tx('v.hrs'),fmt(r.hrs,1)+' h']]; },
+simple(p,r,ex){ const T=fmt(r.T,1), Td=fmt(r.Td,1), sp=fmt(r.sp,1), h=fmt(r.base,0), RH=fmt(r.RH,0), id=ex.id, out=[];
+  const hrs=r.hrs<1?`${fmt(r.hrs*60,0)} minutes`:`${fmt(r.hrs,1)} hours`;
+  out.push({masses:`A huge body of air (an <b>air mass</b>) sits over the land or sea. It is ${T} °C, with a dew point of ${Td} °C.`,
+    cold:`A cold front is coming toward a town where the air is ${T} °C, with a dew point of ${Td} °C.`,
+    warm:`A warm front is coming toward a town where the air is ${T} °C, with a dew point of ${Td} °C.`,
+    map:`A weather map shows a station at ${T} °C with a dew point of ${Td} °C, and a front ${fmt(r.d)} km away.`}[id]
+    +` (Dew point: the temperature where the air's water vapour turns into droplets.)`);
+  out.push({masses:`Air that rests for days over cold land becomes cold and dry; over a warm sea it becomes warm and humid. Winds then carry that weather far away.`,
+    cold:`At a <b>cold front</b>, heavy cold air pushes under warm air like a wedge and shoves it up fast: tall clouds, thunderstorms and gusts.`,
+    warm:`At a <b>warm front</b>, light warm air slides gently up over the cold air: thin high clouds first, then long, steady rain.`,
+    map:`On a weather map, blue lines with triangles are cold fronts and red lines with half circles are warm fronts. They point the way the front moves.`}[id]);
+  out.push((r.cool?`The dew point cannot be above the air temperature, so the board uses ${Td} °C. `:'')+(r.sp<0.05?`Air and dew point are equal: the air is completely full of vapour (100 % humid), so cloud or fog forms right at the ground.`
+    :`Gap = ${T} − ${r.Td<0?'('+Td+')':Td} = ${sp} °C. Rising air makes cloud about 125 m higher for each degree: 125 × ${sp} ≈ <b>${h} m</b>. Humidity is about ${RH} %.`));
+  out.push(id==='masses'?`By the board's rule of thumb, this is <b>${r.am}</b> air: ${tx('am.'+r.am)}.`
+    :`The front is ${fmt(r.d)} km away, moving ${fmt(r.v)} km/h: ${fmt(r.d)} ÷ ${fmt(r.v)} ≈ <b>${r.d<=0?'it is here now':hrs}</b>${r.d<=0?'':' until it arrives'}.${id==='cold'?' Safety: when thunder roars, go indoors and stay away from tall trees and water.':''}`);
+  out.push(`Try it: ${id==='masses'?'move the dew point slider and watch the air mass type change':'lower the dew point slider and watch the cloud base rise higher'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{T:fmt(r.T,1),Td:fmt(r.Td,1),RH:fmt(r.RH,0),h:fmt(r.base,0),am:r.am,n:tx('am.'+r.am),d:fmt(r.d),v:fmt(r.v),t:fmt(r.hrs,1)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?0:t;

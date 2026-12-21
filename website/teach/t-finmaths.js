@@ -38,6 +38,32 @@ vals(p,r,ex){ const a=[['N = n × k',String(r.N)],[tx('v.ip'),fmt(r.ip*100,4)+' 
   else if(r.mo===3) a.push(['FV',m2(r.FV)],[tx('v.dep'),m2(r.dep)],['PV',m2(r.PV)]);
   else a.push(['FV',m2(r.FV)],[tx('v.real'),m2(r.real)],[tx('v.rr'),fmt(r.rr,2)+' %']);
   return a; },
+simple(p,r,ex){ const out=[], mo=r.mo, P=m2(p.P), R=fmt(p.r), n=r.n, yr=n===1?'year':'years', k=r.k, per=k===1?'once a year':k===12?'every month':k===4?'every 3 months':k+' times a year';
+  if(mo===0){ out.push(`You save ${P} at ${R}% (per cent: out of 100) a year. The bank adds interest ${per}, for ${n} ${yr}.`);
+    out.push('<b>Compound interest</b>: each time interest is added, the next interest is worked out on the new, bigger amount. Interest earns interest.');
+    out.push(`Each time: ${R} ÷ ${k} ${Math.abs(+fmt(r.ip*100,3)-r.ip*100)<1e-9?'=':'≈'} ${fmt(r.ip*100,3)}% of the amount is added. That happens ${n} × ${k} = ${r.N} ${r.N===1?'time':'times'}.`);
+    out.push(`The savings grow to <b>${m2(r.FV)}</b>, so you earn ${m2(r.gain)}.`);
+    out.push('Try it: raise the periods per year. The total grows a little, because interest starts earning sooner.'); return out; }
+  if(mo===1){ out.push(`A car costs ${P}. It loses ${R}% (per cent: out of 100) of its value every year, for ${n} ${yr}.`);
+    out.push('<b>Reducing balance</b>: each year it loses the same percentage of what it is worth <b>now</b>, so the yearly loss gets smaller.');
+    out.push(`Each year multiply by 1 − ${R} ÷ 100 = ${fmt(1-Math.min(0.99,p.r/100),3)}. After ${n} ${yr}: <b>${m2(r.FV)}</b>, a loss of ${m2(r.lost)}.`);
+    out.push(`It halves in about ${fmt(r.half,1)} years, and it never quite reaches 0.`);
+    out.push('Try it: raise the rate. The value drops fastest in the first years.'); return out; }
+  if(mo===2){ out.push(`A family borrows ${P} for a home at ${R}% (per cent: out of 100) a year, and pays it back ${per} for ${n} ${yr}.`);
+    out.push('Each payment is the same. It first pays the <b>interest</b> on what is still owed; the rest cuts the amount owed.');
+    out.push(`Payment: <b>${m2(r.pmt)}</b>, ${r.N} ${r.N===1?'time':'times'}, so ${m2(r.tot)} in total. That is ${P} borrowed + <b>${m2(r.int)}</b> interest.`);
+    out.push(`Payment 1 is ${m2(r.first[1])} interest + ${m2(r.first[2])} paying back the loan. Later payments pay back more, because less is owed.`);
+    out.push('Try it: make the loan shorter. Each payment grows, but the total interest falls a lot.'); return out; }
+  if(mo===3){ out.push(`You save ${m2(p.m)} ${per} for ${n} ${yr}, and the savings earn ${R}% (per cent: out of 100) a year.`);
+    out.push('Saving the same amount regularly is an <b>annuity</b>. Every deposit earns interest from the day it goes in, so the early ones grow the most.');
+    out.push(`You put in ${m2(p.m)} × ${r.N} = ${m2(r.dep)}.`);
+    out.push(`The pot grows to <b>${m2(r.FV)}</b>: ${m2(r.gain)} of that is interest.`);
+    out.push('Try it: add more years. The pot grows faster and faster, because of interest on interest.'); return out; }
+  out.push(`${P} is saved at ${R}% (per cent: out of 100) a year for ${n} ${yr}, but prices rise ${fmt(p.i)}% a year (inflation).`);
+  out.push('<b>Inflation</b> means the same money buys less each year. What matters is the <b>real value</b>: what the money can buy in today\'s prices.');
+  out.push(`The savings grow to ${m2(r.FV)}. But something costing ${P} today will cost ${m2(r.cost)} by then.`);
+  out.push(`In today's money the savings are worth <b>${m2(r.real)}</b>. Real growth: about ${fmt(r.rr,2).replace('-','−')}% a year${r.rr<0?', below 0: the savings are losing buying power':''}.`);
+  out.push('Try it: set inflation above the interest rate. The real value shrinks even though the number grows.'); return out; },
 talk(p,r,ex){ const o={P:m2(p.P),r:fmt(p.r),n:r.n,k:r.k,N:r.N,FV:m2(r.FV),pmt:m2(r.pmt),tot:m2(r.tot),int:m2(r.int),m:m2(p.m),dep:m2(r.dep),PV:m2(r.PV),real:m2(r.real),i:fmt(p.i),rr:fmt(r.rr,2),cost:m2(r.cost),half:fmt(r.half,1),ear:fmt(r.ear*100,3),
     i1:r.first?m2(r.first[1]):'',p1:r.first?m2(r.first[2]):''};
   return [tx('t1.'+MK[r.mo],o),tx('t2.'+MK[r.mo],o),tx('t3'),tx('t4.'+ex.id)]; },

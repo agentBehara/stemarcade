@@ -23,16 +23,16 @@ examples:[
 calc(p){ const T=Math.sqrt(2*p.h/p.g); return {T,v:p.g*T,dt:STEPS.find(s=>T/s<=30)||5}; },
 vals(p,r,ex){ return [[tx('v.h'),fmt(p.h)+' m'],[tx('v.g'),fmt(p.g)+' m/s²'],[tx('v.T'),fmt(r.T)+' s'],[tx('v.v'),fmt(r.v)+' m/s'],[tx('v.kmh'),fmt(r.v*3.6)+' km/h'],[tx('v.avg'),fmt(r.v/2)+' m/s']]; },
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r,ex){ const h=fmt(p.h), g=fmt(p.g), out=[];
-  out.push({balcony:`A ball is dropped from a balcony ${h} m (metres) above the ground.`,
-    tube:`A coin and a feather are dropped ${h} m down a tube with all the air pumped out.`,
-    skydiver:`A skydiver falls ${h} m before opening the parachute. (We pretend there is no air.)`,
-    moon:`An astronaut drops a hammer from ${h} m on the Moon, where there is no air.`}[ex.id]);
-  out.push(`<b>Gravity</b> pulls things down and makes them speed up. Here g = ${g} m/s²: the speed grows by ${g} m/s (metres every second) each second. Heavy and light things fall the same way when there is no air.`);
-  out.push(`Time to land: 2 × ${h} ÷ ${g} = ${fmt(2*p.h/p.g)}, and its square root is <b>${fmt(r.T)} s</b> (seconds).`);
-  out.push(`Landing speed: ${g} × ${fmt(r.T)} = <b>${fmt(r.v)} m/s</b>, which is ${fmt(r.v*3.6)} km/h.`);
-  out.push({balcony:`That is why you must never drop anything from a balcony.`,tube:`With no air, the feather lands together with the coin.`,skydiver:`Real air slows the skydiver, so these numbers are right only for the first few seconds.`,moon:`Moon gravity is weak, about one sixth of Earth's, so the fall is slow and gentle.`}[ex.id]);
-  out.push(`Try it: make the height bigger and watch the marks on the falling path spread further apart.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const h=fmt(p.h), g=fmt(p.g), out=[], S=(k,v)=>tx('sw.'+k,v), v={h,g,x:fmt(2*p.h/p.g),T:fmt(r.T),v:fmt(r.v),kmh:fmt(r.v*3.6)};
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const ok=['balcony','tube','skydiver','moon'].includes(ex.id);
+  if(ok) out.push(S(ex.id,v));
+  out.push(S('idea',v));
+  out.push(S('time',v));
+  out.push(S('speed',v));
+  if(ok) out.push(S(ex.id+'2'));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{h:fmt(p.h),g:fmt(p.g),T:fmt(r.T),v:fmt(r.v)}), tx('t2',{g:fmt(p.g),d1:fmt(p.g/2),d2:fmt(p.g*2),d3:fmt(p.g*4.5)}), tx('t3'), tx('t4.'+ex.id,{v:fmt(r.v),h:fmt(p.h)})]; },
 draw(c,W,H,p,r,t,ex){
@@ -115,6 +115,7 @@ tests:[
 ],
 i18n:{
  en:{
+  "sw.balcony":"A ball is dropped from a balcony {h} m (metres) above the ground.","sw.tube":"A coin and a feather are dropped {h} m down a tube with all the air pumped out.","sw.skydiver":"A skydiver falls {h} m before opening the parachute. (We pretend there is no air.)","sw.moon":"An astronaut drops a hammer from {h} m on the Moon, where there is no air.","sw.idea":"<b>Gravity</b> pulls things down and makes them speed up. Here g = {g} m/s²: the speed grows by {g} m/s (metres every second) each second. Heavy and light things fall the same way when there is no air.","sw.time":"Time to land: 2 × {h} ÷ {g} = {x}, and its square root is <b>{T} s</b> (seconds).","sw.speed":"Landing speed: {g} × {T} = <b>{v} m/s</b>, which is {kmh} km/h.","sw.balcony2":"That is why you must never drop anything from a balcony.","sw.tube2":"With no air, the feather lands together with the coin.","sw.skydiver2":"Real air slows the skydiver, so these numbers are right only for the first few seconds.","sw.moon2":"Moon gravity is weak, about one sixth of Earth's, so the fall is slow and gentle.","sw.try":"Try it: make the height bigger and watch the marks on the falling path spread further apart.",
   "name":"Free Fall & Acceleration due to g",
   "fsub":"dropped from rest, no air resistance: h = ½ g t², v = g t (g = 9.8 m/s² on Earth)",
   "idea":"Without air resistance every object, heavy or light, speeds up at the same rate g. Its speed grows by g every second, so it covers more distance in each new second.",
@@ -137,6 +138,7 @@ i18n:{
   "c.vac":"vacuum: no air","c.marks":"marks every {dt} s","c.slope":"speed rises {g} m/s each second","c.time":"time t (s)","c.speed":"speed v (m/s)"
  },
  es:{
+  "sw.balcony":"Se deja caer una pelota desde un balcón a {h} m (metros) del suelo.","sw.tube":"Se dejan caer una moneda y una pluma {h} m dentro de un tubo al que se le ha sacado todo el aire.","sw.skydiver":"Un paracaidista cae {h} m antes de abrir el paracaídas. (Imaginamos que no hay aire.)","sw.moon":"Un astronauta deja caer un martillo desde {h} m en la Luna, donde no hay aire.","sw.idea":"La <b>gravedad</b> tira de las cosas hacia abajo y las acelera. Aquí g = {g} m/s²: la rapidez aumenta {g} m/s (metros cada segundo) cada segundo. Sin aire, las cosas pesadas y las ligeras caen igual.","sw.time":"Tiempo hasta llegar al suelo: 2 × {h} ÷ {g} = {x}, y su raíz cuadrada es <b>{T} s</b> (segundos).","sw.speed":"Rapidez al llegar: {g} × {T} = <b>{v} m/s</b>, que son {kmh} km/h.","sw.balcony2":"Por eso nunca debes tirar nada desde un balcón.","sw.tube2":"Sin aire, la pluma llega al fondo junto con la moneda.","sw.skydiver2":"El aire real frena al paracaidista, así que estos números solo valen para los primeros segundos.","sw.moon2":"La gravedad de la Luna es débil, más o menos la sexta parte de la de la Tierra, así que la caída es lenta y suave.","sw.try":"Pruébalo: aumenta la altura y mira cómo las marcas del camino de caída se separan más.",
   "name":"Caída libre y aceleración de la gravedad",
   "fsub":"soltado desde el reposo, sin resistencia del aire: h = ½ g t², v = g t (g = 9.8 m/s² en la Tierra)",
   "idea":"Sin resistencia del aire todo objeto, pesado o ligero, acelera al mismo ritmo g. Su rapidez crece g cada segundo, así que en cada nuevo segundo recorre más distancia.",
@@ -159,6 +161,7 @@ i18n:{
   "c.vac":"vacío: sin aire","c.marks":"marcas cada {dt} s","c.slope":"la rapidez sube {g} m/s cada segundo","c.time":"tiempo t (s)","c.speed":"rapidez v (m/s)"
  },
  hi:{
+  "sw.balcony":"ज़मीन से {h} m (मीटर) ऊँची बालकनी से एक गेंद गिराई जाती है।","sw.tube":"एक सिक्का और एक पंख ऐसी नली में {h} m नीचे गिराए जाते हैं जिसकी सारी हवा निकाल दी गई है।","sw.skydiver":"एक स्काइडाइवर पैराशूट खोलने से पहले {h} m गिरता है। (मान लीजिए हवा नहीं है।)","sw.moon":"चंद्रमा पर, जहाँ हवा नहीं है, एक अंतरिक्ष यात्री {h} m से हथौड़ा गिराता है।","sw.idea":"<b>गुरुत्व</b> चीज़ों को नीचे खींचता है और उन्हें तेज़ करता है। यहाँ g = {g} m/s²: चाल हर सेकंड {g} m/s (हर सेकंड मीटर) बढ़ती है। हवा न हो तो भारी और हल्की चीज़ें एक जैसे गिरती हैं।","sw.time":"ज़मीन तक समय: 2 × {h} ÷ {g} = {x}, और इसका वर्गमूल <b>{T} s</b> (सेकंड) है।","sw.speed":"टकराने की चाल: {g} × {T} = <b>{v} m/s</b>, यानी {kmh} km/h।","sw.balcony2":"इसीलिए बालकनी से कभी कुछ नहीं गिराना चाहिए।","sw.tube2":"हवा न होने से पंख सिक्के के साथ ही नीचे पहुँचता है।","sw.skydiver2":"असली हवा स्काइडाइवर को धीमा करती है, इसलिए ये संख्याएँ केवल पहले कुछ सेकंड के लिए सही हैं।","sw.moon2":"चंद्रमा का गुरुत्व कमज़ोर है, पृथ्वी का लगभग छठा भाग, इसलिए गिरना धीमा और हल्का होता है।","sw.try":"करके देखिए: ऊँचाई बढ़ाइए और गिरने के रास्ते पर निशानों को और दूर-दूर फैलते देखिए।",
   "name":"मुक्त पतन और गुरुत्वीय त्वरण",
   "fsub":"विराम से गिराया गया, वायु प्रतिरोध नहीं: h = ½ g t², v = g t (पृथ्वी पर g = 9.8 m/s²)",
   "idea":"वायु प्रतिरोध न हो तो हर वस्तु, भारी हो या हल्की, एक ही दर g से तेज़ होती है। उसकी चाल हर सेकंड g बढ़ती है, इसलिए हर नए सेकंड में वह अधिक दूरी तय करती है।",
@@ -181,6 +184,7 @@ i18n:{
   "c.vac":"निर्वात: हवा नहीं","c.marks":"हर {dt} s पर निशान","c.slope":"चाल हर सेकंड {g} m/s बढ़ती है","c.time":"समय t (s)","c.speed":"चाल v (m/s)"
  },
  te:{
+  "sw.balcony":"నేల నుంచి {h} m (మీటర్లు) ఎత్తైన బాల్కనీ నుంచి ఒక బంతిని వదులుతారు.","sw.tube":"గాలి మొత్తం తీసేసిన గొట్టంలో ఒక నాణెం, ఒక ఈక {h} m కిందికి వదులుతారు.","sw.skydiver":"ఒక స్కైడైవర్ పారాచూట్ తెరిచే ముందు {h} m పడతాడు. (గాలి లేదని ఊహిద్దాం.)","sw.moon":"గాలి లేని చంద్రునిపై ఒక వ్యోమగామి {h} m ఎత్తు నుంచి సుత్తిని వదులుతాడు.","sw.idea":"<b>గురుత్వం</b> వస్తువులను కిందికి లాగి వాటి వేగం పెంచుతుంది. ఇక్కడ g = {g} m/s²: వడి ప్రతి సెకనుకు {g} m/s (ప్రతి సెకనుకు మీటర్లు) పెరుగుతుంది. గాలి లేనప్పుడు బరువైనవీ, తేలికైనవీ ఒకేలా పడతాయి.","sw.time":"నేలను చేరే కాలం: 2 × {h} ÷ {g} = {x}, దాని వర్గమూలం <b>{T} s</b> (సెకన్లు).","sw.speed":"నేలను తాకే వేగం: {g} × {T} = <b>{v} m/s</b>, అంటే {kmh} km/h.","sw.balcony2":"అందుకే బాల్కనీ నుంచి ఎప్పుడూ ఏదీ కింద పడేయకూడదు.","sw.tube2":"గాలి లేకపోవడంతో ఈక నాణెంతో పాటే కిందికి చేరుతుంది.","sw.skydiver2":"నిజమైన గాలి స్కైడైవర్‌ను నెమ్మది చేస్తుంది, కాబట్టి ఈ సంఖ్యలు మొదటి కొన్ని సెకన్లకు మాత్రమే సరైనవి.","sw.moon2":"చంద్రుని గురుత్వం బలహీనం, భూమిలో సుమారు ఆరో వంతు, కాబట్టి పడటం నెమ్మదిగా, మెత్తగా ఉంటుంది.","sw.try":"ప్రయత్నించండి: ఎత్తును పెంచి, పడే దారిపై గుర్తులు ఇంకా దూరంగా విస్తరించడం చూడండి.",
   "name":"స్వేచ్ఛా పతనం, గురుత్వ త్వరణం",
   "fsub":"నిశ్చల స్థితి నుంచి వదిలినప్పుడు, గాలి నిరోధం లేకుండా: h = ½ g t², v = g t (భూమిపై g = 9.8 m/s²)",
   "idea":"గాలి నిరోధం లేకపోతే బరువైనదైనా తేలికైనదైనా ప్రతి వస్తువూ ఒకే రేటు g తో వేగం పుంజుకుంటుంది. దాని వేగం ప్రతి సెకనుకు g పెరుగుతుంది, కాబట్టి ప్రతి కొత్త సెకనులో ఎక్కువ దూరం పడుతుంది.",
@@ -203,6 +207,7 @@ i18n:{
   "c.vac":"శూన్యం: గాలి లేదు","c.marks":"ప్రతి {dt} s కు గుర్తు","c.slope":"వేగం ప్రతి సెకనుకు {g} m/s పెరుగుతుంది","c.time":"కాలం t (s)","c.speed":"వేగం v (m/s)"
  },
  ta:{
+  "sw.balcony":"தரையிலிருந்து {h} m (மீட்டர்) உயர பால்கனியிலிருந்து ஒரு பந்து போடப்படுகிறது.","sw.tube":"காற்று முழுவதும் வெளியேற்றப்பட்ட குழாயில் ஒரு நாணயமும் ஓர் இறகும் {h} m கீழே போடப்படுகின்றன.","sw.skydiver":"ஒரு வான்குதிப்பாளர் பாராசூட்டைத் திறக்கும் முன் {h} m விழுகிறார். (காற்று இல்லை என்று கற்பனை செய்வோம்.)","sw.moon":"காற்று இல்லாத நிலவில் ஒரு விண்வெளி வீரர் {h} m உயரத்திலிருந்து சுத்தியலைப் போடுகிறார்.","sw.idea":"<b>ஈர்ப்பு</b> பொருள்களைக் கீழே இழுத்து வேகப்படுத்துகிறது. இங்கே g = {g} m/s²: வேகம் ஒவ்வொரு விநாடியும் {g} m/s (ஒவ்வொரு விநாடிக்கும் மீட்டர்) கூடுகிறது. காற்று இல்லாதபோது கனமானவையும் இலேசானவையும் ஒரே மாதிரி விழுகின்றன.","sw.time":"தரையை அடையும் நேரம்: 2 × {h} ÷ {g} = {x}, அதன் வர்க்கமூலம் <b>{T} s</b> (விநாடி).","sw.speed":"தரையைத் தொடும் வேகம்: {g} × {T} = <b>{v} m/s</b>, அதாவது {kmh} km/h.","sw.balcony2":"அதனால்தான் பால்கனியிலிருந்து எதையும் ஒருபோதும் கீழே போடக்கூடாது.","sw.tube2":"காற்று இல்லாததால் இறகு நாணயத்துடன் சேர்ந்தே கீழே சேர்கிறது.","sw.skydiver2":"உண்மையான காற்று வான்குதிப்பாளரை மெதுவாக்குகிறது, எனவே இந்த எண்கள் முதல் சில விநாடிகளுக்கு மட்டுமே சரி.","sw.moon2":"நிலவின் ஈர்ப்பு பலவீனமானது, பூமியின் சுமார் ஆறில் ஒரு பங்கு, எனவே விழுதல் மெதுவாகவும் மென்மையாகவும் இருக்கிறது.","sw.try":"முயன்று பாருங்கள்: உயரத்தைக் கூட்டி, விழும் பாதையில் உள்ள குறிகள் இன்னும் விலகிப் பரவுவதைப் பாருங்கள்.",
   "name":"கட்டற்ற வீழ்ச்சியும் ஈர்ப்பு முடுக்கமும்",
   "fsub":"ஓய்வு நிலையிலிருந்து விடப்பட்டு, காற்றுத் தடை இல்லாமல்: h = ½ g t², v = g t (பூமியில் g = 9.8 m/s²)",
   "idea":"காற்றுத் தடை இல்லையெனில் கனமானதோ இலேசானதோ ஒவ்வொரு பொருளும் ஒரே வீதம் g இல் வேகமெடுக்கிறது. அதன் வேகம் ஒவ்வொரு வினாடியும் g அளவு கூடுவதால், ஒவ்வொரு புதிய வினாடியிலும் அதிகத் தொலைவு விழுகிறது.",
@@ -225,6 +230,7 @@ i18n:{
   "c.vac":"வெற்றிடம்: காற்று இல்லை","c.marks":"ஒவ்வொரு {dt} s க்கும் குறி","c.slope":"வேகம் வினாடிக்கு {g} m/s கூடுகிறது","c.time":"நேரம் t (s)","c.speed":"வேகம் v (m/s)"
  },
  kn:{
+  "sw.balcony":"ನೆಲದಿಂದ {h} m (ಮೀಟರ್) ಎತ್ತರದ ಬಾಲ್ಕನಿಯಿಂದ ಒಂದು ಚೆಂಡನ್ನು ಬೀಳಿಸಲಾಗುತ್ತದೆ.","sw.tube":"ಗಾಳಿಯನ್ನೆಲ್ಲ ಹೊರತೆಗೆದ ಕೊಳವೆಯಲ್ಲಿ ಒಂದು ನಾಣ್ಯ ಮತ್ತು ಒಂದು ಗರಿಯನ್ನು {h} m ಕೆಳಗೆ ಬೀಳಿಸಲಾಗುತ್ತದೆ.","sw.skydiver":"ಒಬ್ಬ ಸ್ಕೈಡೈವರ್ ಪ್ಯಾರಾಶೂಟ್ ತೆರೆಯುವ ಮೊದಲು {h} m ಬೀಳುತ್ತಾನೆ. (ಗಾಳಿ ಇಲ್ಲ ಎಂದು ಕಲ್ಪಿಸೋಣ.)","sw.moon":"ಗಾಳಿಯಿಲ್ಲದ ಚಂದ್ರನ ಮೇಲೆ ಒಬ್ಬ ಗಗನಯಾತ್ರಿ {h} m ಎತ್ತರದಿಂದ ಸುತ್ತಿಗೆಯನ್ನು ಬೀಳಿಸುತ್ತಾನೆ.","sw.idea":"<b>ಗುರುತ್ವ</b> ವಸ್ತುಗಳನ್ನು ಕೆಳಗೆ ಎಳೆದು ವೇಗಗೊಳಿಸುತ್ತದೆ. ಇಲ್ಲಿ g = {g} m/s²: ಜವ ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ {g} m/s (ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಮೀಟರ್) ಹೆಚ್ಚುತ್ತದೆ. ಗಾಳಿ ಇಲ್ಲದಾಗ ಭಾರವಾದವು ಮತ್ತು ಹಗುರವಾದವು ಒಂದೇ ರೀತಿ ಬೀಳುತ್ತವೆ.","sw.time":"ನೆಲ ತಲುಪುವ ಸಮಯ: 2 × {h} ÷ {g} = {x}, ಅದರ ವರ್ಗಮೂಲ <b>{T} s</b> (ಸೆಕೆಂಡು).","sw.speed":"ನೆಲ ತಾಕುವ ವೇಗ: {g} × {T} = <b>{v} m/s</b>, ಅಂದರೆ {kmh} km/h.","sw.balcony2":"ಅದಕ್ಕೇ ಬಾಲ್ಕನಿಯಿಂದ ಎಂದಿಗೂ ಏನನ್ನೂ ಕೆಳಗೆ ಬೀಳಿಸಬಾರದು.","sw.tube2":"ಗಾಳಿ ಇಲ್ಲದ್ದರಿಂದ ಗರಿ ನಾಣ್ಯದ ಜೊತೆಯೇ ಕೆಳಗೆ ತಲುಪುತ್ತದೆ.","sw.skydiver2":"ನಿಜವಾದ ಗಾಳಿ ಸ್ಕೈಡೈವರ್‌ನನ್ನು ನಿಧಾನಗೊಳಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಈ ಸಂಖ್ಯೆಗಳು ಮೊದಲ ಕೆಲವು ಸೆಕೆಂಡುಗಳಿಗೆ ಮಾತ್ರ ಸರಿ.","sw.moon2":"ಚಂದ್ರನ ಗುರುತ್ವ ದುರ್ಬಲ, ಭೂಮಿಯ ಸುಮಾರು ಆರನೇ ಒಂದು ಭಾಗ, ಆದ್ದರಿಂದ ಬೀಳುವಿಕೆ ನಿಧಾನ ಮತ್ತು ಮೃದು.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಎತ್ತರವನ್ನು ಹೆಚ್ಚಿಸಿ, ಬೀಳುವ ದಾರಿಯಲ್ಲಿನ ಗುರುತುಗಳು ಇನ್ನಷ್ಟು ದೂರ ಹರಡುವುದನ್ನು ನೋಡಿ.",
   "name":"ಮುಕ್ತ ಪತನ ಮತ್ತು ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ",
   "fsub":"ನಿಶ್ಚಲ ಸ್ಥಿತಿಯಿಂದ ಬಿಟ್ಟಾಗ, ಗಾಳಿಯ ರೋಧ ಇಲ್ಲದೆ: h = ½ g t², v = g t (ಭೂಮಿಯಲ್ಲಿ g = 9.8 m/s²)",
   "idea":"ಗಾಳಿಯ ರೋಧ ಇಲ್ಲದಿದ್ದರೆ ಭಾರವಾದದ್ದಾಗಲಿ ಹಗುರವಾದದ್ದಾಗಲಿ ಪ್ರತಿ ವಸ್ತುವೂ ಒಂದೇ ದರ g ಯಲ್ಲಿ ವೇಗ ಪಡೆಯುತ್ತದೆ. ಅದರ ವೇಗ ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ g ಹೆಚ್ಚುತ್ತದೆ, ಆದ್ದರಿಂದ ಪ್ರತಿ ಹೊಸ ಸೆಕೆಂಡಿನಲ್ಲಿ ಹೆಚ್ಚು ದೂರ ಬೀಳುತ್ತದೆ.",

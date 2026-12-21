@@ -56,6 +56,32 @@ vals0(p,r,ex){ const m=r.m;
   if(m===2) return [[tx('v.orders'),fmt(r.n)],[tx('v.lines'),fmt(r.lines)],[tx('v.flat'),fmt(r.flat)],[tx('v.norm'),fmt(r.norm)]];
   if(m===3) return [[tx('v.players'),fmt(r.n)],[tx('v.where',{w:fmt(r.w)}),fmt(r.hit.length)],[tx('v.groups'),fmt(r.byT.length)],[J('AVG',1),fmt(r.avg,1)]];
   return [[tx('v.free'),fmt(r.w)],[tx('v.ask'),fmt(r.n)],[tx('v.result'),r.ok?tx('w.commit')+' ✔':tx('w.rollback')+' ↩'],[tx('v.after'),fmt(r.left)]]; },
+simple(p,r,ex){ const out=[], m=r.m, pl=(n,a,b)=>n+' '+(n===1?a:b);
+  if(m===0){ out.push(`A school keeps its pupils in a database table: each row is one pupil, each column one fact (name, mark, form). The board shows ${pl(r.pupils,'pupil','pupils')}.`);
+    out.push('A <b>database</b> stores data in tables. Each row has a <b>primary key</b>: an ID no other row shares. A <b>foreign key</b> is an ID that points to a row in another table.');
+    out.push('Each pupil has a unique PupilID (the primary key). Their FormID is a foreign key: it points to one row of the Form table, which says who the tutor is.');
+    out.push(`A new mark of ${r.w} is ${r.valid?'<b>accepted</b>: it is between 0 and 100.':'<b>rejected</b>: a rule in the table says marks must be between 0 and 100.'} Rules like this keep bad data out.`);
+    out.push('Try it: set the new mark above 100. The database refuses it.'); return out; }
+  if(m===1){ out.push(`A library has ${pl(r.n,'member','members')} who have borrowed ${pl(r.L,'book','books')} in total.`);
+    out.push('One member can borrow many books, and one book is borrowed by many members over time. A middle <b>link table</b> (Loan) stores each member-book pair as one row.');
+    out.push(`The Loan table has <b>${r.L} rows</b>, one per loan, each pointing to one member and one book.`);
+    out.push(`Without it, a wide table with 3 book slots per member would have ${pl(r.nulls,'empty cell','empty cells')}, and nobody could borrow a 4th book.`);
+    out.push('Try it: add members. The Loan table grows one row per loan, with no empty cells.'); return out; }
+  if(m===2){ out.push(`A shop has ${pl(r.n,'order','orders')} with ${pl(r.lines,'order line','order lines')} (one line per product bought).`);
+    out.push('<b>Normalising</b> splits one big table into smaller ones, so that each fact (like a customer\'s town) is stored only once.');
+    out.push(`One big table: ${pl(r.lines,'line','lines')} × 9 columns = <b>${fmt(r.flat)} cells</b>, with customer names and prices repeated again and again.`);
+    out.push(`Split into Customer, Product, Order and OrderLine tables: <b>${fmt(r.norm)} cells</b>. ${r.norm<r.flat?'Smaller, and':'Not always smaller, but'} a change (a new town) is made in one place only.`);
+    out.push('Try it: add more orders. The repeated data in the big table piles up fast.'); return out; }
+  if(m===3){ out.push(`A football league stores ${pl(r.n,'player','players')}, each with a team and a number of goals.`);
+    out.push('A <b>query</b> asks the database a question: pick the rows you want, join tables together, group them and add them up.');
+    out.push(`Pick players with more than ${r.w} goals: <b>${r.hit.length} of ${r.n}</b>.${r.hit.length?' Join each to their team\'s row to get the team name.':''}`);
+    out.push(r.hit.length?`Group by team: ${pl(r.byT.length,'team','teams')}, listed with the biggest total first. (The average for all players is ${fmt(r.avg,1)} goals.)`:`No player scored more than ${r.w}, so the answer is empty. (The average is ${fmt(r.avg,1)} goals.)`);
+    out.push('Try it: lower the goals limit. More players pass the test.'); return out; }
+  out.push(`A train has ${pl(r.w,'free seat','free seats')}. Someone asks to book ${pl(r.n,'seat','seats')}.`);
+  out.push('A <b>transaction</b> is all-or-nothing: either every step happens (commit) or none does (rollback). Then two bookings can never mix up the seat count.');
+  out.push(`Check: ${r.n} ${r.ok?'≤':'>'} ${r.w}.`);
+  out.push(r.ok?`Enough seats: take ${r.n} off and add the booking, then <b>COMMIT</b>. ${pl(r.left,'seat is','seats are')} left.`:`Not enough seats: <b>ROLLBACK</b>. Nothing changes; there are still ${r.w} free.`);
+  out.push('Try it: ask for more seats than are free. The booking is undone completely.'); return out; },
 talk(p,r,ex){ const m=r.m, o={n:fmt(r.n),w:fmt(r.w),p:fmt(r.pupils),l:fmt(r.L),z:fmt(r.nulls),li:fmt(r.lines),f:fmt(r.flat),q:fmt(r.norm),h:fmt(r.hit.length),g:fmt(r.byT.length),a:fmt(r.avg,1),b:fmt(r.above),x:fmt(r.left)};
   const t1=m===0?tx(r.valid?'t1.m0':'t1.m0x',o):m===4?tx(r.ok?'t1.m4':'t1.m4x',o):tx('t1.m'+m,o);
   return [t1,tx('t2.m'+m),tx('t3.m'+m),tx('t4.'+ex.id),tx('t5')]; },

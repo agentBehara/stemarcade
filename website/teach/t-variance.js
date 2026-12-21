@@ -40,6 +40,27 @@ vals(p,r,ex){ const u=' '+exT(this,ex,'u'), c=stats(ex.cmp||[0,0,0,0,0]), W=r.W;
     [[exT(this,ex,'B')+': μ, σ',fmt(c.mu)+', '+fmt(c.sd)+u]]);
   return [[tx('v.mu'),fmt(r.mu)+u],[tx('v.var'),fmt(r.v)],[tx('v.sd'),fmt(r.sd)+u],[tx('v.cv'),fmt(r.cv)+'%'],[tx('v.s2'),fmt(r.s2)],
     [tx('v.rng'),fmt(r.hi-r.lo)+u],[exT(this,ex,'B')+': μ, σ',fmt(c.mu)+', '+fmt(c.sd)+u]]; },
+simple(p,r,ex){ const out=[], id=ex.id, W=r.W, c=stats(ex.cmp||[0,0,0,0,0]), cmd=c.d.reduce((a,v)=>a+Math.abs(v),0)/c.n;
+  const u={cricket:' runs',marks:' marks',bolts:' mm',weather:' °C'}[id]||'', A={cricket:'Batsman A',marks:'Section A',bolts:'Machine A',weather:'A coastal city'}[id], B={cricket:'Batsman B',marks:'Section B',bolts:'Machine B',weather:'A desert city'}[id];
+  const list=r.xs.map(v=>fmt(v)).join(', '), q=v=>Math.abs(parseFloat(fmt(v).replace(/,/g,''))-v)<1e-9?'=':'≈', f=v=>fmt(v);
+  const what={cricket:'scores (runs)',marks:'marks',bolts:'bolt lengths (mm, millimetres)',weather:'temperatures (°C)'}[id];
+  out.push(r.fr?`${A}'s ${what}, with how many times each happened: ${r.xs.map((v,i)=>fmt(v)+' ('+r.fs[i]+(r.fs[i]===1?' time)':' times)')).join(', ')}.`
+    :{cricket:`${A} scored ${list} runs in five innings.`,marks:`${A}'s five test marks are ${list}.`,bolts:`${A} made bolts that measure ${list} mm (millimetres).`,weather:`${A} had temperatures of ${list} °C over five days.`}[id]);
+  const sd=!r.mdm_;
+  out.push(sd?'The <b>mean</b> (average) is the centre. The <b>standard deviation</b> is the usual distance of the values from the mean: small means steady, big means spread out.'
+    :'The <b>mean</b> (average) is the centre. The <b>mean deviation</b> is the average distance of the values from it, ignoring minus signs.');
+  if(r.k===0){ out.push(`Mean: ${f(r.sum)} ÷ 5 ${q(r.mu)} ${f(r.mu)}. Distances from it: ${r.d.map(v=>sgn(+v.toFixed(3))).join(', ')}. They always add to 0, so we square them.`);
+    out.push(`Average of the squares: ${f(r.ss)} ÷ 5 ${q(r.v)} ${f(r.v)}. Its square root (the number that times itself gives it): standard deviation ${q(r.sd)} <b>${f(r.sd)}${u}</b>.`); }
+  else if(r.k===1){ out.push(`Total count N = ${W.N}. Mean: each value × its count, added = ${f(W.sfx)}; ÷ ${W.N} ${q(W.mu)} ${f(W.mu)}.`);
+    out.push(`Square each distance from the mean, × its count, add: ${f(W.sfd2)}; ÷ ${W.N} ${q(W.v)} ${f(W.v)}. Square root: standard deviation ${q(W.sd)} <b>${f(W.sd)}${u}</b>.`); }
+  else if(r.k===2){ out.push(`Mean: ${q(W.mu)==='='?'':'about '}${f(W.mu)}. Distances from it, without minus signs: ${W.dev.map(v=>fmt(Math.abs(+v.toFixed(3)))).join(', ')}.`);
+    out.push(`Average distance: ${f(W.sad)} ÷ 5 ${q(W.md)} <b>${f(W.md)}${u}</b>.`); }
+  else { out.push(`Total count N = ${W.N}. Mean ${q(W.mu)} ${f(W.mu)}. Each distance from the mean (no minus signs) × its count, added: ${f(W.sad)}.`);
+    out.push(`Average distance: ${f(W.sad)} ÷ ${W.N} ${q(W.md)} <b>${f(W.md)}${u}</b>.`); }
+  const mine=sd?W.sd:W.md, other=sd?c.sd:cmd, word=sd?'standard deviation':'mean deviation';
+  out.push(`${B} has mean ${f(c.mu)} and ${word} ${f(other)}${u}. ${Math.abs(mine-other)<1e-9?'Both are equally steady.':mine<other?`${A} is <b>steadier</b>.`:`${B} is <b>steadier</b>.`}`);
+  out.push(`Try it: set all five values the same. The ${word} drops to 0: no spread at all.`);
+  return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,ex){ const u=exT(this,ex,'u'), c=stats(ex.cmp||[0,0,0,0,0]), W=r.W;
   const t3=tx('t3',{A:exT(this,ex,'A'),B:exT(this,ex,'B'),mu:fmt(r.mu),sd:fmt(r.sd),mu2:fmt(c.mu),sd2:fmt(c.sd),cv:fmt(r.cv),cv2:fmt(c.cv)});
   const o={u,mu:fmt(W.mu),N:W.N,sfx:fmt(W.sfx),sfd:fmt(W.sfd2),v:fmt(W.v),sd:fmt(W.sd),md:fmt(W.md),s:fmt(W.sad),M:fmt(W.med),mdm:fmt(W.mdm),n:5,

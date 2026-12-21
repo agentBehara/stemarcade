@@ -38,6 +38,25 @@ vals(p,r,ex){ const s=ex.id==='treatment'?r.tr:r.raw;
   if(ex.id==='lab'){ const L=r.lab, DO5=L.DO0-L.dep, ok=L.dep>=2&&DO5>=1; return [[tx('p.B'),fmt(r.B)+' mg/L'],[tx('v.bottle'),'1 : '+fmt(r.dil,0)],[tx('v.DO0'),fmt(L.DO0,1)+' mg/L'],[tx('v.dep'),fmt(L.dep,2)+' mg/L'],[tx('v.DO5'),(DO5>0?fmt(DO5,2):'0')+' mg/L'],[tx('v.valid'),tx(ok?'v.yes':DO5<1?'v.more':'v.less')]]; }
   const rows=[[tx('p.B'),fmt(r.B)+' mg/L']]; if(ex.id==='treatment') rows.push([tx('v.prim'),fmt(r.prim,0)+' mg/L'],[tx('v.eff'),fmt(r.Be,1)+' mg/L · '+tx(r.Be<=30?'v.meets':'v.fails')]);
   rows.push([tx('v.mix'),fmt(s.L5,1)+' mg/L'],[tx('v.sat'),fmt(s.DOs,1)+' mg/L'],[tx('v.min'),fmt(s.DOmin,1)+' mg/L'],[tx('v.where'),fmt(s.xc,0)+' km · '+fmt(s.tc,1)+' '+tx('c.days')],[tx('v.zone'),tx('z.'+zone(s.DOmin))]); return rows; },
+simple(p,r,ex){ const id=ex.id, B=fmt(r.B), n=fmt(r.dil,0), T=fmt(r.T,0), out=[];
+  if(id==='lab'){ const L=r.lab, DO5=L.DO0-L.dep, ok=L.dep>=2&&DO5>=1;
+    out.push(`In the lab, we ${r.dil<=1?'put an undiluted wastewater sample':`mix 1 part of a wastewater sample with ${fmt(r.dil-1,0)} parts of clean water (1 : ${n})`} in a dark bottle, and keep it at ${T} °C for 5 days.`);
+    out.push(`<b>BOD</b> (biochemical oxygen demand) is how much oxygen bacteria use up while eating the waste. More waste means more oxygen used.`);
+    out.push(`On day 0 the water holds ${fmt(L.DO0,1)} mg/L of oxygen (mg/L: milligrams in each litre). In 5 days bacteria use ${fmt(L.dep,2)}, leaving <b>${DO5>0?fmt(DO5,2):'0'} mg/L</b>.`);
+    out.push(ok?`That is a <b>valid</b> test: at least 2 mg/L used and at least 1 mg/L left. Used × ${n} gives the sample's BOD, about ${B} mg/L.`
+      :DO5<1?`Too little oxygen is left, so the test is <b>not valid</b>: dilute the sample more.`:`Less than 2 mg/L was used, so the test is <b>not valid</b>: dilute the sample less.`);
+    out.push(`Try it: change the dilution slider until the right panel says the test is valid.`); return out; }
+  const s=id==='treatment'?r.tr:r.raw, m=fmt(s.DOmin,1), z=zone(s.DOmin);
+  out.push({river:`A pipe pours sewage with a BOD of ${B} mg/L into a river that carries ${n} times as much water. The water is ${T} °C.`,
+    lake:`Fertilizer and waste with a BOD of ${B} mg/L wash into a lake that has ${n} times as much water. The water is ${T} °C.`,
+    treatment:`Sewage with a BOD of ${B} mg/L goes through a treatment plant before it reaches a river with ${n} times as much water, at ${T} °C.`}[id]);
+  out.push(id==='lake'?`Fertilizer feeds <b>algae</b>. When they die, bacteria rot them and use up the oxygen fish need. (BOD: how much oxygen the bacteria use, in mg per litre.)`
+    :`Bacteria eat the waste and use up the <b>oxygen</b> dissolved in the water. (BOD: how much oxygen they use, in mg per litre.) Air slowly puts oxygen back.`);
+  if(id==='treatment') out.push(`Settling tanks remove about 35 %: ${B} → ${fmt(r.prim,0)} mg/L. Then helpful bacteria remove 85 % of the rest: <b>${fmt(r.Be,1)} mg/L</b>, ${r.Be<=30?'below':'still above'} the 30 mg/L limit.`);
+  out.push(`Mixed into the water, the BOD is ${fmt(s.L5,1)} mg/L. Water at ${T} °C can hold at most ${fmt(s.DOs,1)} mg/L of oxygen; it sags to <b>${m} mg/L</b>, ${s.xc<0.5?'right at the pipe':`about ${fmt(s.xc,0)} km downstream`}.`);
+  out.push(z==='ok'?`Fish need at least 5 mg/L, so the water stays <b>healthy</b>.`:z==='stress'?`That is between 2 and 5 mg/L: fish are <b>stressed</b>.`:`That is below 2 mg/L: fish <b>die</b> there.${id==='treatment'?'':` Treating the sewage first would keep it at ${fmt(r.tr.DOmin,1)} mg/L.`}`);
+  out.push(`Try it: raise the dilution or lower the temperature slider and watch the lowest oxygen rise.`);
+  return out; },
 talk(p,r,ex){ const s=ex.id==='treatment'?r.tr:r.raw, L=r.lab;
   const t1=ex.id==='lab'?tx('t1.lab',{d:fmt(r.dil,0),B:fmt(r.B),dep:fmt(L.dep,2),D0:fmt(L.DO0,1),D5:fmt(Math.max(0,L.DO0-L.dep),2)})
     :tx('t1',{B:fmt(ex.id==='treatment'?r.Be:r.B,1),n:fmt(r.dil,0),L:fmt(s.L5,1),T:fmt(r.T,0),S:fmt(s.DOs,1),m:fmt(s.DOmin,1),x:fmt(s.xc,0),z:tx('z.'+zone(s.DOmin))});

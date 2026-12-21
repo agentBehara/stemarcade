@@ -29,6 +29,20 @@ vals(p,r,ex){ const v=[[tx('v.es'),fmt(r.es,2)+' kPa'],[tx('v.e'),fmt(r.e,2)+' k
   if(ex.id==='glacier') v.push([tx('v.melt'),fmt(r.M)+' '+tx('u.mmd')]);
   if(ex.id==='monsoon') v.push([tx('v.rain'),tx(p.RH>=80?'yes':'no')]);
   return v; },
+simple(p,r,ex){ const T=fmt(p.T), RH=fmt(p.RH), E=fmt(r.E,1), Td=fmt(r.Td,1), id=ex.id, out=[];
+  out.push({puddle:`After rain, a puddle ${ex.d} mm deep (mm: millimetres) lies in the sun.`,monsoon:`Monsoon winds carry wet sea air over the land.`,dew:`It is a clear, calm night; at dawn we check the grass for dew.`,glacier:`A glacier (a river of ice) feeds a mountain river.`}[id]
+    +` The air is ${T} °C, ${RH} % humid (how full of vapour it is), with a wind of ${fmt(p.w)} m/s.`);
+  out.push(`In the <b>water cycle</b>, the Sun turns water into invisible vapour (<b>evaporation</b>). Cooler air turns vapour back into droplets (<b>condensation</b>): clouds, dew, fog. Then it falls as rain or snow.`);
+  out.push(r.D<1e-6?`The air is completely full of vapour (100 %), so water <b>cannot evaporate</b> at all now.`
+    :`Air at ${T} °C can hold up to ${fmt(r.es,2)} kPa of vapour (kPa: a pressure unit); it holds ${fmt(r.e,2)}, so room is left: ${fmt(r.D,2)}. Adding the wind, evaporation ≈ (1 + 0.5 × ${fmt(p.w)}) × ${fmt(r.D,2)} ≈ <b>${E} mm a day</b>.`);
+  if(id==='puddle') out.push(r.E>0.05?`So the ${ex.d} mm puddle dries in about ${ex.d} ÷ ${E} × 24 ≈ <b>${fmt(ex.d/r.E*24)} hours</b>. Hot, dry, windy air dries it fastest.`:`So the puddle hardly dries at all, like clothes in the rainy season.`);
+  else if(id==='monsoon') out.push(r.h<1?`The <b>dew point</b> (where vapour turns to droplets) is ${Td} °C, the same as the air, so cloud and fog sit right at the ground. ${p.RH>=80?'Rain is likely.':''}`
+    :`The <b>dew point</b> (where vapour turns to droplets) is ${Td} °C. Rising air cools to it about ${fmt(Math.round(r.h),0)} m up, where clouds form. ${p.RH>=80?'The air is very humid, so rain is likely.':'The air is not humid enough for much rain.'}`);
+  else if(id==='dew') out.push(r.Tg<=r.Td?`At night the grass cools to ${fmt(r.Tg)} °C, at or below the <b>dew point</b> (${Td} °C, where vapour turns to droplets). So <b>${r.Tg<=0?'frost (frozen dew)':'dew'}</b> forms on it.`
+    :`At night the grass cools to ${fmt(r.Tg)} °C, still above the <b>dew point</b> (${Td} °C, where vapour turns to droplets). So <b>no dew</b> forms.`);
+  else out.push(p.T>0?`Ice melts about 7 mm a day for each °C above 0: 7 × ${T} = <b>${fmt(r.M)} mm a day</b>. That melt keeps the river flowing in dry months.`:`At 0 °C the ice does <b>not melt</b>, so the glacier gives the river no extra water.`);
+  out.push(`Try it: ${id==='dew'?'lower the humidity slider and watch the dew label under the grass change':id==='glacier'?'raise the temperature and watch the blue "melt" number grow':'move the humidity slider and watch the evaporation number change'}.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id; let t3;
   if(id==='puddle') t3=r.E>0.05?tx('t3.puddle',{d:ex.d,hr:fmt(ex.d/r.E*24)}):tx('t3.puddle0');
   else if(id==='dew') t3=tx(r.Tg<=r.Td?'t3.dewy':'t3.dewn',{Tg:fmt(r.Tg),Td:fmt(r.Td,1)});

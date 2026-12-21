@@ -25,6 +25,32 @@ vals(p,r,ex){ const M=v=>fmt(v)+' m', A=v=>fmt(v,1)+'°';
   if(ex.id==='rails') return [[tx('v.a1'),A(r.ang)],[tx('v.a2'),A(r.b)],[tx('v.sum'),A(r.sum)],[tx('v.meet'),tx(r.side===0?'c.never':r.side>0?'c.right':'c.left')]];
   if(ex.id==='converse') return [[tx('v.sides'),M(r.d)],[tx('v.ang'),A(r.ang)],['P ⇒ Q','✓'],['Q ⇒ P',r.sq?'✓':'✗']];
   return [['A = B',M(r.d)],['B = C',M(r.d)],['A = C',M(r.d)],[tx('v.part'),M(r.d*0.4)+' < '+M(r.d)]]; },
+simple(p,r,ex){ const out=[], d=fmt(r.d), id=ex.id, A=v=>fmt(v,1)+'°';
+  if(id==='roads'){ out.push(`Two villages, A and B, are ${d} m (metres) apart. How many straight roads can join them?`);
+    out.push('Euclid built geometry from a few starting rules everyone accepts, called <b>postulates</b>. Everything else is proved from them, step by step.');
+    out.push('Rule 1: through two points there is <b>exactly one</b> straight line. The dashed paths also join A and B, but they bend, and they are longer.');
+    out.push(`Rule 2: a straight line can be made as long as we like. Going on half as far again past B reaches C, ${fmt(r.d*1.5)} m from A.`);
+    out.push('Try it: change the distance. There is still only one straight road.'); return out; }
+  if(id==='goat'){ out.push(`A goat is tied to a post with a rope ${d} m (metres) long. Walking with the rope tight, it traces a circle.`);
+    out.push('Euclid\'s rule 3 (a <b>postulate</b>: a starting rule accepted without proof): you can draw a circle with any centre and any radius (the distance from the centre to the edge).');
+    out.push(`The rope is the radius. The walk around is 2 × π × ${d} ≈ <b>${fmt(r.C)} m</b> (π ≈ 3.14).`);
+    out.push(`The grass it can reach is the disc inside: π × ${d} × ${d} ≈ <b>${fmt(r.A)} m²</b> (square metres).`);
+    out.push('Try it: double the rope. The walk doubles, but the grass area becomes four times as big.'); return out; }
+  if(id==='rails'){ out.push(`Two railway lines cross a sleeper. The inside angles on one side are ${A(r.ang)} and ${A(r.b)} (degrees).`);
+    out.push('Euclid\'s rule 5 (the <b>parallel postulate</b>): if the two inside angles on one side add up to less than 180°, the lines meet on that side.');
+    out.push(`${A(r.ang)} + ${A(r.b)} = <b>${A(r.sum)}</b>.`);
+    out.push(r.side===0?'Exactly 180°: the lines <b>never meet</b>. They are parallel, like safe railway tracks.':`That is ${r.sum<180?'less than 180°':'more than 180°, so on the other side the angles add to less'}. The lines lean together and <b>meet on the ${r.side>0?'right':'left'}</b>. Rails like that would cause a crash.`);
+    out.push('Try it: set the turn of the second line to 0. The angles add up to 180° and the lines become parallel.'); return out; }
+  if(id==='converse'){ out.push(`A shape has four sides, each ${d} m (metres) long, and a corner angle of ${A(r.ang)}.`);
+    out.push('"If it is a square, then its four sides are equal" is true. Its <b>converse</b> swaps the two parts: "if the four sides are equal, then it is a square". A converse must be checked on its own.');
+    out.push(r.sq?'At 90° this shape is a square, so here the converse looks true.':`Here the four sides are equal, but the angle is ${A(r.ang)}, not 90°: it is a rhombus (a pushed-over square), not a square.`);
+    out.push(`One example that breaks a rule is a <b>counterexample</b>. ${r.sq?'Any other angle gives one,':'This shape is one,'} so the converse is <b>false</b>.`);
+    out.push('Try it: set the angle to 90°. Then change it again: every other angle gives a counterexample.'); return out; }
+  out.push(`Ribbon A is as long as ribbon B, and B is as long as C: each is ${d} m (metres).`);
+  out.push('Euclid also used a few common-sense rules called <b>axioms</b>, true in all of maths, not just geometry.');
+  out.push(`Things equal to the same thing are equal to each other: A = B and B = C, so <b>A = C</b> = ${d} m.`);
+  out.push(`The whole is bigger than a part: a ${fmt(r.d*0.4)} m piece cut from it is shorter than the ${d} m ribbon.`);
+  out.push('Try it: change the length. All three ribbons stay equal, and every piece stays shorter than its ribbon.'); return out; },
 talk(p,r,ex){ const o={d:fmt(r.d),e:fmt(r.d/2),f:fmt(r.d*1.5),a:fmt(r.ang,1),b:fmt(r.b,1),s:fmt(r.sum,1),C:fmt(r.C),k:fmt(r.d*0.4)};
   if(ex.id==='roads') return [tx('t1.roads',o),tx('t2.roads'),tx('t.def'),tx('t.euclid')];
   if(ex.id==='goat') return [tx('t1.goat',o),tx('t2.goat'),tx('t3.goat'),tx('t.euclid')];

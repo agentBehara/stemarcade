@@ -56,6 +56,32 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='overfit'){ const M=fitModel(r.n,r.k); return [[tx('v.pts'),fmt(Math.min(r.n,40))],[tx('v.deg'),fmt(M.d)],[tx('v.trerr'),fmt(M.tr,3)],[tx('v.teerr'),fmt(M.te,3)]]; }
   if(id==='bias') return [[tx('v.share'),fmt(r.b)+' %'],[tx('v.accA'),fmt(r.accA)+' %'],[tx('v.accB'),fmt(r.accB)+' %']];
   const G=ttt(r.e); return [[tx('v.empty'),fmt(r.e)],[tx('v.nodes'),fmt(G.nodes)],[tx('v.best'),tx('c.sq',{s:String(G.bm+1)})]]; },
+simple(p,r,ex){ const out=[], id=ex.id;
+  if(id==='fruit'){ const M=fruitModel(r.n,r.k);
+    out.push(`A market app sorts mangoes from limes. It has ${r.n} example fruits, each with its size and colour and the right name.`);
+    out.push('<b>Machine learning</b> means a computer learns a pattern from examples instead of rules a person wrote. Here it asks the nearest examples to vote.');
+    out.push(`A new fruit looks at its ${r.k} nearest ${r.k===1?'example':'examples'} on the chart and takes the ${r.k===1?'same name':'name most of them have'}.`);
+    out.push(`Tested on 120 fruits it never saw, it is right <b>${fmt(M.acc*100,1)}%</b> of the time. Testing on new data is the only fair check.`);
+    out.push('Try it: set k to 1, then to 15. With 1 the border follows every odd fruit; with 15 it is smooth.'); return out; }
+  if(id==='overfit'){ const M=fitModel(r.n,r.k), over=M.te>M.tr*1.5;
+    out.push(`We have ${fmt(Math.min(r.n,40))} students' study hours and marks, with some random ups and downs. A curve is fitted through them.`);
+    out.push(`The slider sets how bendy the curve may be (its degree: here ${M.d}). A bendier curve can hit more points, but that is not always better.`);
+    out.push(`Error on the training points: ${fmt(M.tr,3)}. Error on new points it never saw: ${fmt(M.te,3)}.`);
+    out.push(over?'The new-point error is much bigger: the curve <b>memorised the noise</b>. This is called overfitting.':'Both errors are small and close: the curve follows the real trend, so it <b>works on new data</b>.');
+    out.push('Try it: raise the degree a lot with few points. The curve wiggles through every dot and the test error jumps.'); return out; }
+  if(id==='bias'){
+    out.push(`A phone app spots crop disease from leaf photos. ${r.b===0?'None':r.b===50?'Half':'Only '+r.b+'%'} of its training photos come from region B; the rest come from region A.`);
+    out.push('An AI can only be as good and as fair as its data. If one group is missing from the data, the AI works worse for that group: this is <b>bias</b>.');
+    out.push(`On new photos it is right ${r.accA}% of the time in region A, but ${r.accB}% in region B: a gap of <b>${r.accA-r.accB} points</b> (simulated numbers).`);
+    out.push(r.accA-r.accB>5?'The plants are not the problem; the data is. The fix: collect more photos from region B, and check accuracy for every group.':'With balanced data the two regions are close, so the app is fair to both.');
+    out.push('Try it: raise region B\'s share to 50%. The gap shrinks.'); return out; }
+  const G=ttt(r.e), res=G.bs>0?'it can force a win':G.bs<0?'it will lose whatever it does':'the best it can get is a draw';
+  out.push(`A computer plays tic-tac-toe. ${r.e} ${r.e===1?'square is':'squares are'} still empty, and it is ${G.me===1?'✕':'◯'}'s turn.`);
+  out.push('<b>Minimax</b> looks ahead at every possible game. It assumes the other player always picks their best move, and chooses the move whose worst result is best.');
+  out.push(`It checks ${fmt(G.nodes)} ${G.nodes===1?'position':'positions'} and picks <b>square ${G.bm+1}</b> (green): ${res}.`);
+  out.push('More empty squares means many more games to check. Chess has far too many, so chess programs must stop looking ahead early.');
+  out.push('Try it: raise the number of empty squares. The count of positions searched grows very fast.');
+  return out; },
 talk(p,r,ex){ const id=ex.id; let v;
   if(id==='fruit'){ const M=fruitModel(r.n,r.k); v={n:fmt(r.n),k:fmt(r.k),a:fmt(M.acc*100,1)}; }
   else if(id==='overfit'){ const M=fitModel(r.n,r.k); v={n:fmt(Math.min(r.n,40)),d:fmt(M.d),tr:fmt(M.tr,3),te:fmt(M.te,3)}; }

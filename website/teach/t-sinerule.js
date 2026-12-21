@@ -25,6 +25,17 @@ calc(p){ const A=p.A*RAD, a=Math.sqrt(Math.max(0,p.b*p.b+p.c*p.c-2*p.b*p.c*Math.
   return {a,B,C,k,area:0.5*p.b*p.c*Math.sin(A),cosA:Math.cos(A),sinA:Math.sin(A),sinB:Math.sin(B*RAD)}; },
 vals(p,r,ex){ return [[exT(this,ex,'lb')+' b',fmt(p.b)+' m'],[exT(this,ex,'lc')+' c',fmt(p.c)+' m'],[tx('v.A')+' A',fmt(p.A)+'°'],
   [exT(this,ex,'la')+' a',fmt(r.a)+' m'],[tx('v.B')+' B',fmt(r.B,1)+'°'],[tx('v.C')+' C',fmt(r.C,1)+'°'],['a ÷ sin A',fmt(r.k)+' m'],[tx('v.area'),fmt(r.area)+' m²']]; },
+simple(p,r,ex){ const out=[], b=fmt(p.b), c=fmt(p.c), A=fmt(p.A), a=fmt(r.a), id=ex.id, q=v=>Math.abs(v*10-Math.round(v*10))<1e-9?'=':'≈';
+  out.push({lake:`A surveyor stands on dry land. One end of a lake is ${b} m (metres) away, the other end ${c} m, and the angle between them is ${A}° (degrees). How wide is the lake?`,
+    ships:`Two ships leave a harbour. One is ${b} m (metres) away, the other ${c} m, and their courses are ${A}° (degrees) apart. How far apart are they?`,
+    plot:`Two fences of a triangular plot are ${b} m (metres) and ${c} m long, meeting at ${A}° (degrees). How long is the third fence?`,
+    cricket:`From the batter, one fielder is ${b} m (metres) away and the other ${c} m, ${A}° (degrees) apart. How long is the throw between the fielders?`}[id]||`Two sides are ${b} m and ${c} m with ${A}° between them.`);
+  out.push('The <b>cosine rule</b> gives the third side of <b>any</b> triangle from two sides and the angle between them. It is Pythagoras plus a correction using cos (a number your calculator gives for the angle).');
+  const cs=fmt(r.cosA,3), a2=r.a*r.a, sum=+A+ +fmt(r.B,1).replace(/,/g,'')+ +fmt(r.C,1).replace(/,/g,'');
+  out.push(`Third side squared: ${fmt(p.b*p.b)} + ${fmt(p.c*p.c)} − ${fmt(2*p.b*p.c)} × ${cs.replace('-','(−')+(r.cosA<0?')':'')} ≈ ${fmt(a2)}${r.cosA<0?' (cos is below 0 for a wide angle, so this adds)':''}. Its square root (the number that times itself gives it): ${q(r.a)==="="?"":"about "}<b>${a} m</b>.`);
+  out.push(`Then the <b>sine rule</b> finds the other angles: B ≈ ${fmt(r.B,1)}° and C ≈ ${fmt(r.C,1)}°. Check: ${A} + ${fmt(r.B,1)} + ${fmt(r.C,1)} ${Math.abs(sum-180)<1e-9?'=':'≈'} 180°.`);
+  out.push('Try it: widen angle A. The third side gets longer; at 90° the rule becomes plain Pythagoras.');
+  return out; },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const v={a:fmt(r.a),b:fmt(p.b),c:fmt(p.c),A:fmt(p.A),B:fmt(r.B,1),C:fmt(r.C,1),k:fmt(r.k),la:exT(this,ex,'la')};
   return [tx('t1',v),tx('t2',v),tx('t3.'+ex.id,v),tx('t4',{s:fmt(p.b+p.c),a:fmt(r.a)})]; },

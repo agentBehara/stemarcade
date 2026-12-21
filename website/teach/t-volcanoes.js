@@ -36,6 +36,22 @@ calc(p){ const S=clamp(+p.S||50,40,80), g=clamp(+p.g||0,0,10), vei=clamp(Math.ro
   return {S,g,vei,T,le,eta:10**le,n,Vg,ratio,Vmin,style,pyr:Vmin/PYR,slope:clamp(4+(S-45)*0.9,3,33),shape:S<53?'shield':'comp'}; },
 vals(p,r,ex){ return [[tx('p.S'),fmt(r.S)+' %'],[tx('v.T'),fmt(r.T)+' °C'],[tx('v.eta'),'≈ '+pw(Math.round(r.le))+' Pa·s'],[tx('p.g'),fmt(r.g,1)+' %'],[tx('v.ratio'),'× '+fmt(r.ratio)],
   [tx('v.style'),tx('st.'+r.style)],[tx('p.vei'),fmt(r.vei)],[tx('v.V'),r.vei?'> '+pw(Math.log10(r.Vmin))+' m³':'< 10⁴ m³'],[tx('v.plume'),PLUME[r.vei]],[tx('v.often'),tx(OFTEN[r.vei])]]; },
+simple(p,r,ex){ const S=fmt(r.S), g=fmt(r.g,1), x=fmt(r.ratio), st=tx('st.'+r.style), id=ex.id, out=[];
+  const sticky=r.le<3?'runny, like warm syrup':r.le<6?'thick, like peanut butter':'very stiff, like cold tar';
+  const vol=r.vei===0?'less than 10,000 m³':r.Vmin<PYR?`more than ${fmt(r.Vmin)} m³`:`more than ${fmt(r.Vmin)} m³, about ${fmt(r.pyr,r.pyr<10?1:0)} Great Pyramids`;
+  out.push({magma:`Deep under a volcano sits <b>magma</b> (melted rock). This magma is ${S} % silica (a glassy mineral) and holds ${g} % dissolved water gas.`,
+    types:`A volcano's magma is ${S} % silica (a glassy mineral) with ${g} % dissolved gas. What shape and eruption will it make?`,
+    vei:`A volcano erupts with an <b>explosivity index</b> (VEI) of ${fmt(r.vei)}, on a scale from 0 (gentle) to 8 (huge).`,
+    hazards:`A village sits near a volcano whose magma is ${S} % silica with ${g} % gas. The eruption is VEI ${fmt(r.vei)} (explosivity, 0 to 8).`}[id]);
+  out.push(id==='vei'?`Each VEI step means about <b>10 times more</b> material thrown out, and a taller ash column.`
+    :`More silica makes magma <b>stickier</b>. In runny magma gas bubbles escape gently; in sticky magma gas is trapped, pressure builds, and it <b>explodes</b>, like shaking a soda bottle.`);
+  if(id==='vei') out.push(`It throws out ${vol}. The ash column rises ${PLUME[r.vei].replace('< ','less than ').replace('> ','more than ')}. How often this size happens worldwide: ${tx(OFTEN[r.vei])}.`);
+  else out.push(`At ${S} % silica the magma is about ${fmt(r.T)} °C and ${sticky}. At the surface its gas swells to about <b>${x} times</b> the magma's volume.`);
+  out.push(id==='types'?`So expect: <b>${st}</b>, building a ${tx('sh.'+r.shape)}.`:id==='vei'?(r.vei>=4?`Ash above about 10 km reaches airliner height, so flights are <b>re-routed</b>: ash can melt inside jet engines.`:r.vei===3?`Ash this size can reach airliner height (about 10 km), so pilots are warned.`:`This ash stays below airliner cruising height (about 10 km).`)
+    :id==='hazards'?`Expect: <b>${st}</b>. Safety: know the hazard map, leave at once when told, keep away from river valleys (mudflows), and wear a mask in falling ash.`
+    :`So expect: <b>${st}</b>.`);
+  out.push(`Try it: ${id==='vei'?'raise the VEI slider and watch the ash column grow':'move the silica slider from 45 to 75 and watch the eruption style change'}.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{S:fmt(r.S),T:fmt(r.T),e:pw(Math.round(r.le)),g:fmt(r.g,1),x:fmt(r.ratio),st:tx('st.'+r.style),v:fmt(r.vei),pl:PLUME[r.vei]}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, T=fin?2:t, RO=[], hot=clamp((r.S-45)/30,0,1), mcol=`rgb(${230-40*hot|0},${90+120*hot|0},${40+120*hot|0})`;

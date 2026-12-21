@@ -32,6 +32,21 @@ vals(p,r0,ex){ const r=this.calc(p,ex), rows=[[tx('p.rain'),fmt(r.rain,0)+' mm']
   if(ex.id==='city') rows.push([tx('v.Cr'),fmt(r.Cr*100,0)+' %'],[tx('v.run'),fmt(r.run,0)+' m³'],[tx('v.soak'),fmt(r.soak,0)+' m³'],[tx('v.A'),fmt(r.A,1)+' t/ha']);
   else rows.push([tx('v.A'),fmt(r.A,1)+' t/ha · '+tx(r.A<=FORM?'v.ok':r.A<=TOL?'v.tol':'v.bad')],[tx('v.mm'),fmt(r.mm,2)+' mm'],[tx('v.years'),r.years>1e5?tx('v.never'):fmt(r.years,0)+' '+tx('c.yrs')],[tx('v.bare'),fmt(r.A0,0)+' t/ha'],[tx('v.Cr'),fmt(r.Cr*100,0)+' %']);
   return rows; },
+simple(p,r,ex){ r=this.calc(p,ex); const rain=fmt(r.rain,0), sl=fmt(r.sl,0), cov=fmt(r.cov,0), A=fmt(r.A,1), A0=fmt(r.A0,0), cr=fmt(r.Cr*100,0), id=ex.id, out=[];
+  out.push({farm:`A farm field gets ${rain} mm of rain a year. It slopes ${sl} % and ${cov} % of the ground is covered by plants or crop leftovers.`,
+    forest:`A hillside forest gets ${rain} mm of rain a year on a ${sl} % slope. After cutting, only ${cov} % of the ground is still covered.`,
+    city:`A city area gets ${rain} mm of rain a year. ${r.cov>=100?'It is all green, with no roofs or roads.':`Only ${cov} % is green; the rest is roofs, roads and parking lots.`}`,
+    terrace:`A steep hill farm, sloping ${sl} %, gets ${rain} mm of rain a year. It is cut into flat steps (<b>terraces</b>), with ${cov} % ground cover.`}[id]);
+  out.push(id==='city'?`Rain cannot soak through concrete: it <b>runs off</b> into drains, causing floods, and less water refills the ground below.`
+    :`Raindrops splash bare soil loose, and runoff carries it away: <b>erosion</b>. Plants and leftovers shield the soil${id==='terrace'?'; terraces slow the water down on each flat step':''}.`);
+  if(id==='city'){ out.push(`About <b>${cr} %</b> of the rain runs off. On each hectare that is ${fmt(r.run,0)} m³ a year to the drains, and ${fmt(r.soak,0)} m³ soaks in.`);
+    out.push(`More green cover (trees, lawns, rain gardens) lets more water soak in and lowers flood risk.`); }
+  else { out.push(`Each year this land loses about <b>${A} t of soil per hectare</b> (t: tonnes), a layer ${fmt(r.mm,2)} mm thick. With bare ground it would lose ${A0} t.`);
+    out.push(r.A<=FORM?`That is about what new soil can rebuild (1 t a year), so the soil <b>lasts</b>.`
+      :r.A<=TOL?`That is more than soil rebuilds (1 t a year) but within the tolerable limit of 11 t. 20 cm of topsoil would last about ${fmt(r.years,0)} years.`
+      :`That is <b>too fast</b>: above the 11 t limit. 20 cm of topsoil would be gone in about ${fmt(r.years,0)} years, while new soil takes centuries.`); }
+  out.push(`Try it: raise the ground cover slider and watch the ${id==='city'?'runoff fall':'soil loss fall'}.`);
+  return out; },
 talk(p,r0,ex){ const r=this.calc(p,ex); return [tx(ex.id==='city'?'t1.city':'t1',{rain:fmt(r.rain,0),s:fmt(r.sl,0),c:fmt(r.cov,0),A:fmt(r.A,1),mm:fmt(r.mm,2),y:r.years>1e5?tx('v.never'):fmt(r.years,0),cr:fmt(r.Cr*100,0),run:fmt(r.run,0),soak:fmt(r.soak,0),bare:fmt(r.A0,0)}),
   tx('t2.'+ex.id,{A:fmt(r.A,1),bare:fmt(r.A0,0)}),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,rr0,t,ex){
