@@ -20,6 +20,23 @@ examples:[
 ],
 calc(p){ const ac=isAC(p), V0=ac?p.V*S2:p.V, I=p.V/p.R, P=p.V*p.V/p.R; return {ac,V0,I,I0:ac?I*S2:I,P,T:1000/p.f,rev:2*p.f}; },
 vals(p,r,ex){ return [[tx('v.mode'),tx(r.ac?'m.ac':'m.dc')],[tx(r.ac?'v.Vr':'v.Vd'),fmt(p.V)+' V'],[tx('v.V0'),fmt(r.V0)+' V'],[tx('v.f'),r.ac?fmt(p.f)+' Hz':tx('v.oneway')],[tx('v.I'),fmt(r.I)+' A'],[tx('v.P'),fmt(r.P)+' W']]; },
+simple(p,r,ex){ const V=fmt(p.V), R=fmt(p.R), I=fmt(r.I), P=fmt(r.P), pr=s=>+String(s).replace(/,/g,''), out=[];
+  out.push({mains:`A house socket gives ${V} V (volts: the electric push) to a heater of ${R} Ω (ohms: how much it holds the flow back).`,
+    phone:`A phone battery gives ${V} V (volts: the electric push) to a phone that acts like ${R} Ω (ohms: how much it holds the flow back).`,
+    inverter:`In a power cut, an inverter turns battery power into ${V} V (volts) for a fan of ${R} Ω (ohms: how much it holds the flow back).`,
+    alt:`A car's alternator (a generator turned by the engine) makes ${V} V (volts) for a load of ${R} Ω (ohms: how much it holds the flow back).`}[ex.id]);
+  if(r.ac){
+    out.push(`This is <b>AC</b> (alternating current): the push keeps swapping direction, back and forth, like a saw. A battery gives <b>DC</b> (direct current): always one way.`);
+    out.push(`The swing goes up to a <b>peak</b> of ${V} × 1.414 = <b>${fmt(r.V0)} V</b>, then down to −${fmt(r.V0)} V, ${fmt(p.f)} times a second (${fmt(p.f)} Hz). So the current changes direction ${fmt(r.rev)} times every second.`);
+    out.push(`The ${V} V is the "same heating" value: it warms the load just like ${V} V of DC. Current = ${V} ÷ ${R} = ${I} A; power = ${V} × ${V} ÷ ${R} = <b>${P} W</b> (watts).`);
+  } else {
+    out.push(`This is <b>DC</b> (direct current): the push is steady and always the same way, like a battery. The mains gives <b>AC</b>, which swaps direction many times a second.`);
+    out.push(`Current = volts ÷ ohms = ${V} ÷ ${R} = <b>${I} A</b> (amperes: how much electricity flows), steady, one way.`);
+    out.push(`Power = ${V} × ${V} ÷ ${R} = <b>${P} W</b> (watts). With DC the peak and the steady value are the same: the graph is a flat line.`);
+  }
+  if(p.V>50) out.push(`Mains-size voltage can kill: never open sockets or touch wiring. Wiring work is only for a licensed electrician.`);
+  out.push(r.ac?`Try it: switch the supply to DC and watch the wave become a flat line.`:`Try it: switch the supply to AC and watch the flat line become a wave.`);
+  return out; },
 talk(p,r,ex){ return [r.ac?tx('t1.ac',{V:fmt(p.V),V0:fmt(r.V0),f:fmt(p.f),R:fmt(p.R),P:fmt(r.P)}):tx('t1.dc',{V:fmt(p.V),I:fmt(r.I),P:fmt(r.P)}),
   r.ac?tx('t2.ac',{rev:fmt(r.rev),T:fmt(r.T)}):tx('t2.dc'), tx('t3',{V:fmt(p.V),pk:fmt(p.V*S2)}), tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

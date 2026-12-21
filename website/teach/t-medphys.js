@@ -36,6 +36,32 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]];
   else if(r.md==='rn') v.push([tx('p.Tp'),fmt(r.Tp)+' h'],[tx('p.Tb'),fmt(r.Tb)+' h'],[tx('v.Te'),fmt(r.Te,3)+' h'],[tx('v.f24'),fmt(r.f24*100,2)+' %']);
   else v.push([tx('p.B'),fmt(r.B)+' T'],[tx('v.fL'),fmt(r.fL)+' '+tx('u.mhz')]);
   return v; },
+simple(p,r,ex){ const out=[], z=v=>fmt(v,4), pr=s=>+String(s).replace(/,/g,'');
+  out.push({chest:`A chest X-ray sends X-rays through the body onto a detector. Bones stop more of them than soft tissue, so they show up white.`,
+    ct:`A CT scanner spins an X-ray tube around the body and a computer builds slices (cross-section pictures) from many readings.`,
+    preg:`A pregnancy scan sends very high-pitched sound (ultrasound) into the body and listens for echoes.`,
+    gel:`Before an ultrasound scan, the nurse spreads gel on the skin. Why?`,
+    thyroid:`For a thyroid scan, the patient takes a weak radioactive <b>tracer</b> that collects in the thyroid; a gamma camera then takes its picture.`,
+    mri:`An MRI scanner uses a very strong magnet and radio waves to picture the inside of the body, with no X-rays.`}[ex.id]);
+  if(r.md==='xr'){ const n=r.x/r.hvt;
+    out.push(`Each material has a <b>half thickness</b>: the depth that lets through half the X-rays. Here it is 0.693 ÷ ${fmt(r.mu)} = <b>${fmt(r.hvt,3)} cm</b> (0.693 is a fixed number for halving; ${fmt(r.mu)} says how strongly this tissue absorbs).`);
+    out.push(n>50?`${fmt(r.x)} cm is more than 50 half thicknesses, so the beam is halved again and again: practically <b>nothing</b> gets through (0 %). This would be a solid white shadow.`:r.x<=0?`With 0 cm of tissue nothing is in the way: <b>100 %</b> gets through.`:`${fmt(r.x)} cm is ${fmt(r.x)} ÷ ${fmt(r.hvt,3)} ${Math.abs(r.x/pr(fmt(r.hvt,3))-pr(fmt(n,2)))<1e-9?'=':'≈'} ${fmt(n,2)} half thicknesses, so the beam is halved about ${fmt(n,2)} times: <b>${fmt(r.Tr*100,2)} %</b> gets through.`+(r.Tr*100<0.005?` That is practically nothing: this would be a solid white shadow.`:''));
+    out.push(`Denser material such as bone absorbs more, so less gets through and it looks <b>brighter</b> on the picture.`); }
+  else if(r.md==='us'){ const q=(r.Z2-r.Z1)/(r.Z2+r.Z1), qs=fmt(Math.abs(q),4);
+    out.push(`Sound bounces back (an <b>echo</b>) where it meets a new material. How much bounces depends on the <b>impedance</b> (how hard it is for sound to pass through): ${z(r.Z1)} then ${z(r.Z2)}.`);
+    out.push(`Difference ÷ total = ${z(Math.abs(r.Z2-r.Z1))} ÷ ${z(r.Z2+r.Z1)} = ${qs}; times itself ${fmt(pr(qs)*pr(qs)*100,2)===fmt(r.R*100,2)?'=':'≈'} <b>${fmt(r.R*100,2)} %</b> bounces back, ${fmt((1-r.R)*100,2)} % goes on.`+(r.R>0.9?` From an air gap almost everything bounces: that is why the gel is needed.`:Math.abs(q)<1e-9?` Same impedance: no echo at all.`:''));
+    out.push(`The echo came back after ${fmt(r.te)} µs (millionths of a second). Sound goes about 1,540 m/s in the body, there and back, so the boundary is <b>${fmt(r.dep,2)} cm</b> deep.`); }
+  else if(r.md==='rn'){
+    out.push(`The tracer fades in two ways: it decays by itself (half gone every ${fmt(r.Tp)} h) and the body clears it out (half gone every ${fmt(r.Tb)} h). Together it fades faster.`);
+    out.push(`Combined <b>half-life</b> (time to halve) = ${fmt(r.Tp)} × ${fmt(r.Tb)} ÷ (${fmt(r.Tp)} + ${fmt(r.Tb)}) = <b>${fmt(r.Te,3)} h</b>. That is shorter than either one.`);
+    out.push(24/r.Te>50?`In 24 h it halves more than 50 times, so practically <b>none</b> is left (0 %). A good tracer lasts hours, not years.`:`After 24 h it has halved 24 ÷ ${fmt(r.Te,3)} ${Math.abs(24/pr(fmt(r.Te,3))-pr(fmt(24/r.Te,2)))<1e-9?'=':'≈'} ${fmt(24/r.Te,2)} times, so <b>${fmt(r.f24*100,2)} %</b> is left. A good tracer lasts hours, not years.`); }
+  else {
+    out.push(`The magnet makes the tiny centres of hydrogen atoms in the body wobble like spinning tops. A radio pulse at just the right speed tips them, and they send a signal back.`);
+    out.push(`They wobble 42.58 million times a second for every tesla (T, the unit of magnet strength): 42.58 × ${fmt(r.B)} = <b>${fmt(r.fL)} MHz</b> (million times a second).`);
+    out.push(`There is no harmful radiation, but the magnet is so strong that keys, coins and phones must be kept away.`); }
+  out.push(`These are physics ideas for the classroom, not medical advice: for any health question or scan, see a doctor.`);
+  out.push({xr:`Try it: raise the thickness slider and watch the beam behind the body get weaker.`,us:`Try it: make the two impedances equal and watch the echo disappear.`,rn:`Try it: make the body's half-life shorter and watch the activity fall faster.`,mri:`Try it: raise the magnet slider and watch the radio frequency rise.`}[r.md]);
+  return out; },
 talk(p,r,ex){ const o={mu:fmt(r.mu),x:fmt(r.x),tr:fmt(r.Tr*100,2),hvt:fmt(r.hvt,3),Z1:fmt(r.Z1,4),Z2:fmt(r.Z2,4),R:fmt(r.R*100,2),T:fmt((1-r.R)*100,2),te:fmt(r.te),dep:fmt(r.dep,2),
     Tp:fmt(r.Tp),Tb:fmt(r.Tb),Te:fmt(r.Te,3),f24:fmt(r.f24*100,2),B:fmt(r.B),fL:fmt(r.fL)};
   const m=r.md; return [tx(m+'1',o),tx(m+'2',o),tx('ask.'+m),tx('x.'+ex.id),tx('safe')]; },

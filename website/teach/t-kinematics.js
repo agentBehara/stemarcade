@@ -36,6 +36,20 @@ examples:[
 calc(p){ const [v,s]=mot(p,p.T), stop=p.a<0&&p.u>0&&p.u+p.a*p.T<0; return {v,s,stop,ts:stop?-p.u/p.a:p.T,avg:s/p.T,kmh:Math.abs(v)*3.6,uk:p.u*3.6}; },
 vals(p,r,ex){ const o=[['u',fmt(p.u)+' m/s'],['a',fmt(p.a)+' m/s²'],['t',fmt(p.T)+' s'],[tx('v.v'),fmt(r.v)+' m/s ('+fmt(r.kmh)+' km/h)'],[tx('v.s'),fmt(r.s)+' m'],[tx('v.avg'),fmt(r.avg)+' m/s']];
   if(r.stop) o.push([tx('v.ts'),fmt(r.ts)+' s']); return o; },
+simple(p,r,ex){ const u=fmt(p.u), a=fmt(p.a), T=fmt(p.T), v=fmt(r.v), pr=s=>+String(s).replace(/,/g,''), out=[];
+  out.push({bus:`A bus pulls away from a stop`,sprinter:`A sprinter bursts off the starting blocks`,car:`A driver brakes hard`,lift:`A lift starts moving`}[ex.id]
+    +`. ${ {bus:'The bus',sprinter:'The runner',car:'The car',lift:'The lift'}[ex.id]} starts at ${u} m/s (metres each second), its <b>acceleration</b> is ${a} m/s² (how much the speed changes every second), and we watch for ${T} s.`);
+  out.push(`With a steady acceleration, the speed changes by the <b>same amount every second</b>. A minus sign means slowing down${p.u<=0?' (or speeding up backwards)':''}.`);
+  if(r.stop){
+    out.push(`Speed drops by ${fmt(-p.a)} m/s each second, so it stops after ${u} ÷ ${fmt(-p.a)} = <b>${fmt(r.ts)} s</b>. After that it stays still: brakes do not make it go backwards.`);
+    out.push(`Average speed while braking is half of ${u}, so the braking distance = ${fmt(p.u/2)} × ${fmt(r.ts)} ${Math.abs(pr(fmt(p.u/2))*pr(fmt(r.ts))-pr(fmt(r.s)))<1e-6?'=':'≈'} <b>${fmt(r.s)} m</b>.`+(ex.id==='car'?` Twice the speed needs four times this distance, so keep a safe gap.`:''));
+  } else {
+    out.push(`Speed after ${T} s = ${u} ${p.a<0?'− '+fmt(-p.a):'+ '+a} × ${T} = <b>${v} m/s</b> (${fmt(r.kmh)} km/h).`+(p.a===0?` No acceleration: the speed stays the same.`:r.v<0?` The minus sign means it is now moving <b>backwards</b>.`:'')+(ex.id==='car'&&p.a<0?` Twice the speed needs four times the braking distance, so keep a safe gap.`:''));
+    out.push(`Distance = average ${r.avg<0?'velocity':'speed'} × time = ${fmt(r.avg)} × ${T} ${Math.abs(pr(fmt(r.avg))*p.T-pr(fmt(r.s)))<1e-6?'=':'≈'} <b>${fmt(r.s)} m</b>`+(r.s<0?` (minus: it ended up behind where it started).`:`.`));
+  }
+  if(Math.abs(p.a)>9.5&&ex.id!=='car') out.push(`That acceleration is about as strong as gravity: far more than a real ${ {bus:'bus',sprinter:'runner',lift:'lift'}[ex.id]} could do.`);
+  out.push(`Try it: make the acceleration slider bigger and watch the velocity–time line get steeper.`);
+  return out.map(t=>t.replace(/(^|[\s(>])-(\d)/g,'$1−$2')); },
 talk(p,r,ex){ const o={u:fmt(p.u),a:fmt(p.a),T:fmt(p.T),v:fmt(r.v),s:fmt(r.s),ts:fmt(r.ts),kmh:fmt(r.kmh),uk:fmt(r.uk)};
   const o5={T:fmt(p.T),avg:fmt(r.avg),v:fmt(r.v),s:fmt(r.s)};
   return (r.stop?[tx('t1s',o),tx('t2s',o),tx('t3.'+ex.id),tx('t4.'+ex.id,o)]:[tx('t1',o),tx('t2',o),tx('t3.'+ex.id),tx('t4.'+ex.id,o)]).concat([tx('t5',o5),tx('t6',o5),tx('t7'),tx('t8')]); },

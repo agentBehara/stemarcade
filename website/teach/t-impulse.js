@@ -25,6 +25,16 @@ examples:[   // hard = the stopping time without the cushion (dashboard, stiff h
 calc(p){ const dp=p.m*p.v, F=dp/p.dt; return {dp,F,Wt:p.m*G,n:F/(p.m*G)}; },
 vals(p,r,ex){ const h=ex.hard||0.01; return [[tx('v.dp'),fmt(r.dp)+' kg·m/s'],[tx('v.dt'),fmt(p.dt)+' s'],[tx('v.F'),fmt(r.F)+' N'],[tx('v.n'),'× '+fmt(r.n)],
   [tx('v.Fh',{h:tx('h.'+ex.id)}),fmt(r.dp/h)+' N ('+fmt(h)+' s)']]; },
+simple(p,r,ex){ const h=ex.hard||0.01, m=fmt(p.m), v=fmt(p.v), dt=fmt(p.dt), dp=fmt(r.dp), F=fmt(r.F), pr=s=>+String(s).replace(/,/g,''), out=[];
+  out.push({airbag:`In a crash, a ${m} kg person moving at ${v} m/s is stopped by an airbag in ${dt} s.`,catch:`A ${m} kg cricket ball at ${v} m/s is caught and stopped in ${dt} s.`,
+    landing:`A ${m} kg gymnast lands at ${v} m/s and bends the knees, stopping in ${dt} s.`,egg:`A ${m} kg egg falls at ${v} m/s onto padding and stops in ${dt} s.`}[ex.id]+` (kg: kilograms; m/s: metres each second; s: seconds.)`);
+  out.push(`To stop something you must take away its <b>momentum</b> (mass × speed). The <b>longer</b> the stop takes, the <b>smaller</b> the force needed.`);
+  out.push(`Momentum = ${m} × ${v} = <b>${dp}</b> kg·m/s. Force = momentum ÷ stopping time = ${dp} ÷ ${dt} ${Math.abs(pr(dp)/p.dt-pr(F))<=pr(F)*1e-9+1e-9?'=':'≈'} <b>${F} N</b> (newtons), which is ${fmt(r.n)} times its own weight.`);
+  out.push(`${ {airbag:'Hitting the dashboard',catch:'With stiff hands',landing:'With stiff legs',egg:'On a bare floor'}[ex.id]} it would stop in only ${fmt(h)} s: ${dp} ÷ ${fmt(h)} = <b>${fmt(r.dp/h)} N</b>${p.dt>h?`, ${fmt(p.dt/h)} times bigger`:''}. `
+    +{airbag:`That is why airbags and seat belts save lives: always wear the belt.`,catch:`That is why you pull your hands back when you catch.`,landing:`That is why you bend your knees when you land.`,egg:`An egg shell cracks at a few tens of newtons, so the padding matters.`}[ex.id]);
+  if(p.dt<h) out.push(`Careful: ${dt} s is even shorter than the hard stop, so the "cushion" here would make things worse, not better.`);
+  out.push(`Try it: double the stopping time slider and watch the force on the graph halve.`);
+  return out; },
 talk(p,r,ex){ const h=ex.hard||0.01; return [tx('t1',{m:fmt(p.m),v:fmt(p.v),dp:fmt(r.dp),dt:fmt(p.dt),F:fmt(r.F)}),
   tx('t2',{h:tx('h.'+ex.id),th:fmt(h),Fh:fmt(r.dp/h)}), tx('t3'), tx('t4.'+ex.id,{n:fmt(r.n),F:fmt(r.F)}), tx('t5',{F:fmt(r.F),F2:fmt(r.F/2),t2:fmt(2*p.dt),d:fmt(p.v*p.dt)})]; },
 draw(c,W,H,p,r,t,ex){

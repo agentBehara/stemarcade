@@ -45,6 +45,33 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]];
   else { v.push([tx(r.sen?'p.T':'p.lx'),r.sen?fmt(r.T)+' °C':fmt(r.lx)+' lx'],[tx('v.Rs'),fR(r.Rs)],['R₁',fR(r.R1)],['R₂',fR(r.R2)],['V₂',fmt(r.V2)+' V'],['I',fmt(r.I)+' mA']);
     v.push([tx('v.out'),tx(r.on?'c.on':'c.off')]); }
   return v; },
+simple(p,r,ex){ const out=[], dev=tx('dev.'+(OUT[ex.id]||'lamp')), kN=k=>fmt(k,k>=100?0:2);
+  out.push({phone:`A phone has a tiny light sensor near its camera. It decides how bright the screen should be.`,
+    fever:`A digital thermometer has a small probe that touches your body and measures how warm you are.`,
+    street:`A street lamp should switch itself on when it gets dark in the evening.`,
+    frost:`A greenhouse alarm should buzz when the air gets close to freezing, to save the plants.`,
+    fire:`A heat alarm should buzz when a kitchen or boiler room gets too hot.`,
+    fan:`A cooling fan should start by itself when a machine gets too hot.`}[ex.id]);
+  if(r.md==='ldr'){
+    out.push(`An <b>LDR</b> (light-dependent resistor) is a part whose resistance (how much it holds back the electricity) goes <b>down</b> when more light falls on it.`);
+    out.push(`The light now is ${fmt(r.lx)} lx (lux: how bright it is; a lit room is about 300). The LDR's resistance is about <b>${fR(r.Rl)}</b> (Ω, ohms; 1 kΩ = 1,000 Ω).`);
+    out.push(`In the dark (1 lx) it is about 100 kΩ, in bright light only a few hundred ohms. `+(ex.id==='phone'?`The phone reads this change and turns the screen ${r.lx<100?'dimmer':'brighter'}.`:`A circuit can read this change and switch things on or off.`));
+    out.push(`Try it: move the light level slider and watch the point slide along the resistance graph.`);
+  } else if(r.md==='th'){
+    out.push(`A <b>thermistor</b> is a part whose resistance (how much it holds back the electricity) goes <b>down</b> when it gets hotter.`);
+    out.push(`The temperature now is ${fmt(r.T)} °C. The thermistor's resistance is about <b>${fR(r.Rt)}</b> (Ω, ohms; 1 kΩ = 1,000 Ω). At 25 °C it would be 10 kΩ.`);
+    out.push(`The device measures this resistance and turns it into a temperature number.`+(ex.id==='fever'?` About 37 °C is normal for a body. For a fever or any health worry, see a doctor.`:''));
+    out.push(`Try it: move the temperature slider and watch the point slide along the resistance graph.`);
+  } else {
+    const s=r.sen?'thermistor':'LDR', what=r.sen?`at ${fmt(r.T)} °C`:`at ${fmt(r.lx)} lx (lux: how bright)`;
+    const calc=r.Vs*(+kN(r.R2))/((+kN(r.R1))+(+kN(r.R2))), eq=fmt(calc)===fmt(r.V2)?'=':'≈';
+    out.push(`Two parts in a line share the ${fmt(r.Vs)} V supply (volts: the electric push): the one with more resistance takes the bigger share. This is a <b>potential divider</b>.`);
+    out.push(`The ${s} ${what} has ${fR(r.Rs)}; the variable resistor (a knob) has ${fR(r.Rf)}. The ${r.top?'variable resistor':s} is at the bottom, so, counting in kΩ (thousands of ohms), the bottom voltage is ${fmt(r.Vs)} × ${kN(r.R2)} ÷ (${kN(r.R1)} + ${kN(r.R2)}) ${eq} <b>${fmt(r.V2)} V</b>.`);
+    out.push(r.on?`That is at least 0.7 V, enough to turn on the <b>transistor</b> (an electronic switch), so the ${dev} is <b>on</b>.`:`That is below 0.7 V, not enough to turn on the <b>transistor</b> (an electronic switch), so the ${dev} stays <b>off</b>.`);
+    if(r.md==='sys') out.push(`So: <b>input</b> (the ${s} senses), <b>process</b> (the transistor decides), <b>output</b> (the ${dev} acts).`);
+    out.push(`Try it: move the ${r.sen?'temperature':'light level'} slider until the ${dev} switches, or swap where the sensor is to make it react the opposite way.`);
+  }
+  return out; },
 talk(p,r,ex){ const o={lx:fmt(r.lx),T:fmt(r.T),Rl:fR(r.Rl),Rt:fR(r.Rt),Rs:fR(r.Rs),Vs:fmt(r.Vs),R1:fR(r.R1),R2:fR(r.R2),V2:fmt(r.V2),V1:fmt(r.V1),I:fmt(r.I),dev:tx('dev.'+(OUT[ex.id]||'lamp')),s:tx(r.sen?'c.th':'c.ldr')};
   const m=r.md, one=m==='pd'||m==='sys'?tx(m+'1'+(r.on?'y':'n'),o):tx(m+'1',o);
   return [one,tx(m+'2'+(m==='pd'||m==='sys'?(r.top?'t':'b'):''),o),tx('ask.'+m),tx('x.'+ex.id)]; },

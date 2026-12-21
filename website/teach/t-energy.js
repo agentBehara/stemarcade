@@ -21,6 +21,21 @@ examples:[
 ],
 calc(p){ const PE=p.m*p.g*p.h, mu=+p.mu||0, d=+p.dd||0, Wf0=mu*p.m*p.g*d, Wf=Math.min(Wf0,PE), KE=PE-Wf, v=Math.sqrt(2*KE/p.m); return {PE,v,kmh:v*3.6,vh:Math.sqrt(p.g*p.h),mu,Wf,KE,stop:Wf0>=PE&&mu>0,ds:mu>0?p.h/mu:0}; },
 vals(p,r,ex){ return [[tx('v.m'),fmt(p.m)+' kg'],[tx('v.h'),fmt(p.h)+' m'],[tx('v.PE'),fmt(r.PE)+' J'],[tx('v.KE'),fmt(r.KE)+' J'],[tx('v.v'),fmt(r.v)+' m/s ('+fmt(r.kmh)+' km/h)'],[tx('v.vh'),fmt(r.vh)+' m/s'],['g',fmt(p.g)+' m/s²']]; },
+simple(p,r,ex){ const m=fmt(p.m), h=fmt(p.h), g=fmt(p.g), PE=fmt(r.PE), out=[];
+  out.push({coaster:`A roller-coaster car of ${m} kg (kilograms: how heavy it is) waits at the top of a ${h} m (metres) high hill.`,
+    slide:`A child of ${m} kg (kilograms: how heavy) sits at the top of a slide ${h} m (metres) high.`,
+    dam:`Behind a dam, ${m} kg (kilograms) of water is ready to fall ${h} m (metres) down to a turbine (a wheel that makes electricity).`,
+    pendulum:`A pendulum bob of ${m} kg (kilograms) is pulled back so it is ${h} m (metres) higher than its lowest point.`,
+    bike:`A rider and bike of ${m} kg (kilograms) stop pedalling at the top of a hill ${h} m (metres) high.`,
+    sled:`A sled and rider of ${m} kg (kilograms) start at the top of a snowy hill ${h} m (metres) high.`}[ex.id]+(p.m>({slide:150,pendulum:50,bike:400,sled:600}[ex.id]||1e9)?` (That is far heavier than any real one: just a what-if.)`:''));
+  out.push(`Energy is never made or destroyed, it only <b>changes form</b>: height energy (<b>potential</b>) turns into movement energy (<b>kinetic</b>) on the way down.`);
+  out.push(`Height energy at the top = mass × pull of gravity × height = ${m} × ${g} × ${h} = <b>${PE} J</b> (joules: the unit of energy).`+(Math.abs(p.g-9.8)>0.05?` Here gravity is ${g}, not Earth's 9.8.`:''));
+  if(r.mu>0&&p.dd>0){ out.push(`On ${fmt(p.dd)} m of rough ground, rubbing (<b>friction</b>, strength ${fmt(r.mu)}) turns energy into heat: ${fmt(r.mu)} × ${m} × ${g} × ${fmt(p.dd)} = ${fmt(r.mu*p.m*p.g*p.dd)} J.`);
+    out.push(r.stop?`That is more than the ${PE} J it has, so friction takes <b>all</b> of it: it stops after ${fmt(r.ds)} m of rough ground. The energy became heat, it did not vanish.`
+      :`Left for movement: ${PE} − ${fmt(r.Wf)} = ${fmt(r.KE)} J, so the speed at the end is <b>${fmt(r.v)} m/s</b> (metres each second), about ${fmt(r.kmh)} km/h.`); }
+  else out.push(`With no friction, all ${PE} J becomes movement at the bottom: a speed of <b>${fmt(r.v)} m/s</b> (metres each second), about ${fmt(r.kmh)} km/h. A heavier ${ex.id==='dam'?'load':'one'} gets the same speed: mass does not change it, only height does.`);
+  out.push(`Try it: watch the pink PE bar shrink while the blue KE bar grows as it goes down. Then raise the height slider.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(p.m),g:fmt(p.g),h:fmt(p.h),PE:fmt(r.PE)}),tx('t2',{PE:fmt(r.PE),v:fmt(r.v),kmh:fmt(r.kmh)}),tx('t3'),
   tx('t4.'+ex.id,{v:fmt(r.v),m:fmt(p.m),h:fmt(p.h),E:fmt(r.PE/1000)}),tx('t5',{PE:fmt(r.PE),x:fmt(Math.sqrt(2*r.PE/10000),3)})].concat(r.mu>0?[tx(r.stop?'t6s':'t6',{mu:fmt(r.mu),m:fmt(p.m),d:fmt(p.dd),Wf:fmt(r.Wf),KE:fmt(r.KE),v:fmt(r.v),ds:fmt(r.ds),PE:fmt(r.PE)})]:[tx('t6z')]).concat(ex.id==='bike'?[tx('k1',{m:fmt(p.m),v:fmt(r.v),KE:fmt(r.PE),v2:fmt(2*r.v),KE4:fmt(4*r.PE),KE2:fmt(2*r.PE)}),tx('k2')]:[]); },
 draw(c,W,H,p,r,t,ex){

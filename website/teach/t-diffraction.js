@@ -41,6 +41,19 @@ calc(p){ const s=p.n*p.lam/p.d, ok=s<=1, th=ok?Math.asin(s)*180/Math.PI:NaN, rat
   return {s,ok,th,ratio,nmax,th1:ratio>1?Math.asin(1/ratio)*180/Math.PI:90}; },
 vals(p,r,ex){ const u=un(p); return [[tx('v.lam'),fmt(p.lam)+' '+u],[tx(isGr(p)?'v.dg':'v.dd'),fmt(p.d)+' '+u],['n',String(p.n)],[tx('v.th'),r.ok?fmt(r.th,1)+'°':tx('c.none')],
   [tx('v.ratio'),fmt(r.ratio)],[tx(isGr(p)?'v.nmax':'v.dark'),String(r.nmax)]]; },
+simple(p,r,ex){ const u=un(p), g=isGr(p), lam=fmt(p.lam), d=fmt(p.d), out=[];
+  const uw={nm:'nm (nanometres: billionths of a metre)','µm':'µm (micrometres: millionths of a metre)',mm:'mm (millimetres)',m:'m (metres)'}[p.u]||u;
+  out.push({door:`Sound waves from a classroom pass through an open door.`,harbour:`Sea waves reach a gap in a harbour wall.`,cd:`White light shines on a CD, whose tiny tracks act like many thin slits.`,xray:`X-rays pass through a crystal, whose rows of atoms act like many thin slits.`}[ex.id]
+    +` The wavelength (length of one wave) is ${lam} ${uw}; the ${g?'slits are':'gap is'} ${d} ${u} ${g?'apart':'wide'}.`);
+  out.push(`Waves <b>spread out</b> when they pass through a gap or round an edge: <b>diffraction</b>. They spread most when the gap is about one wavelength wide.`);
+  out.push(`Compare the sizes: ${d} ÷ ${lam} = <b>${fmt(r.ratio)}</b>. `+(g?`The slits are ${fmt(r.ratio)} wavelengths apart.`:r.ratio<=1?`The gap is not wider than one wave, so the waves spread out in <b>every direction</b>.`:r.ratio<10?`The gap is only a few waves wide, so the waves <b>fan out</b> clearly.`:`The gap is many waves wide, so the waves go <b>almost straight</b> through.`));
+  if(g) out.push(`With many slits, the waves add up only in certain directions, the <b>orders</b>. Here ${r.nmax} order${r.nmax===1?'':'s'} fit on each side. `+(r.ok?`Order ${p.n} leaves at <b>${fmt(r.th,1)}°</b> (the board works out the angle).`:`Order ${p.n} does <b>not exist</b> here: it would need to bend more than sideways.`));
+  else if(r.ratio>1&&!r.ok) out.push(`Quiet direction number ${p.n} does not exist here: only ${r.nmax} fit on each side.`);
+  else if(r.ratio>1) out.push(`Quiet (dark) direction number ${p.n} is at <b>${fmt(r.th,1)}°</b> from straight on.`);
+  out.push({door:`That is why you can hear someone round a corner but not see them: light waves are far smaller than a door.`,harbour:`Waves spread into the harbour behind the wall, so engineers plan the entrance to keep boats calm.`,
+    cd:`Each colour has its own wavelength, so it leaves at its own angle: white light splits into a <b>rainbow</b>.`,xray:`Scientists read these angles to find how the atoms are arranged.`}[ex.id]);
+  out.push(`Try it: make the ${g?'slit spacing':'gap'} smaller and watch the waves spread out more.`);
+  return out; },
 talk(p,r,ex){ const u=un(p), g=isGr(p), v={lam:fmt(p.lam),d:fmt(p.d),u,n:p.n,th:fmt(r.th,1),nmax:r.nmax,ratio:fmt(r.ratio),th1:fmt(r.th1,1)};
   return [tx(!r.ok?(r.nmax<1&&!g?'t1all':'t1none'):g?'t1g':'t1d',v), tx(g?'t2g':r.ratio<=1?'t2all':r.ratio<10?'t2mid':'t2wide',v), tx('t3'), tx('t4.'+ex.id), tx(r.ratio>1?'t5':'t5all',{w:fmt(2*r.th1,1),u,lam:fmt(p.lam),d:fmt(p.d)})]; },
 draw(c,W,H,p,r,t,ex){

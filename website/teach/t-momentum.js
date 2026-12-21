@@ -23,6 +23,21 @@ calc(p){ const p1=p.m1*p.u1, p2=p.m2*p.u2, P=p1+p2, q1=p.m1*p.v1, v2=(P-q1)/p.m2
   const Kb=0.5*p.m1*p.u1*p.u1+0.5*p.m2*p.u2*p.u2, Ka=0.5*p.m1*p.v1*p.v1+0.5*p.m2*v2*v2; return {p1,p2,P,q1,v2,q2,Kb,Ka,dK:Ka-Kb}; },
 vals(p,r,ex){ const b1=tx(ex.id+'.b1'), b2=tx(ex.id+'.b2');
   return [[tx('v.pb'),fmt(r.P)+' kg·m/s'],[b1+': m₁v₁',fmt(r.q1)+' kg·m/s'],[b2+': v₂',fmt(r.v2)+' m/s'],[b2+': m₂v₂',fmt(r.q2)+' kg·m/s'],[tx('v.pa'),fmt(r.q1+r.q2)+' kg·m/s'],[tx('v.Kb'),fmt(r.Kb)+' J'],[tx('v.Ka'),fmt(r.Ka)+' J']]; },
+simple(p,r,ex){ const b1=tx(ex.id+'.b1'), b2=tx(ex.id+'.b2'), f=fmt, pr=s=>+String(s).replace(/,/g,''), eq=(x,s)=>Math.abs(x-pr(s))<=Math.abs(pr(s))*1e-9+1e-9?'=':'≈', out=[];
+  const neg=s=>String(s).replace(/^-/,'−'), mul=(m,v)=>`${f(m)} × ${v<0?'('+neg(f(v))+')':f(v)}`;
+  out.push({wagons:`A ${f(p.m1)} kg railway wagon rolls at ${f(p.u1)} m/s into a ${f(p.m2)} kg wagon and they couple together.`,
+    carrom:`A ${f(p.m1)} kg carrom striker at ${f(p.u1)} m/s hits a ${f(p.m2)} kg coin.`,cannon:`A toy cannon (${f(p.m2)} kg) fires a ${f(p.m1)} kg ball.`,
+    skaters:`Two skaters, ${f(p.m1)} kg and ${f(p.m2)} kg, push each other apart on ice.`}[ex.id]+` (kg: kilograms; m/s: metres each second; a minus speed means moving left.)`);
+  out.push(`<b>Momentum</b> = mass × speed: how hard something is to stop. In a crash or a push, the <b>total momentum stays the same</b> before and after.`);
+  out.push(`Before: ${mul(p.m1,p.u1)} + ${mul(p.m2,p.u2)} ${eq(pr(f(p.m1*p.u1))+pr(f(p.m2*p.u2)),f(r.P))} <b>${neg(f(r.P))}</b> kg·m/s.`+(Math.abs(r.P)<1e-9?` Zero: nothing is moving yet.`:''));
+  out.push(`After, ${b1} has ${mul(p.m1,p.v1)} ${eq(pr(f(p.m1))*p.v1,f(r.q1))} ${neg(f(r.q1))}. ${b2[0].toUpperCase()+b2.slice(1)} gets the rest: ${neg(f(r.P))} − ${r.q1<0?'('+neg(f(r.q1))+')':f(r.q1)} ${eq(pr(f(r.P))-pr(f(r.q1)),f(r.q2))} ${neg(f(r.q2))}, so its speed is ${neg(f(r.q2))} ÷ ${f(p.m2)} ${eq(pr(f(r.q2))/p.m2,f(r.v2))} <b>${neg(f(r.v2))} m/s</b>`+(r.v2<0?` (moving left).`:`.`));
+  const push=ex.id==='cannon'||ex.id==='skaters', rel=r.dK/Math.max(r.Kb,r.Ka,1e-12);
+  if(!push&&rel>0.01) out.push(`Careful: that would give the pair more movement energy than they had (${f(r.Kb)} J before, ${f(r.Ka)} J after), with nothing pushing. That <b>cannot happen</b>; try a smaller "velocity after".`);
+  else if(!push&&p.u1>0&&p.v1>r.v2+0.01) out.push(`Careful: ${b1} would end up faster than ${b2} in front of it, as if it passed through it. That <b>cannot happen</b>.`);
+  else out.push(push&&p.u1===0&&p.u2===0?`They started still, so the total stays ${neg(f(r.P))}: one goes forward and the other goes back. The energy came from the ${ex.id==='cannon'?'explosion':'push'}.`
+    :Math.abs(p.v1-r.v2)<0.01?`They move off together. Some movement energy became sound and heat, but momentum is still the same.`:`Some movement energy may turn into sound and heat, but momentum is always kept.`);
+  out.push(`Try it: change the "velocity after" slider and watch ${b2}'s speed change so the total stays the same.`);
+  return out; },
 talk(p,r,ex){ const k=Math.max(r.Kb,r.Ka,1e-12), rel=r.dK/k;
   return [tx('t1',{m1:fmt(p.m1),u1:fmt(p.u1),m2:fmt(p.m2),u2:fmt(p.u2),P:fmt(r.P)}),
     tx('t2',{m1:fmt(p.m1),v1:fmt(p.v1),m2:fmt(p.m2),P:fmt(r.P),v2:fmt(r.v2)}),

@@ -24,6 +24,16 @@ examples:[
 ],
 calc(p){ const W=p.m*G, k=0.5*RHO*p.Cd*p.A/1e4, vt=Math.sqrt(W/k), t95=1.8318*vt/G; return {W,k,vt,t95,d95:vt*vt/G*1.1676,Am:p.A/1e4}; },
 vals(p,r,ex){ return [[tx('v.W'),nf(r.W)+' N'],[tx('v.A'),fmt(r.Am,4)+' m²'],[tx('v.k'),fmt(r.k,4)+' kg/m'],[tx('v.vt'),fmt(r.vt)+' m/s ('+fmt(r.vt*3.6)+' km/h)'],[tx('v.t95'),fmt(r.t95)+' s'],[tx('v.d95'),fmt(r.d95)+' m']]; },
+simple(p,r,ex){ const W=nf(r.W), vt=fmt(r.vt), mk=fmt(p.m,p.m<0.01?4:undefined), ms=p.m<1?`${fmt(p.m*1000)} g (grams)`:`${fmt(p.m)} kg (kilograms)`, out=[];
+  out.push({skydiver:`A skydiver of ${ms} jumps from a plane`,raindrop:`A raindrop of ${ms} falls from a cloud`,leaf:`A leaf of ${ms} falls from a tree`,shuttle:`A shuttlecock of ${ms} falls after a hit`}[ex.id]
+    +`. The area facing the air is ${fmt(p.A)} cm² (square centimetres)${p.Cd!==1?`, and its shape number is ${fmt(p.Cd)} (bigger = catches more air)`:''}.`);
+  out.push(`Gravity pulls it down (its <b>weight</b>); the air pushes back (<b>drag</b>), harder the faster it falls.`);
+  out.push(`Weight = mass in kg × 9.8 = ${mk} × 9.8 = <b>${W} N</b> (newtons: the unit of force).`);
+  out.push(`It speeds up until the drag grows as big as the weight. Then the forces <b>balance</b> and the speed stops growing: the <b>terminal velocity</b>, here <b>${vt} m/s</b> (${fmt(r.vt*3.6)} km/h). It gets near that speed after about ${fmt(r.t95)} s.`);
+  out.push({skydiver:`Opening the parachute makes the area much bigger, so the balance comes at a safe, slow speed.`,raindrop:`That is why rain does not hit us at dangerous speeds.`,
+    leaf:`A small stone has much less area for its weight, so it falls far faster than the leaf. With no air at all, both would fall together.`,shuttle:`Its feathers catch lots of air for its tiny weight, so even a fast smash slows down quickly.`}[ex.id]+(ex.id==='skydiver'&&(p.m<30||p.m>150)?` (${ms} is not a real person's mass: just a what-if.)`:''));
+  out.push(`Try it: make the area 4 times bigger and watch the terminal speed halve.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{W:nf(r.W),vt:fmt(r.vt),kmh:fmt(r.vt*3.6)}), tx('t2',{vt:fmt(r.vt),t:fmt(r.t95)}), tx('t3',{v4:fmt(r.vt/2)}),
   tx('t4.'+ex.id,{vp:fmt(vterm(p.m,300000,1.5)),vs:fmt(VS),vt:fmt(r.vt)})]; },
 draw(c,W,H,p,r,t,ex){

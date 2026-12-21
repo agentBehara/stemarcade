@@ -38,6 +38,28 @@ calc(p){ const ser=p.m!==PAR, R=ser?p.R1+p.R2:p.R1*p.R2/(p.R1+p.R2), I=p.V/R;
   const I1=ser?I:p.V/p.R1, I2=ser?I:p.V/p.R2, V1=ser?I*p.R1:p.V, V2=ser?I*p.R2:p.V;
   return {ser,R,I,I1,I2,V1,V2,P1:V1*I1,P2:V2*I2,P:p.V*I}; },
 vals(p,r){ return [[tx('v.how'),tx(r.ser?'w.ser':'w.par')],[tx('v.R'),fmt(r.R)+' Ω'],[tx('v.I'),A(r.I)],['V₁ · V₂',fmt(r.V1)+' V · '+fmt(r.V2)+' V'],['I₁ · I₂',A(r.I1)+' · '+A(r.I2)],['P₁ · P₂',Wt(r.P1)+' · '+Wt(r.P2)],[tx('v.P'),Wt(r.P)]]; },
+simple(p,r,ex){ const V=fmt(p.V), R1=fmt(p.R1), R2=fmt(p.R2), out=[];
+  // one unit for a sum, so the parts and the total can be read together; "≈" if rounding makes them disagree in the last digit
+  const mA=Math.max(r.I1,r.I2,r.I)<0.1, Af=x=>mA?fmt(x*1000):fmt(x,x<0.01?4:undefined), Au=mA?' mA':' A';
+  const sumEq=(a,b,t,f)=>{ const n=s=>+s.replace(/,/g,''); return Math.abs(n(f(a))+n(f(b))-n(f(t)))<1e-9?' = ':' ≈ '; };
+  out.push({house:`A house has ${V} V mains (volts: how hard the electricity is pushed). Two lamps are on it: ${R1} Ω and ${R2} Ω (ohms: how much each holds the flow back).`,
+    fairy:`A string of fairy lights runs on ${V} V (volts: the push of the battery). Two groups of bulbs have ${R1} Ω and ${R2} Ω (ohms: how much each holds the flow back).`,
+    torch:`A torch has ${V} V from its cells (volts: their push) and two bulbs of ${R1} Ω and ${R2} Ω (ohms: how much each holds the flow back).`,
+    socket:`A phone charger (${R1} Ω) and a fan (${R2} Ω) share one ${V} V socket. Ohms (Ω) say how much each holds the flow back; volts (V) say how hard it is pushed.`,
+    wiring:`A home's ${V} V mains feeds two appliances of ${R1} Ω and ${R2} Ω (ohms: how much each holds the flow back). An <b>MCB</b> (a safety switch) cuts the power if more than ${MCB} A flows.`}[ex.id]);
+  if(r.ser){
+    out.push(`They are in <b>series</b>: one single path, like beads on one string. The same current goes through both, and the resistances add up.`);
+    out.push(`Total resistance = ${R1} + ${R2} = ${fmt(r.R)} Ω. Current = volts ÷ ohms = ${V} ÷ ${fmt(r.R)} = <b>${A(r.I)}</b>, through both of them.`);
+    out.push(`The ${V} V is shared: ${fmt(r.V1)} V + ${fmt(r.V2)} V${sumEq(r.V1,r.V2,p.V,fmt)}${V} V. `+(Math.abs(p.R1-p.R2)<1e-9?'Equal resistances share it equally.':'The bigger resistance gets the bigger share.')+` If one part breaks, the path is cut and <b>both</b> go off.`);
+  } else {
+    out.push(`They are in <b>parallel</b>: each has its own path, like two roads side by side. Each one gets the full ${V} V, and the currents add up.`);
+    out.push(`Current = volts ÷ ohms. First: ${V} ÷ ${R1} = ${Af(r.I1)}${Au}. Second: ${V} ÷ ${R2} = ${Af(r.I2)}${Au}.`);
+    out.push(`Total current = ${Af(r.I1)} + ${Af(r.I2)}${sumEq(r.I1,r.I2,r.I,Af)}<b>${Af(r.I)}${Au}</b>.`+(ex.id==='wiring'?'':' If one part breaks, the other keeps working.'));
+  }
+  if(ex.id==='wiring') out.push(r.I>MCB?`${A(r.I)} is more than ${MCB} A: an <b>overload</b>, so the MCB trips and cuts the power before the wires get too hot.`:`${A(r.I)} is below ${MCB} A, so the MCB stays on.`);
+  if(p.V>50) out.push(`Mains electricity can kill: only a licensed electrician works on it.`);
+  out.push(`Try it: switch the connection between series and parallel and watch the bulbs' glow and the moving dots (the current) change.`);
+  return out; },
 talk(p,r,ex){ if(ex.id==='wiring'){ const trip=r.I>MCB; return [tx(trip?'w1t':'w1',{I:A(r.I),P:Wt(r.P)}),tx(r.ser?'w2s':'w2'),tx('w3'),tx('w4'),tx('w5')]; }
   const o={V:fmt(p.V),R:fmt(r.R),I:A(r.I),I1:A(r.I1),I2:A(r.I2),V1:fmt(r.V1),V2:fmt(r.V2),P1:Wt(r.P1),P2:Wt(r.P2)};
   return [tx(r.ser?'t1s':'t1p',o),tx(r.ser?'t2s':'t2p',o),tx('t3'),tx('t4.'+ex.id)]; },

@@ -30,6 +30,29 @@ examples:[   // y0 = rest line of the wave, A = amplitude drawn (px)
 calc(p){ const F=p.f*(FU[p.fu]||1), Lm=p.L*(LU[p.Lu]||1); return {E:(+p.amp||1)*(+p.amp||1),F,Lm,v:F*Lm,T:1/F,wv:wvi(p.wv),k:2*Math.PI/Lm,w:2*Math.PI*F}; },
 vals(p,r,ex){ const v=[[tx('v.f'),Hz(r.F)],[tx('v.L'),Ls(r.Lm)],[tx('v.v'),Vs(r.v)],[tx('v.T'),Ts(r.T)],[tx('v.med'),tx('med.'+ex.id)]];
   if(r.wv===1) v.push(['k = 2π ÷ λ',sci(r.k)+' m⁻¹'],['ω = 2π f',sci(r.w)+' s⁻¹']); v.push([tx('v.E'),'× '+fmt(r.E,2)]); return v; },
+simple(p,r,ex){ const pl=x=>!isFinite(x)||x===0?fmt(x):(x>=1e12||x<1e-6)?sci(x):x>=0.01?fmt(x):String(+x.toPrecision(3)), out=[];
+  const F=pl(r.F)+' Hz', L=pl(r.Lm)+' m', v=pl(r.v)+' m/s', un=[p.fu!=='Hz'?`${fmt(p.f)} ${p.fu} = ${F}`:'',p.Lu!=='m'?`${fmt(p.L)} ${p.Lu} = ${L}`:''].filter(Boolean), unitNote=un.length?` (${un.join('; ')})`:'';
+  out.push({sea:`Sea waves roll onto a beach. The frequency is ${F} (hertz: waves passing each second) and the crests are ${L} apart (the <b>wavelength</b>).`,
+    guitar:`A plucked guitar string shakes back and forth. Its frequency is ${F} (hertz: shakes each second) and the wave on it is ${L} long (the <b>wavelength</b>).`,
+    radio:`An FM radio station sends out radio waves. The frequency is ${F} (hertz: waves each second) and each wave is ${L} long (the <b>wavelength</b>).`,
+    scan:`An ultrasound scanner sends very high sound into the body to make a picture. The frequency is ${F} (hertz: waves each second), the wavelength ${L}.`,
+    speaker:`A loudspeaker cone pushes the air back and forth. The frequency is ${F} (hertz: pushes each second) and each wave is ${L} long (the <b>wavelength</b>).`}[ex.id]+unitNote);
+  if(r.wv===3||r.wv===4){
+    out.push(`A wave carries energy along a string. When a short wave (a <b>pulse</b>) reaches the end of the string, it bounces back: <b>reflection</b>.`);
+    out.push(r.wv===3?`Here the end is <b>clamped</b> (fixed): the wall pulls back, so the pulse comes back <b>upside down</b>.`:`Here the end is <b>free</b> (a ring that can slide): the end swings up, so the pulse comes back the <b>same way up</b>.`);
+    out.push(`Its speed, ${v}, and its shape stay the same after the bounce.`);
+  } else {
+    out.push(r.wv===2?`In this wave the particles move back and forth along the way the wave goes: crowded parts (compressions) and spread-out parts (rarefactions). The wave moves on; the particles stay near home.`
+      :`A wave carries energy, not the water or string itself: each point only moves up and down while the pattern moves on.`+(r.wv===1?` The formula on the board just says where each point is at each moment.`:''));
+    out.push(`In 1 second, ${pl(r.F)} waves pass, each ${L} long. So <b>wave speed = frequency × wavelength</b> = ${pl(r.F)} × ${pl(r.Lm)} = <b>${v}</b>.`);
+    const real={radio:[3e8,'300,000,000 m/s, the speed of light'],speaker:[340,'about 340 m/s in air'],scan:[1500,'about 1,500 m/s in the body']}[ex.id];
+    if(real&&Math.abs(r.v/real[0]-1)>0.1) out.push(`Careful: real ${ex.id==='radio'?'radio waves':'sound'} travels at ${real[1]}. `+(ex.id==='radio'&&r.v>3e8?`Nothing can go faster than light, so these two numbers cannot both be true.`:`So with this frequency the real wavelength would be different.`));
+    else if(r.T>=1) out.push(`One full wave passes every 1 ÷ ${pl(r.F)} = ${fmt(r.T)} seconds (the <b>period</b>).`);
+    else if(r.T>=0.001) out.push(`One full wave passes every 1,000 ÷ ${pl(r.F)} = ${fmt(r.T*1000)} ms (milliseconds: thousandths of a second). That is the <b>period</b>.`);
+  }
+  if(Math.abs((+p.amp||1)-1)>1e-9) out.push(`The wave is ${fmt(+p.amp)} times as tall (<b>amplitude</b>), so it carries ${fmt(+p.amp)} × ${fmt(+p.amp)} = ${fmt(r.E,2)} times the energy.`);
+  out.push(r.wv>=3?`Try it: switch between the fixed end and the free end and watch which way up the pulse comes back.`:`Try it: raise the frequency slider and watch the "wave travels" speed grow.`);
+  return out; },
 talk(p,r,ex){ const o={k:sci(r.k),w:sci(r.w),v:Vs(r.v),T:Ts(r.T),L:Ls(r.Lm)}, t6=tx('t6',{a:fmt(+p.amp||1),E:fmt(r.E,2)});
   if(r.wv>=3) return [tx(r.wv===3?'b1':'b2',o),tx('b3'),tx('b4'),tx('t4.'+ex.id),t6];
   if(r.wv===1) return [tx('y1',o),tx('y2',o),tx('y3'),tx('t4.'+ex.id),t6];

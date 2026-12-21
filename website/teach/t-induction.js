@@ -70,6 +70,27 @@ vals(p,r,ex){
   if(ex&&ex.mot) return [[tx('v.B'),s3(p.B)+' mT'],[tx('v.l'),fmt(p.l)+' m'],[tx('v.v'),fmt(p.v)+' m/s'],[tx('v.E'),Es(r.Em)]];
   if(ex&&ex.self) return [[tx('v.N'),fmt(p.N)],[tx('v.L'),s3(r.L*1000)+' mH'],[tx('v.I'),fmt(p.I)+' A'],[tx('v.dt'),s3(p.dt)+' ms'],[tx('v.E'),Es(r.Es)],[tx('v.U'),s3(r.U*1000)+' mJ']];
   return [[tx('v.N'),fmt(p.N)],[tx('v.Phi'),sci(r.Phi)+' Wb'],[tx('v.dt'),s3(p.dt)+' ms'],[tx('v.rate'),sci(r.rate)+' Wb/s'],[tx('v.E'),Es(r.E)]]; },
+simple(p,r,ex){ const out=[];
+  if(ex.mot){
+    out.push(`A plane's metal wing, ${fmt(p.l)} m long, flies at ${fmt(p.v)} m/s through the Earth's weak magnetic field (${s3(p.B)} mT, millitesla: a unit of magnet strength).`);
+    out.push(`When a metal rod <b>moves through</b> a magnetic field, it sweeps across the field and a <b>voltage</b> appears between its ends: <b>induction</b>.`);
+    out.push(`Voltage = field × length × speed ÷ 1,000 = ${s3(p.B)} × ${fmt(p.l)} × ${fmt(p.v)} ÷ 1,000 = <b>${Es(r.Em)}</b>${r.Em<1?' (mV: thousandths of a volt)':''}.`);
+    out.push(`Earth's field is so weak that even a big fast wing makes only a tiny voltage. In a strong lab magnet, a sliding rod makes much more.`);
+    out.push(`Try it: double the speed slider and watch the voltage double.`); return out; }
+  if(ex.self){
+    out.push(`A coil of ${fmt(p.N)} turns carries ${fmt(p.I)} A from one small cell. When the switch opens, the current stops in ${s3(p.dt)} ms (thousandths of a second).`);
+    out.push(`A coil <b>fights any change</b> in its own current. Stop the current suddenly and the coil makes a big voltage, trying to keep it flowing: <b>self-induction</b>.`);
+    out.push(`Here that jump is about <b>${Es(r.Es)}</b>${r.Es>=1000?' (kV: thousands of volts)':r.Es<1?' (mV: thousandths of a volt)':''}. `+(r.Es>=80?`That is far more than the small cell's own voltage, enough to make the neon lamp flash.`:`That is not enough to light a neon lamp (it needs about 80 V).`)+` The energy stored in the coil is ${s3(r.U*1000)} mJ (thousandths of a joule).`);
+    out.push(`The faster the switch-off, the bigger the jump. Car spark plugs use this idea. In school, use only one small cell for this.`);
+    out.push(`Try it: make the switch-off time shorter and watch the voltage jump grow.`); return out; }
+  out.push({dynamo:`A bicycle dynamo spins a magnet next to a coil of ${fmt(p.N)} turns.`,generator:`A power-station generator spins a huge coil of ${fmt(p.N)} turns in a strong magnet.`,cooktop:`An induction cooktop's coil makes a magnetic field that changes very fast under the pan.`,charger:`A wireless charger pad makes a changing magnetic field; the phone's coil of ${fmt(p.N)} turns picks it up.`}[ex.id]
+    +` The field is ${s3(p.B)} mT (millitesla: magnet strength) over ${fmt(p.A)} cm², and it changes in ${s3(p.dt)} ms (thousandths of a second).`);
+  out.push(`A <b>changing</b> magnetic field through a coil makes a <b>voltage</b> in it: <b>induction</b>. More turns, a stronger field, a bigger coil or a <b>faster</b> change all give more voltage.`);
+  out.push(`Voltage = turns × field × area ÷ time ÷ 10,000 (that number just fixes the units) = ${fmt(p.N)} × ${s3(p.B)} × ${fmt(p.A)} ÷ ${s3(p.dt)} ÷ 10,000 = <b>${Es(r.E)}</b>`+(r.E<1?' (mV: thousandths of a volt).':r.E>=1000?' (kV: thousands of volts).':'.'));
+  out.push(`The current it drives pushes <b>against</b> the change. That is why a dynamo gets harder to pedal when its lamp is on.`
+    +{dynamo:'',generator:` Power lines from a generator can kill: keep away.`,cooktop:` The pan heats up, but only iron or steel pans work.`,charger:` The coils must be close and lined up.`}[ex.id]);
+  out.push(`Try it: make the time slider shorter (a faster change) and watch the voltage grow.`);
+  return out; },
 talk(p,r,ex){
   if(ex&&ex.mot) return [tx('t1m',{l:fmt(p.l),v:fmt(p.v),B:s3(p.B),E:Es(r.Em)}),tx('t2m'),tx('t3m'),tx('t4.wing',{E:Es(r.Em)}),tx('t6')];
   if(ex&&ex.self) return [tx('t1s',{L:s3(r.L*1000),I:fmt(p.I),dt:s3(p.dt),E:Es(r.Es)}),tx('t2s'),tx('t3.neon'),tx('t4.neon',{U:s3(r.U*1000)}),tx('t7')];

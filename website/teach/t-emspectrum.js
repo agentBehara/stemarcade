@@ -34,6 +34,16 @@ examples:[
 ],
 calc(p){ const f=clamp(p.m,1,9.99)*Math.pow(10,Math.round(clamp(p.e,3,20))), L=C/f; return {f,L,band:bandOf(f),size:sizeOf(L)}; },
 vals(p,r,ex){ return [[tx('v.f'),sci(r.f)+' Hz'],[tx('v.L'),lam(r.L)],[tx('v.band'),tx('b.'+r.band)],[tx('v.size'),tx('sz.'+r.size)],[tx('v.c'),'3 × 10⁸ m/s'],[tx('v.E'),ev(HEV*r.f)+' eV']]; },
+simple(p,r,ex){ const e=Math.round(clamp(p.e,3,20)), m=clamp(p.m,1,9.99), out=[];
+  const fN=r.f<1e12?fmt(r.f):sci(r.f), big=r.f<1e12?fN:`${fN} (10${sup(e)} means 1 with ${e} zeros after it)`;
+  const LN={km:'km (kilometres)',m:'m (metres)',cm:'cm (centimetres)',mm:'mm (millimetres)','µm':'µm (micrometres: millionths of a metre)',nm:'nm (nanometres: billionths of a metre)',pm:'pm (picometres: trillionths of a metre)',fm:'fm (femtometres: tiny, the size of an atom\'s centre)'};
+  const Lt=lam(r.L), Lu=Lt.split(' ')[1], own={fm:'radio',micro:'micro',remote:'ir',xray:'xray'}[ex.id];
+  out.push({fm:`An FM radio station sends out waves.`,micro:`A microwave oven heats food with invisible waves.`,remote:`A TV remote flashes an invisible light to the TV.`,xray:`A hospital X-ray machine takes a picture of bones.`}[ex.id]+` The waves shake ${big} times each second: the <b>frequency</b> is ${fN} Hz (hertz: waves per second).`);
+  out.push(`Radio, light, X-rays and the rest are all the <b>same kind of wave</b>: they travel at the speed of light, 300,000,000 m/s, and differ only in how fast they shake.`);
+  out.push(`Wavelength (the length of one wave) = speed ÷ frequency = 300,000,000 ÷ ${r.f<1e12?fN:'('+fN+')'} = <b>${Lt.replace(Lu,LN[Lu]||Lu)}</b>, about the size of ${tx('sz.'+r.size)}.`);
+  out.push(`That puts it in the <b>${tx('b.'+r.band)}</b> part of the spectrum`+(r.band!==own?` (no longer what a real ${ {fm:'radio station',micro:'microwave oven',remote:'TV remote',xray:'X-ray machine'}[ex.id]} uses)`:'')+`. `+tx('t2.'+r.band));
+  out.push(`Try it: raise the "power of 10" slider by 1 and watch the wavelength get 10 times shorter.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{f:sci(r.f),L:lam(r.L),s:tx('sz.'+r.size)}), tx('t2.'+r.band), tx('t3',{L2:lam(r.L/2)}), tx('t4.'+ex.id), tx('t5',{f:sci(r.f)}), tx('t6'), tx('t7',{E:ev(HEV*r.f),fx:tx('fx.'+fxOf(HEV*r.f))})]; },
 draw(c,W,H,p,r,t,ex){
   const done=t>=999, T=done?0:t, ink=THEME.ink;

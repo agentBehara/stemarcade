@@ -35,6 +35,28 @@ vals(p,r,ex){ if(ex.id==='adder'){ const [s0,c0]=FA(r.a,r.b,0), [s1,c1]=FA(r.a,r
   const v=[[tx('v.g'),tx('g.'+r.G)],[tx('v.A')+' ('+exT(this,ex,'a')+')',String(r.a)]];
   if(!r.one) v.push([tx('v.B')+' ('+exT(this,ex,'b')+')',String(r.b)]);
   v.push([tx('v.Y')+' ('+exT(this,ex,'y')+')',r.y+' · '+tx(r.y?'on':'off')]); return v; },
+simple(p,r,ex){ const a=r.a, b=r.b, out=[], yn=v=>v?'1 (yes, on)':'0 (no, off)';
+  const rule={and:'<b>AND</b> gives 1 only when A <b>and</b> B are both 1.',or:'<b>OR</b> gives 1 when A <b>or</b> B (or both) is 1.',not:'<b>NOT</b> flips its input: 0 becomes 1, 1 becomes 0.',
+    xor:'<b>XOR</b> gives 1 only when A and B are <b>different</b>.',nand:'<b>NAND</b> is AND then flipped: it gives 0 only when A and B are both 1.',nor:'<b>NOR</b> is OR then flipped: it gives 1 only when A and B are both 0.'};
+  if(ex.id==='adder'){ const s=a^b, c=a&b;
+    out.push(`A computer adds numbers using only 0s and 1s (<b>binary</b>). Here it adds two single digits: ${a} + ${b}.`);
+    out.push(`Two gates do it: an XOR gate gives the <b>sum</b> digit (1 when the digits differ) and an AND gate gives the <b>carry</b> (1 when both are 1).`);
+    out.push(`Sum = ${s}, carry = ${c}, so ${a} + ${b} = <b>${c?'10':s}</b> in binary`+(c?`, which means two (like "carry 1" in normal adding).`:`, which is ${s} in normal numbers.`));
+    out.push(`Chaining many of these, each carry passing to the next column, lets a chip add big numbers.`);
+    out.push(`Try it: set both inputs to 1 and watch the carry C become 1.`); return out; }
+  if(ex.id==='demorgan'){ const D=DM(r.G), nand=r.G==='nand', y=D.f(a,b);
+    out.push(`Two different circuits can do exactly the same job. Here A = ${a} and B = ${b}.`);
+    out.push(nand?`<b>De Morgan's rule</b>: "NOT (A AND B)" is the same as "(NOT A) OR (NOT B)". Flip the whole thing, and AND turns into OR.`:`<b>De Morgan's rule</b>: "NOT (A OR B)" is the same as "(NOT A) AND (NOT B)". Flip the whole thing, and OR turns into AND.`);
+    out.push(`Check: ${nand?`A AND B = ${a&b}, flipped = ${y}. NOT A = ${1-a}, NOT B = ${1-b}, OR of them = ${D.g(a,b)}`:`A OR B = ${a|b}, flipped = ${y}. NOT A = ${1-a}, NOT B = ${1-b}, AND of them = ${D.g(a,b)}`}. <b>Both give ${y}</b>, and they agree in all 4 rows of the table.`);
+    out.push(`Chip makers use this to build any circuit from just one cheap kind of gate.`);
+    out.push(`Try it: flip the inputs and check that both sides still match.`); return out; }
+  const la=exT(this,ex,'a'), lb=exT(this,ex,'b'), ly=exT(this,ex,'y');
+  out.push(`Input A = ${la}${r.one?'':`, input B = ${lb}`}. The output is the ${ly}. Each is 1 (yes, on) or 0 (no, off).`);
+  out.push(`A <b>logic gate</b> is a tiny switch circuit that makes a yes/no decision. `+rule[r.G]);
+  out.push(`Now A = ${a}${r.one?'':` and B = ${b}`}, so the output is <b>${yn(r.y)}</b>: the ${ly} is <b>${r.y?'on':'off'}</b>.`);
+  out.push(`The truth table (the list of every possible input) has ${r.tab.length} rows; the output is 1 in ${r.ones} of them.`+(ex.id==='seatbelt'?' Always buckle up.':ex.id==='stairs'?' Real stair wiring is fitted only by a licensed electrician.':''));
+  out.push(`Try it: flip the inputs and watch the ${ly} change, and find the matching row in the truth table.`);
+  return out; },
 talk(p,r,ex){ if(ex.id==='adder'){ const [s1,c1]=FA(r.a,r.b,1), o={a:r.a,b:r.b,s:r.a^r.b,c:r.a&r.b,s1,c1}; return [tx('ta.1',o),tx('ta.2',o),tx('ta.3'),tx('ta.4'),tx('t5')]; }
   if(ex.id==='demorgan'){ const D=DM(r.G), o={L:D.L,R:D.R,a:r.a,b:r.b,y:D.f(r.a,r.b)}; return [tx('td.1',o),tx('td.2',o),tx('td.3'),tx('td.4'),tx('t5')]; }
   return [tx(r.one?'t1n':'t1',{a:r.a,b:r.b,y:r.y,g:tx('g.'+r.G)})+' '+exT(this,ex,'y')+': '+tx(r.y?'on':'off')+'.', tx('r.'+r.G),

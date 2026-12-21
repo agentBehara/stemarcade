@@ -23,6 +23,20 @@ calc(p){ const s1=Math.sin(p.th*RAD), s=p.n1*s1, s2=s/p.n2, tir=s2>1+1e-9, th2=t
 vals(p,r,ex){ const nm=n=>{ const m=matOf(n); return m?' ('+tx('mat.'+m)+')':''; };
   return [['n₁',fmt(p.n1)+nm(p.n1)],['n₂',fmt(p.n2)+nm(p.n2)],[tx('v.th1'),fmt(p.th)+'°'],['n₁ sin θ₁',fmt(r.s,3)],['sin θ₂',r.tir?fmt(r.s2,3)+' > 1':fmt(r.s2,3)],
     [tx('v.th2'),r.tir?tx('v.tir'):fmt(r.th2,1)+'°'],[tx('v.crit'),isFinite(r.crit)?fmt(r.crit,1)+'°':tx('v.nocrit')]]; },
+simple(p,r,ex){ const n1=fmt(p.n1), n2=fmt(p.n2), th=fmt(p.th), nm=(n,k)=>{ const m=matOf(n); return m?tx('mat.'+m):(ex.id==='fibre'?(k?'the coating':'the core'):'material '+(k?2:1)); }, sp=n=>fmt(Math.round(300000/n/1000)*1000), out=[];
+  out.push({pencil:`A pencil stands in a glass of water. Light from it travels to your eye`,pool:`You look down into a swimming pool. Light from the floor travels to your eye`,
+    fibre:`An optical fibre is a thin glass thread that carries internet signals. Light travels along it`,diamond:`Light bounces around inside a cut diamond`}[ex.id]+`, going from ${nm(p.n1)} into ${nm(p.n2,1)}. It hits the surface ${th}° away from straight-on.`);
+  out.push(`Light <b>bends</b> when it changes speed. The <b>refractive index</b> says how much a material slows light: light goes 300,000 km/s ÷ index. Here: about ${sp(p.n1)} km/s in ${nm(p.n1)} (index ${n1}), about ${sp(p.n2)} km/s in ${nm(p.n2,1)} (index ${n2}).`);
+  if(Math.abs(p.n1-p.n2)<1e-9) out.push(`Both sides have the same index, so the speed does not change and the light goes <b>straight on</b>.`);
+  else if(p.th===0) out.push(`It hits the surface straight-on (0°), so it does not bend at all, it only changes speed.`);
+  else if(r.tir) out.push(`Going into ${nm(p.n2,1)}, where light is faster, it bends away from the straight-on line. Beyond ${fmt(r.crit,1)}° (the <b>critical angle</b>) it cannot get out at all: ${th}° is more, so <b>all</b> the light reflects back inside. This is <b>total internal reflection</b>.`);
+  else out.push(`Going into ${nm(p.n2,1)}, where light is ${p.n2>p.n1?'slower':'faster'}, it bends <b>${p.n2>p.n1?'towards':'away from'}</b> the straight-on line: from ${th}° to <b>${fmt(r.th2,1)}°</b> (the board works this out with Snell's law).`+(p.n1>p.n2?` Past ${fmt(r.crit,1)}° (the critical angle) no light would get out.`:''));
+  out.push({pencil:`Your eye thinks light travels in straight lines, so the part under water looks shifted: the pencil looks <b>broken</b>.`,
+    pool:r.ratio<1?`Looking straight down, the pool looks only ${fmt(r.ratio,2)} of its real depth (${n2} ÷ ${n1}): a 2 m pool looks about ${fmt(2*r.ratio)} m deep. Check the depth before jumping in!`:r.ratio>1?`With these numbers the bottom would look deeper than it is: ${fmt(r.ratio,2)} times (${n2} ÷ ${n1}).`:`With equal indexes the pool looks exactly as deep as it is.`,
+    fibre:r.tir?`Bouncing like this again and again, the light stays inside the fibre for kilometres.`:`Some light leaks out here, so the signal gets weaker. Fibres are made so the light always hits at a big angle.`,
+    diamond:`Diamond's critical angle is tiny, so light bounces around inside many times before it escapes: that is the <b>sparkle</b>.`}[ex.id]);
+  out.push(`Try it: raise the angle slider${p.n1>p.n2?' past the critical angle and watch the ray stop leaving and reflect back':' and watch the bent ray change'}.`);
+  return out; },
 talk(p,r,ex){ const n1=fmt(p.n1), n2=fmt(p.n2);
   return [r.tir?tx('t1b',{n1,th:fmt(p.th),s:fmt(r.s,3),n2,s2:fmt(r.s2,3)}):tx('t1',{n1,th:fmt(p.th),s:fmt(r.s,3),n2,s2:fmt(r.s2,3),th2:fmt(r.th2,1)}),
     p.n1<p.n2?tx('t2a',{n1,n2}):p.n1>p.n2?tx('t2b',{n1,n2,c:fmt(r.crit,1)}):tx('t2c'),

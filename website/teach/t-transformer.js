@@ -20,6 +20,18 @@ examples:[
 ],
 calc(p){ const k=p.Ns/p.Np, Vs=p.Vp*k, Is=p.Ip/k; return {k,Vs,Is,P:p.Vp*p.Ip,type:Math.abs(k-1)<1e-9?'same':k>1?'up':'down'}; },
 vals(p,r,ex){ return [[tx('v.Vs'),fmt(r.Vs)+' V'],[tx('v.k'),'× '+fmt(r.k,3)],[tx('v.type'),tx('ty.'+r.type)],[tx('v.Is'),fmt(r.Is)+' A'],[tx('v.P'),fmt(r.P)+' W']]; },
+simple(p,r,ex){ const Vp=fmt(p.Vp), Np=fmt(p.Np), Ns=fmt(p.Ns), Vs=fmt(r.Vs), Ip=fmt(p.Ip), Is=fmt(r.Is), P=fmt(r.P), pr=s=>+String(s).replace(/,/g,''), out=[];
+  out.push({charger:`A phone charger takes ${Vp} V from the mains (volts: the electric push) and must give the phone a small voltage.`,station:`A power station makes ${Vp} V and must send it far along power lines.`,
+    doorbell:`A doorbell runs from ${Vp} V mains, but the bell button should be safe to touch.`,welder:`A welder takes ${Vp} V from the mains and needs a huge current to melt metal.`}[ex.id]
+    +` Its transformer has ${Np} turns of wire in the first (primary) coil and ${Ns} turns in the second (secondary) coil.`);
+  out.push(`AC in the first coil makes a <b>changing</b> magnetic field in the iron core, and that makes a voltage in the second coil. The voltage changes in the <b>same ratio as the turns</b>. It only works with AC, not a battery.`);
+  out.push(`Output voltage = ${Vp} × ${Ns} ÷ ${Np} = <b>${Vs} V</b>: a <b>${r.type==='up'?'step-up':r.type==='down'?'step-down':'same-voltage'}</b> transformer.`);
+  out.push(r.type==='same'?`Equal turns give the same voltage and current; such transformers only keep a device safely apart from the mains.`
+    :`Power in = power out (in a perfect transformer): ${Vp} × ${Ip} = ${P} W. So the output current = ${P} ÷ ${Vs} ${Math.abs(pr(P)/pr(Vs)-pr(Is))<=pr(Is)*1e-9+1e-9?'=':'≈'} <b>${Is} A</b>: `+(r.type==='up'?`higher voltage, <b>smaller</b> current.`:`lower voltage, <b>bigger</b> current.`));
+  out.push({charger:(r.Vs<=12?`A few volts is right for the phone.`:`${Vs} V would be far too much for a phone!`)+` The mains side can kill: never open a charger.`,station:`A small current means far less heat wasted in long wires. High-voltage lines can kill: stay well away.`,
+    doorbell:(r.Vs<=50?`The low voltage makes the bell wires safe;`:`${Vs} V is no longer a safe low voltage;`)+` the mains side is fitted only by a licensed electrician.`,welder:`That big current melts metal at the tip. Welding is done only by trained people with eye protection.`}[ex.id]);
+  out.push(`Try it: raise the secondary turns slider and watch the output voltage rise and the current fall.`);
+  return out; },
 talk(p,r,ex){ const v={Vp:fmt(p.Vp),Np:fmt(p.Np),Ns:fmt(p.Ns),Vs:fmt(r.Vs),k:fmt(r.k,3),kk:fmt(1/r.k,3),Ip:fmt(p.Ip),Is:fmt(r.Is),P:fmt(r.P)};
   return [tx('t1',v), tx('t2'+r.type,v), tx('t3'), tx('t4.'+ex.id,v)]; },
 draw(c,W,H,p,r,t,ex){

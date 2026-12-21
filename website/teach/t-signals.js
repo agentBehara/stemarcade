@@ -27,6 +27,16 @@ calc(p){ const n=clamp(Math.round(+p.bits||1),1,8), sr=clamp(Math.round(+p.sr||2
   const L=Math.pow(2,n), err=100/(2*(L>1?L-1:1)), an=N*Math.sqrt(c), ok=N<50, ber=ok?0:clamp((N-50)/60,0.02,0.5);
   return {n,sr,N,c,L,err,an,ok,ber,bpc:n*sr,bps:n*sr*1000}; },
 vals(p,r,ex){ return [[tx('v.L'),'2^'+r.n+' = '+r.L],[tx('v.bpc'),r.n+' × '+r.sr+' = '+r.bpc],[tx('v.err'),'± '+fmt(r.err,2)+' %'],[tx('v.an'),fmt(Math.min(r.an,999))+' %'],[tx('v.dig'),r.ok?tx('w.perfect'):fmt(r.ber*100,1)+' % '+tx('w.errors')]]; },
+simple(p,r,ex){ const out=[], two=Array(r.n).fill(2).join(' × ');
+  out.push({music:`A song is being recorded and copied.`,call:`Your voice travels in a phone call.`,ecg:`A hospital monitor records the heartbeat signal.`,morse:`A message is flashed with a torch in Morse code.`,space:`A space probe sends a picture back to Earth.`}[ex.id]
+    +` The smooth wave is measured ${r.sr} times per wave (<b>samples</b>), and each sample is stored with ${r.n} bit${r.n>1?'s':''} (a <b>bit</b> is one 0 or 1).`);
+  out.push(`An <b>analog</b> signal changes smoothly. A <b>digital</b> signal turns it into numbers sent as 0s and 1s, which can be read back exactly.`);
+  out.push(`${r.n} bit${r.n>1?'s give':' gives'} ${r.n>1?`2 × 2 … (${r.n} times) = `:''}<b>${r.L} levels</b> (steps) to choose from. Each sample is rounded to the nearest step, so it can be off by up to 100 ÷ (2 × ${r.L-1}) = <b>${fmt(r.err,2)} %</b> of the full height.`+(r.n===1?` With only 2 levels it is just on/off, like Morse code.`:''));
+  out.push(`One wave needs ${r.n} × ${r.sr} = <b>${r.bpc} bits</b>. More bits and samples give a closer copy but need more space.`+(r.sr<4?` ${r.sr} samples per wave is too few to follow the shape well.`:''));
+  out.push(r.ok?`With ${fmt(r.N)} % noise (unwanted crackle) and ${r.c} cop${r.c>1?'ies':'y'}, the analog copy is about ${fmt(r.an,0)} % noisy, but the 0s and 1s stay clearly above or below the middle line: the digital copy is <b>perfect</b>.`
+    :`With ${fmt(r.N)} % noise (unwanted crackle) some pulses cross the middle line, so about ${fmt(r.ber*100,1)} % of the bits are read wrong. Real systems add check bits to fix this.`);
+  out.push(`Try it: raise the noise slider past 50 % and watch the digital copy start to show errors.`);
+  return out; },
 talk(p,r,ex){ const o={n:r.n,L:r.L,sr:r.sr,bpc:r.bpc,err:fmt(r.err,2),N:fmt(r.N),c:r.c,an:fmt(r.an,0)};
   return [tx('t1',o),tx('t2'),tx(r.ok?'t3ok':'t3bad',o),tx('t4.'+ex.id),tx('t5'),tx(r.sr<4?'t6low':'t6',o)]; },
 draw(c,W,H,p,r,t,ex){

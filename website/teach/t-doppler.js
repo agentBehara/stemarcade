@@ -36,6 +36,18 @@ examples:[
 ],
 calc(p){ const fa=p.f*V/(V-p.vs), fb=p.f*V/(V+p.vs); return {fa,fb,df:fa-fb,la:(V-p.vs)/p.f,lb:(V+p.vs)/p.f,l0:V/p.f}; },
 vals(p,r,ex){ return [[tx('v.f'),fmt(p.f)+' Hz'],[tx('v.vs'),fmt(p.vs)+' m/s ('+fmt(p.vs*3.6)+' km/h)'],[tx('v.fa'),fmt(r.fa,1)+' Hz'],[tx('v.fb'),fmt(r.fb,1)+' Hz'],[tx('v.la'),fm(r.la)+' m'],[tx('v.lb'),fm(r.lb)+' m']]; },
+simple(p,r,ex){ const f=fmt(p.f), vs=fmt(p.vs), out=[];
+  out.push({ambulance:`An ambulance siren sends out sound at ${f} Hz`,train:`A train horn sends out sound at ${f} Hz`,bat:`A flying bat sends out a call at ${f} Hz`,race:`A race car's engine makes a sound at ${f} Hz`}[ex.id]
+    +` (hertz: sound waves each second; more waves per second = a higher note). `+(p.f>20000?` That is too high for people to hear. `:` `)+`It moves at ${vs} m/s (${fmt(p.vs*3.6)} km/h).`);
+  out.push(`Sound moves at about ${fmt(V)} m/s. A moving source <b>catches up</b> with its own waves in front, squeezing them, and leaves them stretched out behind. Squeezed waves sound <b>higher</b>.`);
+  if(p.vs<=0){ out.push(`It is standing still, so the waves are not squeezed: everyone hears the same ${f} Hz.`); }
+  else {
+    out.push(`In front: ${f} × ${fmt(V)} ÷ (${fmt(V)} − ${vs}) = <b>${fmt(r.fa,1)} Hz</b>, a higher note.`);
+    out.push(`Behind: ${f} × ${fmt(V)} ÷ (${fmt(V)} + ${vs}) = <b>${fmt(r.fb,1)} Hz</b>, a lower note. So as it passes, the note <b>drops</b> by ${fmt(r.df,1)} Hz: "neee-ooow".`);
+  }
+  out.push({ambulance:`The driver hears no change, because the siren moves with the driver.`,train:`Stand well back from a level crossing when a train passes.`,bat:`The echo from a moth comes back shifted too, telling the bat if the moth is coming closer or flying away.`,race:`Police radar and speed guns use the same idea with radio waves to measure speed.`}[ex.id]);
+  out.push(`Try it: raise the speed slider and watch the waves bunch up in front (marked "ahead").`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{f:fmt(p.f),vs:fmt(p.vs),fa:fmt(r.fa,1),fb:fmt(r.fb,1)}), tx('t2',{la:fm(r.la),l0:fm(r.l0)}), tx('t3'),
   tx('t4.'+ex.id,{fa:fmt(r.fa,1),fb:fmt(r.fb,1),df:fmt(r.df,1),kmh:fmt(p.vs*3.6)})]; },
 draw(c,W,H,p,r,t,ex){

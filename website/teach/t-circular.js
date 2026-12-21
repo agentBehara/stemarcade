@@ -64,6 +64,18 @@ examples:[
 ],
 calc(p){ const a=p.v*p.v/p.r, F=p.m*a, T=2*Math.PI*p.r/p.v; return {a,F,g:a/9.8,T,min:T/60,F4:4*F}; },
 vals(p,r,ex){ return [[tx('v.F'),fmt(r.F)+' N'],[tx('v.a'),fmt(r.a)+' m/s²'],[tx('v.g'),fmt(r.g)+' g'],[tx('v.T'),fmt(r.T)+' s']]; },
+simple(p,r,ex){ const m=fmt(p.m), v=fmt(p.v), rr_=fmt(p.r), F=fmt(r.F), pr=s=>+String(s).replace(/,/g,''), out=[];
+  out.push({car:`A ${m} kg car drives round a bend`,merry:`A ${m} kg child rides a merry-go-round`,sat:`A ${m} kg satellite circles the Earth`,dryer:`${m} kg of wet clothes spin in a dryer`,bank:`A ${m} kg racing car goes round a sloped (banked) track`,loop:`A ${m} kg rider goes round a roller-coaster loop`}[ex.id]
+    +` at ${v} m/s (metres each second), on a circle of radius ${rr_} m (metres from the centre to the path).`+(ex.id!=='sat'&&p.v>150?` (That speed is far beyond any real ${ {car:'car',merry:'merry-go-round',dryer:'dryer',bank:'race car',loop:'roller coaster'}[ex.id]}: just a what-if.)`:''));
+  out.push(`To go round a circle, something must keep <b>pulling towards the centre</b>, or it flies off in a straight line. Here it is the ${ {car:'grip (friction) of the road',merry:'pull of the rail',sat:"Earth's gravity",dryer:'push of the drum wall',bank:'sloped road pushing inwards',loop:'track pushing (and gravity)'}[ex.id]}.`);
+  out.push(`Force needed = mass × speed × speed ÷ radius = ${m} × ${v} × ${v} ÷ ${rr_} ${Math.abs(p.m*p.v*p.v/p.r-pr(F))<=pr(F)*1e-9+1e-9?'=':'≈'} <b>${F} N</b> (newtons). That is ${fmt(r.g)} times the pull of gravity on it.`);
+  out.push(`Twice as fast needs <b>4 times</b> the force (${fmt(r.F4)} N). One round takes ${r.T>=120?fmt(r.min)+' minutes':fmt(r.T)+' s'}.`);
+  if(ex.id==='loop'){ const Nt=p.m*p.v*p.v/p.r-p.m*9.8; out.push(Nt>=0?`At the top it is fast enough: the slowest safe speed there is ${fmt(Math.sqrt(9.8*p.r))} m/s.`:`<b>Too slow</b> for the top: below ${fmt(Math.sqrt(9.8*p.r))} m/s it would fall off the track, so real coasters have wheels under the rail.`); }
+  else out.push({car:`On a wet or oily road there is less grip, so the car can skid straight on: slow down before bends.`,merry:`Hold on with both hands: if you let go you fly off in a straight line, not outwards.`,
+    sat:Math.abs(p.v-7700)/7700<0.1?`It falls towards the Earth all the time, but moves sideways so fast that it keeps missing it.`:`Careful: a real satellite this high must go about 7,700 m/s. Much slower, it would fall; much faster, it would fly away.`,
+    dryer:`The clothes are held in, but the water slips through the holes and flies off: that is how they dry.`,bank:`Sloping the track lets the road itself push the car inwards, so it needs less grip.`}[ex.id]);
+  out.push(`Try it: double the speed slider and watch the force arrow grow 4 times.`);
+  return out; },
 talk(p,r,ex){ const o={m:fmt(p.m),v:fmt(p.v),r:fmt(p.r),F:fmt(r.F),F4:fmt(r.F4),T:fmt(r.T),min:fmt(r.min),g:fmt(r.g)};
   const th=fmt(Math.atan(p.v*p.v/(p.r*9.8))/RAD);
   const out=[tx('t1',o),tx('t2',o),tx('t3.'+ex.id),tx('t4.'+ex.id,Object.assign({th},o)),tx('t5',{w:fmt(p.v/p.r,3),a:fmt(r.a)}),tx('t6',{th})];

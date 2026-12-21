@@ -17,6 +17,15 @@ examples:[
 ],
 calc(p){ const s=Math.sin(p.th*RAD), co=Math.cos(p.th*RAD); const T=2*p.v*s/p.g, H=p.v*p.v*s*s/(2*p.g), R=p.v*p.v*Math.sin(2*p.th*RAD)/p.g; return {vx:p.v*co,vy:p.v*s,T,H,R}; },
 vals(p,r){ return [[tx('v.v'),fmt(p.v)+' m/s'],[tx('v.th'),fmt(p.th)+'°'],[tx('v.vx'),fmt(r.vx)+' m/s'],[tx('v.vy'),fmt(r.vy)+' m/s'],[tx('v.T'),fmt(r.T)+' s'],[tx('v.H'),fmt(r.H)+' m'],[tx('v.R'),fmt(r.R)+' m']]; },
+simple(p,r,ex){ const v=fmt(p.v), th=fmt(p.th), g=fmt(p.g), vx=fmt(r.vx), vy=fmt(r.vy), T=fmt(r.T), pr=s=>+String(s).replace(/,/g,''), eq=(x,y)=>Math.abs(x-pr(y))<=Math.abs(pr(y))*1e-9+1e-9?'=':'≈', out=[];
+  out.push({cricket:`A batter hits a cricket ball`,football:`A goalkeeper kicks the ball`,fountain:`A fountain shoots water`,jump:`A long jumper takes off`}[ex.id]+` at ${v} m/s (metres each second), ${th}° above the ground.`);
+  out.push(`Split the speed into two parts: <b>across</b>, which stays the same, and <b>up</b>, which gravity slows by ${g} m/s every second. Together they make a curved path.`);
+  out.push(`At ${th}°, the ${v} m/s splits into ${vx} m/s across and ${vy} m/s up (the board works this out from the angle).`);
+  out.push(`Time in the air = 2 × ${vy} ÷ ${g} ${eq(2*pr(vy)/p.g,T)} <b>${T} s</b> (up, then down again). Distance = ${vx} × ${T} ${eq(pr(vx)*pr(T),fmt(r.R))} <b>${fmt(r.R)} m</b>. Highest point = ${vy} × ${vy} ÷ (2 × ${g}) ${eq(pr(vy)*pr(vy)/(2*p.g),fmt(r.H))} <b>${fmt(r.H)} m</b>.`);
+  if(ex.id==='cricket') out.push(r.R>=70?`That clears the 70 m rope: a <b>six</b>! (Real balls go a little less because of air.)`:`That does not reach the 70 m rope: no six this time.`);
+  if(Math.abs(p.g-9.8)>0.05) out.push(`Gravity here is ${g}, not Earth's 9.8: ${p.g<9.8?'weaker gravity (like on the Moon, 1.6) lets it fly much farther':'stronger gravity pulls it down sooner'}.`);
+  out.push(`Try it: keep the speed and try different angles: 45° gives the longest distance when there is no air.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{v:fmt(p.v),th:fmt(p.th),vx:fmt(r.vx)}),tx('t2',{v:fmt(p.v),th:fmt(p.th),vy:fmt(r.vy),g:fmt(p.g)}),tx('t3',{T:fmt(r.T),R:fmt(r.R),H:fmt(r.H)}),tx('t4.'+ex.id),tx('t5',{g:fmt(p.g),t:fmt(r.T/2),x:fmt(r.R/2),H:fmt(r.H),vx:fmt(r.vx)})]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,ex.obj==='fountain'?'#1c3a63':null); const gy=H-90, x0=110;

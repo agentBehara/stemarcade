@@ -34,6 +34,28 @@ vals(p,r){ const b=body(p.M);
   if(r.v===1) return [[tx('v.M'),sci(r.Mk)+' kg ('+tx('b.'+b[0])+')'],[tx('v.R'),fmt(r.Rk)+' km'],[tx('v.g0'),sci(r.g0)+' m/s²'],[tx(r.ins?'v.d':'v.h'),fmt(Math.abs(r.h))+' km'],[tx('v.g'),sci(r.g)+' m/s²'],[tx('v.gr'),fmt(100*r.g/r.g0,1)+' %']];
   if(r.v===2) return [[tx('v.M'),sci(r.Mk)+' kg ('+tx('b.'+b[0])+')'],[tx('v.m'),sci(r.mk)+' kg'],[tx('v.r'),fmt(p.r)+' km'],[tx('v.U'),sci(r.U)+' J'],[tx('v.V'),sci(r.Vp)+' J/kg'],[tx('v.dU'),sci(r.dU)+' J']];
   return [[tx('v.M'),sci(r.Mk)+' kg ('+tx('b.'+b[0])+')'],[tx('v.m'),sci(r.mk)+' kg'],[tx('v.r'),fmt(p.r)+' km'],[tx('v.F'),sci(r.F)+' N'],[tx('v.g'),sci(r.g)+' m/s²'],[tx('v.F2'),sci(r.F2)+' N']]; },
+simple(p,r,ex){ const b=tx('b.'+body(p.M)[0]), out=[], pr=s=>+String(s).replace(/,/g,'');
+  let usedSci=false; const big=x=>{ const a=Math.abs(x), sg=x<0?'−':''; if(a===0||(a>=0.001&&a<1e6)) return sg+fmt(a,a<0.01?4:undefined); if(a<1e9) return sg+fmt(a/1e6)+' million'; if(a<1e12) return sg+fmt(a/1e9)+' billion'; usedSci=true; return sg+sci(a); };
+  const mk=r.mk, mS=big(mk)+' kg', isE=body(p.M)[0]==='earth';
+  out.push({apple:`An apple of ${mS} hangs on a tree`,moon:`The Moon (${mS}) circles the Earth`,sat:`A satellite of ${mS} circles the Earth`,planet:`An explorer of ${mS} stands on a planet`,core:`Imagine a ${mS} person deep inside the Earth`,rocket:`A rocket lifts a ${mS} load`}[ex.id]
+    +`, ${fmt(p.r)} km from the centre of ${b}`+(isE?` (its surface is ${fmt(r.Rk)} km from the centre).`:` (${fmt(p.M)} times Earth's mass; surface ${fmt(r.Rk)} km from the centre).`));
+  out.push(`Every two masses <b>pull</b> each other. Bigger masses pull harder; farther apart, the pull gets weaker fast: <b>twice as far</b> gives only <b>a quarter</b> of the pull.`);
+  if(r.v===1){
+    out.push(`Here gravity pulls <b>${big(r.g)} N on each kg</b> (newtons per kilogram). At the surface it is ${big(r.g0)}, so this is ${fmt(100*r.g/r.g0,1)} % of it.`);
+    out.push(r.ins?`You are ${fmt(r.d)} km below the surface. Only the part of the planet below you pulls you down; the rest pulls equally from all sides. So the pull falls steadily and is <b>0 at the very centre</b>.`
+      :`You are ${fmt(r.h)} km above the surface, so the pull is weaker${r.h>r.Rk?': more than one planet-radius up, it has dropped a lot':''}.`);
+    out.push(`Try it: move the distance slider from the centre outwards: the pull grows to the surface, then fades.`); }
+  else if(r.v===2){
+    out.push(`Lifting something away from ${b} takes energy. To lift this ${mS} from the surface up to here takes <b>${big(r.dU)} J</b> (joules: the unit of energy).`+(r.dU<0?` (Negative: here is below the surface, so it is downhill.)`:''));
+    out.push(`Scientists count gravity's stored energy as 0 very far away, so near a planet it is a negative number (${big(r.U)} J here): you would have to add energy to escape.`);
+    out.push(`Try it: move the distance slider out and watch the energy needed grow, then level off.`); }
+  else {
+    const F=r.mk*r.g;
+    out.push(`Here gravity pulls ${big(r.g)} N on each kg. So the pull = ${mS.replace(' kg','')} × ${big(r.g)} ${Math.abs(pr(fmt(mk))*pr(fmt(r.g))-pr(fmt(F)))<=Math.abs(F)*1e-9||mk>=1e12||r.g<0.01||F>=1e12?'=':'≈'} <b>${big(r.F)} N</b> (newtons). The ${ {moon:'Moon',planet:'explorer',core:'person',apple:'apple',sat:'satellite',rocket:'load'}[ex.id]} pulls back on ${b} just as hard.`);
+    out.push(`At twice the distance it would be a quarter: <b>${big(r.F2)} N</b>.`+(ex.id==='moon'?` This pull keeps the Moon in its orbit.`:ex.id==='sat'?` The satellite and the astronauts are falling around the Earth together, so they float.`:''));
+    out.push(`Try it: double the distance slider and watch the pull drop to a quarter.`); }
+  if(usedSci) out.splice(out.length-1,0,`(A number like 7.35 × 10²² means 7.35 with the decimal point moved 22 places right: a giant number.)`);
+  return out; },
 talk(p,r,ex){ const t4=tx('t4.'+ex.id,{g:sci(r.g)}), w=tx('t5',{g:sci(r.g)});
   if(r.v===1) return [tx('g1',{g:sci(r.g),g0:sci(r.g0),pc:fmt(100*r.g/r.g0,1)}),r.ins?tx('g2d',{d:fmt(r.d),R:fmt(r.Rk)}):tx('g2h',{h:fmt(r.h),R:fmt(r.Rk),gs:sci(r.gs)}),tx('g3'),t4,w];
   if(r.v===2) return [tx('u1',{U:sci(r.U),V:sci(r.Vp)}),tx('u2',{dU:sci(r.dU)}),tx('u3'),t4,w];

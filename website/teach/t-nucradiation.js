@@ -51,6 +51,36 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]];
   else if(r.md==='cont') v.push([tx('p.how'),tx(r.cont?'c.cont':'c.irr')],[tx('p.rad'),p.rad],[tx('p.d'),r.cont?'—':fmt(r.d)+' m'],[tx('p.tm'),fmt(r.tm)+' '+WJ('min')],[tx('v.H1'),fmt(r.H1,r.H1<1?3:1)+' µSv']);
   else v.push([tx('p.E'),fmt(r.E)+' mJ'],[tx('p.m'),fmt(r.mk)+' kg'],[tx('v.D'),fmt(r.D,3)+' '+MGY],['w_R ('+p.rad+')',String(r.w)],[tx('v.H'),fmt(r.H,3)+' '+MSV]);
   return v; },
+simple(p,r,ex){ const out=[], nm=['alpha','beta','gamma'], rad=nm[r.rd];
+  out.push({lab:`In a school lab, the teacher points a sealed radioactive source at a counter.`,mill:`A paper mill checks the paper's thickness with a beta source under it and a counter above it.`,
+    banana:`Even a banana is a tiny bit radioactive: it has natural potassium in it.`,house:`Radiation reaches us at home every day, from nature and from medicine.`,
+    nurse:`A nurse looks after a patient who had a scan with a radioactive tracer (a substance doctors use to see inside).`,worker:`A radiation worker wears a badge that records how much radiation they get.`}[ex.id]);
+  out.push(`Some atoms are unstable and shoot out <b>radiation</b>: alpha (heavy, slow particles), beta (fast electrons) or gamma (a wave like light). It can knock electrons off atoms, which can harm living cells.`);
+  if(r.md==='abg'){ const ab={'—':'nothing in between','📄':'a sheet of paper','Al 3 mm':'3 mm of aluminium','Pb 5 cm':'5 cm of lead'}[p.ab]||p.ab, c=r.C.map(v=>fmt(v,0)), sum=r.C.reduce((s,v)=>s+(+fmt(v,0).replace(/,/g,'')),0)+BG;
+    out.push(`With ${ab} and the counter ${fmt(r.x)} cm away, it counts each minute: alpha ${c[0]} + beta ${c[1]} + gamma ${c[2]} + 20 from the background ${fmt(sum)===fmt(r.tot,0)?'=':'≈'} <b>${fmt(r.tot,0)}</b>.`);
+    out.push(`Alpha is stopped by paper or a few cm of air, beta by a few mm of aluminium, and gamma only gets weaker through thick lead. ${r.C[0]<0.5&&r.C[1]<0.5?'Only gamma gets through here.':r.C[0]<0.5?'Alpha is already stopped here.':'All three still reach the counter.'}`);
+    out.push(`Try it: change the absorber or the distance and watch which counts drop to 0.`); }
+  else if(r.md==='act'){
+    out.push(`The counter saw ${fmt(r.N)} atoms break down (<b>decays</b>) in ${fmt(r.t)} s. <b>Activity</b> = decays ÷ time = ${fmt(r.N)} ÷ ${fmt(r.t)} = <b>${fmt(r.A)} Bq</b> (becquerels: decays each second).`);
+    out.push(r.N===0?`No decays counted means an activity of 0: nothing radioactive was detected.`:`That is ${fmt(r.A)} × 60 = ${fmt(r.A*60)} decays every minute.`+(ex.id==='banana'?` A real banana is about 15 Bq: far too small to matter.`:''));
+    out.push(`Try it: double the decays slider and watch the activity double.`); }
+  else if(r.md==='bg'){ const P=r.P.map(v=>fmt(v,v<0.1?3:undefined));
+    out.push(`Yearly dose in mSv (millisieverts: a unit for how much radiation the body gets): radon gas ${P[0]} + ground ${P[1]} + space ${P[2]} + food ${P[3]} + medical ${P[4]} + flights ${P[5]} ${Math.abs(P.reduce((a,v)=>a+ +v.replace(/,/g,''),0)-(+fmt(r.Btot).replace(/,/g,'')))<1e-9?'=':'≈'} <b>${fmt(r.Btot)} mSv</b>.`);
+    out.push(`This <b>background radiation</b> is natural and always around us. Radon, a gas from rocks, is usually the biggest part; airing the house lowers it.`);
+    out.push(`Try it: move the flight hours or radon slider and watch the bars grow.`); }
+  else if(r.md==='cont'){
+    out.push(r.cont?`<b>Contamination</b>: the ${rad} source is on or inside the body, so it keeps working however far you walk: about <b>${fmt(r.H1,r.H1<1?3:1)} µSv</b> (microsieverts: millionths of a sievert) in ${fmt(r.tm)} min.`
+      :!r.reach?`<b>Irradiation</b> from outside: ${rad} cannot even reach ${fmt(r.d)} m through the air, so the dose is about <b>0 µSv</b>.`
+      :`<b>Irradiation</b> from outside: at ${fmt(r.d)} m for ${fmt(r.tm)} min the body gets about <b>${fmt(r.H1,r.H1<1?3:1)} µSv</b> (microsieverts: millionths of a sievert). Step away and it stops: you do not become radioactive.`);
+    out.push(`Stay safe with <b>less time, more distance and shielding</b>. Contamination is stopped with gloves, washing and sealed sources.`);
+    out.push(`Try it: switch between source outside and source on/in you, then move the distance slider.`); }
+  else {
+    out.push(`<b>Absorbed dose</b> = energy ÷ body mass = ${fmt(r.E)} mJ (millijoules) ÷ ${fmt(r.mk)} kg = ${fmt(r.D,3)} mGy (milligray: energy taken in per kg).`);
+    out.push(`${rad[0].toUpperCase()+rad.slice(1)} does ${r.w===20?'20 times the harm':'normal harm'}, so the harm-counted dose = ${fmt(r.D,3)} × ${r.w} = <b>${fmt(r.H,3)} mSv</b> (millisieverts). A chest X-ray is about 0.02 mSv.`);
+    out.push(r.w===20?`Try it: switch the radiation to gamma and watch the dose in mSv drop 20 times.`:`Try it: switch the radiation to alpha and watch the dose in mSv jump 20 times.`); }
+  out.push(`General education only: radioactive sources are used only by trained staff. For any health question, see a doctor.`);
+  const t=out.splice(out.length-2,1); out.push(t[0]);
+  return out; },
 talk(p,r,ex){ const o={x:fmt(r.x),ab:p.ab,a:fmt(r.C[0],0),b:fmt(r.C[1],0),g:fmt(r.C[2],0),tot:fmt(r.tot,0),N:fmt(r.N),t:fmt(r.t),A:fmt(r.A),Am:fmt(r.A*60),fl:fmt(r.fl),rn:fmt(r.rn),
     rnd:fmt(r.P[0]),fld:fmt(r.P[5],3),B:fmt(r.Btot),rad:p.rad,d:fmt(r.d),tm:fmt(r.tm),H1:fmt(r.H1,r.H1<1?3:1),E:fmt(r.E),mk:fmt(r.mk),D:fmt(r.D,3),w:r.w,H:fmt(r.H,3)};
   const m=r.md, one=m==='cont'?tx(r.cont?'cont1c':(r.reach?'cont1i':'cont1n'),o):tx(m+'1',o);

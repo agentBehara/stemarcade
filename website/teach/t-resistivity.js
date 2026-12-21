@@ -34,6 +34,17 @@ calc(p){ const R=p.rho*p.L/p.A*0.01; let near=MATS[0], best=1e9; MATS.forEach(M=
   return {R,R2:2*R,Rh:R/2,near:near[0],col:near[2],P:230*230/R,T,al,k,RT:R*k,sig:1e8/p.rho}; },
 vals(p,r,ex){ return [[tx('v.mat'),tx('m.'+r.near)],[tx('v.rho'),fmt(p.rho)+' × 10⁻⁸ Ω·m'],[tx('v.L'),fm(p.L)+' m'],[tx('v.A'),fm(p.A)+' mm² = '+fm(p.A)+' × 10⁻⁶ m²'],[tx('v.R'),fm(r.R)+' Ω'],
   [tx('v.R2'),fm(r.R2)+' Ω'],[tx('v.Rh'),fm(r.Rh)+' Ω'],[tx('v.RT',{T:fmt(r.T)}),fm(r.RT)+' Ω'],[tx('v.sig'),fmt(r.sig/1e6)+' × 10⁶ S/m']]; },
+simple(p,r,ex){ const rho=fmt(p.rho), L=fm(p.L), A=fm(p.A), R=fm(r.R), m=tx('m.'+r.near), out=[];
+  out.push({cord:`An extension cord has a wire ${L} m long`,lab:`In the lab we test a wire ${L} m long`,heater:`A heater coil is a wire ${L} m long`,cable:`A power line cable is ${L} m long`,headlamp:`A car headlamp's filament is a tiny wire ${L} m long`}[ex.id]
+    +` and ${A} mm² thick (its cut end has an area of ${A} square millimetres). Its resistivity number is ${rho}, closest to <b>${m}</b>.`);
+  out.push(`<b>Resistance</b> is how much a wire holds back the electricity (in Ω, ohms). A <b>longer</b> wire resists more; a <b>thicker</b> wire resists less; some materials resist more than others (the <b>resistivity</b>).`);
+  out.push(`With these units, resistance = resistivity number × length ÷ area ÷ 100 = ${rho} × ${L} ÷ ${A} ÷ 100 = <b>${R} Ω</b>.`);
+  out.push(`Twice as long: ${fm(r.R2)} Ω. Twice the area (a thicker wire): ${fm(r.Rh)} Ω.`+(Math.abs(r.T-20)>=1?` Hot metal resists more: at ${fmt(r.T)} °C it becomes about ${fmt(r.k)} times bigger, <b>${fm(r.RT)} Ω</b>.`:''));
+  out.push({cord:`Thin, long cords get warm with big loads: wasted heat. Never overload a cord.`,lab:`Measure it for different lengths: the resistance grows in step with the length.`,
+    heater:`On 230 V mains this coil gives about ${fmt(r.P)} W of heat. Mains can kill: heaters are repaired only by a qualified person.`,cable:`Aluminium resists a bit more than copper, but it is much lighter and cheaper, so power lines use thick aluminium.`,
+    headlamp:`That is why a bulb takes a big rush of current at the moment it is switched on, when it is still cold.`}[ex.id]);
+  out.push(`Try it: double the length slider and watch the resistance double.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{rho:fmt(p.rho),L:fm(p.L),A:fm(p.A),R:fm(r.R)}), tx('t2',{R2:fm(r.R2),Rh:fm(r.Rh)}), tx('t3'),
   tx('t4.'+ex.id,{V:fm(10*r.R),W:fmt(100*r.R),P:fmt(r.P),Rc:fm(1.7*p.L/p.A*0.01),Rh:fm(r.Rh),RT:fm(r.RT),k:fmt(r.k)}),
   tx('t5',{m:tx('m.'+r.near),a:fmt(r.al,5),T:fmt(r.T),RT:fm(r.RT),k:fmt(r.k)}), tx('t6',{s:fmt(r.sig/1e6)})]; },

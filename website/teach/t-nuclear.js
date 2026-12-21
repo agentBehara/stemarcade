@@ -33,6 +33,16 @@ examples:[
 ],
 calc(p){ const dm=p.m*p.frac/100, E=dm/1000*C2; return {dm,E,coal:E/COAL}; },
 vals(p,r,ex){ return [[tx('v.m'),fmt(p.m)+' g'],[tx('v.frac'),fP(p.frac)+' %'],[tx('v.dm'),fM(r.dm)],[tx('v.E'),sci(r.E)+' J'],[tx('v.coal'),sci(r.coal)+' kg']]; },
+simple(p,r,ex){ const out=[];
+  const W=x=>{ const a=Math.abs(x); return a>=1e15?fmt(x/1e15)+' thousand trillion':a>=1e12?fmt(x/1e12)+' trillion':a>=1e9?fmt(x/1e9)+' billion':a>=1e6?fmt(x/1e6)+' million':fmt(x); };
+  out.push({plant:`A nuclear power plant uses ${fmt(p.m)} g (grams) of uranium fuel.`,sun:`Inside the Sun, ${fmt(p.m)} g (grams) of hydrogen fuses (joins) into helium.`,
+    medical:`A hospital's sealed cobalt-60 source (${fmt(p.m)} g) slowly gives out energy as gamma rays to treat cancer.`,space:`A space probe carries a ${fmt(p.m)} g (grams) plutonium "nuclear battery".`}[ex.id]+` Only ${fP(p.frac)} % of its mass turns into energy.`);
+  out.push(`In a nuclear reaction the pieces at the end weigh a tiny bit <b>less</b> than at the start. That missing mass becomes <b>energy</b>: every kilogram lost gives 90,000,000,000,000,000 J (joules), because light is so fast.`);
+  out.push(`Mass lost = ${fmt(p.m)} × ${fP(p.frac)} ÷ 100 = <b>${r.dm>=1?fmt(r.dm):String(+r.dm.toPrecision(3))} g</b>`+(r.dm<0.001?` = ${fM(r.dm)} (µg: millionths of a gram)`:r.dm<1?` = ${fM(r.dm)} (mg: thousandths of a gram)`:``)+`: far too little to see on a scale.`);
+  out.push(`Energy = mass lost in kg × 90,000,000,000,000,000 = about <b>${W(r.E)} J</b>. Burning coal, you would need about <b>${W(r.coal)} kg</b> for the same energy.`);
+  if(ex.id==='plant'||ex.id==='medical') out.push(`Nuclear sources are handled only by trained staff behind thick shielding.`);
+  out.push(`Try it: double the fuel mass slider and watch the energy bar double.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{dm:fM(r.dm),m:fmt(p.m),E:sci(r.E)}), tx('t2',{coal:sci(r.coal)}), tx('t3'), tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   const done=t>=999, P=4, u=done?1:(t%P)/P, ink=THEME.ink, id=ex.id;

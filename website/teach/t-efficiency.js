@@ -24,6 +24,17 @@ calc(p){ const Eu=p.Ein*p.eta/100; return {Eu,Ew:p.Ein-Eu}; },
 ma(p,ex){ const I=ex.id==='ramp'?3.5:1, M=I*p.eta/100; return ex.id==='ramp'?{I,M,load:p.Ein*p.eta/100,eff:p.Ein/3.5}:{I,M}; },
 vals(p,r,ex){ const v=[[tx('v.in'),fmt(p.Ein)+' J'],[tx('v.out'),fmt(r.Eu)+' J'],[tx('v.waste'),fmt(r.Ew)+' J'],[tx('v.eta'),fmt(p.eta)+' %'],[tx('v.check'),fmt(r.Eu)+' + '+fmt(r.Ew)+' = '+fmt(p.Ein)+' J']];
   if(ex.id==='well'||ex.id==='ramp'){ const m=this.ma(p,ex); v.push([tx('v.MA'),fmt(m.I)+' × '+fmt(p.eta)+' % = '+fmt(m.M,2)]); } return v; },
+simple(p,r,ex){ const I=fmt(p.Ein), U=fmt(r.Eu), Wd=fmt(r.Ew), e=fmt(p.eta), out=[];
+  out.push({well:`A pulley at a well lifts a bucket of water. We put in ${I} J (joules: the unit of energy) of effort.`,
+    ramp:`Workers push a box up a ramp into a truck. They put in ${I} J (joules: the unit of energy) of work.`,
+    bulb:`A bulb takes in ${I} J (joules: the unit of energy) of electricity every second. We want light from it.`,
+    gears:`A rider pushes the pedals with ${I} J (joules: the unit of energy). The chain and gears carry it to the back wheel.`}[ex.id]);
+  out.push(`No machine is perfect. Part of the energy does the job (<b>useful</b>), the rest is lost as heat and sound (<b>wasted</b>). <b>Efficiency</b> is the percent that is useful.`);
+  out.push(`Useful energy = ${I} × ${e} ÷ 100 = <b>${U} J</b>. `+{well:`That is the energy that really lifts the bucket.`,ramp:`That is the energy that really raises the box.`,bulb:`That is the energy that comes out as light each second.`,gears:`That is the energy that really turns the back wheel.`}[ex.id]);
+  out.push(p.eta>=100?`Wasted energy = ${I} − ${U} = 0 J. A real machine can <b>never</b> reach 100 %: there is always some friction (rubbing), so this is only a dream machine.`
+    :`Wasted energy = ${I} − ${U} = <b>${Wd} J</b>. Nothing is destroyed: useful + wasted is still ${I} J.`+(ex.id==='bulb'?` The wasted part comes out as heat, so a bulb with low efficiency gets hot.`:''));
+  out.push(`Try it: move the efficiency slider and watch the green "useful" band grow and the orange "wasted" band shrink.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{Eu:fmt(r.Eu),Ein:fmt(p.Ein),eta:fmt(p.eta)}),
   p.eta>=100?tx('t2i'):tx('t2',{Ew:fmt(r.Ew),Ein:fmt(p.Ein),Eu:fmt(r.Eu)}),
   tx('t3'), tx('t4.'+ex.id,{Ein:fmt(p.Ein),Eu:fmt(r.Eu),eta:fmt(p.eta)})].concat(ex.id==='well'||ex.id==='ramp'?(m=>[tx('ma.'+ex.id,{eta:fmt(p.eta),M:fmt(m.M,2),load:fmt(m.load||0),eff:fmt(m.eff||0)})])(this.ma(p,ex)):[]); },

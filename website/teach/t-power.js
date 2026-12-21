@@ -43,6 +43,23 @@ calc(p){ const I=p.P/p.V, Ed=p.P*p.h/1000, E=Ed*p.days; return {I,Ed,E,cost:E*p.
 vals(p,r,ex){ const U=tx('u.kwh'); if(ex.id==='iron'){ const Rr=p.V*p.V/p.P; return [[tx('v.I'),fmt(r.I)+' A'],[tx('v.R'),fmt(Rr)+' Ω'],[tx('v.H'),fmt(p.P*60/1000)+' kJ'],[tx('v.Ed'),fmt(r.Ed)+' '+U],[tx('v.cost'),fmt(r.cost)]]; }
   const o=[[tx('v.I'),fmt(r.I)+' A'],[tx('v.Ed'),fmt(r.Ed)+' '+U],[tx('v.E'),fmt(r.E)+' '+U+' = '+fmt(r.MJ)+' MJ'],[tx('v.cost'),fmt(r.cost)],[tx('v.yr'),fmt(r.yr)]];
   const R=REF[ex.id]; if(R){ const E2=R*p.h*p.days/1000; o.push([tx(ex.id+'.ref')+' ('+R+' W)',fmt(E2)+' '+U+' · '+fmt(E2*p.rate)]); } return o; },
+simple(p,r,ex){ const hrs=p.h===1?'hour':'hours', P=fmt(p.P), V=fmt(p.V), h=fmt(p.h), d=fmt(p.days), rt=fmt(p.rate), E=fmt(r.E), out=[];
+  const eqc=(a,b)=>a===b?'=':'≈', c2=eqc(fmt(+E.replace(/,/g,'')*p.rate),fmt(r.cost));
+  out.push({bill:`A ${P} W geyser (water heater) runs ${h} ${hrs} a day for ${d} days. Watts (W) say how fast it uses energy.`,
+    led:`An LED bulb of ${P} W is on ${h} ${hrs} a day for ${d} days. Watts (W) say how fast it uses energy.`,
+    ac:`An air conditioner of ${P} W runs ${h} ${hrs} a day for ${d} days. Watts (W) say how fast it uses energy.`,
+    phone:`A phone charger of ${P} W is plugged in ${h} ${hrs} a day for ${d} days. Watts (W) say how fast it uses energy.`,
+    iron:`An electric iron of ${P} W runs on ${V} V (volts: the electric push), ${h} ${hrs} a day.`}[ex.id]);
+  out.push(`<b>Energy used = power × time.</b> The bill counts energy in <b>units</b>: 1 unit (kWh) is 1,000 W working for 1 hour.`);
+  if(ex.id==='iron'){
+    out.push(`Current = power ÷ volts = ${P} ÷ ${V} = <b>${fmt(r.I)} A</b> (amperes: how much electricity flows). `+(r.I>12?`That is more than the fuse's 12 A, so the thin fuse wire <b>melts</b> and cuts the power. That keeps the wires from overheating.`:`That is below the fuse's 12 A, so the fuse is safe.`));
+    out.push(`All that energy becomes heat in the coil: in 1 minute, ${P} × 60 seconds = ${fmt(p.P*60)} J = <b>${fmt(p.P*60/1000)} kJ</b> (kilojoules: thousands of joules) of heat.`);
+  }
+  out.push(`Units = ${P} ÷ 1,000 × ${h} ${hrs} × ${d} days = <b>${E} units</b>.`);
+  out.push(`Cost = ${E} × ${rt} (price of one unit) ${c2} <b>${fmt(r.cost)}</b>.`+(REF[ex.id]?(E2=>` The ${ex.id==='led'?'old 60 W bulb':'75 W ceiling fan'} would use ${fmt(E2)} units instead, costing ${fmt(E2*p.rate)}.`)(REF[ex.id]*p.h*p.days/1000):''));
+  if(p.V>50) out.push(`Mains electricity can kill: read the meter from outside only, and leave wiring to a licensed electrician.`);
+  out.push(ex.id==='iron'?`Try it: raise the power slider and watch the fuse: above 12 A it melts.`:`Try it: change the hours a day slider and watch the meter and the bill change.`);
+  return out; },
 talk(p,r,ex){ const U=tx('u.kwh'), R=REF[ex.id], E2=R?R*p.h*p.days/1000:0;
   const o={P:fmt(p.P),V:fmt(p.V),I:fmt(r.I),kW:fmt(p.P/1000),h:fmt(p.h),d:fmt(p.days),E:fmt(r.E),U,cost:fmt(r.cost),save:fmt(Math.abs(E2-r.E)),saveC:fmt(Math.abs(E2-r.E)*p.rate),fE:fmt(E2),n:fmt(r.Ed>0?1/r.Ed:0)};
   if(ex.id==='iron'){ const Rr=p.V*p.V/p.P, H=r.I*r.I*Rr*60/1000; return [tx('j1',{I:fmt(r.I),R:fmt(Rr),H:fmt(H),V:fmt(p.V),P:fmt(p.P)}),tx('j2'),tx('j3'),tx('t1',o),tx('t2',o)]; }

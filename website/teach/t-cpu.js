@@ -49,6 +49,41 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]], F=r.F;
   else if(r.md==='mem') v.push([tx('p.g'),fmt(r.g)+' GB'],[tx('v.used'),fmt(r.used)+' GB'],[r.over>0?tx('v.over'):tx('v.free'),fmt(r.over>0?r.over:r.free)+' GB']);
   else v.push([tx('p.L'),fmt(r.L)],[tx('p.R'),fmt(r.R)],[tx('v.tc'),fmt(r.tc)],[tx('v.ti'),fmt(r.ti)]);
   return v; },
+simple(p,r,ex){ const out=[], F=r.F;
+  out.push({calc:`A calculator app adds ${r.a} + ${r.b}. Inside, the <b>CPU</b> (the chip that runs programs) follows 4 tiny instructions stored in memory.`,
+    game:`A gaming laptop must run a big job of 24 billion simple instructions. Its <b>CPU</b> is the chip that does them.`,
+    library:`The <b>CPU</b> (the chip that runs programs) keeps needing data. Getting it is like getting books: from your desk (fast) or from the library shelf (slow).`,
+    phone:`A phone keeps its start-up program, open apps and files in different kinds of memory.`,
+    app:`A program of ${fmt(r.L)} lines must be turned into machine code (the 0s and 1s the CPU understands).`,
+    washer:`A washing-machine chip runs a small program of ${fmt(r.L)} lines, turned into machine code (the 0s and 1s the chip understands).`}[ex.id]);
+  if(r.md==='fde'){ const ins=['LOAD 5','ADD 6','STORE 7','HALT'][F.i], st=['fetch','decode','execute'][F.st];
+    out.push(`The CPU repeats 3 stages for every instruction: <b>fetch</b> (get it from memory), <b>decode</b> (work out what it means), <b>execute</b> (do it).`);
+    out.push(`Step ${r.s} is the <b>${st}</b> stage of instruction ${F.i+1}, "${ins}". `+(F.st===0?`It is copied from memory into the CPU, and the program counter moves on to memory box ${F.pc}, where the next instruction waits.`
+      :F.st===1?`The control unit (the CPU's boss) reads it: ${['load a number','add a number','store the answer','stop'][F.op]}${F.op<3?' using memory box '+F.ad:''}.`
+      :[`The number in box 5 (${r.a}) goes into the result holder: it now holds ${F.acc}.`,`The ALU (the CPU's calculator) adds box 6 (${r.b}): the result holder now holds ${F.acc}.`,`The answer ${F.acc} is saved in memory box 7.`,`The program stops.`][F.op]));
+    out.push(`At the end, box 7 holds ${r.a} + ${r.b} = <b>${r.a+r.b}</b>. A real CPU does billions of these steps every second.`);
+    out.push(`Try it: move the cycle step slider one step at a time and watch the numbers move along the buses (the wires).`); }
+  else if(r.md==='clk'){
+    out.push(`A clock inside the CPU ticks ${fmt(r.f)} billion times a second (${fmt(r.f)} GHz, gigahertz). Each tick does one simple instruction. <b>Cores</b> are separate workers inside the CPU.`);
+    out.push(`One core: 24 billion ÷ ${fmt(r.f)} billion = <b>${fmt(r.t1)} s</b>. ${r.n} cores sharing it: 24 ÷ (${fmt(r.f)} × ${r.n}) = <b>${fmt(r.tn,3)} s</b>.`);
+    out.push(r.n>1?`More cores only help if the job can be split into parts done at the same time. A faster clock also makes the chip hotter.`:`With 1 core nothing is shared. A faster clock helps, but makes the chip hotter.`);
+    out.push(`Try it: double the cores slider and watch the job time halve.`); }
+  else if(r.md==='cache'){
+    out.push(`The <b>cache</b> is a small, very fast memory right next to the CPU. A <b>hit</b> (found in cache) takes 1 ns; a <b>miss</b> (fetch from the main memory) takes 50 ns. 1 ns = one billionth of a second.`);
+    out.push(`Of 100 reads: ${fmt(r.h)} hits × 1 + ${fmt(100-r.h)} misses × 50 = <b>${fmt(r.tot)} ns</b>, so ${fmt(r.tot)} ÷ 100 = <b>${fmt(r.avg)} ns</b> per read on average.`);
+    out.push(r.h>=100?`Every read is a hit: as fast as it can be. Real caches are small, so 100 % hits does not happen for long.`:r.h<=0?`No hits at all: every read waits for the slow main memory.`:`Even a few misses cost a lot, because each one is 50 times slower.`);
+    out.push(`Try it: raise the cache hits slider and watch the average time per read drop.`); }
+  else if(r.md==='mem'){
+    out.push(`<b>RAM</b> holds the apps you are using and empties when the power goes off. <b>ROM</b> keeps the start-up program. <b>Storage</b> keeps your files.`);
+    out.push(`RAM needed = 2 GB (the system) + ${r.k} apps × 0.5 GB = <b>${fmt(r.used)} GB</b> (gigabytes: billions of bytes).`);
+    out.push(r.over>0?`That is more than the ${fmt(r.g)} GB of RAM, so ${fmt(r.over)} GB is moved to storage, which is much slower: the phone <b>slows down</b>.`:`The phone has ${fmt(r.g)} GB, so ${fmt(r.free)} GB is still free and it runs smoothly.`);
+    out.push(`Try it: move the apps open slider and watch the RAM fill up or spill over into storage.`); }
+  else {
+    out.push(`A <b>compiler</b> translates the whole program once and saves it. An <b>interpreter</b> translates each line again every time the program runs.`);
+    out.push(`Run ${r.R} time${r.R>1?'s':''}: compiler = <b>${fmt(r.tc)}</b> line translations; interpreter = ${fmt(r.L)} × ${r.R} = <b>${fmt(r.ti)}</b>.`);
+    out.push(r.R===1?`For a single run they do the same work; the interpreter is handy while you are still fixing mistakes.`:`So a finished program that runs often is best compiled. An <b>assembler</b> turns each short code like ADD straight into one machine instruction.`);
+    out.push(`Try it: raise the "times the program runs" slider and watch the interpreter's count grow.`); }
+  return out; },
 talk(p,r,ex){ const F=r.F, o={s:r.s,a:r.a,b:r.b,sum:r.a+r.b,acc:F.acc,pc:F.pc,st:tx('st.'+F.st),f:fmt(r.f),n:r.n,t1:fmt(r.t1),tn:fmt(r.tn,3),tick:fmt(r.tick,3),
     h:fmt(r.h),m:fmt(100-r.h),tot:fmt(r.tot),avg:fmt(r.avg),g:fmt(r.g),k:r.k,used:fmt(r.used),free:fmt(Math.abs(r.free)),over:fmt(r.over),L:fmt(r.L),R:r.R,ti:fmt(r.ti),tc:fmt(r.tc)};
   const m=r.md, one=m==='fde'?tx('fde1.'+F.st,o):m==='mem'?tx(r.over>0?'mem1o':'mem1',o):tx(m+'1',o);

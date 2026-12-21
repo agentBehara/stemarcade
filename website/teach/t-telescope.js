@@ -36,6 +36,24 @@ vals(p,r,ex){ const v=[[tx('v.inst'),tx('i.'+r.k)]];
   if(r.k==='m') v.push([tx('v.L'),fmt(p.L)+' cm'],[tx('v.Mo'),fmt(r.Mo)+'×'],[tx('v.Me'),fmt(r.Me)+'×']);
   if(r.k==='t') v.push([tx('v.len'),fmt(r.len)+' cm']);
   v.push([tx('v.M'),fmt(r.M)+'×']); return v; },
+simple(p,r,ex){ const fo=fmt(p.fo), fe=fmt(p.fe), L=fmt(p.L), M=fmt(r.M), pr=s=>+String(s).replace(/,/g,''), eq=(x,s)=>Math.abs(x-pr(s))<=Math.abs(pr(s))*1e-9+1e-9?'=':'≈', out=[];
+  out.push({micro:`A school microscope shows tiny cells on a glass slide.`,tele:`An astronomer looks at the Moon through a telescope.`,reader:`A grandparent reads small print with a magnifying glass.`,binocular:`A fan watches a cricket match through binoculars.`}[ex.id]
+    +` A <b>${tx('i.'+r.k)}</b> makes things look bigger by making them fill more of what your eye sees.`);
+  out.push(`Each lens has a <b>focal length</b>: the distance at which it brings light to a point. A short focal length means a strong, very curved lens.`);
+  if(r.k==='t'){
+    out.push(`${ex.id==='binocular'?'Each side of the binoculars is a small telescope: a':'A telescope has a'} big front lens (${fo} cm focal length) and a small eyepiece (${fe} cm). It magnifies front ÷ eyepiece = ${fo} ÷ ${fe} ${eq(p.fo/p.fe,M)} <b>${M} times</b>.`);
+    out.push(`The tube must be about ${fo} + ${fe} = <b>${fmt(r.len)} cm</b> long. `+(r.M<1?`With a front lens shorter than the eyepiece, things look <b>smaller</b>: a backwards telescope.`:(ex.id==='binocular'?`Binoculars fold this path with prisms, so they stay short. The players look ${M} times bigger.`:`It cannot make a star bigger, but the Moon looks ${M} times wider.`)));
+    out.push(`<b>Never</b> point a telescope or binoculars at the Sun: the focused sunlight can blind you in a moment.`);
+  } else if(r.k==='m'){
+    out.push(`The lens near the slide (${fo} cm) magnifies first: tube length ÷ focal length = ${L} ÷ ${fo} ${eq(p.L/p.fo,fmt(r.Mo))} ${fmt(r.Mo)} times.`);
+    out.push(`The eyepiece (${fe} cm) magnifies again: 25 ÷ ${fe} ${eq(25/p.fe,fmt(r.Me))} ${fmt(r.Me)} times (25 cm is the normal reading distance). Together: ${fmt(r.Mo)} × ${fmt(r.Me)} ${eq(pr(fmt(r.Mo))*pr(fmt(r.Me)),M)} <b>${M} times</b>.`);
+    if(ex.id==='micro') out.push(`In the lab, start with the weakest lens and focus by moving the lens away from the slide, so it never hits the glass.`);
+  } else {
+    out.push(`A magnifier is one lens held close to the eye. It magnifies 1 + 25 ÷ ${fe} ${eq(1+25/p.fe,M)} <b>${M} times</b> (25 cm is the normal reading distance).`);
+    out.push(`A shorter focal length makes it stronger, but then it must be held very close to the page.`);
+  }
+  out.push(r.k==='t'?`Try it: make the eyepiece focal length smaller and watch the magnification grow.`:r.k==='m'?`Try it: make the objective focal length smaller and watch the magnification jump.`:`Try it: make the focal length smaller and watch the magnification grow.`);
+  return out; },
 talk(p,r,ex){ const v={fo:fmt(p.fo),fe:fmt(p.fe),L:fmt(p.L),M:fmt(r.M),Mo:fmt(r.Mo),Me:fmt(r.Me),len:fmt(r.len)};
   return [tx('t1'+r.k,v), tx('t2'+r.k), tx('t3'+r.k), tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

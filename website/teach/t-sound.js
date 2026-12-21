@@ -29,6 +29,19 @@ examples:[   // way = 2 for an echo (there and back), 1 for thunder; ref = dista
 calc(p){ const s=p.v*p.t; return {s,d2:s/2,d1:s}; },
 vals(p,r,ex){ const d=ex.way===2?r.d2:r.d1; const out=[[tx('v.v'),fmt(p.v)+' m/s'],[tx('v.t'),fm(p.t)+' s'],[tx('v.s'),fmt(r.s)+' m'],[tx('v.d'),fm(d)+' m ('+fm(d/1000)+' km)']];
   if(ex.way===2) out.push([tx('v.half'),fm(p.t/2)+' s']); return out; },
+simple(p,r,ex){ const v=fmt(p.v), t=fm(p.t), s=fmt(r.s,2), d=ex.way===2?r.d2:r.d1, out=[];
+  out.push({valley:`You shout in a valley and hear the echo (the sound bouncing back from a cliff) after ${t} s (seconds).`,
+    sonar:`A ship sends a sound pulse down to the sea bed and hears the echo come back after ${t} s (seconds).`,
+    bat:`A bat sends a click and hears the echo from an insect after ${t} s (seconds): ${fm(p.t*1000)} thousandths of a second.`,
+    thunder:`You see a lightning flash, then hear the thunder ${t} s (seconds) later.`}[ex.id]);
+  out.push(`Sound moves at a fixed <b>speed</b>, here ${v} m/s (metres each second). So <b>distance = speed × time</b>.`+(ex.way===2?` An echo goes <b>there and back</b>, so the object is half that distance away.`:` Light arrives almost at once, so only the sound's time counts.`));
+  out.push(`Distance the sound travels = ${v} × ${t} = <b>${s} m</b>.`);
+  if(ex.way===2) out.push(`Half of it, because of there and back: ${s} ÷ 2 = <b>${fm(d)} m</b>. `+{valley:`So the cliff is ${fm(d)} m away.`,sonar:`So the sea is ${fm(d)} m deep here.`,bat:`So the insect is ${fm(d)} m from the bat.`}[ex.id]);
+  else out.push((d<1000?`So the lightning struck only <b>${fm(d)} m</b> away. `:`So the lightning struck about <b>${fm(d/1000)} km</b> away (kilometres: 1 km = 1,000 m). `)+(p.t<30?`The gap is under 30 seconds: the storm is close, so go indoors.`:`Storms move fast: if the gap gets under 30 seconds, go indoors.`));
+  const air=ex.id!=='sonar', real=air?340:1500;
+  if(Math.abs(p.v/real-1)>0.15) out.push(`Careful: in ${air?'air':'sea water'} sound really goes about ${fmt(real)} m/s. ${v} m/s is ${p.v>real?'faster':'slower'}, like sound in ${p.v>=4000?'steel':p.v>=1200?'water':p.v>=250?'air':'a very cold or light gas'}.`);
+  out.push(`Try it: double the time slider and watch the ${ {valley:'cliff',sonar:'sea bed',bat:'insect',thunder:'lightning'}[ex.id]} distance double.`);
+  return out; },
 talk(p,r,ex){ const d=ex.way===2?r.d2:r.d1;
   return [ex.way===2?tx('t1.echo',{t:fm(p.t),s:fmt(r.s),d:fm(d)}):tx('t1.one',{t:fm(p.t),d:fmt(d),km:fm(d/1000)}),
     tx('t2',{v:fmt(p.v)}), tx(ex.way===2?'t3.echo':'t3.one'), tx('t4.'+ex.id,{d:fm(d),ms:fm(p.t*1000),km:fm(d/1000)}), tx('t5'), tx('t6')]; },

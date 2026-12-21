@@ -33,6 +33,26 @@ vals(p,r,ex){ if(ex.id==='rearview'){ const q=cvx(p); return [[tx('v.dev'),tx('w
   const k=cart(p,r,ex);
   return [[tx('v.dev'),tx(k.mir?'w.mirror':'w.lens')],[tx('v.f'),'f = '+sg(k.fC)+' cm'],[tx('v.u'),'u = '+sg(k.uC)+' cm'],[tx('v.v'),r.inf?'v = ∞':'v = '+sg(k.vC,2)+' cm'],
     [tx('v.m'),r.inf?'—':'m = '+sg(r.m,2)],[tx('v.nat'),nature(r)]].concat(k.mir?[]:[[tx('v.P'),'P = 100 ÷ f = '+sg(100/k.fC,2)+' D']]); },
+simple(p,r,ex){ const f=fmt(p.f), u=fmt(p.u), out=[], mir=ex.dev==='mirror';
+  out.push({magnifier:`You hold a magnifying glass (a convex lens, thicker in the middle) ${u} cm from a small object. Its focal length is ${f} cm.`,
+    camera:`A camera lens with a focal length of ${f} cm looks at a person ${u} cm away.`,
+    projector:`A projector lens (focal length ${f} cm) has the slide ${u} cm behind it, and throws the picture onto a far screen.`,
+    headlight:`A car headlight has a curved-in (concave) mirror with a focal length of ${f} cm. The bulb sits ${u} cm in front of it.`,
+    rearview:`A car's wing mirror bulges out (a <b>convex</b> mirror), focal length ${f} cm. A car behind is ${u} cm away.`}[ex.id]);
+  if(ex.id==='rearview'){ const q=cvx(p), v=fmt(q.v,2), m=fmt(q.m,2);
+    out.push(`A mirror that bulges out spreads light apart, so it always shows an image that is the right way up and <b>smaller</b>, and it seems to be behind the mirror.`);
+    out.push(`Here the image seems ${v} cm behind the mirror. Its size is ${v} ÷ ${u} ${fmt(+v.replace(/,/g,'')/p.u,2)===m?'=':'≈'} <b>${m}</b> times the real car: smaller.`);
+    out.push(`That is why a small mirror can show a wide road behind you, but cars look farther away than they really are.`);
+    out.push(`Try it: move the object distance slider: the image stays upright and small, wherever the car is.`); return out; }
+  out.push(`A ${mir?'curved-in mirror reflects':'convex lens bends'} light to a point called the <b>focus</b> (F), ${f} cm away: the focal length. Where the object stands compared with F decides the picture (the <b>image</b>).`);
+  if(r.inf){ out.push(`The object is exactly at F (${u} cm = ${f} cm). The light leaves as a <b>parallel beam</b> and never meets again, so no image forms.`);
+    out.push(mir?`That is just what a headlight wants: a straight, strong beam down the road.`:`Move it a little closer and you get a magnified image; a little farther and the image forms far away.`); }
+  else { const v=fmt(Math.abs(r.vr),2), M=fmt(r.M,2), side=r.real?(mir?'in front of the mirror':'on the other side of the lens'):(mir?'behind the mirror':'on the same side as the object');
+    out.push(p.u<p.f?`The object is <b>inside</b> F (${u} cm is less than ${f} cm). The light spreads out, so you see a <b>virtual</b> image (one you cannot catch on a screen), the right way up.`
+      :`The object is <b>outside</b> F (${u} cm is more than ${f} cm). The light meets again and makes a <b>real</b> image (one you can catch on a screen), upside down.`);
+    out.push(`The image is ${v} cm ${side}. Its size is ${v} ÷ ${u} ${fmt(+v.replace(/,/g,'')/p.u,2)===M?'=':'≈'} <b>${M}</b> times the object: ${r.M>1.02?'bigger':r.M<0.98?'smaller':'the same size'}.`); }
+  out.push(`Try it: slide the object distance slider closer to F and watch the image grow and move.`);
+  return out; },
 talk(p,r,ex){ if(ex.id==='rearview'){ const q=cvx(p); return [tx('x1',{u:fmt(p.u),f:fmt(p.f),v:fmt(q.v,2),m:fmt(q.m,2)}),tx('x2'),tx('t4.rearview'),tx('tm',{f:fmt(p.f),R:fmt(2*p.f)}),tx('x3')]; }
   const k=cart(p,r,ex), o={f:sg(k.fC),u:sg(k.uC),v:sg(k.vC,2)};
   return [r.inf?tx('t1i',{f:fmt(p.f)}):tx(k.mir?'t1m':'t1l',o), r.inf?tx('t2i'):tx('t2',{m:sg(r.m,2),nat:nature(r)}), tx('t3'), tx('t4.'+ex.id),
