@@ -27,3 +27,7 @@ First complete release of STEM Arcade (Physics room).
 
 ## v1.99.2 — In simple words: 91 topics
 - "In simple words" now on 91 topics (English): the first 30 physics, chemistry and biology topics (youngest grades first) plus Vectors. Short steps in everyday words using the board's numbers; safety notes where needed; the full explanation folds underneath.
+
+## v1.99.3 — In simple words: 211 topics
+- "In simple words" now on 211 topics (English): physics batches 1–2, chemistry 1–2, biology 1–3, plus Vectors.
+- Fixes: Equilibrium's full explanation now has the right heat direction for evaporation (all 6 languages); an electroplating prompt now opens the electroplating example.
