@@ -24,6 +24,18 @@ examples:[
 ],
 calc(p){ return mdl(p); },
 vals(p,r){ return [[tx('p.n'),fmt(r.n)],[tx('v.P'),fmt(r.P,1)+' %'],[tx('v.risk'),fmt(r.risk,1)+' %'],[tx('v.alone'),fmt(p.p)+' %']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const n=r.n, pp=fmt(p.p), out=[], miss=Math.pow(1-r.q,n), one=n===1;
+  const S={herd:['deer','grass','a tiger'],flock:['birds','seeds','an eagle'],colony:['ants','crumbs','a spider'],nest:['weaver birds','seeds','a snake'],
+    peacock:['peafowl','insects','a leopard'],bees:['bees','nectar','a bird'],elephant:['elephants','leaves','a lion']}[ex.id]||['animals','food','a predator'];
+  out.push(one?`One of the ${S[0]} is alone, eating ${S[1]}. It looks up to check for ${S[2]} ${pp} % of the time.`
+    :`A group of ${n} ${S[0]} is eating ${S[1]}. Each one looks up to check for ${S[2]} ${pp} % of the time (the rest of the time it is busy eating).`);
+  out.push(`Living in a group means <b>many eyes</b>: someone is nearly always watching. And ${S[2].replace(/^an? /,'the ')} can catch only one animal, so the danger is shared.`);
+  if(one) out.push(`Alone, it spots danger only ${pp} % of the time, and if it is attacked, the risk is all its own: <b>100 %</b>.`);
+  else { out.push(`Chance one animal is <b>not</b> looking: 100 − ${pp} = ${fmt(100-p.p)} %. Chance all ${n} are not looking: ${fmt(1-r.q,2)} multiplied ${n} times = ${miss<0.0005?'almost 0':fmt(miss,3)}.`);
+    out.push(`So the group spots danger <b>${miss<0.0005?'almost 100':fmt(r.P,1)} %</b> of the time (alone: only ${pp} %). If one is caught, each animal's risk is 100 ÷ ${n} = <b>${fmt(r.risk,1)} %</b>.`); }
+  out.push('Try it: move the "animals in the group" slider and watch the green "group spots danger" line rise and the red "own risk" line fall on the graph.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{n:fmt(r.n),p:fmt(p.p),P:fmt(r.P,1),r:fmt(r.risk,1)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4'),tx('t5'),tx('t6'),tx('t7')]; },
 draw(c,W,H0,p,r,t,ex){
   const id=ex.id, A=AN[id]||AN.herd, fin=t>=999; sky(c,W,H0,THEME.sky2,THEME.sky);

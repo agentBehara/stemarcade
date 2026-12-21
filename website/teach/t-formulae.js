@@ -37,6 +37,17 @@ examples:[
 calc(p){ const [C,A]=ions(p), b=build(C,A), n=Math.round(p.n); return Object.assign(b,{C,A,n,F:F(b.f)}); },
 vals(p,r){ return [[tx('v.ions'),r.C[0]+' + '+r.A[0]],[tx('v.f'),r.F],[tx('v.M'),fmt(r.M)+' u'],[tx('v.ratio'),r.x+' : '+r.y],
   [tx('v.units',{n:r.n}),tx('v.cnt',{c:r.n*r.x,a:r.n*r.y,t:r.n*r.at})]]; },
+simple(p,r,ex){ const CN=['sodium','potassium','ammonium','silver','magnesium','calcium','copper','zinc','iron','aluminium'], ANn=['chloride','hydroxide','nitrate','hydrogencarbonate','oxide','sulphide','sulphate','carbonate','phosphate'],
+    cn=CN[Math.max(0,CL.indexOf(p.cat))], an=ANn[Math.max(0,AL.indexOf(p.an))], a=r.C[2], b=r.A[2], out=[];
+  out.push(({salt:'Table salt in the kitchen is a compound.',chalk:'Chalk on the blackboard is a compound.',pan:'An aluminium pan has a thin protective coat.',fert:'Farmers spread a fertiliser on crops.',
+    antacid:'Milk of magnesia is a medicine for extra stomach acid (for real stomach pain, see a doctor).',bone:'Bones and teeth are made of a hard compound.'}[ex.id]||'')+` On the board it is built from ${cn} ions (${r.C[0]}) and ${an} ions (${r.A[0]}).`);
+  out.push('An <b>ion</b> is an atom (or small group) with a + or − charge. A compound has no charge overall, so the charges must <b>cancel</b>, like a balanced see-saw.');
+  out.push(`${cn.replace(/^./,c=>c.toUpperCase())} has charge +${a}; ${an} has charge −${b}.`);
+  out.push(`To cancel: ${r.x} × (+${a}) = +${r.x*a}, and ${r.y} × (−${b}) = −${r.y*b}. Total: 0. So the formula is <b>${r.F}</b>: ${r.x} ${cn} for every ${r.y} ${an}.`
+    +((r.C[4]&&r.x>1)||(r.A[4]&&r.y>1)?' Brackets show that the whole group is used more than once.':''));
+  out.push(`${r.n} unit${r.n>1?'s':''} of ${r.F} hold${r.n>1?'':'s'} ${r.n*r.x} + ${r.n*r.y} ions, with ${r.n*r.at} atoms in all.`);
+  out.push('Try it: pick another negative ion and watch the blue (+) and pink (−) ions regroup.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{c:r.C[0],a:r.C[2],an:r.A[0],b:r.A[2],x:r.x,y:r.y,f:r.F}),tx('t2'),tx('t3'),tx('t4.'+ex.id),tx('t5',{n:r.n,f:r.F,c:r.n*r.x,a:r.n*r.y,t:r.n*r.at,M:fmt(r.M*r.n)}),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); const fin=t>=999, e=fin?1:clamp(((t%6)-0.6)/2.4,0,1), s=e*e*(3-2*e);

@@ -28,6 +28,20 @@ calc(p){ const pk=PK[PR.indexOf(p.prot)]||'none', h=clamp((p.rh-35)/65,0,1), k=6
   return {pk,h,k,kz,life,loss,fe,rust,zn,bare,lifeT:isFinite(life)?fmt(life):'∞',dry:p.rh<45}; },
 vals(p,r){ return [[tx('v.k'),tx('u.rate',{k:fmt(r.k)})],[tx('v.prot'),tx('pr.'+r.pk)],[tx('v.loss'),fmt(r.loss)+' µm'],[tx('v.fe'),fmt(r.fe)+' g'],[tx('v.rust'),fmt(r.rust)+' g'],
   [tx('v.zn'),r.pk==='galv'?fmt(r.zn)+' µm':r.pk==='anode'?fmt(r.zn)+' g/m²':'0']]; },
+simple(p,r,ex){ const y=fmt(p.yrs), l=r.loss<0.05?'almost nothing':fmt(r.loss)+' µm', zg=fmt(r.zn)+' g'+(r.zn>=1000?` (about ${fmt(r.zn/1000)} kg)`:''), out=[], yr=p.yrs===1?'year':'years';
+  out.push(({gate:'An iron gate stands outside through the monsoon',ship:'A steel ship sits in the sea',bucket:'A galvanised iron bucket stands out in the rain',car:'A car has a small scratch in its paint'}[ex.id]||'Some iron is left outside')
+    +` for ${y} ${yr}. The air is ${fmt(p.rh)}% humid (how damp it is)`+(p.salt>0?`, and the water has ${fmt(p.salt)} g of salt in each litre.`:', with no salt.'));
+  out.push('<b>Rust</b> forms when iron meets <b>water and oxygen</b> together; salt speeds it up. Rust flakes off, so fresh iron below keeps rusting.');
+  out.push(r.dry?`At ${fmt(p.rh)}% the air is too dry for a film of water to form, so the iron hardly rusts at all.`
+    :`Here bare iron loses about <b>${fmt(r.k)} µm</b> of its thickness every year (µm: a thousandth of a millimetre).`);
+  if(r.dry) out.push(`So in ${y} ${yr} it loses ${l}, whatever the protection.`); else out.push({none:`With no protection, in ${y} ${yr} it loses ${l}: ${fmt(r.fe)} g of iron from each square metre turns into <b>${fmt(r.rust)} g of rust</b>.`,
+    paint:`<b>Paint</b> keeps water and air out, so only scratches rust: ${l} lost in ${y} ${yr}.`,
+    galv:`The <b>zinc coat</b> corrodes first instead of the iron (zinc is more reactive) and lasts about ${r.lifeT} years here. `+(p.yrs>r.life?`After that the bare iron rusts, so it loses ${l} in ${y} ${yr}.`:`The iron itself loses ${l} in ${y} ${yr}.`),
+    anode:`The <b>zinc blocks</b> corrode instead of the steel: ${zg} of zinc per square metre is used up, and the hull itself loses ${l} in ${y} ${yr}.`,
+    oil:`<b>Oil or grease</b> keeps most water out: ${l} lost in ${y} ${yr}. It wears off, so it must be put on again.`}[r.pk]);
+  if(r.pk!=='none'&&!r.dry) out.push(`Without any protection it would have lost ${fmt(r.bare)} µm.`);
+  out.push('Try it: change the protection and watch the "iron lost" line on the graph stay low or climb.');
+  return out; },
 talk(p,r,ex){ const t1=r.dry?tx('t1d',{rh:fmt(p.rh)}):tx('t1',{rh:fmt(p.rh),salt:fmt(p.salt),k:fmt(r.k)});
   const t2=tx('t2.'+r.pk,{y:fmt(p.yrs),l:fmt(r.loss),fe:fmt(r.fe),rust:fmt(r.rust),life:r.lifeT,zn:fmt(r.zn)});
   return [t1,t2,tx('t3'),tx('t4.'+ex.id)]; },

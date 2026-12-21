@@ -24,6 +24,20 @@ examples:[
 ],
 calc(p){ const um=p.s*1000; return {um,n:um/p.L,mm:p.L/1000,k:p.L/2}; },
 vals(p,r,ex){ return [[tx('p.L'),fmt(p.L)+' µm'],[tx('p.s'),fmt(p.s)+' mm'],[tx('v.N'),fmt(r.n,r.n<10?1:0)],[tx('v.mm'),fmt(r.mm,4)+' mm'],[tx('v.type'),exT(this,ex,'type')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], L=fmt(p.L), n=fmt(r.n,r.n<10?1:0);
+  const S={onion:'an onion skin cell',cheek:'a cell scraped from the inside of a cheek',bact:'a bacterium (a germ made of just one cell)',rbc:'a red blood cell',leafcell:'a cell from inside a green leaf',trachea:'a cell from the lining of the windpipe'};
+  out.push(`Under the microscope we see ${S[ex.id]||'a cell'}. It is ${L} µm long (µm = micrometre: one thousandth of a millimetre).`);
+  out.push('Every living thing is built of <b>cells</b>, like a wall is built of bricks. Most cells have a thin skin (membrane), jelly inside (cytoplasm) and a control centre (the <b>nucleus</b>).');
+  const P={onion:'This plant cell also has a stiff cell wall and a big water bag (vacuole), but no green parts: the bulb grows in the dark.',
+    cheek:'This animal cell has no cell wall, so its shape is soft and uneven.',bact:'The bacterium has <b>no nucleus</b>: its DNA (the cell\'s instructions) floats as a loop.',
+    rbc:'This cell has <b>lost its nucleus</b> to make room for more oxygen-carrying red stuff (haemoglobin).',
+    leafcell:'This plant cell has a cell wall and many green <b>chloroplasts</b>, which make food from sunlight.',
+    trachea:'This cell has tiny beating hairs called <b>cilia</b> that sweep dust and mucus up and out of the windpipe.'};
+  out.push(P[ex.id]||'');
+  out.push(`How many fit in a row ${fmt(p.s)} mm long? First, ${fmt(p.s)} × 1000 = ${fmt(r.um,0)} µm. Then ${fmt(r.um,0)} ÷ ${L} ≈ <b>${n} cells</b>.${r.n<1?' Less than one: this cell is longer than the row.':''}`);
+  out.push('Try it: make the cell length slider smaller and watch more cells squeeze into the "cells in a row" ruler.');
+  return out; },
 talk(p,r,ex){ return [tx('t1.'+ex.id),tx('t2',{s:fmt(p.s),um:fmt(r.um,0),L:fmt(p.L),n:fmt(r.n,r.n<10?1:0)}),tx('t3.'+ex.id),tx('t4',{L:fmt(p.L),mm:fmt(r.mm,4),k:fmt(r.k)}),tx('t5'),tx('t6'),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,THEME.sky2,THEME.sky);

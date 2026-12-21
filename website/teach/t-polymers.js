@@ -31,6 +31,19 @@ calc(p){ return {n:p.n,m:p.m}; },
 vals(p,r,ex){ const I=info(p,ex), d=I.d;
   return [[tx('v.unit'),d.F+' · '+tx('u.gmol',{M:d.Mu})],[tx('v.n'),fmt(p.n)],[tx('v.Mp'),tx('u.gmol',{M:fmt(I.Mp)})],[tx('v.nu',{it:tx(ex.id+'.it')}),tx('u.mol',{n:fmt(I.nu)})],
     [tx('v.N'),sci(I.N)],[tx('v.L'),I.Ls],[tx('v.type'),tx('ty.'+d.ty)],[tx('v.code'),d.code?'♳♴♵♶♷♸♹'[+d.code-1]+' '+d.code:tx('c.nocode')]]; },
+simple(p,r,ex){ const I=info(p,ex), d=I.d, m=fmt(p.m), n=fmt(p.n), out=[];
+  out.push({bottle:`A ${m} g (grams) water bottle is made of a plastic called PET.`,rope:`A ${m} g (grams) rope is made of nylon.`,tyre:`A tyre holds ${m} g (grams) of rubber.`,
+    jug:`A ${m} g (grams) milk jug is made of polythene.`,bag:`A ${m} g (grams) shopping bag is made of polythene.`}[ex.id]);
+  out.push('A <b>polymer</b> is a very long chain of small pieces joined end to end, like beads on a string.');
+  out.push(`Here each chain has ${n} beads. One bead has a mass of ${d.Mu} (in chemists' units, g/mol), so one chain has ${n} × ${d.Mu} = <b>${fmt(I.Mp)}</b>.`);
+  out.push(`Stretched out, one chain would be about <b>${I.Ls}</b> long (${I.L>=1000?'µm: a millionth of a metre':'nm: a billionth of a metre'}), still far too thin to see. The ${tx(ex.id+'.it')} holds about ${sci(I.N)} chains: a huge number.`);
+  out.push({bottle:'Tiny living things in soil cannot cut these long chains, so a bottle can last hundreds of years. Recycle it: look for code ① PET.',
+    rope:'In a nylon rope the chains line up and grip each other, so even a thin rope is very strong.',
+    tyre:'Sulfur bridges tie the rubber chains to each other, so the tyre can stretch and then spring back.',
+    jug:'Long tangled chains make the jug light and tough. Recycle it: look for code ② HDPE.',
+    bag:'A bag is used for minutes but can last hundreds of years, because few living things can cut its chains: reduce, reuse, recycle.'}[ex.id]);
+  out.push('Try it: slide "repeat units per chain" up and watch each chain get heavier and longer.');
+  return out; },
 talk(p,r,ex){ const I=info(p,ex), d=I.d;
   return [tx('t1',{n:fmt(p.n),mo:tx(ex.id+'.mo'),Mu:d.Mu,Mp:fmt(I.Mp)}),tx('t2',{m:fmt(p.m),it:tx(ex.id+'.it'),nu:fmt(I.nu),N:sci(I.N),L:I.Ls}),
     tx('t3.'+ex.id,{n:fmt(p.n),k:fmt(2*p.n-1),c:fmt(2*p.n)}),tx('t4.'+ex.id),tx('t5'),tx('t6.'+ex.id)]; },

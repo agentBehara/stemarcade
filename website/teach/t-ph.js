@@ -35,6 +35,26 @@ examples:[
 calc(p){ const H1=10**-p.pH1, H2=10**-p.pH2, d=p.pH2-p.pH1; return {H1,H2,d,r:10**Math.abs(d)}; },
 vals(p,r,ex){ const R=x=>x<1e5?fmt(x):sci(x); return [[exT(this,ex,'a')+': pH',fmt(p.pH1,1)+' · '+tx(kind(p.pH1))],['[H⁺]₁',sci(r.H1)+' M'],[exT(this,ex,'b')+': pH',fmt(p.pH2,1)+' · '+tx(kind(p.pH2))],['[H⁺]₂',sci(r.H2)+' M'],
   [tx('v.ratio'),'× '+R(r.r)],['[OH⁻]₁',sci(10**(p.pH1-14))+' M']]; },
+simple(p,r,ex){ const a=fmt(p.pH1,1), b=fmt(p.pH2,1), k=v=>tx(kind(v)), R=x=>x<1e5?fmt(x):sci(x), out=[];
+  out.push({stomach:`Your stomach acid is at pH ${a}. An antacid (a tablet that calms acid) changes it to pH ${b}. For real stomach pain, see a doctor.`,
+    lemon:`Lemon juice has pH ${a}; soap has pH ${b}.`,soil:`A farmer's soil is at pH ${a}. After spreading lime it should reach pH ${b}.`,
+    pool:`A swimming pool is at pH ${a}; the staff want pH ${b}.`,salt:`Two salts dissolved in water: ammonium chloride gives pH ${a}, sodium acetate gives pH ${b}.`,
+    indicator:`Vinegar has pH ${a}; soap solution has pH ${b}.`,react:`A dilute acid starts at pH ${a}. As zinc metal reacts with it (a teacher demo), it ends at pH ${b}.`}[ex.id]);
+  out.push('<b>pH</b> (0 to 14) says how acidic a liquid is: below 7 <b>acidic</b> (like lemon), 7 neutral (pure water), above 7 basic (like soap).');
+  out.push(`So pH ${a} is ${k(p.pH1)}, and pH ${b} is ${k(p.pH2)}.`);
+  const d=Math.abs(r.d);
+  out.push(d<0.05?'Both have the same pH, so they hold the same amount of acid.'
+    :`Each step of 1 on the scale means <b>10 times</b> more or less acid. They are ${fmt(d,1)} steps apart, so the ${r.d>0?'first':'second'} one has <b>${R(r.r)} times</b> as much acid as the ${r.d>0?'second':'first'}.`);
+  if(ex.id==='indicator') out.push(`Indicator paper shows it: litmus turns ${tx('col.'+IND.lit(p.pH1)[1])} at pH ${a} and ${tx('col.'+IND.lit(p.pH2)[1])} at pH ${b}.`);
+  else if(ex.id==='lemon') out.push('Never taste to find out: use indicator paper, which changes colour.');
+  else if(ex.id==='salt') out.push('No acid or base was added: the salt itself makes the water a little acidic or basic.');
+  else if(d>=0.05){ const up=r.d>0;
+    if(ex.id==='pool') out.push(up?'Staff add a base (soda ash), the opposite of an acid, so the pH goes up to the target.':'Staff add a little acid, so the pH goes down to the target.');
+    else if(ex.id==='react') out.push(up?'The zinc uses up acid, so the pH goes up.':'Here the pH went down, but using up acid can only make it go up: check the numbers.');
+    else out.push(up?`Adding a <b>base</b> (the opposite of an acid, here ${ex.id==='soil'?'lime':'the antacid'}) cancels some acid, making water and a salt, so the pH goes up. This is <b>neutralisation</b>.`
+      :'Here the pH went down instead: that would need acid added, not a base.'); }
+  out.push('Try it: drag a pH slider across 7: more red + means acid, more blue − means base.');
+  return out; },
 talk(p,r,ex){ const R=x=>x<1e5?fmt(x):sci(x);
   return [tx('t1',{a:fmt(p.pH1,1),H:sci(r.H1),k:tx(kind(p.pH1))}),tx(Math.abs(r.d)<0.05?'t2n':r.d>0?'t2d':'t2u',{a:fmt(p.pH1,1),b:fmt(p.pH2,1),r:R(r.r)}),tx('t3'),
     tx('t4.'+ex.id,{hcl:HCL,mgcl:MGCL,a:fmt(p.pH1,1),b:fmt(p.pH2,1),k1:tx(kind(p.pH1)),k2:tx(kind(p.pH2))}),tx('t5',{ac:NAAC}),tx('t6',{a:fmt(p.pH1,1),l:tx('col.'+IND.lit(p.pH1)[1]),u:tx('col.'+IND.tur(p.pH1)[1]),c:tx('col.'+IND.cr(p.pH1)[1])}),tx('t7')]; },

@@ -22,6 +22,17 @@ examples:[
 ],
 calc(p){ const F=p.W*p.a/p.b; return {F,ma:p.b/p.a,k:p.a/p.b,sar:p.md===MD[1]}; },
 vals(p,r,ex){ const n=cls(ex,p); return [[tx('p.md'),tx(r.sar?'m.1':'m.0')],[tx('p.W'),fmt(p.W)+' N'],[tx('p.a'),fmt(p.a)+' cm'],[tx('p.b'),fmt(p.b)+' cm'],[tx('v.F'),fmt(r.F)+' N'],[tx('v.ma'),fmt(r.ma,2)],[tx('v.cls'),tx('c.cls',{n})]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const j=tx(ex.id+'.joint'), W=fmt(p.W), a=fmt(p.a), b=fmt(p.b), F=fmt(r.F), out=[];
+  const S={bag:['a bag in your hand','biceps (upper-arm muscle)'],tiptoe:['your body weight','calf muscle'],nod:['your head','neck muscles'],kick:['your lower leg and foot','quadriceps (front thigh muscle)']}[ex.id]||['the load','muscle'];
+  out.push(`The load is ${S[0]}: ${W} N (newtons: how hard gravity pulls it), ${a} cm from the ${j}. The ${S[1]} ${ex.id==='nod'?'pull':'pulls'} ${b} cm from the ${j}.`);
+  out.push(`Bones work like a <b>see-saw</b> (a lever): the joint is the pivot. To balance, force × distance from the pivot must be equal for the muscle and the load.`);
+  out.push(`Load: ${W} × ${a} = ${fmt(p.W*p.a)}. So muscle force = ${fmt(p.W*p.a)} ÷ ${b} = <b>${F} N</b>.`);
+  if(Math.abs(r.F-p.W)<1e-9) out.push('Both distances are equal, so the muscle pulls exactly as hard as the load.');
+  else if(r.F>p.W) out.push(`The muscle pulls ${fmt(r.k,2)} times harder than the load, because it is attached so close to the ${j}. The good side: a small squeeze moves the ${ex.id==='tiptoe'?'body':'load'} far and fast.`);
+  else out.push(`Here the muscle is further from the ${j} than the load, so it needs <b>less</b> force than the load: ${F} N instead of ${W} N.`);
+  out.push(r.sar?'Try it: switch the view to 🦴 to see the lever, then move the "effort arm b" slider.':'Try it: raise the "effort arm b" slider and watch the blue muscle force F shrink.');
+  return out; },
 talk(p,r,ex){ const n=cls(ex,p), j=tx(ex.id+'.joint');
   return [tx('t1',{j,b:fmt(p.b),W:fmt(p.W),a:fmt(p.a),F:fmt(r.F)}),tx('t2.c'+n,{j,ma:fmt(r.ma,2),k:fmt(r.k,2)}),tx('t3.'+ex.id),tx('t4'),tx(r.sar?'t5.1':'t5.0',{F:fmt(r.F)}),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){

@@ -58,6 +58,20 @@ calc(p){ return {mg:p.d*p.V}; },
 vals(p,r,ex){ const I=info(p,ex);
   return [[tx('v.in'),tx('u.ntu',{T:fmt(I.T0)})],[tx('v.out'),tx('u.ntu',{T:fmt(I.T)})],[tx('v.st'),tx('cls.'+I.cls)],[tx('v.k'),String(I.S.length)],
     [tx('v.cl'),I.mgs],[tx('v.dis'),tx(I.dis?'dis.y':'dis.n')]]; },
+simple(p,r,ex){ const I=info(p,ex), V=fmt(I.V), T0=fmt(I.T0), out=[];
+  out.push(({city:`A city plant cleans ${V} L (litres) of river water.`,tablet:`After a flood, a family cleans a ${V} L (litre) bucket of well water.`,ro:`An RO purifier at home cleans ${V} L (litres) of tap water.`,
+    boil:`In the kitchen you make ${V} L (litres) of drinking water safe.`}[ex.id]||'')+` At the start it is ${T0} NTU cloudy (NTU: cloudiness; under 1 looks clear).`);
+  out.push('Water is cleaned in <b>stages</b>, each taking out part of the dirt. A last step (chlorine, UV light or boiling) kills the <b>germs</b> that can make you ill.');
+  const steps=[]; I.S.forEach((s,i)=>{ if(s[1]>0) steps.push(`${tx('st.'+s[0])} ${fmt(I.Ts[i+1])}`); });
+  out.push(`Cloudiness after each stage: start ${T0} → ${steps.join(' → ')} NTU.`);
+  out.push(`It ends at <b>${fmt(I.T)} NTU</b>, so it is ${tx('cls.'+I.cls)}.`+(I.cls==='bad'?' Let it settle or filter it again before drinking.':''));
+  const mgw=I.mg>=1000?'':' (mg: a thousandth of a gram)', MG=I.mg>=1000?fmt(I.mg)+' mg = '+I.mgs:I.mgs, kill=I.S.find(s=>KILL[s[0]]);
+  out.push(kill?`The ${tx('st.'+kill[0])} step kills the germs.`+(I.d>0?` Chlorine added: ${fmt(I.d)} mg per litre × ${V} L = ${MG}${mgw}.`:'')
+    :I.d>0?`Chlorine: ${fmt(I.d)} mg per litre × ${V} L = <b>${MG}</b>${mgw}. `+(I.dis?'That is enough to kill the germs.':'That is too little: the germs are <b>not</b> killed yet, so do not drink it.')
+    :'No chlorine is added, so the germs are <b>not</b> killed: do not drink it yet.');
+  if(ex.id==='tablet') out.push("With real tablets, follow the label's dose and wait about 30 minutes before drinking.");
+  out.push(kill?'Try it: raise "cloudiness at the start" and see whether the water still ends under 1 NTU.':'Try it: lower the chlorine dose below 0.5 mg/L and see when the germs stop being killed.');
+  return out; },
 talk(p,r,ex){ const I=info(p,ex);
   return [tx('t1',{k:I.S.length,T0:fmt(I.T0),T:fmt(I.T),s:tx('cls.'+I.cls)}),tx('t2',{V:fmt(I.V),d:fmt(I.d),m:I.mgs,x:tx(I.dis?'dis.y':'dis.n')}),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

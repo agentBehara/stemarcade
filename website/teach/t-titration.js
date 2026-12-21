@@ -72,6 +72,23 @@ vals(p,r,ex){ const mol=tx('u.mol');
   if(ex.id==='curve'){ const g=CV(p); return [[tx('v.ti'),tx('ti.vinegar')+' ('+NAOH+'), '+fmt(p.M1)+' M'],[tx('v.acid'),ex.an+' 0.10 M, '+fmt(p.V2)+' mL'],[tx('v.Vb'),fmt(p.V1)+' mL'],['pH',fmt(g.pH,2)],[tx('v.Veq')+' = 0.10 × V₂ ÷ M₁',fmt(g.Veq)+' mL'],[tx('v.half'),fmt(g.Vh)+' mL · pH = pKₐ = 4.76'],[tx('v.eqpH'),fmt(g.pHe,2)]]; }
   return [[tx('v.ti'),tx('ti.'+ex.id)+' ('+ex.ti+'), '+fmt(p.M1)+' M'],[tx('v.V1'),fmt(p.V1)+' mL'],[tx('v.an'),tx('an.'+ex.id)+', '+fmt(p.V2)+' mL'],
     ['n = M₁ × V₁',num(r.n)+' '+tx('u.n')],['M₂ = n ÷ V₂',num(r.M2)+' M'],[tx('v.res'),tx('res.'+ex.id,RES(p,r,ex))]]; },
+simple(p,r,ex){ const M1=fmt(p.M1), V1=fmt(p.V1), V2=fmt(p.V2), out=[];
+  if(ex.id==='curve'){ const g=CV(p), Veq=fmt(g.Veq), d=p.V1-g.Veq;
+    out.push(`A simulation: ${M1} M sodium hydroxide (a base) drips from a burette into ${V2} mL of weak acid (the acid in vinegar). So far ${V1} mL has been added.`);
+    out.push('<b>pH</b> tells how acidic (low) or basic (high) a liquid is. As base is added, the pH climbs slowly, then <b>jumps</b> when acid and base exactly cancel: the <b>equivalence point</b>.');
+    out.push(`Equivalence needs 0.10 × ${V2} ÷ ${M1} = <b>${Veq} mL</b> of base. We have added ${V1} mL, `+(Math.abs(d)<0.05?'right at that point':d<0?'not yet enough':'already past it')+`, and the pH is <b>${fmt(g.pH,2)}</b>.`);
+    out.push(`Halfway there (${fmt(g.Vh)} mL) the pH is 4.76, a fingerprint of this acid. At equivalence the pH is ${fmt(g.pHe,2)}, above 7.`);
+    out.push('Phenolphthalein, a dye that turns pink between pH 8.2 and 10, changes right on the jump, so it is the right indicator here. Teacher demo or simulation only.');
+    out.push(`Try it: drag "titrant used" past ${Veq} mL and watch the pH shoot up the steep part of the curve.`); return out; }
+  const R=RES(p,r,ex), ti=tx('ti.'+ex.id);
+  out.push({vinegar:`How strong is vinegar? A flask holds ${V2} mL of it.`,antacid:`How much acid can an antacid tablet cancel? It is dissolved in ${V2} mL of water.`,milk:`Is milk going sour? A dairy lab tests ${V2} mL of it.`,
+    hard:`How hard is tap water (how much calcium, which blocks soap)? We test ${V2} mL.`}[ex.id]+` From a burette (a tube with a tap) we add ${ti} of known strength, ${M1} M, drop by drop.`);
+  out.push(`<b>Titration</b>: add drops until an <b>indicator</b> (a colour-change dye) suddenly changes, ${tx('ind.'+ex.id)}. At that moment the drops have exactly cancelled the sample.`);
+  out.push(`It took ${V1} mL. Amount added: ${M1} × ${V1} = <b>${num(r.n*1000)} mmol</b> (millimoles: thousandths of a mole). The sample held the same amount.`);
+  out.push(`Strength of the sample: ${num(r.n*1000)} ÷ ${V2} mL = <b>${num(r.M2)} M</b>. `+(ex.id==='antacid'?`So the tablet held ${R.m} g of sodium hydrogen carbonate.`:`That means ${tx('res.'+ex.id,R)}.`));
+  out.push('Lab work with goggles only: never mix chemicals at home.');
+  out.push('Try it: change the burette reading: needing more drops means the sample is stronger.');
+  return out; },
 talk(p,r,ex){ if(ex.id==='curve'){ const g=CV(p), o={V:fmt(p.V1),M:fmt(p.M1),V2:fmt(p.V2),pH:fmt(g.pH,2),Veq:fmt(g.Veq),Vh:fmt(g.Vh),pHe:fmt(g.pHe,2)}; return [tx('cv.t1',o),tx('cv.t2',o),tx('cv.t3',o),tx('cv.t4'),tx('cv.t5')]; }
   return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ return [tx('t1',{V1:fmt(p.V1),M1:fmt(p.M1),ti:ex.ti,n:num(r.n),V2:fmt(p.V2)}),tx('t2',{M2:num(r.M2),res:tx('res.'+ex.id,RES(p,r,ex))}),

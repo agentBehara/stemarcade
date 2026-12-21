@@ -25,6 +25,20 @@ examples:[
 ],
 calc(p){ const k=Math.round(p.k), n=Math.round(p.n); return {k,n,N:Math.pow(k,n),sex:p.sx===SX[1]}; },
 vals(p,r){ return [[tx('p.m'),tx('m.'+mid(p))],[tx('v.N'),fmt(r.N)],[tx('v.kind'),tx(r.sex?'c.sex':'c.clone')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const k=r.k, n=r.n, md=mid(p), out=[];
+  const E={amoeba:`In the lab, one Amoeba (a living thing made of just one cell) splits into ${k}.`,yeast:`In bread dough, each yeast cell grows ${k-1===1?'a bud':k-1+' buds'} that break${k-1===1?'s':''} off, so 1 becomes ${k}.`,
+    spirogyra:`In a pond, a thread of green Spirogyra breaks into ${k} pieces, and each piece grows.`,mould:`On old bread, a mould bursts out spores (tiny seeds of fungus); each one makes ${k} new moulds.`,
+    potato:`A potato has ${k} eyes (buds); each grows into a new plant.`,bryophyllum:`A Bryophyllum leaf grows ${k} little plants along its edge.`,planaria:`A Planaria flatworm cut into ${k} pieces regrows ${k} whole worms.`};
+  const G={fis:`One cell splits into ${k}.`,bud:`Each parent grows buds that break off: 1 becomes ${k}.`,frag:`Each parent breaks into ${k} pieces that all grow.`,spore:`Each parent makes spores that grow into ${k} new ones.`,veg:`Each plant grows ${k} new plants from its stem, root or leaf.`,regen:`Each one, cut into ${k} pieces, regrows ${k} whole animals.`};
+  out.push(MID[ex.set.m]===md&&E[ex.id]?E[ex.id]:G[md]);
+  out.push(`This is <b>asexual reproduction</b> (here, ${tx('m.'+md)}): one parent makes new living things on its own, with no partner.`);
+  const seq=[]; for(let i=0;i<=Math.min(n,4);i++) seq.push(fmt(Math.pow(k,i)));
+  out.push(`Each round, every one makes ${k}: ${seq.join(' → ')}${n>4?' → …':'.'} After ${n} round${n===1?'':'s'}: ${n===1?k:n<=5?Array(n).fill(k).join(' × '):n+' '+k+'s multiplied together'} = <b>${fmt(r.N)}</b>. Numbers grow very fast.`);
+  out.push(r.sex?'Compare: with <b>sexual</b> reproduction, two parents each give half their DNA (the body\'s instructions), so every baby is a little different.'
+    :'All of them are <b>clones</b>: exact copies with the same DNA (the body\'s instructions) as the parent, so they all look alike.');
+  out.push('Try it: raise the rounds slider and watch the family tree grow.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:tx('m.'+mid(p)),k:fmt(r.k),n:fmt(r.n),N:fmt(r.N)}),tx(r.sex?'t2s':'t2a'),tx('t3.'+mid(p)),tx('t4.'+ex.id),tx('t5'),tx('t6'),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, md=mid(p), fin=t>=999, ph=fin?1:(t%4)/4;

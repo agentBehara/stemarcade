@@ -46,6 +46,36 @@ vals(p,r,ex){ const k=r.k, A=this.area(ex,r), V=A*r.h/1000;
   if(k===2) return [[tx('v.front'),r.w+' × '+r.d+' mm ('+tx('c.'+(ex.prof||'rect'))+')'],[tx('v.top'),r.w+' × '+r.h+' mm'],[tx('v.side'),r.h+' × '+r.d+' mm']];
   if(k===3) return [[tx('v.cr'),fmt(r.cr,2)+' : 1'],[tx('v.need',{ts:fmt(r.ts)}),r.need+' : 1'],[tx('v.res'),tx(r.pass?'c.pass':'c.fail')]];
   return [[tx('v.n'),String(r.n)],[tx('v.k'),fmt(r.kp)+'%'],[tx('v.found'),fmt(r.found,1)+'%'],[tx('v.n90'),String(r.n90)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const k=r.k, out=[], who=tx('pa.'+ex.id);
+  if(k===0){ const A=this.area(ex,r), V=A*r.h/1000, shp=tx('c.'+(ex.prof||'rect'));
+    out.push(`We design a ${ex.id==='pot'?'pen pot':'part'} on the computer (CAD: computer-aided design) to 3D-print it. ${who}`);
+    out.push(`Draw a flat <b>sketch</b> with exact sizes, then <b>extrude</b> it: pull it straight up, like squeezing toothpaste, to make a solid.`);
+    out.push(`The ${shp} sketch covers ${fmt(A,0)} mm² (square millimetres). Pulled up ${r.h} mm, the volume is ${fmt(A,0)} × ${r.h} = <b>${fmt(V,1)} cm³</b> (1 cm³ = 1000 mm³).`);
+    out.push(`The printing plastic has 1.24 g in each cm³, so the part weighs ${fmt(V,1)} × 1.24 = <b>${fmt(V*RHO,1)} g</b>.`);
+    out.push(`Try it: double the height slider and watch the volume double.`); return out; }
+  if(k===1){
+    out.push(`We design a box ${r.w} × ${r.d} × ${r.h} mm (millimetres) to laser-cut from one sheet of card. ${who}`);
+    out.push(`A <b>net</b> is the flat shape that folds up into the box: 6 rectangles joined at the edges.`);
+    out.push(`The 6 faces need ${fmt(r.S/100,1)} cm² of card. They fit on a sheet ${r.sw} × ${r.sh} mm, so <b>${fmt(r.waste,1)}%</b> of the sheet is wasted.`);
+    out.push(`Try it: change the height slider and watch the net's side flaps and the waste change.`); return out; }
+  if(k===2){
+    out.push(`A maker needs drawings of a bracket ${r.w} × ${r.d} mm across and ${r.h} mm deep. ${who}`);
+    out.push(`<b>Orthographic views</b> are flat drawings from the front, the top and the side, lined up so a maker can read every size.`);
+    out.push(`Front: ${r.w} × ${r.d} mm, the real shape (${tx('c.'+(ex.prof||'rect'))}). Top: ${r.w} × ${r.h} mm. Side: ${r.h} × ${r.d} mm. The top and side only show rectangles.`);
+    out.push(`Try it: change the height slider and watch the top and side views stretch while the front view stays the same.`); return out; }
+  if(k===3){
+    out.push(`We plan a screen for an app. ${who} The text is grey ${r.fg} on a background of grey ${r.bg} (0 = black, 255 = white).`);
+    out.push(`<b>Contrast</b> is how much the text stands out from the background. Good contrast lets everyone read it, including people with weak eyesight.`);
+    out.push(`The contrast here is <b>${fmt(r.cr,2)} : 1</b>. Text of ${fmt(r.ts)} px needs at least ${r.need} : 1 (big text, 24 px or more, needs only 3 : 1), so it <b>${r.pass?'passes':'fails'}</b>.`);
+    out.push(r.pass?`Try it: move the text grey closer to the background grey and watch the ✔ turn into a ✖.`:`Try it: move the text grey further from the background grey and watch the ✖ turn into a ✔.`); return out; }
+  const q=fmt(r.kp);
+  out.push(`We test a bus-times app with ${r.n} tester${r.n>1?'s':''}. Each tester has a ${q}% chance of running into a given problem.`);
+  out.push(`<b>Usability testing</b> means watching real people use your design to find what confuses them. More testers find more problems, but each extra one finds less that is new.`);
+  out.push(`Each tester misses it with chance ${fmt(1-r.kp/100,2)}. Multiply that ${r.n} time${r.n>1?'s':''} to get the chance everyone misses it: ${fmt(100-r.found,1)}%. So the chance someone finds it is <b>${fmt(r.found,1)}%</b>. To reach 90% you need ${r.n90} testers.`);
+  out.push(`Try it: add testers with the slider and watch the curve flatten out near the top.`);
+  return out; },
 talk(p,r,ex){ const k=r.k, A=this.area(ex,r), V=A*r.h/1000, o={A:fmt(A,0),h:r.h,V:fmt(V,1),m:fmt(V*RHO,1),S:fmt(r.S/100,1),a:r.sw,b:r.sh,wp:fmt(r.waste,1),w:r.w,d:r.d,
     fg:r.fg,bg:r.bg,cr:fmt(r.cr,2),ts:fmt(r.ts),th:r.need,res:tx(r.pass?'c.pass':'c.fail'),n:r.n,k:fmt(r.kp),f:fmt(r.found,1),n90:r.n90};
   return [tx('t1.'+k,o),tx('t2.'+k,o),tx('t3.'+k,o),tx('t4.'+ex.id),tx('t5')]; },

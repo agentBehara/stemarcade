@@ -43,6 +43,20 @@ calc(p){ const A=p.m, {B,z}=ionInfo(p.ion), rA=rank(A), rB=rank(B), same=A===B, 
   return {A,B,z,rA,rB,same,go,nA,ne,nB,mB,eq:equation(A,p.ion,go),ext:B==='Au'?'n':rB>rank('C')?'c':'e'}; },
 vals(p,r){ return [[tx('v.pos'),r.A+' #'+(r.rA+1)+' · '+r.B+' #'+(r.rB+1)],[tx('v.go'),tx(r.go?'yes':'no')],[tx('v.eq'),r.eq],
   [tx('v.nA'),fmt(r.nA)+' '+tx('u.mol')+' '+r.A],[tx('v.mB'),fmt(r.mB)+' g '+r.B],[tx('v.ext',{B:r.B}),tx('ext.'+r.ext)]]; },
+simple(p,r,ex){ const N={K:'potassium',Na:'sodium',Ca:'calcium',Mg:'magnesium',Al:'aluminium',C:'carbon',Zn:'zinc',Fe:'iron',Pb:'lead',H:'hydrogen',Cu:'copper',Ag:'silver',Au:'gold'},
+    A=N[r.A], B=N[r.B], g=fmt(p.g), cap=w=>w.charAt(0).toUpperCase()+w.slice(1), out=[];
+  out.push(({nail:'The teacher drops an iron nail into blue copper sulphate solution.',gold:'Gold jewellery stays shiny for hundreds of years. Why?',galv:'Iron buckets and roof sheets are coated with zinc.',
+    extract:'In a blast furnace, carbon (coke) is heated with iron ore.'}[ex.id]||'')+` On the board: ${g} g (grams) of ${A} meets a compound of ${B}.`);
+  out.push('The <b>reactivity series</b> ranks metals from most eager to react (top) to least. A metal higher up <b>pushes out</b> a lower one from its compound.');
+  if(r.same) out.push(`Both are ${A}: there is nothing to push out, so nothing changes.`);
+  else out.push(`${cap(A)} is number ${r.rA+1} on the list and ${B} is number ${r.rB+1} (1 = top). `+(r.go?`${cap(A)} is higher, so it pushes ${B} out: <b>a reaction happens</b>.`:`${cap(A)} is lower, so it cannot push ${B} out: <b>no reaction</b>, and 0 g of ${B} forms.`));
+  if(r.go){ const R=VAL[r.A]/r.z*MM[r.B]; out.push(`The recipe: ${fmt(MM[r.A])} g of ${A} frees ${fmt(R)} g of ${B}. So ${g} g frees ${g} × ${fmt(R)} ÷ ${fmt(MM[r.A])} = <b>${fmt(r.mB)} g</b> of ${B}.`); }
+  if(r.A==='Au') out.push('Gold is at the very bottom of the list, so even air and water cannot change it: it stays shiny.');
+  if(ex.id==='galv'&&r.go) out.push('So on a roof sheet the zinc coat wears away first and protects the iron, even where it is scratched.');
+  if(ex.id==='extract') out.push({e:`${cap(B)} is above carbon, so it is taken out of its ore with electricity (electrolysis).`,c:`${cap(B)} is below carbon, so it is taken out of its ore by heating with carbon.`,n:`${cap(B)} is so unreactive that it is found pure in nature.`}[r.ext]);
+  if(ex.id==='nail') out.push('Teacher demo only: copper sulphate is harmful, so goggles and gloves are worn.');
+  out.push('Try it: pick a metal lower in the list than the one in solution: no reaction.');
+  return out; },
 talk(p,r,ex){ const t1=r.same?tx('t1s',{A:r.A}):r.go?tx('t1y',{A:r.A,B:r.B,eq:r.eq}):tx('t1n',{A:r.A,B:r.B});
   const t2=r.go?tx('t2y',{g:fmt(p.g),A:r.A,nA:fmt(r.nA),ne:fmt(r.ne),nB:fmt(r.nB),B:r.B,mB:fmt(r.mB)}):tx('t2n',{A:r.A,B:r.B});
   return [t1,t2,tx('t3'),tx('t4.'+ex.id,{mB:fmt(r.mB),B:r.B,ext:tx('ext.'+r.ext)})]; },

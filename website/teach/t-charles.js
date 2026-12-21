@@ -22,6 +22,16 @@ examples:[
 calc(p){ const K1=p.T1+ZK, K2=p.T2+ZK, V2=p.V1*K2/K1; return {K1,K2,V2,k:p.V1/K1,f:V2/p.V1,P2:320*K2/K1}; },
 vals(p,r,ex){ const v=[['V₁',fmt(p.V1)+' L'],['T₁',fmt(p.T1)+' °C = '+fmt(r.K1)+' K'],['T₂',fmt(p.T2)+' °C = '+fmt(r.K2)+' K'],['V₂ = V₁ × T₂ ÷ T₁',fmt(r.V2)+' L'],[tx('v.k'),fmt(r.k,4)+' L/K'],[tx('v.f'),'× '+fmt(r.f,3)]];
   if(ex.id==='tyre') v.push([tx('v.p'),'320 → '+fmt(r.P2)+' kPa']); return v; },
+simple(p,r,ex){ const V1=fmt(p.V1), T1=fmt(p.T1), T2=fmt(p.T2), out=[];
+  out.push({balloon:`The ${V1} L (litres) of air in a hot-air balloon changes from ${T1} °C to ${T2} °C as the burner is used.`,freezer:`A balloon holding ${V1} L (litres) of air at ${T1} °C goes into a freezer at ${T2} °C.`,
+    tyre:`The ${V1} L (litres) of air in a car tyre goes from ${T1} °C to ${T2} °C as the day and the road change.`,bread:`The gas bubbles in a loaf of dough (${V1} L, litres) go from ${T1} °C to ${T2} °C in the oven.`}[ex.id]);
+  out.push('<b>Charles\'s law</b>: a gas expands when warmed and shrinks when cooled. Use the <b>kelvin</b> scale: kelvin = °C + 273 (0 K is the coldest possible).');
+  out.push(`In kelvin: ${T1} + 273 = ${fmt(r.K1)} K, and ${T2} + 273 = ${fmt(r.K2)} K.`);
+  out.push(`New volume = ${V1} × ${fmt(r.K2)} ÷ ${fmt(r.K1)} = <b>${fmt(r.V2)} L</b>. `+(r.f>1.0005?`Warmer, so the gas expands to ${fmt(r.f,3)} times its start.`
+    :r.f<0.9995?`Colder, so the gas shrinks to ${fmt(r.f,3)} × its start.`:'Same temperature, so the volume stays the same.'));
+  if(ex.id==='tyre') out.push(`A real tyre can hardly stretch, so its <b>pressure</b> changes instead: about 320 → ${fmt(r.P2)} kPa (kilopascals). Check tyres when they are cold.`);
+  out.push('Try it: drag the new temperature and watch the dot slide along the straight line.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{T1:fmt(p.T1),K1:fmt(r.K1),T2:fmt(p.T2),K2:fmt(r.K2)}),
   tx(r.f>1.0005?'t2e':r.f<0.9995?'t2s':'t2n',{V1:fmt(p.V1),K1:fmt(r.K1),K2:fmt(r.K2),V2:fmt(r.V2),f:fmt(r.f,3)}),
   tx('t3'),tx('t4.'+ex.id,{P:fmt(r.P2)})]; },

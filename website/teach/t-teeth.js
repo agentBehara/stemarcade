@@ -23,6 +23,18 @@ examples:[
 ],
 calc(p){ const a=below(p), T=p.n*a; return {a,T,w:7*T}; },
 vals(p,r){ const m=' '+tx('u.min'); return [[tx('p.n'),fmt(p.n)],[tx('p.pm'),'pH '+fmt(p.pm,1)],[tx('p.R'),fmt(p.R)+m],[tx('v.a'),fmt(r.a,1)+m],[tx('v.T'),fmt(r.T,0)+m],[tx('v.w'),fmt(r.w,0)+m],[tx('v.st'),tx(r.T>60?'s.high':r.T>20?'s.mid':'s.low')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const n=fmt(p.n), out=[], risk=tx(r.T>60?'s.high':r.T>20?'s.mid':'s.low');
+  const S={brush:'You have',soda:'You sip',milk:'A young child with milk teeth has',dentist:'A patient at the dentist says they have'};
+  out.push(p.n===0?`${S[ex.id]||'You have'} no sugary snacks or drinks at all.`:`${S[ex.id]||'You have'} ${n} sugary snack${p.n===1?'':'s'} or drink${p.n===1?'':'s'} a day.`);
+  out.push('Germs in the sticky film on teeth (<b>plaque</b>) turn sugar into acid. <b>pH</b> measures acid: 7 is neutral, lower means more acid. Below pH 5.5 the acid dissolves <b>enamel</b>, the hard white coat of a tooth.');
+  out.push(r.a>0?`After each sugary time the pH falls to ${fmt(p.pm,1)}, and saliva (spit) takes ${fmt(p.R)} minutes to bring it back to 7. So the mouth stays below 5.5 for about <b>${fmt(r.a,1)} minutes</b> each time.`
+    :`After each sugary time the pH falls only to ${fmt(p.pm,1)}, which is not below 5.5, so the enamel is safe and saliva repairs any tiny damage.`);
+  if(r.a>0) out.push(p.n===0?'With no sugary snacks, there is no acid attack at all: 0 minutes a day.'
+    :`Acid attack a day: ${n} × ${fmt(r.a,1)} ${fmt(p.n*Math.round(r.a*10)/10,1)===fmt(r.T,1)?'=':'≈'} <b>${fmt(r.T,1)} minutes</b>. A week: ${fmt(r.T,1)} × 7 ≈ ${fmt(r.w,0)} minutes. Risk of decay: <b>${risk}</b>.`);
+  if(ex.id==='dentist') out.push('Brush twice a day, and see a dentist if a tooth aches.');
+  out.push(p.n===0?'Try it: raise the "sugary snacks or drinks a day" slider and watch the acid minutes grow.':'Try it: lower the "sugary snacks or drinks a day" slider and watch the acid minutes and the risk go down.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{n:fmt(p.n),p:fmt(p.pm,1)}),r.a>0?tx('t2',{a:fmt(r.a,1),T:fmt(r.T,0),w:fmt(r.w,0)}):tx('t2.safe'),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, tm=fin?3:(t*8)%60, ph=phAt(p,tm), acid=ph<CRIT&&p.n>0;

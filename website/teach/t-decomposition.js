@@ -24,6 +24,16 @@ calc(p){ const T=clamp(+p.T||0,-10,80), w=clamp(+p.w||0,0,100), h0=Math.max(1,+p
   return {T,w,h0,d,f,m,h,M,gone:100-M,n:d/h}; },
 vals(p,r,ex){ const D=tx('u.d');
   return [[tx('p.T'),fmt(r.T)+' °C'],[tx('v.f'),'× '+fmt(r.f,2)],[tx('p.w'),fmt(r.w)+' %'],[tx('v.m'),'× '+fmt(r.m,2)],[tx('p.h'),fmt(r.h0)+' '+D],[tx('v.h'),fmt(r.h,1)+' '+D],[tx('p.d'),fmt(r.d)+' '+D],[tx('v.M'),fmt(r.M,1)+' %']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], D=v=>fmt(v)+(v===1?' day':' days');
+  const S={pit:'Kitchen peels go into a compost pit',leaves:'Fallen leaves lie on the forest floor',landfill:'Food waste is buried in a landfill',worms:'Food scraps go into a bin full of earthworms'};
+  out.push(`${S[ex.id]||'Waste is left to rot'} at ${fmt(r.T)} °C (how warm) and ${fmt(r.w)} % moisture (how wet). We check after ${D(r.d)}.`);
+  out.push('<b>Decomposers</b> (tiny bacteria and fungi, helped by earthworms) eat dead plants and food waste and turn it into soil food. They work fastest when warm and damp.');
+  out.push(`The <b>half-life</b> is how long it takes to rot half the waste: ${D(r.h0)} at 20 °C and just-right moisture. Warmth multiplies their speed by ${fmt(r.f,2)}, moisture by ${fmt(r.m,2)}, so now: ${fmt(r.h0)} ÷ (${fmt(r.f,2)} × ${fmt(r.m,2)}) ≈ <b>${fmt(r.h,1)} days</b>.`);
+  out.push(r.n<1?`${D(r.d)} is less than one half-life, so less than half has rotted: <b>${fmt(r.M,1)} %</b> is left.`
+    :`${D(r.d)} ÷ ${fmt(r.h,1)} = ${fmt(r.n,1)}: the waste is cut in half about ${fmt(r.n,1)} times, so ${r.M<0.05?'<b>almost 0 %</b> is left: it has all turned to compost':'<b>'+fmt(r.M,1)+' %</b> is left'}.`);
+  out.push('Try it: raise the temperature by 10 °C: the microbes work about twice as fast and the gold "% left" drops.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ return [tx('t1',{T:fmt(r.T),f:fmt(r.f,2),w:fmt(r.w),m:fmt(r.m,2),h:fmt(r.h,1),d:fmt(r.d),M:fmt(r.M,1)}),tx('t2'),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){

@@ -28,6 +28,22 @@ examples:[
 calc(p){ const S=clamp(+p.S||0.1,0.1,2000), B=clamp(+p.B||1,1,1000), bits=8*S; return {S,B,bits,t:bits/B,n:Math.ceil(S*1e6/PK)}; },
 vals(p,r,ex){ if(ex.id==='lag'){ const g=LG(r); return [[tx('p.B'),fmt(r.B)+' Mb/s'],[tx('lg.load'),fmt(g.rho*100)+' %'],[tx('lg.share'),fmt(g.share,2)+' Mb/s'],[tx('lg.delay'),isFinite(g.q)?fmt(g.q)+' ms':tx('lg.jam')],[tx('v.t'),fmt(g.tdl,2)+' s']]; }
   return [[tx('p.S'),fmt(r.S)+' MB'],[tx('v.bits'),fmt(r.bits)+' Mb'],[tx('p.B'),fmt(r.B)+' Mb/s'],[tx('v.t'),fmt(r.t,r.t<10?2:0)+' s'],[tx('v.n'),fmt(r.n)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const S=fmt(r.S), B=fmt(r.B), out=[];
+  if(ex.id==='lag'){ const g=LG(r);
+    out.push(`30 students share one school Wi-Fi link of ${B} Mb/s (megabits per second: how much data it can carry each second). Each wants 2 Mb/s.`);
+    out.push(`<b>Bandwidth</b> is how much data flows each second, like the width of a road. <b>Latency</b> is the waiting time before data arrives. When too many share a road, queues form.`);
+    out.push(`They want 30 × 2 = 60 Mb/s in total, which is ${fmt(g.rho*100)}% of the link. Each gets ${B} ÷ 30 = ${fmt(g.share,2)} Mb/s.`);
+    out.push(g.rho<0.95?`Packets wait about <b>${fmt(g.q)} ms</b> (thousandths of a second) in the queue. A ${S} MB file takes about <b>${fmt(g.tdl,2)} s</b>.`:`The link cannot carry it all: it is <b>jammed</b>. Packets queue, some get lost and are sent again, so everything feels slow. A ${S} MB file takes about ${fmt(g.tdl,2)} s.`);
+    out.push(`Try it: raise the bandwidth slider and watch the load fall and the queue delay shrink.`); return out; }
+  out.push({photo:`You send a ${S} MB (megabyte) photo to a friend over a ${B} Mb/s link (megabits per second: how much data it carries each second).`,video:`A ${S} MB (megabyte) video lesson streams to class over a ${B} Mb/s link (megabits per second: how much data it carries each second).`,route:`A ${S} MB (megabyte) file travels over a ${B} Mb/s network (megabits per second: how much data it carries each second), but one link is broken.`,web:`You open a ${S} MB (megabyte) web page over a ${B} Mb/s link (megabits per second: how much data it carries each second).`}[ex.id]);
+  out.push(`Data is cut into small <b>packets</b>. Each has addresses and a number, hops from router to router (boxes that pass packets on), and is put back in order at the end.`);
+  out.push(`File sizes use bytes, but speeds use bits, and 1 byte = 8 bits. So ${S} MB = 8 × ${S} = ${fmt(r.bits)} megabits. Time = ${fmt(r.bits)} ÷ ${B} = <b>${fmt(r.t,r.t<10?2:0)} s</b> (seconds).`);
+  out.push({photo:`The photo travels as about ${fmt(r.n)} packets. They may arrive out of order; the phone puts them back together.`,video:`The video plays while the ${fmt(r.n)} or so packets are still arriving. If the link is too slow, it stops to buffer.`,route:`The routers notice the broken link and send the ${fmt(r.n)} or so packets along another path.`,web:`First the name is turned into a number address (DNS), then the page arrives in about ${fmt(r.n)} packets.`}[ex.id]);
+  out.push(`Try it: raise the bandwidth slider and watch the time to send in "t = 8 × S ÷ B" drop.`);
+  return out; },
 talk(p,r,ex){ if(ex.id==='lag'){ const g=LG(r), o={B:fmt(r.B),l:fmt(g.rho*100),s:fmt(g.share,2),q:isFinite(g.q)?fmt(g.q)+' ms':tx('lg.jam'),S:fmt(r.S),t:fmt(g.tdl,2)}; return [tx('t1.lag',o),tx(g.rho<0.95?'t2.lag':'t2.jam',o),tx('t3.lag'),tx('t4.lag'),tx('t5')]; }
   const o={S:fmt(r.S),b:fmt(r.bits),B:fmt(r.B),t:fmt(r.t,r.t<10?2:0),n:fmt(r.n)};
   return [tx('t1',o),tx('t2',o),tx('t3.'+ex.id),tx('t4.'+ex.id),tx('t5')]; },

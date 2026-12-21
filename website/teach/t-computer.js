@@ -26,6 +26,25 @@ calc(p){ const v=clamp(+p.v||0,0,100), k=clamp(+p.k||0,0,100); return {v,k,lt:v<
 vals(p,r,ex){ if(ex.id==='os') return [[tx('os.mem'),fmt(r.v)+' %'],[tx('os.cpu'),fmt(r.k)+' %'],[tx('os.apps'),String(OSN(r))],[tx('os.slice'),fmt(OSQ(r))+' ms']];
   const on=GT[ex.id]?r.gt:r.lt;
   return [[tx(ex.id+'.s'),fmt(r.v)+' %'],[tx('p.k'),fmt(r.k)+' %'],[tx(ex.id+'.a'),tx(on?ex.id+'.on':ex.id+'.off')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const v=fmt(r.v), k=fmt(r.k), out=[];
+  if(ex.id==='os'){ const n=OSN(r), q=fmt(OSQ(r));
+    out.push(`${n} program${n>1?'s are':' is'} open on a computer. Memory is ${v}% used and the processor (the chip that does the work) is ${k}% busy.`);
+    out.push(`The <b>operating system</b> is the boss program. It shares the processor, the memory and the files fairly between all the other programs.`);
+    out.push(n>1?`One processor can do only one job at a time, so each program gets a short turn: 100 ÷ ${n} = about <b>${q} ms</b> (thousandths of a second) in every 100 ms. The turns are so fast that they all seem to run together.`:`With just one program open, it gets the processor all the time.`);
+    out.push(r.v>85?`Memory is almost full, so the operating system moves data out to storage and everything <b>slows down</b>. Closing programs helps.`:`There is enough memory, so each program gets its own space and things run smoothly.`);
+    out.push(`Try it: move the first slider (memory used) up and watch more programs open and each turn get shorter.`); return out; }
+  const id=ex.id, on=GT[id]?r.gt:r.lt, res=tx(on?id+'.on':id+'.off');
+  out.push({waterer:`A plant pot has a soil sensor. It reads ${v}% wet. The program waters the plant when it is drier than ${k}%.`,
+    light:`A street light has a light sensor. It reads ${v}% bright. The program turns the lamp on when it is darker than ${k}%.`,
+    volume:`Your phone's volume is at ${v}%. The phone shows a "too loud" warning above ${k}%.`,
+    memory:`A school computer's working memory (RAM) is ${v}% full. Above ${k}% the computer slows down.`,
+    trouble:`A tablet will not start. Its battery shows ${v}%, and it needs about ${k}% to start.`}[id]);
+  out.push(`Every computer does the same four jobs: <b>input</b> (it senses or reads), <b>process</b> (it follows a program, a list of steps), <b>output</b> (it does something) and <b>storage</b> (it remembers).`);
+  out.push(`The program checks one rule: is ${v} ${GT[id]?'more':'less'} than ${k}? `+(on?`Yes`:`No`)+`, so the ${tx(id+'.a')} is: <b>${res}</b>.`+(id==='trouble'?(on?` Always check the simplest, most likely cause first.`:` The battery is fine, so restart it and test again.`):''));
+  out.push(`Try it: move the set point slider past ${v}% and watch the ✔ or ✘ in the program box flip.`);
+  return out; },
 talk(p,r,ex){ if(ex.id==='os'){ const o={v:fmt(r.v),k:fmt(r.k),a:String(OSN(r)),q:fmt(OSQ(r))}; return [tx('t1.os',o),tx(r.v>85?'t2.osfull':'t2.os',o),tx('t3.os'),tx('t4'),tx('t5'),tx('t6.os')]; }
   const id=ex.id, on=GT[id]?r.gt:r.lt, o={v:fmt(r.v),k:fmt(r.k),r:tx(on?id+'.on':id+'.off')};
   return [tx('t1.'+id,o),tx('t2.'+id),tx('t3.'+id),tx('t4'),tx('t5')]; },

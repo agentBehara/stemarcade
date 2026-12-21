@@ -37,6 +37,18 @@ calc(p){ const n=KEYS.map(k=>Math.max(0,Math.round(+p[k]||0))), s=simp(n), R=n.f
   return {n,N:s.N,S:s.S,den:s.den,D:s.D,P:s.den>0?1-s.D:1,R,pl,n2,D2:s2.D,R2:n2.filter(x=>x>0).length}; },
 vals(p,r,ex){ const nm=j=>tx(ex.id+'.s'+(j+1));
   return [...r.n.map((x,j)=>[nm(j),fmt(x)]),[tx('v.N'),fmt(r.N)],[tx('v.R'),fmt(r.R)],[tx('v.S'),fmt(r.S)],[tx('v.D'),fmt(r.D,2)+' ('+tx(lev(r.D))+')'],[tx('v.P'),fmt(r.P*100,0)+' %']].concat(r.pl?[[tx('v.D2',{p:r.pl}),fmt(r.D2,2)+' · '+r.n2.join(', ')]]:[]); },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const nm=j=>tx(ex.id+'.s'+(j+1)), out=[];
+  const S={garden:'In the school garden we count the plants',reef:'On a coral reef divers count the animals',farm:'In a farm field we count the plants',wetland:'At a wetland we count the birds'};
+  out.push(`${S[ex.id]||'We count living things'}: ${r.n.map((x,j)=>nm(j)+' '+fmt(x)).join(', ')}. That is ${fmt(r.N)} in all, of ${fmt(r.R)} kind${r.R===1?'':'s'} (species).`);
+  out.push('<b>Biodiversity</b> means many different kinds of living things, well mixed. A quick test: pick two at random. If they are usually <b>different</b> kinds, diversity is high.');
+  if(r.N<2){ out.push('With fewer than two living things you cannot even pick a pair, so the diversity score is 0.'); }
+  else { const used=r.n.map((x,j)=>[x,j]).filter(([x])=>x>0);
+    out.push(`Same-kind pairs: for each kind, count × (count − 1): ${used.map(([x])=>`${fmt(x)}×${fmt(x-1)}`).join(' + ')} = ${fmt(r.S)}. All pairs: ${fmt(r.N)} × ${fmt(r.N-1)} = ${fmt(r.den)}.`);
+    out.push(`Score D = 1 − ${fmt(r.S)} ÷ ${fmt(r.den)} = <b>${fmt(r.D,2)}</b> (0 = all one kind, 1 = very mixed). So about ${fmt(r.D*100,0)} % of random pairs are different kinds: <b>${tx(lev(r.D))}</b>.`); }
+  if(r.pl) out.push(`After 10 years of ${r.pl==='🚜'?'clearing the land with no protection':'clearing but keeping a wildlife corridor and a protected patch'}, the counts become ${r.n2.join(', ')}: D goes from ${fmt(r.D,2)} to <b>${fmt(r.D2,2)}</b>.`);
+  out.push(ex.id==='farm'?'Try it: raise the three small counts and watch the score move from "0 low" towards "1 high".':'Try it: push one count up to 60 and watch the score slide towards "0 low": one kind takes over.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const T=this._talkG1(p,r,ex).concat([tx('g1t1'),tx('g1t2'),tx('g1t3'),tx('g1t4')]); if(r.pl) T.unshift(tx(r.pl==='🚜'?'tp.cut':'tp.cor',{D:fmt(r.D,2),D2:fmt(r.D2,2),n:r.n2.join(', '),R:fmt(r.R),R2:fmt(r.R2)})); else T.push(tx('tp.ask')); return T; },
 _talkG1(p,r,ex){ return [tx('t1',{N:fmt(r.N),R:fmt(r.R),S:fmt(r.S),den:fmt(r.den)}),

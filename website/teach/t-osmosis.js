@@ -22,6 +22,18 @@ examples:[
 ],
 calc(p){ const d=p.ci-p.co, ch=chg(d), raw=K*d; return {d,ch,cap:Math.abs(raw-ch)>1e-9,m1:p.m*(1+ch/100),dir:Math.abs(d)<0.05?'none':d>0?'in':'out'}; },
 vals(p,r){ return [[tx('p.ci'),fmt(p.ci)+' %'],[tx('p.co'),fmt(p.co)+' %'],[tx('v.ty'),tx('ty.'+r.dir)],[tx('v.dir'),tx('d.'+r.dir)],[tx('v.ch'),sgn(r.ch)+' %'],[tx('v.m1'),fmt(p.m)+' g → '+fmt(r.m1)+' g']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], ci=fmt(p.ci), co=fmt(p.co);
+  const S={raisin:`A ${fmt(p.m)} g raisin (${ci} % sugar inside) is dropped into water with ${co} % sugar.`,pickle:`A ${fmt(p.m)} g cucumber (${ci} % dissolved stuff inside) sits in ${co} % salt water to make pickles.`,
+    plant:`Plant roots weighing ${fmt(p.m)} g (sap ${ci} % dissolved stuff) sit in soil water with ${co} % salt from too much fertiliser.`,ors:`${fmt(p.m)} g of gut cells (${ci} % salt inside) take in a drink of ORS with ${co} % salt and sugar.`};
+  out.push(S[ex.id]||`A ${fmt(p.m)} g cell (${ci} % inside) sits in a ${co} % solution.`);
+  out.push('<b>Osmosis</b>: water moves through a thin skin (a <b>membrane</b>) from the more watery side to the saltier or sweeter side. The membrane lets water through but stops sugar and salt.');
+  out.push(r.dir==='none'?`Inside ${ci} % and outside ${co} % are (almost) the same, so water moves both ways equally: <b>no change</b>.`
+    :`Inside ${ci} % vs outside ${co} %: the ${r.dir==='in'?'inside':'outside'} is stronger, so water moves <b>${tx('d.'+r.dir)}</b> and it ${r.dir==='in'?'swells':'shrinks'}.`);
+  out.push(`Rule of thumb: mass change ≈ 1.2 × (${ci} − ${co}) ${r.cap?`would be ${sgn(K*r.d)} %, but the cell wall stops it at <b>${sgn(r.ch)} %</b>`:`= <b>${sgn(r.ch)} %</b>`}. So ${fmt(p.m)} g ${fmt(r.m1)===fmt(p.m)&&r.ch!==0?'barely changes: about':'becomes'} <b>${fmt(r.m1)} g</b>.`);
+  if(ex.id==='ors') out.push('ORS is a little weaker than body fluids, so the gut takes water in. For bad diarrhoea or dehydration, see a doctor.');
+  out.push(r.dir==='none'?'Try it: raise the "solute outside" slider and watch the green water arrow point out of the cell.':'Try it: move the "solute outside" slider until it equals the inside and watch the arrow change to "no net movement".');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ return [tx('t1',{ci:fmt(p.ci),co:fmt(p.co),dir:tx('d.'+r.dir)}),tx('t2',{d:fmt(r.d),ch:sgn(r.ch),m:fmt(p.m),m1:fmt(r.m1)}),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){

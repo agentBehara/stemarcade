@@ -20,6 +20,22 @@ examples:[
 ],
 calc(p){ const fr=p.mu*p.m*p.g, net=Math.max(0,p.F-fr), a=net/p.m; return {fr,net,a,v3:a*3,x3:0.5*a*9}; },
 vals(p,r){ return [[tx('v.m'),fmt(p.m)+' kg'],[tx('v.F'),fmt(p.F)+' N'],[tx('v.fr'),fmt(r.fr)+' N'],[tx('v.net'),fmt(r.net)+' N'],[tx('v.a'),fmt(r.a)+' m/s²'],[tx('v.v3'),fmt(r.v3)+' m/s'],[tx('v.x3'),fmt(r.x3)+' m']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const m=fmt(p.m), F=fmt(p.F), fr=fmt(r.fr), out=[];
+  out.push({trolley:`You push a ${m} kg shopping trolley with ${F} N (newtons: how hard you push).`,
+    skater:`A ${m} kg ice skater is pushed with ${F} N (newtons: how hard the push is).`,
+    car:`A ${m} kg car pulls away. Its wheels push it forward with ${F} N (newtons: how hard the push is).`,
+    crate:`You push a ${m} kg crate across a carpet with ${F} N (newtons: how hard you push).`}[ex.id]);
+  out.push(`<b>Friction</b> pushes back. What is left over, the <b>net force</b>, speeds it up: speed-up = net force ÷ mass.`);
+  out.push(`Friction = grip number (how rough the surface is) × mass × gravity = ${fmt(p.mu)} × ${m} × ${fmt(p.g)} = <b>${fr} N</b>.`+(p.mu===0?` With a grip number of 0 there is no friction at all.`:''));
+  if(r.net>0){ out.push(`Net force: ${F} − ${fr} = ${fmt(r.net)} N. Speed-up: ${fmt(r.net)} ÷ ${m} = <b>${fmt(r.a)} m/s²</b>, so it gains ${fmt(r.a)} m/s (metres per second) every second.`);
+    out.push(`After 3 seconds it is going ${fmt(r.v3)} m/s and has moved ${fmt(r.x3)} m.`); }
+  else out.push(`The push (${F} N) is not more than friction (${fr} N), so friction simply matches the push. There is no net force: it <b>stays still</b>.`);
+  out.push(`Try it: raise the mass slider and watch the speed-up "a =" in the corner get smaller.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{mu:fmt(p.mu),m:fmt(p.m),g:fmt(p.g),fr:fmt(r.fr)}),
     r.net>0?tx('t2',{F:fmt(p.F),fr:fmt(r.fr),net:fmt(r.net),m:fmt(p.m),a:fmt(r.a)}):tx('t2b',{F:fmt(p.F),fr:fmt(r.fr)}),
     tx('t3'), tx('t4.'+ex.id), tx('t5',{net:fmt(r.net),w:tx(r.net>0?'w1':'w0')}), tx('t6',{F:fmt(p.F)})]; },

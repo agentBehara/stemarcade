@@ -35,6 +35,19 @@ calc(p){ const Ke=p.K*dk(p), n=nAt(p,p.T), e=jN(p,p.T), d=p.r/100*n*(1-n/Ke), g=
   return {n,e,d,g,h:p.K/2,tH,Ke,n1:sN(p,p.T/2)}; },
 vals(p,r,ex){ const u=tx('u.'+ex.id), st=tx('st.'+ex.step);
   return [[tx('p.n0'),fmt(p.n0)+' '+u],[tx('p.r'),fmt(p.r)+' % / '+st],[tx('p.K'),fmt(p.K)+' '+u],[tx('p.T'),fmt(p.T)+' × '+st],[tx('v.n'),fmt(r.n,0)+' '+u],[tx('v.e'),fmt(r.e,0)+' '+u],[tx('v.d'),fmt(r.d,1)+' / '+st],[tx('v.half'),tx('v.halfv',{h:fmt(r.h,0),t:fmt(r.tH,1)})]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const u=tx('u.'+ex.id), st=tx('st.'+ex.step), out=[], g=1+p.r/100, T=fmt(p.T);
+  const span=ex.step==='m20'?fmt(p.T*20)+' minutes':ex.step==='mo'?T+(p.T===1?' month':' months'):T+(p.T===1?' year':' years');
+  const S={milk:`${fmt(p.n0)} bacteria (germs too small to see) get into a jug of milk`,deer:`${fmt(p.n0)} deer live in a nature reserve`,fish:`${fmt(p.n0)} fish are put in a village pond`,
+    city:`A city has ${fmt(p.n0)} thousand people`,drought:`${fmt(p.n0)} deer live in a nature reserve`};
+  out.push(`${S[ex.id]||fmt(p.n0)+' '+u+' live here'}. Every ${st} their number grows by ${fmt(p.r)} %. We look again after ${T} step${p.T===1?'':'s'} (${span}).`);
+  out.push(`A <b>population</b> is all the living things of one kind in one place. But a place has only so much food and space: the most it can feed is its <b>carrying capacity</b>, here ${fmt(p.K)} ${u}.`);
+  out.push(`With no limit: multiply by ${fmt(g,2)} each step. ${fmt(p.n0)} × ${fmt(g,2)}, ${T} times ≈ <b>${r.e>=1e12?'more than a million million':r.e>=1e9?fmt(r.e/1e9,1)+' billion':fmt(r.e,0)}</b> ${u}. This shoots up like the letter J.`);
+  if(dk(p)<1) out.push(`With limits it ${p.n0>p.K?'falls towards the carrying capacity':'grows like an S'}. But halfway (step ${fmt(p.T/2)}), ${p.dist==='🌵'?'a drought halves the food':'an invasive species moves in and takes food'}: the carrying capacity falls from ${fmt(p.K)} to ${fmt(r.Ke,0)}. So the population ends at <b>${fmt(r.n,0)}</b> ${u}.`);
+  else if(p.n0>p.K) out.push(`It starts with more than the place can feed, so with limits the number <b>falls</b> towards ${fmt(p.K)}: after ${T} steps, <b>${fmt(r.n,0)}</b> ${u}.`);
+  else out.push(`With limits, growth slows as food runs short and levels off like an S: after ${T} steps there are <b>${fmt(r.n,0)}</b> ${u}${r.n>=0.99*p.K?', almost the carrying capacity':''}.`);
+  out.push('Try it: lower the carrying capacity slider and watch the blue S-curve level off lower, while the red J-curve keeps climbing.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const u=tx('u.'+ex.id), st=tx('st.'+ex.step);
   return [tx('t1',{n0:fmt(p.n0),u,r:fmt(p.r),st,T:fmt(p.T),e:fmt(r.e,0)}),tx('t2',{K:fmt(p.K),u,T:fmt(p.T),n:fmt(r.n,0)}),tx('t3.'+ex.id),tx('t4',{h:fmt(r.h,0),g:fmt(r.g,1),st}),tx('t5'),tx('t6',{u}),dk(p)<1?tx('t7d',{t:fmt(p.T/2),c:tx('dist.'+DN[p.dist]),K:fmt(p.K),K2:fmt(r.Ke),n1:fmt(r.n1,0),n:fmt(r.n,0),u}):tx('t7')]; },

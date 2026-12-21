@@ -35,6 +35,18 @@ vals(p,r,ex){ const mol=tx('u.mol'), Mr=MR[ex.sol], gL=r.M2*Mr;
   return [[tx('v.sol'),tx('sb.'+ex.sol)+' (M = '+Mr+' g/'+mol+')'],[tx('v.n'),num(r.n)+' '+mol+' = '+num(r.n*Mr)+' g'],[tx('v.M2'),num(r.M2)+' M'],
     [tx('v.add'),fmt(p.V2-p.V1)+' mL'],[tx('v.fac'),'× '+fmt(r.f,3)],[tx('v.pc'),num(gL)+' g/L = '+num(gL/10)+' %'],
     ...(()=>{ const w=ways(p,r,ex); return [[tx('v.molal'),show(w.molal,v=>num(v)+' '+tx('u.molal'))],[tx('v.chi'),show(w.x,v=>num(v))],[tx('v.ppm'),num(w.ppm)+' p'+WJ+'pm']]; })()]; },
+simple(p,r,ex){ const sol=tx('sb.'+ex.sol), Mr=MR[ex.sol], gL=r.M2*Mr, M1=fmt(p.M1), V1=fmt(p.V1), V2=fmt(p.V2), out=[];
+  out.push(({ors:'Making ORS, a drink for a child who has lost water (see a doctor if the child is very ill).',juice:'Diluting juice concentrate with water.',saline:'Working out hospital saline (hospitals use ready-made bags).',
+    acid:'A teacher dilutes strong lab acid (always acid into water, never water into acid).',fluoride:'Water works add a tiny bit of fluoride to drinking water.'}[ex.id]||'')
+    +` We start with ${V1} mL (millilitres) of ${sol} solution at ${M1} M, then add water up to ${V2} mL.`);
+  out.push('<b>Molarity</b> (M) is how many moles (big packs of particles) are dissolved in each litre. Adding water only spreads them out.');
+  out.push(`Amount of ${sol}: ${M1} M × ${num(p.V1/1000)} L = <b>${num(r.n)} mol</b>, which is ${num(r.n*Mr)} g.`);
+  out.push(p.V2>p.V1?`Spread into ${V2} mL: ${M1} × ${V1} ÷ ${V2} = <b>${num(r.M2)} M</b>, ${fmt(r.f,2)} times more water, so ${fmt(r.f,2)} times weaker.`
+    :p.V2<p.V1?`${V2} mL is less than ${V1} mL: adding water cannot make it smaller. You would have to boil water away, which makes it <b>stronger</b>: ${num(r.M2)} M.`
+    :`Same volume, so the same strength: ${num(r.M2)} M.`);
+  out.push(`The final solution has ${num(gL)} g of ${sol} in each litre (${gL/10<0.001?"less than 0.001%: amounts this tiny are counted in parts per million":fmt(gL/10)+"%"}).`+(gL/10>100?' That is more than water can really hold, so this result is impossible in real life.':'')+(ex.id==='ors'?' With real ORS, always use the water volume printed on the packet.':''));
+  out.push('Try it: drag the final volume and watch the final solution get paler.');
+  return out; },
 talk(p,r,ex){ const Mr=MR[ex.sol], gL=r.M2*Mr;
   return [tx('t1',{M1:fmt(p.M1),V1L:num(p.V1/1000),n:num(r.n),g:num(r.n*Mr),sol:tx('sb.'+ex.sol)}),
     tx(p.V2>p.V1?'t2d':p.V2<p.V1?'t2c':'t2s',{V2:fmt(p.V2),n:num(r.n),M1:fmt(p.M1),V1:fmt(p.V1),M2:num(r.M2),f:fmt(r.f,2)}),

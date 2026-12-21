@@ -21,6 +21,24 @@ examples:[
 ],
 calc(p){ const cs=p.th>=90?0:Math.cos(p.th*RAD), Fx=p.F*cs, Fy=p.F*Math.sin(p.th*RAD); const T=Math.max(+p.T||1,0.5); const k=isK(p)?0.5:1; return {cs,Fx,Fy,W:k*Fx*p.d,P:k*Fx*p.d/T,v:p.d/T,kx:isK(p),ks:p.d>0?Fx/p.d:0}; },
 vals(p,r,ex){ return [[tx('v.F'),fmt(p.F)+' N'],[tx('v.d'),fmt(p.d)+' m'],[tx('v.th'),fmt(p.th)+'°'],[tx('v.Fx'),fmt(r.Fx)+' N'],[tx('v.W'),fmt(r.W)+' J'],[tx('v.kJ'),fmt(r.W/1000,3)+' kJ'],[tx('v.P'),fmt(r.P)+' W']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const F=fmt(p.F), d=fmt(p.d), W=fmt(r.W), out=[];
+  out.push({car:`You push a stalled car ${d} m (metres) with a force of ${F} N (newtons: how hard you push).`,
+    bag:`You lift a school bag ${d} m up the stairs with a force of ${F} N (newtons: how hard you lift).`,
+    suitcase:`You pull a suitcase ${d} m with ${F} N (newtons: how hard you pull), with the handle at ${fmt(p.th)}° to the ground.`,
+    lifter:p.d===0?`A weightlifter holds a bar still above his head, pushing up with ${F} N (newtons: how hard he pushes).`:`A weightlifter pushes a bar up ${d} m with ${F} N (newtons: how hard he pushes).`,
+    spring:`You stretch a chest expander ${d} m. Its springs pull back harder the more you stretch, up to ${F} N (newtons).`}[ex.id]);
+  out.push(`In science, <b>work</b> is done only when a force <b>moves</b> something. Work = force × distance moved, in J (joules). Only the part of the force that points along the motion counts.`);
+  if(p.F===0) out.push(`With no force at all, there is no work: <b>0 J</b>.`);
+  else if(p.d===0) out.push(`Nothing moves (0 m), so the work is <b>0 J</b>, however tiring it feels: the muscles use energy as heat.`);
+  else if(p.th>=90) out.push(`The force is at a right angle to the motion, so none of it helps: the work is <b>0 J</b>.`);
+  else if(r.kx) out.push(`The force grows from 0 to ${fmt(r.Fx)} N, so on average it is half of that: ½ × ${fmt(r.Fx)} × ${d} = <b>${W} J</b>.`);
+  else out.push((p.th>0?`At ${fmt(p.th)}°, only ${fmt(r.Fx,2)} N of the pull points along the motion; the rest lifts the handle. `:``)+`Work = ${p.th>0?fmt(r.Fx,2):fmt(r.Fx)} × ${d} = <b>${W} J</b>.`);
+  if(p.F>0&&p.d>0&&p.th<90) out.push(`Done in ${fmt(p.T)} s, that is ${W} ÷ ${fmt(p.T)} = <b>${fmt(r.P)} W</b> of power (watts: how fast the work is done).`);
+  out.push(ex.id==='suitcase'?`Try it: lower the angle slider and watch the work number in the box grow.`:`Try it: change the distance slider and watch "W =" in the box change.`);
+  return out; },
 talk(p,r,ex){ return [r.kx?tx('t1k',{F:fmt(p.F),d:fmt(p.d),k:fmt(r.ks),W:fmt(r.W)}):tx('t1',{F:fmt(p.F),d:fmt(p.d),th:fmt(p.th),W:fmt(r.W)}),
   p.d===0?tx('t2z'):p.th>=90?tx('t2p'):p.th===0?tx('t2s',{F:fmt(p.F)}):tx('t2',{Fx:fmt(r.Fx),Fy:fmt(r.Fy)}),
   tx('t3'), tx('t4.'+ex.id,{F:fmt(p.F),d:fmt(p.d),th:fmt(p.th),W:fmt(r.W)}), tx('t5',{W:fmt(r.W),T:fmt(p.T),P:fmt(r.P),v:fmt(r.v)}), tx('t6',{W:fmt(r.W)}), tx('t7'), tx('t8',{F:fmt(r.Fx),v:fmt(r.v),P:fmt(r.Fx*r.v)})]; },

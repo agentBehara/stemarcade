@@ -21,6 +21,17 @@ examples:[
 ],
 calc(p){ const D=Math.round(es(p.T)*(1-p.h/100)*100)/100, E=60*(p.s/100)*D*(1+0.3*p.v), W=E*p.A; return {D,E,W,day:W*12/1000}; },
 vals(p,r){ return [[tx('v.D'),fmt(r.D,2)+' kPa'],[tx('v.E'),fmt(r.E)+' g/m²·h'],[tx('v.W'),fmt(r.W)+' mL/h'],[tx('v.day'),fmt(r.day,2)+' L']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[];
+  const S={pot:'A potted plant on a windy balcony',rice:'A patch of rice plants',cactus:'A cactus in the desert',noon:'A plant in the hot noon sun'};
+  out.push(`${S[ex.id]||'A plant'} has ${fmt(p.A)} m² (square metres) of leaf. Air: ${fmt(p.T)} °C, humidity ${fmt(p.h)} % (water already in the air), wind ${fmt(p.v)} m/s. ${fmt(p.s)} % of its leaf pores are open.`);
+  out.push('<b>Transpiration</b>: water evaporates out of tiny leaf pores (<b>stomata</b>) and pulls more water up from the roots, like sucking on a straw.');
+  out.push(r.D<=0?'The air is already full of water (100 % humidity), so its drying power is 0: no water can evaporate.'
+    :`Warm, dry air pulls harder: here its drying power is ${fmt(r.D,2)} (bigger = drier).`);
+  out.push(`Loss per m² each hour: 60 × ${fmt(p.s/100,2)} (pores open) × ${fmt(r.D,2)} × ${fmt(1+0.3*p.v,2)} (wind boost) = ${fmt(r.E)} g. For ${fmt(p.A)} m²: ${fmt(r.E)} × ${fmt(p.A)} ≈ <b>${fmt(r.W)} mL</b> an hour (1 g of water = 1 mL).`);
+  if(ex.id==='cactus') out.push('The cactus keeps almost all its pores shut and has no big leaves, so it saves water.');
+  out.push(r.D<=0||p.s===0?'Try it: lower the humidity or open the pores and watch the water vapour start to rise.':'Try it: raise the humidity slider to 100 % and watch the water loss drop to 0.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ return [tx('t1',{T:fmt(p.T),h:fmt(p.h),D:fmt(r.D,2)}),tx('t2',{s:fmt(p.s),v:fmt(p.v),E:fmt(r.E),W:fmt(r.W)}),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){

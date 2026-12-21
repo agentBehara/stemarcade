@@ -63,6 +63,20 @@ vals(p,r){ const u=tx('u.ie'), ty=tx('ty').split('|'), row=(e,i)=>[nm(i),tx('v.p
     [tx('v.en'),SYM[r.a]+' '+enS(r.A[5])+' · '+SYM[r.b]+' '+enS(r.B[5])],[tx('v.met'),nm(r.met)],
     [tx('v.ion'),ION[SYM[r.a]][0]+' '+(ION[SYM[r.a]][1]||'—')+' · '+ION[SYM[r.b]][0]+' '+(ION[SYM[r.b]][1]||'—')+' pm'],
     [tx('v.eg'),SYM[r.a]+' '+egS(EG[SYM[r.a]])+' · '+SYM[r.b]+' '+egS(EG[SYM[r.b]])+' '+tx('u.ie')],[tx('v.ox'),SYM[r.a]+': '+OX[SYM[r.a]]+' · '+SYM[r.b]+': '+OX[SYM[r.b]]]]; },
+simple(p,r,ex){ const cap=w=>w.charAt(0).toUpperCase()+w.slice(1), A=name(r.a), B=name(r.b), a=r.A, b=r.B, out=[];
+  const st={oil:'In the lab, sodium is kept under oil because it reacts with air and water.',halogen:'Chlorine (in bleach) and iodine (put on cuts) belong to the same family.',
+    neon:'Glowing shop signs are filled with noble gases like neon and argon.',wire:'Electric wires are made of metals like copper and aluminium.',
+    ions:'Table salt is made of sodium and chlorine.',triad:'Long ago, chemists noticed that lithium, sodium and potassium behave alike.'}[ex.id]||'';
+  out.push(`${st} Here we compare <b>${A}</b> (gold atom) and <b>${B}</b> (blue atom).`);
+  out.push('The <b>periodic table</b> puts elements in rows and columns. Elements in one column behave alike, because their outer <b>electrons</b> (tiny charged bits around the atom) match.');
+  if(r.rel==='s'){ out.push(`Both are ${A}: pick two different elements to compare.`); out.push('Try it: pick a second element and watch the two atoms side by side.'); return out; }
+  out.push(`${cap(A)} is in row ${a[1]}, column ${a[2]}. ${cap(B)} is in row ${b[1]}, column ${b[2]}. `+({g:'Same column: the lower one has more layers (shells) of electrons, so it is bigger.',
+    p:'Same row: going right, the centre of the atom pulls harder, so atoms get smaller.',x:'More layers of electrons make an atom bigger, but a stronger pull from its centre makes it smaller. Check the sizes:'}[r.rel]));
+  out.push(a[3]===b[3]?`Size: both are ${a[3]} pm across (pm: a tiny unit of length).`
+    :`Size: ${A} is ${a[3]} pm and ${B} is ${b[3]} pm (pm: a tiny unit of length). So <b>${cap(name(r.big))}</b> is bigger.`);
+  out.push(`Energy to pull off one electron: ${A} ${a[4]}, ${B} ${b[4]} (kJ/mol, an energy unit). ${a[4]===b[4]?'They are equal.':(a[6]===3&&b[6]===3?'Both are noble gases: they hold their electrons so tightly that they hardly react.':`${cap(name(r.met))} lets go more easily. That makes it the <b>more metal-like</b> of the two.`)}`);
+  out.push('Try it: pick two elements in one column, then in one row, and compare the gold and blue atoms.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{A:nm(r.a),pa:r.A[1],ga:r.A[2],B:nm(r.b),pb:r.B[1],gb:r.B[2],rel:tx('rel.'+r.rel)}),
   tx('t2',{A:SYM[r.a],B:SYM[r.b],ra:r.A[3],rb:r.B[3],ia:r.A[4],ib:r.B[4]}),tx('t3',{A:SYM[r.a],B:SYM[r.b],ea:enS(r.A[5]),eb:enS(r.B[5]),M:nm(r.met)}),tx('t4.'+ex.id),
   tx('t5',{A:SYM[r.a],B:SYM[r.b],ia:ION[SYM[r.a]][0],ra:ION[SYM[r.a]][1]||'—',RA:r.A[3],ib:ION[SYM[r.b]][0],rb:ION[SYM[r.b]][1]||'—',RB:r.B[3],ea:egS(EG[SYM[r.a]]),eb:egS(EG[SYM[r.b]])}),

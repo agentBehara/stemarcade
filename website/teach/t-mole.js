@@ -24,6 +24,14 @@ examples:[
 ],
 calc(p){ const i=Math.max(0,SUBS.indexOf(p.sub)), M=MM[i], n=p.m/M; return {i,M,n,N:n*NA,yrs:n*NA/3.156e7}; },
 vals(p,r){ const mol=tx('u.mol'); return [[tx('v.sub'),tx('sb.'+r.i)+' ('+p.sub+')'],['m',fmt(p.m)+' g'],[tx('v.M'),fmt(r.M)+' g/'+mol],['n = m ÷ M',num(r.n)+' '+tx('u.n')],['N = n × Nₐ',sci(r.N)+' '+tx('pk.'+r.i)],['Nₐ','6.022 × 10²³']]; },
+simple(p,r,ex){ const s=tx('sb.'+r.i), m=fmt(p.m), k=tx('pk.'+r.i), out=[];
+  out.push(({salt:`You scoop a spoon of salt.`,water:`You pour a glass of water.`,tea:`You stir a spoon of sugar into tea.`,ring:`A diamond ring is pure carbon.`}[ex.id]||'')+` On the board: ${m} g (grams) of ${s}.`);
+  out.push('Particles are too small to count one by one, so chemists count them in packs called <b>moles</b>, like eggs in dozens. One mole is 6.022 × 10²³ particles (6022 followed by 20 zeros).');
+  out.push(`One mole of ${s} has a mass of ${fmt(r.M)} g (its <b>molar mass</b>, found by adding up its atoms: ${MC[r.i]}).`);
+  out.push(`Number of moles = mass ÷ molar mass = ${m} ÷ ${fmt(r.M)} = <b>${num(r.n)} mol</b>`+(r.n<0.01?` (that is ${+r.n.toPrecision(3)} mol).`:'.'));
+  out.push(`Number of particles = ${num(r.n)} × 6.022 × 10²³ = <b>${sci(r.N)}</b> ${k}. Counting one every second would take about ${sci(r.yrs)} years!`);
+  out.push('Try it: pick another substance: heavier particles mean fewer moles in the same mass.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(p.m),M:fmt(r.M),n:num(r.n),s:tx('sb.'+r.i)}),tx('t2',{n:num(r.n),N:sci(r.N),k:tx('pk.'+r.i)}),tx('t3',{y:sci(r.yrs)}),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H);

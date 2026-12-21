@@ -26,6 +26,17 @@ examples:[
 calc(p){ const fT=2**((p.T-20)/10), fA=Math.cbrt(p.n); return {fT,fA,base:p.c*fA*fT}; },
 vals(p,r,ex){ const f=full(p,r,ex); return [[tx('v.T'),fmt(p.T)+' °C → × '+fmt(r.fT)],[tx('v.c'),'× '+fmt(p.c)],[tx('v.n'),fmt(p.n)+' → × '+fmt(r.fA)],[tx('v.cat'),p.cat+' → × '+fmt(f.F)+(f.B<0.99?' · × '+fmt(f.B,3):'')],
   [tx('v.rate'),'× '+fr(f.R)],[tx('v.time'),'≈ '+fmt(f.time)+' '+f.u]]; },
+simple(p,r,ex){ const f=full(p,r,ex), T=fmt(p.T), un={s:'seconds',h:'hours'}[f.u]||f.u, cat=p.cat==='✓', out=[];
+  out.push({tablet:`A fizzy tablet${p.n>1?`, crushed into ${fmt(p.n)} pieces,`:''} goes into water at ${T} °C.`,milk:`Milk is left out at ${T} °C. Tiny living things (bacteria) in it slowly make it sour.`,
+    converter:`Car exhaust gas at ${T} °C passes through a catalytic converter, which cleans out poisonous gas.`,enzyme:`A shirt with a food stain is washed at ${T} °C${cat?' with enzyme detergent':''}.`}[ex.id]);
+  out.push('Particles react only when they <b>bump</b> into each other hard enough. More bumps every second means a <b>faster</b> reaction.');
+  out.push(`Temperature: every 10 °C warmer roughly doubles the speed, because particles move faster. At ${T} °C that gives × ${fmt(r.fT)}.`);
+  out.push(`Crowding (concentration) gives × ${fmt(p.c)}; ${p.n>1?`${fmt(p.n)} pieces (more surface to hit) give × ${fmt(r.fA)}`:'one whole piece gives × 1'}; `+(cat?`a <b>catalyst</b> (a helper that is not used up) gives × ${fr(f.F*f.B)}.`:(f.B<0.01?'the heat has killed the bacteria: almost × 0.':f.B<0.99?`the heat weakens the bacteria: × ${fmt(f.B,3)}.`:'no catalyst: × 1.'))
+    +(Math.abs(f.R-1)<0.005?' Multiply them: × 1, the same speed as the slow start.':` Multiply them: about <b>${fr(f.R).replace("< ","less than ")} times</b> as fast as the slow start.`));
+  if((ex.bio==='all'||(ex.bio==='cat'&&cat))&&p.T>50) out.push('But above about 55 °C living helpers (bacteria and enzymes) are damaged by heat and stop working.');
+  out.push(`So it finishes in about <b>${fmt(f.time)} ${un}</b>`+(f.R<0.01?': in practice it hardly happens at all.':'.'));
+  out.push('Try it: raise the temperature and watch the particles in the box move faster and the curve climb sooner.');
+  return out; },
 talk(p,r,ex){ const f=full(p,r,ex);
   return [tx('t1',{R:fr(f.R),time:fmt(f.time),u:f.u}),tx('t2',{fT:fmt(r.fT),c:fmt(p.c),fA:fmt(r.fA),F:fr(f.F*f.B)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

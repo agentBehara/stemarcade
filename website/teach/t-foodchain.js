@@ -40,6 +40,16 @@ examples:[
 ],
 calc(p){ const f=p.eff/100, E2=p.E*f, E3=E2*f; return {f,E2,E3,lost1:p.E-E2,lost2:E2-E3,top:f*f*100}; },
 vals(p,r,ex){ return [[exT(this,ex,'l1'),kj(p.E)],[exT(this,ex,'l2'),kj(r.E2)],[exT(this,ex,'l3'),kj(r.E3)],[tx('v.pass'),fmt(p.eff)+' %'],[tx('v.top'),fmt(r.top,2)+' %'],[tx('v.lost'),kj(r.lost1+r.lost2)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const l1=exT(this,ex,'l1'), l2=exT(this,ex,'l2'), l3=exT(this,ex,'l3'), e=fmt(p.eff), out=[];
+  const S={grass:'In a grassland, deer eat the grass and tigers eat the deer.',pond:'In a pond, small fish eat the algae and a heron eats the fish.',
+    farm:'On a farm, cows eat the maize and people drink the milk and eat the meat.',ocean:'In the ocean, sardines eat the plankton and tuna eat the sardines.'};
+  out.push(`${S[ex.id]||''} The ${l1} ${ex.id==='grass'||ex.id==='farm'?'catches':'catch'} ${kj(p.E)} (kilojoules: units of energy) from sunlight.`);
+  out.push('A <b>food chain</b> shows who eats whom. Each eater uses most of its food energy to live, and it is lost as <b>heat</b>. Only about one tenth passes on.');
+  out.push(`Here ${e} % passes up each step. From ${l1} to ${l2}: ${kj(p.E)} × ${e} ÷ 100 = <b>${kj(r.E2)}</b>. The other ${kj(r.lost1)} is lost as heat.`);
+  out.push(`From ${l2} to ${l3}: ${kj(r.E2)} × ${e} ÷ 100 = <b>${kj(r.E3)}</b>. Only ${fmt(r.top,2)} % of the starting energy reaches the ${l3}. ${{grass:'That is why there are far fewer tigers than deer.',pond:'That is why there are far fewer herons than fish.',farm:'That is why eating the maize directly feeds more people than feeding it to cows first.',ocean:'That is why there are far fewer tuna than sardines.'}[ex.id]||''}`);
+  out.push(`Try it: move the "energy passed up each step" slider and watch the energy bars change.`);
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ return [tx('t1',{l1:exT(this,ex,'l1'),E:kj(p.E),p:fmt(p.eff),e2:kj(r.E2),e3:kj(r.E3)}),tx('t2',{lost:kj(r.lost1)}),tx('t3.'+ex.id),tx('t4',{tp:fmt(r.top,2),l3:exT(this,ex,'l3')})]; },
 draw(c,W,H,p,r,t,ex){

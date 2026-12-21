@@ -22,6 +22,18 @@ examples:[
 ],
 calc(p){ const T=Math.sqrt(2*p.h/p.g); return {T,v:p.g*T,dt:STEPS.find(s=>T/s<=30)||5}; },
 vals(p,r,ex){ return [[tx('v.h'),fmt(p.h)+' m'],[tx('v.g'),fmt(p.g)+' m/s²'],[tx('v.T'),fmt(r.T)+' s'],[tx('v.v'),fmt(r.v)+' m/s'],[tx('v.kmh'),fmt(r.v*3.6)+' km/h'],[tx('v.avg'),fmt(r.v/2)+' m/s']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const h=fmt(p.h), g=fmt(p.g), out=[];
+  out.push({balcony:`A ball is dropped from a balcony ${h} m (metres) above the ground.`,
+    tube:`A coin and a feather are dropped ${h} m down a tube with all the air pumped out.`,
+    skydiver:`A skydiver falls ${h} m before opening the parachute. (We pretend there is no air.)`,
+    moon:`An astronaut drops a hammer from ${h} m on the Moon, where there is no air.`}[ex.id]);
+  out.push(`<b>Gravity</b> pulls things down and makes them speed up. Here g = ${g} m/s²: the speed grows by ${g} m/s (metres every second) each second. Heavy and light things fall the same way when there is no air.`);
+  out.push(`Time to land: 2 × ${h} ÷ ${g} = ${fmt(2*p.h/p.g)}, and its square root is <b>${fmt(r.T)} s</b> (seconds).`);
+  out.push(`Landing speed: ${g} × ${fmt(r.T)} = <b>${fmt(r.v)} m/s</b>, which is ${fmt(r.v*3.6)} km/h.`);
+  out.push({balcony:`That is why you must never drop anything from a balcony.`,tube:`With no air, the feather lands together with the coin.`,skydiver:`Real air slows the skydiver, so these numbers are right only for the first few seconds.`,moon:`Moon gravity is weak, about one sixth of Earth's, so the fall is slow and gentle.`}[ex.id]);
+  out.push(`Try it: make the height bigger and watch the marks on the falling path spread further apart.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{h:fmt(p.h),g:fmt(p.g),T:fmt(r.T),v:fmt(r.v)}), tx('t2',{g:fmt(p.g),d1:fmt(p.g/2),d2:fmt(p.g*2),d3:fmt(p.g*4.5)}), tx('t3'), tx('t4.'+ex.id,{v:fmt(r.v),h:fmt(p.h)})]; },
 draw(c,W,H,p,r,t,ex){
   const dark=ex.id==='moon'; if(dark){ c.fillStyle='#05070f'; c.fillRect(0,0,W,H); c.fillStyle='#fff'; for(let i=0;i<40;i++) c.fillRect((i*7919)%600,(i*104729)%330,2,2); } else sky(c,W,H);

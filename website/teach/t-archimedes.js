@@ -31,6 +31,21 @@ calc(p){ const Vm=p.V/1000, ro=p.m/Vm, st=ro<p.rf-0.05?'float':ro>p.rf+0.05?'sin
   return {ro,st,VsL:Vs*1000,mf,Fb,W,frac:Vs/Vm,app:Math.max(0,W-Fb)}; },
 vals(p,r,ex){ return [[tx('v.ro'),fmt(r.ro)+' kg/m³'],[tx('v.rf'),fmt(p.rf)+' kg/m³'],[tx('v.Vs'),fmt(r.VsL)+' L ('+fmt(r.frac*100,1)+' %)'],[tx('v.mf'),fmt(r.mf)+' kg'],
   [tx('v.Fb'),fmt(r.Fb)+' N'],[tx('v.W'),fmt(r.W)+' N'],[tx('v.st'),tx('st.'+r.st)],[tx('v.app'),fmt(r.app)+' N']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const m=fmt(p.m), V=fmt(p.V), rf=fmt(p.rf), out=[];
+  out.push({boat:`A boat has a mass of ${m} kg and takes up ${V} L (litres) of space. It sits in water of density ${rf} kg/m³.`,
+    iceberg:`An iceberg has a mass of ${m} kg and takes up ${V} L (litres) of space, in sea water of density ${rf} kg/m³.`,
+    sub:`A submarine has a mass of ${m} kg and takes up ${V} L (litres) of space, in sea water of density ${rf} kg/m³.`,
+    egg:`An egg has a mass of ${m} kg and takes up ${V} L (litres) of space, in salt water of density ${rf} kg/m³.`}[ex.id]+` (Density: kg in each cubic metre.)`);
+  out.push(`Water pushes up with a <b>buoyant force</b> equal to the weight of the water pushed aside. Things less dense than the water <b>float</b>; denser things <b>sink</b>.`);
+  out.push(`Its density: ${m} ÷ ${V} × 1000 = <b>${fmt(r.ro)} kg/m³</b>. `+(r.st==='float'?`That is less than the water's ${rf}, so it <b>floats</b>, with ${fmt(r.frac*100,1)}% of it under the surface.`:r.st==='sink'?`That is more than the water's ${rf}, so it <b>sinks</b>.`:`That equals the water's density, so it <b>hovers</b>: it neither rises nor sinks.`));
+  out.push(r.st==='float'?`It sinks in until the ${fmt(r.VsL)} L of water it pushes aside weighs ${fmt(r.Fb)} N (newtons), the same as its own weight.`:r.st==='sink'?`Even fully under, it pushes aside only ${fmt(r.VsL)} L of water, weighing ${fmt(r.Fb)} N (newtons). That is less than its own weight, ${fmt(r.W)} N, so it goes down.`:`Fully under, it pushes aside ${fmt(r.VsL)} L of water, weighing ${fmt(r.Fb)} N (newtons), the same as its own weight.`);
+  out.push({boat:`In the sea (1025) it floats a little higher than in a river.`,iceberg:`That is why most of an iceberg hides under the water.`,sub:`A submarine sinks or rises by letting water into its tanks or blowing it out.`,egg:`Salt makes water denser, which is why the egg can float.`}[ex.id]);
+  out.push(`Try it: move the fluid density slider and watch the FLOATS / SINKS label switch.`);
+  return out; },
 talk(p,r,ex){ const ro=fmt(r.ro), rf=fmt(p.rf);
   return [tx('t1',{V:fmt(r.VsL),mf:fmt(r.mf),Fb:fmt(r.Fb)}),
     r.st==='float'?tx('t2f',{ro,rf,pc:fmt(r.frac*100,1)}):r.st==='sink'?tx('t2s',{ro,rf,Fb:fmt(r.Fb),W:fmt(r.W)}):tx('t2h',{ro}),

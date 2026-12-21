@@ -33,6 +33,23 @@ calc(p){ const dT=p.T2-p.T1, Q=p.m*p.c*dT, dTw=p.c*dT/CW, s=Math.abs(Q)/PH, Tf=(
   return {dT,Q,kJ:Q/1000,dTw,Tw:p.T1+dTw,s,min:s/60,Tf,Qx}; },
 vals(p,r,ex){ if(ex.id==='mix') return [[tx('v.dT'),fmt(r.dT)+' °C'],[tx('v.Tf'),fmt(r.Tf)+' °C'],[tx('v.Ql'),fmt(r.Qx/1000)+' kJ']];
   return [[tx('v.dT'),fmt(r.dT)+' °C'],[tx('v.Q'),fmt(r.kJ)+' kJ'],[tx('v.w'),fmt(r.dTw)+' °C'],[tx('v.t'),fmt(r.min)+' '+tx('u.min')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const m=fmt(p.m), c=fmt(p.c), T1=fmt(p.T1), T2=fmt(p.T2), out=[];
+  if(ex.id==='mix'){ const Tf=fmt(r.Tf);
+    out.push(`${m} kg (kilograms) of water at ${T2} °C is poured into ${MC} kg of water at ${T1} °C.`);
+    out.push(`When they mix, heat flows from the warmer water to the cooler water until both reach the <b>same temperature</b>. The heat one side gives out, the other side takes in.`);
+    out.push(r.dT===0?`Both start at ${T1} °C, so nothing changes: the mix stays at ${Tf} °C.`:`The bigger amount of water changes its temperature less. Here the mix ends at <b>${Tf} °C</b>`+(Math.abs(p.m*p.c-MC*CW)<1e-6?`, exactly halfway.`:`, closer to ${MC*CW>p.m*p.c?T1:T2} °C because that water holds more heat per degree.`));
+    if(r.dT!==0) out.push(`The ${m} kg of water ${r.dT>0?'gives out':'takes in'} ${fmt(Math.abs(r.Qx/1000))} kJ (kilojoules: units of heat energy) on the way.`);
+    out.push(`Try it: change the mass slider and watch the gold "final" temperature move.`); return out; }
+  const o=tx(ex.id+'.o');
+  out.push(r.dT>0?`${m} kg (kilograms) of ${o} warms from ${T1} °C to ${T2} °C: a rise of ${fmt(r.dT)} °C.`:r.dT<0?`${m} kg (kilograms) of ${o} cools from ${T1} °C to ${T2} °C: a drop of ${fmt(-r.dT)} °C.`:`${m} kg (kilograms) of ${o} starts and ends at ${T1} °C.`);
+  out.push(`<b>Specific heat capacity</b> is how much heat it takes to warm 1 kg by 1 °C. For this ${o} it is ${c} J (joules, units of energy).`+(ex.id==='bath'?` Water's is high, so water is slow to heat up and slow to cool.`:` Water's is ${fmt(CW)} J.`));
+  out.push(r.dT===0?`The temperature does not change, so no heat goes in or out: 0 J.`:`Heat = mass × heat capacity × change: ${m} × ${c} × ${fmt(Math.abs(r.dT))} = <b>${fmt(Math.abs(r.Q))} J</b>, that is ${fmt(Math.abs(r.kJ))} kJ (1 kJ = 1000 J), ${r.dT>0?'taken in':'given out'}.`);
+  if(r.dT!==0) out.push(ex.id==='bath'?`A 2 kW heater would need about ${fmt(r.min)} minutes for this, if no heat is lost.`:`The same heat in ${m} kg of water would change it by ${fmt(Math.abs(r.dTw))} °C`+(p.c<CW?`: less, because water needs more heat.`:p.c>CW?`: more, because this ${o} needs even more heat than water.`:`: the same, because this is like water.`));
+  out.push(`Try it: change the heat capacity slider and watch the "Q =" heat bar grow or shrink.`);
+  return out; },
 talk(p,r,ex){ const o={m:fmt(p.m),c:fmt(p.c),dT:fmt(r.dT),Q:fmt(r.Q),kJ:fmt(Math.abs(r.kJ)),dTw:fmt(r.dTw),min:fmt(r.min)};
   if(ex.id==='mix'){ const m={m:fmt(p.m),c:fmt(p.c),T1:fmt(p.T1),T2:fmt(p.T2),Tf:fmt(r.Tf),kJ:fmt(Math.abs(r.Qx/1000))}; return [tx('m1',m),tx(r.dT<0?'m2c':'m2',m),tx('t3.mix'),tx('t4.mix'),tx('t5')]; }
   return [tx(r.dT<0?'t1c':'t1h',o),tx('t2',o),tx('t3.'+ex.id),tx('t4.'+ex.id,o),tx('t5')]; },

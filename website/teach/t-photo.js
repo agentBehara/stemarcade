@@ -74,6 +74,28 @@ examples:[
 calc(p){ const a=fL(p.L), b=fC(p.C), c=fT(p.T), rate=Math.min(a,b,c), k=['L','C','T'][[a,b,c].indexOf(rate)];
   return {a,b,c,rate,k,plat:Math.min(b,c),bub:rate*0.4}; },
 vals(p,r){ return [[tx('p.L'),fmt(p.L)+' %'],[tx('p.C'),fmt(p.C)+' %'],[tx('p.T'),fmt(p.T)+' °C'],[tx('v.rate'),fmt(r.rate,0)+' %'],[tx('v.lim'),r.rate>=99.5?'—':tx('f.'+r.k)],[tx('v.bub'),fmt(r.bub,0)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], pc=v=>fmt(v,0)+' %', set=`light ${fmt(p.L)} % of full sunshine, carbon dioxide (a gas leaves take in) ${fmt(p.C)} % of the air, temperature ${fmt(p.T)} °C`;
+  const idea='<b>Photosynthesis</b> is how a plant makes its own food: its leaves use <b>light</b> to turn carbon dioxide and water into sugar, and give out oxygen.';
+  if(ex.id==='pigment'){ out.push('In the lab, crushed spinach leaves are dotted on paper, and a liquid slowly climbs up the paper.');
+    out.push(idea+' The coloured chemicals that catch the light are called <b>pigments</b>.');
+    out.push('The liquid carries each pigment a different distance, so they separate into bands: orange carotene goes highest, then yellow xanthophyll, then blue-green chlorophyll a and yellow-green chlorophyll b.');
+    out.push('The graph shows leaves soak up mostly <b>blue and red</b> light. Green light bounces off, which is why leaves look green.');
+    out.push('Try it: watch the dashed line climb the paper and the colour bands spread apart.'); return out; }
+  if(ex.id==='thylakoid'||ex.id==='cyclic'){ out.push(`We zoom inside a chloroplast, the tiny green part of a leaf cell where photosynthesis happens. Light is at ${fmt(p.L)} %.`);
+    out.push(idea);
+    out.push(ex.id==='cyclic'?'Light gives energy to tiny charged particles (<b>electrons</b>, the blue dots). Here they go round in a <b>loop</b> through one light catcher (PS I) and back, like a water wheel. This makes only ATP (an energy carrier): no oxygen and no NADPH.'
+      :'Light gives energy to tiny charged particles (<b>electrons</b>, the blue dots), which are passed along a chain like buckets in a fire line, through two light catchers (PS II, then PS I). Water is split to replace them, and that releases the <b>oxygen</b> we breathe.');
+    out.push(`The energy is stored in ${ex.id==='cyclic'?'an energy "battery" called ATP':'two energy "batteries", ATP and NADPH'}, used later to build sugar. With these settings photosynthesis runs at <b>${pc(r.rate)}</b> of its top speed.`);
+    out.push('Try it: lower the light slider and watch fewer blue electrons move and the rate drop.'); return out; }
+  const S={tomato:'Tomatoes grow in a greenhouse',pond:'A pondweed sits in water near a lamp',rice:'Rice grows in a field on a cloudy monsoon day',house:'A houseplant sits on a cold window'};
+  out.push(`${S[ex.id]||'A plant grows'}: ${set}.`);
+  out.push(idea+' It can only go as fast as the <b>weakest</b> of light, carbon dioxide and warmth allows.');
+  out.push(`Each one allows: light ${pc(r.a)}, carbon dioxide ${pc(r.b)}, temperature ${pc(r.c)} of the top speed.`);
+  out.push(r.rate>=99.5?'All three are at 100 %, so the plant works at full speed: <b>nothing is limiting</b>.'
+    :`The smallest is <b>${pc(r.rate)}</b>, so that is the speed. ${tx('f.'+r.k)[0].toUpperCase()+tx('f.'+r.k).slice(1)} is the <b>limiting factor</b>: raising the other two will not help.${ex.id==='pond'?` The pondweed gives about ${fmt(r.bub,0)} oxygen bubbles a minute.`:''}`);
+  out.push(r.rate>=99.5?'Try it: lower any slider and watch a gold "▲ limiting" mark appear on its bar.':`Try it: ${r.k==='T'&&p.T>32?'lower':'raise'} the ${tx('f.'+r.k)} slider and watch the gold "▲ limiting" mark move to another bar.`);
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ return [tx('t1',{a:fmt(r.a,0),b:fmt(r.b,0),c:fmt(r.c,0),r:fmt(r.rate,0)}),r.rate>=99.5?tx('t2max'):tx('t2',{f:tx('f.'+r.k)}),tx('t3.'+ex.id),tx('t4'),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){

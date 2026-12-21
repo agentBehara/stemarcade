@@ -38,6 +38,24 @@ vals(p,r,ex){ const f=flows(p,ex), out=[[tx('v.T'),fmt(p.T)+' °C'],[tx('v.T0'),
   if(ex.sun) out.push([tx('v.ps'),fm(f.ps)+' W']);
   if(ex.mc){ const K=coolK(p,ex); out.push([tx('v.K'),fmt(K,4)+' /'+tx('u.min')],[tx('v.rate'),fmt(K*r.dT,3)+' °C/'+tx('u.min')],[tx('v.T10'),fmt(this.coolT(p,ex,10),3)+' °C']); }
   out.push([tx('v.big'),f.big?tx('c.'+f.big):tx('c.none')]); return out; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const f=flows(p,ex), T=fmt(p.T), T0=fmt(p.T0), out=[];
+  out.push({spoon:`A steel spoon stands in hot tea at ${T} °C. The room around it is ${T0} °C.`,
+    breeze:`At the beach, the sand is ${T} °C and the sea is ${T0} °C.`,
+    car:`A car parked in the sun is ${T} °C inside. The air outside is ${T0} °C.`,
+    pot:`Water in a clay pot is ${T} °C. The classroom is ${T0} °C.`,
+    iron:`A clothes iron is switched off at ${T} °C. The room is ${T0} °C.`,
+    flask:`Tea in a vacuum flask is ${T} °C. The room is ${T0} °C.`}[ex.id]);
+  out.push(`Heat always flows from <b>hot to cold</b>, in three ways: <b>conduction</b> (passed along through a solid), <b>convection</b> (carried by moving air or water) and <b>radiation</b> (rays, like sunlight, that need nothing to travel through).`);
+  const obj={breeze:'sand',car:'car',pot:'water',spoon:'spoon',iron:'iron',flask:'tea'}[ex.id];
+  out.push(r.dT===0?`Both are at ${T} °C, so there is no difference and no heat flows at all.`:r.dT>0?`The ${obj} is ${T} − ${T0} = ${fmt(r.dT)} °C hotter, so heat flows <b>out of</b> it. A bigger difference means faster flow.`:`The surroundings are ${T0} − ${T} = ${fmt(-r.dT)} °C hotter, so heat flows <b>into</b> the ${obj}. A bigger difference means faster flow.`);
+  const lost=f.pc+f.pv+f.pr;
+  if(r.dT!==0) out.push(`Heat moved each second (W, watts): conduction ${fm(f.pc)} W, convection ${fm(f.pv)} W, radiation ${fm(f.pr)} W.`+(ex.sun?` But sunshine pours in ${fm(f.ps)} W, ${f.ps>lost?'more than leaks out, so the car keeps getting hotter':'less than leaks out, so the car slowly cools'}.`:(f.big?` The biggest is <b>${tx('c.'+f.big)}</b>.`:'')));
+  else if(ex.sun) out.push(`But sunshine still pours in ${fm(f.ps)} W, so the car gets even hotter.`);
+  out.push({spoon:`That is why the spoon handle gets hot, but a wooden spoon would not.`,breeze:`Hot air over the sand rises and cool sea air flows in: a sea breeze.`,car:`Never leave children or pets in a closed car in the sun.`,pot:`Water seeping out and drying on the pot takes heat away, so the water stays cool.`,iron:`The iron cools fast at first, then more slowly as it gets near room temperature.`,flask:`The vacuum and shiny walls block almost all three ways, so the tea stays hot.`}[ex.id]);
+  out.push(p.T<=60&&r.dT!==0?`Try it: move the surroundings slider to ${T} °C and watch all three flows drop to 0.`:`Try it: move the surroundings slider closer to the object's temperature and watch the three flow numbers shrink.`);
+  return out; },
 talk(p,r,ex){ const f=flows(p,ex), o={T:fmt(p.T),T0:fmt(p.T0),pc:fm(f.pc),pv:fm(f.pv),pr:fm(f.pr),sun:fm(f.ps),dir:tx(r.dT>0?'dir.out':'dir.in')};
   if(ex.mc){ const K=coolK(p,ex); o.rate=fmt(K*r.dT,3); o.T10=fmt(this.coolT(p,ex,10),3); }
   return [tx(r.dT===0?'t1z':'t1',o), tx('t2'), tx('t3'), tx('t4.'+ex.id,o), tx('t5',{dT:fmt(r.dT),dT2:fmt(r.dT/2)}), tx('t6'), tx('t7')]; },

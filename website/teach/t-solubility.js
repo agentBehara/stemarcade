@@ -31,6 +31,21 @@ calc(p){ const i=Math.max(0,SUBS.indexOf(p.sub)), s=S(i,p.T), sat=p.m>=s*0.98, e
   return {i,s,sat,ex,dis,s20,cool:Math.max(0,dis-s20),pc:dis/(100+dis)*100,gas:i===2}; },
 vals(p,r){ return [[tx('v.sub'),tx('sb.'+r.i)+' ('+p.sub+')'],[tx('v.S',{T:fmt(p.T)}),dg(r.s)+' g / 100 g'],[tx('v.add'),dg(p.m)+' g / 100 g'],
     [tx('v.state'),tx(r.ex>0?(r.gas?'st.gas':'st.ex'):r.sat?'st.sat':'st.un')],[tx('v.dis'),dg(r.dis)+' g ('+fmt(r.pc,2)+' %)'],[tx('v.cool'),dg(r.cool)+' g']]; },
+simple(p,r,ex){ const sb=tx('sb.'+r.i), m=dg(p.m), T=fmt(p.T), s=dg(r.s), out=[];
+  out.push(r.gas?`A fizzy drink at ${T} °C holds ${m} g (grams) of carbon dioxide gas in every 100 g of water.`
+    :ex.id==='saline'?`A hospital saline drip has ${m} g (grams) of ${sb} in 100 g of water, at ${T} °C.`
+    :ex.id==='crystal'?`In the lab you stir ${m} g (grams) of ${sb} into 100 g of water at ${T} °C, to grow crystals.`
+    :`You stir ${m} g (grams) of ${sb} into 100 g of ${ex.id==='tea'?'tea':'water'} at ${T} °C.`);
+  out.push('<b>Solubility</b> is the most of a substance that can dissolve (mix in and vanish) in 100 g of water. Most solids dissolve more in hot water, but gases dissolve <b>less</b>.');
+  out.push(`At ${T} °C, at most <b>${s} g</b> of ${sb} can dissolve.`);
+  out.push(r.ex>0?(r.gas?`The drink holds ${m} g, so ${dg(r.ex)} g of gas cannot stay dissolved: it bubbles out and the drink goes flat.`
+      :`We added ${m} g, which is more, so ${s} g dissolves and <b>${dg(r.ex)} g</b> stays as solid at the bottom. The solution is full: <b>saturated</b>.`)
+    :r.sat?`We added ${m} g, about as much as can fit, so the solution is full: <b>saturated</b>.`
+    :`We added only ${m} g, so it all dissolves and ${dg(r.s-p.m)} g more could still fit: the solution is <b>unsaturated</b>.`);
+  if(ex.id==='saline') out.push(`As a share of the whole liquid: ${m} ÷ (100 + ${m}) × 100 = ${fmt(100*p.m/(100+p.m),2)}%. A drip must be exactly right, or it harms blood cells.`);
+  else if(!r.gas&&r.cool>0) out.push(`If it cools to 20 °C, only ${dg(r.s20)} g can stay dissolved, so <b>${dg(r.cool)} g</b> comes out as crystals.`);
+  out.push('Try it: drag the temperature and watch the dot move above or below the curve on the graph.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{T:fmt(p.T),s:dg(r.s),sb:tx('sb.'+r.i)}),
     r.ex>0?tx(r.gas?'t2g':'t2x',{m:dg(p.m),x:dg(r.ex)}):tx('t2u',{m:dg(p.m),x:dg(r.s-p.m)}),
     tx(r.gas?'t3g':'t3',{s20:dg(r.s20),c:dg(r.cool)}),tx('t4.'+ex.id),tx(r.gas?'t5g':'t5',{T:fmt(p.T),s:dg(r.s)}),tx('t6'),tx('t7',{m:dg(p.m),pc:fmt(100*p.m/(100+p.m),2)})]; },

@@ -48,6 +48,29 @@ vals(p,r,ex){ const v=[[tx('p.m'),tx('mode.'+r.mode)]];
   if(r.mode==='fruit') v.push([tx('v.fruit'),'≈ '+fmt(r.real)+' V']);
   if(r.n>1||r.mode==='batt') v.push([tx('p.n'),String(r.n)]);
   v.push([tx('v.tot'),(r.mode==='fruit'?'≈ ':'')+fmt(r.tot)+' V']); return v; },
+simple(p,r,ex){ const mt=k=>tx('mt.'+k), A=mt(r.a), B=mt(r.b), out=[], fr=ex.id==='potato'?'potato':'lemon';
+  out.push({fruit:`Strips of ${A} and ${B} are pushed into ${r.n===1?'a '+fr:r.n+' '+fr+(fr==='potato'?'es':'s')+' joined in a row'} and linked by a wire.`,
+    pair:`Strips of ${A} and ${B} stand in salt water, joined by a wire and a voltmeter (a meter for electric push).`,
+    series:`To rank metals, each one is tested against copper in salt water. Here: ${A} and ${B}.`,
+    bridge:`${A.replace(/^./,c=>c.toUpperCase())} and ${B} stand in two beakers, joined by a wire and an ion bridge (paper soaked in salt water).`,
+    batt:r.n>1?`A battery is made of ${r.n} cells in a row, each with ${A} and ${B}.`:`A watch button cell is one cell made with ${A} and ${B}.`,
+    fuel:r.n>1?`A hydrogen bus runs on a stack of ${r.n} fuel cells.`:'A hydrogen bus runs on fuel cells. Here we look at just one.'}[r.mode]);
+  if(r.mode==='fuel'){
+    out.push('A <b>fuel cell</b> joins hydrogen gas with oxygen from the air to make only water. The <b>electrons</b> (tiny charged bits) it frees flow round a wire as electricity.');
+    out.push(`One cell pushes about ${fmt(FUELW)} V (volts: how hard the electricity is pushed) while working.`+(r.n>1?` ${r.n} cells in a row add up: ${r.n} × ${fmt(FUELW)} = <b>about ${fmt(r.tot)} V</b>.`:''));
+    out.push('It keeps working as long as hydrogen is supplied; the only exhaust is water vapour.');
+    out.push('Try it: change "cells in series" and watch the total voltage add up.'); return out; }
+  out.push('A <b>cell</b> needs two different metals in a liquid that conducts (like lemon juice). The more reactive metal gives away <b>electrons</b> (tiny charged bits), which flow through the wire.');
+  if(r.same){ out.push(`Both strips are ${A}: there is no difference, so the cell gives <b>0 V</b> (volts). A cell needs two different metals.`);
+    out.push('Try it: change one metal and watch the voltage appear.'); return out; }
+  out.push(`${mt(r.neg).replace(/^./,c=>c.toUpperCase())} is more reactive than ${mt(r.pos)}, so it gives away electrons: it is the <b>negative (−)</b> end.`);
+  out.push(`Each metal has a number on the reactivity ladder: ${mt(r.neg)} ${fmt(r.en)} V, ${mt(r.pos)} ${fmt(r.ep)} V. The gap is ${fmt(r.ep)} − (${fmt(r.en)}) = <b>${fmt(r.v1)} V</b> (volts: the push of the electricity).`
+    +(r.mode==='fruit'?` A real ${fr} gives a bit less, about ${fmt(r.real)} V.`:''));
+  if(r.n>1) out.push(`${r.n} cells in a row add up: ${r.n} × ${fmt(r.real)} = <b>${r.mode==='fruit'?'about ':''}${fmt(r.tot)} V</b>.`);
+  if(r.mode==='batt') out.push('Used cells go to battery recycling. Never cut open a real battery.');
+  out.push(r.mode==='fruit'||r.mode==='batt'?'Try it: change "cells in series" and watch the total voltage add up; or pick metals further apart on the ladder.'
+    :'Try it: pick two metals far apart on the ladder, like magnesium and silver, and watch the voltage grow.');
+  return out; },
 talk(p,r,ex){ const a={a:tx('mt.'+r.a),neg:tx('mt.'+r.neg),pos:tx('mt.'+r.pos),en:fmt(r.en),ep:fmt(r.ep),v:fmt(r.v1),r:fmt(r.real),n:r.n,tot:fmt(r.tot)};
   const first=r.mode==='fuel'?[tx('fuel1'),tx('fuel2',a)]:r.same?[tx('t.same',a),tx('k.pair')]:[tx('t1',a),tx(r.mode==='fruit'?'t2.fruit':r.n>1?'t2n':'t2',a)];
   return first.concat([tx('k.'+r.mode),tx('q.'+r.mode),tx('x.'+ex.id)]); },

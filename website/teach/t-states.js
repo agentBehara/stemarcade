@@ -27,6 +27,21 @@ examples:[
 calc(p){ const d=D[p.sub], K=p.T+ZK, st=stOf(d,p.T), r=Math.sqrt(K/ZK), v=Math.sqrt(3*R*K/(d.M/1000)), x=d.rho?82.06*K*d.rho/d.M:NaN; return {d,K,st,r,v,x}; },
 vals(p,r,ex){ const v=[[tx('p.sub'),tx('s.'+r.d.k)],[tx('v.st'),tx('st.'+r.st)],[tx('v.K'),fmt(r.K)+' K'],[tx('v.mp'),fmt(r.d.mp)+' °C'],[tx('v.bp'),r.d.bp==null?tx('c.nobp'):fmt(r.d.bp)+' °C'],[tx('v.r'),'× '+fmt(r.r)]];
   if(r.st==='g') v.push([tx('v.v'),fmt(r.v)+' m/s'],[tx('v.x'),'× '+fmt(r.x)]); return v; },
+simple(p,r,ex){ const d=r.d, S=tx('s.'+d.k), T=fmt(p.T), out=[];
+  const st={ice:'A block of ice is warmed up step by step.',perfume:'Someone opens a bottle of perfume in a room.',cylinder:'Cooking gas (LPG) comes out of a cylinder.',butter:'A lump of butter sits in a warm pan.',salt:'Salt crystals sit on a table.'}[ex.id]||'';
+  out.push(`${st} We look at ${S} at ${T} °C (degrees Celsius: how hot it is).`);
+  out.push('All matter is made of tiny <b>particles</b> that never stop moving. Heating makes them move faster.');
+  if(r.st==='s') out.push(`${T} °C is colder than its melting point (${fmt(d.mp)} °C, where it turns to liquid), so it is a <b>solid</b>.`);
+  else if(r.st==='g') out.push(`${T} °C is at or above its boiling point (${fmt(d.bp)} °C, where it turns to gas), so it is a <b>gas</b>.`);
+  else if(r.st==='x') out.push(`${T} °C is above about ${d.burn} °C: butter starts to <b>burn</b> before it can ever boil.`);
+  else out.push(d.bp==null?`${T} °C is at or above its melting point (${fmt(d.mp)} °C), so the butter has melted into a <b>liquid</b>.`
+    :`${T} °C is between its melting point (${fmt(d.mp)} °C) and its boiling point (${fmt(d.bp)} °C), so it is a <b>liquid</b>.`);
+  out.push(r.st==='s'?(d.ext?'Its particles are locked together in one giant grid, so salt keeps its shape and only melts at 801 °C.':'Its particles are packed tight and only shake in place, so a solid keeps its own shape.')
+    :r.st==='g'?`Its particles are far apart and fly about at about ${fmt(r.v)} m/s (metres every second), so a gas spreads out to fill the room.`
+    :'Its particles are still close, but they slide past each other, so a liquid flows and takes the shape of its container.');
+  out.push(p.T<0?`It is colder than 0 °C, so the particles move a bit slower: ${fmt(r.r)} times their speed at 0 °C.`:p.T>0?`It is warmer than 0 °C, so the particles move faster: ${fmt(r.r)} times their speed at 0 °C.`:'This is our starting point: 0 °C.');
+  out.push('Try it: slide the temperature and watch the particles in the close-up circle.');
+  return out; },
 talk(p,r,ex){ const S=tx('s.'+r.d.k);
   const t1=r.d.bp==null?tx('t1b',{T:fmt(p.T),st:tx('st.'+r.st),mp:fmt(r.d.mp),r:fmt(r.r)}):tx('t1',{S,T:fmt(p.T),st:tx('st.'+r.st),K:fmt(r.K),mp:fmt(r.d.mp),bp:fmt(r.d.bp),r:fmt(r.r)});
   const t2=r.st==='g'?tx('t2g',{v:fmt(r.v),x:fmt(r.x)}):r.d.ext?tx('t2x'):tx(r.st==='s'?'t2s':'t2l');

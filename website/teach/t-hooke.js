@@ -26,6 +26,18 @@ examples:[   // lim = this object's elastic limit (m); px = pixels of stretch dr
 calc(p){ const x=p.F/p.k; return {x,cm:x*100,E:0.5*p.k*x*x,m:p.F/G}; },
 vals(p,r,ex){ return [[tx('v.F'),fmt(p.F)+' N'],[tx('v.m'),fmt(r.m)+' kg'],[tx('v.k'),fmt(p.k)+' N/m'],[tx('v.x'),fmt(r.x)+' m ('+fmt(r.cm)+' cm)'],[tx('v.E'),fmt(r.E)+' J'],[tx('v.lim'),fmt(ex.lim)+' m'],
   [tx('v.state'),r.x>ex.lim?tx('v.over'):tx('v.ok')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const F=fmt(p.F), k=fmt(p.k), out=[];
+  out.push({market:`A shopkeeper hangs ${F} N (newtons: how hard it pulls down) of vegetables on a spring balance. That is the weight of about ${fmt(r.m)} kg.`,
+    car:`A car's load pushes down on its spring with ${F} N (newtons: how hard it pushes).`,
+    trampoline:`A jumper lands on a trampoline, pushing down with ${F} N (newtons: how hard it pushes).`,
+    bungee:`A bungee jumper pulls the cord with ${F} N (newtons: how hard it pulls).`}[ex.id]);
+  out.push(`A spring stretches (or squashes) <b>in step</b> with the force: double the force, double the stretch. Its <b>stiffness</b> here is ${k} N/m: it needs ${k} N to stretch 1 metre.`);
+  out.push(p.F===0?`With no force, there is no stretch at all: 0 m.`:`Stretch = force ÷ stiffness: ${F} ÷ ${k} = <b>${fmt(r.x)} m</b>, that is ${fmt(r.cm)} cm.`);
+  out.push(r.x>ex.lim?`Warning: that is past the <b>elastic limit</b> (${fmt(ex.lim)} m for this one). It will not spring back to its old shape, and the rule stops working.`:`That is within the elastic limit (${fmt(ex.lim)} m), so it springs back when the force is removed. `+({market:`Equal marks on the scale work because each kilogram stretches it the same amount.`,car:`Stiff car springs only dip a little under a heavy load.`,trampoline:`The springs store ${fmt(r.E)} J (joules) of energy and give it back to bounce the jumper up.`,bungee:`A soft cord stretches a long way and stops the jumper gently.`}[ex.id]));
+  out.push(`Try it: raise the load slider and watch the dot on the straight-line graph climb toward the "elastic limit" line.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{F:fmt(p.F),k:fmt(p.k),x:fmt(r.x),cm:fmt(r.cm)}),
   r.x>ex.lim?tx('t2b',{x:fmt(r.x),lim:fmt(ex.lim)}):tx('t2',{x2:fmt(2*r.x),F2:fmt(2*p.F),lim:fmt(ex.lim)}),
   tx('t3'), tx('t4.'+ex.id,{mm:fmt(G/p.k*1000),E:fmt(r.E)})]; },

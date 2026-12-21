@@ -30,6 +30,18 @@ examples:[
 calc(p){ return full(p); },
 vals(p,r){ return [[tx('v.type'),tx(r.exo?'exo':'endo')+' · '+tx('k.'+r.kind)],['ΔH',fmt(r.dH)+' '+tx('u.kj')],['n',fmt(p.m)+' ÷ '+r.M+' = '+fmt(r.n)+' '+tx('u.mol')],
   [tx(r.exo?'v.out':'v.in'),fmt(r.Q)+' kJ'],['ΔT',(r.dT>0?'+':'')+fmt(r.dT)+' °C'],[tx('v.T'),fmt(p.T0)+' → '+tf(r)]]; },
+simple(p,r,ex){ const nm={'C₄H₁₀':'LPG (butane)','CH₄':'methane gas','Fe':'iron powder','CO(NH₂)₂':'urea','NH₄NO₃':'ammonium nitrate',[NAOH]:'sodium hydroxide'}[p.sub]||p.sub,
+    m=fmt(p.m), mw=fmt(p.mw), T0=fmt(p.T0), aH=fmt(Math.abs(r.dH)), dT=fmt(Math.abs(r.dT)), out=[];
+  out.push({burn:`${m} g (grams) of ${nm} burns under a pot of ${mw} g of water at ${T0} °C.`,rust:`In a hand warmer, ${m} g (grams) of ${nm} rusts quickly. Its heat goes into ${mw} g of water at ${T0} °C.`,
+    dis:`${m} g (grams) of ${nm} dissolves in ${mw} g of water at ${T0} °C${ex.id==='cold'?', like in an instant cold pack':''}.`,neu:`${m} g (grams) of ${nm}, a base, reacts with acid in ${mw} g of water at ${T0} °C.`}[r.kind]);
+  out.push('Reactions move heat. <b>Exothermic</b> ones give heat out, so things get warmer (like a fire). <b>Endothermic</b> ones take heat in, so things get colder (like an ice pack).');
+  out.push(`Chemists count particles in packs called moles: ${m} ÷ ${r.M} = ${fmt(r.n)} mol. Each mole ${r.exo?'gives out':'takes in'} ${aH} kJ (kilojoules, a unit of heat), so ${fmt(r.n)} × ${aH} = <b>${fmt(r.Q)} kJ</b>.`);
+  out.push(r.exo?(r.Tf>100?`This is <b>exothermic</b>. That much heat could warm the water by ${dT} °C, but water boils at 100 °C, so it stops there and the extra heat boils water away.`:`This is <b>exothermic</b>: the heat warms the water by ${dT} °C, from ${T0} to ${tf(r)}.`)
+    :`This is <b>endothermic</b>: the heat is taken from the water, which cools by ${dT} °C, from ${T0} to ${fmt(r.Tf)} °C.`+(r.Tf<0?' (Real water would start to freeze at 0 °C first.)':''));
+  if(ex.id==='demo'||ex.id==='neutral'||r.kind==='neu'||p.sub==='NH₄NO₃') out.push('This is a <b>teacher demo</b> only, with goggles on.');
+  else if(r.kind==='burn') out.push('Always turn off the gas knob after cooking: leaks are dangerous.');
+  out.push('Try it: add more water: the same heat is shared, so the temperature changes less.');
+  return out; },
 talk(p,r,ex){ return [tx(r.exo?'t1x':'t1n',{m:fmt(p.m),s:p.sub,n:fmt(r.n),Q:fmt(r.Q),mw:fmt(p.mw),dT:fmt(Math.abs(r.dT)),T0:fmt(p.T0),Tf:tf(r)}),
   tx(r.exo?'t2x':'t2n'),tx('t3'),tx('t4.'+ex.id),
   tx('t5',{s:p.sub,Q:fmt(r.Q)}),tx('t6'),tx('t7'),tx('t8')]; },

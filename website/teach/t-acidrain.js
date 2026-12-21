@@ -28,6 +28,17 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('v.s'),fmt(r.s)+' µM'],[tx('v.f'),fmt(r.f)+' %'],[tx('v.se'),fmt(r.se)+' µM'],[tx('v.n'),fmt(r.no)+' µM'],['[H⁺]',fmt(r.h)+' µM'],['pH',fmt(r.ph,2)],
   [tx('v.x'),'× '+fmt(r.x)],[tx('v.mg'),fmt(r.mg)+' mg'],[tx('v.k'),tx(r.acid?'w.acid':'w.clean')]]; },
+simple(p,r,ex){ const out=[], ph=fmt(r.ph,2);
+  out.push(({taj:'Rain falls on a white marble monument.',forest:'Rain falls on a forest high in the hills.',plant:'A coal power plant cleans its smoke with a scrubber.',lake:'Rain falls into a lake full of fish.'}[ex.id]||'')
+    +` Smoke has put ${fmt(r.s)} µM of sulphuric acid and ${fmt(r.no)} µM of nitric acid into the rain (µM: a tiny amount per litre).`);
+  out.push('Smoke from coal and fuel turns into <b>acids</b> in clouds. Clean rain has <b>pH</b> 5.6; a lower pH is more acidic.');
+  if(r.f>0) out.push(`The scrubber removes ${fmt(r.f)}% of the sulphur gas, so ${fmt(r.s)} × (100 − ${fmt(r.f)}) ÷ 100 = ${fmt(r.se)} µM of sulphuric acid is left.`);
+  out.push(`Acid in the rain: 2.5 from clean air + 2 × ${fmt(r.se)} (sulphuric acid counts double) + ${fmt(r.no)} = <b>${fmt(r.h)} µM</b>. That is ${fmt(r.x)} times clean rain (every 10 times more acid lowers the pH by 1).`);
+  out.push(r.acid?`So the pH is <b>${ph}</b>, below 5.6: this is <b>acid rain</b>. Each litre can eat away about ${fmt(r.mg)} mg of marble (mg: a thousandth of a gram).`
+    :`So the pH is ${ph}, about the same as clean rain: no acid rain.`);
+  if(ex.id==='lake'&&r.ph<5) out.push('Below pH 5 many fish and their eggs cannot survive.');
+  out.push('Try it: raise "scrubber removes" and watch the pH climb back toward 5.6.');
+  return out; },
 talk(p,r,ex){
   const t2=(r.acid?tx('t2a',{ph:fmt(r.ph,2),x:fmt(r.x),mg:fmt(r.mg)}):tx('t2c',{ph:fmt(r.ph,2)}))+(r.f>0?' '+tx('t2f',{f:fmt(r.f),s:fmt(r.s),se:fmt(r.se)}):'');
   return [tx('t1',{se:fmt(r.se),n:fmt(r.no),h:fmt(r.h),ph:fmt(r.ph,2)}),t2,tx('t3'),tx('t4.'+ex.id)]; },

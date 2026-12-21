@@ -30,6 +30,25 @@ examples:[
 calc(p){ const B0=MU0*p.N*p.I/p.L, fe=p.core==='Fe', Bx=B0*CORE, sat=fe&&Bx>SAT+B0, B=fe?Math.min(Bx,SAT+B0):B0; return {B0,B,Bx,fe,sat,NI:p.N*p.I}; },
 vals(p,r,ex){ if(ex.id==='wire'){ const Bw=MU0*p.I/(2*Math.PI*p.L); return [[tx('v.Iw'),fmt(p.I)+' A'],[tx('v.r'),fmt(p.L)+' m'],[tx('v.Bw'),fB(Bw)],[tx('v.defl'),fmt(Math.atan(Bw/BE)/RAD,1)+'°']]; }
   return [[tx('v.NI'),fmt(r.NI)+' A'],[tx('v.B0'),fB(r.B0)],[tx('v.core'),r.fe?(r.sat?tx('v.sat'):'× '+CORE):'× 1'],[tx('v.B'),fB(r.B)],[tx('v.E'),'× '+fmt(r.B/5e-5)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const N=fmt(p.N), I=fmt(p.I), out=[];
+  if(ex.id==='wire'){ const Bw=MU0*p.I/(2*Math.PI*p.L), d=fmt(Math.atan(Bw/BE)/RAD,1);
+    out.push(`A straight wire carries a current of ${I} A (amperes: how much electricity flows). A compass sits ${fmt(p.L)} m away.`);
+    out.push(`Electricity flowing in a wire makes a <b>magnetic field</b> around it, in circles. That field pushes the compass needle.`);
+    out.push(`Here the field at the compass is ${fB(Bw)} (T, tesla, measures how strong a magnet is; μT is a millionth of that), so the needle turns <b>${d}°</b> away from north.`);
+    out.push(`More current or a closer compass gives a bigger turn. Switch the current off and the needle swings back to north.`);
+    out.push(`Try it: raise the current slider and watch the compass needle near the wire turn further.`); return out; }
+  out.push({crane:`A scrapyard crane has a coil of wire with ${N} turns (loops) carrying ${I} A (amperes: how much electricity flows).`,
+    bell:`An electric bell has a small coil with ${N} turns (loops) carrying ${I} A (amperes: how much electricity flows).`,
+    maglev:`A maglev train uses coils with ${N} turns (loops) carrying ${I} A (amperes: how much electricity flows) to float above the track.`,
+    mri:`An MRI scanner has a huge coil with ${N} turns (loops) carrying ${I} A (amperes: how much electricity flows).`,
+    bar:`A coil of ${N} turns (loops) carrying ${I} A (amperes: how much electricity flows) acts just like a bar magnet.`}[ex.id]);
+  out.push(ex.id==='bar'?`Each magnet has a <b>north</b> and a <b>south pole</b>, where the pull is strongest. Like poles push apart; unlike poles pull together.`:`Electricity flowing in a coil makes it a magnet, an <b>electromagnet</b>. Switch the electricity off and the magnet stops.`);
+  out.push(`Turns × current = ${N} × ${I} = <b>${fmt(r.NI)}</b>. More turns, more current, or a shorter coil (here ${fmt(p.L)} m) make it stronger.`);
+  out.push(!r.fe?`With no iron inside, the magnetic field (the strength of its pull) is <b>${fB(r.B)}</b> (T, tesla: how strong a magnet is). That is ${fmt(r.B/5e-5)} times the Earth's own magnetism.`:r.sat?`An iron core inside would make it 200 times stronger, but iron is full up near 2 T (tesla: how strong a magnet is), so the field is about <b>${fB(r.B)}</b>, ${fmt(r.B/5e-5)} times the Earth's.`:`An iron core inside makes its magnetic field (the strength of its pull) about 200 times stronger: <b>${fB(r.B)}</b> (T, tesla: how strong a magnet is). That is ${fmt(r.B/5e-5)} times the Earth's own magnetism.`);
+  out.push(r.fe?`Try it: change the core to "—" (no iron) and watch the "B =" number on the meter drop.`:`Try it: change the core to "Fe" (soft iron) and watch the "B =" number on the meter jump up.`);
+  return out; },
 talk(p,r,ex){ const v={N:fmt(p.N),I:fmt(p.I),L:fmt(p.L),B0:fB(r.B0),B:fB(r.B),Bx:fB(r.Bx),E:fmt(r.B/5e-5)};
   if(ex.id==='wire'){ const Bw=MU0*p.I/(2*Math.PI*p.L), o={I:fmt(p.I),r:fmt(p.L),B:fB(Bw),d:fmt(Math.atan(Bw/BE)/RAD,1)}; return [tx('w1',o),tx('w2'),tx('w3'),tx('w4')]; }
   if(ex.id==='bar') return [tx('b1',v),tx('b2'),tx('b3'),tx('b4'),tx('b5'),tx('b6')];

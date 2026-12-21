@@ -37,6 +37,29 @@ calc(p){ const L=Math.round(N(p.L,28,21,35)), d=Math.round(clamp(N(p.d,14,1,35),
   return {L,d,n,ov,e,ph:phase(d,ov),hi,sp:4*n,k:devK(e),w,mk,tri}; },
 vals(p,r,ex){ return [[tx('v.day'),tx('c.now',{d:r.d})+' / '+r.L],[tx('v.ph'),tx('ph.'+r.ph)],[tx('v.ov'),tx('c.now',{d:r.ov})],[tx('v.hi'),tx(HM[r.hi][0])],
   [tx('v.sp'),fmt(r.n)+' → '+fmt(r.sp)],[tx('v.ova'),fmt(r.n)+' → '+fmt(r.n)],[tx('v.chr'),'46 → 23'],[tx('v.dev'),tx('dv.'+r.k)],[tx('p.w'),String(r.w)+' · '+tx('tri.'+r.tri)],[tx('v.ms'),r.mk<0?tx('ms.n'):tx('ms.'+r.mk)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const id=exId(ex), out=[], meio='Sex cells are made by a special cell division called <b>meiosis</b>. It halves the chromosomes (the packages of DNA, the body\'s instructions) from 46 to 23, so that egg + sperm make 46 again.';
+  if(id==='sperm'||id==='egg'){ const sp=id==='sperm';
+    out.push(sp?`On a microscope slide of the testes we see ${fmt(r.n)} starting cells (primary spermatocytes) about to make sperm.`:`In the ovary, ${fmt(r.n)} starting cells (primary oocytes) are on their way to becoming eggs.`);
+    out.push(meio);
+    out.push(sp?`Each starting cell splits twice and makes <b>4 sperm</b>: ${fmt(r.n)} × 4 = <b>${fmt(r.sp)} sperm</b>, each with 23 chromosomes.`
+      :`Each starting cell also splits twice, but the food-rich inside goes to just one cell: it makes only <b>1 egg</b> (plus tiny leftover cells that die). So ${fmt(r.n)} → <b>${fmt(r.n)} egg${r.n===1?'':'s'}</b>.`);
+    out.push(sp?`Compare: the same ${fmt(r.n)} cells in the ovary would give only ${fmt(r.n)} egg${r.n===1?'':'s'}. Eggs are few and big; sperm are many and tiny.`:`Compare: ${fmt(r.n)} starting cells in the testes would give ${fmt(r.sp)} sperm. One big egg keeps enough food for an early embryo.`);
+    out.push('Try it: change the "primary cells n" slider and watch the counts change.'); return out; }
+  if(id==='preg'){ out.push(`Week ${r.w} of a pregnancy, which lasts about 40 weeks (9 months). This is the ${tx('tri.'+r.tri)} (each trimester is about 3 months).`);
+    out.push('After an egg and a sperm join, the new cell divides again and again into a baby. It grows in the <b>uterus</b> (womb), and the <b>placenta</b> passes it food and oxygen from the mother\'s blood.');
+    out.push(`Milestone reached: ${r.mk<0?tx('ms.n'):tx('ms.'+r.mk)}.`);
+    out.push('This is general science only; for health questions, ask a doctor.');
+    out.push('Try it: drag the "week of pregnancy" slider and watch the milestones on the timeline light up.'); return out; }
+  out.push(`Day ${r.d} of a ${r.L}-day menstrual cycle (the body's monthly cycle, which gets an egg and the womb ready).`);
+  out.push('The cycle is run by <b>hormones</b>: chemical messengers carried in the blood. Their rise and fall decides when an egg is released.');
+  out.push(`The egg is released (<b>ovulation</b>) about 14 days before the next cycle starts: ${r.L} − 14 = <b>day ${r.ov}</b>. Today is the ${tx('ph.'+r.ph)}; the highest hormone now is ${tx(HM[r.hi][0])}.`);
+  if(id==='embryo') out.push(r.e<0?`Day ${r.d} is before ovulation, so there is no egg yet to meet a sperm.`
+    :r.e===0?'Today is ovulation day: the egg has just been released. If a sperm meets it, they join into one cell with 23 + 23 = 46 chromosomes.'
+    :`If a sperm met the egg on day ${r.ov}, they joined into one cell with 23 + 23 = 46 chromosomes. ${r.e} day${r.e===1?'':'s'} later: ${['','','it has divided into 2 to 4 cells','it is a tiny ball of 8 to 16 cells (a morula)','it is a hollow ball of cells (a blastocyst)','the ball sinks into the soft lining of the womb (implantation)','it is settled in the womb, and the placenta begins to form'][r.k]}.`);
+  else out.push('Cycle lengths differ from person to person; for health questions, ask a doctor.');
+  out.push('Try it: drag the "day of the cycle" slider and watch which hormone line on the graph is highest.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1'),tx('g1t2'),tx('g1t3')]); },
 _talkG1(p,r,ex){ const id=exId(ex);
   return [tx('t1',{d:r.d,L:r.L,ph:tx('ph.'+r.ph),ov:r.ov,h:tx(HM[r.hi][0])}),tx('t2',{n:fmt(r.n),s:fmt(r.sp)}),tx('t3.'+id),tx('t4'),tx('t5',{w:r.w,t:tx('tri.'+r.tri),m:r.mk<0?tx('ms.n'):tx('ms.'+r.mk)}),tx('t6'),tx('t7')]; },

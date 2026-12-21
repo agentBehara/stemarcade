@@ -37,6 +37,20 @@ calc(p){ const rho=p.m/p.V; let near=MATS[0], best=1e9; MATS.forEach(M=>{ const 
   return {rho,kg:rho*1000,near:near[0],st:rho<0.995?'float':rho>1.005?'sink':'hang',under:Math.min(rho,1)*100}; },
 vals(p,r,ex){ return [[tx('v.m'),fm(p.m)+' g ('+fm(p.m/1000)+' kg)'],[tx('v.V'),fm(p.V)+' cm³ = '+fm(p.V)+' mL'],[tx('v.rho'),fm(r.rho)+' g/cm³'],[tx('v.kg'),fm(r.kg)+' kg/m³'],
   [tx('v.near'),tx('c.'+r.near)],[tx('v.water'),tx('v.'+r.st)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const m=fm(p.m), V=fm(p.V), d=fm(r.rho), out=[];
+  out.push({bangle:`A bangle has a mass of ${m} g (grams: how much stuff is in it) and takes up ${V} cm³ of space (cubic centimetres, the same as mL). Is it real gold?`,
+    oil:`${V} mL of cooking oil (mL: how much space it fills, the same as cm³) has a mass of ${m} g (grams: how much stuff is in it).`,
+    ice:`An ice cube takes up ${V} cm³ of space (cubic centimetres, the same as mL) and has a mass of ${m} g (grams: how much stuff is in it).`,
+    suitcase:`A packed suitcase has a mass of ${m} g, that is ${fm(p.m/1000)} kg, and it fills ${V} cm³, that is ${fm(p.V/1000)} litres.`}[ex.id]);
+  out.push(`<b>Density</b> tells how tightly stuff is packed into a space. Find it by sharing the mass over the space: mass ÷ volume. Water's density is 1 g/cm³.`);
+  out.push(`${m} ÷ ${V} = <b>${d} g/cm³</b>.`+(r.rho>23?` No real material is that dense (the densest metal is about 22.6), so these numbers could not happen in real life.`:r.rho<0.1?` That is lighter than everything on the ladder, even cork.`:ex.id==="oil"?"":` On the ladder, that is closest to ${tx("c."+r.near)}.`));
+  out.push(r.st==='float'?`${d} is less than water's 1, so it <b>floats</b>, with about ${fmt(r.under,0)}% of it under the surface.`:r.st==='sink'?`${d} is more than water's 1, so it <b>sinks</b> in water.`:`${d} is the same as water, so it neither floats nor sinks: it stays where you put it.`);
+  if(ex.id==='bangle') out.push(Math.abs(r.rho-19.3)/19.3<0.04?`Pure gold is 19.3 g/cm³, so this bangle matches gold.`:`Pure gold is 19.3 g/cm³, so this bangle is not pure gold.`);
+  out.push(`Try it: move the mass slider and watch the gold arrow on the density ladder climb toward "sinks" or drop toward "floats".`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:fm(p.m),V:fm(p.V),d:fm(r.rho),kg:fm(r.kg)}),
   tx('t2.'+r.st,{d:fm(r.rho),u:fmt(r.under,0)}),
   tx('t3',{d:fm(r.rho)}), tx('t4.'+ex.id,{V:fm(p.m/8.5),L:fm(p.V/1000),lim:fm(23000/p.V)})]; },

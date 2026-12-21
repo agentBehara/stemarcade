@@ -38,6 +38,20 @@ examples:[
 calc(p){ const A=EL[p.a], B=EL[p.b]; return {A,B,va:p.m/A.d,vb:p.m/B.d}; },
 vals(p,r,ex){ return [[nm(p.a),kind(p.a)],[nm(p.b),kind(p.b)],[tx('v.d'),fmt(r.A.d)+' · '+fmt(r.B.d)+' g/cm³'],[tx('v.vol',{m:fmt(p.m)}),fmt(r.va)+' · '+fmt(r.vb)+' cm³'],
   [tx('v.e'),eTxt(r.A.e)+' · '+eTxt(r.B.e)+' MS/m'],[tx('v.mp'),fmt(r.A.mp)+' · '+fmt(r.B.mp)+' °C'],[tx('v.ox'),tx('ox.'+r.A.ox)+' · '+tx('ox.'+r.B.ox)],[tx('v.acid'),tx('ac.'+r.A.ac)+' · '+tx('ac.'+r.B.ac)]]; },
+simple(p,r,ex){ const A=nm(p.a), B=nm(p.b), m=fmt(p.m), cap=w=>w.charAt(0).toUpperCase()+w.slice(1), out=[];
+  out.push(({wire:'Electric wires are made of copper. Why not sulphur?',foil:'Kitchen foil is aluminium. How is it different from iron?',charcoal:'Sulphur and charcoal look and feel nothing like metals.',
+    thermo:'Old thermometers hold mercury, a metal that is liquid.',demo:'The teacher compares metals in water and dilute acid.'}[ex.id]||'')+` We compare ${m} g (grams) of ${A} with ${m} g of ${B}.`);
+  out.push('<b>Metals</b> have loose electrons (tiny charged bits), so they conduct electricity and heat, shine and bend. <b>Non-metals</b> hold their electrons tight: most are dull, brittle and do not conduct.');
+  if(p.a===p.b) out.push(`Both are ${A} (a ${kind(p.a)}), so they behave the same.`);
+  else if(r.A.m&&r.B.m){ const hi=r.A.e>=r.B.e, rt=hi?r.A.e/r.B.e:r.B.e/r.A.e; out.push(`Both are <b>metals</b>. ${cap(hi?A:B)} carries electricity ${fmt(rt)} times better than ${hi?B:A}.`); }
+  else if(r.A.m||r.B.m){ const M=r.A.m?A:B, N=r.A.m?B:A, Nk=r.A.m?p.b:p.a; out.push(`${cap(M)} is a <b>metal</b>, so it carries electricity. ${cap(N)} is a <b>non-metal</b>`+(key(Nk)==='C'?': but graphite (carbon) still conducts a little, the famous exception.':', so it does not.')); }
+  else out.push(`${cap(A)} and ${B} are both <b>non-metals</b>: they break instead of bending, and `+(key(p.a)==='C'||key(p.b)==='C'?'only graphite (carbon) conducts a little, the famous exception.':'they hardly conduct.'));
+  out.push(`Same mass, different size: ${m} g of ${A} fills ${fmt(r.va)} cm³, but ${m} g of ${B} fills ${fmt(r.vb)} cm³. `
+    +(Math.abs(r.A.d-r.B.d)<1e-9?'They are equally dense.':`${cap(r.A.d>r.B.d?A:B)} is <b>denser</b>: it packs more mass into the same space.`));
+  if(p.a==='Hg'||p.b==='Hg') out.push('Mercury is poisonous: never touch spilled mercury, tell an adult.');
+  else if(ex.id==='demo'){ const ac=e=>tx('ac.'+e.ac).replace(': H₂',' (hydrogen gas)'); out.push(`Teacher demo only, with goggles. In dilute acid, ${A}: ${ac(r.A)}; ${B}: ${ac(r.B)}.`); }
+  out.push('Try it: pick a metal and a non-metal and compare their "conducts electricity" bars.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const A=nm(p.a), B=nm(p.b); let t2;
   if(r.A.m&&r.B.m){ const hi=r.A.e>=r.B.e, rt=hi?r.A.e/r.B.e:r.B.e/r.A.e; t2=tx('t2mm',{X:hi?A:B,Y:hi?B:A,r:fmt(rt)}); }

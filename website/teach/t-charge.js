@@ -34,6 +34,25 @@ calc(p){ const Q=p.I*p.t, vd=p.I/(NCU*AW*E), Ew=RHO*p.I/AW, mu=vd/Ew;
 vals(p,r,ex){
   if(ex&&ex.drift) return [[tx('v.I'),fm(p.I)+' A'],[tx('v.vd'),fm(r.vd*1000)+' mm/s'],[tx('v.Ew'),fm(r.Ew)+' V/m'],[tx('v.mu'),fm(r.mu)+' m²/(V·s)'],[tx('v.tau'),fm(r.tau*1e14)+' × 10⁻¹⁴ s'],[tx('v.dx'),fm(r.dx*1000)+' mm'],[tx('v.Q'),fm(r.Q)+' C']];
   return [[tx('v.I'),fm(p.I)+' A'+(p.I<1?' ('+fmt(p.I*1000)+' mA)':'')],[tx('v.t'),fm(p.t)+' s'+(p.t>=60?' = '+fm(r.h)+' h':'')],[tx('v.Q'),fm(r.Q)+' C'],[tx('v.mah'),fm(r.mah)+' mA·h'],[tx('v.N'),sci(r.N)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const I=fm(p.I), t=fm(p.t), Q=fm(r.Q), out=[];
+  if(ex&&ex.drift){
+    out.push(`A copper wire in a house carries a current of ${I} A (amperes: how much electricity flows each second).`);
+    out.push(`Electricity is a flow of tiny <b>electrons</b>. A wire is packed full of them, so each one only needs to creep along slowly.`);
+    out.push(`Here they creep at just <b>${fm(r.vd*1000)} mm/s</b> (millimetres each second): about ${fmt(r.tm/60)} minutes to move 1 m. In ${t} s they move only ${fm(r.dx*1000)} mm.`);
+    out.push(`The lamp still lights at once, because the push travels down the wire almost as fast as light and moves every electron together.`);
+    out.push(`Safety: only a licensed electrician should work on house wiring.`);
+    out.push(`Try it: raise the current slider and watch the "v_d" drift speed grow.`); return out; }
+  out.push({phone:`A phone charges with a current of ${I} A (amperes: how much electricity flows each second) for ${t} s (${fm(r.h)} hours).`,
+    torch:`A torch bulb draws ${I} A (amperes: how much electricity flows each second) for ${t} s (${fm(r.h)} hours).`,
+    car:`Starting a car draws a huge ${I} A (amperes: how much electricity flows each second) for ${t} s.`,
+    lightning:`A lightning stroke carries ${I} A (amperes: how much electricity flows each second), but only for ${t} s.`}[ex.id]);
+  out.push(`<b>Charge</b> is the amount of electricity that flows, counted in C (coulombs). <b>Current</b> is how fast it flows. 1 A means 1 C passing every second.`);
+  out.push(`Charge = current × time: ${I} × ${t} = <b>${Q} C</b>. That is about ${sci(r.N)} electrons: a huge number!`);
+  out.push({phone:`Phone batteries use mA·h: ${Q} C is the same as ${fmt(r.mah)} mA·h.`,torch:`When the cells run out of stored charge, the torch goes dim.`,car:`A big current for a short time; the car refills the battery as it drives.`,lightning:(r.Q<10800?`A huge current for a tiny time carries only ${Q} C, less than a phone battery holds.`:`That is a lot of charge in one flash.`)+` Stay indoors in a thunderstorm.`}[ex.id]);
+  out.push(`Try it: double the time slider and watch the charge "Q =" double.`);
+  return out; },
 talk(p,r,ex){
   if(ex&&ex.drift) return [tx('t1d',{I:fm(p.I),vd:fm(r.vd*1000),tm:fmt(r.tm/60)}), tx('t2d',{mu:fm(r.mu),E:fm(r.Ew),tau:fm(r.tau*1e14)}), tx('t3d',{vd:fm(r.vd*1000)}), tx('t4.drift'), tx('t5d',{t:fm(p.t),dx:fm(r.dx*1000),Q:fm(r.Q)})];
   return [tx('t1',{I:fm(p.I),t:fm(p.t),Q:fm(r.Q)}), tx('t2',{N:sci(r.N)}), tx('t3',{Q:fm(r.Q)}), tx('t4.'+ex.id,{mah:fmt(r.mah),Q:fm(r.Q)})]; },

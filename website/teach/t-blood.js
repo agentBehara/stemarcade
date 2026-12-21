@@ -27,6 +27,18 @@ calc(p){ const V=0.07*p.m, hct=clamp(p.R*9,0,100);
   return {V,hct,pl:100-hct,NR:p.R*V,NW:p.Wc*V,NP:p.P*V/1000,ratio:p.R*1000/p.Wc,st:state(p)}; },
 vals(p,r){ return [[tx('p.R'),fmt(p.R,1)+' × 10⁶ /µL'],[tx('p.W'),fmt(p.Wc,1)+' × 10³ /µL'],[tx('p.P'),fmt(p.P)+' × 10³ /µL'],
   [tx('v.V'),fmt(r.V,2)+' L'],[tx('v.hct'),fmt(r.hct,0)+' %'],[tx('v.NR'),fmt(r.NR,1)+' × 10¹²'],[tx('v.ratio'),fmt(r.ratio,0)+' : 1'],[tx('v.st'),tx('s.'+r.st)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], m=fmt(p.m);
+  const S={donate:`A ${m} kg adult gives blood at a donation camp.`,cut:`A ${m} kg student cuts a finger, and platelets rush to plug the hole.`,altitude:`A ${m} kg trekker has lived high in the mountains for weeks.`,infection:`A ${m} kg child has a germ infection.`};
+  out.push(S[ex.id]||`A ${m} kg person has a blood test.`);
+  out.push('Blood is a yellow liquid (<b>plasma</b>) carrying three kinds of cells: <b>red cells</b> carry oxygen, <b>white cells</b> fight germs, and <b>platelets</b> plug cuts.');
+  out.push(`One tiny droplet (1 µL, a microlitre: about the size of a pinhead) holds ${fmt(p.R,1)} million red cells, ${fmt(p.Wc,1)} thousand white cells and ${fmt(p.P)} thousand platelets: about <b>${fmt(r.ratio,0)} red cells for every white cell</b>.`);
+  out.push(`Blood is about 70 mL per kg of body: 70 × ${m} = ${fmt(70*p.m)} mL ≈ <b>${fmt(r.V,2)} L</b>. That holds about ${fmt(r.NR,1)} million million red cells!`);
+  const note={ok:'All three counts are in the usual range.',wh:'There are more white cells than usual: the body is fighting germs.',wl:'There are fewer white cells than usual.',pl:'There are few platelets, so cuts bleed longer.',
+    ph:'There are more platelets than usual.',rl:'There are fewer red cells than usual (anaemia): less oxygen, so the person feels tired.',rh:'There are more red cells than usual, to carry more oxygen.'}[r.st];
+  out.push(note+(r.st==='ok'?'':' A doctor reads real blood tests: if you feel ill, see a doctor.'));
+  out.push(p.Wc>11?'Try it: lower the white cells slider below 11 and watch the red label at the top turn green.':'Try it: raise the white cells slider above 11 and watch the label at the top turn red: "more white cells than usual".');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{r:fmt(p.R,1),w:fmt(p.Wc,1),p:fmt(p.P),k:fmt(r.ratio,0)}),tx('t2',{m:fmt(p.m),v:fmt(r.V,2),h:fmt(r.hct,0)}),tx('t3.'+ex.id),tx('t4.'+r.st),tx('dt1'),tx('dt2')]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id, fin=t>=999, tt=fin?0:t;

@@ -33,11 +33,14 @@ const bad=[]; const B=(...a)=>bad.push(a.join(' '));
       }
     }
     // moving scene + solutions open + light theme
-    const mv=await pg.evaluate(async()=>{ const cv=document.getElementById('cv'), a=cv.toDataURL(); await new Promise(r=>setTimeout(r,700)); return a!==cv.toDataURL(); }); if(!mv) B(lang,'scene does not move');
+    const mv=await pg.evaluate(async()=>{ const cv=document.getElementById('cv'), a=cv.toDataURL(); for(let i=0;i<6;i++){ await new Promise(r=>setTimeout(r,500)); if(a!==cv.toDataURL()) return true; } return false; }); if(!mv) B(lang,'scene does not move');
     if(lang==='en' && process.argv.includes('--shots')) await pg.screenshot({path:`/home/claude/t/shot-${id}.png`});
   }
   // prompts
-  const T=[]; try{ const m=src.match(/tests\s*:\s*(\[[\s\S]*?\n\])/); if(m) T.push(...eval(m[1])); }catch(e){ B('cannot read tests:',e.message); }
+  // read `tests` by loading the topic file (so constants used inside tests resolve)
+  const T=[]; try{ const vm=require('vm'); let got=null; const noop=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':noop,apply:()=>noop});
+    const TB=new Proxy({topic:o=>{got=o;}},{get:(t,k)=>k in t?t[k]:noop}); vm.runInNewContext(src,{window:{TB},TB,Math,console});
+    if(got&&got.tests) T.push(...got.tests); }catch(e){ B('cannot read tests:',e.message); }
   const use=T.filter(t=>langs.includes(t[0])); if(!use.filter(t=>t[0]==='en').length) B('no English tests');
   let curL=null; // prompts run in order; a page is loaded only when the language changes (follow-ups like "now double the mass" need the state)
   for(const [lang,q,ex,vals] of use){

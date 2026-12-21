@@ -24,6 +24,19 @@ examples:[
 calc(p){ const M1=p.F1*p.d1, M2=p.F2*p.d2, net=M1-M2, st=Math.abs(net)<=0.005*Math.max(M1,M2)?0:Math.sign(net); return {M1,M2,net,st,Fb:M2/p.d1,db:M2/p.F1}; },
 vals(p,r,ex){ return [[tx(ex.id+'.e'),fmt(p.F1)+' N · '+fmt(p.d1)+' m'],[tx('v.M1'),fmt(r.M1)+' N·m'],[tx(ex.id+'.l'),fmt(p.F2)+' N · '+fmt(p.d2)+' m'],[tx('v.M2'),fmt(r.M2)+' N·m'],
   [tx('v.st'),r.st?tx(ex.id+(r.st>0?'.w1':'.w2')):tx('c.bal')],[tx('v.Fb'),fmt(r.Fb)+' N']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const F1=fmt(p.F1), d1=fmt(p.d1), F2=fmt(p.F2), d2=fmt(p.d2), M1=fmt(r.M1), M2=fmt(r.M2), out=[];
+  out.push({seesaw:`Two children sit on a see-saw. Child A pushes down with ${F1} N (newtons: how hard) at ${d1} m from the middle; child B pushes down with ${F2} N at ${d2} m on the other side.`,
+    spanner:`You push a spanner with ${F1} N (newtons: how hard) at ${d1} m from the nut. The tight nut holds back with ${F2} N at ${d2} m.`,
+    barrow:`You lift a wheelbarrow with ${F1} N (newtons: how hard) at the handles, ${d1} m from the wheel. The sand pushes down with ${F2} N at ${d2} m from the wheel.`,
+    door:`You push a door with ${F1} N (newtons: how hard) at ${d1} m from the hinges. The door closer pulls back with ${F2} N at ${d2} m.`}[ex.id]);
+  out.push(`The <b>pivot</b> is the point it turns around. A force turns things more when it is farther from the pivot. Its turning power, the <b>moment</b>, is force × distance.`);
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  out.push(`${cap(tx(ex.id+'.e'))}: ${F1} × ${d1} = <b>${M1} N·m</b> (newton-metres). ${cap(tx(ex.id+'.l'))}: ${F2} × ${d2} = <b>${M2} N·m</b>.`);
+  out.push(r.st?`The bigger turning power wins, so ${tx(ex.id+(r.st>0?'.w1':'.w2'))}. To balance exactly, the force at ${d1} m would need to be ${M2} ÷ ${d1} = ${fmt(r.Fb)} N.`:`The two turning powers are equal, so it <b>balances</b>: nothing turns.`);
+  out.push(`Try it: move the effort distance slider farther out and watch the coloured "what happens" label in the scene change.`);
+  return out; },
 talk(p,r,ex){ const o={F1:fmt(p.F1),d1:fmt(p.d1),M1:fmt(r.M1),F2:fmt(p.F2),d2:fmt(p.d2),M2:fmt(r.M2),Fb:fmt(r.Fb),db:fmt(r.db),w:r.st?tx(ex.id+(r.st>0?'.w1':'.w2')):''};
   return [tx('t1',o),tx(r.st?'t2':'t2b',o),tx('t3.'+ex.id),tx('t4.'+ex.id,o),tx('t5',o),tx('t6',{R:fmt(p.F1+p.F2)})]; },
 draw(c,W,H,p,r,t,ex){

@@ -46,6 +46,18 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('p.m'),tx('mode.'+r.mode)],[tx('p.g'),G[r.g]+' '+tx('g.'+r.g)],[tx('v.before'),r.L+' × '+r.S+' = '+r.r1+' ('+tx('lv.'+r.lv1)+')'],
   [tx('v.after',{k:r.k}),r.L2+' × '+r.S+' = '+r.r2+' ('+tx('lv.'+r.lv2)+')']]; },
+simple(p,r,ex){ const gn=tx('g.'+r.g), lv=v=>({low:'low',med:'medium',high:'high'})[v], out=[];
+  out.push(({bunsen:'In the school lab you light a Bunsen burner: a gas burner with a very hot flame.',bleach:'At home, a bottle of bleach (a strong cleaner) sits under the kitchen sink.',
+    petrol:'In a garage there is a can of petrol.',farm:'On a farm, a farmer sprays pesticide (a poison for insects) on the crops.',oxygen:'In a hospital, oxygen is kept in a tall metal cylinder.',
+    habits:'You are about to start a practical (a hands-on experiment) in the lab.',spill:'A bottle tips over in the lab and spills.'}[ex.id]||'')+` The red diamond shown means <b>${gn}</b>: it ${tx('s.'+r.g)}.`);
+  out.push('A <b>hazard</b> could hurt you. The <b>risk</b> is how likely and how bad the harm is. A control, like goggles, makes it smaller.');
+  out.push(`Score the risk: likelihood ${r.L} (how likely, 1 to 5) × severity ${r.S} (how bad, 1 to 5) = <b>${r.r1}</b>, which is ${lv(r.lv1)}.`);
+  out.push(r.k===0?`With no controls in place, the risk stays at ${r.r1}.`
+    :`Each control lowers the likelihood by 1${r.L-r.k<1?' (but never below 1)':''}. With ${r.k} control${r.k>1?'s':''}: ${r.L2} × ${r.S} = <b>${r.r2}</b>, now ${lv(r.lv2)}. The severity stays the same.`);
+  if(r.mode==='acc'||ex.id==='spill') out.push('If an accident happens: stop, tell the teacher at once, keep others back, and do only what the teacher says.');
+  else out.push(`Stay safe: ${tx('d.'+r.g)}.`);
+  out.push('Try it: move "controls in place" and watch the risk meter fall.');
+  return out; },
 talk(p,r,ex){ const a={L:r.L,S:r.S,r1:r.r1,k:r.k,L2:r.L2,r2:r.r2,l1:tx('lv.'+r.lv1),l2:tx('lv.'+r.lv2),g:tx('g.'+r.g)};
   return [tx('k.'+r.mode),tx('risk',a),tx('m.'+r.g,a),tx('q.'+r.mode),tx('x.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

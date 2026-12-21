@@ -33,6 +33,18 @@ examples:[
 ],
 calc(p){ fix(p); return share(p.a,p.b); },
 vals(p,r,ex){ fix(p); return [[p.a+' '+nm(p.a),pathTxt(p.a)],[p.b+' '+nm(p.b),pathTxt(p.b)],[tx('v.share'),tx('n.'+r.node)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ fix(p); const A=nm(p.a), B=nm(p.b), out=[], art=s=>(/^[aeiou]/i.test(s)?'an ':'a ')+s;
+  const S={garden:'In the school garden',zoo:'At the zoo',mushroom:'On a walk in the woods',bat:'At dusk'};
+  out.push(`${S[ex.id]||'Here'} we compare ${art(A)} ${p.a} and ${art(B)} ${p.b}. How closely related are they?`);
+  out.push('Scientists sort living things like books on shelves: first into 5 big groups called <b>kingdoms</b>, then into smaller and smaller groups by features such as a backbone, feathers or seeds.');
+  const one=e=>`${nm(e)[0].toUpperCase()+nm(e).slice(1)}: ${pathTxt(e)} (${tx('d.'+leaf(e)).replace('no chlorophyll','not green (no chlorophyll)')}).`;
+  out.push(one(p.a)); if(p.a!==p.b) out.push(one(p.b));
+  if(p.a===p.b) out.push(`Both are the same living thing. Pick two different ones to compare.`);
+  else if(r.d) out.push(`They meet in the group <b>${tx('n.'+r.node)}</b> (${tx('d.'+r.node)}). The more groups two living things share, the more <b>closely related</b> they are.`);
+  else out.push(`They are in <b>different kingdoms</b>, so they share only the top group: they are both alive. They are not closely related.`);
+  out.push(`Try it: change living thing 2 to ${p.b==='🐄'?'🐟':'🐄'} and watch the gold "Shared group" label change.`);
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1'),tx('g1t2'),tx('g1t3'),tx('g1t4'),tx('g1t5')]); },
 _talkG1(p,r,ex){ fix(p); const one=e=>tx('t1',{a:nm(e),path:pathTxt(e),d:tx('d.'+leaf(e))});
   const k=p.a===p.b?'t3.ident':r.d?'t3.same':'t3.diff';

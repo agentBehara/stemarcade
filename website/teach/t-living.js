@@ -43,6 +43,19 @@ examples:[
 ],
 calc(p){ const k=kid(p); return {k,st:stage(k,p.day),yes:CH[k].filter(v=>v===1).length}; },
 vals(p,r){ const o=tx('o.'+r.k); return [[tx('p.th'),p.th+' '+o],[tx('p.day'),fmt(p.day)],[tx('v.signs'),fmt(r.yes)+' / 7'],[tx('v.st'),r.st?tx('st.'+r.st.key):tx('c.nolife')],[tx('v.kind'),tx(r.yes===7?'c.living':'c.non')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const o=tx('o.'+r.k), out=[], d=fmt(p.day), st=r.st, days=n=>n+(n===1?' day':' days');
+  if(st) out.push(`Day ${d}: we watch a ${o}. Right now it is at the <b>${tx('st.'+st.key)}</b> stage.${r.k==='bean'&&st.key==='seed'?' It looks dead, but it is only resting until it gets water.':''}`);
+  else out.push(`Day ${d}: we watch a ${o}. It may move, get bigger or use air, but is it alive?`);
+  out.push('A <b>living thing</b> shows all 7 signs of life: it needs food, grows, breathes, responds (reacts to touch, light or danger), removes waste, reproduces (makes young) and has a life cycle.');
+  if(r.yes===7) out.push(`The ${o} shows all <b>7 of 7</b> signs, so it is <b>living</b>.`);
+  else { const fake=SIGN.filter((s,i)=>CH[r.k][i]===2).map(s=>tx('sg.'+s));
+    out.push(`The ${o} shows <b>${r.yes} of 7</b> signs, so it is <b>non-living</b>.${fake.length?` It only looks like it ${fake.length>1?fake.slice(0,-1).join(', ')+' and '+fake[fake.length-1]:fake[0]}; it never makes young.`:''}`); }
+  if(st){ const path=st.S.map(s=>tx('st.'+s[1])).join(' → ');
+    out.push(`Its <b>life cycle</b> (the stages it goes through) is: ${path}. `+(st.next?`Next comes the ${tx('st.'+st.next)}, in about ${days(st.left)}.`:'This is the last stage: it will reproduce and the cycle starts again.'));
+    out.push('Try it: drag the day slider and watch the gold stage light up as it moves around the life-cycle circle.'); }
+  else out.push('Try it: change the thing to 🐸 and see it show all 7 signs and a life cycle.');
+  return out; },
 talk(p,r){ const o=tx('o.'+r.k);
   const t1=r.st?(r.st.next?tx('t1',{o,st:tx('st.'+r.st.key),d:fmt(p.day),nx:tx('st.'+r.st.next),k:fmt(r.st.left)}):tx('t1end',{o,st:tx('st.'+r.st.key),d:fmt(p.day)})):tx('t1non',{o,d:fmt(p.day)});
   return [t1,tx('t2.'+(['crystal','car','candle','bean'].includes(r.k)?r.k:'live'),{o}),tx('t3.'+r.k),tx('t4.'+r.k),tx('t5'),tx('t6')]; },

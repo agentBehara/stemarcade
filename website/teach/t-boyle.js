@@ -18,6 +18,19 @@ examples:[
 ],
 calc(p){ const V2=p.P1*p.V1/p.P2; return {V2,k:p.P1*p.V1}; },
 vals(p,r){ return [['P₁',fmt(p.P1)+' kPa'],['V₁',fmt(p.V1)+' mL'],['P₂',fmt(p.P2)+' kPa'],['V₂ = P₁V₁ ÷ P₂',fmt(r.V2)+' mL'],[tx('v.k'),fmt(r.k)],[tx('v.f'),'× '+fmt(r.V2/p.V1,2)]]; },
+simple(p,r,ex){ const P1=fmt(p.P1), V1=fmt(p.V1), P2=fmt(p.P2), f=r.V2/p.V1, out=[];
+  out.push({syringe:`A sealed syringe holds ${V1} mL (millilitres) of air at ${P1} kPa (kilopascals: how hard the gas presses). You move the plunger until the pressure is ${P2} kPa.`,
+    diver:`Deep underwater, a diver breathes out a ${V1} mL (millilitre) bubble where the pressure is ${P1} kPa (kilopascals: how hard it presses). The bubble floats to where the pressure is ${P2} kPa.`,
+    pump:`A bicycle pump holds ${V1} mL (millilitres) of air at ${P1} kPa (kilopascals: how hard the gas presses). Moving the handle changes the pressure to ${P2} kPa.`,
+    balloon:`A weather balloon holds ${V1} mL (millilitres) of gas at ${P1} kPa (kilopascals: how hard the gas presses). High in the sky the pressure is ${P2} kPa.`}[ex.id]);
+  out.push('<b>Boyle\'s law</b>: for the same gas at the same temperature, pressure × volume stays the same. Squeeze a gas into half the space and it presses twice as hard.');
+  out.push(`Start: pressure × volume = ${P1} × ${V1} = <b>${fmt(r.k)}</b>. This number does not change.`);
+  out.push(`New volume = ${fmt(r.k)} ÷ ${P2} = <b>${fmt(r.V2)} mL</b>. `+(f>1.0005?`The gas spreads out to ${fmt(f,2)} times its start, because the pressure on it fell.`
+    :f<0.9995?`The gas is squeezed to ${fmt(f,2)} × its start size, because the pressure on it rose.`:'The pressure did not change, so neither does the volume.'));
+  if(ex.id==='diver'&&f>1.0005) out.push('That is why divers must breathe out as they rise: air in the lungs grows too.');
+  if(ex.id==='balloon'&&f>1.0005) out.push('That is why weather balloons keep swelling as they rise, until they burst.');
+  out.push('Try it: raise the new pressure and watch the gas squeeze smaller; lower it and watch it grow.');
+  return out; },
 talk(p,r,ex){ const f=r.V2/p.V1; return [tx('t1',{P1:fmt(p.P1),V1:fmt(p.V1),k:fmt(r.k)}),tx(f<1?'t2s':'t2e',{k:fmt(r.k),P2:fmt(p.P2),V2:fmt(r.V2),f:fmt(f,2)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H, ex.obj==='diver'?'#0d3a66':null, ex.obj==='diver'?'#06213f':null);

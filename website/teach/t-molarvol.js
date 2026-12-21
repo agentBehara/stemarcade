@@ -27,6 +27,16 @@ calc(p){ const i=Math.max(0,GAS.indexOf(p.gas)), M=MM[i], Vm=VM[Math.max(0,COND.
 vals(p,r){ const mol=tx('u.mol');
   return [[tx('v.gas'),tx('g.'+r.i)+' ('+p.gas+')'],['M',fmt(r.M)+' g/'+mol],['Vₘ',fmt(r.Vm)+' L/'+mol],['n = m ÷ M',num(r.n)+' '+tx('u.n')],
     ['V = n × Vₘ',num(r.V)+' L'+(r.V>=1000?' = '+num(r.V/1000)+' m³':'')],[tx('v.rho'),fmt(r.rho,2)+' g/L ('+tx('v.air',{a:fmt(r.air,2)})+')']]; },
+simple(p,r,ex){ const g=tx('g.'+r.i), m=fmt(p.m), T=r.Vm===22.4?'0 °C':'room temperature (20 °C)', out=[];
+  out.push(({lpg:'A home cooking-gas cylinder',balloon:'A party balloon',fire:'A fire extinguisher',oxygen:'A hospital oxygen cylinder'}[ex.id]||'A container')+` holds ${m} g (grams) of ${g}. How much space would it fill as a gas, at normal air pressure?`);
+  out.push(`One <b>mole</b> (a chemist's pack of particles) of <b>any</b> gas fills the same space: ${fmt(r.Vm)} L (litres) at ${T}, because gas particles are tiny and far apart.`);
+  out.push(`Moles: ${m} g ÷ ${fmt(r.M)} g (the mass of one mole of ${g}) = <b>${num(r.n)} mol</b>.`);
+  const nR=parseFloat(num(r.n).replace(/,/g,'')), eq=/×/.test(num(r.n))||Math.abs(nR*r.Vm-r.V)>r.V*0.0005?'≈':'=';
+  out.push(`Space: ${num(r.n)} × ${fmt(r.Vm)} L ${eq} <b>${num(r.V)} L</b>`+(r.V>=1000?` = ${num(r.V/1000)} m³ (a box 1 m on each side holds 1,000 L).`:'.'));
+  out.push(`Each litre of ${g} weighs ${fmt(r.rho,2)} g, and air weighs ${fmt(r.air,2)} g. `+(r.rho<r.air?'It is lighter than air, so it <b>rises</b>.':'It is heavier than air, so it <b>sinks</b> and spreads along the floor.')
+    +(ex.id==='lpg'&&r.rho>=r.air?' A leak collects low down: open the windows and never use a flame.':''));
+  out.push('Try it: pick a different gas and watch the volume change.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(p.m),M:fmt(r.M),n:num(r.n),V:num(r.V),Vm:fmt(r.Vm),s:tx('g.'+r.i)}),
     tx(r.rho<r.air?'t2l':'t2h',{r:fmt(r.rho,2),a:fmt(r.air,2),s:tx('g.'+r.i)}),
     tx('t3',{Vm:fmt(r.Vm)}),tx('t4.'+ex.id)]; },

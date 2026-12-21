@@ -27,6 +27,17 @@ examples:[
 calc(p){ return grow(p,null); },
 vals(p,r,ex){ const g=grow(p,ex); return [[tx('p.W'),fmt(p.W)+' %'],[tx('p.T'),fmt(p.T)+' °C'],[tx('p.O'),fmt(p.O)+' %'],
   [tx('v.f'),fmt(g.fW*100,0)+' % · '+fmt(g.fT*100,0)+' % · '+fmt(g.fO*100,0)+' %'],[tx('v.n'),g.n+' / 20'],[tx('v.d'),g.days?fmt(g.days,1):'—'],[tx('v.lim'),tx('c.'+g.lim)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const g=grow(p,ex), hot=g.lim==='T'&&p.T>35, out=[], f2=v=>fmt(v,2), pc=v=>fmt(v*100,0)+' %';
+  const S={moong:'Moong beans lie on a damp cloth in the kitchen.',rice:'Rice seeds lie in a wet nursery bed.',dry:`Seeds lie in a pot of ${p.W<15?'dry ':''}soil.`,cold:`Seeds are kept in a ${p.T<8?'cold ':''}seed store.`};
+  out.push(`${S[ex.id]||''} Water: ${fmt(p.W)} %, temperature: ${fmt(p.T)} °C (degrees: how warm), oxygen in the air: ${fmt(p.O)} % (normal air has 21 %).`);
+  out.push('<b>Germination</b> is a seed waking up and sprouting. It needs <b>water</b>, <b>warmth</b> and <b>oxygen</b> (to get energy from its stored food), all at once.');
+  out.push(`How good is each one, compared with ideal? Water ${pc(g.fW)}, warmth ${pc(g.fT)}, oxygen ${pc(g.fO)}.${p.W>85&&p.O>=2?' Very wet soil fills the air gaps, so less oxygen reaches the seed.':''}`);
+  out.push(`Multiply them: ${f2(g.fW)} × ${f2(g.fT)} × ${f2(g.fO)} = ${f2(g.rate)}. Out of 20 seeds: 20 × ${f2(g.rate)} ≈ <b>${g.n} sprout</b>.`);
+  out.push(g.n?`The first roots appear in about <b>${fmt(g.days,1)} days</b>. ${g.lim==='all'?'All three conditions are ideal.':(hot?'The weakest condition is warmth: it is too hot.':'The weakest condition is '+tx('c.'+g.lim)+'.')}`
+    :`Nothing sprouts: ${hot?'it is too hot':'there is not enough '+tx('c.'+g.lim)}. One missing need makes the total 0. The seeds stay asleep (dormant) but alive.`);
+  out.push(g.n?'Try it: drag the water slider to 0 and watch the green count turn into a red "no sprouting".':`Try it: ${hot?'cool the seeds to about 30 °C':'give the seeds more '+tx('c.'+g.lim)} and watch the red "no sprouting" turn into a green count.`);
+  return out; },
 talk(p,r,ex){ const g=grow(p,ex);
   return [tx('t1',{fw:fmt(g.fW*100,0),ft:fmt(g.fT*100,0),fo:fmt(g.fO*100,0),n:g.n}),g.n?tx('t2.some',{d:fmt(g.days,1),lim:tx('c.'+g.lim)}):tx('t2.none',{lim:tx('c.'+g.lim)}),tx('t3'),tx('t4.'+ex.id),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

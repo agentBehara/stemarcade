@@ -46,6 +46,20 @@ calc(p){ const i=Math.max(0,RXS.indexOf(p.rx)), R=RX[i], nA=p.mA/R.A.M, nB=p.mB/
 vals(p,r){ const R=r.R, n=tx('u.n'), v=[[R.A.f,fmt(p.mA)+' g = '+num(r.nA)+' '+n],[R.B.f,fmt(p.mB)+' g = '+num(r.nB)+' '+n],[tx('v.lim'),r.lim?r.limF:tx('v.exact')]];
   R.P.forEach((s,j)=>v.push([s.f,fmt(r.mP[j])+' g'])); if(r.lim) v.push([tx('v.left'),fmt(r.lim===1?r.leftB:r.leftA)+' g '+r.exF]);
   v.push([tx('v.total'),fmt(r.tin)+' g → '+fmt(r.tout)+' g']); return v; },
+simple(p,r,ex){ const R=r.R, mA=fmt(p.mA), mB=fmt(p.mB), out=[];
+  const W=[['methane','oxygen','carbon dioxide'],['iron','oxygen','rust (iron oxide)'],['baking soda','vinegar (acetic acid)','carbon dioxide gas'],['hydrogen','oxygen','water']][r.i], a=W[0], b=W[1], pr=W[2], T=x=>fmt(x,x>=100&&Math.abs(x-Math.round(x))>1e-9?1:undefined),
+    PN=[['carbon dioxide','water'],['rust'],['sodium acetate','water','carbon dioxide gas'],['water']][r.i], oth=R.P.map((q,j)=>j===R.main?'':`${fmt(r.mP[j])} g of ${PN[j]}`).filter(Boolean);
+  out.push([`On a gas stove, ${mA} g (grams) of methane gas burns with ${mB} g of oxygen from the air.`,`${mA} g (grams) of iron slowly reacts with ${mB} g of oxygen from the air and rusts.`,
+    `${mA} g (grams) of baking soda is mixed with ${mB} g of vinegar acid in a flask: it fizzes.`,`A rocket engine burns ${mA} g (grams) of hydrogen with ${mB} g of oxygen.`][r.i]);
+  out.push('Atoms are only <b>rearranged</b>, never made or lost, and substances always react in a fixed <b>recipe</b>.');
+  out.push(`The recipe: ${fmt(R.A.k*R.A.M)} g of ${a} needs exactly ${fmt(R.B.k*R.B.M)} g of ${b}. `+(Math.abs(p.mA-R.A.k*R.A.M)<1e-9?'':`So our ${mA} g of ${a} would need ${fmt(r.needB)} g of ${b}.`));
+  out.push(r.lim===0?`We have exactly that, so both are used up and nothing is left over.`
+    :r.lim===1?`We have ${mB} g, which is more, so the ${a} runs out first (it is the <b>limiting</b> one) and ${fmt(r.leftB)} g of ${b} is left over.`
+    :`We have only ${mB} g, so the ${b} runs out first (it is the <b>limiting</b> one) and ${fmt(r.leftA)} g of ${a} is left over.`);
+  out.push(`This makes <b>${fmt(r.mP[R.main])} g</b> of ${pr}${oth.length?', plus '+oth.join(' and '):''}. Mass in: ${mA} + ${mB} = ${T(r.tin)} g, and the mass out (new products + leftovers) is also ${T(r.tout)} g.`);
+  if(r.i===2) out.push(`In an open flask the gas escapes, so the scale drops by ${fmt(r.gas)} g. The mass is not lost: it just leaves.`);
+  out.push('Try it: change one mass and see which reactant runs out first.');
+  return out; },
 talk(p,r,ex){ const R=r.R, P=R.P[R.main], tally=this._tally(R);
   return [tx(r.lim?'t1':'t1x',{mA:fmt(p.mA),fA:R.A.f,mB:fmt(p.mB),fB:R.B.f,lim:r.limF,m:fmt(r.mP[R.main]),fP:P.f}),
     tx('t2',{tally,a:R.A.k,b:R.B.k,tot:fmt(r.tin)}),

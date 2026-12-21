@@ -27,6 +27,22 @@ vals(p,r,ex){ const f=fam(ex.id), F=[tx(ex.id+'.f'),fmt(p.F)+' N'], A1=['A₁ ·
   if(f==='s') return [F,A1,A2,[tx('v.P1'),fmt(r.P1)+' kPa'],[tx('v.P2'),fmt(r.P2)+' kPa'],[tx('v.r'),'× '+fmt(r.r)]];
   if(f==='l') return [F,A1,[tx('v.P'),fmt(r.P1)+' kPa'],A2,[tx('v.F2'),fmt(r.F2)+' N'],[tx('v.m'),fmt(r.m2)+' kg'],['F₂ ÷ F₁','× '+fmt(r.r)]];
   return [F,A1,[tx('v.P'),fmt(r.P1)+' kPa'],[tx('v.h'),fmt(r.h)+' m'],A2,[tx('v.F2'),fmt(r.F2)+' N']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const F=fmt(p.F), A1=fmt(p.A1), A2=fmt(p.A2), f=fam(ex.id), out=[];
+  out.push({knife:`You push a knife with ${F} N (newtons: how hard you push). The sharp edge touches ${A1} cm² (square centimetres); the flat side would touch ${A2} cm².`,
+    tyres:`A jeep weighs ${F} N (newtons). Narrow tyres touch the sand over ${A1} cm² (square centimetres); wide tyres over ${A2} cm².`,
+    lift:`In a workshop lift, you push a small piston (a plunger) of ${A1} cm² (square centimetres) with ${F} N (newtons). Oil joins it to a big piston of ${A2} cm².`,
+    dam:`In a dam, the water above a ${A1} cm² (square centimetres) patch weighs ${F} N (newtons). At that depth there is a gate of ${A2} cm².`}[ex.id]);
+  out.push(`<b>Pressure</b> is the force on each bit of area: force ÷ area. The same force on a smaller area gives a bigger pressure.`+(f==='l'?` A liquid passes the same pressure on everywhere (<b>Pascal's law</b>).`:f==='d'?` Deeper water presses harder.`:''));
+  out.push(`${F} ÷ ${A1} = ${fmt(r.N1)} N on each cm², which is <b>${fmt(r.P1)} kPa</b> (kilopascals: 1 N per cm² = 10 kPa).`);
+  if(f==='s') out.push(`On ${A2} cm²: ${F} ÷ ${A2} = ${fmt(r.P2)} kPa. The area is ${fmt(r.r)} times bigger, so the pressure is ${fmt(r.r)} times smaller.`+(ex.id==='knife'?` That is why a sharp edge cuts.`:` That is why wide tyres sink less.`));
+  else if(f==='l') out.push(`Each of the big piston's ${A2} cm² also gets ${fmt(r.N1)} N: ${fmt(r.N1)} × ${A2} = <b>${fmt(r.F2)} N</b>, ${fmt(r.r)} times your push (enough to lift ${fmt(r.m2)} kg). But it rises ${fmt(r.r)} times less far.`);
+  else out.push(`That pressure means water ${fmt(r.h)} m deep (about 10 kPa for every metre). The gate of ${A2} cm² feels ${fmt(r.F2)} N, so dam walls are thickest at the bottom.`);
+  out.push(`Try it: make area A₁ smaller and watch the pressure number in kPa go up.`);
+  return out; },
 talk(p,r,ex){ const f=fam(ex.id), o={F:fmt(p.F),A:fmt(p.A1),N:fmt(r.N1),P:fmt(r.P1),A2:fmt(p.A2),P2:fmt(r.P2),r:fmt(r.r),F2:fmt(r.F2),h:fmt(r.h)};
   return [tx('t1',o),tx('t2'+f,o),tx('t3.'+ex.id),tx('t4.'+ex.id,o),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

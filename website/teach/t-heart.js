@@ -25,6 +25,15 @@ examples:[
 ],
 calc(p){ const co=p.hr*p.sv/1000; return {co,day:co*60*24,tc:p.V/co*60,cy:cyc(p.hr),ecgm:p.md===MD[1]}; },
 vals(p,r){ return [[tx('p.hr'),fmt(p.hr)],[tx('p.sv'),fmt(p.sv)+' mL'],[tx('v.co'),fmt(r.co,2)+' '+tx('u.lpm')],[tx('v.day'),fmt(r.day,0)+' L'],[tx('p.V'),fmt(p.V)+' L'],[tx('v.tc'),fmt(r.tc,0)+' s'],[tx('v.cyc'),fmt(r.cy.T,2)+' s']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[];
+  const S={rest:'You sit resting in class.',sprint:'You sprint a race.',athlete:'An athlete is resting at a check-up.',child:'A young child sits resting.'};
+  out.push(`${S[ex.id]||''} The heart beats ${fmt(p.hr)} times a minute and pushes out ${fmt(p.sv)} mL (millilitres) of blood with each beat.`);
+  out.push('The <b>heart</b> is a muscle with two pumps: the right side sends blood to the lungs for oxygen, the left side sends it round the body.');
+  out.push(`Blood pumped each minute: ${fmt(p.hr)} × ${fmt(p.sv)} = ${fmt(p.hr*p.sv)} mL = <b>${fmt(r.co,2)} L</b> (litres: 1 L = 1000 mL). At this pace a whole day would be about ${fmt(r.day,0)} L!`);
+  out.push(`The body holds ${fmt(p.V)} L of blood, so one full trip round takes ${fmt(p.V)} ÷ ${fmt(r.co,2)} × 60 ≈ <b>${fmt(r.tc,0)} seconds</b>.${ex.id==='sprint'?' Running muscles need more oxygen, so the heart beats faster and harder.':ex.id==='athlete'?' A trained heart is stronger, so it needs fewer beats.':ex.id==='child'?' A small heart pushes less per beat, so it beats faster.':''}`);
+  out.push(r.ecgm?'Try it: switch the view to 🫀 and change the heart rate slider to see the blood loop speed up.':'Try it: raise the heart rate slider and watch the red "beats/min" label and the blood dots speed up.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{sv:fmt(p.sv),hr:fmt(p.hr),co:fmt(r.co,2)}),tx('t2',{v:fmt(p.V),s:fmt(r.tc,0)}),tx('t3.'+ex.id),tx('t4'),tx(r.ecgm?'t5e':'t5',{T:fmt(r.cy.T,2),a:fmt(r.cy.a,2),v:fmt(r.cy.v,2),d:fmt(r.cy.d,2),hr:fmt(p.hr)}),tx('t6'),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,THEME.sky2,THEME.sky);

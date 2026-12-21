@@ -22,6 +22,17 @@ calc(p){ const n=p.g/180, na=n*p.f/100, nn=n-na, per=38*p.f/100+2*(1-p.f/100);
 vals(p,r,ex){ const e=ex.an==='eth', co2=r.co2a+(e?r.co2e:0);
   return [[tx('p.g'),fmt(p.g)+' g'],[tx('v.rate'),fmt(r.gpm,2)+' '+tx('u.gpm')],[tx('v.per'),fmt(r.per,1)],[tx('v.atp'),fmt(r.atp,2)+' '+tx('u.mol')],[tx('c.o2'),fmt(r.o2L,1)+' L'],[tx('c.co2'),fmt(co2,1)+' g'],
     [tx(e?'c.eth':'c.lac'),fmt(e?r.eth:r.lac,1)+' g']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const e=ex.an==='eth', out=[], f=p.f/100, mins=fmt(p.m)+(p.m===1?' minute':' minutes');
+  const S={runner:"A runner's leg muscles",yeast:'Yeast in bread dough',curd:'Bacteria in warm milk (making curd)',diver:"A diver's body"};
+  out.push(`${S[ex.id]||'Living cells'} ${ex.id==='runner'||ex.id==='curd'?'use':'uses'} ${fmt(p.g)} g of glucose (a sugar from food) in ${mins}. ${fmt(p.f)} % of it gets oxygen.`);
+  out.push('<b>Respiration</b> is how cells get energy from food. <b>With oxygen</b>, sugar is broken down all the way and gives lots of energy; <b>without oxygen</b> it is only partly broken and gives much less. Cells keep energy in tiny packets called ATP.');
+  out.push(`One sugar molecule (the tiniest bit of sugar) gives 38 ATP with oxygen but only 2 without. Average here: ${fmt(f,2)} × 38 + ${fmt(1-f,2)} × 2 = ${fmt(38*f)} + ${fmt(2*(1-f))} = <b>${fmt(r.per,1)} ATP</b> per sugar.`);
+  if(p.f>=100) out.push(`All of it is broken down to carbon dioxide and water, using ${fmt(r.o2L,1)} L of oxygen. Nothing is left over.`);
+  else if(e) out.push(`The part without oxygen becomes ${fmt(r.eth,1)} g of alcohol and ${fmt(r.co2e,1)} g of carbon dioxide gas: those gas <b>bubbles</b> make the dough rise.`);
+  else out.push(`The part without oxygen becomes ${fmt(r.lac,1)} g of <b>lactic acid</b>. ${ex.id==='curd'?'This acid turns milk sour and thick: curd.':'In muscles it builds up and causes aches and cramps.'}`);
+  out.push(p.f>=100?'Try it: lower the "share broken down with oxygen" slider and watch the ATP drop and a waste product appear.':'Try it: raise the "share broken down with oxygen" slider and watch the ATP number grow.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1')]); },
 _talkG1(p,r,ex){ const e=ex.an==='eth';
   return [tx('t1',{f:fmt(p.f),g:fmt(p.g),a:fmt(r.per,1)}),e?tx('t2e',{x:fmt(r.eth,1),y:fmt(r.co2e,1)}):tx('t2l',{x:fmt(r.lac,1)}),tx('t3.'+ex.id),tx('t4',{o:fmt(r.o2L,1),c:fmt(r.co2a,1),m:fmt(p.m)})]; },

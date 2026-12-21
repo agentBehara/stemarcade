@@ -21,6 +21,17 @@ examples:[
 ],
 calc(p){ const J=p.k/100*p.S; return {J,yes:p.d>=J-1e-9&&p.d>0,ratio:J>0?p.d/J:0}; },
 vals(p,r,ex){ const u=' '+tx('u.'+ex.id); return [[tx('p.S'),fmt(p.S)+u],[tx('p.d'),fmt(p.d)+u],[tx('p.k'),fmt(p.k)+' %'],[tx('v.J'),fmt(r.J,2)+u],[tx('v.res'),tx(r.yes?'c.diff':'c.same')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const one={nose:'spoon',perfume:'spray',salt:'pinch',weight:'kg'}[ex.id], many=tx('u.'+ex.id), q=v=>fmt(v)+' '+(v===1?one:many), out=[], j=fmt(r.J,2)+' '+many;
+  const S={nose:[`With a blocked nose (food tastes flat), you taste a drink with ${q(p.S)} of sugar`,'more is stirred in','tongue'],perfume:[`At a shop you smell ${q(p.S)} of perfume on a card`,p.d===1?'more is sprayed':'more are sprayed','nose'],
+    salt:[`The canteen dal has ${q(p.S)} of salt`,'more is added','tongue'],weight:[`At the gym you hold ${q(p.S)}`,'more is added','skin and muscles']}[ex.id];
+  out.push(p.d>0?`${S[0]}. Then ${q(p.d)} ${S[1]}. Will you notice?`:`${S[0]}. Nothing is added yet.`);
+  out.push(`Your ${S[2]} ${S[2].includes(' and ')?'send':'sends'} signals to the brain. The brain notices a change only if it is a big enough <b>fraction</b> (part) of what is already there. Here that part is ${fmt(p.k)} %.`);
+  out.push(`Smallest change you can notice: ${fmt(p.k)} % of ${fmt(p.S)} = ${fmt(p.k)} ÷ 100 × ${fmt(p.S)} = <b>${j}</b>.`);
+  out.push(p.d<=0?'Nothing was added, so of course it feels <b>the same</b>.':r.yes?`${fmt(p.d)} is at least ${fmt(r.J,2)}, so you <b>notice</b> it: it feels different.`
+    :`${fmt(p.d)} is less than ${fmt(r.J,2)}, so you do <b>not</b> notice it: it feels the same. The more there is to start with, the bigger a change must be.`);
+  out.push(r.yes?'Try it: raise the starting amount and watch the gold "must pass this" line climb until the change is missed.':'Try it: raise the "amount added" slider until the bar passes the gold "must pass this" line.');
+  return out; },
 talk(p,r,ex){ const u=tx('u.'+ex.id);
   return [tx('t1',{s:fmt(p.S),d:fmt(p.d),k:fmt(p.k),j:fmt(r.J,2),u}),r.yes?tx('t2.yes',{d:fmt(p.d),j:fmt(r.J,2)}):tx('t2.no',{d:fmt(p.d),j:fmt(r.J,2),u}),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){

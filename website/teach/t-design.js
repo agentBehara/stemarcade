@@ -29,6 +29,17 @@ calc(p){ const w1=Math.round(clamp(+p.w1||0,0,5)), w2=Math.round(clamp(+p.w2||0,
   Object.entries(SC).forEach(([k,m])=>{ T[k]=m.map(r=>w1*r[0]+w2*r[1]+W3*r[2]); }); return {w1,w2,T}; },
 vals(p,r,ex){ const id=ex.id, t=r.T[id], b=t.indexOf(Math.max(...t));
   return [[tx(id+'.k1'),'w₁ = '+r.w1],[tx(id+'.k2'),'w₂ = '+r.w2],[tx(id+'.k3'),'w₃ = '+W3],[tx(id+'.d1'),fmt(t[0])],[tx(id+'.d2'),fmt(t[1])],[tx(id+'.d3'),fmt(t[2])],[tx('v.best'),tx(id+'.d'+(b+1))]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const id=ex.id, t=r.T[id], b=t.indexOf(Math.max(...t)), tie=t.filter(x=>x===t[b]).length>1, s=SC[id][b], k=i=>tx(id+'.k'+i), dn=i=>{ const q=tx(id+'.d'+i).split(': '); return q.length>1?`design ${q[0]} (${q.slice(1).join(': ')})`:q[0]; }, out=[];
+  out.push(`Task: ${tx('ex.'+id).replace(/^\S+\s/,'').toLowerCase()}. Three designs are rated 1 to 5 on three goals: ${k(1)}, ${k(2)} and ${k(3)}.`);
+  out.push(`A <b>weight</b> says how much a goal matters (0 to 5; "${k(3)}" is fixed at 2). Score = weight × rating for each goal, added up.`);
+  out.push(`For ${dn(b+1)}: ${r.w1} × ${s[0]} + ${r.w2} × ${s[1]} + 2 × ${s[2]} = <b>${t[b]}</b>.`+(r.w1===0||r.w2===0?` A weight of 0 means that goal does not count at all.`:''));
+  out.push(`All scores: A ${t[0]}, B ${t[1]}, C ${t[2]}. `+(tie?`A <b>tie</b>: test more or add a goal to decide.`:`The highest is <b>${dn(b+1)}</b>: the best balance for what we care about. It must still meet every limit (cost, size, time).`));
+  out.push(`Try it: move the weight of "${k(1)}" and watch the "best balance" line change.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, t=r.T[id], b=t.indexOf(Math.max(...t)), tie=t.filter(x=>x===t[b]).length>1;
   const o={k1:tx(id+'.k1'),k2:tx(id+'.k2'),k3:tx(id+'.k3'),w1:r.w1,w2:r.w2,a:t[0],b:t[1],c:t[2],d:tx(id+'.d'+(b+1))};
   return [tx(tie?'t1tie':'t1',o),tx('t2.'+id),tx('t3.'+id),tx('t4'),tx('t5')]; },

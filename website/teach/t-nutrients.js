@@ -26,6 +26,20 @@ examples:[
 ],
 calc(p){ const r=en(p); r.v=verdict(r); return r; },
 vals(p,r){ return [[tx('v.e'),fmt(r.e)+' '+kc()+' ≈ '+fmt(r.kj)+' kJ'],[tx('p.cb'),fmt(r.pc,0)+' %'],[tx('p.pr'),fmt(r.pp,0)+' %'],[tx('p.ft'),fmt(r.pf,0)+' %'],[tx('v.ver'),tx('ver.'+r.v)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], meal=exT(this,ex,'meal');
+  const S={thali:'A home or school thali',millet:'A millet meal',lunchbox:'A school lunch',snack:'A junk-food snack',lab:'In the lab the teacher tests three foods. Together',clinic:'A school health meal'};
+  out.push(`${S[ex.id]||'This meal'} (${meal}) ${ex.id==='lab'?'they have':'has'} ${fmt(p.cb)} g (grams) of <b>carbohydrate</b>, ${fmt(p.pr)} g of <b>protein</b> and ${fmt(p.ft)} g of fat.`);
+  out.push('Food <b>energy</b> is counted in kcal (kilocalories). Each gram of carbohydrate or protein gives about 4 kcal; each gram of fat gives about 9.');
+  out.push(`Carbohydrate: 4 × ${fmt(p.cb)} = ${fmt(4*p.cb)}. Protein: 4 × ${fmt(p.pr)} = ${fmt(4*p.pr)}. Fat: 9 × ${fmt(p.ft)} = ${fmt(9*p.ft)}. Total: <b>${fmt(r.e)} kcal</b>.`);
+  const lim=(v,L,more)=>(fmt(v,0)===String(L)?'just ':'')+(more?'more':'less')+' than '+L+' %';
+  const why={ok:'Fat is at most 35 %, protein at least 10 % and carbohydrate at most 65 %: a <b>balanced</b> mix.',fat:`Fat gives ${lim(r.pf,35,1)} of the energy: <b>too much</b> fried or oily food.`,
+    pro:`Protein gives ${lim(r.pp,10,0)}: <b>too little</b> for growing. Add dal, eggs, milk, fish or beans.`,carb:`Carbohydrate gives ${lim(r.pc,65,1)}: add protein foods and vegetables.`}[r.v];
+  out.push(`Share of the energy: carbohydrate ${fmt(r.pc,0)} %, protein ${fmt(r.pp,0)} %, fat ${fmt(r.pf,0)} %. ${why}`);
+  out.push(r.v==='fat'?'Try it: lower the fat slider and watch the brown part of the energy ring shrink until the red verdict turns green.'
+    :r.v==='ok'?'Try it: raise the fat slider and watch the brown part of the energy ring grow; the green verdict turns red past 35 %.'
+    :'Try it: raise the protein slider and watch the pink part of the energy ring grow until the red verdict turns green.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{c:fmt(p.cb),p:fmt(p.pr),f:fmt(p.ft),e:fmt(r.e)+' '+kc(),kj:fmt(r.kj)}),tx('t2.'+r.v,{pc:fmt(r.pc,0),pp:fmt(r.pp,0),pf:fmt(r.pf,0)}),
   tx('t3.'+ex.id),tx('t4.'+ex.id),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){

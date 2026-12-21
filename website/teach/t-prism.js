@@ -35,6 +35,26 @@ vals(p,r,ex){ if(idOf(ex)==='sky'){ const h=alt(r), R=refr(h); return [[tx('v.h'
   return [[tx('v.C'),fmt(r.C,1)+'°'],[tx('v.i'),fmt(r.i,1)+'° → '+tx(r.tir?'c.tir':'c.out')],[tx('v.rf'),r.rf==null?'—':fmt(r.rf,1)+'°'],
   [tx('v.Dm'),r.Dm==null?tx('c.none'):fmt(r.Dm,1)+'°'],[tx('v.thin'),fmt(r.thin,1)+'°'],[tx('v.nrv'),fmt(r.nr,3)+' · '+fmt(r.nv,3)],[tx('v.sp'),r.sp==null?'—':fmt(r.sp,2)+'°'],
   [tx('v.bow'),r.br==null?'—':fmt(r.bv,1)+'° – '+fmt(r.br,1)+'°']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const id=idOf(ex), n=fmt(r.n,2), C=fmt(r.C,1), i=fmt(r.i,1), out=[];
+  if(id==='sky'){ const h=alt(r), R=refr(h);
+    out.push(`The Sun is ${fmt(h,1)}° above the horizon (the line where land meets sky).`);
+    out.push(`Light <b>bends</b> when it passes from thin air into thicker air lower down. So we see the Sun a little higher than it really is.`);
+    out.push(`Here it looks ${fmt(R,1)}′ higher (′ means minutes of angle; 60′ = 1°), which is ${fmt(R/60,2)}°. The sky turns 0.25° each minute, so near the horizon we see the Sun about <b>${fmt(R/15,1)} min</b> before it really rises.`);
+    out.push(`Air also scatters blue light more than red: that is why the sky is blue and sunsets are red.`);
+    out.push(`Try it: move the angle slider down (Sun higher in the sky) and watch the lift "R" shrink.`); return out; }
+  out.push({glass:`White light shines into a glass prism (a triangle of glass with a ${fmt(r.A)}° corner).`,rainbow:`Sunlight shines into raindrops after rain.`,fibre:`Light travels along a thin glass optical fibre that carries internet data.`,diamond:`Light enters a cut diamond.`}[id]+` The material's <b>refractive index</b> is ${n}: it says how much it slows and bends light (air is 1).`);
+  if(id==='glass'||id==='rainbow'){
+    out.push(`Light <b>bends</b> when it enters or leaves the material. Violet bends a little more than red, so white light <b>spreads into colours</b>.`);
+    if(id==='glass') out.push(r.Dm==null?`With these numbers the light cannot get out of the second face: it is trapped and reflected inside.`:`The light turns by about <b>${fmt(r.Dm,1)}°</b>, and the colours fan out by ${fmt(r.sp,2)}°, red to violet.`);
+    else out.push(r.br==null?`With this index a drop cannot make a rainbow. Water's 1.33 gives a bow at about 42°.`:`Each drop bends the light, bounces it off its back, and bends it again. Red comes out at about <b>${fmt(r.br,1)}°</b> and violet at ${fmt(r.bv,1)}°, so red is on the outside of the bow.`);
+    out.push(`Try it: raise the refractive index slider and watch the coloured fan get wider.`); return out; }
+  out.push(`Going from the ${id==='fibre'?'glass':'diamond'} back into air, light that hits the surface too slantwise cannot get out: it bounces back inside. This is <b>total internal reflection</b>. The limit is the <b>critical angle</b>.`);
+  out.push(`For index ${n} the critical angle is <b>${C}°</b>. Light inside meets the surface at ${i}°, `+(r.tir?`more than ${C}°, so it is <b>totally reflected</b>: none escapes.`:`less than ${C}°, so <b>part of it escapes</b> into the air.`));
+  out.push(id==='fibre'?`Bouncing again and again, the light carries data for kilometres along the fibre.`:`A diamond's index is high, so its critical angle is small. Light bounces around inside and comes out of the top: the sparkle.`);
+  out.push(id==='fibre'?`Try it: lower the angle slider below ${C}° and watch the "light escapes" label appear.`:`Try it: lower the angle slider below ${C}° and watch the light get out instead of being reflected.`);
+  return out; },
 talk(p,r,ex){ const id=idOf(ex), a={n:fmt(r.n,2),C:fmt(r.C,1),i:fmt(r.i,1),rf:r.rf==null?'—':fmt(r.rf,1),A:fmt(r.A),Dm:r.Dm==null?'—':fmt(r.Dm,1),nr:fmt(r.nr,3),nv:fmt(r.nv,3),sp:r.sp==null?'—':fmt(r.sp,2),br:r.br==null?'—':fmt(r.br,1),bv:r.bv==null?'—':fmt(r.bv,1)};
   if(id==='sky'){ const h=alt(r), R=refr(h); return [tx('k1',{h:fmt(h,1),R:fmt(R,1),m:fmt(R/15,1)}),tx('k2'),tx('k3'),tx('k4'),tx('k5')]; }
   return [tx(r.tir?'t1t':'t1r',a),tx(r.Dm==null?'t2x':'t2',a),tx('t3'),tx(id==='rainbow'&&r.br==null?'t4.rainbowx':'t4.'+id,a)]; },

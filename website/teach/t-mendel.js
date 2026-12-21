@@ -25,6 +25,16 @@ examples:[
 calc(p){ const g1=p.p1.split(''), g2=p.p2.split(''); const cells=[]; g1.forEach(a=>g2.forEach(b=>cells.push([a,b].sort().join('')))); // 'AA','Aa','aa' (uppercase sorts first)
   const cnt={AA:0,Aa:0,aa:0}; cells.forEach(k=>cnt[k]++); return {cells,cnt,dom:(cnt.AA+cnt.Aa)/4,rec:cnt.aa/4}; },
 vals(p,r,ex){ const L=ex.L, sh=g=>g.replace(/A/g,L).replace(/a/g,L.toLowerCase()); const M=this; return [[tx('p.p1'),sh(p.p1)],[tx('p.p2'),sh(p.p2)],[sh('AA')+' : '+sh('Aa')+' : '+sh('aa'),`${r.cnt.AA} : ${r.cnt.Aa} : ${r.cnt.aa}`],[exT(M,ex,'dom'),fmt(r.dom*100,0)+' %'],[exT(M,ex,'rec'),fmt(r.rec*100,0)+' %']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const L=ex.L, l=L.toLowerCase(), sh=g=>g.replace(/A/g,L).replace(/a/g,l), dom=exT(this,ex,'dom'), rec=exT(this,ex,'rec'), trait=exT(this,ex,'trait'), out=[];
+  const g1=sh(p.p1), g2=sh(p.p2), gm=g=>g[0]===g[1]?`only ${g[0]}`:`${g[0]} or ${g[1]}`;
+  out.push(`Two pea plants are crossed for ${trait}: parent 1 is <b>${g1}</b> and parent 2 is <b>${g2}</b> (${L} = the ${dom} version, ${l} = the ${rec} version).`);
+  out.push(`Every plant carries two copies of the gene (called <b>alleles</b>), one from each parent. The capital-letter one is <b>dominant</b>: one ${L} is enough to look ${dom}. To look ${rec}, a plant needs two: ${l}${l}.`);
+  out.push(`Each parent passes on just <b>one</b> copy, picked at random, like a coin toss. Parent 1 gives ${gm(g1)}; parent 2 gives ${gm(g2)}.`);
+  out.push(`The 4 equally likely boxes: ${r.cells.map(sh).join(', ')}. So ${r.cnt.AA+r.cnt.Aa} of 4 = <b>${fmt(r.dom*100,0)} % ${dom}</b> and ${r.cnt.aa} of 4 = <b>${fmt(r.rec*100,0)} % ${rec}</b>.`);
+  out.push(p.p1==='Aa'&&p.p2==='Aa'?'This is the famous <b>3 : 1</b> ratio Mendel counted in his pea plants.':p.p1==='aa'||p.p2==='aa'?`Crossing with a ${l}${l} plant shows whether the other parent carries a hidden ${l} copy.`:'These are chances: in a real family of 4, the numbers can come out differently.');
+  out.push(`Try it: change parent 2 to ${p.p2==='aa'?sh('Aa'):sh('aa')} and watch the boxes in the Punnett square change.`);
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const L=ex.L, sh=g=>g.replace(/A/g,L).replace(/a/g,L.toLowerCase()), dom=exT(this,ex,'dom'), rec=exT(this,ex,'rec');
   return [tx('t1',{L,l:L.toLowerCase(),dom,rec}),tx('t2',{g1:sh(p.p1),a:sh(p.p1)[0],b:sh(p.p1)[1],g2:sh(p.p2),c:sh(p.p2)[0],d:sh(p.p2)[1]}),

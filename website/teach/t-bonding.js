@@ -44,6 +44,19 @@ vals(p,r){ const c=r.c, v=[[tx('v.cmp'),name(r.i)+' ('+c[0]+')'],[tx('v.type'),t
   if(c[1]) v.push([tx('v.tr'),c[4]+' e⁻ → '+IONS[r.i]]); else v.push([tx('v.sh'),String(c[4])],[tx('v.lp',{A:c[2]}),String(c[5])]);
   v.push([tx('v.mp'),c[6]+' °C'],[tx('v.cond'),tx(c[1]?'cd.i':'cd.c')]);
   v.push([tx('v.dm'),DM[r.i]==null?'—':fmt(DM[r.i],2)+' D'+(pci(r.i)?' · '+fmt(pci(r.i),0)+' % '+tx('v.pi'):'')],[tx('v.hb'),tx(HB[r.i]?'hb.y':'hb.n')]); return v; },
+simple(p,r,ex){ const c=r.c, N={Na:'sodium',Mg:'magnesium',Ca:'calcium',Cl:'chlorine',O:'oxygen',H:'hydrogen',C:'carbon',N:'nitrogen',F:'fluorine'}, A=N[c[2]]||c[2], B=N[c[3]]||c[3], d=fmt(r.d,2), out=[];
+  out.push(({salt:'Table salt sits on the kitchen table.',water:'Think of a glass of water.',gas:'Cooking gas burns in the stove.',soda:'A fizzy drink is full of gas bubbles.',ice:'Ice cubes float in a cold drink.',hcl:'Hydrogen chloride is a gas used in the lab.'}[ex.id]||'')
+    +` On the board: ${c[0]}, ${name(r.i)}.`);
+  out.push('Atoms join (<b>bond</b>) to get a full outer layer of electrons: 8, or 2 for hydrogen. They can <b>give</b> electrons away, or <b>share</b> them.');
+  out.push(c[1]?`${A.replace(/^./,x=>x.toUpperCase())} is a metal and ${B} a non-metal, so ${A} <b>gives</b> ${c[4]} electron${c[4]>1?'s':''} to ${B}. Both become charged atoms (ions), ${IONS[r.i]}, which stick together like magnets: an <b>ionic bond</b>.`
+    :c[2]===c[3]?`Both atoms are ${A}, a non-metal, so they <b>share</b> electrons: ${c[4]} shared pair${c[4]>1?'s':''}. This is a <b>covalent bond</b>.`
+    :`${A.replace(/^./,x=>x.toUpperCase())} and ${B} are both non-metals, so they <b>share</b> electrons: ${c[4]} shared pair${c[4]>1?'s':''}. This is a <b>covalent bond</b>.`);
+  out.push(`How hard each atom pulls on electrons: ${A} ${fmt(EN[c[2]],2)}, ${B} ${fmt(EN[c[3]],2)}. The difference is ${d}. `
+    +{i:'Above 1.7, one atom takes the electrons completely: ionic.',p:'Between 0.4 and 1.7, they share unevenly, like an unfair tug-of-war: <b>polar</b>.',n:'Below 0.4, they share fairly: non-polar.'}[r.k]+(r.k==='p'&&!c[1]&&!c[7]?' But the molecule is evenly shaped, so the pulls cancel out overall.':''));
+  out.push(ex.id==='ice'&&HB[r.i]?'Water molecules also stick to each other by <b>hydrogen bonds</b>. In ice these hold the molecules in an open cage, so ice is lighter than water and floats.'
+    :`It melts at ${c[6]} °C: `+(c[1]?'each ion pulls hard on all its neighbours, so it is very hard to melt.':HB[r.i]?'its molecules stick together by hydrogen bonds, so it melts higher than similar small molecules.':'its molecules hardly pull on each other, so it melts easily.'));
+  out.push('Try it: pick another compound and watch whether the electrons jump across (ionic) or are shared (covalent).');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const c=r.c;
   return [c[1]?tx('t1i',{f:c[0],A:c[2],ea:fmt(EN[c[2]],2),n:c[4],B:c[3],eb:fmt(EN[c[3]],2),ions:IONS[r.i]}):tx('t1c',{f:c[0],n:c[4],l:c[5],A:c[2]}),

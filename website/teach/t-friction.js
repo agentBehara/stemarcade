@@ -22,6 +22,19 @@ examples:[
 ],
 calc(p){ const N=p.m*G, F=p.mu*N, mv=p.P>F; return {N,F,mv,f:mv?F:p.P,a:mv?(p.P-F)/p.m:0,dec:p.mu*G}; },
 vals(p,r,ex){ return [[tx('v.N'),fmt(r.N)+' N'],[tx('v.F'),fmt(r.F)+' N'],[tx('v.P'),fmt(p.P)+' N'],[tx('v.f'),fmt(r.f)+' N'],[tx('v.state'),r.mv?tx('v.slide'):tx('v.hold')],[tx('v.a'),fmt(r.a)+' m/s²']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const m=fmt(p.m), mu=fmt(p.mu), P=fmt(p.P), F=fmt(r.F), N=fmt(r.N), out=[];
+  out.push({car:`A ${m} kg car brakes on a road. The brakes ask the tyres for ${P} N (newtons: how hard the push is).`,
+    almirah:`You push a ${m} kg almirah (a heavy cupboard) with ${P} N (newtons: how hard you push).`,
+    shoe:`A ${m} kg player pushes sideways on the court with ${P} N (newtons: how hard the push is) to stop and turn.`,
+    skate:`A ${m} kg skater on ice gets a push of ${P} N (newtons: how hard the push is).`}[ex.id]);
+  out.push(`<b>Friction</b> is the grip between two surfaces. It holds things still up to a limit; push harder and it <b>slides</b>.`);
+  out.push(`The surface presses back up with mass × 9.8 = ${m} × 9.8 = ${N} N. The grip number (μ, how grippy the surfaces are) is ${mu}, so the limit is ${mu} × ${N} = <b>${F} N</b>.`);
+  out.push(r.mv?(ex.id==='car'?`${P} N is more than the ${F} N limit, so the tyres <b>skid</b>. A skidding car is harder to steer and stop.`:`${P} N is more than the ${F} N limit, so it <b>slides</b>. The extra ${fmt(p.P-r.F)} N makes it speed up by ${fmt(r.a)} m/s² (metres per second, each second).`):`${P} N is ${p.P===r.F?'just equal to':'less than'} the ${F} N limit, so friction matches the push exactly and `+({car:`the tyres <b>grip</b> without skidding.`,shoe:`the shoes <b>grip</b> without slipping.`}[ex.id]||`it <b>holds still</b>.`));
+  out.push(r.mv?`Try it: raise the grip number slider and watch the label at the top change to "holds".`:`Try it: lower the grip number slider (like a wet or icy surface) and watch the label at the top change to "slides!".`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(p.m),mu:fmt(p.mu),N:fmt(r.N),F:fmt(r.F)}),
   r.mv?tx('t2s',{P:fmt(p.P),F:fmt(r.F),X:fmt(p.P-r.F),a:fmt(r.a)}):tx('t2h',{P:fmt(p.P),F:fmt(r.F)}),
   tx('t3'), tx('t4.'+ex.id,{dec:fmt(r.dec),P:fmt(p.P)}), tx('t5',{m:fmt(p.m),Fr:fmt(0.015*r.N),F:fmt(r.F)})]; },

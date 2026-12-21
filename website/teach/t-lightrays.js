@@ -28,6 +28,37 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='mirror') return [[tx('v.i'),fmt(r.i)+'°'],[tx('v.r'),fmt(r.r)+'°'],[tx('v.dm'),fmt(r.d)+' cm'],[tx('v.im'),fmt(r.d)+' cm '+tx('w.behind')]];
   if(id==='periscope') return [[tx('v.tube'),fmt(r.d)+' cm'],[tx('v.i'),'45°'],[tx('v.r'),'45°'],[tx('v.turn'),'90° + 90°']];
   return [[tx('v.mat'),tx('m.'+r.k)],[tx('v.pass'),fmt(r.pass)+' %'],[tx('v.see'),tx('see.'+r.k)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const d=fmt(r.d), h=fmt(r.h), out=[];
+  if(ex.id==='shadow'){
+    out.push(`A ${h} cm tall puppet stands ${d} cm from a torch. The screen is ${S} cm from the torch (cm, centimetres).`);
+    out.push(`Light travels in <b>straight lines</b>. The puppet blocks some of it, so a dark patch, a <b>shadow</b>, falls on the screen.`);
+    out.push(`The screen is ${S} ÷ ${d} = ${fmt(S/r.d)} times as far from the torch as the puppet, so the shadow is that many times as tall: ${h} × ${S} ÷ ${d} = <b>${fmt(r.sh)} cm</b>.`);
+    out.push(r.d<S/2?`The puppet is close to the torch, so its shadow is much bigger than the puppet.`:`The puppet is near the screen, so its shadow is only a little bigger than the puppet.`);
+    out.push(`Try it: move the distance slider toward the torch and watch the red shadow on the screen grow.`); }
+  else if(ex.id==='pinhole'){
+    out.push(`A ${h} cm tall object is ${d} cm from a box with a tiny hole. The screen at the back is ${BOX} cm behind the hole.`);
+    out.push(`Light travels in <b>straight lines</b>. Light from the top goes through the hole and lands at the bottom, so the picture is <b>upside down</b>.`);
+    out.push(`Picture height: ${h} × ${BOX} ÷ ${d} = <b>${fmt(r.img,2)} cm</b>, upside down.`);
+    out.push(`Try it: move the object closer with the distance slider and watch the upside-down picture on the screen get bigger.`); }
+  else if(ex.id==='mirror'){
+    out.push(`A ray of light hits a flat mirror. An object stands ${d} cm in front of it.`);
+    out.push(`The <b>normal</b> is a pretend line at a right angle to the mirror. Light bounces off at the <b>same angle</b> from the normal as it came in.`);
+    out.push(`In at ${fmt(r.i)}°, so out at <b>${fmt(r.r)}°</b>. `+(r.i<1?`A ray that hits straight on bounces straight back.`:`It bounces like a ball off a wall.`));
+    out.push(`The picture in the mirror seems to be <b>${d} cm behind</b> it, just as far as the object is in front, and left and right look swapped.`);
+    out.push(`Try it: move the angle slider and watch the two angle labels change together.`); }
+  else if(ex.id==='periscope'){
+    out.push(`A periscope is a tube with two mirrors, ${d} cm apart, so you can see over a wall.`);
+    out.push(`Light bounces off a mirror at the <b>same angle</b> it came in. Each mirror is tilted at 45°, so the light turns a corner: 45° + 45° = <b>90°</b>.`);
+    out.push(`The light turns 90° down at the top mirror, goes ${d} cm down the tube, then turns 90° again into your eye.`);
+    out.push(`Try it: change the distance slider and watch the tube get longer, while the 45° angles stay the same.`); }
+  else { const pass=fmt(r.pass);
+    out.push(`A torch shines at a tree through a sheet of ${tx('m.'+r.k)} material.`);
+    out.push(`<b>Transparent</b> things let almost all light through (clear glass). <b>Translucent</b> things let some through but blur it (butter paper). <b>Opaque</b> things let none through (wood).`);
+    out.push(r.k==='op'?`Here ${pass}% of the light gets through, so you cannot see the tree, and the sheet makes a shadow.`:r.k==='tl'?`Here ${pass}% of the light gets through, so you see only a blurry shape of the tree.`:`Here ${pass}% of the light gets through, so you see the tree clearly.`);
+    out.push(`Try it: pick a different material and watch the "% through" label change.`); }
+  return out; },
 talk(p,r,ex){ const o={d:fmt(r.d),h:fmt(r.h),sh:fmt(r.sh),img:fmt(r.img,2),i:fmt(r.i),S:S,B:BOX,pass:fmt(r.pass),m:tx('m.'+r.k)};
   if(ex.id==='shadow') return [tx('s1',o),tx('s2'),tx('s3'),tx('s4')];
   if(ex.id==='pinhole') return [tx('p1',o),tx('p2'),tx('s2'),tx('p4')];

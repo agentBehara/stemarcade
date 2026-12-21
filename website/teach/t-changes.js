@@ -34,6 +34,22 @@ vals(p,r,ex){ const s=this.st(p,ex), k=s.k;
   return [[tx('v.ch'),exT(this,ex,'o')],[tx('v.kind'),tx('k.'+k.k)],[tx('v.done',{tm:fmt(p.tm)}),fmt(s.x)+' g / '+fmt(p.m)+' g'],[tx('v.full'),this.dur(k.dur)],
     [tx('v.rev'),tx('r.'+k.rev)],[tx('v.sp'),tx('sp.'+k.sp)+' · '+tx('gd.'+k.gd)]]; },
 dur(m){ return m<120?tx('u.min',{x:fmt(m)}):m<2880?tx('u.h',{x:fmt(m/60)}):tx('u.days',{d:fmt(m/1440)}); },
+simple(p,r,ex){ const s=this.st(p,ex), D0=this.dur(K[ex.id].dur), D=(/^about/.test(D0)?D0:'about '+D0).replace(/ h$/,' hours'), k=s.k, o=exT(this,ex,'o'), m=fmt(p.m), tm=fmt(p.tm), out=[];
+  out.push({ice:`A ${m} g (grams) ice cube sits on a plate. We watch it for ${tm} min (minutes).`,candle:`A ${m} g candle is lit. We watch it burn for ${tm} min (minutes).`,
+    rust:`An iron gate (${m} g of iron) stands out in the rain and air. We watch it for ${tm} min (minutes).`,curd:`A spoon of curd is stirred into ${m} g of warm milk. We wait ${tm} min (minutes).`,
+    apple:`A ${m} g apple slice is cut and left in the air for ${tm} min (minutes).`,crystal:`A ${m} g jar of alum solution is left to dry slowly. We wait ${tm} min (minutes).`}[ex.id]);
+  out.push('In a <b>physical change</b> only the shape or state (solid, liquid, gas) changes: it is still the same stuff. In a <b>chemical change</b> a new substance is made.');
+  out.push(p.tm<=0?`At 0 min nothing has changed yet.`:s.f>=1?`It needs ${D} to change completely, so by now all ${m} g has changed.`
+    :`It needs ${D} to change completely. After ${tm} min about ${fmt(s.pc,1)}% is done: <b>${fmt(s.x)} g</b> of the ${m} g.`);
+  out.push({ice:'The water is still water, only now liquid: a <b>physical change</b>. Put it in the freezer and it freezes again.',
+    candle:'Both kinds: wax melting is physical (it sets again), but burning wax makes new gases, carbon dioxide and water vapour: <b>chemical</b>.',
+    rust:'Iron, air and water make a new brown, flaky substance called rust: a <b>chemical change</b>. It cannot be turned back into shiny iron.',
+    curd:'Tiny living things (bacteria) turn the milk into curd, a new sour substance: a <b>chemical change</b>. Curd cannot become milk again.',
+    apple:'Stuff in the apple reacts with oxygen in the air and makes a new brown substance: a <b>chemical change</b>.',
+    crystal:'The water dries away and the alum comes back as crystals. It is still alum: a <b>physical change</b>. Warm water dissolves it again.'}[ex.id]);
+  out.push(`This change is ${tx('sp.'+k.sp)==='fast'?'fast':'slow'}, and it is ${tx('gd.'+k.gd)}.`);
+  out.push(`Try it: drag the time slider and watch how much of the ${o} has changed.`);
+  return out; },
 talk(p,r,ex){ const s=this.st(p,ex), k=s.k, sg=k.sg.map(g=>tx('sg.'+g)).join(', ');
   return [tx('t1',{tm:fmt(p.tm),pc:fmt(s.pc,1),o:exT(this,ex,'o'),x:fmt(s.x),m:fmt(p.m)}),tx('t2'+k.k,{sg}),tx('t3',{sp:tx('sp.'+k.sp),gd:tx('gd.'+k.gd)}),tx('t4.'+ex.id),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

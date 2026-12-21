@@ -20,6 +20,17 @@ examples:[
 ],
 calc(p){ const M=p.e*p.o, I=M*p.a/1000, F=FN/p.o; return {M,I,F,n:F/p.a}; },
 vals(p,r){ return [[tx('v.M'),fmt(p.e)+' × '+fmt(p.o)+' = '+fmt(r.M)+'×'],[tx('v.I'),fmt(r.I)+' mm'],[tx('v.F'),fmt(r.F)+' µm'],[tx('v.n'),'≈ '+fmt(r.n)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], a=fmt(p.a);
+  const S={onion:'In the school lab we look at onion skin cells.',blood:'In a hospital lab we look at red blood cells.',cheek:'At home we look at cells from the inside of a cheek.',pollen:'We look at pollen dust from a garden flower.'};
+  out.push(`${S[ex.id]||''} Each one is ${a} µm across (µm = micrometre: a thousandth of a millimetre${p.a<500?', too small for our eyes to see clearly':''}).`);
+  out.push('A microscope has two lenses: the <b>eyepiece</b> near your eye and the <b>objective</b> near the slide. Each one makes things look bigger, and their powers multiply.');
+  out.push(`Total <b>magnification</b> = ${fmt(p.e)} × ${fmt(p.o)} = <b>${fmt(r.M)}×</b>. That means it looks ${fmt(r.M)} times bigger.`);
+  out.push(`Image size: ${a} µm × ${fmt(r.M)} = ${fmt(r.M*p.a)} µm. Since 1 mm = 1000 µm, that is <b>${fmt(r.I)} mm</b> across${r.I>=1?', easy to see':r.I>=0.2?', small but visible':', still too small to see well: use a stronger lens'}.`);
+  out.push(r.n>=1?`The circle you see (the field of view) is about ${fmt(r.F)} µm wide, so about ${fmt(r.n)} of them fit across it.`
+    :`The circle you see (the field of view) is only about ${fmt(r.F)} µm wide, so not even one whole object fits: you see just part of it.`);
+  out.push('Try it: raise the objective slider and watch the view zoom in: fewer objects, each one bigger.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{e:fmt(p.e),o:fmt(p.o),M:fmt(r.M)}),tx('t2',{a:fmt(p.a),I:fmt(r.I),M:fmt(r.M)}),tx('t3.'+ex.id),tx('t4',{F:fmt(r.F),n:fmt(r.n)})]; },
 draw(c,W,H,p,r,t,ex){
   const id=ex.id;

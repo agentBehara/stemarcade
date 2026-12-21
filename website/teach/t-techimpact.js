@@ -28,6 +28,35 @@ vals(p,r,ex){ const id=ex.id;
   if(id==='privacy') return [[tx('p.n'),fmt(r.n)],[tx('v.off'),fmt(r.P)+' %'],[tx('v.tracked'),fmt(r.rest,0)],[tx('v.pts'),fmt(r.pts,0)]];
   if(id==='crowd') return [[tx('v.vol'),fmt(r.n)],[tx('v.rep'),fmt(r.rep)],[tx('v.ver'),fmt(r.ver,0)]];
   return [[tx('p.n'),fmt(r.n)],[tx('p.p'),fmt(r.P)+' %'],[tx('v.k.'+id),fmt(id==='licence'?r.cred:r.k,0)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const id=ex.id, n=fmt(r.n), P=fmt(r.P), out=[];
+  if(id==='bias'){
+    out.push(`A phone's face unlock learned from photos: ${P}% of them show group A and ${fmt(100-r.P)}% show group B. ${n} people use it each day.`);
+    out.push(`A computer system learns only from its <b>data</b>. If one group has few examples, the system works worse for that group, even if nobody meant it. That unfairness is called <b>bias</b>.`);
+    out.push(`In this pretend model it fails ${fmt(r.eA,1)}% of the time for group A and ${fmt(r.eB,1)}% for group B: about <b>${fmt(r.fail,0)} failed unlocks</b> a day.`);
+    out.push(Math.abs(r.eA-r.eB)<1?`With balanced photos, both groups are treated about the same.`:`That is <b>unequal</b>. The fix: collect balanced data, test every group, and fix the gaps.`);
+    out.push(`Try it: move the percentage slider toward 50% and watch the two error bars become equal.`); return out; }
+  if(id==='privacy'){
+    out.push(`${n} people use an app that can track where they are. ${P}% switched tracking off.`);
+    out.push(`<b>Privacy</b> means keeping your personal information, like where you live and go, under your control.`);
+    out.push(`Still tracked: ${n} − ${fmt(r.k,0)} = <b>${fmt(r.rest,0)} people</b>. At one point a minute, that is ${fmt(r.rest,0)} × 1440 = ${fmt(r.pts,0)} location points a day.`);
+    out.push(`Those points can show where someone lives and studies. Check which apps really need your location.`);
+    out.push(`Try it: raise the percentage slider and watch the location trail get shorter.`); return out; }
+  if(id==='crowd'){
+    out.push(`${n} volunteers map potholes in their town. Each sends 2 reports.`);
+    out.push(`<b>Crowdsourcing</b> means many people each add a little, to build something big together, like an open map.`);
+    out.push(`Reports: ${n} × 2 = ${fmt(r.rep)}. If ${P}% are checked by others: ${fmt(r.rep)} × ${P} ÷ 100 = <b>${fmt(r.ver,0)} confirmed</b>. Checking keeps the map correct.`);
+    out.push(`Try it: move the percentage slider and watch the number of confirmed reports change.`); return out; }
+  out.push({access:`A school video has ${n} viewers. ${P}% of them need or use captions (words shown on screen).`,
+    licence:`A school project uses ${n} photos and songs. ${P}% of them belong to other people and need a credit.`,
+    tradeoff:`A shop has ${n} shoppers a day. ${P}% of them pay with a phone instead of cash.`}[id]);
+  out.push({access:`<b>Accessible</b> design means everyone can use it, including people who cannot hear, see well or use a mouse.`,
+    licence:`A <b>licence</b> says how someone else's work may be reused: free, use with credit, or ask first. A <b>credit</b> names the creator.`,
+    tradeoff:`Every technology has a <b>trade-off</b>: good points and costs. Paying by phone is fast and exact, but needs a phone and network and records what you buy.`}[id]);
+  const k=id==='licence'?r.cred:Math.round(r.k);
+  out.push(`${n} × ${P} ÷ 100 = <b>${fmt(k,0)}</b> `+{access:`people helped by captions, plus anyone in a noisy room.`,licence:`credits to write`+(id==='licence'&&r.cred!==r.k?` (rounded up, so none is missed).`:`.`),tradeoff:`digital payments a day. People without phones could be left out.`}[id]);
+  out.push(`Try it: move the percentage slider and watch the coloured figures in the picture change.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, o={p:fmt(r.P),q:fmt(100-r.P),n:fmt(r.n),k:fmt(r.k,0),a:fmt(r.eA,1),b:fmt(r.eB,1),f:fmt(r.fail,0),t:fmt(r.rest,0),d:fmt(r.pts,0),c:fmt(r.cred),R:fmt(r.rep),v:fmt(r.ver,0)};
   return [tx('t1.'+id,o),tx('t2.'+id,o),tx('t3.'+id),tx('t4'),tx('t5'),tx('t6g'),tx('t7g'),tx('t8g')]; },
 draw(c,W,H,p,r,t,ex){

@@ -56,6 +56,27 @@ examples:[
 calc(p){ const R=rxOf(p), n=p.m/R.r[1], np=n*R.p[2]/R.r[2]; return {R,n,np,mp:np*R.p[1]}; },
 vals(p,r){ const R=r.R; return [[tx('v.ty'),tx('t.'+R.ty)],[tx('v.pat'),PAT[R.ty].replace('fuel',tx('w.fuel')).replace('acid',tx('w.acid')).replace('base',tx('w.base')).replace('salt',tx('w.salt'))],
   [tx('v.in',{r:R.r[0]}),fmt(p.m)+' g = '+tx('u.mol',{n:fmt(r.n,3)})],[tx('v.out',{p:R.p[0]}),fmt(r.mp)+' g'],[tx('v.en'),tx('en.'+(R.en||'none'))]]; },
+simple(p,r,ex){ const R=r.R, m=fmt(p.m), Rm=R.r[1]*R.r[2], Pm=R.p[1]*R.p[2], out=[];
+  const W={lime:['quicklime','slaked lime'],mg:['magnesium','magnesium oxide'],caco3:['limestone','quicklime'],h2o:['water','hydrogen gas'],agcl:['silver chloride','silver'],
+    fe:['iron','copper'],ba:['sodium sulphate','barium sulphate'],ch4:['methane gas','carbon dioxide'],hcl:['sodium hydroxide (a base)','salt (sodium chloride)']}[R.id], a=W[0], b=W[1];
+  out.push({lime:`Workers pour water on ${m} g (grams) of quicklime to make whitewash for walls.`,mg:`The teacher burns ${m} g (grams) of magnesium ribbon in air.`,
+    caco3:`A lime kiln heats ${m} g (grams) of limestone until it is red hot.`,h2o:`The teacher passes electricity through ${m} g (grams) of water.`,
+    agcl:`${m} g (grams) of white silver chloride is left in sunlight.`,fe:`An iron nail (${m} g of iron, g = grams) sits in blue copper sulphate solution.`,
+    ba:`The teacher mixes two clear liquids; one holds ${m} g (grams) of sodium sulphate.`,ch4:`A gas stove burns ${m} g (grams) of methane gas.`,
+    hcl:`The teacher adds acid to ${m} g (grams) of sodium hydroxide, a base.`}[R.id]);
+  out.push({comb:'<b>Combination</b>: two things join into one new thing, like two Lego bricks clicking together.',
+    dec:`<b>Decomposition</b>: one thing breaks into simpler things. It needs energy to happen, here ${tx('en.'+R.en)}.`,
+    disp:'<b>Displacement</b>: a more reactive metal pushes a less reactive one out of its compound, like a stronger player taking a seat. Iron pushes out copper.',
+    dbl:'<b>Double displacement</b>: two compounds swap partners, like two dancing couples swapping. One new product does not dissolve, so it appears as a white solid.',
+    burn:'<b>Combustion</b>: a fuel burns with oxygen from the air and gives out heat and light.',
+    neut:'<b>Neutralisation</b>: an acid and a base cancel each other out, giving a salt and water.'}[R.ty]);
+  out.push(`The recipe: ${fmt(Rm)} g of ${a} always makes ${fmt(Pm)} g of ${b}. So ${m} g makes ${m} × ${fmt(Pm)} ÷ ${fmt(Rm)} = <b>${fmt(r.mp)} g</b> of ${b}.`);
+  out.push(Pm<Rm?'That is less than we started with, because the rest of the atoms go into the other product. Atoms are never lost, only rearranged.'
+    :'That is more than we started with, because it also took in atoms from the other substance. Atoms are never made from nothing.');
+  if(['mg','h2o','fe','ba','hcl'].includes(R.id)) out.push('This is a <b>teacher demo</b>, done with goggles and safety gear.');
+  else if(R.id==='lime') out.push('It hisses and gets very hot, so workers wear gloves and goggles.');
+  out.push('Try it: pick another reaction from the list and compare the before and after pictures.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const R=r.R;
   return [tx('t1',{m:fmt(p.m),r:R.r[0],x:fmt(r.mp),p:R.p[0],e:R.e}),tx('t2.'+R.ty),tx('t3'),tx('t4.'+R.id),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },

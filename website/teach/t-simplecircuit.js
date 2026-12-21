@@ -23,6 +23,21 @@ examples:[
 calc(p){ const n=clamp(Math.round(+p.n||1),1,4), closed=p.sw!=='✗', cond=!!COND[p.mat], on=closed&&cond, V=1.5*n; return {n,closed,cond,on,V,I:on?V/RB:0,P:on?V*V/RB:0}; },
 vals(p,r,ex){ const sol=ex.src==='solar', V=sol?0.5*r.n:r.V, I=r.on?V/RB:0;
   return [[tx(sol?'v.panels':'v.cells'),String(r.n)],[tx('v.V'),fmt(V)+' V'],[tx('v.sw'),tx(r.closed?'w.closed':'w.open')],[tx('v.gap'),tx('m.'+MK[p.mat])+' · '+tx(r.cond?'w.cond':'w.ins')],[tx('v.bulb'),tx(r.on?'w.on':'w.off')],[tx('v.I'),fmt(I,2)+' A']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const sol=ex.src==='solar', V=fmt(sol?0.5*r.n:r.V), m=tx('m.'+MK[p.mat]), out=[];
+  out.push({torch:`A torch has ${r.n} cell${r.n>1?'s':''} (small batteries), a switch and a bulb, joined by wires.`,
+    tester:`A tester is a cell, a bulb and two loose wire ends. We touch the ends to the ${m} to test it.`,
+    diagram:`This is a circuit drawn with symbols: cells, a switch, a bulb and wires.`,
+    solar:`A garden light uses ${r.n} solar cell${r.n>1?'s':''}: they turn sunlight into electricity.`,
+    room:`A room light has its own switch on the wall. Here a cell stands in for the mains, so it is safe to try.`}[ex.id]);
+  out.push(`A bulb glows only when there is a <b>complete path</b>: a loop from the cell, through the bulb, and back. A break anywhere stops the electricity.`);
+  out.push(sol?`Each solar cell gives 0.5 V (volts: how hard the cells push the electricity): ${r.n} × 0.5 = <b>${V} V</b>.`:`Each cell gives 1.5 V (volts: how hard the cell pushes the electricity): ${r.n} × 1.5 = <b>${V} V</b>.`);
+  out.push(!r.closed?`The switch is <b>open</b>, so the path is broken: the bulb stays dark.`:!r.cond?`The switch is closed, but the ${m} is an <b>insulator</b> (it does not let electricity through), so the bulb stays dark.`:`The switch is closed and the ${m} is a <b>conductor</b> (it lets electricity through), so the path is complete and the bulb glows.`);
+  out.push(`Try it: flip the switch or change what fills the gap, and watch the bulb label change.`);
+  out.push(`Safety: try circuits only with cells. Never touch sockets or mains wires.`);
+  return out; },
 talk(p,r,ex){ const sol=ex.src==='solar', o={n:r.n,V:fmt(sol?0.5*r.n:r.V),m:tx('m.'+MK[p.mat])};
   return [tx(r.on?'t1on':r.closed?'t1ins':'t1open',o),tx('t2'),tx('t3'),tx('t4.'+ex.id,o),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

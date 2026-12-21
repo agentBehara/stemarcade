@@ -19,6 +19,18 @@ examples:[
 ],
 calc(p){ const T=per(p.L,p.g); return {T,f:1/T,n:60/T,TE:per(p.L,9.8)}; },
 vals(p,r,ex){ return [[tx('v.T'),fmt(r.T)+' s'],[tx('v.f'),fmt(r.f)+' Hz'],[tx('v.n'),fmt(r.n)],[tx('v.TE'),fmt(r.TE)+' s']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const L=fmt(p.L), g=fmt(p.g), out=[];
+  out.push({swing:`A playground swing hangs on ropes ${L} m (metres) long.`,
+    clock:`A grandfather clock has a pendulum ${L} m long.`,
+    moon:`A pendulum ${L} m long swings on the Moon, where gravity is weak.`,
+    bell:`A temple bell hangs on a rope ${L} m long.`}[ex.id]);
+  out.push(`A pendulum's <b>period</b> is the time for one full swing, there and back. It depends only on the <b>length</b> and on gravity (g = ${g} m/s² here), not on how heavy it is.`);
+  out.push(`Working: ${L} ÷ ${g} = ${fmt(p.L/p.g)}. Its square root is ${fmt(Math.sqrt(p.L/p.g))}. Times 6.28 (that is 2 × π) gives <b>${fmt(r.T)} s</b> (seconds) for one swing.`);
+  out.push(`So it makes about ${fmt(r.n)} full swings every minute. A longer pendulum swings more slowly; four times the length doubles the time.`+(ex.id==='moon'?` On Earth the same pendulum would take only ${fmt(r.TE)} s.`:''));
+  out.push(`Try it: make the length longer and watch the ⏱ timer count fewer swings.`);
+  return out; },
 talk(p,r,ex){ const o={L:fmt(p.L),g:fmt(p.g),T:fmt(r.T),n:fmt(r.n),T4:fmt(2*r.T),L4:fmt(4*p.L),TE:fmt(r.TE)};
   return [tx('t1',o),tx('t2',o),tx('t3.'+ex.id),tx('t4.'+ex.id,o),tx('t5'),tx('t6',o)]; },
 draw(c,W,H,p,r,t,ex){

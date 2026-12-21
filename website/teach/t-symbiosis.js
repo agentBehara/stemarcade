@@ -33,6 +33,17 @@ calc(p){ const a0=Math.max(1,+p.a0||1), b0=Math.max(1,+p.b0||1), a1=Math.max(0,+
 vals(p,r,ex){ const A=tx(ex.id+'.A'), B=tx(ex.id+'.B');
   return [[tx('v.alone',{x:A}),fmt(r.a0)],[tx('v.with',{x:A}),fmt(r.a1)],[tx('v.ch',{x:A}),pc(r.dA)+' ('+SYM[r.sA]+')'],
     [tx('v.alone',{x:B}),fmt(r.b0)],[tx('v.with',{x:B}),fmt(r.b1)],[tx('v.ch',{x:B}),pc(r.dB)+' ('+SYM[r.sB]+')'],[tx('v.kind'),tx('k.'+r.k)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[];
+  const N={bees:['the flowers (seeds made)','the bees (kg of honey)'],lichen:['the fungus (survival score)','the alga (survival score)'],worm:['the tapeworm (survival score)','the host animal (health score)'],clown:['the clownfish (young that survive)','the sea anemone (growth score)']}[ex.id]||['partner A','partner B'];
+  const S={bees:'Bees visit flowers in a garden.',lichen:'A lichen grows on a bare rock: it is a fungus and a tiny green alga living as one.',worm:'A tapeworm lives inside an animal\'s gut.',clown:'A clownfish lives among the stinging arms of a sea anemone.'};
+  out.push(`${S[ex.id]||''} Alone vs together: ${N[0]} ${fmt(r.a0)} → ${fmt(r.a1)}; ${N[1]} ${fmt(r.b0)} → ${fmt(r.b1)}.`);
+  out.push('<b>Symbiosis</b> means two different kinds of living things living closely together. To see who gains, compare how each one does alone and together.');
+  const pl=ex.id==='bees', ch=(nm,x0,x1,d,s)=>`${nm[0].toUpperCase()+nm.slice(1).replace(/ \(.*\)$/,'')}: (${fmt(x1)} − ${fmt(x0)}) ÷ ${fmt(x0)} × 100 = ${pc(d)}, so ${pl?'they':'it'} ${s>0?(pl?'<b>gain</b>':'<b>gains</b>'):s<0?(pl?'are':'is')+' <b>harmed</b>':(pl?'stay':'stays')+' about the <b>same</b>'}.`;
+  out.push(ch(N[0],r.a0,r.a1,r.dA,r.sA)); out.push(ch(N[1],r.b0,r.b1,r.dB,r.sB));
+  out.push(`So this is <b>${tx('k.'+r.k)}</b>. ${tx('w.'+r.k)}${ex.id==='worm'&&r.k==='par'?' (For any illness, see a doctor.)':''}`);
+  out.push(`Try it: drag "partner B together" ${r.sB<0?'above':'below'} "partner B alone" and watch the relationship label change.`);
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const A=tx(ex.id+'.A'), B=tx(ex.id+'.B');
   return [tx('t1',{A,B,a0:fmt(r.a0),a1:fmt(r.a1),dA:pc(r.dA),b0:fmt(r.b0),b1:fmt(r.b1),dB:pc(r.dB),s:SYM[r.sA]+' / '+SYM[r.sB],k:tx('k.'+r.k)}),tx('w.'+r.k),tx('t3.'+ex.id),tx('t4')]; },

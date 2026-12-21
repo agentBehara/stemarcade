@@ -26,6 +26,17 @@ calc(p){ const mv=p.tv*p.f/1000, av=Math.max(0,p.tv-DEAD)*p.f/1000, pr=Math.exp(
   return {mv,av,pr,o2,per:60/p.f,share:Math.max(0,p.tv-DEAD)/p.tv*100,m:mi(p),irv,vc,tlc:vc+RV,pa,sa:SAT(pa,26.8),st:SAT(40,26.8)}; },
 vals(p,r){ return [[tx('p.tv'),fmt(p.tv)+' mL'],[tx('p.f'),fmt(p.f)+' '+tx('u.bpm')],[tx('v.mv'),fmt(r.mv,2)+' '+tx('u.lpm')],[tx('v.av'),fmt(r.av,2)+' '+tx('u.lpm')],
   [tx('p.alt'),fmt(p.alt)+' m'],[tx('v.o2'),fmt(r.o2,2)+' '+tx('u.lpm')],[tx('v.per'),fmt(r.per,1)+' s'],[tx('v.vc'),fmt(r.vc)+' mL'],[tx('v.pa'),fmt(r.pa,0)+' '+tx('u.mm')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], tv=fmt(p.tv), f=fmt(p.f);
+  const S={class:'Sitting still in class',stairs:'Just after running up the stairs',yoga:'Doing slow yoga breathing',trek:'Walking on a mountain trek'};
+  out.push(`${S[ex.id]||'Right now'}, you take ${f} breath${p.f===1?'':'s'} a minute, each one ${tv} mL (millilitres).`);
+  out.push('When you <b>breathe in</b>, the diaphragm (a muscle under the lungs) moves down and air rushes in. Only air that reaches the tiny <b>air sacs</b> deep in the lungs passes oxygen to the blood.');
+  out.push(`Air per minute: ${tv} × ${f} = ${fmt(p.tv*p.f)} mL = <b>${fmt(r.mv,2)} L</b> (1 L = 1000 mL).`);
+  out.push(`About 150 mL of each breath stays in the windpipe. So (${tv} − 150) × ${f} = ${fmt(Math.max(0,p.tv-DEAD)*p.f)} mL = <b>${fmt(r.av,2)} L</b> a minute is useful${ex.id==='yoga'?': slow, deep breaths waste less':''}.`);
+  out.push(p.alt>0?`At ${fmt(p.alt)} m up the air is thinner: each breath has ${fmt(r.pr*100,0)} % of the oxygen it has at sea level, so you get about ${fmt(r.o2,2)} L of oxygen a minute.${ex.id==='trek'?' If a headache or breathlessness gets worse, go down and see a doctor.':''}`
+    :`Air is about one fifth oxygen, so you breathe in about ${fmt(r.o2,2)} L of oxygen a minute.`);
+  out.push(r.m?'Try it: switch the view to 🫁 to watch the lungs fill and empty.':'Try it: raise the height slider and watch the oxygen per minute fall.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{tv:fmt(p.tv),f:fmt(p.f),mv:fmt(r.mv,2)}),tx('t2',{tv:fmt(p.tv),a:fmt(p.tv-DEAD),s:fmt(r.share,0),av:fmt(r.av,2)}),
   tx('t3.'+ex.id),tx('t4',{h:fmt(p.alt),k:fmt(r.pr*100,0),o:fmt(r.o2,2)}),
   tx('t5.'+r.m,{tv:fmt(p.tv),irv:fmt(r.irv),vc:fmt(r.vc),tlc:fmt(r.tlc),pa:fmt(r.pa,0),sa:fmt(r.sa,0),st:fmt(r.st,0)}),tx('t6'),tx('t7')]; },

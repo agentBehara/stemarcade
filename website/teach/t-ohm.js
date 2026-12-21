@@ -17,6 +17,19 @@ examples:[
 ],
 calc(p){ const I=p.V/p.R; return {I,P:p.V*I}; },
 vals(p,r){ return [[tx('v.V'),fmt(p.V)+' V'],[tx('v.R'),fmt(p.R)+' Ω'],[tx('v.I'),r.I<0.1?fmt(r.I*1000)+' mA':fmt(r.I)+' A'],[tx('v.P'),r.P<1?fmt(r.P*1000)+' mW':fmt(r.P)+' W'],[tx('v.Q'),fmt(r.I*60)+' C']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const V=fmt(p.V), R=fmt(p.R), I=r.I<0.1?fmt(r.I*1000)+' mA':fmt(r.I)+' A', P=r.P<1?fmt(r.P*1000)+' mW':fmt(r.P)+' W', out=[];
+  out.push({torch:`A torch uses ${V} V (volts: how hard the cells push the electricity) on a bulb with ${R} Ω of resistance (ohms: how much it holds the flow back).`,
+    led:`A ${V} V battery (volts: how hard it pushes the electricity) lights an LED through a ${R} Ω resistor (ohms: how much it holds the flow back).`,
+    kettle:`A kettle on ${V} V mains (volts: how hard the electricity is pushed) has a heater of ${R} Ω (ohms: how much it holds the flow back).`,
+    charger:`A charger gives ${V} V (volts: how hard it pushes the electricity) to a phone that acts like ${R} Ω (ohms: how much it holds the flow back).`}[ex.id]);
+  out.push(`<b>Current</b> is how much electricity flows. A bigger push (voltage) gives more current; more <b>resistance</b> gives less. Current = voltage ÷ resistance.`);
+  out.push(`${V} ÷ ${R} = <b>${I}</b> `+(r.I<0.1?`(mA, milliamperes: thousandths of an ampere).`:`(A, amperes).`));
+  out.push(`Power, how fast energy turns into light or heat, is voltage × current = <b>${P}</b> `+(r.P<1?`(mW, milliwatts: thousandths of a watt).`:`(W, watts).`)+({led:` The resistor keeps the current small so the LED is not damaged.`,kettle:` Mains electricity is dangerous: never open a kettle or touch its wires.`}[ex.id]||''));
+  out.push(`Try it: double the voltage slider and watch the current "I =" double.`);
+  return out; },
 talk(p,r,ex){ return [`I = V ÷ R = ${fmt(p.V)} ÷ ${fmt(p.R)} = ${r.I<0.1?fmt(r.I*1000)+' mA':fmt(r.I)+' A'}.`,tx('t2'),tx('t3',{P:r.P<1?fmt(r.P*1000)+' mW':fmt(r.P)+' W'}),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,THEME.sky,THEME.sky);

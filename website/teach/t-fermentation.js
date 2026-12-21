@@ -27,6 +27,20 @@ calc(p){ const a=act(p.T); return {a}; },
 vals(p,r,ex){ const m=ex.mode, k=ex.k0*r.a, f=1-Math.exp(-k*p.t), u=p.s*f, P=m==='acid'?u:m==='co2'?u/180*48:u/180*144;
   const rows=[[tx('p.s'),fmt(p.s)+' g'],[tx('p.T'),fmt(p.T)+' °C'],[tx('p.t'),fmt(p.t)+' h'],[tx('v.act'),fmt(r.a*100,0)+' %'],[tx('v.k'),fmt(k,3)+' /h'],[tx('v.used'),fmt(u)+' g ('+fmt(f*100,0)+' %)'],[tx('v.p.'+m),fmt(P)+(m==='acid'?' g':' L')]];
   if(m==='co2') rows.push([tx('v.alc'),fmt(u*92/180)+' g']); if(m==='bio') rows.push([tx('v.ch4'),fmt(P/2)+' L']); return rows; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const m=ex.mode, k=ex.k0*r.a, f=1-Math.exp(-k*p.t), u=p.s*f, P=m==='acid'?u:m==='co2'?u/180*48:u/180*144, out=[], hrs=fmt(p.t)+(p.t===1?' hour':' hours');
+  const S={curd:`Milk with a spoon of old curd stands at ${fmt(p.T)} °C for ${hrs}. Its microbes have ${fmt(p.s)} g of milk sugar to eat.`,
+    bread:`Bread dough with yeast sits at ${fmt(p.T)} °C for ${hrs}, with ${fmt(p.s)} g of sugar.`,idli:`Idli batter sits at ${fmt(p.T)} °C for ${hrs}, with ${fmt(p.s)} g of sugar.`,
+    biogas:`A farm biogas tank of cow-dung slurry sits at ${fmt(p.T)} °C for ${hrs}, with ${fmt(p.s)} g of sugar-like food.`};
+  out.push(S[ex.id]||'');
+  out.push('<b>Fermentation</b>: tiny living things (<b>microbes</b> such as yeast and bacteria) eat sugar without needing air and turn it into useful things. They work fastest near 37 °C, sleep when cold and die above about 50 °C.');
+  out.push(p.T>=50?`At ${fmt(p.T)} °C it is too hot: the microbes are <b>killed</b>, so no sugar is used at all.`:p.T<=5?`At ${fmt(p.T)} °C it is too cold: the microbes are <b>asleep</b>, so no sugar is used. That is why a fridge keeps curd and batter fresh.`
+    :`At ${fmt(p.T)} °C they work at ${fmt(r.a*100,0)} % of their best speed. In ${hrs} they eat <b>${fmt(u)} g</b> of the ${fmt(p.s)} g of sugar (${fmt(f*100,0)} %).`);
+  if(u>0) out.push(m==='acid'?`Each gram of sugar becomes a gram of <b>lactic acid</b>: ${fmt(P)} g. The acid thickens the milk into curd and makes it sour.`
+    :m==='co2'?`Every 180 g of sugar gives 48 L of carbon dioxide gas: ${fmt(u)} ÷ 180 × 48 ≈ <b>${fmt(P)} L</b>. The gas bubbles get trapped and make it rise and turn soft.`
+    :`Every 180 g of food gives 144 L of biogas: ${fmt(u)} ÷ 180 × 144 ≈ <b>${fmt(P)} L</b>. About half (${fmt(P/2)} L) is methane, a gas that burns for cooking.`);
+  out.push(p.T>=50||p.T<=5?'Try it: set the temperature slider near 37 °C and watch the microbes wake up and the sugar-used line climb.':'Try it: drag the temperature slider above 50 °C and watch everything stop: "too hot: killed".');
+  return out; },
 talk(p,r,ex){ const m=ex.mode, k=ex.k0*r.a, f=1-Math.exp(-k*p.t), u=p.s*f, P=m==='acid'?u:m==='co2'?u/180*48:u/180*144;
   return [tx('t1',{T:fmt(p.T),a:fmt(r.a*100,0),t:fmt(p.t),u:fmt(u),s:fmt(p.s),f:fmt(f*100,0)}),tx('t2.'+m,{P:fmt(P),M:fmt(P/2)}),
     tx(p.T>=50?'t3.hot':p.T<=5?'t3.cold':'t3.'+ex.id),tx('t4.'+ex.id),tx('t5'),tx('t6')]; },

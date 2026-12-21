@@ -32,6 +32,19 @@ calc(p){ const x=clamp(+p.x||0,0,10), L=clamp(+p.L||1,1,150), R={};
   Object.entries(M).forEach(([k,m])=>{ const y=m.f(x), b=best(m,L); R[k]={y,pass:ok(m,y,L),b}; }); return {x,L,R}; },
 vals(p,r,ex){ const id=ex.id, m=M[id], q=r.R[id];
   return [[tx(id+'.x'),m.sx(r.x)],[tx(id+'.y'),fmt(q.y,1)+' '+m.u],[tx(id+'.L'),fmt(r.L)+' '+m.u],[tx('v.pass'),tx(q.pass?'pass':'fail')],[tx('v.best'),q.b==null?tx('none'):m.sx(q.b)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const id=ex.id, m=M[id], q=r.R[id], x=m.sx(r.x), y=fmt(q.y,1)+' '+m.u, L=fmt(r.L)+' '+m.u, out=[];
+  out.push({egg:`A team drops an egg in a box with ${x} of padding. The egg breaks if it feels more than ${L} (newtons: how hard it is hit).`,
+    oven:`A team builds a solar oven with a ${x} reflector (square metres of shiny surface). They want it to reach ${L}.`,
+    turbine:`A team tests a small wind turbine with its blades set at ${x}. They want ${L} (watts: how much power it makes).`,
+    cup:`A team wraps a cup of hot drink in ${x} of insulation. The drink may cool by at most ${L} in 20 minutes.`,
+    flood:`A computer model tests a flood wall ${x} high against 50 pretend years of floods. The goal is to stop ${L} of them.`}[id]);
+  out.push(`A <b>prototype</b> is an early version made to be tested. You test it, write down the result, change <b>one thing</b>, and test again until it meets the goal.`+(id==='flood'?` A computer <b>simulation</b> lets you test before building.`:''));
+  out.push(`Result: <b>${y}</b>. The goal is ${m.lower?'at most':'at least'} ${L}, so this design <b>${q.pass?'passes':'fails'}</b>.`);
+  out.push(q.b==null?`No setting on the board meets this goal, so the team needs a new idea or a different goal.`:(id==='turbine'?`The smallest angle that passes is ${m.sx(q.b)}. Power rises and then falls, so a very steep angle fails again.`:`The smallest setting that passes is ${m.sx(q.b)}. More than that only uses extra material.`));
+  out.push(`Try it: move the design setting slider one step at a time and watch the dot on the graph cross the dashed green target line.`);
+  return out; },
 talk(p,r,ex){ const id=ex.id, m=M[id], q=r.R[id], o={x:m.sx(r.x),y:fmt(q.y,1)+' '+m.u,L:fmt(r.L)+' '+m.u,r:tx(q.pass?'pass':'fail'),b:q.b==null?tx('none'):m.sx(q.b)};
   return [tx('t1.'+id,o),tx('t1b',o),tx('t2.'+id),tx('t3.'+id),tx('t4'),tx('t5')]; },
 draw(c,W,H,p,r,t,ex){

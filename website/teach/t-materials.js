@@ -30,6 +30,23 @@ calc(p){ const R=row(p.mat), g=clamp(+p.g||1,1,60), sol=R[3], dis=Math.min(g,sol
 vals(p,r,ex){ const m=tx('m.'+r.k);
   return [[tx('v.mat'),m],[tx('v.lus'),tx(r.lus?'y.lus':'n.lus')],[tx('v.hard'),tx(r.hard?'y.hard':'n.hard')],[tx('v.sol'),r.sol?tx('y.sol')+' ('+r.sol+' g / 100 mL)':tx('n.sol')],
     [tx('v.light'),tx('l.'+r.light)],[tx('v.float'),tx(r.float?'y.float':'n.float')],[tx('v.dis',{g:fmt(r.g)}),fmt(r.dis)+' g'+(r.left>0?' · '+tx('c.left')+' '+fmt(r.left)+' g':'')]]; },
+simple(p,r,ex){ const m=tx('m.'+r.k), M=m.charAt(0).toUpperCase()+m.slice(1), g=fmt(r.g), place={kitchen:'In the kitchen',window:'At the window',toolbox:'In the toolbox',playground:'On the playground',pond:'At the pond',sorting:'In class'}[ex.id]||'Here', out=[];
+  out.push({sol:`${place}, you stir ${g} g (grams: how much stuff) of ${m} into 100 mL of water (about half a glass).`,lus:`${place}, you look closely at a piece of ${m}: does its surface shine?`,
+    hard:`${place}, you try to scratch ${m} with an iron nail.`,light:`${place}, you shine a torch at ${m}: does light come out the other side?`,
+    float:`${place}, you drop a piece of ${m} into a tub of water.`,table:`${place}, a table lists ten materials and five tests, with ${m} lit up.`}[r.test]);
+  out.push('A <b>property</b> is something you can test about a material: does it shine, is it hard, does it dissolve, does light pass, does it float? Properties decide what a material is good for.');
+  if(r.test==='sol') out.push(!r.sol?`${M} is <b>insoluble</b> (it does not dissolve). All ${g} g stays at the bottom, however much you stir.`
+    :r.left>0?`Water can only hold about ${r.sol} g of ${m}. So ${fmt(r.dis)} g dissolves and ${g} − ${fmt(r.dis)} = <b>${fmt(r.left)} g</b> stays at the bottom. The water is full (saturated).`
+    :`${M} is <b>soluble</b>: it breaks into bits too tiny to see and spreads through the water. All ${g} g dissolves, because the water can hold up to about ${r.sol} g.`);
+  else if(r.test==='lus') out.push(r.lus?`${M} is <b>lustrous</b>: shiny, like a new metal spoon.`:`${M} is <b>dull</b>: it does not shine like a metal.`);
+  else if(r.test==='hard') out.push(r.hard?`The nail leaves almost no mark, so ${m} is <b>hard</b>.`:`The nail scratches it easily, so ${m} is <b>soft</b>.`);
+  else if(r.test==='light') out.push({tr:`Light goes straight through and you can see clearly: ${m} is <b>transparent</b>.`,tl:`Some light gets through, but the view is blurry: ${m} is <b>translucent</b>.`,op:`No light gets through at all: ${m} is <b>opaque</b>.`}[r.light]);
+  else if(r.test==='float') out.push(r.float?`${M} stays on top: it <b>floats</b>.`:`${M} goes down to the bottom: it <b>sinks</b>.`);
+  else out.push(`A ✓ means "yes, it has this property", a ✗ means "no", a ½ means "partly". Read across the ${m} row to see all five answers.`);
+  out.push(`Its properties are why ${m} is used for ${tx('obj.'+r.k)}.`);
+  out.push(r.test==='sol'?(r.k==='salt'?'Try it: push the amount slider above 36 g and watch grains pile up at the bottom.':'Try it: pick salt 🧂 and push the amount slider up: past about 36 g, grains stay at the bottom.')
+    :r.test==='table'?'Try it: pick another material and watch its row light up in the table.':'Try it: pick another material and see which ✓ and ✗ change on the card at the right.');
+  return out; },
 talk(p,r,ex){ const o={m:tx('m.'+r.k),g:fmt(r.g),d:fmt(r.dis),l:fmt(r.left),s:r.sol,obj:tx('obj.'+r.k)};
   const first=r.test==='sol'?tx(r.sol?(r.left>0?'t1sat':'t1all'):'t1no',o):r.test==='table'?tx('t1tab',o):tx('t1.'+r.test+'.'+(r[r.test]===1||(r.test==='light'&&r.light!=='op')?'y':'n'),o)+(r.test==='light'?' '+tx('l.'+r.light):'');
   return [first,tx('t2',o),tx('t3'),tx('t4.'+r.test),tx('t5',o)]; },

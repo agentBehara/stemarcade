@@ -38,6 +38,27 @@ vals(p,r,ex){
   if(r.mo===2) return [[tx('v.V'),vf(r.V)],['γ',fmt(p.a)+' × 10⁻⁶ /°C'],[tx('v.dV'),vf(r.dV)],[tx('v.dF'),fmt(p.dT)+' °C = '+fmt(p.dT)+' K = '+fmt(r.dF)+' °F']].concat(ex.id==='thermo'||ex.id==='lab'?[[tx('v.rise'),fmt(r.rise,3)+' mm']]:[]);
   const v=[[tx('v.dL'),sig(r.mm)+' mm'],[tx('v.Ln'),fmt(r.Ln,r.Ln<1?5:r.Ln<100?4:2)+' m'],[tx('v.per'),sig(r.per)+' mm']];
   if(ex.id==='jar') v.push([tx('v.glass'),sig(r.glass)+' mm']); v.push([tx('v.dF'),fmt(p.dT)+' °C = '+fmt(p.dT)+' K = '+fmt(r.dF)+' °F']); return v; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const o=tx('o.'+ex.id), A1=(/^[aeiou]/i.test(o)?'An ':'A ')+o, L=fmt(p.L), dT=fmt(p.dT), a=fmt(p.a), out=[];
+  if(r.mo===0){
+    out.push(`${A1} ${L} m (metres) long warms up by ${dT} °C.`);
+    out.push(`Most things get a tiny bit <b>bigger when they warm up</b>, because their particles jiggle more and push each other apart. This material grows by ${a} millionths of its length for each 1 °C.`);
+    out.push(`Each metre grows: ${a} × ${dT} ÷ 1000 = ${sig(r.per)} mm (millimetres). For ${L} m: ${sig(r.per)} × ${L} = <b>${sig(r.mm)} mm</b>.`);
+    out.push({rail:`So a small gap is left between rails, or they would push and bend on hot days.`,bridge:`So the bridge has an expansion joint with metal teeth that open and close.`,wire:`So power lines sag lower in summer. Never go near fallen power lines.`,jar:`The glass rim grows less, so the lid loosens by about ${sig(r.mm-r.glass)} mm and turns. Hold the hot jar with a cloth.`}[ex.id]||`Engineers leave room for this growth.`);
+    out.push(`Try it: raise the temperature slider and watch the gold "ΔL" growth number (drawn much larger) increase.`); return out; }
+  if(r.mo===1){
+    out.push(`A square ${o}, ${L} m on each side (area ${fmt(r.A,4)} m²), warms up by ${dT} °C.`);
+    out.push(`Warming makes things grow. A flat sheet grows both <b>longways and sideways</b>, so its area grows about twice as fast as its length does.`);
+    out.push(`Area growth = 2 × ${a} millionths × ${fmt(r.A,4)} × ${dT} = <b>${af(r.dA)}</b>.`);
+    out.push(`That is why roof sheets are fixed with room to slide, or they buckle and creak in the sun.`);
+    out.push(`Try it: raise the temperature slider and watch the gold "ΔA" number grow.`); return out; }
+  out.push({fuel:`A petrol tank is filled to the brim with ${vf(r.V)} of fuel, which then warms by ${dT} °C.`,thermo:`The bulb of a fever thermometer holds ${vf(r.V)} of mercury, which warms by ${dT} °C.`,lab:`The bulb of a lab thermometer holds ${vf(r.V)} of mercury, which warms by ${dT} °C.`}[ex.id]||`${A1} of ${vf(r.V)} warms by ${dT} °C.`);
+  out.push(`Liquids <b>grow in volume</b> (the space they fill) when they warm, much more than solids do. This one grows by ${a} millionths of its volume for each 1 °C.`);
+  out.push(`Volume growth = ${a} millionths × ${vf(r.V)} × ${dT} = <b>${vf(r.dV)}</b>`+(/mm³/.test(vf(r.dV))?` (cubic millimetres: tiny cubes 1 mm on each side).`:`.`));
+  out.push(ex.id==='fuel'?`With no room left, that extra fuel spills out. So tanks are never filled right to the top.`:`The extra mercury is pushed up a very thin tube, so it rises ${fmt(r.rise,3)} mm: easy to see.`);
+  out.push(`Try it: raise the temperature slider and watch the gold "ΔV" number grow.`);
+  return out; },
 talk(p,r,ex){ const o={a:fmt(p.a),L:fmt(p.L),dT:fmt(p.dT),mm:sig(r.mm),per:sig(r.per),mm2:sig(2*r.mm),g:sig(r.mm-r.glass),A:fmt(r.A,4),dA:af(r.dA),V:vf(r.V),dV:vf(r.dV),rise:fmt(r.rise,3),dF:fmt(r.dF),a3:fmt(3*p.a)};
   const t5=tx('t5',o);
   if(r.mo===1) return [tx('a1',o),tx('a2'),tx('a3'),tx('t4.'+ex.id,o),t5];

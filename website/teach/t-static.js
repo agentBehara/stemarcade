@@ -41,6 +41,33 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]];
   else if(r.md==='spark') v.push([tx('p.st'),String(r.st)],[tx('p.hu'),fmt(r.hu)+' %'],[tx('v.V'),fmt(r.V)+' kV'],[tx('v.Vm'),fmt(r.Vm)+' kV'],[tx('v.sp'),tx(r.sp?'c.yes':'c.no')]);
   else v.push([tx('p.w'),tx(r.earthed?'c.wire':'c.nowire')],[tx('p.tm'),fmt(r.tm)+' mi\u2060n'],[tx('v.V'),fmt(r.Vf)+' kV'],[tx('v.risk'),tx(r.risk?'c.danger':'c.safe')]);
   return v; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const m=r.md, d=fmt(r.d), out=[];
+  if(m==='rub'){ const bal=ex.id==='balloon'||ex.id==='shock';
+    out.push(bal?`A balloon is rubbed ${r.n} times on your hair.`:`A plastic rod is rubbed ${r.n} times with a cloth.`);
+    out.push(`Everything holds tiny bits called <b>electrons</b>, which carry negative (−) charge. Rubbing moves electrons from one thing to the other. The one that gains them becomes −; the one that loses them becomes +.`);
+    out.push(r.n?`Each rub moves about 5 billion electrons: ${r.n} × 5 = <b>${fmt(r.N)} billion</b>. So the ${bal?'balloon':'rod'} is −${fmt(r.Q)} nC and the ${bal?'hair':'cloth'} is +${fmt(r.Q)} nC (nC: a tiny amount of charge).`:`With 0 rubs, no electrons move, so nothing is charged.`);
+    out.push(`Charge is not made, only moved: the + and − are always equal.`);
+    out.push(`Try it: move the rubs slider and watch the "electrons moved" number change.`); }
+  else if(m==='force'||m==='field'){ const like=!r.att;
+    out.push(`Two charged objects are ${d} cm apart (cm, centimetres). Their charges are ${p.pr}.`);
+    out.push(m==='force'?`<b>Like</b> charges (+ and +, or − and −) push apart. <b>Unlike</b> charges (+ and −) pull together. The push or pull gets weaker quickly as they move apart.`:`<b>Field lines</b> show which way a small + charge would be pushed. `+(r.pr===1?`Here they point <b>outwards</b>, away from the + charges.`:`Here they point <b>inwards</b>, toward the − charge.`)+` Closer lines mean a stronger push.`);
+    out.push(`These charges are ${like?'like, so they <b>repel</b> (push apart)':'unlike, so they <b>attract</b> (pull together)'}.`);
+    out.push(r.d===10?`We compare every distance with 10 cm, and this is 10 cm, so the strength is our 1 × starting value. Halve the distance and it gets 4 times stronger.`:`Compared with 10 cm apart: (10 ÷ ${d})² = <b>${fmt(r.F,3)}</b> times as strong. `+(r.d<10?`Closer means stronger.`:`Farther means weaker.`));
+    out.push(`Try it: move the distance slider and watch the "d =" label and the strength change.`); }
+  else if(m==='spark'){
+    out.push(`You walk ${r.st} steps on a nylon carpet. The air is ${fmt(r.hu)}% damp (humidity: how much water is in the air).`);
+    out.push(`Each step rubs electrons onto you, so charge builds up. Damp air lets the charge leak away. When enough builds up, it jumps to metal as a <b>spark</b>.`);
+    out.push(`Your body reaches about <b>${fmt(r.V)} kV</b> (kilovolts: thousands of volts, the electric push). You feel a spark above about 3 kV, so `+(r.sp?`<b>you feel a spark</b> when you touch the door handle.`:`<b>you feel no spark</b>.`)+` The charge is tiny, so it is harmless.`);
+    out.push(`Try it: move the humidity slider up and watch the kV number go down and turn green.`); }
+  else {
+    out.push(`A plane is refuelled for ${fmt(r.tm)} minutes, `+(r.earthed?`with a bonding wire joining it to the ground.`:`with no wire to the ground.`));
+    out.push(`Fuel rubbing through the hose builds up charge. <b>Earthing</b> means a wire gives the charge an easy path into the ground, so it cannot build up.`);
+    out.push(r.earthed?`With the wire, the charge flows away and the plane stays at <b>0 kV</b> (kilovolts: thousands of volts). No spark can jump.`:`In this model it gains 2 kV (kilovolts: thousands of volts) each minute: 2 × ${fmt(r.tm)} = <b>${fmt(r.Vf)} kV</b>. `+(r.risk?`That is enough for a spark, which could light the fuel vapour.`:`That is still below about 3 kV, but it keeps rising.`));
+    out.push(`Try it: switch the bonding wire to "⏚ ✘" and watch the voltage climb.`); }
+  out.push(`Safety: only try balloons, rods and cloths. Never experiment with mains electricity.`);
+  return out; },
 talk(p,r,ex){ const o={n:r.n,N:fmt(r.N),Q:fmt(r.Q),d:fmt(r.d),F:fmt(r.F,3),st:r.st,hu:fmt(r.hu),V:fmt(r.V),Vm:fmt(r.Vm),tm:fmt(r.tm),Vf:fmt(r.Vf),pr:p.pr};
   const m=r.md, one=m==='force'?tx(r.att?'force1a':'force1r',o):m==='spark'?tx(r.sp?'spark1y':'spark1n',o):m==='earth'?tx(r.earthed?'earth1y':'earth1n',o):m==='field'?tx(r.pr===1?'field1p':'field1n',o):tx('rub1',o);
   return [one,tx(m+'2',o),tx('ask.'+m),tx('x.'+ex.id),tx('safe')]; },

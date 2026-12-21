@@ -25,6 +25,22 @@ examples:[
 calc(p){ const a=p.F/Math.max(p.m,1e-6); return {a,v1:a,v2:2*a,W:p.m*9.8}; },
 vals(p,r,ex){ const k=KIND[ex.id]||KIND.cart;
   return [[tx('v.kind'),tx(k[0]?'w.con':'w.non')],[tx('v.eff'),tx('e.'+k[1]+'.'+ex.id)],[tx('p.F'),fmt(p.F)+' N'],[tx('v.a'),fmt(r.a)+' m/s²'],[tx('v.v1'),fmt(r.v1)+' m/s']].concat(ex.id==='apple'?[[tx('v.W'),fmt(r.W)+' N']]:[]); },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const F=fmt(p.F), m=fmt(p.m), a=fmt(r.a), k=KIND[ex.id]||KIND.cart, out=[];
+  out.push({cart:`You push a ${m} kg shopping cart (kg, kilograms: how much stuff it has) with a force of ${F} N (newtons: how hard you push).`,
+    football:`A foot kicks a moving ${m} kg football with a force of ${F} N (newtons: how hard you push).`,
+    clay:`Your hands press a ${m} kg lump of clay with a force of ${F} N (newtons: how hard you push).`,
+    magnet:`A magnet pulls a ${m} kg toy car with a force of ${F} N (newtons: how hard it pulls), without touching it.`,
+    comb:`A rubbed balloon pulls a tiny ${m} kg bit of paper with a force of ${F} N (newtons: how hard it pulls), without touching it.`,
+    apple:`The Earth pulls a ${m} kg apple down with a force of ${F} N (newtons: how hard it pulls), without touching it.`}[ex.id]);
+  out.push(`A <b>force</b> is a push or a pull. It can change speed, direction or shape. `+(k[0]?`This is a <b>contact</b> force: the two things touch.`:`This is a <b>non-contact</b> force: it works across a gap.`));
+  out.push(`Speed change each second = force ÷ mass: ${F} ÷ ${m} = <b>${a} m/s²</b>. So it gets ${a} m/s (metres per second) faster each second while the force acts.`);
+  out.push(ex.id==='clay'?`But the clay is held on the table, so the push mostly <b>changes its shape</b>: it gets flatter and wider.`:ex.id==='football'?`The kick also <b>changes the ball's direction</b>. A force can change speed, direction, or both.`:ex.id==='apple'?`The apple's weight is mass × 9.8 = ${m} × 9.8 = ${fmt(r.W)} N. A heavier thing needs a bigger force to speed it up the same.`:`A heavier thing changes less: the same force on double the mass gives half the speed change.`);
+  out.push(`Try it: make the mass slider bigger and watch "speed gained in 1 s" in the panel on the right get smaller.`);
+  return out; },
 talk(p,r,ex){ const k=KIND[ex.id]||KIND.cart, o={F:fmt(p.F),m:fmt(p.m),a:fmt(r.a),v:fmt(r.v1),W:fmt(r.W)};
   return [tx('t1',o),tx('t2.'+ex.id,o),tx(k[0]?'t3c':'t3n'),tx('t4'),tx('t5.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

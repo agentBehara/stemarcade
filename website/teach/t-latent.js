@@ -21,6 +21,21 @@ examples:[   // k = the change of state shown on the board
 ],
 calc(p){ const Q=p.m*p.L; return {Q,J:Q*1000,dTw:p.L/4.2,s:Q}; },
 vals(p,r,ex){ return [[tx('v.Q'),fmt(r.Q)+' kJ'],[tx('v.J'),fmt(r.J)+' J'],[tx('v.w'),fmt(r.dTw)+' °C'],[tx('v.t'),fmt(r.s)+' s']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const m=fmt(p.m), L=fmt(p.L), Q=fmt(r.Q), out=[];
+  out.push({drink:`${m} kg (kilograms) of ice melts in a drink. It stays at 0 °C while it melts.`,
+    sweat:`${m} kg (kilograms) of sweat dries off a runner's skin: it evaporates, turning into invisible water vapour.`,
+    cooker:`${m} kg (kilograms) of steam at 100 °C from a pressure cooker turns back into water on someone's skin.`,
+    pot:`${m} kg (kilograms) of water seeps through a clay pot and evaporates from the outside.`}[ex.id]);
+  out.push(`To change state (solid → liquid → gas) a substance needs extra heat, called <b>latent heat</b>, even though its temperature does not change. Going back (gas → liquid) gives that heat out again.`);
+  out.push(`Each kg ${ex.k==="cond"?"gives out":"needs"} ${L} kJ (kilojoules, units of heat energy). Heat = mass × ${L}: ${m} × ${L} = <b>${Q} kJ</b>.`);
+  out.push({drink:`The ice takes that heat from the drink, so the drink gets cold. The same heat would warm that much ice-cold water by ${fmt(r.dTw)} °C.`,
+    sweat:`The sweat takes that heat from your body, which is how sweating cools you. Drink water to replace it.`,
+    cooker:`The steam gives all that heat to the skin, so steam burns worse than boiling water. Keep away from the whistle and let the cooker cool first.`,
+    pot:`That heat is taken from the water inside, so it stays cool with no electricity.`}[ex.id]);
+  out.push(`Try it: move the mass slider and watch "Q = m·L" on the flat part of the graph grow.`);
+  return out; },
 talk(p,r,ex){ const o={m:fmt(p.m),L:fmt(p.L),Q:fmt(r.Q),dT:fmt(r.dTw),s:fmt(r.s)};
   return [tx('t1',o),tx('t2',o),tx('t3.'+ex.id),tx('t4.'+ex.id,o)]; },
 draw(c,W,H,p,r,t,ex){

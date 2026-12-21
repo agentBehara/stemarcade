@@ -20,6 +20,18 @@ examples:[
 ],
 calc(p){ const k=Math.round(p.n*p.pc/100); return {k,u:p.n-k}; },
 vals(p,r,ex){ return [[tx('p.n'),fmt(p.n,0)],[tx('p.pc'),fmt(p.pc,0)+' %'],[exT(this,ex,'unit'),fmt(r.k,0)],[tx('v.u'),fmt(r.u,0)],[tx('v.ag'),exT(this,ex,'agent')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const n=fmt(p.n,0), pc=fmt(p.pc,0), unit=exT(this,ex,'unit'), out=[], dis=ex.id==='disperse';
+  const S={sunflower:`A sunflower head has ${n} tiny florets (mini-flowers), and bees visit them.`,maize:`A maize cob has ${n} silks (each silk leads to one future kernel), and the wind blows pollen onto them.`,
+    mango:`A mango tree has ${n} flowers, and insects such as flies and bees visit them.`,vanilla:`A farmer has ${n} vanilla flowers and pollinates each one by hand with a small stick.`,
+    disperse:`A plant lets go of ${n} seeds, and wind, water and animals carry them away.`};
+  out.push(S[ex.id]||`A plant has ${n} flowers.`);
+  out.push(dis?'<b>Seed dispersal</b> means seeds are carried away from the parent plant, so the young plants do not fight it for light, water and space.'
+    :'<b>Pollination</b> means moving pollen (yellow dust from the male part, the anther) onto the sticky top of the female part (the stigma). Then a tiny <b>ovule</b> inside becomes a seed, and the flower base grows into the fruit.');
+  out.push(`${pc} % ${dis?'land in a good spot':'get pollinated'}: ${n} × ${pc} ÷ 100 ≈ <b>${fmt(r.k,0)} ${unit}</b>${dis?' grow':' can form'}.`);
+  out.push(r.u>0?`The other ${n} − ${fmt(r.k,0)} = ${fmt(r.u,0)} ${dis?'never grow.':'get no pollen, so they make no seed.'}`:`Every one ${dis?'grows':'is pollinated'}, so nothing is wasted.`);
+  out.push(`Try it: lower the ${dis?"%":"\"pollinated\" %"} slider and watch the "${unit} can form" number drop.`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{agent:exT(this,ex,'agent')}),tx('t2',{pc:fmt(p.pc,0),n:fmt(p.n,0),flw:exT(this,ex,'flw'),k:fmt(r.k,0),unit:exT(this,ex,'unit'),u:fmt(r.u,0)}),tx('t3.'+ex.id),tx('t4'),tx('t5'),tx('t6'),tx('t7'),tx('t8')]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H,THEME.sky2,THEME.sky);

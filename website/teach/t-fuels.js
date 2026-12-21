@@ -30,6 +30,18 @@ calc(p){ const F=FU[p.fuel]||FU['C₄H₁₀'], av=p.air/100*F.o2; let R=av-F.h,
   return {F,Emax,E,fco,fs,hb,co,co2,soot,air,full:fco===0&&fs===0&&hb===1}; },
 vals(p,r){ return [[tx('v.fuel'),tx('f.'+r.F.k)],[tx('v.cv'),r.F.cv+' MJ/kg'],[tx('v.air'),mf(r.air)],[tx('v.E'),fmt(r.E)+' MJ'],[tx('v.type'),tx(r.full?'c.complete':'c.incomplete')],
   [tx('v.co'),mf(r.co)],[tx('v.co2'),mf(r.co2)]]; },
+simple(p,r,ex){ const F=r.F, fn=tx('f.'+F.k), m=fmt(p.m), a=fmt(p.air), out=[];
+  out.push(({cook:`A cook burns ${m} kg (kilograms) of ${fn} on a stove.`,car:`A car engine burns ${m} kg (kilograms) of ${fn}.`,rocket:`A rocket burns ${m} kg (kilograms) of ${fn}.`,
+    biogas:`A farm burns ${m} kg (kilograms) of ${fn} from its biogas plant for cooking.`}[ex.id]||`We burn ${m} kg of ${fn}.`)+` The air supply is ${a}% of what the fuel needs.`);
+  out.push(`Burning means a fuel joins with <b>oxygen</b> from the air and gives out heat. The <b>calorific value</b> is the heat from burning 1 kg fully: ${F.cv} MJ for ${fn} (MJ: a big unit of energy).`);
+  out.push(`Most heat possible: ${m} × ${F.cv} = <b>${fmt(r.Emax)} MJ</b>.`);
+  if(r.full) out.push(F.c?`With ${a}% air there is enough oxygen, so it burns <b>completely</b> with a clean blue flame: we get all ${fmt(r.E)} MJ, plus carbon dioxide and water.`
+    :`With ${a}% air there is enough oxygen, so all ${fmt(r.E)} MJ comes out. Hydrogen burns to water only.`);
+  else if(!F.c) out.push(`Only ${a}% of the air needed: some hydrogen cannot burn, so we get just <b>${fmt(r.E)} MJ</b>.`);
+  else out.push(`Only ${a}% of the air needed: it burns <b>incompletely</b> with a yellow, smoky flame and gives just ${fmt(r.E)} MJ.`
+    +(r.co>0?` ${mf(r.co)} of carbon monoxide forms: a <b>poisonous</b> gas you cannot see or smell.`:'')+(r.soot>0?` ${mf(r.soot)} of black soot forms.`:'')+' Never burn fuel in a closed room.');
+  out.push('Try it: slide the air supply below 100% and watch the flame turn yellow and the poison warning appear.');
+  return out; },
 talk(p,r,ex){ const F=r.F, a=fmt(p.air);
   const t2=r.full?(F.c?tx('t2.ok',{air:a}):tx('t2.h2')):(F.c?tx('t2.co',{air:a,co:mf(r.co)}):tx('t2.h2lo',{air:a}));
   return [tx('t1',{m:fmt(p.m),fn:tx('f.'+F.k),cv:F.cv,Emax:fmt(r.Emax),E:fmt(r.E)}),t2,tx('t3'),tx('t4.'+ex.id),tx('t5'),tx('t6')]; },

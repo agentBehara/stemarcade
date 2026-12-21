@@ -28,6 +28,15 @@ calc(p){ const a=p.q*p.q, m=p.D*a, k=Math.round(p.k), cs=[]; let S=0;
 vals(p,r,ex){ const u=tx('u.'+ex.id);
   return [[tx('p.A'),fmt(p.A)+' m²'],[tx('v.a'),fmt(p.q)+' m × '+fmt(p.q)+' m = '+fmt(r.a,4)+' m²'],[tx('p.k'),fmt(r.k)],[tx('v.cs'),r.cs.join(', ')],
     [tx('v.mean'),fmt(r.mean,2)+' '+u],[tx('v.d'),fmt(r.d,2)+' '+tx('u.pm2')],[tx('v.E'),fmt(r.E,0)+' '+u],[tx('v.T'),fmt(r.T,0)+' '+u],[tx('v.err'),(r.err>0?'+':r.err<0?'−':'')+fmt(Math.abs(r.err),1)+' %']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const u=tx('u.'+ex.id), out=[], k=r.k;
+  const S={weeds:'on a school field',daisies:'in a park lawn',shells:'on a beach',pests:'on a farm field'};
+  out.push(`How many ${u} are there ${S[ex.id]||'here'}? The whole area is ${fmt(p.A)} m² (square metres).`);
+  out.push(`Counting every one takes far too long. So we drop a few square frames called <b>quadrats</b> at random, count what is inside, and scale up. A small part that stands for the whole is a <b>sample</b>.`);
+  out.push(`We used ${k===1?'one frame':k+' frames, each'} ${fmt(p.q)} m × ${fmt(p.q)} m = ${fmt(r.a,4)} m². Counts: ${r.cs.join(', ')}. ${k===1?'Mean (average)':`Mean (average): ${fmt(r.S)} ÷ ${k}`} = <b>${fmt(r.mean,2)}</b> per frame.`);
+  out.push(`Per m²: ${fmt(r.mean,2)} ÷ ${fmt(r.a,4)} = ${fmt(r.d,2)}. Whole area: ${fmt(r.d,2)} × ${fmt(p.A)} ≈ <b>${fmt(r.E,0)} ${u}</b>. The true number is ${fmt(r.T,0)}, so our guess is ${Math.abs(r.err)<0.05?'spot on':`${fmt(Math.abs(r.err),1)} % ${r.err>0?'too high':'too low'}`}.`);
+  out.push(k<20?'Try it: raise the number of quadrats and watch the error usually shrink: bigger samples give better guesses.':'Try it: drop to 1 quadrat and see how far off a tiny sample can be.');
+  return out; },
 talk(p,r,ex){ const u=tx('u.'+ex.id);
   return [tx('t1',{k:fmt(r.k),q:fmt(p.q),a:fmt(r.a,4),m:fmt(r.mean,2),u}),tx('t2',{m:fmt(r.mean,2),a:fmt(r.a,4),d:fmt(r.d,2),A:fmt(p.A),E:fmt(r.E,0),T:fmt(r.T,0),e:fmt(Math.abs(r.err),1),u}),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H0,p,r,t,ex){

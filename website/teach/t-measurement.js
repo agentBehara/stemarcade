@@ -42,6 +42,29 @@ vals(p,r0,ex){ if(ex.id==='ruler'){ const u=this.rul(p); return [[tx('v.start'),
   const r=this.full(p,ex);
   return [[tx('v.lc'),fd(r.LC,r.d)+' mm'],[tx(r.ver?'v.msr':'v.psr'),fd(r.msr,r.ver?0:1)+' mm · n = '+r.n],[tx('v.read'),fd(r.shown,r.d)+' mm'],[tx('v.ze'),sgn(r.ze,r.d)+' mm'],
     [tx('v.cor'),fd(r.cor,r.d)+' mm'],[tx('v.mean'),fd(r.mean,r.d+1)+' ± '+fd(r.dA,r.d+1)+' mm'],[tx('v.rel'),fmt(r.rel,2)+' %'],[tx('v.sf'),String(r.sf)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r0,ex){ const out=[];
+  if(ex.id==='ruler'||ex.id==='thread'){ const u=this.rul(p), cm=fmt(u.cm,2);
+    if(ex.id==='ruler'){ const z=fmt(u.z), e=fmt(u.end/10,2);
+      out.push(u.z?`An eraser lies on a ruler whose zero end is broken. It starts at the ${z} cm mark and ends at the ${e} cm mark (cm, centimetres).`:`An eraser lies on a ruler. It starts at the 0 mark and ends at the ${e} cm mark (cm, centimetres).`);
+      out.push(`<b>Length</b> = where it ends − where it starts. The tiny marks are mm (millimetres): 10 mm make 1 cm, and 100 cm make 1 m.`);
+      out.push(`${e} − ${z} = <b>${cm} cm</b>, which is ${fmt(u.L,1)} mm.`);
+      out.push(u.sp?`Your eye is leaning to one side, so you would read about ${fmt(u.par,1)} mm too much. This is called <b>parallax</b>: always look straight down at the mark.`:`Your eye is straight above the mark, so there is no extra error from looking at a slant.`);
+      out.push(`Try it: change the start mark with the second slider. The blue start label moves, but the length stays ${cm} cm.`); }
+    else { out.push(`A road on a map is curvy. A thread is laid along it, then pulled straight on a ruler: it is ${cm} cm long.`);
+      out.push(`A ruler only measures straight lines, so the <b>thread</b> bends along the curves for us. The <b>map scale</b> "1 cm = 2 km" means every 1 cm on the map is 2 km of real road.`);
+      out.push(`${cm} × 2 = <b>${fmt(u.km,2)} km</b> of real road.`);
+      out.push(`Try it: move the first slider and watch the pink thread and the real road length change.`); }
+    return out; }
+  const r=this.full(p,ex), L=v=>fd(v,r.d), ins=r.ver?'vernier caliper (a sliding ruler with a tiny extra scale)':'screw gauge (a screw that closes on the object)';
+  const what={coin:'the width of a coin',wire:'the thickness of a copper wire',bangle:'the inside width of a bangle',tablet:'the thickness of a tablet'}[r.id];
+  out.push(`A ${ins} measures ${what}. Its <b>least count</b>, the smallest step it can show, is ${L(r.LC)} mm (millimetres).`);
+  out.push(`Read the big scale first: ${fd(r.msr,r.ver?0:1)} mm. Then find the small-scale line that matches: number ${r.n}. Add them: ${fd(r.msr,r.ver?0:1)} + ${r.n} × ${L(r.LC)} = <b>${L(r.shown)} mm</b>.`);
+  out.push(r.z?`When closed, it already shows ${sgn(r.ze,r.d)} mm instead of 0. This <b>zero error</b> must be taken away: ${L(r.shown)} − (${sgn(r.ze,r.d)}) = <b>${L(r.cor)} mm</b>.`:`When closed it shows exactly 0, so there is no zero error: the answer is <b>${L(r.cor)} mm</b>.`);
+  out.push(r.sp?`Measuring 5 times gives slightly different numbers. Their average (before any zero-error fix) is ${fd(r.mean,r.d+1)} mm, give or take ${fd(r.dA,r.d+1)} mm.`:`Measuring 5 times gives the same number every time, so the readings are very steady.`);
+  out.push(`Try it: move the zero error slider and watch the corrected reading at the bottom of the right panel change.`);
+  return out; },
 talk(p,r0,ex){ if(ex.id==='ruler'||ex.id==='thread'){ const u=this.rul(p), o={z:fmt(u.z),e:fmt(u.end/10,2),cm:fmt(u.cm,2),mm:fmt(u.L,1),m:fmt(u.m,4),par:fmt(u.par,1),km:fmt(u.km,2)};
     return ex.id==='ruler'?[tx('r1',o),tx('r2'),tx(u.sp?'r3p':'r3',o),tx('r4'),tx('r5')]:[tx('h1',o),tx('h2'),tx('r2'),tx('r4')]; }
   const r=this.full(p,ex), o={msr:fd(r.msr,r.ver?0:1),n:r.n,obs:fd(r.shown,r.d),ze:sgn(r.ze,r.d),cor:fd(r.cor,r.d)};

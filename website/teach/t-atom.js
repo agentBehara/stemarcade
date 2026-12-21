@@ -36,6 +36,19 @@ calc(p){ const s=SYM[clamp(p.Z,1,20)-1], A=p.Z+p.N, A2=p.Z+p.N2, q=p.Z-p.e, sh=s
   return {s,A,A2,q,sh,shs:sh.length?sh.join(', '):'0',avg,ion:ionOf(s,q)}; },
 vals(p,r){ return [[tx('v.el'),r.ion+' (Z = '+p.Z+')'],[tx('v.A'),p.Z+' + '+p.N+' = '+r.A],[tx('v.q'),p.Z+' − '+p.e+' = '+qs(r.q)],[tx('v.sh'),r.shs],
   [tx('v.iso2'),r.s+'-'+r.A2+' ('+fmt(p.pc)+' %)'],[tx('v.avg'),fmt(r.avg,2)+' u']]; },
+simple(p,r,ex){ const EN='hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon phosphorus sulfur chlorine argon potassium calcium'.split(' '),
+    nm=EN[clamp(p.Z,1,20)-1], pl=(n,w)=>n+' '+w+(n===1?'':'s'), d=Math.abs(r.q), out=[];
+  out.push(({carbon:'Scientists find the age of old bones by looking at their carbon atoms.',chlorine:'Chlorine is a mix of two kinds of chlorine atom.',hydrogen:'Hydrogen is the lightest atom, but it also has heavier versions.',
+    sodium:'In table salt, sodium is found as a charged atom.',isobar:'Bananas hold a little potassium-40, which slowly turns into argon-40 or calcium-40.',thomson:'An old TV tube fires a beam of electrons: that is how the electron was found.'}[ex.id]||'')
+    +` The atom on the board has ${pl(p.Z,'proton')}, ${pl(p.N,'neutron')} and ${pl(p.e,'electron')}.`);
+  out.push('An <b>atom</b> has a tiny centre of <b>protons</b> (+) and neutrons (no charge), with <b>electrons</b> (−) whizzing around in layers. The number of protons decides the element.');
+  out.push(`${p.Z} proton${p.Z>1?'s':''} means it is ${nm} (${r.s}). Mass number = protons + neutrons = ${p.Z} + ${p.N} = <b>${r.A}</b>, so this is ${nm}-${r.A}.`);
+  out.push(r.q===0?`${pl(p.Z,'proton')} and ${pl(p.e,'electron')}: the + and − charges cancel, so the atom is <b>neutral</b>. Electrons in each layer: ${r.shs}.`
+    :`Charge = protons − electrons = ${p.Z} − ${p.e} = ${qs(r.q)}. It has ${r.q>0?'lost':'gained'} ${d} electron${d>1?'s':''}, so it is a charged atom (an <b>ion</b>), ${r.ion}.`);
+  if(p.N2!==p.N) out.push(`An <b>isotope</b> is the same element with a different number of neutrons: ${nm}-${r.A2} has ${p.N2}.`+(p.pc>0?` Mix in ${fmt(p.pc)}% of it and the average mass becomes ${fmt(r.avg,2)}.`:''));
+  if(ex.id==='isobar'&&isobars(p.Z,r.A).length) out.push(`Same mass number but different protons (<b>isobars</b>): ${nm}-${r.A}, ${isobars(p.Z,r.A).join(', ')} are different elements that weigh the same.`);
+  out.push('Try it: change the electrons to change the charge; change the protons to change the element.');
+  return out; },
 talk(p,r,ex){ const d=Math.abs(r.q);
   return [tx('t1',{s:r.s,A:r.A,Z:p.Z,N:p.N,e:p.e,sh:r.shs}),r.q===0?tx('t2n'):tx(r.q>0?'t2p':'t2m',{d,ion:r.ion}),tx('t3',{Z:p.Z}),
     tx('t4.'+ex.id,{avg:fmt(r.avg,2),pc:fmt(p.pc),p1:fmt(100-p.pc),s:r.s,A:r.A,A2:r.A2,mw:2*r.A2+16,e:p.e,q:qs(r.q)}),

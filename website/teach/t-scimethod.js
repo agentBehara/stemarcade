@@ -31,6 +31,21 @@ examples:[
 calc(p){ return {n:clamp(Math.round(p.tr),1,5)}; },
 vals(p,r,ex){ const R=res(p,ex), u=exT(this,ex,'u'), du=exT(this,ex,'du');
   return [[exT(this,ex,'iv'),fmt(R.x)+' '+u],[tx('v.m'),fmt(R.mean)+' '+du],[tx('v.n'),fmt(R.n)],[tx('v.test'),tx(p.fair===FAIR[1]?'v.unfair':'v.fair')]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const R=res(p,ex), unfair=p.fair===FAIR[1], du=exT(this,ex,'du'), iv=exT(this,ex,'iv'), out=[];
+  const S={plant:`We give a plant ${fmt(R.x)} hour${R.x===1?'':'s'} of light every day, then measure how tall it is after 3 weeks, in cm (centimetres).`,
+    ball:`We drop a ball from ${fmt(R.x)} cm (centimetres) high and measure how high it bounces back.`,
+    sugar:`We put a spoon of sugar in water at ${fmt(R.x)} °C (degrees: how hot it is) and time how many seconds (s) it takes to disappear.`,
+    towel:`We put ${fmt(R.x)} layer${R.x===1?'':'s'} of paper towel on a spill and measure how much water they soak up, in mL (millilitres).`};
+  out.push(S[ex.id]||S.plant);
+  out.push(`A <b>fair test</b> changes only <b>one</b> thing (here, the ${iv}), measures one thing, and keeps everything else the same.`);
+  out.push(unfair?`This test is <b>not fair</b>: ${exT(this,ex,'other')}. Two things changed, so we cannot tell which one caused the result.`
+    :`This test is fair: we keep ${exT(this,ex,'keep')}. So if the result changes, the ${iv} caused it.`);
+  if(R.n===1) out.push(`We tried it only <b>once</b> and got ${fmt(R.reads[0])} ${du}. One try can be a fluke (a lucky or unlucky accident), so it is safer to repeat it.`);
+  else out.push(`We tried it ${R.n} times: ${R.reads.map(v=>fmt(v)).join(', ')}. Add them: ${fmt(R.sum,1)}. Divide by the ${R.n} tries: ${fmt(R.sum,1)} ÷ ${R.n} = <b>${fmt(R.mean)} ${du}</b>. This is the <b>mean</b> (average).`);
+  out.push(unfair?'Try it: set the test back to ✅ and the red \"✘ not a fair test\" card turns into a green \"✔ fair test\".'
+    :'Try it: move the level slider and watch the big gold dot on the graph move along the line.');
+  return out; },
 talk(p,r,ex){ const R=res(p,ex), u=exT(this,ex,'u'), du=exT(this,ex,'du'), iv=exT(this,ex,'iv');
   return [tx('t1',{iv,x:fmt(R.x)+' '+u,dv:exT(this,ex,'dv'),n:fmt(R.n),m:fmt(R.mean)+' '+du}),
     p.fair===FAIR[1]?tx('t2u',{other:exT(this,ex,'other')}):tx('t2f',{iv,keep:exT(this,ex,'keep')}),

@@ -31,6 +31,18 @@ calc(p){ const pa=100*p.a/(p.a+p.b), uA=Math.min(p.a,p.b*7/4), uB=uA*4/7, lA=p.a
 vals(p,r,ex){ const k=K[ex.id], v=[[exT(this,ex,'a')+' ('+F(k.A)+')',fmt(p.a)+' g'],[exT(this,ex,'b')+' ('+F(k.B)+')',fmt(p.b)+' g'],[tx('v.type'),tx('k.'+k.k)],[tx('v.pct',{x:exT(this,ex,'a')}),fmt(r.pa,1)+' %']];
   if(ex.id==='iron') v.push([tx('v.P'),fmt(r.P)+' g'],[tx('v.L'),this.left(r)]); return v; },
 left(r){ return r.lA>0.005?tx('l.x',{m:fmt(r.lA),x:'Fe'}):r.lB>0.005?tx('l.x',{m:fmt(r.lB),x:'S'}):tx('l.none'); },
+simple(p,r,ex){ const k=K[ex.id], x=exT(this,ex,'a'), a=fmt(p.a), b=fmt(p.b), out=[];
+  out.push({iron:`You stir ${a} g (grams) of grey iron filings into ${b} g of yellow sulphur powder.`,sugar:`You stir ${a} g (grams) of sugar into ${b} g of water to make sharbat, a sweet drink.`,
+    sand:`At a building site, ${a} g (grams) of sand is mixed into ${b} g of water.`,air:`A sample of air holds ${a} g (grams) of oxygen and ${b} g of nitrogen.`,brass:`${a} g (grams) of copper is melted together with ${b} g of zinc to make brass.`}[ex.id]);
+  out.push('A <b>mixture</b> is two or more things put together but not joined, like rice and dal on a plate. You can use any amounts, and each part keeps its own properties.');
+  out.push(`Share of ${x}: ${a} ÷ (${a} + ${b}) × 100 = <b>${fmt(r.pa,1)}%</b>. Any amounts still make a mixture.`);
+  if(ex.id==='iron'){ const lo=r.lA>0.005?`${fmt(r.lA)} g of iron is left over`:r.lB>0.005?`${fmt(r.lB)} g of sulphur is left over`:'nothing is left over';
+    out.push(`Before heating, a magnet can still pull the iron out. When the teacher heats it, iron and sulphur <b>join</b> into a new substance, iron sulphide: a <b>compound</b>.`);
+    out.push(`A compound always uses a fixed recipe: 7 g of iron for every 4 g of sulphur. So ${fmt(r.P)} g of iron sulphide forms and ${lo}.`); }
+  else if(k.k==='hom') out.push(`It is <b>evenly mixed</b> (homogeneous): every part looks the same and you cannot see the separate substances.`);
+  else out.push(`It is <b>not evenly mixed</b> (heterogeneous): you can see the sand in the water, and it sinks when you stop stirring.`);
+  out.push(ex.id==='iron'?'Try it: change the two amounts and watch what is left over after heating.':'Try it: change the two amounts and watch the % change, while it stays a mixture.');
+  return out; },
 talk(p,r,ex){ const k=K[ex.id], x=exT(this,ex,'a'), y=exT(this,ex,'b');
   const t2=ex.id==='iron'?tx('t2c',{p:fmt(r.P),l:this.left(r)}):tx(k.k==='hom'?'t2hom':'t2het');
   return [tx('t1',{a:fmt(p.a),b:fmt(p.b),x,y,pa:fmt(r.pa,1)}),t2,tx('t3'),tx('t4.'+ex.id),tx('t5'),tx('t6')]; },

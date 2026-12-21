@@ -29,6 +29,15 @@ examples:[
 calc(p){ const T=M+p.st+p.si+p.li, a=p.h0+p.st, b=a+p.si, e=b+p.li;   // clock times leave out the 1 minute in the mouth
   return {T,a,b,e,pst:p.st/T*100,psi:p.si/T*100,pli:p.li/T*100}; },
 vals(p,r){ return [[tx('v.meal'),clk(p.h0)],[tx('v.a'),clk(r.a)],[tx('v.b'),clk(r.b)],[tx('v.e'),clk(r.e)],[tx('v.T'),fmt(r.T,1)+' h'],[tx('v.pli'),fmt(r.pli,0)+' %'],[tx('v.psi'),fmt(r.psi,0)+' %']]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const out=[], h=v=>fmt(v)+' h';
+  const S={breakfast:'You eat breakfast (idli or pancakes)',enzymes:'You eat your school lunch',villi:'You eat dinner',fibre:'You eat a meal full of fibre (vegetables, fruit, whole grains)'};
+  out.push(`${S[ex.id]||'You eat a meal'} at <b>${clk(p.h0)}</b>. Where is it hours later? (h = hours)`);
+  out.push('<b>Digestion</b> breaks food into tiny pieces the body can use. Food goes one way: mouth → food pipe → stomach → small intestine → large intestine.');
+  out.push(`The stomach churns it: ${clk(p.h0)} + ${h(p.st)} = ${clk(r.a)}. The <b>small intestine</b> soaks the food into the blood: ${clk(r.a)} + ${h(p.si)} = ${clk(r.b)}.`);
+  out.push(`The <b>large intestine</b> takes back water for ${h(p.li)}: waste leaves at ${clk(r.e)}. Total: about 1 minute (mouth) + ${fmt(p.st)} + ${fmt(p.si)} + ${fmt(p.li)} ≈ <b>${fmt(r.T,1)} h</b>, ${fmt(r.pli,0)} % of it in the large intestine.`);
+  out.push('Try it: lower the "time in the large intestine" slider (fibre and water do this) and watch the total time drop.');
+  return out; },
 talk(p,r,ex){ return this._talkG1(p,r,ex).concat([tx('g1t1'),tx('g1t2')]); },
 _talkG1(p,r,ex){ return [tx('t1',{h:clk(p.h0),a:clk(r.a),b:clk(r.b),e:clk(r.e),T:fmt(r.T,1)}),tx('t2',{li:fmt(p.li),p:fmt(r.pli,0)}),tx('t3.'+ex.id),tx('t4',{si:fmt(p.si)})]; },
 draw(c,W,H,p,r,t,ex){

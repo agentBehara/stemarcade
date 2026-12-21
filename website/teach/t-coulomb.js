@@ -53,6 +53,28 @@ calc(p){ const Q1=p.q1*QU[qu(p)], Q2=p.q2*QU[qu(p)], R=Math.max(p.r*RU[ru(p)],1e
 vals(p,r,ex){ const u=qu(p);
   if(ex&&ex.sup) return [[tx('v.q1'),sg(p.q1)+' '+u],[tx('v.q2'),sg(p.q2)+' '+u],[tx('v.r'),fmt(p.r)+' '+ru(p)],[tx('v.FA'),sci(r.F)+' N'],[tx('v.FC'),sci(r.F2)+' N'],[tx('v.Fn'),sci(r.Fn)+' N'],[tx('v.ne'),sci(r.ne)]];
   return [[tx('v.q1'),sg(p.q1)+' '+u],[tx('v.q2'),sg(p.q2)+' '+u],[tx('v.r'),fmt(p.r)+' '+ru(p)],[tx('v.F'),sci(r.F)+' N'],[tx('v.kind'),tx('k.'+r.kind)],[tx('v.F2'),sci(r.F2)+' N'],[tx('v.ne'),sci(r.ne)]]; },
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+// "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
+simple(p,r,ex){ const sm=F=>F>=0.01||F===0?'':F>=1e-6?` (about ${String(+F.toPrecision(2))} N, a tiny force)`:` (a very, very tiny force)`, u=qu(p), d=fmt(p.r)+' '+ru(p), q1=sg(p.q1)+' '+u, q2=sg(p.q2)+' '+u, out=[];
+  const uw={nC:'nC (nanocoulombs: tiny amounts of electric charge)','µC':'µC (microcoulombs: small amounts of electric charge)',C:'C (coulombs: units of electric charge)'}[u];
+  if(ex&&ex.sup){
+    out.push(`Three beads sit on a thread: A and C have ${q1}, B in the middle has ${q2}. A is ${d} from B; C is twice as far. Charges are in ${uw}.`);
+    out.push(`Like charges (both + or both −) push apart; unlike charges pull together. Twice as far away gives only <b>a quarter</b> of the force.`);
+    if(r.kind==='none'){ out.push(`One charge is zero, so there is no electric force at all.`); }
+    else { out.push(`A ${r.kind==='rep'?'pushes B away':'pulls B'} with ${sci(r.F)} N (newtons)${sm(r.F)}. C is twice as far, so its force is a quarter: ${sci(r.F2)} N, the other way.`);
+      out.push(`Forces the opposite way take away: ${sci(r.F)} − ${sci(r.F2)} = <b>${sci(r.Fn)} N</b> on B. Adding forces like this is called <b>superposition</b>.`); }
+    out.push(`Try it: change charge q₁ and watch the green "net force" arrow change.`); return out; }
+  out.push(`The ${exT(this,ex,'a')} has a charge of ${q1} and the ${exT(this,ex,'b')} has ${q2}. They are ${d} apart. Charges are in ${uw}.`);
+  out.push(`<b>Like</b> charges (both + or both −) push apart. <b>Unlike</b> charges (+ and −) pull together. Twice as far apart gives only a quarter of the force.`);
+  if(r.kind==='none') out.push(`One charge is zero, so there is <b>no force</b> between them.`);
+  else { out.push(`Here the signs are ${r.kind==='att'?'opposite, so they <b>attract</b>':'the same, so they <b>repel</b>'}. Coulomb's rule gives <b>${sci(r.F)} N</b> (newtons) on each one${sm(r.F)}.`);
+    out.push(`Twice as far apart, it would drop to a quarter: ${sci(r.F2)} N.`); }
+  if(r.kind==='att') out.push({balloon:`That is why your hair rises toward a rubbed balloon.`,toner:`That is how toner powder sticks to the drum in a photocopier.`,cloud:`When the pull gets too strong, lightning jumps. Stay indoors in a thunderstorm.`,tv:`That is why screens pull in dust so fast.`}[ex.id]);
+  out.push(`Try it: move the distance slider and watch the red "F =" number above the charges change.`);
+  return out; },
 talk(p,r,ex){ const t5=tx('t5',{q:sg(p.q1),u:qu(p),n:sci(r.ne),s:tx(r.Q1<0?'k.gain':'k.lose')}), t6=tx('t6');
   if(ex&&ex.sup) return [tx('t1s',{q1:sg(p.q1),q2:sg(p.q2),u:qu(p),r:fmt(p.r),ru:ru(p),F:sci(r.F),F4:sci(r.F2),Fn:sci(r.Fn)}), tx('t2s'), t5, t6, tx('t4.beads')];
   return [tx('t1',{q1:sg(p.q1),q2:sg(p.q2),u:qu(p),r:fmt(p.r),ru:ru(p),F:sci(r.F)}), tx('t2.'+r.kind), tx('t3',{F2:sci(r.F2)}), tx('t4.'+ex.id), t5, t6, tx('t7')]; },

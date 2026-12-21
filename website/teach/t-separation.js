@@ -38,6 +38,22 @@ vals(p,r,ex){ const f=full(p,ex), v=[[tx('v.meth'),tx('m.'+ex.id)],[tx('v.mp',{x
     [tx('v.mc'),fmt(f.mc)+' g'],[tx('v.R'),fmt(f.R)+' %']];
   if(ex.id==='ink') v.push([tx('v.front'),fmt(10*f.pr)+' cm · Rf 0.8 / 0.55 / 0.3']);
   if(ex.id==='crude') v.push([tx('v.frac'),'40–200 °C']); return v; },
+simple(p,r,ex){ const f=full(p,ex), x=tx('x.'+ex.id), m=fmt(p.m), w=fmt(p.w), out=[];
+  const what={salt:'sea water',water:'muddy water',ink:'ink',crude:'crude oil',kjeldahl:'milk powder',farm:'harvested grain mixed with husk (the dry outer skin)',dairy:'fresh milk'}[ex.id]||'mixture';
+  out.push(`We have ${m} g (grams) of ${what}. ${p.w<50?"Only ":""}${w}% of it is the part we want: ${x}. The process runs for ${fmt(p.t)} min.`);
+  out.push({salt:'<b>Evaporation</b>: heat (or the sun) turns the water into vapour that floats away. Salt cannot, so it stays behind as crystals.',
+    water:'First let the mud sink and pour off the clear top (<b>decanting</b>). Then a <b>filter</b> paper, full of tiny holes, lets water through but stops the sand.',
+    ink:'<b>Chromatography</b>: water creeps up the paper and carries the colours. Each dye sticks to the paper differently, so each stops at its own height.',
+    crude:'<b>Distillation</b>: each liquid boils (turns to gas) at its own temperature. The tower is hot at the bottom and cool at the top, so each part turns back to liquid at its own height.',
+    kjeldahl:'The teacher heats the powder with strong acid in a safe cupboard. This turns its <b>nitrogen</b> (a part of protein) into ammonia gas, which is caught and measured.',
+    farm:'<b>Winnowing</b>: pour the mix from a height in the wind. The light husk blows aside; the heavy grain falls straight down.',
+    dairy:'A <b>centrifuge</b> spins the milk very fast. The heavier skimmed milk is flung outward; the light cream stays near the middle.'}[ex.id]);
+  out.push(`How much ${x} is there? ${m} × ${w} ÷ 100 = <b>${fmt(f.mp)} g</b>.`);
+  const lost=p.loss>0?`${fmt(p.loss)}% gets lost on the way (stuck, spilt or left behind)`:'nothing is lost on the way';
+  out.push(p.t<=0?`At 0 min the process has not started, so nothing is collected yet: <b>0%</b> recovered.`
+    :(f.pr<1?`After ${fmt(p.t)} min the job is only ${fmt(100*f.pr)}% done, and ${lost}.`:`After ${fmt(p.t)} min the job is finished, and ${lost}.`)+` So we collect <b>${fmt(f.mc)} g</b>, which is ${fmt(f.R)}% of the ${x}: this is the <b>recovery</b>.`);
+  out.push('Try it: drag the time slider and watch the amount collected grow.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const f=full(p,ex), x=tx('x.'+ex.id);
   return [tx('t1',{m:fmt(p.m),w:fmt(p.w),x,mp:fmt(f.mp),t:fmt(p.t),mc:fmt(f.mc),R:fmt(f.R)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id,{loss:fmt(p.loss)}),tx('t5'),tx('t6'),tx('t7')]; },
