@@ -41,6 +41,18 @@ vals(p,r,ex){ const u=' '+U(ex), v=[[tx('v.ty'),tx('ty.'+r.ty)],[tx('p.e'),fmt(r
   if(r.ty!=='circ') v.push([tx('v.dir'),'x = '+(r.ty==='par'?P2(r.h-r.a):(r.h?fmt(r.h)+' ± ':'±')+fmt(r.dx))]);
   if(r.ty==='hyp') v.push([tx('v.asy'),'y = ±'+fmt(r.s,3)+'x']);
   return v; },
+simple(p,r,ex){ const u=' '+U(ex), e=fmt(r.e,2), out=[], ty=tx('ty.'+r.ty);
+  out.push({dish:`A satellite dish is curved so all signals bounce to one spot, the receiver.`,orbit:`A planet goes around the Sun on a curved path (distances in AU: 1 AU is the Earth–Sun distance).`,tower:`A power station's cooling tower has curved sides with a narrow waist.`,gallery:`In a whispering gallery, a whisper at one spot is heard clearly at another spot far away.`}[ex.id]
+    +` All these curves come from slicing a cone, and one number, e (the <b>eccentricity</b>), tells which curve. Here e = ${e}: ${r.ty==='ell'?'an':'a'} <b>${ty}</b>.`);
+  out.push(r.ty==='circ'?`e = 0 gives a circle: every point is the same distance, ${fmt(r.a)}${u}, from the centre.`
+    :`Each curve has a special point, the <b>focus</b>, and a line, the <b>directrix</b>. For every point on the curve: distance to focus = ${e} × distance to the line.`);
+  if(r.ty!=='circ') out.push(r.ty==='par'?`e = 1: the point is equally far from both. The focus is ${fmt(r.a)}${u} from the bottom of the curve${ex.id==='dish'?': that is where the receiver goes':''}.`
+    :r.ty==='hyp'?`e is more than 1, so the curve opens out in two arms. Its narrowest width is 2 × ${fmt(r.a)} = ${fmt(2*r.a)}${u}.`
+    :r.ty==='ell'?`e is less than 1, so the curve closes into an oval, ${fmt(2*r.a)}${u} long and ${fmt(2*r.b)}${u} wide. The two foci are ${fmt(2*r.c)}${u} apart.`
+    :`The two foci are ${fmt(2*r.c)}${u} apart.`);
+  if(r.ty==='ell'&&ex.id==='orbit') out.push(`With the Sun at a focus, the planet comes as close as ${fmt(r.near)}${u} and goes as far as ${fmt(r.far)}${u}.`);
+  out.push(`Try it: slide e from 0 up to 2 and watch the circle stretch into an ellipse, open into a parabola at 1, and split into a hyperbola.`);
+  return out; },
 talk(p,r,ex){ const u=U(ex);
   return [tx('t1',{e:fmt(r.e,2),ty:tx('ty.'+r.ty),eq:eqOf(r)}),
     r.ty==='circ'?tx('t2c',{a:fmt(r.a),u}):tx('t2',{e:fmt(r.e,2)}),

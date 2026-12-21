@@ -52,6 +52,19 @@ vals(p,r,ex){ if(r.oi===5) return [['a, b',r.a+', '+r.b],['R = √(a² + b²)',f
   const rows=[['x',fmt(r.x)+'°']]; if(r.oi<2) rows.push(['y',fmt(r.y)+'°']);
   rows.push([tx('v.ang'),OPS[r.oi]+' = '+fmt(r.T)+'°'],['sin x, cos x',d3(r.sx)+', '+d3(r.cx)]); if(r.oi<2) rows.push(['sin y, cos y',d3(r.sy)+', '+d3(r.cy)]);
   rows.push([tx('v.form'),r.expr+' = '+d3(r.v)],[tx('v.dir'),r.fn+' '+fmt(r.T)+'° = '+d3(r.direct)]); return rows; },
+simple(p,r,ex){ const out=[], T=fmt(r.T).replace(/^-/,'−'), x=fmt(r.x), y=fmt(r.y), m=v=>isFinite(v)?d3(v).replace(/^-/,'−'):'undefined (too steep: no value)';
+  if(r.oi===5){ out.push(`Two waves (like two pulls on the tide) add up: ${r.a} × cos x ${r.b<0?'−':'+'} ${Math.abs(r.b)} × sin x.`);
+    out.push(`Two waves of the same rhythm always add to <b>one wave</b>. Its height (amplitude R) is √(a × a + b × b).`);
+    out.push(`R = √(${r.a*r.a} + ${r.b*r.b}) = <b>${fmt(r.R,3)}</b>, and the wave is shifted by ${fmt(r.al,2)}°. So the total swings between −${fmt(r.R,3)} and +${fmt(r.R,3)}.`);
+    out.push(`At x = ${x}° the total is ${m(r.v)}. The peak is at x = ${fmt(r.mx,1)}°.`);
+    out.push(`Try it: change a and b and watch the combined wave grow or shrink.`); return out; }
+  out.push({robot:`A robot arm: the shoulder turns ${x}° and the elbow turns ${y}° more.`,solar:`The sun is at ${x}° and a solar panel faces ${y}°.`,kick:`A football is kicked at ${x}° above the ground.`,roads:`Two roads leave a crossing at ${x}° and ${y}° from east.`,tide:`We look at angles ${x}° and ${y}°.`}[ex.id]
+    +` We need ${r.expr}, where the angle is ${OPS[r.oi]} = ${T}°.`);
+  out.push(`Careful: ${r.fn} of a combined angle is <b>not</b> just the parts added or multiplied. Special formulas (compound-angle rules) build it from the sin, cos or tan of ${r.oi<2?'x and y':'x'}.`);
+  out.push(`Rule: ${r.fl}. With the numbers: ${r.num} = <b>${m(r.v)}</b>.`);
+  out.push(isFinite(r.naive)&&isFinite(r.v)&&Math.abs(r.naive-r.v)>0.0005?`The wrong shortcut would give ${m(r.naive)}, which is different. Check: ${r.fn} ${T}° = ${m(r.direct)}.`:`Check: ${r.fn} ${T}° = ${m(r.direct)}, the same.`);
+  out.push(`Try it: change x and watch both the formula answer and the direct answer change together.`);
+  return out; },
 talk(p,r,ex){ if(r.oi===5){ const o={a:r.a,b:r.b,R:fmt(r.R,3),al:fmt(r.al,2),x:fmt(r.x),v:d3(r.v),mx:fmt(r.mx,1),mn:fmt(r.mn,1),q:r.a>=0?(r.b>=0?'1':'4'):(r.b>=0?'2':'3')};
     return [tx('th.1',o),tx('th.2',o),tx('th.3',o),tx('t4.tide'),tx('t5')]; }
   const o={fl:r.fl,num:r.num,v:d3(r.v),f:r.fn,T:fmt(r.T),d:d3(r.direct),x:fmt(r.x),y:fmt(r.y),naive:d3(r.naive),e:r.expr,

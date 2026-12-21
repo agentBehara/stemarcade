@@ -59,6 +59,25 @@ vals(p,r,ex){ const yu=exT(this,ex,'yu'), tu=exT(this,ex,'tu');
   if(r.mode===1) return [[tx('v.gen'),genS(ex,p)],[tx('v.part'),solS(ex,p.y0,p.k)],['C',sf(ex.m==='cool'?p.y0-ex.Ts:p.y0)],[tx('v.od'),tx('c.od',{o:1,d:1})],[tx('v.sep'),sepS(ex,p)],[exT(this,ex,'ly')+' (t = '+fmt(p.t)+')',sf(y,ex.m==='cool'?1:undefined)+' '+yu]];
   return [[tx('v.de'),deq(ex,p.k)],[exT(this,ex,'ly')+' (t = 0)',sf(p.y0)+' '+yu],['k',fmt(p.k)+' / '+tu],[tx('p.t')+' t',fmt(p.t)+' '+tu],
     [exT(this,ex,'ly')+' (t = '+fmt(p.t)+')',sf(y,ex.m==='cool'?1:undefined)+' '+yu],[tx('v.rate'),sf(rate(ex,p.k,y))+' '+yu+' / '+tu],[tx(ex.m==='grow'?'v.dbl':'v.half'),fmt(r.ln2k)+' '+tu]]; },
+simple(p,r,ex){ const yu=exT(this,ex,'yu'), tu=exT(this,ex,'tu'), ly=exT(this,ex,'ly'), t=fmt(p.t), k=fmt(p.k), out=[], cool=ex.m==='cool', y=mv(ex,p,r,p.t), Y=v=>Math.abs(v)<0.001&&!cool?'almost 0 '+yu:ex.id==='town'?(Math.round(v)===1?'1 person':sf(Math.round(v))+' people'):sf(v,cool?1:undefined)+' '+yu, t1=tu.replace(/s$/,'');
+  out.push({tea:`A cup of tea at ${fmt(p.y0)} °C cools in a ${ex.Ts} °C room.`,town:`A town has ${Y(p.y0)} and grows by about ${fmt(p.k*100)} % a year.`,medicine:`A patient has ${sf(p.y0)} mg of a medicine in the body; it leaves at a rate of ${fmt(p.k*100)} % per hour. (General science only: always follow the doctor.)`,savings:`Savings of ${sf(p.y0)} units grow by ${fmt(p.k*100)} % a year, added all the time.`}[ex.id]);
+  if(r.mode===4){ const n=Math.round(+p.es||5), E=euler(ex,p,n), yv=val(ex,p.y0,p.k,p.t);
+    out.push(`A <b>differential equation</b> tells how fast something changes. <b>Euler's method</b> walks forward in small steps: new value = old value + step × rate.`);
+    out.push(`With ${n} ${n===1?'step':'steps'} of ${fmt(E.h,4)} ${tu} we reach ${Y(E.y)} at t = ${t}. The exact answer is ${Y(yv)}.`);
+    out.push(`Try it: use more steps and watch the step path hug the true curve.`); return out; }
+  if(r.mode===5){ const K=+p.K||1000, P=logi(p.y0,p.k,K,p.t);
+    out.push(`Real growth slows down when space or food runs short. The most the place can hold is K = ${sf(K)} ${yu}.`);
+    out.push(`Growth is fast at first, slowest near the limit: after ${t} ${tu} we have about <b>${Y(P)}</b>.`);
+    out.push(`Try it: change K and watch the S-shaped curve flatten at a new height.`); return out; }
+  if(r.mode===3){ out.push(`This mode studies a different kind of rule, dy/dx = (x${tm(r.hb,'y')}) ÷ x, solved by writing y = v × x.`);
+    out.push(`Starting from y = ${fmt(r.hy)} at x = 1, the solution gives y = <b>${sf(r.hyx,3)}</b> at x = ${fmt(r.hx)}.`);
+    out.push(`Try it: change the starting value and watch the curve move.`); return out; }
+  out.push(`A <b>differential equation</b> is a rule for how fast something changes. Here: the rate depends on ${cool?'the gap between the tea and the room':'how much there is now'}. ${cool?'Bigger gap, faster cooling.':ex.m==='grow'?'More now means faster growth.':'More now means faster loss.'}`);
+  if(r.mode===2) out.push(`An extra steady ${r.q<0?'loss':'input'} of ${fmt(Math.abs(r.q))} ${yu} per ${t1} is added. After ${t} ${tu}: <b>${Y(y)}</b>.`);
+  else { out.push(`The rate number is k = ${k}${cool?'':` (${fmt(p.k*100)} %)`} per ${t1}. After ${t} ${tu} the ${ly} is <b>${Y(y)}</b>.`);
+    out.push(cool?(Math.abs(y-ex.Ts)<0.05?`The tea has reached room temperature, ${ex.Ts} °C: no gap, no more change.`:p.y0<ex.Ts?`The tea starts colder than the room, so it <b>warms up</b> toward ${ex.Ts} °C, fast at first and then slowly.`:p.t>0?`Now the gap to the room is ${fmt(y-ex.Ts,1)} °C, so it cools more slowly than at first.`:`The gap to the room is ${fmt(y-ex.Ts,1)} °C now, so it starts cooling fast.`):`It ${ex.m==='grow'?'doubles':'halves'} every ${fmt(r.ln2k)} ${tu}, whatever the starting amount.`); }
+  out.push(`Try it: move the time slider and watch the dot slide along the curve.`);
+  return out; },
 talk(p,r,ex){ const yu=exT(this,ex,'yu'), tu=exT(this,ex,'tu');
   if(r.mode===4){ const n=Math.round(+p.es||5), E=euler(ex,p,n), y=val(ex,p.y0,p.k,p.t), o={n,h:fmt(E.h,4),E:sf(E.y,3),Y:sf(y,3),e:sf(Math.abs(y-E.y),3),yu,tu,t:fmt(p.t)}; return [tx('te1',o),tx('te2'),tx('te3'),tx('te4',o)]; }
   if(r.mode===5){ const K=+p.K||1000, P=logi(p.y0,p.k,K,p.t), o={K:sf(K),K2:sf(K/2),P:sf(P,3),t:fmt(p.t),k:fmt(p.k),R:sf(p.k*K/4,3),yu,tu,tm:p.y0<K?fmt(Math.log((K-p.y0)/p.y0)/p.k,3):'—'}; return [tx('tl1',o),tx('tl2'),tx(p.y0<K/2?'tl3':'tl3b',o),tx('tl4')]; }

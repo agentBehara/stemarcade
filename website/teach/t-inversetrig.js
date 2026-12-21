@@ -28,6 +28,14 @@ calc(p){ const i=fOf(p), x=clamp(isFinite(+p.x)?+p.x:0,-3,3), ok=i===2||Math.abs
 vals(p,r,ex){ return [[tx('p.fn'),r.f],['x',fmt(r.x,3)],[tx('v.th'),r.ok?fmt(r.th)+'°':tx('nodom')],[tx('v.rad'),r.ok?fmt(r.th/180,3)+'π':'—'],
   [tx('v.rg'),RG[r.i]],[tx('v.dom'),DOM[r.i]],[tx('v.chk'),r.ok?r.r+' '+fmt(r.th)+'° = '+fmt(r.x,3):'—'],[tx('v.oth'),r.ok?fmt(r.oth)+'°':'—'],
   [tx('v.id'),r.i<2?'sin⁻¹x + cos⁻¹x = 90°':'tan⁻¹(−x) = −tan⁻¹x']]; },
+simple(p,r,ex){ const M=v=>fmt(v).replace(/^-/,'−'), X=fmt(r.x,3).replace(/^-/,'−'), out=[], nm={sin:'opposite side ÷ slope side (hypotenuse)',cos:'side along the ground ÷ slope side (hypotenuse)',tan:'height ÷ length along the ground'}[r.r];
+  out.push({ramp:`A loading ramp rises ${X} m for every 1 m along the ground. How steep is it?`,ladder:`A ladder's foot stands out from the wall by ${X} of its length. What angle does it make with the ground?`,kite:`A kite string: the kite's height is ${X} of the string's length. What angle does the string make?`,calc:`A calculator is asked for ${r.f}(${X}).`}[ex.id]);
+  out.push(`Normal trig turns an angle into a ratio. The <b>inverse</b> (written ${r.f}) runs it <b>backwards</b>: ratio in, angle out. Here ${r.r} means ${nm}.`);
+  if(!r.ok){ out.push(`But ${r.r} of an angle is never bigger than 1 or smaller than −1, so ${r.f}(${X}) has <b>no answer</b>.`); out.push(`Try it: bring x between −1 and 1 and watch the angle appear.`); return out; }
+  out.push(`${r.f}(${X}) = <b>${M(r.th)}°</b>. Check: ${r.r} ${M(r.th)}° = ${X}.`);
+  out.push(`Other angles have the same ${r.r} (like ${M(r.oth)}°), so the calculator always picks one agreed answer, between ${RG[r.i].replace(' ≤ θ ≤ ',' and ').replace(' < θ < ',' and ')}.${ex.id==='ladder'?' Safety tip: a ladder is safest at about 75° to the ground.':''}`);
+  out.push(`Try it: switch between sin⁻¹, cos⁻¹ and tan⁻¹ and watch the gold angle in the triangle change.`);
+  return out; },
 talk(p,r,ex){ const X=fmt(r.x,3);
   return [r.ok?tx('t1',{f:r.f,x:X,r:r.r,th:fmt(r.th)}):tx('t1n',{f:r.f,x:X,r:r.r}),
     r.ok?tx('t2',{th:fmt(r.th),oth:fmt(r.oth),x:X,rg:RG[r.i]}):tx('t2n',{f:r.f}),

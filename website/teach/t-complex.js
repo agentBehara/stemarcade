@@ -36,6 +36,13 @@ calc(p){ const a=z0(+p.a||0), b=z0(+p.b||0), n=nOf(p), m=Math.hypot(a,b);
   return {a,b,n,m,th,al,qd,wa:z0(w[0]),wb:z0(w[1]),sa:z0(a*a-b*b),sb:z0(2*a*b)}; },
 vals(p,r,ex){ return [['z',cs(r.a,r.b)],[tx('v.mod'),fmt(r.m)],[tx('v.arg'),fmt(r.th)+'° = '+fmt(r.th/180,3)+'π'],[tx('v.conj'),cs(r.a,-r.b)],
   [tx('v.q'),tx('qd'+r.qd)],['z²',cs(r.sa,r.sb)],['i'+SUP[r.n],r.n===0?'1':r.n===1?'i':r.n===2?'−1':'−i'],[tx('v.w'),cs(r.wa,r.wb)]]; },
+simple(p,r,ex){ const M=v=>fmt(v).replace(/^-/,'−'), z=cs(r.a,r.b), a=M(r.a), b=M(r.b), sq=v=>v<0?'('+fmt(v).replace('-','−')+')²':fmt(v)+'²', out=[], tn=['no turn','a quarter turn','a half turn','three quarter turns'][r.n];
+  out.push({phasor:`Engineers draw an AC voltage as an arrow: ${a} across a resistor and ${b} across a coil, at right angles.`,rotate:`A game character stands at the point (${a}, ${b}) and must turn about the centre.`,roots:`No ordinary number squared gives −1, so x² + 1 = 0 seems impossible. Mathematicians invent <b>i</b>, with i × i = −1.`,argand:`We draw z = ${z} on the board.`}[ex.id]);
+  out.push(`A <b>complex number</b> z = a + bi is a point on a map: a steps right (real part) and b steps up (imaginary part, the "i" direction). Here z = ${z}.`);
+  out.push(r.m<1e-9?`z = 0 sits right at the centre: its length is 0.`:`Its length (distance from the centre, |z|) uses Pythagoras: √(${sq(r.a)} + ${sq(r.b)}) = <b>${fmt(r.m)}</b>. Its angle from the right-pointing axis is ${M(r.th)}°.`);
+  out.push(`Multiplying by i turns the point a quarter turn (90°) anticlockwise. With ${tn}, z × i${SUP[r.n]} = <b>${cs(r.wa,r.wb)}</b>.`);
+  out.push(`Try it: change n (the number of turns) and watch the red point jump around the centre by 90° each time.`);
+  return out; },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ return [tx('t1',{z:cs(r.a,r.b),a:fmt(r.a),b:fmt(r.b)}),tx('t2',{a:fmt(r.a),b:fmt(r.b),m:fmt(r.m),th:fmt(r.th)}),
   tx('t3.'+ex.id,{m:fmt(r.m),a:fmt(r.a),b:fmt(r.b),ra:fmt(z0(-r.b)),rb:fmt(r.a),z:cs(r.a,r.b),z2:cs(r.sa,r.sb),q:tx('qd'+r.qd),th:fmt(r.th),c:cs(r.a,-r.b)}),

@@ -49,6 +49,21 @@ vals(p,r,ex){ const D=['Δ = ad − bc',`${fmt(r.a)} × ${fmt(r.d)} − ${fmt(r.
     [tx('v.area'),fmt(r.A)+' '+exT(this,ex,'u')],[tx('v.col'),tx(r.z?'v.yes':'v.no')]];
   return [[tx('v.mode'),tx('m.0')],['A',`[${fmt(r.a)} ${fmt(r.b)}; ${fmt(r.c)} ${fmt(r.d)}]`],D,[tx('v.scale'),'× '+fmt(r.S)],
     [tx('v.orient'),tx(r.z?'v.flat':r.D>0?'v.keep':'v.flip')]]; },
+simple(p,r,ex){ const f=v=>fmt(v).replace(/^-/,'−'), P=v=>v<0?'('+f(v)+')':f(v), out=[], q=(v,a,b)=>f(v)+' '+(v===1?a:b), dl=`${P(r.a)} × ${P(r.d)} − ${P(r.b)} × ${P(r.c)} = <b>${f(r.D)}</b>`;
+  out.push({stall:`At a fruit stall, bill 1: ${q(r.a,'apple','apples')} and ${q(r.b,'banana','bananas')} cost ${f(r.e)}. Bill 2: ${q(r.c,'apple','apples')} and ${q(r.d,'banana','bananas')} cost ${f(r.f)}. What does each fruit cost?`,
+    map:`A triangular garden on a school map has corners ${pt(...r.P)}, ${pt(...r.Q)} and ${pt(...r.R)}.`,poles:`Three street-light poles stand at ${pt(...r.P)}, ${pt(...r.Q)} and ${pt(...r.R)}. Are they in a straight line?`,
+    press:`A factory press stretches a square stamp using the four numbers ${f(r.a)}, ${f(r.b)}, ${f(r.c)}, ${f(r.d)}.`,turn:`A game turns a picture using the four numbers ${f(r.a)}, ${f(r.b)}, ${f(r.c)}, ${f(r.d)}.`}[ex.id]);
+  out.push(`A <b>determinant</b> is one number made from a 2 × 2 table [a b; c d]: cross-multiply and subtract, a × d − b × c. It tells how much areas get bigger.`);
+  if(r.m===3){ out.push(`For a 3 × 3 table, use the top row: each number times the little 2 × 2 determinant left when you cover its row and column, with signs + − +.`);
+    out.push(`${f(r.a)} × ${P(r.cof[0])} + ${P(r.b)} × ${P(r.cof[1])} + ${P(r.e)} × ${P(r.cof[2])} = <b>${f(r.D3)}</b>.`);
+    out.push(`Try it: make one row a copy of another and watch the determinant become 0.`); return out; }
+  out.push(`Δ = ${dl}.${r.m===2?` (a, c) and (b, d) are the steps from the first point to the other two.`:''}`);
+  if(r.m===1) out.push(r.z?`Δ = 0, so the two bills don't give one answer (${r.same?'too many answers':'no answer'}).`:`Cramer's rule: swap in the right-hand numbers. ${ex.id==='stall'?'apple ':''}x = ${f(r.Dx)} ÷ ${P(r.D)} = <b>${f(r.x)}</b>, ${ex.id==='stall'?'banana ':''}y = ${f(r.Dy)} ÷ ${P(r.D)} = <b>${f(r.y)}</b>.`);
+  else if(r.m===2) out.push(r.z?`Δ = 0: the triangle is squashed flat, so the three points are <b>in a straight line</b>.`:`Triangle area = half of |Δ| = <b>${fmt(r.A)} ${exT(this,ex,'u')||'square units'}</b>. Not 0, so the points are not in a line.`);
+  else if(r.m===4) out.push(r.z?`Δ = 0, so the table has no "undo" (inverse): the shape was squashed flat.`:`The "undo" table (inverse) is [d −b; −c a] ÷ Δ = ${M2(r.inv)}.`);
+  else out.push(r.z?`Δ = 0: every shape is squashed <b>flat</b> into a line.`:`Every area is multiplied by ${fmt(r.S)}${r.D<0?', and the picture is flipped like a mirror image':''}.${Math.abs(r.S-1)<1e-9?' Area stays the same.':''}`);
+  out.push(`Try it: change d and watch the gold area number change; find a value that makes Δ = 0.`);
+  return out; },
 talk(p,r,ex){ return this.talkB(p,r,ex).concat(GAT.call(this,p,r,ex)); },
 talkB(p,r,ex){ const o={a:fmt(r.a),b:fmt(r.b),c:fmt(r.c),d:fmt(r.d),e:fmt(r.e),f:fmt(r.f),D:fmt(r.D),Dx:fmt(r.Dx),Dy:fmt(r.Dy),x:fmt(r.x),y:fmt(r.y),
     S:fmt(r.S),A:fmt(r.A),P:pt(...r.P),Q:pt(...r.Q),R:pt(...r.R),u:exT(this,ex,'u')};

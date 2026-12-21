@@ -30,6 +30,15 @@ calc(p){ return {}; },
 vals(p,r,ex){ const d=dist(p,ex);
   return [[exT(this,ex,'lv'),fmt(p.v)],[tx('p.p'),fmt(p.p)+'%'],['x : P(x)',d.D.map(([x,q])=>fmt(x)+' : '+fmt(q,3)).join(' · ')],['E(X)',fmt(d.E)],['σ',fmt(d.sd)],
     [exT(this,ex,'ln')+' n',fmt(p.n)],['n × E(X)',fmt(d.tot)]]; },
+simple(p,r,ex){ const d=dist(p,ex), E=fmt(d.E), ln=exT(this,ex,'ln'), out=[], sh=d.D.filter(([x,q])=>q>0), sum=(sh.length>4?sh.slice(0,3).map(([x,q])=>fmt(x)+' × '+fmt(q,3)).join(' + ')+' + …':sh.map(([x,q])=>fmt(x)+' × '+fmt(q,3)).join(' + '));
+  out.push({dice:`In a dice game, a six is worth ${fmt(p.v)} points and other faces score their number.`,raffle:`At a school fair raffle, the top prize is worth ${fmt(p.v)} and the chance of winning it is ${fmt(p.p)} %.`,insurance:`A phone repair costs ${fmt(p.v)}, and there is a ${fmt(p.p)} % chance a phone needs one in a year.`,
+    cricket:`In cricket, a ball can give 0, 1, 2, 3, 4 or 6 runs; a six (${fmt(p.v)} runs) happens ${fmt(p.p)} % of the time.`,survey:`A class survey counts brothers and sisters; ${fmt(p.p)} % of students have ${fmt(p.v)}.`}[ex.id]
+    +` A <b>random variable</b> is a number decided by chance, like ${exT(this,ex,'lx')}.`);
+  out.push(`The <b>expected value</b> is the long-run average: multiply each possible value by its chance, then add.`);
+  out.push(`${sum} = ${E}. So, on average, the ${exT(this,ex,'lx')} is <b>${E}</b>.`);
+  out.push(`Over ${fmt(p.n)} ${p.n===1?ln.replace(/s$/,''):ln}, expect about ${fmt(p.n)} × ${fmt(d.E,2)} = <b>${fmt(d.tot)}</b> in total. Single results still jump around.`);
+  out.push(`Try it: change the chance of the special outcome and watch its bar and the gold E(X) line move.`);
+  return out; },
 talk(p,r,ex){ const d=dist(p,ex), v={E:fmt(d.E),sd:fmt(d.sd),tot:fmt(d.tot),n:fmt(p.n),ln:exT(this,ex,'ln'),v:fmt(p.v),sum:d.D.map(([x,q])=>fmt(x)+' × '+fmt(q,3)).join(' + ')};
   return [tx('t1',v),tx('t2',v),tx('t3.'+ex.id,v),tx('t4'),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){
