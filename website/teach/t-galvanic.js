@@ -35,6 +35,15 @@ calc(p){ return {n:p.n,R:p.R}; },
 vals(p,r,ex){ const I=info(p,ex), d=I.d;
   return [[tx('v.an'),tx(ex.id+'.an')],[tx('v.ca'),tx(ex.id+'.ca')],['E₊ − E₋',fmt(d.ec)+' − ('+fmt(d.ea)+') = '+fmt(I.E)+' V'],[tx('v.Et',{n:p.n}),fmt(I.Et)+' V'],
     [tx('v.r'),fmt(I.rt)+' Ω'],[tx('v.I'),amp(I.I)],[tx('v.V'),fmt(I.V)+' V'],[tx('v.W'),fmt(I.W)+' W'],[tx('v.cn'),CN[ex.id]||CN.aa]]; },
+simple(p,r,ex){ const I=info(p,ex), d=I.d, n=p.n, R=fmt(p.R), an=tx(ex.id+'.an'), ca=tx(ex.id+'.ca'), out=[];
+  out.push({aa:'A torch runs on AA cells.',lead:'A car starts with a lead–acid battery (it holds acid: only trained people open it).',lemon:'A lemon cell, set up by a teacher (never eat the lemon afterwards).',liion:'A phone runs on a lithium-ion battery (a swollen battery goes to an adult, never pressed).',fuel:'A city bus runs on hydrogen fuel cells.',clock:'A wall clock runs on a dry cell.'}[ex.id]
+    +` On the board: ${n>1?n+' cells in a row':'1 cell'}, powering a load of ${R} Ω (ohms: how hard it is for current to flow).`);
+  out.push(`A <b>cell</b> turns a chemical reaction into electricity. The ${an} side gives away electrons (tiny charged particles); they flow through the wire to the ${ca} side, powering the device on the way.`);
+  out.push(`Each cell pushes ${fmt(d.ec)} − (${fmt(d.ea).replace('-','−')}) = <b>${fmt(I.E)} V</b> (volts: the electric push).`+(n>1?` Cells in a row add up: ${n} × ${fmt(I.E)} = <b>${fmt(I.Et)} V</b>.`:''));
+  out.push(`Current = push ÷ all the resistance: ${fmt(I.Et)} ÷ (${R} + ${fmt(I.rt)} inside the cells) = <b>${amp(I.I)}</b>${I.I<0.1?' (milliamps: thousandths of an amp)':''}, and the load gets ${fmt(I.V)} V.`
+    +(I.rt>p.R?' The cells\' own resistance is bigger than the load\'s, so most of the push is wasted inside them.':''));
+  out.push('Try it: add more cells in a row and watch the voltage and the current grow.');
+  return out; },
 talk(p,r,ex){ const I=info(p,ex), d=I.d;
   return [tx('t1',{an:tx(ex.id+'.an'),ca:tx(ex.id+'.ca')}),tx('t2',{ec:fmt(d.ec),ea:fmt(d.ea),E:fmt(I.E),n:p.n,Et:fmt(I.Et)}),
     tx('t3',{R:fmt(p.R),rt:fmt(I.rt),Et:fmt(I.Et),I:amp(I.I),V:fmt(I.V)}),tx('t4.'+ex.id),tx('t5',{cn:CN[ex.id]||CN.aa,E:fmt(I.E)}),tx('t6',{E:fmt(I.E)})]; },

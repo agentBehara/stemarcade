@@ -25,6 +25,17 @@ examples:[
 ],
 calc(p){ const y=yld(p.T,p.P); return {y,r:rate(p.T),c:p.P/200,made:y/100*50}; },
 vals(p,r){ return [[tx('p.T'),fmt(p.T)+' °C'],[tx('p.P'),fmt(p.P)+' '+tx('u.atm')],[tx('v.y'),fmt(r.y,1)+' %'],[tx('v.r'),fmt(r.r,2)+'×'],[tx('v.c'),fmt(r.c,2)+'×'],[tx('v.made'),fmt(r.made,1)+' t']]; },
+simple(p,r,ex){ const T=fmt(p.T), P=fmt(p.P), out=[];
+  out.push({factory:'A fertiliser factory makes ammonia from nitrogen (from the air) and hydrogen.',urea:'Farmers spread urea, a fertiliser made from ammonia.',temp:'Should the ammonia factory run cooler or hotter?',cost:'Should the ammonia factory squeeze the gas harder?'}[ex.id]
+    +` On the board: ${T} °C and ${P} atm (atmospheres: ${P} times normal air pressure).`);
+  out.push('Nitrogen + hydrogen ⇌ ammonia runs <b>both ways</b> at once. Making ammonia gives out heat and turns 4 gas molecules into 2, so <b>cooler</b> and <b>higher pressure</b> both give more ammonia. But cooler is slower, and high pressure is costly.');
+  out.push(`Here the gas ends up about <b>${fmt(r.y,1)}% ammonia</b>: from 50 tonnes of gas, about ${fmt(r.made,1)} tonnes of ammonia in one pass. The rest goes round again.`);
+  const v=[]; if(p.T<400) v.push('lots of ammonia, but far too slow: the iron catalyst (the helper that speeds it up) barely works'); else if(p.T>500) v.push('fast, but little ammonia forms');
+  if(p.P>300) v.push('the thick steel and big pumps cost much more and are riskier'); else if(p.P<120) v.push('cheap to run, but less ammonia');
+  out.push(`Speed: ${Math.abs(r.r-1)<0.005?'the same as at 450 °C':`<b>${fmt(r.r,2)} ×</b> as fast as at 450 °C`}. Cost of pressure: ${Math.abs(r.c-1)<0.005?'the same as at 200 atm':`<b>${fmt(r.c,2)} ×</b> as much as at 200 atm`}. `
+    +(v.length?v.join('; ').replace(/^./,x=>x.toUpperCase())+'.':Math.abs(p.T-450)<=30&&Math.abs(p.P-200)<=50?'This is close to the real compromise: about 450 °C and 200 atm.':'A middle choice: not too slow, not too costly.'));
+  out.push('Try it: drag the temperature down and watch the yield climb on the curve while the speed drops.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{T:fmt(p.T),P:fmt(p.P),y:fmt(r.y,1)}),tx('t2',{T:fmt(p.T),r:fmt(r.r,2)}),tx('t3',{P:fmt(p.P),c:fmt(r.c,2)}),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H);

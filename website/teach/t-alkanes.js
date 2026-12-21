@@ -35,6 +35,16 @@ calc(p){ const k=Math.max(0,BONDS.indexOf(p.bond)); let n=Math.round(p.n); if(k&
   return {n,k,h,M,f:fmlk(n,k),nm:k?tx('nk.'+k,{n}):nm(n),bp:BP[n-1],st:st(n),mol,co2:mol*n*44,h2o:mol*h/2*18,o2:mol*(n+h/4)*32,eq:combk(n,k)}; },
 vals(p,r){ return [[tx('v.name'),r.nm],[tx('v.f'),r.f],[tx('v.M'),tx('u.gmol',{M:fmt(r.M)})],[tx('v.bp'),fmt(r.bp)+' °C'],[tx('v.st'),tx('st.'+r.st)],
   [tx('v.o2',{m:fmt(p.m)}),fmt(r.o2)+' g'],[tx('v.co2',{m:fmt(p.m)}),fmt(r.co2)+' g']]; },
+simple(p,r,ex){ const m=fmt(p.m), out=[];
+  out.push({lpg:'Cooking gas (LPG) is mostly butane and propane.',cng:'CNG buses run on methane gas.',petrol:'Petrol is mostly octane and similar fuels.',candle:'Candle wax is made of very long alkanes.',ethane:'Ethane is found in natural gas.',unsat:'A teacher tests a gas with orange bromine water (gloves on).'}[ex.id]
+    +` On the board: <b>${r.nm}</b>, formula ${r.f}, and ${m} g of it is burned.`);
+  out.push('<b>Alkanes</b> are chains of carbon atoms joined by single bonds, with hydrogen atoms all around. Each carbon makes 4 bonds, so a chain of n carbons carries 2 × n + 2 hydrogens. Each longer chain adds one CH₂.');
+  out.push(r.k?`This one has a ${r.k===1?'double':'triple'} bond, so it is <b>not</b> an alkane: it is <b>unsaturated</b> and has ${2*r.k} fewer hydrogens: ${r.n} carbons, ${r.h} hydrogens. It turns orange bromine water colourless; an alkane leaves it orange.`
+    :`${r.n} carbon${r.n>1?'s':''} → 2 × ${r.n} + 2 = ${r.h} hydrogens: <b>${r.f}</b>, weighing 12 × ${r.n} + ${r.h} = ${fmt(r.M)} g per mole.`);
+  out.push(`Longer chains cling together more, so they boil hotter. ${r.k?'Its chain boils at about':'It boils at'} ${fmt(r.bp).replace('-','−')} °C, so at room temperature (25 °C) it is a <b>${tx('st.'+r.st)}</b>.`);
+  out.push(`Burning ${m} g uses ${fmt(r.o2)} g of oxygen and makes <b>${fmt(r.co2)} g of carbon dioxide</b>: more than the fuel itself, because the oxygen from the air joins on.`);
+  out.push('Try it: drag the number of carbon atoms and watch the chain grow and the boiling point climb.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{nm:r.nm,f:r.f,n:r.n,h:r.h,M:fmt(r.M)}),tx('t2',{bp:fmt(r.bp),st:tx('st.'+r.st)}),tx('t3',{f:r.f,f2:fmlk(Math.min(r.n+1,31),r.k)}),tx('t4.'+ex.id),tx('t5'),tx('t6'),tx('t7'),tx('t8'),tx(r.k?'tu':'ts',{f:r.f})]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H);

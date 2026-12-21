@@ -30,6 +30,19 @@ calc(p){ const d=D[p.met]||D.Fe, cm=p.ore*p.pct/100, f=d.k*d.Mm/d.Mc, m=cm*f, cK
   return {d,cm,f,m,cK,gas,el,w:p.ore-m,rk:SER.indexOf(p.met)+1,rc:SER.indexOf('C')+1}; },
 vals(p,r){ const d=r.d; return [[tx('v.meth'),tx('m.'+d.meth)],[tx('v.ore'),tx('o.'+p.met)],[tx('v.cmp'),mf(r.cm)+' '+d.cmp],[tx('v.metal'),mf(r.m)+' '+p.met],
   [tx('v.c'),mf(r.cK)],[tx('v.gas'),d.gas?mf(r.gas)+' '+d.gas:'0'],[tx('v.el'),fmt(r.el)+' MJ'],[tx('v.waste'),mf(r.w)]]; },
+simple(p,r,ex){ const d=r.d, NM={Fe:'iron',Al:'aluminium',Cu:'copper',Zn:'zinc',Au:'gold'}, nm=NM[p.met]||'iron', out=[];
+  out.push({iron:'A blast furnace makes iron for steel.',cans:'Drink cans need aluminium.',wire:'Electric wires need copper.',gold:'Someone pans for gold in a river.'}[ex.id]
+    +(d.meth==='n'?` On the board: ${fmt(p.ore)} kg of river sand, and ${fmt(p.pct)}% of it is gold grains.`:` On the board: ${fmt(p.ore)} kg of ore (${tx('o.'+p.met)}), and ${fmt(p.pct)}% of it is the useful compound.`));
+  out.push('Most metals are locked in rocks called <b>ores</b>, often joined to oxygen. The <b>reactivity series</b> ranks how strongly metals hold on to oxygen. Carbon can steal oxygen from metals below it; metals above carbon need electricity; the least reactive, like gold, are found pure.');
+  out.push(d.meth==='c'?`${nm[0].toUpperCase()+nm.slice(1)} is <b>below carbon</b>, so heating the ore with carbon takes the oxygen away and leaves the metal.`
+    :d.meth==='e'?'Aluminium is <b>above carbon</b>: carbon cannot take its oxygen, so the melted ore is split with electricity (<b>electrolysis</b>).'
+    :'Gold is at the very <b>bottom</b>: it does not react with air or water, so it is already pure metal and only has to be washed out of the sand.');
+  out.push(`${d.cmp} in the ore: ${fmt(p.ore)} kg × ${fmt(p.pct)}% → ${mf(r.cm)}. `+(d.meth==='n'?`That is all gold: <b>${mf(r.m)}</b>.`:`Only ${fmt(r.f*100)}% of that is metal, so you get <b>${mf(r.m)} of ${nm}</b>.`)+` The other ${mf(r.w)} is waste (rock`+(d.meth==='n'?' and sand).':' and the oxygen taken away).'));
+  out.push(d.meth==='c'?`It uses about ${mf(r.cK)} of carbon and gives off ${mf(r.gas)} of ${d.gas} gas`+(d.gas==='CO'?' (poisonous, so it is burned off).':' (a greenhouse gas).')
+    :d.meth==='e'?`It needs about ${fmt(r.el)} MJ (megajoules) of electricity, which is why recycling cans saves so much energy.`
+    :`Gold is very heavy, so when the pan is swirled the light sand washes away and the gold stays at the bottom.`);
+  out.push('Try it: pick another metal and see which method the reactivity ladder on the right chooses.');
+  return out; },
 talk(p,r,ex){ const d=r.d;
   return [tx('t1.'+d.meth,{met:p.met,eq:d.eq}),tx('t2',{ore:fmt(p.ore),pct:fmt(p.pct),cmp:d.cmp,cm:mf(r.cm),m:mf(r.m),met:p.met,w:mf(r.w)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

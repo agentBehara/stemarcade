@@ -66,6 +66,17 @@ vals(p,r,ex){ const I=info(p);
     [tx('v.col'),I.cn],[tx('v.ab'),I.an],['c',fmt(I.c)+' M'],['A = ε c l',fmt(I.A,3)],[tx('v.T'),fmt(I.T)+' %'],
     ...(r.vw===V1?[[tx('v.r'),RAD[I.d.i]+' pm'],['IE₁',IE1[I.d.i]+' '+tx('u.kj')],[tx('v.mp'),MP[I.d.i]+' °C']]:[]),
     ...(r.vw===V2?[['Cr',CRP.map(a=>a[0]+' ('+(a[1]>0?'+':'')+a[1]+')').join(' → ')],['Mn',MNP.map(a=>a[0]+' ('+'+'+a[1]+')').join(' → ')]]:[])]; },
+simple(p,r,ex){ const I=info(p), d=I.d, out=[], conc=I.c<0.1?`${fmt(I.c*1000)} millimoles per litre`:`${fmt(I.c)} M (moles per litre)`;
+  out.push({gem:'Rubies get their red colour from a little chromium.',steel:'Steel is mostly iron.',lab:'Copper sulfate solution is bright blue (school lab, with a teacher).',exhaust:'Car exhaust cleaners use metals from the same family as nickel.',cycle:'Light, strong bike frames use titanium.',tanning:'Tanneries make leather with chromium salts (strict safety: some chromium compounds are toxic).',pinki:'A pale pink permanganate wash is made by adults, only as the pack says.'}[ex.id]
+    +` On the board: <b>${I.ion}</b> ions (${I.el} that has lost ${d.o} electrons), dissolved at ${conc}.`);
+  out.push('<b>Transition metals</b> sit in the middle block of the periodic table. Their outer electrons sit in five <b>d-slots</b> (d-orbitals) that hold up to 10. If the slots are part-filled, an electron can soak up one colour of light and jump up, so we see the colours left over.');
+  out.push(`${I.el[0].toUpperCase()+I.el.slice(1)} has ${I.g} outer electrons; losing ${d.o} leaves <b>${I.dn} d-electron${I.dn===1?'':'s'}</b>`+(I.n?`, ${I.n===I.dn?(I.n===1?'and it is':'all'):I.n+' of them'} unpaired (alone in a slot, which makes the ion slightly magnetic).`:', none of them unpaired, so the ion is not magnetic.'));
+  out.push(I.colr?`So it soaks up ${I.an} light and the solution looks <b>${I.cn}</b>. `+(I.T<1?'At this strength almost none of that light gets through 1 cm of it, so it looks deep and dark.':`At this strength ${fmt(I.T)}% of that light gets through 1 cm of it`+(I.T>90?', so the colour is very pale.':'; a stronger solution looks darker.'))
+    :`With ${I.dn===0?'no':'all 10'} d-slots ${I.dn===0?'filled':'full'}, no jump is possible, so the solution is <b>colourless</b>.`);
+  if(r.vw===V1) out.push(`Trends view: ${I.sym} atoms are ${RAD[d.i]} pm across (picometres: very tiny) and the metal melts at ${MP[d.i]} °C. Most transition metals are hard with high melting points.`);
+  if(r.vw===V2) out.push('Factory view: chromium ore is turned into orange potassium dichromate, and manganese ore into purple potassium permanganate. These are made only in industry.');
+  out.push('Try it: pick another metal ion and watch the colour of the solution change.');
+  return out; },
 talk(p,r,ex){ const I=info(p);
   const t2=I.colr?tx('t2',{d:I.dn,n:I.n,mu:fmt(I.mu,2),ab:I.an,col:I.cn}):tx('t2z',{d:I.dn,mu:fmt(I.mu,2)});
   const out=[tx('t1',{ion:I.ion,el:I.el,o:I.d.o,atom:I.atom,cfg:I.cfg}),t2+' '+tx('t2c',{c:fmt(I.c),A:fmt(I.A,3),T:fmt(I.T)}),tx('t3'),tx('t4.'+ex.id)];

@@ -31,6 +31,19 @@ examples:[
 calc(p){ const pA=p.P*p.x/100; return {pA,pB:p.P-pA}; },
 vals(p,r,ex){ const [A,B]=G[ex.id]||G.scuba;
   return [[tx('v.P'),fmt(p.P)+' kPa'],[tx('v.x',{A}),fmt(p.x,1)+' %'],['p('+A+')',fmt(r.pA)+' kPa'],['p('+B+')',fmt(r.pB)+' kPa'],[tx('v.sum'),fmt(r.pA)+' + '+fmt(r.pB)+' = '+fmt(p.P)+' kPa'],[tx('v.ex'),extra(p,r,ex)]]; },
+simple(p,r,ex){ const [A,B]=G[ex.id]||G.scuba, NM={'O₂':'oxygen','N₂':'nitrogen','H₂O':'water vapour'}, a=NM[A], b=NM[B], P=fmt(p.P), pA=fmt(r.pA), pB=fmt(r.pB), out=[];
+  out.push({scuba:'A scuba diver breathes air from a tank.',alt:'A climber breathes the thin air on a high mountain.',hosp:'A patient breathes through a hospital oxygen mask.',lab:'In the lab, oxygen is collected in a jar over water, so it picks up water vapour.'}[ex.id]
+    +` On the board: a total pressure of ${P} kPa (kilopascals; normal air is about 101 kPa), and ${fmt(p.x,1)}% of the gas molecules are ${a}.`);
+  out.push('In a mix of gases, each gas pushes on the walls as if it were alone. That push is its <b>partial pressure</b>, and all the partial pressures add up to the total (<b>Dalton\'s law</b>).');
+  out.push(`${a[0].toUpperCase()+a.slice(1)}: ${fmt(p.x,1)}% × ${P} = <b>${pA} kPa</b>. ${b[0].toUpperCase()+b.slice(1)}: ${P} − ${pA} = <b>${pB} kPa</b>. Together: ${pA} + ${pB} = ${P} kPa.`);
+  let x='';
+  if(ex.id==='scuba'){ const d=Math.max(0,(p.P-100)/10); x=(d>0?`That pressure means about ${fmt(d)} m under water. `:'That is about surface pressure. ')+(r.pA>160?'Oxygen above about 160 kPa becomes harmful: this would be dangerous to breathe.':'Oxygen is below about 160 kPa, the level where it starts to harm divers.'); }
+  else if(ex.id==='alt'){ x=p.P>101?'That is above sea-level pressure, so this is not a mountain: more like a pressurised room.':`That is about ${fmt(Math.max(0,-8*Math.log(p.P/101)),1)} km up. Oxygen is ${pA} kPa, compared with about 21 kPa at sea level`+(r.pA<21?', so each breath carries less.':': enough, because the gas is rich in oxygen.'); }
+  else if(ex.id==='hosp'){ x=r.pA<21?'That is less oxygen than room air (21 kPa): it would not help a patient.':`That is ${fmt(r.pA/21,2)} × the oxygen of room air (21 kPa), to help lungs that struggle. Oxygen is a medicine: only as a doctor says.`; }
+  else { const T=Tw(Math.max(r.pB,0.62)); x=T>100?'That much water vapour would mean the water is boiling: not a normal lab set-up.':r.pB<0.62?'That is less water vapour than even ice-cold water gives off.':`That much water vapour matches water at about ${fmt(T,1)} °C. Subtract it to get the dry oxygen.`; }
+  out.push(x);
+  out.push(`Try it: drag the total pressure and watch both partial pressures grow or shrink together.`);
+  return out; },
 talk(p,r,ex){ const [A,B]=G[ex.id]||G.scuba, d=Math.max(0,(p.P-100)/10), h=Math.max(0,-8*Math.log(p.P/101)), T=clamp(Tw(Math.max(r.pB,0.62)),0,100);
   return [tx('t1',{A,B,x:fmt(p.x,1),P:fmt(p.P),pA:fmt(r.pA),pB:fmt(r.pB)}),tx('t2',{pA:fmt(r.pA),pB:fmt(r.pB),P:fmt(p.P)}),
     tx('t3.'+ex.id,{d:fmt(d),h:fmt(h,1),T:fmt(T,1),x:fmt(p.x,1),P:fmt(p.P),pA:fmt(r.pA),pB:fmt(r.pB)}),tx('t4.'+ex.id)]; },

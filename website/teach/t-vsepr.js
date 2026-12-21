@@ -64,6 +64,17 @@ examples:[
 calc,
 vals(p,r,ex){ return [[tx('p.m'),r.f],[tx('v.c'),r.m.c],[tx('v.b'),String(r.b)],[tx('v.l'),String(r.l)],[tx('v.n'),String(r.n)],[tx('v.eg'),tx('sh.'+r.eg)],[tx('v.sh'),tx('sh.'+r.sh)],[tx('v.ang'),r.ang],[tx('v.pol'),tx(r.pol?'yes':'no')],
   [tx('v.len'),BP[r.f][0]+' '+BP[r.f][1]+' pm'],[tx('v.be'),BP[r.f][2]?BP[r.f][2]+' '+tx('u.kj'):'—'],[tx('v.bo'),String(BP[r.f][3])],[tx('v.mu'),BP[r.f][4]+' D']]; },
+simple(p,r,ex){ const m=r.m, sh=tx('sh.'+r.sh), out=[], def={water:'H₂O',gas:'CH₄',ammonia:'NH₃',co2:'CO₂',ozone:'O₃',formal:'SO₂'}[ex.id];
+  out.push((r.f===def?{water:'Water molecules are bent.',gas:'Methane is the main gas in cooking gas.',ammonia:'Ammonia has a sharp smell (never sniff it from a bottle).',co2:'Carbon dioxide makes drinks fizzy.',ozone:'Ozone high in the sky blocks harmful UV sunlight.',formal:'Sulfur dioxide can be drawn in more than one way.'}[ex.id]+' ':'')
+    +`On the board: <b>${r.f}</b>, with ${m.c} as the middle atom.`);
+  out.push('Electron pairs around the middle atom push each other as far apart as they can, like balloons tied together. A <b>lone pair</b> (a pair of electrons not holding an atom) pushes hardest.');
+  out.push(`Here: ${r.b} atom${r.b>1?'s':''} + ${r.l} lone pair${r.l===1?'':'s'} = <b>${r.n} pairs</b>, spread out in ${/^[aeio]/.test(tx('sh.'+r.eg))?'an':'a'} ${tx('sh.'+r.eg)} pattern.`);
+  out.push(`We name the shape by the atoms only, so it is <b>${sh}</b>, with ${r.ang.includes(',')?'bond angles of':'a bond angle of'} ${r.ang.replace('≈ ','about ').replace('< ','less than ').replace(', ',' and ')}.`+(r.l&&r.sh!=='sq'?(r.l===1?' The lone pair squeezes':' The lone pairs squeeze')+' the atoms closer together.':r.sh==='sq'?' The two lone pairs sit opposite each other, above and below, so the atoms stay flat.':''));
+  out.push(r.pol?'The shape is lopsided, so one end is slightly negative and the other slightly positive: the molecule is <b>polar</b>.':'The shape is even, so the pulls of the bonds cancel: the molecule is <b>non-polar</b>.');
+  if(m.res) out.push('Ozone\'s two O–O bonds are exactly equal: the real molecule is a mix of two drawings (resonance).');
+  if(ex.id==='formal') out.push('To pick the best drawing, chemists give each atom a "formal charge": the best drawing has charges closest to 0.');
+  out.push('Try it: pick another molecule and watch how lone pairs bend the shape.');
+  return out; },
 talk(p,r,ex){ const b=this._gbt0(p,r,ex).concat(GBT(p,r,ex)); if(ex.id!=='formal') return b;
   const L=LEW[r.f], A=fcs(L[0])[0], o={f:r.f,c:A[0],V:A[1],L:A[2],B:A[3],fc:sgnf(A[4])};
   const t2=L.length<2?tx('tf.one',o):fcsum(L[0])===fcsum(L[1])?tx('tf.res',o):tx('tf.alt',Object.assign(o,{a:fcs(L[1]).map(x=>x[0]+' '+sgnf(x[4])).join(', ')}));

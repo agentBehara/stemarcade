@@ -40,6 +40,19 @@ examples:[
 calc,
 vals(p,r,ex){ const u=tx('u.ml'), P=r.P; const v=[[tx('p.s'),r.f],['Kₛₚ',sci(P.K)],['['+P.cat+']',sci(r.A)+' '+u],['['+P.an+']',sci(r.B)+' '+u],['Q',sci(r.Q)],['Q ÷ Kₛₚ',sci(r.ratio)],[tx('v.st'),tx('st.'+r.st)],
   [tx('v.s'),sci(r.s)+' '+u+' = '+fmt(r.sg,2)+' g/L']]; if(r.st==='p') v.push([tx('v.solid'),fmt(r.mg)+' mg/L']); return v; },
+simple(p,r,ex){ const P=r.P, NM={agcl:'silver chloride',caco3:'calcium carbonate',caso4:'calcium sulfate',caox:'calcium oxalate',caf2:'calcium fluoride'}, nm=NM[P.k],
+    IN={'Ag⁺':'silver','Ca²⁺':'calcium','Cl⁻':'chloride','CO₃²⁻':'carbonate','SO₄²⁻':'sulfate','C₂O₄²⁻':'oxalate','F⁻':'fluoride'}, big=x=>x<1e6?fmt(x,x<10?2:0):sci(x), out=[];
+  out.push({kidney:'Kidney stones are often calcium oxalate (general science only: strong back or side pain → see a doctor).',limescale:'White limescale builds up in kettles.',chalk:'A piece of chalk sits in water.',lab:'In the lab, a teacher tests for chloride with silver nitrate (gloves and goggles).'}[ex.id]
+    +` On the board: water holding ${fmt(r.c1)} mM of ${IN[P.cat]} ions and ${fmt(r.c2)} mM of ${IN[P.an]} ions (mM: millimoles per litre), and the salt is <b>${nm}</b>.`);
+  out.push('Some salts barely dissolve. Water can only hold so much of their two ions together; that limit is the <b>solubility product</b>. Multiply the ion amounts: below the limit more can dissolve, above it solid comes out (a <b>precipitate</b>).');
+  out.push(r.Q<=0?`With no ${r.A<=0?IN[P.cat]:IN[P.an]} ions in the water, the salt cannot form at all.`
+    :`Multiply the ion amounts${P.b===2?' (fluoride counts twice, so its amount is squared)':''} and compare with the limit: the product is <b>${big(r.ratio)} ×</b> the limit.`);
+  if(r.Q>0) out.push(r.st==='u'?'That is below 1, so the water is <b>unsaturated</b>: more solid could still dissolve.'
+    :r.st==='s'?'That is about 1: the water is <b>saturated</b>, just full. Solid dissolves and forms at the same rate.'
+    :`That is above 1: too many ions, so solid ${nm} comes out, about <b>${fmt(r.mg)} mg in every litre</b>, until the product falls back to the limit.`);
+  out.push(`In pure water, at most ${r.sg<1?fmt(r.sg*1000)+' mg':fmt(r.sg,2)+' g'} of ${nm} dissolves in a litre.`+(ex.id==='kidney'?' Drinking enough water helps keep it dissolved.':ex.id==='limescale'?' Heating hard water makes carbonate, which pushes it over the limit.':''));
+  out.push(`Try it: raise the ${IN[P.an]} slider and watch the white solid appear.`);
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const P=r.P, u=tx('u.ml');
   const t2=r.st==='u'?tx('t2u'):r.st==='s'?tx('t2s'):tx('t2p',{x:sci(r.ratio),salt:r.f,m:fmt(r.mg)});

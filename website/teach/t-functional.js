@@ -45,6 +45,14 @@ calc(p){ const I=info(p); return {M:I.M,mol:I.mol,pO:I.pO}; },
 vals(p,r,ex){ const I=info(p), v=[[tx('v.fam'),I.fam],[tx('v.G'),I.g],[tx('v.F'),I.F],[tx('v.S'),I.S],[tx('v.M'),tx('u.gmol',{M:fmt(I.M)})],
     [tx('v.n'),tx('u.mol',{n:fmt(I.mol)})],[tx('v.O'),fmt(I.pO)+' %'],[tx('v.suf'),I.suf]];
   if(I.low) v.push([tx('v.min'),tx('min',{f:I.fam,k:I.n})]); return v; },
+simple(p,r,ex){ const I=info(p), m=fmt(p.m), an=/^[aeiou]/.test(I.fam)?'an':'a', out=[], def={sanit:'–OH',vinegar:'–CO₂H',fruit:'–CO₂–',remover:'>C=O'}[ex.id];
+  out.push((I.g===def?{sanit:'Hand sanitiser is mostly alcohol (flammable: never drink it). ',vinegar:'Vinegar tastes sour because of an acid. ',fruit:'Fruit flavours in sweets come from esters. ',remover:'Nail polish remover is acetone, a ketone (flammable: use it with a window open). '}[ex.id]:'')
+    +`On the board: a sample of ${m} g (grams) of <b>${I.S}</b>, ${an} ${I.fam} with ${I.n} carbon atom${I.n>1?'s':''}.`+(I.low?` (The smallest ${I.fam} has ${I.n} carbons, so the board uses ${I.n}.)`:''));
+  out.push(`Most of the molecule is a chain of carbon atoms, the skeleton. The <b>functional group</b> (here ${I.g}) is the small part that reacts and decides the family: –OH alcohol, –COOH acid, –COO– ester, C=O ketone. ${an==='an'?'An':'A'} ${I.fam}'s name ends in "${I.suf}".`);
+  out.push(`Weigh one mole (a big, fixed pack of molecules): ${I.n} carbon${I.n>1?'s':''} × 12 + ${I.H} hydrogens × 1 + ${I.O} oxygen${I.O>1?'s':''} × 16 = <b>${fmt(I.M)} g</b>.`);
+  out.push(`So ${m} g ÷ ${fmt(I.M)} = <b>${fmt(I.mol)} mol</b>`+(I.mol<1?` (≈ ${fmt(I.mol*1000)} millimoles: thousandths of a mole)`:'')+`. Oxygen is ${fmt(I.pO)}% of the mass; a longer chain makes that share smaller.`);
+  out.push('Try it: drag "carbon atoms" and watch the grey chain grow while the glowing group stays the same, or pick another group to change the family.');
+  return out; },
 talk(p,r,ex){ const I=info(p);
   return [tx('t1',{F:I.F,S:I.S,f:I.fam,G:I.g}),tx('t2',{m:fmt(p.m),M:fmt(I.M),n:fmt(I.mol),o:fmt(I.pO)}),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

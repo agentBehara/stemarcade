@@ -37,6 +37,19 @@ calc(p){ return info(p); },
 vals(p,r,ex){ const out=[[tx('v.hc'),r.f+' · M = '+r.M],[tx('v.mol'),tx('u.mol',{n:fmt(r.mol)})]];
   if(r.poly) out.push([tx('v.N'),sci(r.N)]); else out.push([tx('v.used'),tx('u.mol',{n:fmt(r.rm)})+' '+r.x+' = '+fmt(r.rg)+' g']);
   if(r.ri===0) out.push([tx('v.vol'),fmt(r.v)+' L']); out.push([tx('v.prod'),r.pr]); return out; },
+simple(p,r,ex){ const m=fmt(r.m), mol=fmt(r.mol), mm=r.mol<0.1?` (≈ ${fmt(r.mol*1000)} millimoles)`:'', out=[],
+    RN=['hydrogen gas','bromine water (orange-brown)','hydrogen bromide','other molecules just like it'], bond=r.tri?'triple bond (C≡C)':'double bond (C=C)';
+  out.push({fruit:'Ripe fruit gives off ethene gas, which ripens fruit nearby.',poly:'Plastic bags are polythene, made by joining ethene molecules into long chains.',weld:'Welders burn ethyne (acetylene) gas, very hot and handled only by experts.',marg:'Margarine is made by adding hydrogen to vegetable oil.'}[ex.id]
+    +` On the board: ${m} g of <b>${r.f}</b>, a chain of ${r.n} carbon atoms with a ${bond}, reacts with ${RN[r.ri]}.`);
+  out.push(`A double or triple bond is like carbons holding extra hands. In an <b>addition reaction</b> the extra hand lets go and grabs new atoms. A double bond adds once; a triple bond has two extra hands, so it adds twice.`);
+  out.push(`One mole (a big, fixed pack of molecules) of ${r.f} weighs ${r.n} × 12 + ${r.h} × 1 = ${r.M} g. So ${m} g ÷ ${r.M} = <b>${mol} mol</b>${mm}.`);
+  if(r.poly) out.push(`That is about ${sci(r.N)} molecules. Their bonds open and they join <b>each other</b> into one long chain (a <b>polymer</b>). Nothing else is added, so the plastic also weighs ${m} g.`);
+  else { out.push(`Each molecule adds ${r.e===2?'2':'1'} ${r.x}: ${r.e===2?'2 × '+mol+' = ':''}${fmt(r.rm)} mol, which weighs <b>${fmt(r.rg)} g</b>. The product is ${r.pr}.`);
+    out.push(r.ri===0?`As a gas at 0 °C that hydrogen fills ${fmt(r.rm)} × 22.4 = <b>${fmt(r.v)} L</b>. A nickel catalyst (a helper that speeds it up) is needed.`
+      :r.ri===1?'The orange colour fades to colourless: that is the school test for a double bond. Bromine is toxic: teacher demo only.'
+      :'Hydrogen bromide is a choking, corrosive gas: this one is for chemists in a lab only.'); }
+  out.push(r.poly?'Try it: change "what adds" to H₂ and see one molecule of hydrogen join each molecule instead.':r.tri?'Try it: switch the bond to C=C and watch the amount added halve.':'Try it: switch the bond to C≡C and watch the amount added double.');
+  return out; },
 talk(p,r,ex){ const v={m:fmt(r.m),f:r.f,M:r.M,mol:fmt(r.mol),k:r.e,e:r.e,x:r.x,rm:fmt(r.rm),rg:fmt(r.rg),p:r.pr,v:fmt(r.v),N:sci(r.N)};
   return [tx(r.poly?'t1p':'t1',v),tx(['t2h','t2b','t2x','t2p'][r.ri],v),tx('t3'),tx('t4.'+ex.id),tx('t5'),tx('t6'),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){

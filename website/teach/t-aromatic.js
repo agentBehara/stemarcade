@@ -58,6 +58,15 @@ calc(p){ const I=info(p); return {M:I.M,n:I.n,N:I.N}; },
 vals(p,r,ex){ const I=info(p), d=I.d;
   return [[tx('v.c'),I.name],[tx('v.F'),I.c],[tx('v.r'),String(d.r)],[tx('v.pi'),String(d.pi)],[tx('v.M'),tx('u.gmol',{M:I.M})],[tx('v.n'),tx('u.mol',{n:nice(I.n)})],
     [tx('v.N'),sci(I.N)],[tx('v.C'),fmt(I.pc)+' %']]; },
+simple(p,r,ex){ const I=info(p), d=I.d, m=I.m<1?`${fmt(I.m*1000)} mg`:`${fmt(I.m)} g`, out=[], def={mothball:'C₁₀H₈',aspirin:'C₉H₈O₄',dye:'C₁₆H₁₀N₂O₂',foam:'C₈H₈',eas:'C₇H₈'}[ex.id];
+  out.push((I.c===def?{mothball:'Mothballs are naphthalene (poisonous if swallowed: keep away from children).',aspirin:'Aspirin is a medicine (take it only as a doctor or pharmacist says).',dye:'Blue jeans are dyed with indigo.',foam:'Foam cups are made from styrene.',eas:'Chemists add new groups to benzene rings (teacher demo in a fume cupboard).'}[ex.id]+' ':'')
+    +`On the board: ${m} of <b>${I.name}</b> (${I.c}).`);
+  out.push(`<b>Benzene</b> is a flat ring of 6 carbon atoms. Its ring electrons (π electrons) are not stuck in fixed double bonds: they are shared all round the ring, which makes the ring extra stable. Rings like this are called <b>aromatic</b>.`);
+  out.push(`${I.name[0].toUpperCase()+I.name.slice(1)} has ${d.r} ring${d.r>1?'s':''} with ${d.pi} shared π electrons`+(d.sub.length?`, plus extra group${d.sub.length>1?'s':''} ${d.sub.join(' and ')}.`:'.'));
+  out.push(`Count it: one mole (a big, fixed pack) weighs ${I.M} g, so ${fmt(I.m)} g ÷ ${I.M} = <b>${I.n<0.1?fmt(I.n*1000)+' millimoles':nice(I.n)+' mol'}</b>, about ${sci(I.N)} molecules. Carbon is ${fmt(I.pc)}% of the mass.`);
+  if(ex.id==='eas') out.push(d.dir==='all'?'In benzene all six carbons are the same, so a new group can go on any of them.':d.k==='clb'?'The chlorine on chlorobenzene slows the ring down, but still sends a new group next to it or opposite it (ortho or para).':d.dir==='op'?`The group already on ${I.name} pushes electrons into the ring, so a new group goes next to it or opposite it (ortho or para).`:d.dir==='m'?'The group already on nitrobenzene pulls electrons out, so the ring reacts slowly and a new group goes one step away (meta).':'Pick benzene, toluene, phenol, chlorobenzene or nitrobenzene to see where a new group goes.');
+  out.push('Benzene itself is toxic and never used at home. Try it: pick another compound and count its rings and shared electrons.');
+  return out; },
 talk(p,r,ex){ const I=info(p), d=I.d;
   return [tx('t1',{x:I.name,F:I.c,r:d.r,e:d.pi}),tx('t2',{m:fmt(p.m),M:I.M,n:nice(I.n),N:sci(I.N),pc:fmt(I.pc)}),tx('t3.'+ex.id),tx('t4.'+ex.id),tx('t5'),tx('t6.'+(d.dir||'none'),{x:I.name}),tx('t7')]; },
 draw(c,W,H,p,r,t,ex){

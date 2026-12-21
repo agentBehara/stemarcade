@@ -36,6 +36,15 @@ examples:[
 calc(p){ const I=info(p); return {E:I.E,N:I.N}; },
 vals(p,r,ex){ const I=info(p);
   return [[tx('v.el'),I.el+' ('+I.m+')'],[tx('v.col'),I.col],[tx('v.L'),fmt(I.L)+' nm'],[tx('v.E'),sci(I.E)+' J'],[tx('v.eV'),fmt(I.eV)+' eV'],[tx('v.P'),fmt(I.P)+' W'],[tx('v.N'),sci(I.N)]]; },
+simple(p,r,ex){ const I=info(p), P=fmt(I.P), out=[];
+  out.push({fireworks:'Fireworks (set off only by licensed experts) get their colours from metals.',street:'A streetlight lamp glows because a hot metal gives out light.',stove:'Orange flashes in a blue gas flame come from spilled salt, which contains sodium.',lab:'In the school lab a teacher holds a metal salt in a flame on a clean wire loop (goggles on).'}[ex.id]
+    +` On the board, ${I.el} (${I.m}) gives out ${P} W of light (watts: joules of energy every second).`);
+  out.push('Heat gives the metal\'s <b>electrons</b> extra energy, so they jump up a level. When they fall back, they give out <b>light</b>. That drop is a fixed size for each metal, so each metal has its own flame colour, like a fingerprint.');
+  out.push(I.d.L2?`Potassium gives mostly deep red light at ${fmt(I.L)} nm (nanometres: millionths of a millimetre), at the edge of what eyes can see, plus a weak violet line at 404 nm, so its flame looks <b>${I.col}</b>.`
+    :`${I.el[0].toUpperCase()+I.el.slice(1)} gives light of ${fmt(I.L)} nm (nanometres: millionths of a millimetre), so its flame looks <b>${I.col}</b>.`);
+  out.push(`Light comes in tiny packets called <b>photons</b>: shorter wavelength means more energy in each. Each one here carries only ${fmt(I.eV)} eV (electronvolts, a tiny energy unit), so ${P} W takes about <b>${sci(I.N)} photons every second</b> (a number with ${Math.floor(Math.log10(I.N))+1} digits).`);
+  out.push('Never try flame tests at home. Try it: pick another metal ion and watch the flame colour and the line on the rainbow spectrum move.');
+  return out; },
 talk(p,r,ex){ const I=info(p);
   return [tx('t1',{el:I.el,c:I.col,L:fmt(I.L)}),tx('t2',{E:sci(I.E),eV:fmt(I.eV),P:fmt(I.P),N:sci(I.N)}),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

@@ -39,6 +39,16 @@ examples:[
 calc,
 vals(p,r,ex){ return [['pKₐ',fmt(r.pka,2)],['[HA]',fmt(r.ha)+' mM'],['[A⁻]',fmt(r.a)+' mM'],['[A⁻] ÷ [HA]',fmt(r.rat)],[tx('v.ph0'),fmt(r.ph0,2)],[tx('p.add'),fmt(r.add)+' mM'],
   [tx('v.ph1'),fmt(r.ph1,2)],[tx('v.d'),fmt(r.d,2)],[tx('v.pw'),fmt(r.pw,2)]]; },
+simple(p,r,ex){ const ph0=fmt(r.ph0,2), ph1=fmt(r.ph1,2), add=fmt(r.add), out=[];
+  out.push({blood:'Blood must stay near pH 7.4 (general science only; health questions are for a doctor).',shampoo:'Shampoo is kept mildly acidic, near pH 5.5, like skin.',aquarium:'Fish need aquarium water with a steady pH.',lab:'A lab buffer keeps the pH steady during experiments.'}[ex.id]
+    +` On the board: a weak acid (${fmt(r.ha)} mM) mixed with its partner base (${fmt(r.a)} mM); mM means millimoles per litre.`);
+  out.push('A <b>buffer</b> is a weak acid plus its partner base. The partner base soaks up any acid that is added, like a sponge, so the pH (the acidity number) barely moves.');
+  out.push(`The pH depends on the ratio base ÷ acid = ${fmt(r.a)} ÷ ${fmt(r.ha)} = ${fmt(r.rat)}. Equal amounts would give pH ${fmt(r.pka,2)}; ${r.rat>=1?'more base pushes it higher':'more acid pulls it lower'}. Here the pH is <b>${ph0}</b>.`+(r.weak?' The ratio is outside 0.1 to 10, so this buffer resists change poorly.':''));
+  out.push(r.add<=0?'No strong acid has been added yet, so nothing has changed.'
+    :r.broken?`${add} mM of strong acid is more than the ${fmt(r.a)} mM of base: the sponge is full, the buffer is <b>used up</b>, and the pH falls to about ${ph1}. Plain water would be at ${fmt(r.pw,2)}.`
+    :`Adding ${add} mM of strong acid turns that much base into weak acid, so the pH only moves from ${ph0} to <b>${ph1}</b>. The same acid in plain water would drop the pH from 7 to <b>${fmt(r.pw,2)}</b>.`);
+  out.push('Try it: drag "strong acid added" and compare the buffer beaker with the plain water beaker.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){
   const t2=r.broken?tx('t2b',{add:fmt(r.add),a:fmt(r.a),ph1:fmt(r.ph1,2),pw:fmt(r.pw,2)}):tx('t2',{add:fmt(r.add),ph:fmt(r.ph0,2),ph1:fmt(r.ph1,2),d:fmt(r.d,2),pw:fmt(r.pw,2)});

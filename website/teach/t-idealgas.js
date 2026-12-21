@@ -34,6 +34,19 @@ calc(p){ const K=p.T+ZK, P=p.n*R*K/p.V, d=p.n/p.V;
   return {K,P,f:P/AIR,g:P-AIR,V0:p.n*R*288/AIR,N:clamp(Math.round(6+14*Math.log10(1+30*d)),6,60),spd:Math.sqrt(K/300)}; },
 vals(p,r,ex){ const mol=tx('u.mol'); const v=[['n',fmt(p.n)+' '+mol],['V',fmt(p.V)+' L'],['T',fmt(p.T)+' °C = '+fmt(r.K)+' K'],[tx('v.R'),'8.314 kPa·L/('+mol+'·K)'],[tx('v.P'),fmt(r.P)+' kPa'],[tx('v.atm'),'× '+fmt(r.f,2)]];
   if(ex.id==='tyre') v.push([tx('v.g'),fmt(r.g)+' kPa']); if(ex.id==='balloon') v.push([tx('v.V0'),fmt(r.V0)+' L']); return v; },
+simple(p,r,ex){ const n=fmt(p.n), V=fmt(p.V), K=fmt(r.K), P=fmt(r.P), out=[];
+  out.push({tyre:'A car tyre is pumped up with air.',cylinder:'A cooking gas (LPG) cylinder (keep it upright, away from sun and flames).',scuba:'A diver\'s tank is packed with air.',balloon:'A weather balloon rises high, where the air is thin and cold.'}[ex.id]
+    +` On the board: ${n} mol of gas (moles: a mole is a fixed, huge pack of particles) in ${V} L at ${fmt(p.T)} °C.`);
+  out.push('Gas particles zoom around and hit the walls; all those hits are the <b>pressure</b>. More particles, or hotter (faster) particles, push harder. A bigger space spreads the hits out, so the pressure drops.');
+  out.push(`First change to <b>kelvin</b>, the temperature scale that starts at the coldest possible point: ${fmt(p.T)} + 273 = ${K} K.`);
+  out.push(`Pressure = moles × 8.314 × kelvin ÷ litres: ${n} × 8.314 × ${K} ÷ ${V} = <b>${P} kPa</b> (kilopascals). That is ${r.f<1?fmt(r.f*100)+'% of':fmt(r.f,2)+' times'} the air pressure around us (101.3 kPa).`);
+  const lim={tyre:1000,cylinder:3000,scuba:30000,balloon:200}[ex.id]||30000, x=r.P>lim?`No real ${({tyre:'tyre',cylinder:'gas cylinder',scuba:'diving tank',balloon:'balloon'})[ex.id]||'container'} could hold that much pressure: it would burst.`
+    :ex.id==='tyre'?(r.g<0?'That is less than the outside air, so the tyre would be squashed flat.':`A tyre gauge shows only the extra above the outside air: ${P} − 101.3 ≈ <b>${fmt(r.g)} kPa</b>.`)
+    :ex.id==='balloon'?(r.V0<p.V?`At sea level the same gas would fill only ${fmt(r.V0)} L, so the balloon swells as it rises, until it bursts.`:`At sea level this gas would fill ${fmt(r.V0)} L, more than ${V} L, so here it is squeezed tight: not how a real weather balloon behaves.`)
+    :ex.id==='scuba'?'High pressure lets a lot of air fit in a small tank. Leaving it in hot sun raises the pressure.':'A hotter cylinder pushes harder, which is why it must stay out of the sun.';
+  out.push(x);
+  out.push('Try it: drag the temperature up and watch the particles speed up and the pressure rise.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ return [tx('t1',{T:fmt(p.T),K:fmt(r.K),n:fmt(p.n),V:fmt(p.V),P:fmt(r.P)}),tx('t2',{f:fmt(r.f,2)}),tx('t3'),
   tx('t4.'+ex.id,{g:fmt(r.g),P:fmt(r.P),f:fmt(r.f,0),V:fmt(p.V),V0:fmt(r.V0)}),tx('t5',{P:fmt(r.P),Wi:fmt(p.n*R*r.K*Math.LN2)})]; },

@@ -36,6 +36,16 @@ examples:[
 calc(p){ const R=prOf(p), n=p.m/R.r[1], np=n*R.p[2]/R.r[2]; return {R,n,np,mp:np*R.p[1],wp:R.w?100*R.w[0]*18/R.w[1]:0}; },
 vals(p,r){ const R=r.R, v=[[tx('v.pr'),tx('nm.'+R.id)],[tx('v.in',{r:R.r[0]}),fmt(p.m)+' g'],[tx('v.out',{p:R.p[0]}),fmt(r.mp)+' g'],[tx('v.use'),tx('use.'+R.id)]];
   if(R.w) v.push([tx('v.w'),fmt(r.wp,1)+' %']); return v; },
+simple(p,r,ex){ const R=r.R, m=fmt(p.m), mine={plant:'naoh',tank:'bleach',cake:'soda',laundry:'wash',lab:'blue',cast:'pop'}[ex.id]===R.id, out=[], amt=x=>x<0.0995?`${fmt(x*1000)} millimoles`:`${fmt(x)} mol`;
+  out.push((mine?{plant:'A chlor-alkali factory passes electricity through salty water (brine).',tank:'Water works add bleaching powder to kill germs in drinking water.',cake:'Baking soda makes a cake rise in the oven.',laundry:'Washing soda helps soap work in hard water.',lab:'Blue copper sulfate crystals are heated (teacher demo only).',cast:'Plaster of Paris sets into a cast for a broken bone.'}[ex.id]+' ':'')
+    +`On the board: ${m} g of ${R.r[0]} goes in, ${R.id==='blue'?'to drive off its water':R.id==='soda'?'and is heated, giving off carbon dioxide':'to make '+tx('nm.'+R.id)}.`);
+  out.push('A <b>salt</b> forms when an acid meets a base. Common salt (sodium chloride) is the starting point for many useful salts. Some crystals also hold water locked inside them: <b>water of crystallisation</b>.');
+  out.push(`Count it in moles (a mole is a big, fixed pack): ${m} g ÷ ${R.r[1]} g per mole = ${amt(r.n)} of ${R.r[0]}. The equation ${R.e} says ${R.r[2]} of these give${R.r[2]===1?'s':''} ${R.p[2]===1.5?'1½':R.p[2]} ${R.p[0]}.`);
+  out.push(r.np<0.0995?`So we get ${fmt(r.np*1000)} millimoles × ${R.p[1]} mg each = ${fmt(r.mp*1000)} mg = <b>${fmt(r.mp)} g of ${R.p[0]}</b>.`:`So we get ${fmt(r.np)} mol × ${R.p[1]} g per mole = <b>${fmt(r.mp)} g of ${R.p[0]}</b>.`);
+  if(R.w) out.push(`Water makes up <b>${fmt(r.wp,1)}%</b> of the crystal's mass: ${R.w[0]} water molecules × 18 out of ${R.w[1]}.`);
+  out.push({naoh:'Chlorine and hydrogen gas form too: factory only.',bleach:'Only small, measured amounts go into drinking water.',soda:'That carbon dioxide gas makes the bubbles that lift the cake.',wash:'Washing soda solution is strongly basic: keep it off skin and eyes.',blue:'The blue crystals turn to white powder; add water and the blue comes back.',pop:'Add water and it sets back into hard gypsum.'}[R.id]
+    +' Try it: pick another process and compare how much product you get.');
+  return out; },
 talk(p,r,ex){ const R=r.R;
   return [tx('t1',{m:fmt(p.m),r:R.r[0],x:fmt(r.mp),p:R.p[0],e:R.e}),tx('t2.'+R.id),tx('t3'),tx('t4'),tx('t5'),tx('t6')]; },
 draw(c,W,H,p,r,t,ex){

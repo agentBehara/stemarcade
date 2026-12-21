@@ -28,6 +28,18 @@ calc(p){ const i=Math.max(0,ISO.indexOf(p.iso)), T=TH[i], f=Math.pow(0.5,p.n), N
 vals(p,r){ const u=tx('u.'+r.u);
   return [[tx('v.iso'),tx('iso.'+r.i)+' ('+p.iso+')'],[tx('v.T'),num(r.T)+' '+u],['t = n × T',num(r.t)+' '+u],['(½)ⁿ',fmt(r.f*100,3)+' %'],
     ['N',fmt(r.N,r.N<10?2:0)],[tx('v.D'),fmt(r.D,r.D<10?2:0)],[tx('v.k'),tx('k.'+DK[r.i])],['τ = 1.44 T',num(r.T/Math.LN2)+' '+u]]; },
+simple(p,r,ex){ const iso=tx('iso.'+r.i), u=tx('u.'+r.u), big=x=>x>=1e9?fmt(x/1e9)+' billion':x>=1e6?fmt(x/1e6)+' million':fmt(x), N=fmt(r.N,r.N<10?2:0), out=[];
+  out.push({wood:'How old is a piece of old wood?',tracer:'A hospital scan uses a radioactive tracer (only trained staff handle it).',smoke:'A smoke alarm holds a tiny sealed radioactive source (never open it).',rock:'How old is an old rock?'}[ex.id]
+    +` We start with ${fmt(p.N0)} atoms of ${iso}. Its <b>half-life</b> is ${big(r.T)} ${u}.`);
+  out.push('Radioactive atoms are unstable: one by one they <b>decay</b> (break down into a different atom). The half-life is the time for half of them to decay, like cutting a pizza in half, then half again.');
+  if(p.n<1e-9){ out.push(`No time has passed yet, so all ${fmt(p.N0)} atoms are still there.`); }
+  else { const hl=Math.abs(p.n-1)<1e-9?'half-life':'half-lives';
+    out.push(`Time passed: ${fmt(p.n)} ${hl}, which is ${fmt(p.n)} × ${big(r.T)} = <b>${big(r.t)} ${u}</b>.`+(r.i===3&&r.t>13.8e9?' That is longer than the universe has existed (about 13.8 billion years), so no real rock is that old.':''));
+    const k=Math.round(p.n), whole=Math.abs(p.n-k)<1e-9, chain=whole&&k<=4?[...Array(k)].map((_,j)=>fmt(p.N0/2**j)).join(' → ')+' → ':'';
+    out.push((whole?`Halve it ${k===1?'once':k+' times'}: ${chain}`:p.n<1?'Less than one half-life has passed, so fewer than half have decayed: ':`Each half-life halves what is left, and part of a half-life counts as part of a halving: `)
+      +`<b>${N} atoms left</b> (${fmt(r.f*100)}% of the start). ${fmt(r.D,r.D<10?2:0)} have decayed.`+(r.N<1?' Less than one atom is not possible: by now the sample has most likely all decayed.':r.N<10&&Math.abs(r.N-Math.round(r.N))>1e-9?' (That is an average: real atoms only come whole.)':'')); }
+  out.push('Try it: drag "time passed" and watch the orange dots turn grey while the pink dot slides down the gold curve.');
+  return out; },
 talk(p,r,ex){ const u=tx('u.'+r.u);
   return [tx('t1',{t:num(r.t),u,n:fmt(p.n),T:num(r.T)}),tx('t2',{N0:fmt(p.N0),n:fmt(p.n),N:fmt(r.N,r.N<10?2:0),pc:fmt(r.f*100,3)}),
     tx('t3',{N:fmt(p.N0/8,p.N0<800?1:0),t:num(3*r.T),u}),tx('t4.'+ex.id),

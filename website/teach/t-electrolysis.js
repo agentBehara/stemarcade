@@ -26,6 +26,16 @@ calc(p){ const i=Math.max(0,IONS.indexOf(p.ion)), s=p.t*3600, Q=p.I*s, ne=Q/F, n
 vals(p,r){ const mol=tx('u.mol'); const v=[['I',fmt(p.I)+' A'],['t',fmt(p.t)+' h = '+fmt(r.s)+' s'],[tx('v.Q'),fmt(r.Q)+' C'],[tx('v.ne'),num(r.ne)+' '+mol],
     [tx('v.M'),r.M+' g/'+mol+', n = '+r.z],[tx('v.m'),fmt(r.m)+' g'+(r.m>=1000?' = '+fmt(r.m/1000)+' kg':'')]];
   if(r.i===2) v.push([tx('v.vol'),'H₂ '+fmt(r.VH)+' L + O₂ '+fmt(r.VH/2)+' L']); return v; },
+simple(p,r,ex){ const sb=tx('sb.'+r.i), I=fmt(p.I), out=[], amt=x=>x<0.1?`${fmt(x*1000)} millimoles`:`${fmt(x)} mol`,
+    mass=r.m>=1000?`${fmt(r.m)} g = ${fmt(r.m/1000)} kg`:r.m<0.1?`${fmt(r.m*1000)} mg`:`${fmt(r.m)} g`;
+  out.push({plating:'A spoon is being coated with silver.',refining:'Copper is being made extra pure for electric wires.',water:'A teacher splits water into hydrogen and oxygen gas (never at home: the gas mix can explode).',smelting:'A smelter makes aluminium from molten ore at about 950 °C.'}[ex.id]
+    +` A current of ${I} A (amps: how much electric charge flows each second) runs for ${fmt(p.t)} hour${p.t===1?'':'s'}.`);
+  out.push(`<b>Electrolysis</b> uses electricity to split a substance. Electrons flow into the negative <b>cathode</b>; each ${IONS[r.i]} ion there grabs electrons and becomes ${sb}${r.i===2?' gas (2 H⁺ ions take 2 electrons to make one H₂)':` (it needs ${r.z} electron${r.z>1?'s':''})`}.`);
+  out.push(`Charge = current × time: ${I} A × ${fmt(r.s)} s = <b>${fmt(r.Q)} C</b> (coulombs). 96,500 C is one mole (a big, fixed pack) of electrons, so that is ${amt(r.ne)} of electrons.`);
+  out.push(`${r.i===2?'Every 2 electrons make one H₂':(r.z>1?`Every ${r.z} electrons make one ${sb} atom`:`Each electron makes one ${sb} atom`)}: `+(r.nM<0.1?`${fmt(r.nM*1000)} millimoles of ${sb}. Each millimole weighs ${r.M} mg, so that is <b>${fmt(r.m*1000)} mg</b>`+(r.m>=0.1?` = ${fmt(r.m)} g`:''):`${fmt(r.nM)} mol of ${sb}. Each mole weighs ${r.M} g, so that is <b>${mass}</b>`)+'.'
+    +(r.i===2?(r.VH<1?` As gas that fills about ${fmt(r.VH*1000)} mL (millilitres), with half as much oxygen (${fmt(r.VH*500)} mL) at the other electrode.`:` As gas that fills about ${fmt(r.VH)} L, with half as much oxygen (${fmt(r.VH/2)} L) at the other electrode.`):''));
+  out.push('Try it: double the current or the time and watch the mass made double too.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{I:fmt(p.I),s:fmt(r.s),Q:fmt(r.Q),ne:num(r.ne)}),tx('t2',{he:HE[r.i],nM:num(r.nM),sb:tx('sb.'+r.i),M:r.M,m:fmt(r.m)}),tx('t3'),
   tx('t4.'+ex.id,{m:fmt(r.m),VH:fmt(r.VH),VO:fmt(r.VH/2)})]; },
 draw(c,W,H,p,r,t,ex){

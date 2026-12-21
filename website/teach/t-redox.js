@@ -35,6 +35,15 @@ examples:[
 calc(p){ const R=RX[p.rx]||RX['2Mg + O₂'], n=p.m/R.M, e=n*R.eA; return {R,n,e,pm:n*R.pr*R.MP,Q:e*96485}; },
 vals(p,r){ const R=r.R; return [[tx('v.eq'),R.eq],[tx('v.ox'),R.ox],[tx('v.red'),R.red],[tx('v.ra'),R.ox],[tx('v.oa'),R.red],
   [tx('v.e'),fmt(r.e)+' '+tx('u.mol')+' e⁻'],[tx('v.p',{P:R.P}),fmt(r.pm)+' g']]; },
+simple(p,r,ex){ const R=r.R, m=fmt(p.m), out=[], amt=x=>x<0.0995?`${fmt(x*1000)} millimoles`:`${fmt(x)} mol`,
+    W={mg:'magnesium + oxygen → magnesium oxide',fe:'iron + oxygen → iron oxide (rust)',zn:'zinc + copper ions → zinc ions + copper',ag:'silver bromide → silver + bromine',cu:'copper oxide + hydrogen → copper + water'}[R.k];
+  out.push({rust:'An iron gate rusts in damp air.',mg:'A teacher burns magnesium ribbon (dazzling flame: never stare at it).',photo:'Photochromic glasses go dark in sunlight.',cell:'A zinc–copper cell lights a bulb.'}[ex.id]
+    +` The reaction on the board: ${W} (${R.eq}), starting with ${m} g of ${R.A}.`);
+  out.push('In a <b>redox</b> reaction, electrons (tiny negative particles) jump from one substance to another. Losing electrons is <b>oxidation</b>; gaining them is <b>reduction</b>. Memory trick: OIL RIG, Oxidation Is Loss, Reduction Is Gain.');
+  out.push(`Here <b>${R.ox}</b> gives electrons away, so it is oxidised. <b>${R.red}</b> takes them, so it is reduced. One cannot happen without the other.`);
+  out.push(`Count: ${m} g ÷ ${R.M} g per mole = ${amt(r.n)} of ${R.A} (a mole is a big, fixed pack of particles). Each one moves ${R.eA} electron${R.eA>1?'s':''}, so <b>${amt(r.e)} of electrons</b> move, and ${fmt(r.pm)} g of ${R.P} forms.`);
+  out.push(R.k==='mg'?'Teacher demo only. Try it: pick another reaction and see who loses and who gains electrons.':'Try it: pick another reaction and watch the oxidation numbers: the one that goes up is oxidised, the one that goes down is reduced.');
+  return out; },
 talk(p,r,ex){ const R=r.R;
   return [tx('t1',{ox:R.ox,oh:R.oh,red:R.red,rh:R.rh}),tx('t2',{m:fmt(p.m),A:R.A,n:fmt(r.n),e:fmt(r.e),pm:fmt(r.pm),P:R.P}),tx('t3',{eq:R.eq,oa:R.red}),tx('t4.'+ex.id),
     tx('t5',{eq:R.eq,ty:tx('ty.'+TY[R.k]),why:tx('w.'+TY[R.k])}),tx('t6')]; },

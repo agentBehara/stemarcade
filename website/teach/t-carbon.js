@@ -49,6 +49,16 @@ calc(p){ const n=p.m/12, N=n*NA, co2=p.m*44/12, P=F[p.f]; return {n,N,co2,P,bond
 vals(p,r,ex){ const v=[[tx('p.f'),fname(p.f)],[tx('v.n'),sci(r.n)+' '+tx('u.mol')],[tx('v.N'),sci(r.N)],[tx('v.co2'),sci(r.co2)+' g'],
     [tx('v.b'),r.P.b?String(r.P.b):tx('c.mixed')],[tx('v.c'),tx('cd.'+r.P.c)],[tx('v.h'),r.P.h]];
   if(p.f==='💎') v.push([tx('v.ct'),fmt(p.m/0.2)]); if(p.f==='⬡') v.push([tx('v.area'),sci(p.m/0.00077)+' m²']); return v; },
+simple(p,r,ex){ const k=r.P.k, ms=x=>x<1?`${fmt(x*1000)} mg`:`${fmt(x)} g`, m=ms(p.m), out=[];
+  out.push({ring:'A diamond sparkles in a ring.',pencil:'A pencil writes with graphite.',coal:'A power plant burns coal.',graphene:'Engineers test graphene for phone screens and chips.'}[ex.id]
+    +` On the board: ${m} of <b>${fname(p.f)}</b>`+(k==='dia'?` (${fmt(p.m/0.2)} carat${Math.abs(p.m-0.2)<1e-9?'':'s'}: 1 carat = 0.2 g).`+(p.m/0.2>3106?' No real diamond is that big: the largest ever found was about 3,100 carats.':''):k==='gph'?`, enough for a sheet of about ${sci(p.m/0.00077)} m².`:'.'));
+  out.push('Diamond, graphite, graphene, coal and fullerene are all made of carbon (coal with a few other elements mixed in). They look and act differently only because their atoms are joined in different patterns. These forms are called <b>allotropes</b>.');
+  out.push({dia:'In diamond each atom holds 4 others in a rigid 3-D net, so it is the hardest natural material and does not conduct electricity.',gra:'In graphite each atom holds 3 others in flat layers. The layers slide, so it is soft and slippery, and a spare electron lets it conduct.',
+    gph:'Graphene is one single layer of graphite, one atom thick: very strong for its weight and a superb conductor.',coal:'Coal has no regular pattern, and it also holds some hydrogen, sulfur and ash.',ful:'In fullerene, 60 atoms form a hollow ball shaped like a football.'}[k]);
+  out.push(`Every 12 g of carbon holds about 6 × 10²³ atoms (6 with 23 zeros), so ${m} holds about <b>${sci(r.N)} atoms</b>.`);
+  out.push(`Burn any of them and you get only carbon dioxide: every 12 g of carbon makes 44 g of it, so ${p.m<1?fmt(p.m*1000)+' mg':fmt(p.m)+' g'} × 44 ÷ 12 = <b>${ms(r.co2)}</b> of CO₂.`+(k==='coal'?' That greenhouse gas is why coal power warms the planet.':''));
+  out.push('Try it: pick another form of carbon and watch "how the atoms are joined" change.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(p.m,3),F:fname(p.f),n:sci(r.n),N:sci(r.N)}),tx('t2.'+r.P.k),tx('t3',{m:fmt(p.m,3),co2:sci(r.co2)}),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); c.fillStyle=THEME.panel; rr(c,16,16,320,370,14); c.fill(); rr(c,352,16,592,370,14); c.fill();

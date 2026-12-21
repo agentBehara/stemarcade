@@ -29,6 +29,17 @@ examples:[
 ],
 calc(p){ return info(p); },
 vals(p,r,ex){ return [[tx('p.k'),tx(r.det?'w.det':'w.soap')],[tx('v.lost'),fmt(r.lost)+' g'],[tx('v.eff'),fmt(r.eff)+' g'],[tx('v.n'),sci(r.N)],[tx('v.mic'),sci(r.mic)]]; },
+simple(p,r,ex){ const m=fmt(r.m), V=fmt(r.V), ca=fmt(r.ca), w=r.det?'detergent':'soap', out=[];
+  out.push({plates:'Washing greasy plates.',scum:'Washing with soap in a bucket.',shampoo:'Washing hair with shampoo.',laundry:'Washing clothes in a machine.'}[ex.id]
+    +` On the board: ${m} g of ${w} in ${V} L of water that holds ${ca} mg (milligrams) of calcium per litre.`);
+  out.push('Oil and water do not mix, so water alone cannot wash grease away. A soap or detergent molecule has an oil-loving <b>tail</b> and a water-loving <b>head</b>. About 60 of them wrap an oil drop, tails in, heads out, into a ball called a <b>micelle</b> that rinses away.');
+  out.push(r.det?`A detergent does not react with calcium, so <b>none is wasted</b>: all ${m} g can clean, even in hard water.`
+    :r.ca<=0?'There is no calcium in this water, so no soap is wasted: all of it can clean.'
+    :r.all?`Calcium turns soap into grey <b>scum</b>. This water could waste ${fmt(r.need)} g, more than the ${m} g we have, so <b>all the soap becomes scum</b> and nothing is left to clean. Use more soap or softer water.`
+    :`Calcium turns soap into grey <b>scum</b>: each calcium takes 2 soap molecules. Here <b>${fmt(r.lost)} g</b> is wasted, leaving ${fmt(r.eff)} g to clean.`);
+  if(r.eff>0) out.push(`${fmt(r.eff)} g ÷ ${r.M} g per mole × 6 × 10²³ (molecules in a mole, a fixed pack) ≈ <b>${sci(r.N)} cleaning molecules</b>, and ÷ 60 ≈ ${sci(r.mic)} micelles.`);
+  out.push(r.det?'Try it: switch the cleaner to soap 🧼 and watch grey scum appear in the water.':'Try it: drag the calcium down to 0 and watch the grey scum disappear.');
+  return out; },
 talk(p,r,ex){ return [tx(r.det?'t1d':'t1s',{m:fmt(r.m),v:fmt(r.V),n:sci(r.N),k:sci(r.mic)}),
   r.det?tx('t2d',{ca:fmt(r.ca)}):r.all?tx('t2all',{l:fmt(r.need)}):r.lost>0?tx('t2s',{ca:fmt(r.ca),l:fmt(r.lost)}):tx('t2soft'),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){

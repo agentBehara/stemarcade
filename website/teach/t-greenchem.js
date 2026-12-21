@@ -44,6 +44,38 @@ vals(p,r,ex){ const v=[[tx('p.m'),tx('mode.'+r.mode)]];
   if(r.mode==='lca') return v.concat([[tx('p.n'),String(r.n)],[tx('b.pl'),fmt(BAG.pl)+' / '+tx('u.use')],[tx('b.pa'),fmt(BAG.pa)+' / '+tx('u.use')],[tx('b.co'),'270 ÷ '+r.n+' = '+fmt(r.co)+' / '+tx('u.use')],[tx('v.be'),String(r.be)]]);
   if(r.mode==='reuse') return v.concat([[tx('p.n'),String(r.n)],[tx('o.new'),fmt(r.tNew)],[tx('o.rec'),fmt(r.tRec)],[tx('o.reu'),fmt(r.tReu)]]);
   return v.concat([[tx('p.rx'),r.R.eq],[tx('v.ae'),r.R.use+' ÷ '+r.R.all+' × 100 = '+fmt(r.ae,1)+' %'],[tx('v.th'),fmt(r.th)+' g'],[tx('v.act'),fmt(r.act)+' g ('+fmt(r.y)+' %)']]); },
+simple(p,r,ex){ const md=r.mode, out=[], own={sugar:'ae',hydrogen:'ae',kiln:'yield',furnace:'yield',bags:'lca',bottle:'reuse',fuel:'res'}[ex.id]===md,
+    RW=['ethene + water → ethanol','sugar → ethanol + carbon dioxide','limestone → quicklime + carbon dioxide','iron ore + carbon monoxide → iron + carbon dioxide','nitrogen + hydrogen → ammonia','methane + steam → carbon monoxide + hydrogen'],
+    IN=['ethene','sugar','limestone','iron ore','nitrogen','methane'], OUT=['ethanol','ethanol','quicklime','iron','ammonia','hydrogen'], i=r.i, R=r.R;
+  if(md==='ae'||md==='yield'){
+    out.push((own?{sugar:'A fuel plant turns sugar into ethanol, a fuel.',hydrogen:'A refinery makes hydrogen from natural gas (methane).',kiln:'A lime kiln heats limestone to make quicklime for cement.',furnace:'A blast furnace makes iron from iron ore.'}[ex.id]+' ':'')
+      +`The reaction on the board: ${RW[i]} (${R.eq}). The useful product is ${OUT[i]}.`);
+    if(md==='ae'){ out.push('<b>Atom economy</b> asks: of all the atoms that go in, what share ends up in the product we want? The rest is waste. <b>Green chemistry</b> tries to waste as little as possible.');
+      out.push(`From the equation, the useful part weighs ${R.use} out of ${R.all} for everything that goes in: ${R.use} ÷ ${R.all} × 100 = <b>${fmt(r.ae,1)}%</b>.`+(r.ae>99.9?' Nothing is wasted: every atom ends up in the product.':` So ${fmt(r.waste,1)}% of the atoms end up as waste or by-products.`)); }
+    else { out.push('<b>Percentage yield</b> = what you really made ÷ the most you could make × 100. It is below 100% because some reactant does not react, some product is lost when pouring or filtering, and side reactions make other things.');
+    }
+    out.push(`${fmt(r.g)} g of ${IN[i]} could make at most ${fmt(r.th)} g of ${OUT[i]} (from the equation: ${fmt(r.g)} × ${R.use} ÷ ${R.m1}).`);
+    out.push(`With ${/^(8|11$|18$)/.test(fmt(r.y))?'an':'a'} ${fmt(r.y)}% yield you really get ${fmt(r.th)} × ${fmt(r.y)} ÷ 100 = <b>${fmt(r.act)} g</b>.`+(r.y>=100?' A perfect 100% yield never quite happens in real factories.':''));
+    out.push(md==='ae'?'Try it: pick another reaction and watch the green atom-economy bar grow or shrink.':'Try it: drag the yield and watch the blue bar fill the dashed box (the most you could make).'); }
+  else if(md==='lca'){
+    out.push(`${own?'Shopping bags: which is greenest? ':''}A <b>life-cycle assessment</b> adds up the harm a product does from start to end: getting raw materials, making it, using it, and throwing it away.`);
+    out.push('On the board, harm is counted in "impact units". A plastic bag is about 2 per use and a paper bag 6. A cotton bag costs 270 to make, but it can be used many times.');
+    out.push(`Used ${r.n} time${r.n>1?'s':''}, the cotton bag costs 270 ÷ ${r.n} ≈ <b>${fmt(r.co)} per use</b>. It needs at least ${r.be} uses to beat plastic (270 ÷ 2 = 135).`);
+    out.push(r.n>=r.be?`${r.n} uses is enough: the cotton bag is now the greener choice.`:`${r.n} uses is not enough yet: the plastic bag still does less harm per use.`);
+    out.push(`Try it: drag "number of uses" past ${r.be} and watch the cotton bag's bar drop below plastic.`); }
+  else if(md==='reuse'){
+    out.push(`${own?'Milk bottles at home. ':''}What is best for a glass bottle used ${r.n} time${r.n>1?'s':''}: a new one each time, recycling, or washing and refilling?`);
+    out.push('<b>Reduce, reuse, recycle</b>: using less is best, reusing saves the most energy, and recycling still beats making new things from raw materials.');
+    out.push(`Energy units: a new bottle each time costs 10 × ${r.n} = <b>${fmt(r.tNew)}</b>. Recycling costs 10 for the first, then 7 each: <b>${fmt(r.tRec)}</b>. Wash and refill: 10, then 1 each: <b>${fmt(r.tReu)}</b>.`);
+    out.push(r.n<2?'With only one use, all three cost the same: 10.':`So refilling saves ${fmt(r.tNew-r.tReu)} units compared with new bottles.`);
+    out.push('Try it: drag "number of uses" and watch the gap between the bars grow.'); }
+  else {
+    out.push(`${own?'Fuel ethanol can be made two ways. ':''}Ethanol from <b>crude oil</b> (via ethene), or from <b>sugar cane</b> (via sugar and yeast).`);
+    out.push('A <b>finite</b> resource, like crude oil, will run out one day. A <b>renewable</b> one, like sugar cane, can be grown again every year.');
+    out.push('From ethene: 46 ÷ 46 × 100 = 100% atom economy, nothing wasted. From sugar: 92 ÷ 180 × 100 ≈ 51.1%, because carbon dioxide is given off too.');
+    out.push('So the oil route wastes fewer atoms but the oil runs out; the sugar route wastes more atoms but can go on for ever. Green choices often weigh both.');
+    out.push('Try it: switch "what to show" to atom economy and test the other reactions.'); }
+  return out; },
 talk(p,r,ex){ const a={eq:r.R.eq,u:r.R.use,t:r.R.all,ae:fmt(r.ae,1),w:fmt(r.waste,1),g:fmt(r.g),th:fmt(r.th),act:fmt(r.act),y:fmt(r.y),n:r.n,co:fmt(r.co),be:r.be,tn:fmt(r.tNew),tr:fmt(r.tRec),tu:fmt(r.tReu)};
   const first=r.mode==='lca'?tx('t.lca',a):r.mode==='reuse'?tx('t.reuse',a):tx('t.ae',a);
   return [first,r.mode==='lca'||r.mode==='reuse'?tx('k.'+r.mode):tx('t.yield',a),tx(r.mode==='lca'||r.mode==='reuse'?'t.ae':'k.'+r.mode,a),tx('q.'+r.mode),tx('x.'+ex.id)]; },

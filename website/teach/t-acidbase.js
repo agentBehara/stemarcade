@@ -39,6 +39,16 @@ calc,
 vals(p,r,ex){ const k=r.base?'Kb':'Ka';
   return [[tx('p.t'),tx(r.base?'w.base':'w.acid')],[k,sci(r.K)],[PK(r.base),fmt(r.pk,2)],[tx('p.c'),fmt(r.c,3)+' M'],[tx('v.a'),fmt(100*r.a,2)+' %'],[tx('v.ap'),fmt(100*r.ap,2)+' %'],
     [r.base?'[OH⁻]':'[H⁺]',sci(r.x)+' M'],['pH',fmt(r.ph,2)],[tx('v.phs'),fmt(r.phs,2)]]; },
+simple(p,r,ex){ const w=r.base?'base':'acid', c=r.c<0.1?`${fmt(r.c*1000)} millimoles per litre`:`${fmt(r.c,3)} M (moles per litre)`, ph=fmt(r.ph,2), out=[];
+  out.push({vinegar:'Kitchen vinegar contains acetic acid.',ammonia:'Floor cleaner contains ammonia (never mix cleaners: some mixtures give off poisonous gas).',aspirin:'Aspirin is a medicine that is a weak acid (take medicines only as a doctor or the label says).',lab:'In the lab, a teacher compares a weak acid with a strong one.'}[ex.id]
+    +` On the board: a weak ${w} at ${c}, with p${r.base?'Kb':'Ka'} = ${fmt(r.pk,2)} (a bigger number means a weaker ${w}).`);
+  out.push(r.base?'A <b>strong</b> base fully makes hydroxide ions (the ions that make things basic). A <b>weak</b> base takes hydrogen from water only a little, so most of it stays as whole molecules.'
+    :'A <b>strong</b> acid splits completely into ions, including hydrogen ions (the ones that make things sour). A <b>weak</b> acid splits only a little: most of its molecules stay whole.');
+  out.push(r.a>0.9?`Here <b>${fmt(100*r.a,2)}%</b> of the molecules react: so many that it acts almost like a strong ${w}.`
+    :(r.a<1e-4?'Fewer than 1 in 10,000 of the molecules react.':`Here ${r.a<0.5?'only ':''}<b>${fmt(100*r.a,2)}%</b> of the molecules react.`)+' That share is called the <b>degree of dissociation</b>.');
+  out.push(`So the pH is <b>${ph}</b> (${r.ph<6.95?'acidic, below 7':r.ph>7.05?'basic, above 7':'about 7, like pure water: this '+w+' is too weak to change it'}). A strong ${w} this concentrated would give pH ${fmt(r.phs,2).replace('-','−')}`+(r.phs<0?' (below 0: extremely acidic).':r.phs>14?' (above 14: extremely basic).':'.'));
+  out.push(`Try it: drag the concentration down and watch "how much ionises" go up, even though the solution gets less ${r.base?'basic':'acidic'}.`);
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const v={K:sci(r.K),pk:fmt(r.pk,2),c:fmt(r.c,3),a:fmt(100*r.a,2),x:sci(r.x),ph:fmt(r.ph,2),poh:fmt(r.poh,2),phs:fmt(r.phs,2),ap:fmt(100*r.ap,2)};
   return [tx(r.base?'t1b':'t1a',v),tx(r.base?'t2b':'t2a',v)+' '+tx('t2o',v),tx('t3'),tx('t4.'+ex.id)]; },

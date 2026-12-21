@@ -47,6 +47,17 @@ calc(p){ const L=[]; const add=(e,m)=>{ if(e&&e!==NONE&&m>0){ const f=L.find(q=>
 vals(p,r){ const mol=tx('u.mol');
   return [[tx('v.mass'),lst(r.parts,q=>q.e+' '+fmt(q.m)+' g')],[tx('v.mol'),lst(r.parts,q=>q.e+' '+fmt(q.n,3))+' '+tx('u.n')],
     [tx('v.ratio'),r.parts.map(q=>fmt(q.r,2)).join(' : ')],[tx('v.k'),'× '+r.k],[tx('v.emp'),r.f],[tx('v.E'),fmt(r.E)+' g/'+mol]]; },
+simple(p,r,ex){ const P=r.parts, el=e=>tx('el.'+e), out=[];
+  out.push({glucose:'Glucose is the sugar in energy drinks.',water:'Water: what is it made of?',rust:'Rust forms on an iron gate.',soda:'Baking soda makes cakes rise.'}[ex.id]
+    +` A lab measures what share of the mass each element makes: `+P.filter(q=>q.e!=='O'||r.O<=0.05).map(q=>`${el(q.e)} ${fmt(q.m)}%`).join(', ')+(r.O>0.05?`, and oxygen is the rest, ${fmt(r.O)}%.`:'.'));
+  out.push('The <b>empirical formula</b> is the simplest whole-number recipe of atoms, like "2 of these for every 1 of those". Trick: imagine 100 g of it, so each % becomes grams.');
+  out.push('Count the atoms in moles (a mole is a big, fixed pack of atoms): grams ÷ the mass of one mole. '+P.map(q=>`${q.e}: ${fmt(q.m)} ÷ ${AM[q.e]} = ${fmt(q.n,3)}`).join('; ')+'.');
+  out.push(P.length<2?`There is only one element, so the formula is just <b>${r.f}</b>.`
+    :`Divide each by the smallest (${fmt(r.mn,3)}): ${P.map(q=>fmt(q.r,2)).join(' : ')}.`+(r.exact?(r.k>1?` Not all whole, so multiply by ${r.k}: ${P.map(q=>q.k).join(' : ')}.`:'')+` The formula is <b>${r.f}</b>.`
+      :` These are not close to whole numbers, even times 6, so the closest the board can give is ${r.f}. Real data would not look like this: check the percentages.`));
+  if(r.over) out.push(`Careful: the percentages add up to ${fmt(r.sum)}%, more than 100%. That is impossible for a real sample.`);
+  out.push('Try it: change a percentage and watch the atom picture under "simplest whole-number ratio" change.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ return [tx('t1',{m:lst(r.parts,q=>fmt(q.m)+' g '+tx('el.'+q.e)),n:lst(r.parts,q=>fmt(q.n,3)+' '+q.e)}),
     tx(r.exact?'t2':'t2x',{mn:fmt(r.mn,3),ra:r.parts.map(q=>fmt(q.r,2)).join(' : '),k:r.k,f:r.f})+(r.over?' '+tx('t2o',{s:fmt(r.sum)}):''),

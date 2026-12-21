@@ -40,6 +40,21 @@ calc(p){ return {}; },
 vals(p,r,ex){ const f=full(p,ex);
   return [[tx('v.eq'),ex.eq],[tx('v.dH'),ex.dH+' '+tx('u.kj')],['K′',fmt(f.K)],[tx('v.prod',{x:tx('pr.'+ex.id)}),pc(f.y)+' %'],[tx('v.reac',{x:tx('re.'+ex.id)}),pc(1-f.y)+' %'],
     [tx('v.shift'),tx(f.dir>0?'c.right':f.dir<0?'c.left':'c.none')]]; },
+simple(p,r,ex){ const f=full(p,ex), s=ex.set, pr=tx('pr.'+ex.id), re=tx('re.'+ex.id), exo=ex.dH<0, out=[];
+  out.push({haber:'A factory makes ammonia (for fertiliser) from nitrogen and hydrogen gas.',fizzy:'In a fizzy drink, carbon dioxide gas dissolves into the drink and also bubbles back out.',no2:'A sealed tube holds brown nitrogen dioxide gas (teacher demo only: it is toxic).',blood:'In your lungs, blood picks up oxygen, and it lets oxygen go again in your body.',vapour:'In a closed flask, water evaporates and the vapour turns back into water.'}[ex.id]
+    +` On the board: ${fmt(p.T)} °C, a pressure of ${fmt(p.P)} atm (1 atm is normal air pressure), and ${p.c===1?'the usual amount':fmt(p.c)+' × the usual amount'} of ${re}.`);
+  out.push('This change is <b>reversible</b>: it runs both ways at once. At <b>equilibrium</b> both ways run at the same speed, so the amounts stay steady. Push it (heat it, squeeze it, add more) and it shifts to push back.');
+  out.push(`Right now <b>${pc(f.y)}%</b> is ${pr} and ${pc(1-f.y)}% is ${re}. At the example's start it was ${pc(ex.y0)}% ${pr}.`);
+  const why=[], hot=p.T>s.T, hiP=p.P>s.P;
+  if(p.T!==s.T) why.push(`it is ${hot?'hotter':'cooler'}, and making ${pr} ${exo?'gives out':'takes in'} heat, so `+(hot===exo?(hot?'it runs backward to soak up the extra heat':'less is made'):(hot?'more is made to soak up the extra heat':'more is made to replace the lost heat')));
+  if(p.P!==s.P&&ex.n) why.push(`the pressure is ${hiP?'higher':'lower'}, and the ${hiP===(ex.n>0)?pr:re} side has ${hiP?'fewer':'more'} gas molecules`);
+  if(p.c!==s.c) why.push(p.c>s.c?`there is more ${re}, so some of it is used up`:`there is less ${re}, so some is made back`);
+  out.push(f.dir===0&&!why.length?'These are the example\'s own numbers, so nothing has shifted yet.':(f.dir>0?`It has shifted toward <b>${pr}</b>`:f.dir<0?`It has shifted back toward <b>${re}</b>`:'Overall it has hardly shifted')+(why.length?'. Why: '+why.join('; ')+'.':'.'));
+  const real=ex.id==='blood'?(Math.abs(p.T-37)>5?'Real bodies stay near 37 °C, so this temperature is only a what-if.':p.P<0.33?'That pressure is lower than at the top of Mount Everest (about 0.33 atm): only a what-if.':'')
+    :ex.id!=='haber'&&p.T>100?'Above 100 °C water boils away, so this is only a what-if.':ex.id==='vapour'&&p.T<0?'Below 0 °C the water would freeze, so this is only a what-if.':'';
+  if(real) out.push(real);
+  out.push('Try it: drag the temperature or pressure and watch the arrow switch between "shifts right" and "shifts left".');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const f=full(p,ex), s=ex.set, parts=[];
   if(p.T>s.T) parts.push(tx('rT.up',{dH:ex.dH})); else if(p.T<s.T) parts.push(tx('rT.dn',{dH:ex.dH}));

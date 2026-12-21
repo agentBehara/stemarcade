@@ -23,6 +23,16 @@ examples:[
 ],
 calc(p){ const d=clamp(num(p.d,1),0.01,1e6), l=clamp(num(p.l,550),300,800), k=cls(d); return {d,l,k,ty:k!=='sol',pass:k!=='sus',settle:k==='sus',rb:Math.pow(700/l,4)}; },
 vals(p,r,ex){ return [[tx('v.k'),tx('k.'+r.k)],[tx('v.ty'),tx(r.ty?'w.yes':'w.no')],[tx('v.pass'),tx(r.pass?'w.pass':'w.stay')],[tx('v.settle'),tx(r.settle?'w.yes':'w.no')],[tx('v.rb'),'× '+fmt(r.rb,2)]]; },
+simple(p,r,ex){ const d=fmt(r.d), l=fmt(r.l), col=r.l<450?'violet':r.l<495?'blue':r.l<570?'green':r.l<590?'yellow':r.l<620?'orange':'red', out=[];
+  out.push({milk:'A torch shines into a glass of milk.',fog:'Car headlights shine into fog.',jelly:'A torch shines through a bowl of jelly.',dust:'Sunlight shines into a dusty room.'}[ex.id]
+    +` On the board the tiny particles are ${d} nm across (nanometres: a nanometre is a millionth of a millimetre), and the light is ${col}, with a wavelength of ${l} nm.`);
+  out.push('Mixtures are sorted by particle size: under 1 nm is a <b>true solution</b>, 1 to 1000 nm is a <b>colloid</b>, over 1000 nm is a <b>suspension</b>. Colloid particles are too small to see or to sink, but big enough to bounce light sideways (<b>scatter</b> it).');
+  out.push(r.k==='sol'?`${d} nm is under 1 nm, so this is a <b>true solution</b> (like salt water): the light goes straight through and the beam cannot be seen.`
+    :r.k==='col'?`${d} nm is between 1 and 1000 nm, so this is a <b>colloid</b>: the beam glows as it passes through, the particles slip through filter paper, and they never settle.`
+    :`${d} nm is over 1000 nm, so this is a <b>suspension</b> (like muddy water): it looks cloudy, filter paper catches the particles, and they sink if left to stand.`);
+  out.push(r.l>=699.5?'This is red light, the colour that scatters least.':`Shorter waves scatter more: ${l} nm light scatters <b>${fmt(r.rb,2)} times</b> as strongly as red light (700 nm). That is why blue scatters most and the sky looks blue.`);
+  out.push('Try it: drag the particle size below 1 nm and watch the beam vanish, then above 1000 nm to make a suspension.');
+  return out; },
 talk(p,r,ex){ return [tx('t1.'+r.k,{d:fmt(r.d)}),tx('t2',{l:fmt(r.l),r:fmt(r.rb,2)}),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); const g=t>=999?1:clamp((t%8)/3,0,1), beam=hue(r.l);

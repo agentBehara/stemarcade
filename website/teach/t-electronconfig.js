@@ -38,6 +38,19 @@ examples:[
 calc,
 vals(p,r,ex){ return [['Z',String(r.Z)],[tx('v.el'),r.sym],[tx('v.conf'),r.conf],[tx('v.core'),r.core],[tx('v.shells'),r.shells.join(', ')],
   [tx('v.val'),String(r.v)],[tx('v.pg'),tx('v.pgv',{p:r.per,g:r.grp})],[tx('v.blk'),r.blk],[tx('v.unp'),String(r.u)]]; },
+simple(p,r,ex){ const out=[], noble=[2,10,18,36].includes(r.Z);
+  out.push({streetlight:'Sodium streetlights glow orange.',neon:'Neon signs glow red.',copper:'Copper wire carries electricity.',pool:'Chlorine keeps pool water clean.'}[ex.id]
+    +` On the board: element number ${r.Z}, <b>${r.sym}</b>, so each atom has ${r.Z} electron${r.Z>1?'s':''} (tiny negative particles around the centre).`);
+  out.push('Electrons live in layers called <b>shells</b>, split into smaller rooms called <b>subshells</b>: an s room holds 2, p holds 6, d holds 10. They fill the lowest-energy rooms first, like filling seats from the front row.');
+  out.push(`Filling in that order gives <b>${r.conf}</b> (the small raised number is how many electrons are in each room).`+(r.exc?' This is a special case: a half-full or full d room is extra stable, so one electron moves from 4s into 3d.':''));
+  out.push(`Shell by shell that is ${r.shells.join(', ')}, so <b>${r.v}</b> electron${r.v>1?'s are':' is'} in the outer shell. That puts ${r.sym} in period ${r.per} (its row) and group ${r.grp} (its column), in the ${r.blk}-block.`);
+  out.push(noble?'Its outer shell is full, so it hardly reacts at all: a noble gas.'
+    :r.blk==='s'&&r.Z!==1?`It easily gives away its ${r.v} outer electron${r.v>1?'s':''}, so it is a reactive metal.`
+    :r.grp===17?'It needs just 1 more electron to fill its outer shell, so it grabs one eagerly.'
+    :r.Z===1?'Hydrogen has just 1 electron: it can share it, gain one or lose it.'
+    :`${r.v===1?'Its 1 outer electron decides':'Its '+r.v+' outer electrons decide'} how it reacts`+(r.blk==='d'?': it is a transition metal, like iron and copper.':'.'));
+  out.push(r.Z>=36?'Try it: lower the atomic number by one and watch the last electron leave the boxes.':'Try it: raise the atomic number by one and watch the next electron drop into the boxes.');
+  return out; },
 talk(p,r,ex){ return [tx('t1',{Z:r.Z,el:r.sym,conf:r.conf}),tx('t2',{sh:r.shells.join(', '),v:r.v,el:r.sym,p:r.per,g:r.grp,b:r.blk,u:r.u})+(r.exc?' '+tx('t2x'):''),tx('t3'),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); const g=clamp((t%8)/4,0,1), shown=Math.round(r.Z*g);

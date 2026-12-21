@@ -314,6 +314,17 @@ examples:[
 calc(p){ const c=num(p.c), pr=num(p.p), f=num(p.f), E=en(c,pr,f), K=kc(c,pr,f), s=x=>E>0?x/E*100:0;
   return {c,pr,f,E,K,sc:s(17*c),sp:s(17*pr),sf:s(37*f)}; },
 vals(p,r,ex){ return [[tx('v.e'),fmt(r.E)+' kJ'],[tx('v.k'),tx('u.kcal',{k:fmt(r.K)})],[tx('v.sc'),fmt(r.sc,1)+' %'],[tx('v.sp'),fmt(r.sp,1)+' %'],[tx('v.sf'),fmt(r.sf,1)+' %']]; },
+simple(p,r,ex){ const c=fmt(r.c), pr=fmt(r.pr), f=fmt(r.f), out=[];
+  out.push({label:'A biscuit label lists what 100 g of biscuits hold:',egg:'One egg holds about',starch:'A portion of potato (tested for starch in the lab) holds',oil:'A spoonful of cooking oil holds',orange:'An orange holds',sugar:'The sugar stirred into a cup of tea holds',peas:'A portion of green peas holds',build:'A drink and snack after a match hold'}[ex.id]
+    +` ${c} g (grams) of carbohydrate, ${pr} g of protein and ${f} g of fat.`);
+  out.push('Food is built from a few kinds of big molecules: <b>carbohydrates</b> (sugars and starch), <b>proteins</b> and <b>fats</b>. Your body breaks them down for energy. One gram of carbohydrate or protein gives 17 kJ (kilojoules: units of energy); one gram of fat gives 37 kJ.');
+  if(r.E<=0) out.push('There is no carbohydrate, protein or fat, so <b>no energy</b>. Water, vitamins and minerals are needed, but give no energy.');
+  else { out.push(`Add it up: ${c} × 17 + ${pr} × 17 + ${f} × 37 = <b>${fmt(r.E)} kJ</b>, about ${fmt(r.K)} kcal (the "calories" on food labels).`);
+    out.push(r.f<=0?'There is no fat here, so all the energy comes from carbohydrate and protein.':r.sf>=99.95?'All of this energy comes from fat.':`Fat gives ${fmt(r.sf,1)}% of that energy. Gram for gram, fat holds more than twice as much energy as the others.`); }
+  const x={orange:'Vitamins (like vitamin C in oranges) are needed only in tiny amounts and give no energy. Health worries: see a doctor.',sugar:'Table sugar is two small sugars, glucose and fructose, joined together.',peas:'Every pea cell also holds DNA, the molecule genes are made of; it is not counted as food energy.',build:'The body can also rebuild sugar atoms into amino acids, the blocks of muscle protein.',egg:'Cooking makes the egg\'s protein chains unfold and tangle, so the white turns solid.',starch:'In the lab, brown iodine turns blue-black when starch is there (never taste lab samples).'}[ex.id];
+  if(x) out.push(x);
+  out.push('Try it: drag the fat slider up and watch the yellow part of the energy bar grow faster than the others.');
+  return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ return [tx('t1',{c:fmt(r.c),p:fmt(r.pr),f:fmt(r.f),e:fmt(r.E),k:fmt(r.K)}),r.E>0?tx('t2',{s:fmt(r.sf,1)}):tx('t2z'),tx('t3'),tx('t4.'+ex.id)].concat(xTalk(p,r,ex)); },
 draw(c,W,H,p,r,t,ex){

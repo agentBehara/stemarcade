@@ -294,6 +294,32 @@ vals(p,r,ex){ const v=[[tx('p.md'),tx('mode.'+r.md)]], g=r.g, o=r.o;
   else if(r.md==='g7') v.push([tx('p.hx')+' + '+tx('p.hd'),r.hx+' + '+r.hd],[tx('v.disp'),tx(r.disp?'yes':'no')],[tx('v.chi'),fmt(r.X[0],1)],[tx('v.ppt'),F('Ag'+r.hd.replace('⁻',''))+' · '+tx('ppt.'+r.Y[3])],[tx('v.nh3'),tx('nh3.'+r.Y[3])],[tx('v.mAg'),fmt(r.mAg,3)+' g']);
   else v.push([tx('p.e3'),r.e3],[tx('v.ox'),F(o[1])],[tx('v.str'),tx('str.'+o[5])],[tx('v.mpo'),o[4]+' °C'],[tx('v.ph'),o[6]==null?tx('insol'):'≈ '+o[6]],[tx('v.chr'),tx('chr.'+o[7])],[tx('v.mOx'),fmt(r.mOx,3)+' g']);
   return v; },
+simple(p,r,ex){ const m=r.md, ms=fmt(r.ms), out=[], NM={Mg:'magnesium',Ca:'calcium',Sr:'strontium',Ba:'barium',Na:'sodium',Al:'aluminium',Si:'silicon',P:'phosphorus',S:'sulfur'},
+    HN={'Cl₂':'chlorine','Br₂':'bromine','I₂':'iodine'}, XN={'Cl⁻':'chloride','Br⁻':'bromide','I⁻':'iodide'};
+  if(m==='g2'){ const e=NM[r.e2], mm=r.n2*1000;
+    out.push((ex.id==='barium'?'Barium meal: a patient swallows barium sulfate so the gut shows up on an X-ray. ':ex.id==='water'?'A teacher demo with Group 2 metals and water. ':'')+`On the board, ${ms} g (grams) of ${e} drops into water.`);
+    out.push('<b>Group 2</b> is one column of the periodic table, so its metals react the same way: metal + water → hydroxide + <b>hydrogen</b> gas. Lower down the column the atoms are bigger, lose their outer electrons more easily, and react faster.');
+    out.push(`Count the atoms: ${fmt(r.ms*1000)} mg ÷ ${r.g[0]} mg per mmol ≈ <b>${fmt(mm)} mmol</b> (millimoles: a mmol is a fixed, huge pack of atoms).`);
+    out.push(`Each atom of metal makes one hydrogen molecule, and 1 mmol of gas fills 24 cm³ at room temperature: ${fmt(mm)} × 24 ≈ <b>${fmt(r.vH)} cm³</b> of hydrogen.`
+      +(r.e2==='Mg'?' But magnesium barely reacts with cold water (it needs steam), so the bubbles come very slowly.':''));
+    if(ex.id==='barium') out.push(r.e2==='Ba'?'Barium sulfate hardly dissolves (only about 2 mg in a litre of water), so it passes through the body. Other barium compounds that dissolve are poisonous: only a hospital gives a barium meal.':'Down the group, sulfates dissolve less and less: barium sulfate hardly dissolves at all, which is why it is safe for a barium meal (given only in hospital).');
+    out.push('Teacher demo only. Try it: pick another Group 2 metal and watch the bubbles in the beaker speed up or slow down.'); }
+  else if(m==='g7'){ const h=HN[r.hx], x=XN[r.hd], mm=r.nX*1000, col=tx('ppt.'+r.Y[3]);
+    out.push((ex.id==='pool'&&r.hx==='Cl₂'?'Chlorine keeps pool and tap water clean. ':ex.id==='test'?'A lab test for which halide is in a solution. ':'')+`On the board, ${h} is added to a solution of ${x} ions (${r.hd}), and ${ms} g of sodium ${x} is tested with silver nitrate.`);
+    out.push('<b>Halogens</b> (Group 7) grab electrons. One higher up the column grabs harder, so it can steal the electron from a halide ion lower down and push it out: that is <b>displacement</b>.');
+    out.push(r.disp?`${h[0].toUpperCase()+h.slice(1)} is higher than ${HN[r.hd.replace('⁻','₂')]}, so it wins: ${x} turns into ${HN[r.hd.replace('⁻','₂')]} and the tube turns ${r.Y[3]==='br'?'orange':'brown'}.`
+      :r.hx.replace('₂','')===r.hd.replace('⁻','')?`It is the same element on both sides, so there is nothing to swap: <b>no reaction</b>.`
+      :`${h[0].toUpperCase()+h.slice(1)} is lower than ${HN[r.hd.replace('⁻','₂')]}, so it is too weak to steal the electron: <b>no reaction</b>, the tube stays pale.`);
+    out.push(`Silver nitrate makes a <b>${col}</b> precipitate (a solid that appears in the liquid). ${fmt(r.ms*1000)} mg ÷ ${r.Y[0]} mg per mmol ≈ ${fmt(mm)} mmol, and each mmol makes ${r.Y[1]} mg of silver ${x}: ${fmt(mm)} × ${r.Y[1]} ≈ ${fmt(r.mAg*1000)} mg = <b>${fmt(r.mAg,3)} g</b> of solid.`);
+    out.push('Teacher demo or simulation only. Try it: change the halide ion and watch the colour of the solid in the right-hand tube.'); }
+  else { const e=NM[r.e3], o=r.o, ox=F(o[1]), mm=r.n3*1000, ph=o[6];
+    out.push((ex.id==='flare'&&r.e3==='Mg'?'Flares burn magnesium for a dazzling white light. ':ex.id==='acid'&&r.e3==='S'?'Burning fuel that contains sulfur gives off sulfur dioxide, which causes acid rain. ':'')+`On the board, ${ms} g of ${e} burns in oxygen to make its <b>oxide</b> (${ox}).`);
+    out.push('An oxide is an element joined to oxygen. Across Period 3 (one row of the periodic table), metal oxides on the left make water <b>basic</b> (pH above 7); non-metal oxides on the right make it <b>acidic</b> (pH below 7).');
+    out.push(`Count the atoms: ${fmt(r.ms*1000)} mg ÷ ${o[0]} mg per mmol ≈ ${fmt(mm)} mmol. One ${ox} unit uses ${o[2]} atom${o[2]>1?'s':''} of ${e} and each mmol of ${ox} weighs ${o[3]} mg: ${fmt(mm)}${o[2]>1?' ÷ '+o[2]:''} × ${o[3]} ≈ ${fmt(r.mOx*1000)} mg = <b>${fmt(r.mOx,3)} g</b> of oxide. The extra mass is the oxygen it took from the air.`);
+    out.push(ph==null?`${ox} does not dissolve in water, so it does not change the pH.`+(r.e3==='Al'?' It is <b>amphoteric</b>: it reacts with both acids and bases.':' It is still acidic: it reacts with bases.')
+      :`${ox} in water gives pH about ${ph}: <b>${tx('chr.'+o[7])}</b>.`+(ph>=13?' That is strongly caustic (burns skin).':ph<=1?' That is a very strong acid.':''));
+    out.push('Teacher demo only (some of these burn fiercely or make poisonous gas). Try it: pick another Period 3 element and watch its pH colour box and gold melting-point bar.'); }
+  return out; },
 talk(p,r,ex){ const g=r.g, o=r.o;
   const a={e:r.e2,r:g[1],ie:g[2],m:fmt(r.ms),v:fmt(r.vH),x:r.hx,y:r.hd,d:tx(r.disp?'c.react':'c.noreact')+(r.disp?' → '+r.hd.replace('⁻','')+'₂':''),chi:fmt(r.X[0],1),ppt:tx('ppt.'+r.Y[3]),nh3:tx('nh3.'+r.Y[3]),
     ox:F(o[1]),str:tx('str.'+o[5]),mp:o[4],chr:tx('chr.'+o[7]),ph:o[6]==null?tx('insol'):'pH ≈ '+o[6],mo:fmt(r.mOx,3)};

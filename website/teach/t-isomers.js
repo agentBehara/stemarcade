@@ -65,6 +65,16 @@ calc(p){ return {mB:p.m*p.s/100,mA:p.m*(1-p.s/100)}; },
 vals(p,r,ex){ const I=info(p,ex), d=I.d, pv=v=>tx('pv.'+d.k,{v:fmt(v)});
   return [[tx('v.F'),d.F],[tx('v.M'),tx('u.gmol',{M:d.M})],[tx('v.n'),tx('u.mol',{n:fmt(I.n)})],[tx('v.mass',{x:I.A}),fmt(I.mA)+' g'],[tx('v.mass',{x:I.B}),fmt(I.mB)+' g'],
     [tx('pk.'+d.k)+' · '+I.A,pv(d.a)],[tx('pk.'+d.k)+' · '+I.B,pv(d.b)]]; },
+simple(p,r,ex){ const I=info(p,ex), d=I.d, m=fmt(p.m), pv=v=>tx('pv.'+d.k,{v:fmt(v).replace('-','−')}), out=[];
+  out.push({lighter:'Lighter gas is a mix of butane and isobutane (keep lighters away from heat).',sanit:'Ethanol is in hand sanitiser; dimethyl ether is a spray-can gas.',honey:'Honey holds two sugars, glucose and fructose.',fat:'Cooking fats can hold cis fats and trans fats.',mirror:'Lactic acid (in sour milk and tired muscles) comes in two mirror-image forms.'}[ex.id]
+    +` On the board: ${m} g of a mix, ${fmt(100-p.s)}% ${I.A} and ${fmt(p.s)}% ${I.B}.`);
+  out.push(`<b>Isomers</b> are molecules with exactly the same atoms (here ${d.F}) joined in a different order or shape, like the same LEGO bricks built into two different models. Same atoms, but different properties.`);
+  out.push(`Both weigh ${d.M} g per mole (a mole is a big, fixed pack of molecules), so ${m} g ÷ ${d.M} = <b>${fmt(I.n)} mol</b>, whatever the mix: ${fmt(I.mA)} g of ${I.A} and ${fmt(I.mB)} g of ${I.B}.`);
+  out.push(d.k==='sw'?`But the taste differs: glucose is ${fmt(d.a)}× as sweet as table sugar and fructose ${fmt(d.b)}×, so this mix is about <b>${fmt(I.sw)}× as sweet</b>.`
+    :d.k==='or'?`They turn special (polarised) light by the same amount in opposite directions: ${fmt(d.a)}° and ${fmt(d.b).replace('-','−')}°. This mix turns it by about <b>${fmt(I.sw).replace('-','−')}°</b>`+(Math.abs(I.sw)<0.05?': a 50 : 50 mix cancels out.':'.')
+    :`But the shape changes the ${tx('pk.'+d.k)}: ${I.A} ${pv(d.a)}, while ${I.B} ${pv(d.b)}.`+(ex.id==='fat'?' Trans fats raise heart risk, so many countries limit them.':''));
+  out.push('Try it: drag "share that is isomer B" and watch the mass of each isomer change while the total moles stay the same.');
+  return out; },
 talk(p,r,ex){ const I=info(p,ex), d=I.d;
   return [tx('t1',{A:I.A,B:I.B,F:d.F,M:d.M}),tx('t2',{m:fmt(p.m),n:fmt(I.n),mA:fmt(I.mA),mB:fmt(I.mB),A:I.A,B:I.B}),
     tx('t3.'+ex.id,{a:fmt(d.a),b:fmt(d.b),sw:fmt(I.sw)}),tx('t4.'+ex.id),tx('t5')]; },

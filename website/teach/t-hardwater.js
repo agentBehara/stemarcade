@@ -25,6 +25,17 @@ calc(p){ const H=hard(p.ca,p.mg), n=p.ca/40+p.mg/24, soapL=2*n*306, scaleL=p.ca*
   return {H,n,soapL,soap:soapL*p.V/1000,scale:scaleL*p.V/1000,scaleL,na:2*n*23,k:cls(H)}; },
 vals(p,r,ex){ return [[tx('v.h'),fmt(r.H)+' mg/L'],[tx('v.k'),tx(r.k)],[tx('v.n'),fmt(r.n,2)+' '+tx('u.mmol')+'/L'],[tx('v.soap',{v:fmt(p.V)}),fmt(r.soap)+' g'],
   [tx('v.scale',{v:fmt(p.V)}),fmt(r.scale)+' g'],[tx('v.na'),fmt(r.na)+' mg/L']]; },
+simple(p,r,ex){ const ca=fmt(p.ca), mg=fmt(p.mg), V=fmt(p.V), H=fmt(r.H), k=tx(r.k), out=[];
+  out.push({soap:`Someone washes in ${V} L (litres) of tap water, but the soap will not make foam.`,kettle:`A kettle boils ${V} L of tap water.`,softener:`A water softener at home treats ${V} L of tap water.`,laundry:`A washing load uses ${V} L of tap water.`}[ex.id]
+    +` Each litre holds ${ca} mg (milligrams) of calcium and ${mg} mg of magnesium, picked up from rocks.`);
+  out.push('Calcium and magnesium grab soap and turn it into grey <b>scum</b> instead of foam. Water with a lot of them is called <b>hard water</b>. Rain water has almost none, so it is soft.');
+  out.push(r.H<1?'There is no calcium or magnesium: the water is <b>soft</b>, so soap foams at once and nothing is wasted.'
+    :`Hardness score: 2.5 × ${ca} + 4.1 × ${mg} = <b>${H} mg/L</b>, so the water is <b>${k}</b> (below 60 is soft, 180 or more is very hard).`);
+  if(r.H>=1) out.push(ex.id==='kettle'?(p.ca<1?'With no calcium, boiling leaves no chalky scale.':`Boiling turns the calcium into white, chalky <b>scale</b> (limescale): about ${fmt(r.scale)} g from ${V} L. Scale on the heater wastes energy.`)
+    :ex.id==='softener'?`The softener swaps each calcium or magnesium for sodium, so soap foams again. The water gains about <b>${fmt(r.na)} mg/L</b> of sodium.`
+    :`Before any foam appears, about <b>${fmt(r.soap)} g of soap</b> is wasted as scum in ${V} L. Hard water is still safe to drink.`);
+  out.push(`Try it: drag calcium and magnesium down to 0 and watch the scum vanish, the foam come back and the black pointer drop to "soft".`);
+  return out; },
 talk(p,r,ex){ return [tx('t1',{ca:fmt(p.ca),mg:fmt(p.mg),h:fmt(r.H),k:tx(r.k),cc:CC}),r.H<1?tx('t2z'):tx('t2',{s:fmt(r.soap),v:fmt(p.V)}),tx('t3'),tx('t4.'+ex.id,{cc:CC,na:fmt(r.na)})]; },
 draw(c,W,H,p,r,t,ex){
   sky(c,W,H); const g=clamp((t%7)/2,0,1), foam=clamp(1-r.H/300,0.04,1);
