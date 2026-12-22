@@ -26,14 +26,16 @@ calc(p){ const g1=p.p1.split(''), g2=p.p2.split(''); const cells=[]; g1.forEach(
   const cnt={AA:0,Aa:0,aa:0}; cells.forEach(k=>cnt[k]++); return {cells,cnt,dom:(cnt.AA+cnt.Aa)/4,rec:cnt.aa/4}; },
 vals(p,r,ex){ const L=ex.L, sh=g=>g.replace(/A/g,L).replace(/a/g,L.toLowerCase()); const M=this; return [[tx('p.p1'),sh(p.p1)],[tx('p.p2'),sh(p.p2)],[sh('AA')+' : '+sh('Aa')+' : '+sh('aa'),`${r.cnt.AA} : ${r.cnt.Aa} : ${r.cnt.aa}`],[exT(M,ex,'dom'),fmt(r.dom*100,0)+' %'],[exT(M,ex,'rec'),fmt(r.rec*100,0)+' %']]; },
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r,ex){ const L=ex.L, l=L.toLowerCase(), sh=g=>g.replace(/A/g,L).replace(/a/g,l), dom=exT(this,ex,'dom'), rec=exT(this,ex,'rec'), trait=exT(this,ex,'trait'), out=[];
-  const g1=sh(p.p1), g2=sh(p.p2), gm=g=>g[0]===g[1]?`only ${g[0]}`:`${g[0]} or ${g[1]}`;
-  out.push(`Two pea plants are crossed for ${trait}: parent 1 is <b>${g1}</b> and parent 2 is <b>${g2}</b> (${L} = the ${dom} version, ${l} = the ${rec} version).`);
-  out.push(`Every plant carries two copies of the gene (called <b>alleles</b>), one from each parent. The capital-letter one is <b>dominant</b>: one ${L} is enough to look ${dom}. To look ${rec}, a plant needs two: ${l}${l}.`);
-  out.push(`Each parent passes on just <b>one</b> copy, picked at random, like a coin toss. Parent 1 gives ${gm(g1)}; parent 2 gives ${gm(g2)}.`);
-  out.push(`The 4 equally likely boxes: ${r.cells.map(sh).join(', ')}. So ${r.cnt.AA+r.cnt.Aa} of 4 = <b>${fmt(r.dom*100,0)} % ${dom}</b> and ${r.cnt.aa} of 4 = <b>${fmt(r.rec*100,0)} % ${rec}</b>.`);
-  out.push(p.p1==='Aa'&&p.p2==='Aa'?'This is the famous <b>3 : 1</b> ratio Mendel counted in his pea plants.':p.p1==='aa'||p.p2==='aa'?`Crossing with a ${l}${l} plant shows whether the other parent carries a hidden ${l} copy.`:'These are chances: in a real family of 4, the numbers can come out differently.');
-  out.push(`Try it: change parent 2 to ${p.p2==='aa'?sh('Aa'):sh('aa')} and watch the boxes in the Punnett square change.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const S=(k,v)=>tx('sw.'+k,v), L=ex.L, l=L.toLowerCase(), sh=g=>g.replace(/A/g,L).replace(/a/g,l), dom=exT(this,ex,'dom'), rec=exT(this,ex,'rec'), trait=exT(this,ex,'trait'), out=[];
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const g1=sh(p.p1), g2=sh(p.p2), gm=g=>g[0]===g[1]?S('only',{a:g[0]}):S('or',{a:g[0],b:g[1]});
+  out.push(S('cross',{trait,g1,g2,L,l,dom,rec}));
+  out.push(S('alleles',{L,l,dom,rec}));
+  out.push(S('pass',{a:gm(g1),b:gm(g2)}));
+  out.push(S('boxes',{cells:r.cells.map(sh).join(', '),nd:r.cnt.AA+r.cnt.Aa,pd:fmt(r.dom*100,0),dom,nr:r.cnt.aa,pr:fmt(r.rec*100,0),rec}));
+  out.push(p.p1==='Aa'&&p.p2==='Aa'?S('ratio'):p.p1==='aa'||p.p2==='aa'?S('test',{l}):S('chance'));
+  out.push(S('try',{g:p.p2==='aa'?sh('Aa'):sh('aa')}));
   return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ const L=ex.L, sh=g=>g.replace(/A/g,L).replace(/a/g,L.toLowerCase()), dom=exT(this,ex,'dom'), rec=exT(this,ex,'rec');
@@ -98,6 +100,7 @@ tests:[
 // every string, by language; keys are written without the "mendel." prefix
 i18n:{
  en:{
+  "sw.only":"only {a}","sw.or":"{a} or {b}","sw.cross":"Two pea plants are crossed for {trait}: parent 1 is <b>{g1}</b> and parent 2 is <b>{g2}</b> ({L} = the {dom} version, {l} = the {rec} version).","sw.alleles":"Every plant carries two copies of the gene (called <b>alleles</b>), one from each parent. The capital-letter one is <b>dominant</b>: one {L} is enough to look {dom}. To look {rec}, a plant needs two: {l}{l}.","sw.pass":"Each parent passes on just <b>one</b> copy, picked at random, like a coin toss. Parent 1 gives {a}; parent 2 gives {b}.","sw.boxes":"The 4 equally likely boxes: {cells}. So {nd} of 4 = <b>{pd} % {dom}</b> and {nr} of 4 = <b>{pr} % {rec}</b>.","sw.ratio":"This is the famous <b>3 : 1</b> ratio Mendel counted in his pea plants.","sw.test":"Crossing with a {l}{l} plant shows whether the other parent carries a hidden {l} copy.","sw.chance":"These are chances: in a real family of 4, the numbers can come out differently.","sw.try":"Try it: change parent 2 to {g} and watch the boxes in the Punnett square change.",
   "gb.n1":"Genes are not the whole story: hydrangea flowers are blue in acidic soil and pink in alkaline soil; Himalayan rabbits grow dark fur only on their cold ears, nose and paws; well-fed pea plants grow taller. Phenotype = genotype + environment.",
   "gb.nq.hyd":"Two cuttings from the same hydrangea are planted, one in acidic soil and one in alkaline soil. One flowers blue, the other pink. Is the difference caused by genes or by the environment?",
   "gb.nq.rab":"A patch of fur is shaved from a Himalayan rabbit's back and kept cold with an ice pack while it regrows. The new fur is dark. Genes or environment?",
@@ -144,6 +147,7 @@ i18n:{
   "und.testcross":"test cross with {g}"
  },
  es:{
+  "sw.only":"solo {a}","sw.or":"{a} o {b}","sw.cross":"Se cruzan dos plantas de guisante por su {trait}: el progenitor 1 es <b>{g1}</b> y el progenitor 2 es <b>{g2}</b> ({L} = la versión {dom}, {l} = la versión {rec}).","sw.alleles":"Cada planta lleva dos copias del gen (llamadas <b>alelos</b>), una de cada progenitor. La de letra mayúscula es <b>dominante</b>: basta un {L} para que la planta sea {dom}. Para ser {rec}, la planta necesita dos: {l}{l}.","sw.pass":"Cada progenitor pasa solo <b>una</b> copia, elegida al azar, como al lanzar una moneda. El progenitor 1 da {a}; el progenitor 2 da {b}.","sw.boxes":"Las 4 casillas igual de probables: {cells}. Así que {nd} de 4 = <b>{pd} % {dom}</b> y {nr} de 4 = <b>{pr} % {rec}</b>.","sw.ratio":"Esta es la famosa proporción <b>3 : 1</b> que Mendel contó en sus plantas de guisante.","sw.test":"Cruzar con una planta {l}{l} muestra si el otro progenitor lleva una copia {l} escondida.","sw.chance":"Son probabilidades: en una familia real de 4, los números pueden salir distintos.","sw.try":"Pruébalo: cambia el progenitor 2 a {g} y mira cómo cambian las casillas del cuadro de Punnett.",
   "gb.n1":"Los genes no lo explican todo: las hortensias dan flores azules en suelo ácido y rosas en suelo alcalino; los conejos himalayos tienen pelo oscuro solo en orejas, nariz y patas, que están frías; los guisantes bien nutridos crecen más. Fenotipo = genotipo + ambiente.",
   "gb.nq.hyd":"Dos esquejes de la misma hortensia se plantan, uno en suelo ácido y otro en suelo alcalino. Uno florece azul y el otro rosa. ¿La diferencia se debe a los genes o al ambiente?",
   "gb.nq.rab":"Se afeita una zona del lomo de un conejo himalayo y se mantiene fría con hielo mientras el pelo vuelve a crecer. El pelo nuevo es oscuro. ¿Genes o ambiente?",
@@ -190,6 +194,7 @@ i18n:{
   "und.testcross":"cruza de prueba con {g}"
  },
  hi:{
+  "sw.only":"सिर्फ़ {a}","sw.or":"{a} या {b}","sw.cross":"{trait} के लिए मटर के दो पौधों का संकरण किया जाता है: जनक 1 <b>{g1}</b> है और जनक 2 <b>{g2}</b> है ({L} = {dom} रूप, {l} = {rec} रूप)।","sw.alleles":"हर पौधे में जीन की दो प्रतियाँ होती हैं (इन्हें <b>युग्मविकल्पी</b> कहते हैं), हर जनक से एक। बड़े अक्षर वाली <b>प्रभावी</b> होती है: {dom} दिखने के लिए एक {L} काफ़ी है। {rec} दिखने के लिए पौधे को दोनों चाहिए: {l}{l}।","sw.pass":"हर जनक सिर्फ़ <b>एक</b> प्रति आगे देता है, सिक्का उछालने की तरह बेतरतीब चुनी हुई। जनक 1 देता है {a}; जनक 2 देता है {b}।","sw.boxes":"4 बराबर संभावना वाले खाने: {cells}। इसलिए 4 में से {nd} = <b>{pd} % {dom}</b> और 4 में से {nr} = <b>{pr} % {rec}</b>।","sw.ratio":"यही वह मशहूर <b>3 : 1</b> अनुपात है जो मेंडल ने अपने मटर के पौधों में गिना था।","sw.test":"{l}{l} पौधे से संकरण करने पर पता चलता है कि दूसरे जनक में कोई छिपी {l} प्रति है या नहीं।","sw.chance":"ये संभावनाएँ हैं: 4 की असली संतानों में संख्याएँ अलग आ सकती हैं।","sw.try":"करके देखिए: जनक 2 को {g} कीजिए और पनेट वर्ग के खानों को बदलते देखिए।",
   "gb.n1":"जीन ही सब कुछ नहीं: हाइड्रेंजिया के फूल अम्लीय मिट्टी में नीले और क्षारीय मिट्टी में गुलाबी होते हैं; हिमालयी खरगोश के केवल ठंडे कान, नाक और पंजों पर काले बाल उगते हैं; अच्छा पोषण पाए मटर के पौधे अधिक लंबे होते हैं। लक्षणप्ररूप = जीनप्ररूप + पर्यावरण।",
   "gb.nq.hyd":"एक ही हाइड्रेंजिया की दो कलमें लगाई जाती हैं, एक अम्लीय और एक क्षारीय मिट्टी में। एक में नीले, दूसरे में गुलाबी फूल आते हैं। अंतर जीन के कारण है या पर्यावरण के?",
   "gb.nq.rab":"हिमालयी खरगोश की पीठ का एक भाग मूँड़कर बाल दोबारा उगते समय बर्फ़ से ठंडा रखा जाता है। नए बाल काले उगते हैं। जीन या पर्यावरण?",
@@ -236,6 +241,7 @@ i18n:{
   "und.testcross":"{g} के साथ परीक्षार्थ संकरण"
  },
  te:{
+  "sw.only":"కేవలం {a}","sw.or":"{a} లేదా {b}","sw.cross":"{trait} కోసం రెండు బఠాణీ మొక్కలను సంకరం చేస్తారు: జనకం 1 <b>{g1}</b>, జనకం 2 <b>{g2}</b> ({L} = {dom} రూపం, {l} = {rec} రూపం).","sw.alleles":"ప్రతి మొక్కలో జన్యువుకు రెండు ప్రతులు ఉంటాయి (వీటిని <b>యుగ్మ వికల్పాలు</b> అంటారు), ఒక్కో జనకం నుంచి ఒకటి. పెద్ద అక్షరం ఉన్నది <b>బహిర్గతం</b>: {dom} గా కనిపించడానికి ఒక్క {L} చాలు. {rec} గా కనిపించడానికి మొక్కకు రెండూ కావాలి: {l}{l}.","sw.pass":"ప్రతి జనకం కేవలం <b>ఒక</b> ప్రతినే అందిస్తుంది, నాణెం ఎగరేసినట్లు యాదృచ్ఛికంగా. జనకం 1 ఇచ్చేది {a}; జనకం 2 ఇచ్చేది {b}.","sw.boxes":"సమాన అవకాశం ఉన్న 4 గళ్లు: {cells}. కాబట్టి 4 లో {nd} = <b>{pd} % {dom}</b>, 4 లో {nr} = <b>{pr} % {rec}</b>.","sw.ratio":"ఇదే మెండల్ తన బఠాణీ మొక్కలలో లెక్కించిన ప్రసిద్ధ <b>3 : 1</b> నిష్పత్తి.","sw.test":"{l}{l} మొక్కతో సంకరం చేస్తే మరో జనకంలో దాగిన {l} ప్రతి ఉందో లేదో తెలుస్తుంది.","sw.chance":"ఇవి అవకాశాలు: నిజమైన 4 సంతతిలో సంఖ్యలు వేరుగా రావచ్చు.","sw.try":"ప్రయత్నించండి: జనకం 2 ను {g} గా మార్చి పన్నెట్ చతురస్రంలోని గళ్లు మారడం చూడండి.",
   "gb.n1":"జన్యువులే అన్నీ కాదు: హైడ్రాంజియా పువ్వులు ఆమ్ల నేలలో నీలం, క్షార నేలలో గులాబీ; హిమాలయ కుందేళ్ళకు చల్లని చెవులు, ముక్కు, పాదాలపైనే నల్లని బొచ్చు; బాగా పోషణ పొందిన బఠానీ మొక్కలు ఎక్కువ పొడవు పెరుగుతాయి. దృశ్యరూపం = జన్యురూపం + పర్యావరణం.",
   "gb.nq.hyd":"ఒకే హైడ్రాంజియా నుండి రెండు కొమ్మలు నాటారు, ఒకటి ఆమ్ల నేలలో, ఒకటి క్షార నేలలో. ఒకదానికి నీలం, మరొకదానికి గులాబీ పువ్వులు. తేడా జన్యువుల వల్లా, పర్యావరణం వల్లా?",
   "gb.nq.rab":"హిమాలయ కుందేలు వీపుపై కొంత బొచ్చు గొరిగి, మళ్ళీ పెరిగేటప్పుడు మంచుతో చల్లగా ఉంచారు. కొత్త బొచ్చు నల్లగా పెరిగింది. జన్యువులా, పర్యావరణమా?",
@@ -282,6 +288,7 @@ i18n:{
   "und.testcross":"{g} తో పరీక్షా సంకరణం"
  },
  ta:{
+  "sw.only":"{a} மட்டும்","sw.or":"{a} அல்லது {b}","sw.cross":"{trait} பண்புக்காக இரண்டு பட்டாணிச் செடிகள் கலப்பு செய்யப்படுகின்றன: பெற்றோர் 1 <b>{g1}</b>, பெற்றோர் 2 <b>{g2}</b> ({L} = {dom} வடிவம், {l} = {rec} வடிவம்).","sw.alleles":"ஒவ்வொரு செடியிலும் மரபணுவின் இரண்டு நகல்கள் உள்ளன (இவை <b>அல்லீல்கள்</b>), ஒவ்வொரு பெற்றோரிடமிருந்தும் ஒன்று. பெரிய எழுத்து உள்ளது <b>ஓங்கு</b> தன்மை கொண்டது: {dom} ஆகத் தோன்ற ஒரு {L} போதும். {rec} ஆகத் தோன்ற செடிக்கு இரண்டும் தேவை: {l}{l}.","sw.pass":"ஒவ்வொரு பெற்றோரும் <b>ஒரே ஒரு</b> நகலைத்தான் தருகிறார், நாணயம் சுண்டுவது போலத் தற்செயலாக. பெற்றோர் 1 தருவது {a}; பெற்றோர் 2 தருவது {b}.","sw.boxes":"சம வாய்ப்புள்ள 4 கட்டங்கள்: {cells}. எனவே 4 இல் {nd} = <b>{pd} % {dom}</b>, 4 இல் {nr} = <b>{pr} % {rec}</b>.","sw.ratio":"இதுவே மெண்டல் தன் பட்டாணிச் செடிகளில் எண்ணிய புகழ்பெற்ற <b>3 : 1</b> விகிதம்.","sw.test":"{l}{l} செடியுடன் கலப்பு செய்தால் மற்ற பெற்றோரிடம் மறைந்த {l} நகல் உள்ளதா என்று தெரியும்.","sw.chance":"இவை வாய்ப்புகள்: உண்மையான 4 சந்ததிகளில் எண்கள் வேறுபடலாம்.","sw.try":"முயன்று பாருங்கள்: பெற்றோர் 2 ஐ {g} ஆக மாற்றி, பன்னெட் கட்டத்தின் கட்டங்கள் மாறுவதைப் பாருங்கள்.",
   "gb.n1":"மரபணுக்கள் மட்டுமே எல்லாம் அல்ல: ஹைட்ரேஞ்சியா மலர்கள் அமில மண்ணில் நீலமும் கார மண்ணில் இளஞ்சிவப்பும்; இமாலய முயல்களுக்குக் குளிர்ந்த காது, மூக்கு, பாதங்களில் மட்டும் கருமை முடி; நல்ல ஊட்டம் பெற்ற பட்டாணிச் செடிகள் உயரமாக வளர்கின்றன. புறத்தோற்றவகையம் = மரபணுவகையம் + சூழல்.",
   "gb.nq.hyd":"ஒரே ஹைட்ரேஞ்சியாவின் இரண்டு போத்துகள் நடப்படுகின்றன, ஒன்று அமில மண்ணில், ஒன்று கார மண்ணில். ஒன்றில் நீல, மற்றதில் இளஞ்சிவப்பு மலர்கள். வேறுபாடு மரபணுக்களாலா, சூழலாலா?",
   "gb.nq.rab":"இமாலய முயலின் முதுகில் ஒரு பகுதி முடி மழிக்கப்பட்டு, மீண்டும் வளரும்போது பனிக்கட்டியால் குளிராக வைக்கப்படுகிறது. புதிய முடி கருமையாக வளர்கிறது. மரபணுக்களா, சூழலா?",
@@ -328,6 +335,7 @@ i18n:{
   "und.testcross":"{g} உடன் சோதனைக் கலப்பு"
  },
  kn:{
+  "sw.only":"ಕೇವಲ {a}","sw.or":"{a} ಅಥವಾ {b}","sw.cross":"{trait} ಗಾಗಿ ಎರಡು ಬಟಾಣಿ ಸಸ್ಯಗಳನ್ನು ಸಂಕರಿಸಲಾಗುತ್ತದೆ: ಪೋಷಕ 1 <b>{g1}</b>, ಪೋಷಕ 2 <b>{g2}</b> ({L} = {dom} ರೂಪ, {l} = {rec} ರೂಪ).","sw.alleles":"ಪ್ರತಿ ಸಸ್ಯದಲ್ಲಿ ವಂಶವಾಹಿಯ ಎರಡು ಪ್ರತಿಗಳಿರುತ್ತವೆ (ಇವು <b>ಆಲೀಲ್‌ಗಳು</b>), ಪ್ರತಿ ಪೋಷಕದಿಂದ ಒಂದು. ದೊಡ್ಡ ಅಕ್ಷರದ್ದು <b>ಪ್ರಬಲ</b>: {dom} ಆಗಿ ಕಾಣಲು ಒಂದು {L} ಸಾಕು. {rec} ಆಗಿ ಕಾಣಲು ಸಸ್ಯಕ್ಕೆ ಎರಡೂ ಬೇಕು: {l}{l}.","sw.pass":"ಪ್ರತಿ ಪೋಷಕ ಕೇವಲ <b>ಒಂದು</b> ಪ್ರತಿಯನ್ನು ಮಾತ್ರ ಕೊಡುತ್ತದೆ, ನಾಣ್ಯ ಚಿಮ್ಮಿದಂತೆ ಯಾದೃಚ್ಛಿಕವಾಗಿ. ಪೋಷಕ 1 ಕೊಡುವುದು {a}; ಪೋಷಕ 2 ಕೊಡುವುದು {b}.","sw.boxes":"ಸಮಾನ ಸಾಧ್ಯತೆಯ 4 ಚೌಕಗಳು: {cells}. ಆದ್ದರಿಂದ 4 ರಲ್ಲಿ {nd} = <b>{pd} % {dom}</b>, 4 ರಲ್ಲಿ {nr} = <b>{pr} % {rec}</b>.","sw.ratio":"ಇದೇ ಮೆಂಡೆಲ್ ತನ್ನ ಬಟಾಣಿ ಸಸ್ಯಗಳಲ್ಲಿ ಎಣಿಸಿದ ಪ್ರಸಿದ್ಧ <b>3 : 1</b> ಅನುಪಾತ.","sw.test":"{l}{l} ಸಸ್ಯದೊಂದಿಗೆ ಸಂಕರಿಸಿದರೆ ಇನ್ನೊಂದು ಪೋಷಕದಲ್ಲಿ ಅಡಗಿದ {l} ಪ್ರತಿ ಇದೆಯೇ ಎಂದು ತಿಳಿಯುತ್ತದೆ.","sw.chance":"ಇವು ಸಾಧ್ಯತೆಗಳು: ನಿಜವಾದ 4 ಸಂತತಿಗಳಲ್ಲಿ ಸಂಖ್ಯೆಗಳು ಬೇರೆಯಾಗಬಹುದು.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಪೋಷಕ 2 ಅನ್ನು {g} ಗೆ ಬದಲಿಸಿ, ಪನೆಟ್ ಚೌಕದ ಚೌಕಗಳು ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.",
   "gb.n1":"ಜೀನ್‌ಗಳೇ ಎಲ್ಲವಲ್ಲ: ಹೈಡ್ರಾಂಜಿಯಾ ಹೂವುಗಳು ಆಮ್ಲೀಯ ಮಣ್ಣಿನಲ್ಲಿ ನೀಲಿ, ಪ್ರತ್ಯಾಮ್ಲೀಯ ಮಣ್ಣಿನಲ್ಲಿ ಗುಲಾಬಿ; ಹಿಮಾಲಯನ್ ಮೊಲಕ್ಕೆ ತಣ್ಣನೆಯ ಕಿವಿ, ಮೂಗು, ಪಾದಗಳ ಮೇಲೆ ಮಾತ್ರ ಕಪ್ಪು ತುಪ್ಪಳ; ಚೆನ್ನಾಗಿ ಪೋಷಣೆ ಪಡೆದ ಬಟಾಣಿ ಸಸ್ಯಗಳು ಎತ್ತರ ಬೆಳೆಯುತ್ತವೆ. ಸ್ವರೂಪ = ಜೀನ್ ವಿಧ + ಪರಿಸರ.",
   "gb.nq.hyd":"ಒಂದೇ ಹೈಡ್ರಾಂಜಿಯಾದ ಎರಡು ಕಡ್ಡಿಗಳನ್ನು ನೆಡಲಾಗಿದೆ, ಒಂದು ಆಮ್ಲೀಯ, ಒಂದು ಪ್ರತ್ಯಾಮ್ಲೀಯ ಮಣ್ಣಿನಲ್ಲಿ. ಒಂದರಲ್ಲಿ ನೀಲಿ, ಇನ್ನೊಂದರಲ್ಲಿ ಗುಲಾಬಿ ಹೂವು. ವ್ಯತ್ಯಾಸ ಜೀನ್‌ಗಳಿಂದಲೇ, ಪರಿಸರದಿಂದಲೇ?",
   "gb.nq.rab":"ಹಿಮಾಲಯನ್ ಮೊಲದ ಬೆನ್ನಿನ ಸ್ವಲ್ಪ ತುಪ್ಪಳ ಕ್ಷೌರ ಮಾಡಿ, ಮತ್ತೆ ಬೆಳೆಯುವಾಗ ಮಂಜುಗಡ್ಡೆಯಿಂದ ತಣ್ಣಗಿಡಲಾಗಿದೆ. ಹೊಸ ತುಪ್ಪಳ ಕಪ್ಪಾಗಿ ಬೆಳೆಯುತ್ತದೆ. ಜೀನ್‌ಗಳೇ, ಪರಿಸರವೇ?",

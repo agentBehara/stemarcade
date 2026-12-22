@@ -44,17 +44,19 @@ examples:[
 calc(p){ const k=kid(p); return {k,st:stage(k,p.day),yes:CH[k].filter(v=>v===1).length}; },
 vals(p,r){ const o=tx('o.'+r.k); return [[tx('p.th'),p.th+' '+o],[tx('p.day'),fmt(p.day)],[tx('v.signs'),fmt(r.yes)+' / 7'],[tx('v.st'),r.st?tx('st.'+r.st.key):tx('c.nolife')],[tx('v.kind'),tx(r.yes===7?'c.living':'c.non')]]; },
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r,ex){ const o=tx('o.'+r.k), out=[], d=fmt(p.day), st=r.st, days=n=>n+(n===1?' day':' days');
-  if(st) out.push(`Day ${d}: we watch a ${o}. Right now it is at the <b>${tx('st.'+st.key)}</b> stage.${r.k==='bean'&&st.key==='seed'?' It looks dead, but it is only resting until it gets water.':''}`);
-  else out.push(`Day ${d}: we watch a ${o}. It may move, get bigger or use air, but is it alive?`);
-  out.push('A <b>living thing</b> shows all 7 signs of life: it needs food, grows, breathes, responds (reacts to touch, light or danger), removes waste, reproduces (makes young) and has a life cycle.');
-  if(r.yes===7) out.push(`The ${o} shows all <b>7 of 7</b> signs, so it is <b>living</b>.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const S=(k,v)=>tx('sw.'+k,v), o=tx('o.'+r.k), out=[], d=fmt(p.day), st=r.st, days=n=>S(n===1?'day1':'dayN',{n});
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  if(st) out.push(S('dayAt',{d,o,stg:tx('st.'+st.key)})+(r.k==='bean'&&st.key==='seed'?' '+S('rest'):''));
+  else out.push(S('dayQ',{d,o}));
+  out.push(S('idea'));
+  if(r.yes===7) out.push(S('alive',{o}));
   else { const fake=SIGN.filter((s,i)=>CH[r.k][i]===2).map(s=>tx('sg.'+s));
-    out.push(`The ${o} shows <b>${r.yes} of 7</b> signs, so it is <b>non-living</b>.${fake.length?` It only looks like it ${fake.length>1?fake.slice(0,-1).join(', ')+' and '+fake[fake.length-1]:fake[0]}; it never makes young.`:''}`); }
+    out.push(S('notAlive',{o,y:r.yes})+(fake.length?' '+S('fake',{list:fake.length>1?fake.slice(0,-1).join(', ')+' '+S('and')+' '+fake[fake.length-1]:fake[0]}):'')); }
   if(st){ const path=st.S.map(s=>tx('st.'+s[1])).join(' → ');
-    out.push(`Its <b>life cycle</b> (the stages it goes through) is: ${path}. `+(st.next?`Next comes the ${tx('st.'+st.next)}, in about ${days(st.left)}.`:'This is the last stage: it will reproduce and the cycle starts again.'));
-    out.push('Try it: drag the day slider and watch the gold stage light up as it moves around the life-cycle circle.'); }
-  else out.push('Try it: change the thing to 🐸 and see it show all 7 signs and a life cycle.');
+    out.push(S('cycle',{path})+' '+(st.next?S('next',{nx:tx('st.'+st.next),t:days(st.left)}):S('last')));
+    out.push(S('tryCycle')); }
+  else out.push(S('tryFrog'));
   return out; },
 talk(p,r){ const o=tx('o.'+r.k);
   const t1=r.st?(r.st.next?tx('t1',{o,st:tx('st.'+r.st.key),d:fmt(p.day),nx:tx('st.'+r.st.next),k:fmt(r.st.left)}):tx('t1end',{o,st:tx('st.'+r.st.key),d:fmt(p.day)})):tx('t1non',{o,d:fmt(p.day)});
@@ -144,6 +146,7 @@ tests:[
 ],
 i18n:{
  en:{
+  "sw.day1":"{n} day","sw.dayN":"{n} days","sw.and":"and","sw.dayAt":"Day {d}: we watch a {o}. Right now it is at the <b>{stg}</b> stage.","sw.rest":"It looks dead, but it is only resting until it gets water.","sw.dayQ":"Day {d}: we watch a {o}. It may move, get bigger or use air, but is it alive?","sw.idea":"A <b>living thing</b> shows all 7 signs of life: it needs food, grows, breathes, responds (reacts to touch, light or danger), removes waste, reproduces (makes young) and has a life cycle.","sw.alive":"The {o} shows all <b>7 of 7</b> signs, so it is <b>living</b>.","sw.notAlive":"The {o} shows <b>{y} of 7</b> signs, so it is <b>non-living</b>.","sw.fake":"It only looks like it {list}; it never makes young.","sw.cycle":"Its <b>life cycle</b> (the stages it goes through) is: {path}.","sw.next":"Next comes the {nx}, in about {t}.","sw.last":"This is the last stage: it will reproduce and the cycle starts again.","sw.tryCycle":"Try it: drag the day slider and watch the gold stage light up as it moves around the life-cycle circle.","sw.tryFrog":"Try it: change the thing to 🐸 and see it show all 7 signs and a life cycle.",
   "name":"Living Things: Signs of Life, Life Cycles & Habitats","fsub":"living things need food, grow, breathe, respond, remove waste and reproduce",
   "idea":"A living thing shows all the signs of life: it needs food, grows, breathes, responds to its surroundings, removes waste, reproduces and goes through a life cycle. Some non-living things show one or two of these signs, but never all.",
   "p.th":"thing","p.day":"day of the life cycle",
@@ -190,6 +193,7 @@ i18n:{
   "s5a":"Frogs lay eggs in water; tadpoles hatch and breathe with gills","s5b":"Legs grow, the tail shrinks (froglet), then it becomes an adult frog"
  },
  es:{
+  "sw.day1":"{n} día","sw.dayN":"{n} días","sw.and":"y","sw.dayAt":"Día {d}: observamos un ser: {o}. Ahora mismo está en la fase de <b>{stg}</b>.","sw.rest":"Parece muerta, pero solo está descansando hasta que reciba agua.","sw.dayQ":"Día {d}: observamos esto: {o}. Puede moverse, hacerse más grande o usar aire, pero ¿está vivo?","sw.idea":"Un <b>ser vivo</b> muestra las 7 señales de vida: necesita alimento, crece, respira, responde (reacciona al tacto, la luz o el peligro), elimina desechos, se reproduce (tiene crías) y tiene un ciclo de vida.","sw.alive":"Esto ({o}) muestra las <b>7 de 7</b> señales, así que es un <b>ser vivo</b>.","sw.notAlive":"Esto ({o}) muestra <b>{y} de 7</b> señales, así que <b>no es un ser vivo</b>.","sw.fake":"Solo parece que {list}; nunca tiene crías.","sw.cycle":"Su <b>ciclo de vida</b> (las fases por las que pasa) es: {path}.","sw.next":"Lo siguiente es la fase de {nx}, dentro de unos {t}.","sw.last":"Es la última fase: se reproducirá y el ciclo empezará de nuevo.","sw.tryCycle":"Pruébalo: arrastra el control del día y mira cómo se ilumina en dorado la fase mientras avanza por el círculo del ciclo de vida.","sw.tryFrog":"Pruébalo: cambia a 🐸 y mira cómo muestra las 7 señales y un ciclo de vida.",
   "name":"Seres vivos: señales de vida, ciclos de vida y hábitats","fsub":"los seres vivos se alimentan, crecen, respiran, responden, eliminan desechos y se reproducen",
   "idea":"Un ser vivo muestra todas las señales de vida: necesita alimento, crece, respira, responde a su entorno, elimina desechos, se reproduce y pasa por un ciclo de vida. Algunas cosas no vivas muestran una o dos de estas señales, pero nunca todas.",
   "p.th":"cosa","p.day":"día del ciclo de vida",
@@ -236,6 +240,7 @@ i18n:{
   "s5a":"Las ranas ponen huevos en el agua; nacen renacuajos que respiran con branquias","s5b":"Crecen las patas, la cola se encoge (ranita) y luego es una rana adulta"
  },
  hi:{
+  "sw.day1":"{n} दिन","sw.dayN":"{n} दिन","sw.and":"और","sw.dayAt":"दिन {d}: हम एक {o} को देखते हैं। अभी यह <b>{stg}</b> अवस्था में है।","sw.rest":"यह मरा हुआ लगता है, पर यह बस पानी मिलने तक आराम कर रहा है।","sw.dayQ":"दिन {d}: हम एक {o} को देखते हैं। यह हिल सकता है, बड़ा हो सकता है या हवा ले सकता है, पर क्या यह सजीव है?","sw.idea":"<b>सजीव</b> में जीवन के सभी 7 लक्षण होते हैं: उसे भोजन चाहिए, वह वृद्धि करता है, श्वसन करता है, अनुक्रिया करता है (छूने, रोशनी या खतरे पर प्रतिक्रिया), अपशिष्ट निकालता है, जनन करता है (संतान पैदा करता है) और उसका जीवन चक्र होता है।","sw.alive":"{o} में <b>7 में से 7</b> लक्षण हैं, इसलिए यह <b>सजीव</b> है।","sw.notAlive":"{o} में <b>7 में से {y}</b> लक्षण हैं, इसलिए यह <b>निर्जीव</b> है।","sw.fake":"बस ऐसा लगता है कि: {list}; यह कभी संतान नहीं बनाता।","sw.cycle":"इसका <b>जीवन चक्र</b> (जिन अवस्थाओं से यह गुज़रता है): {path}।","sw.next":"अगली अवस्था {nx} है, लगभग {t} में।","sw.last":"यह आख़िरी अवस्था है: यह जनन करेगा और चक्र फिर से शुरू होगा।","sw.tryCycle":"करके देखिए: दिन वाला स्लाइडर खिसकाइए और सुनहरी अवस्था को जीवन चक्र के घेरे में आगे बढ़ते चमकते देखिए।","sw.tryFrog":"करके देखिए: चीज़ को 🐸 में बदलिए और उसे सभी 7 लक्षण और जीवन चक्र दिखाते देखिए।",
   "name":"सजीव: जीवन के लक्षण, जीवन चक्र और आवास","fsub":"सजीव भोजन लेते हैं, वृद्धि करते हैं, श्वसन करते हैं, अनुक्रिया करते हैं, अपशिष्ट निकालते हैं और जनन करते हैं",
   "idea":"सजीव में जीवन के सभी लक्षण होते हैं: उसे भोजन चाहिए, वह बढ़ता है, श्वसन करता है, परिवेश के प्रति अनुक्रिया करता है, अपशिष्ट निकालता है, जनन करता है और एक जीवन चक्र से गुज़रता है। कुछ निर्जीव वस्तुएँ इनमें से एक-दो लक्षण दिखाती हैं, पर सभी कभी नहीं।",
   "p.th":"वस्तु","p.day":"जीवन चक्र का दिन",
@@ -282,6 +287,7 @@ i18n:{
   "s5a":"मेंढक पानी में अंडे देते हैं; टैडपोल निकलते हैं जो क्लोम से साँस लेते हैं","s5b":"टाँगें निकलती हैं, पूँछ छोटी होती है (छोटा मेंढक), फिर वयस्क मेंढक बनता है"
  },
  te:{
+  "sw.day1":"{n} రోజు","sw.dayN":"{n} రోజులు","sw.and":"మరియు","sw.dayAt":"రోజు {d}: మనం ఒక {o} ను గమనిస్తాం. ఇప్పుడు అది <b>{stg}</b> దశలో ఉంది.","sw.rest":"అది చనిపోయినట్లు కనిపిస్తుంది, కానీ నీరు దొరికే వరకు విశ్రాంతి తీసుకుంటోంది అంతే.","sw.dayQ":"రోజు {d}: మనం ఒక {o} ను గమనిస్తాం. అది కదలవచ్చు, పెద్దది కావచ్చు, గాలిని వాడవచ్చు, కానీ అది సజీవమా?","sw.idea":"<b>సజీవి</b> జీవానికి సంబంధించిన 7 లక్షణాలనూ చూపిస్తుంది: దానికి ఆహారం కావాలి, పెరుగుతుంది, శ్వాసిస్తుంది, ప్రతిస్పందిస్తుంది (స్పర్శ, కాంతి లేదా ప్రమాదానికి), వ్యర్థాలు విసర్జిస్తుంది, ప్రత్యుత్పత్తి చేస్తుంది (పిల్లలను కంటుంది), దానికి జీవిత చక్రం ఉంటుంది.","sw.alive":"{o} <b>7 లో 7</b> లక్షణాలనూ చూపిస్తుంది, కాబట్టి అది <b>సజీవి</b>.","sw.notAlive":"{o} <b>7 లో {y}</b> లక్షణాలు మాత్రమే చూపిస్తుంది, కాబట్టి అది <b>నిర్జీవి</b>.","sw.fake":"అది ఇలా చేస్తున్నట్లు కనిపిస్తుంది అంతే: {list}; అది ఎప్పుడూ పిల్లలను కనదు.","sw.cycle":"దాని <b>జీవిత చక్రం</b> (అది దాటే దశలు): {path}.","sw.next":"తర్వాత {nx} దశ వస్తుంది, సుమారు {t} లో.","sw.last":"ఇది చివరి దశ: అది ప్రత్యుత్పత్తి చేస్తుంది, చక్రం మళ్లీ మొదలవుతుంది.","sw.tryCycle":"ప్రయత్నించండి: రోజు స్లైడర్‌ను లాగి జీవిత చక్ర వలయం చుట్టూ కదులుతూ బంగారు దశ వెలగడం చూడండి.","sw.tryFrog":"ప్రయత్నించండి: వస్తువును 🐸 కి మార్చి అది 7 లక్షణాలనూ, జీవిత చక్రాన్నీ చూపించడం చూడండి.",
   "name":"సజీవులు: జీవ లక్షణాలు, జీవిత చక్రాలు, ఆవాసాలు","fsub":"సజీవులు ఆహారం తీసుకుంటాయి, పెరుగుతాయి, శ్వాసిస్తాయి, ప్రతిస్పందిస్తాయి, వ్యర్థాలు విసర్జిస్తాయి, ప్రత్యుత్పత్తి చేస్తాయి",
   "idea":"సజీవిలో అన్ని జీవ లక్షణాలు ఉంటాయి: దానికి ఆహారం కావాలి, అది పెరుగుతుంది, శ్వాసిస్తుంది, పరిసరాలకు ప్రతిస్పందిస్తుంది, వ్యర్థాలు విసర్జిస్తుంది, ప్రత్యుత్పత్తి చేస్తుంది, జీవిత చక్రం గుండా వెళుతుంది. కొన్ని నిర్జీవాలు ఒకటి రెండు లక్షణాలు చూపుతాయి, కానీ అన్నీ ఎప్పుడూ కాదు.",
   "p.th":"వస్తువు","p.day":"జీవిత చక్రంలో రోజు",
@@ -328,6 +334,7 @@ i18n:{
   "s5a":"కప్పలు నీటిలో గుడ్లు పెడతాయి; మొప్పలతో శ్వాసించే టాడ్‌పోల్‌లు బయటకు వస్తాయి","s5b":"కాళ్లు వస్తాయి, తోక చిన్నదవుతుంది (చిన్న కప్ప), తర్వాత పెద్ద కప్ప అవుతుంది"
  },
  ta:{
+  "sw.day1":"{n} நாள்","sw.dayN":"{n} நாள்கள்","sw.and":"மற்றும்","sw.dayAt":"நாள் {d}: நாம் ஒரு {o} ஐக் கவனிக்கிறோம். இப்போது அது <b>{stg}</b> நிலையில் உள்ளது.","sw.rest":"அது இறந்ததுபோல் தெரிகிறது, ஆனால் நீர் கிடைக்கும் வரை ஓய்வில் உள்ளது அவ்வளவே.","sw.dayQ":"நாள் {d}: நாம் ஒரு {o} ஐக் கவனிக்கிறோம். அது நகரலாம், பெரிதாகலாம், காற்றைப் பயன்படுத்தலாம், ஆனால் அது உயிருள்ளதா?","sw.idea":"<b>உயிரினம்</b> உயிரின் 7 அறிகுறிகளையும் காட்டுகிறது: அதற்கு உணவு தேவை, வளர்கிறது, சுவாசிக்கிறது, துலங்குகிறது (தொடுதல், ஒளி அல்லது ஆபத்துக்கு), கழிவை நீக்குகிறது, இனப்பெருக்கம் செய்கிறது (குட்டிகளை உருவாக்குகிறது), அதற்கு வாழ்க்கைச் சுழற்சி உண்டு.","sw.alive":"{o} <b>7 இல் 7</b> அறிகுறிகளையும் காட்டுகிறது, எனவே அது <b>உயிருள்ளது</b>.","sw.notAlive":"{o} <b>7 இல் {y}</b> அறிகுறிகளை மட்டும் காட்டுகிறது, எனவே அது <b>உயிரற்றது</b>.","sw.fake":"அது இப்படிச் செய்வது போலத் தோன்றுகிறது அவ்வளவே: {list}; அது ஒருபோதும் குட்டிகளை உருவாக்காது.","sw.cycle":"அதன் <b>வாழ்க்கைச் சுழற்சி</b> (அது கடக்கும் நிலைகள்): {path}.","sw.next":"அடுத்து {nx} நிலை, சுமார் {t} இல்.","sw.last":"இதுவே கடைசி நிலை: அது இனப்பெருக்கம் செய்யும், சுழற்சி மீண்டும் தொடங்கும்.","sw.tryCycle":"முயன்று பாருங்கள்: நாள் நகர்த்தியை இழுத்து, வாழ்க்கைச் சுழற்சி வட்டத்தில் நகரும்போது தங்க நிலை ஒளிர்வதைப் பாருங்கள்.","sw.tryFrog":"முயன்று பாருங்கள்: பொருளை 🐸 ஆக மாற்றி, அது 7 அறிகுறிகளையும் வாழ்க்கைச் சுழற்சியையும் காட்டுவதைப் பாருங்கள்.",
   "name":"உயிரினங்கள்: உயிரின் அறிகுறிகள், வாழ்க்கைச் சுழற்சி, வாழிடங்கள்","fsub":"உயிரினங்கள் உணவு உண்கின்றன, வளர்கின்றன, சுவாசிக்கின்றன, தூண்டலுக்குத் துலங்குகின்றன, கழிவை நீக்குகின்றன, இனப்பெருக்கம் செய்கின்றன",
   "idea":"உயிருள்ளவை உயிரின் அனைத்து அறிகுறிகளையும் காட்டும்: உணவு தேவை, வளர்ச்சி, சுவாசம், சூழலுக்குத் துலங்கல், கழிவு நீக்கம், இனப்பெருக்கம், வாழ்க்கைச் சுழற்சி. சில உயிரற்றவை ஒன்றிரண்டு அறிகுறிகளைக் காட்டலாம், ஆனால் அனைத்தையும் ஒருபோதும் அல்ல.",
   "p.th":"பொருள்","p.day":"வாழ்க்கைச் சுழற்சியின் நாள்",
@@ -374,6 +381,7 @@ i18n:{
   "s5a":"தவளைகள் நீரில் முட்டையிடும்; செவுள்களால் சுவாசிக்கும் தலைப்பிரட்டைகள் வெளிவரும்","s5b":"கால்கள் வளரும், வால் சுருங்கும் (இளம் தவளை), பின்னர் முதிர்ந்த தவளை ஆகும்"
  },
  kn:{
+  "sw.day1":"{n} ದಿನ","sw.dayN":"{n} ದಿನಗಳು","sw.and":"ಮತ್ತು","sw.dayAt":"ದಿನ {d}: ನಾವು ಒಂದು {o} ಅನ್ನು ಗಮನಿಸುತ್ತೇವೆ. ಈಗ ಅದು <b>{stg}</b> ಹಂತದಲ್ಲಿದೆ.","sw.rest":"ಅದು ಸತ್ತಂತೆ ಕಾಣುತ್ತದೆ, ಆದರೆ ನೀರು ಸಿಗುವವರೆಗೆ ವಿಶ್ರಮಿಸುತ್ತಿದೆ ಅಷ್ಟೆ.","sw.dayQ":"ದಿನ {d}: ನಾವು ಒಂದು {o} ಅನ್ನು ಗಮನಿಸುತ್ತೇವೆ. ಅದು ಚಲಿಸಬಹುದು, ದೊಡ್ಡದಾಗಬಹುದು, ಗಾಳಿ ಬಳಸಬಹುದು, ಆದರೆ ಅದು ಸಜೀವವೇ?","sw.idea":"<b>ಸಜೀವಿ</b> ಜೀವದ ಎಲ್ಲಾ 7 ಲಕ್ಷಣಗಳನ್ನು ತೋರಿಸುತ್ತದೆ: ಅದಕ್ಕೆ ಆಹಾರ ಬೇಕು, ಬೆಳೆಯುತ್ತದೆ, ಉಸಿರಾಡುತ್ತದೆ, ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತದೆ (ಸ್ಪರ್ಶ, ಬೆಳಕು ಅಥವಾ ಅಪಾಯಕ್ಕೆ), ತ್ಯಾಜ್ಯ ಹೊರಹಾಕುತ್ತದೆ, ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡುತ್ತದೆ (ಮರಿಗಳನ್ನು ಹುಟ್ಟಿಸುತ್ತದೆ) ಮತ್ತು ಅದಕ್ಕೆ ಜೀವನ ಚಕ್ರವಿದೆ.","sw.alive":"{o} <b>7 ರಲ್ಲಿ 7</b> ಲಕ್ಷಣಗಳನ್ನೂ ತೋರಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು <b>ಸಜೀವಿ</b>.","sw.notAlive":"{o} <b>7 ರಲ್ಲಿ {y}</b> ಲಕ್ಷಣಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು <b>ನಿರ್ಜೀವಿ</b>.","sw.fake":"ಅದು ಹೀಗೆ ಮಾಡುತ್ತಿರುವಂತೆ ಕಾಣುತ್ತದೆ ಅಷ್ಟೆ: {list}; ಅದು ಎಂದಿಗೂ ಮರಿಗಳನ್ನು ಹುಟ್ಟಿಸುವುದಿಲ್ಲ.","sw.cycle":"ಅದರ <b>ಜೀವನ ಚಕ್ರ</b> (ಅದು ದಾಟುವ ಹಂತಗಳು): {path}.","sw.next":"ಮುಂದೆ {nx} ಹಂತ, ಸುಮಾರು {t} ನಲ್ಲಿ.","sw.last":"ಇದು ಕೊನೆಯ ಹಂತ: ಅದು ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡುತ್ತದೆ ಮತ್ತು ಚಕ್ರ ಮತ್ತೆ ಆರಂಭವಾಗುತ್ತದೆ.","sw.tryCycle":"ಪ್ರಯತ್ನಿಸಿ: ದಿನದ ಸ್ಲೈಡರ್ ಎಳೆದು, ಜೀವನ ಚಕ್ರದ ವೃತ್ತದಲ್ಲಿ ಸಾಗುತ್ತಾ ಚಿನ್ನದ ಹಂತ ಬೆಳಗುವುದನ್ನು ನೋಡಿ.","sw.tryFrog":"ಪ್ರಯತ್ನಿಸಿ: ವಸ್ತುವನ್ನು 🐸 ಗೆ ಬದಲಿಸಿ, ಅದು ಎಲ್ಲಾ 7 ಲಕ್ಷಣಗಳನ್ನು ಮತ್ತು ಜೀವನ ಚಕ್ರವನ್ನು ತೋರಿಸುವುದನ್ನು ನೋಡಿ.",
   "name":"ಸಜೀವಿಗಳು: ಜೀವದ ಲಕ್ಷಣಗಳು, ಜೀವನ ಚಕ್ರ ಮತ್ತು ಆವಾಸಗಳು","fsub":"ಸಜೀವಿಗಳು ಆಹಾರ ಸೇವಿಸುತ್ತವೆ, ಬೆಳೆಯುತ್ತವೆ, ಉಸಿರಾಡುತ್ತವೆ, ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತವೆ, ತ್ಯಾಜ್ಯ ಹೊರಹಾಕುತ್ತವೆ, ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡುತ್ತವೆ",
   "idea":"ಸಜೀವಿಯಲ್ಲಿ ಜೀವದ ಎಲ್ಲ ಲಕ್ಷಣಗಳಿರುತ್ತವೆ: ಅದಕ್ಕೆ ಆಹಾರ ಬೇಕು, ಅದು ಬೆಳೆಯುತ್ತದೆ, ಉಸಿರಾಡುತ್ತದೆ, ಪರಿಸರಕ್ಕೆ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತದೆ, ತ್ಯಾಜ್ಯ ಹೊರಹಾಕುತ್ತದೆ, ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡುತ್ತದೆ ಮತ್ತು ಜೀವನ ಚಕ್ರದ ಮೂಲಕ ಸಾಗುತ್ತದೆ. ಕೆಲವು ನಿರ್ಜೀವ ವಸ್ತುಗಳು ಒಂದೆರಡು ಲಕ್ಷಣ ತೋರಿಸಬಹುದು, ಆದರೆ ಎಲ್ಲವನ್ನೂ ಎಂದೂ ಅಲ್ಲ.",
   "p.th":"ವಸ್ತು","p.day":"ಜೀವನ ಚಕ್ರದ ದಿನ",
