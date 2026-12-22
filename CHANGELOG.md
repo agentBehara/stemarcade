@@ -58,3 +58,6 @@ First complete release of STEM Arcade (Physics room).
 
 ## v1.99.9 — All panels start folded
 - Teacher Board: every foldable panel now starts folded each time the board is opened (law card, Explain it, On the board now, industry, games, practice problems, practice bank, exam-style). Click a heading to open it; it stays open while you switch examples, and is folded again next visit.
+
+## v2.0.0 — Fold panels on games
+- Games: the information panels under each game now fold and unfold — Live physics, Your Teacher says, Key idea, Where this is used in real life, Teach it on the Teacher Board and Study corner. All start folded when a game opens; click a heading (▸) to open it. It stays open for that game and folds again when another game is opened. The play controls (answer slider or buttons, Check) never fold.
