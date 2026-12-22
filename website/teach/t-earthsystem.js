@@ -28,29 +28,28 @@ calc(p){ const d=clamp(+p.d||1,0.1,10), A=clamp(+p.A||0,0,0.99), h=clamp(+p.h||0
   return {d,A,h,lat,T0,Tg,liquid:Tg>0&&Tg<100,Th:airT(h),p:101.3*Math.exp(-h/7.6),ly:layer(h),oz:h>=15&&h<=35,sun,abs:sun*(1-A),refl:sun*A}; },
 vals(p,r,ex){ return [[tx('p.d'),fmt(r.d,2)+' AU'],[tx('p.A'),fmt(r.A,2)+' ('+fmt(r.A*100)+' %)'],[tx('v.T0'),fmt(r.T0,1)+' °C'],[tx('v.Tg'),fmt(r.Tg,1)+' °C'],
   [tx('p.h'),fmt(r.h)+' km · '+tx('ly.'+r.ly)],[tx('v.Th'),fmt(r.Th,1)+' °C'],[tx('v.p'),fmt(r.p,r.p<1?3:1)+' kPa'],[tx('v.abs',{lat:fmt(r.lat)}),fmt(r.abs,0)+' W/m²']]; },
-simple(p,r,ex){ const d=fmt(r.d,2), A=fmt(r.A,2), Ap=fmt(r.A*100), T0=fmt(r.T0,1), Tg=fmt(r.Tg,1), h=fmt(r.h), Th=fmt(r.Th,1), pr=fmt(r.p,r.p<1?3:1), L=tx('ly.'+r.ly), id=ex.id, out=[];
-  const temp=`With no air, a planet ${d} AU from the Sun that reflects ${Ap} % of sunlight would average ${T0} °C. A heat blanket of air like Earth's adds about 33: ${T0} + 33 = <b>${Tg} °C</b>.`;
-  const water=r.liquid?`That is between 0 and 100 °C, so water stays <b>liquid</b>: life is possible.`:r.Tg>=100?`That is 100 °C or more: water would <b>boil away</b>.`:`That is below 0 °C: water would <b>freeze</b>.`;
-  if(id==='spheres'){ out.push(`Look at Earth as one big machine with four parts: rock, water, air and life.`);
-    out.push(`They are called <b>spheres</b>: geosphere (rock), hydrosphere (water), atmosphere (air) and biosphere (life). Energy from the Sun and water and carbon keep moving between them.`);
-    out.push(`Example: rain (water) wears rock into soil; plants (life) take carbon dioxide from the air and give out oxygen.`); out.push(temp+' '+water); }
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const d=fmt(r.d,2), A=fmt(r.A,2), Ap=fmt(r.A*100), T0=fmt(r.T0,1), Tg=fmt(r.Tg,1), h=fmt(r.h), Th=fmt(r.Th,1), pr=fmt(r.p,r.p<1?3:1), L=tx('ly.'+r.ly), id=ex.id, out=[], S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const temp=S('temp',{d,Ap,T0,Tg});
+  const water=S(r.liquid?'wLiquid':r.Tg>=100?'wBoil':'wFreeze');
+  if(id==='spheres'){ out.push(S('s1'));
+    out.push(S('s2'));
+    out.push(S('s3')); out.push(temp+' '+water); }
   else if(id==='layers'||id==='ozone'){
-    out.push(id==='layers'?`A weather balloon rises ${h} km (kilometres) above the ground. There the air is ${Th} °C, and the air pressure is ${pr} kPa (101.3 kPa at sea level).`
-      :`High above the poles, at ${h} km up, the air is ${Th} °C. Here we look at the <b>ozone</b> layer, a gas that shields us.`);
-    out.push(id==='layers'?`The air has <b>layers</b>. In the lowest one, where all weather happens, air cools as you go up. Higher layers can warm again.`
-      :`Ozone sits about 15 to 35 km up. It soaks up most of the Sun's <b>ultraviolet</b> (UV) light, which causes sunburn and eye damage.`);
-    out.push(`At ${h} km you are in the <b>${L}</b>. ${r.h<0.5?'This is ground level, where the air is thickest.':r.p<50?'The air is so thin that you could not breathe there.':'The air is thinner than at the ground.'}`);
-    out.push(id==='ozone'?(r.oz?`So you are inside the <b>ozone layer</b>. Old sprays and fridge gases (CFCs) thinned it; a world agreement banned them, and it is now slowly healing.`:`You are outside the ozone layer (15 to 35 km). CFC gases from old sprays thinned it; now banned, the layer is slowly healing.`)
-      :`Half of all the air lies below about 5.5 km. That is why mountain tops are cold and the air there is thin.`); }
+    out.push(id==='layers'?S('l1',{h,Th,pr}):S('o1',{h,Th}));
+    out.push(S(id==='layers'?'l2':'o2'));
+    out.push(S('at',{h,L})+' '+S(r.h<0.5?'atGround':r.p<50?'atThin':'atLess'));
+    out.push(id==='ozone'?S(r.oz?'oIn':'oOut'):S('l4')); }
   else if(id==='albedo'){ const s=fmt(r.sun,0);
-    out.push(`At latitude ${fmt(r.lat)}° (how far from the equator), the noon Sun gives about ${s} W/m² (watts of power on each square metre). The ground reflects ${Ap} % of it.`);
-    out.push(`<b>Albedo</b> is the share of sunlight a surface bounces back. Snow and clouds reflect a lot; ocean and forest absorb most. Near the poles, sunlight is also spread thin.`);
-    out.push(`Absorbed = ${s} × (1 − ${A}) ≈ <b>${fmt(r.abs,0)} W/m²</b>; the other ${fmt(r.refl,0)} W/m² is reflected.`);
-    out.push(`So the equator heats up more than the poles. That uneven heating drives winds and ocean currents.`); }
-  else { out.push(`A planet circles a star at ${d} AU (AU: Earth's distance from the Sun). Is it in the <b>Goldilocks zone</b>: not too hot, not too cold?`);
-    out.push(`Too close to the star, water boils away. Too far, it freezes. In between, water stays liquid, and life as we know it needs <b>liquid water</b>.`);
+    out.push(S('al1',{lat:fmt(r.lat),s,Ap}));
+    out.push(S('al2'));
+    out.push(S('al3',{s,A,abs:fmt(r.abs,0),refl:fmt(r.refl,0)}));
+    out.push(S('al4')); }
+  else { out.push(S('h1',{d}));
+    out.push(S('h2'));
     out.push(temp); out.push(water); }
-  out.push(`Try it: ${id==='layers'||id==='ozone'?'move the height slider and watch the layer name and temperature change':id==='albedo'?'raise the albedo slider and watch the absorbed sunlight fall':'move the distance slider and watch the label above the planet change'}.`);
+  out.push(S(id==='layers'||id==='ozone'?'tryH':id==='albedo'?'tryA':'tryD'));
   return out; },
 talk(p,r,ex){ return [tx(ex.id==='layers'||ex.id==='ozone'?'t1a':ex.id==='albedo'?'t1b':'t1',{d:fmt(r.d,2),A:fmt(r.A,2),T0:fmt(r.T0,1),T:fmt(r.Tg,1),h:fmt(r.h),Th:fmt(r.Th,1),p:fmt(r.p,r.p<1?3:1),L:tx('ly.'+r.ly),lat:fmt(r.lat),s:fmt(r.sun,0),a:fmt(r.abs,0)}),
   tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
@@ -186,7 +185,34 @@ i18n:{
   "c.uneven":"low Sun = energy spread thin","c.zone":"habitable zone","c.ve":"Venus","c.ea":"Earth","c.ma":"Mars","c.ok":"liquid water possible","c.hot":"too hot","c.cold":"too cold",
   "c.noair":"no air: {t} °C","c.blank":"with blanket: {t} °C","c.water":"water is liquid between 0 and 100 °C",
   "c.atmo":"atmosphere (air)","c.hydro":"hydrosphere (water)","c.geo":"geosphere (rock, soil)","c.bio":"biosphere (life)","c.i1":"rain wears rock","c.i2":"plants give O₂","c.i3":"volcano gases","c.i4":"evaporation",
-  "c.system":"energy from the Sun drives the cycles"
+  "c.system":"energy from the Sun drives the cycles",
+  "sw.temp":"With no air, a planet {d} AU from the Sun that reflects {Ap} % of sunlight would average {T0} °C. A heat blanket of air like Earth's adds about 33: {T0} + 33 = <b>{Tg} °C</b>.",
+  "sw.wLiquid":"That is between 0 and 100 °C, so water stays <b>liquid</b>: life is possible.",
+  "sw.wBoil":"That is 100 °C or more: water would <b>boil away</b>.",
+  "sw.wFreeze":"That is below 0 °C: water would <b>freeze</b>.",
+  "sw.s1":"Look at Earth as one big machine with four parts: rock, water, air and life.",
+  "sw.s2":"They are called <b>spheres</b>: geosphere (rock), hydrosphere (water), atmosphere (air) and biosphere (life). Energy from the Sun and water and carbon keep moving between them.",
+  "sw.s3":"Example: rain (water) wears rock into soil; plants (life) take carbon dioxide from the air and give out oxygen.",
+  "sw.l1":"A weather balloon rises {h} km (kilometres) above the ground. There the air is {Th} °C, and the air pressure is {pr} kPa (101.3 kPa at sea level).",
+  "sw.o1":"High above the poles, at {h} km up, the air is {Th} °C. Here we look at the <b>ozone</b> layer, a gas that shields us.",
+  "sw.l2":"The air has <b>layers</b>. In the lowest one, where all weather happens, air cools as you go up. Higher layers can warm again.",
+  "sw.o2":"Ozone sits about 15 to 35 km up. It soaks up most of the Sun's <b>ultraviolet</b> (UV) light, which causes sunburn and eye damage.",
+  "sw.at":"At {h} km you are in the <b>{L}</b>.",
+  "sw.atGround":"This is ground level, where the air is thickest.",
+  "sw.atThin":"The air is so thin that you could not breathe there.",
+  "sw.atLess":"The air is thinner than at the ground.",
+  "sw.oIn":"So you are inside the <b>ozone layer</b>. Old sprays and fridge gases (CFCs) thinned it; a world agreement banned them, and it is now slowly healing.",
+  "sw.oOut":"You are outside the ozone layer (15 to 35 km). CFC gases from old sprays thinned it; now banned, the layer is slowly healing.",
+  "sw.l4":"Half of all the air lies below about 5.5 km. That is why mountain tops are cold and the air there is thin.",
+  "sw.al1":"At latitude {lat}° (how far from the equator), the noon Sun gives about {s} W/m² (watts of power on each square metre). The ground reflects {Ap} % of it.",
+  "sw.al2":"<b>Albedo</b> is the share of sunlight a surface bounces back. Snow and clouds reflect a lot; ocean and forest absorb most. Near the poles, sunlight is also spread thin.",
+  "sw.al3":"Absorbed = {s} × (1 − {A}) ≈ <b>{abs} W/m²</b>; the other {refl} W/m² is reflected.",
+  "sw.al4":"So the equator heats up more than the poles. That uneven heating drives winds and ocean currents.",
+  "sw.h1":"A planet circles a star at {d} AU (AU: Earth's distance from the Sun). Is it in the <b>Goldilocks zone</b>: not too hot, not too cold?",
+  "sw.h2":"Too close to the star, water boils away. Too far, it freezes. In between, water stays liquid, and life as we know it needs <b>liquid water</b>.",
+  "sw.tryH":"Try it: move the height slider and watch the layer name and temperature change.",
+  "sw.tryA":"Try it: raise the albedo slider and watch the absorbed sunlight fall.",
+  "sw.tryD":"Try it: move the distance slider and watch the label above the planet change."
  },
  es:{
   "name":"La Tierra como sistema: esferas, atmósfera, ozono y zona habitable",
@@ -227,7 +253,34 @@ i18n:{
   "c.uneven":"Sol bajo = energía más repartida","c.zone":"zona habitable","c.ve":"Venus","c.ea":"Tierra","c.ma":"Marte","c.ok":"puede haber agua líquida","c.hot":"demasiado caliente","c.cold":"demasiado frío",
   "c.noair":"sin aire: {t} °C","c.blank":"con manto: {t} °C","c.water":"el agua es líquida entre 0 y 100 °C",
   "c.atmo":"atmósfera (aire)","c.hydro":"hidrosfera (agua)","c.geo":"geosfera (roca, suelo)","c.bio":"biosfera (vida)","c.i1":"la lluvia desgasta la roca","c.i2":"las plantas dan O₂","c.i3":"gases del volcán","c.i4":"evaporación",
-  "c.system":"la energía del Sol mueve los ciclos"
+  "c.system":"la energía del Sol mueve los ciclos",
+  "sw.temp":"Sin aire, un planeta a {d} UA del Sol que refleja el {Ap} % de la luz solar tendría de media {T0} °C. Una capa de aire que abriga como la de la Tierra suma unos 33: {T0} + 33 = <b>{Tg} °C</b>.",
+  "sw.wLiquid":"Eso está entre 0 y 100 °C, así que el agua sigue <b>líquida</b>: la vida es posible.",
+  "sw.wBoil":"Eso es 100 °C o más: el agua <b>se evaporaría</b> toda.",
+  "sw.wFreeze":"Eso está por debajo de 0 °C: el agua se <b>congelaría</b>.",
+  "sw.s1":"Mira la Tierra como una gran máquina con cuatro partes: roca, agua, aire y vida.",
+  "sw.s2":"Se llaman <b>esferas</b>: geosfera (roca), hidrosfera (agua), atmósfera (aire) y biosfera (vida). La energía del Sol, el agua y el carbono se mueven sin parar entre ellas.",
+  "sw.s3":"Ejemplo: la lluvia (agua) desgasta la roca y forma suelo; las plantas (vida) toman dióxido de carbono del aire y sueltan oxígeno.",
+  "sw.l1":"Un globo meteorológico sube {h} km (kilómetros) sobre el suelo. Allí el aire está a {Th} °C y la presión del aire es {pr} kPa (101.3 kPa al nivel del mar).",
+  "sw.o1":"Muy por encima de los polos, a {h} km de altura, el aire está a {Th} °C. Aquí miramos la capa de <b>ozono</b>, un gas que nos protege.",
+  "sw.l2":"El aire tiene <b>capas</b>. En la más baja, donde ocurre todo el tiempo atmosférico, el aire se enfría al subir. Las capas más altas pueden volver a calentarse.",
+  "sw.o2":"El ozono está a unos 15 a 35 km de altura. Absorbe la mayor parte de la luz <b>ultravioleta</b> (UV) del Sol, que causa quemaduras y daños en los ojos.",
+  "sw.at":"A {h} km estás en la <b>{L}</b>.",
+  "sw.atGround":"Esto es el nivel del suelo, donde el aire es más denso.",
+  "sw.atThin":"El aire es tan fino que allí no podrías respirar.",
+  "sw.atLess":"El aire es más fino que en el suelo.",
+  "sw.oIn":"Así que estás dentro de la <b>capa de ozono</b>. Los aerosoles y gases de neveras antiguos (CFC) la adelgazaron; un acuerdo mundial los prohibió y ahora se está recuperando poco a poco.",
+  "sw.oOut":"Estás fuera de la capa de ozono (15 a 35 km). Los gases CFC de los aerosoles antiguos la adelgazaron; ya prohibidos, la capa se está recuperando poco a poco.",
+  "sw.l4":"La mitad de todo el aire está por debajo de unos 5.5 km. Por eso las cimas de las montañas son frías y allí el aire es fino.",
+  "sw.al1":"A una latitud de {lat}° (lo lejos que está del ecuador), el Sol de mediodía da unos {s} W/m² (vatios de potencia en cada metro cuadrado). El suelo refleja el {Ap} %.",
+  "sw.al2":"El <b>albedo</b> es la parte de la luz solar que una superficie devuelve. La nieve y las nubes reflejan mucho; el océano y el bosque absorben casi toda. Cerca de los polos, además, la luz llega más repartida.",
+  "sw.al3":"Absorbido = {s} × (1 − {A}) ≈ <b>{abs} W/m²</b>; los otros {refl} W/m² se reflejan.",
+  "sw.al4":"Así el ecuador se calienta más que los polos. Ese calentamiento desigual mueve los vientos y las corrientes del océano.",
+  "sw.h1":"Un planeta gira alrededor de una estrella a {d} UA (UA: la distancia de la Tierra al Sol). ¿Está en la <b>zona Ricitos de Oro</b>: ni demasiado calor ni demasiado frío?",
+  "sw.h2":"Muy cerca de la estrella, el agua se evapora. Muy lejos, se congela. En medio, el agua sigue líquida, y la vida tal como la conocemos necesita <b>agua líquida</b>.",
+  "sw.tryH":"Pruébalo: mueve el control de la altura y mira cómo cambian el nombre de la capa y la temperatura.",
+  "sw.tryA":"Pruébalo: sube el control del albedo y mira cómo baja la luz solar absorbida.",
+  "sw.tryD":"Pruébalo: mueve el control de la distancia y mira cómo cambia la etiqueta sobre el planeta."
  },
  hi:{
   "name":"पृथ्वी एक तंत्र: मंडल, वायुमंडल, ओज़ोन और रहने योग्य क्षेत्र",
@@ -268,7 +321,34 @@ i18n:{
   "c.uneven":"नीचा सूर्य = ऊर्जा फैली हुई","c.zone":"रहने योग्य क्षेत्र","c.ve":"शुक्र","c.ea":"पृथ्वी","c.ma":"मंगल","c.ok":"द्रव जल संभव","c.hot":"बहुत गर्म","c.cold":"बहुत ठंडा",
   "c.noair":"बिना वायु: {t} °C","c.blank":"आवरण के साथ: {t} °C","c.water":"पानी 0 से 100 °C के बीच द्रव रहता है",
   "c.atmo":"वायुमंडल (हवा)","c.hydro":"जलमंडल (पानी)","c.geo":"स्थलमंडल (चट्टान, मिट्टी)","c.bio":"जैवमंडल (जीवन)","c.i1":"वर्षा चट्टान घिसती है","c.i2":"पौधे O₂ देते हैं","c.i3":"ज्वालामुखी की गैसें","c.i4":"वाष्पीकरण",
-  "c.system":"सूर्य की ऊर्जा चक्रों को चलाती है"
+  "c.system":"सूर्य की ऊर्जा चक्रों को चलाती है",
+  "sw.temp":"बिना हवा के, सूर्य से {d} AU दूर एक ग्रह जो {Ap} % धूप लौटा देता है, औसतन {T0} °C होता। पृथ्वी जैसी हवा की गर्म परत लगभग 33 जोड़ती है: {T0} + 33 = <b>{Tg} °C</b>।",
+  "sw.wLiquid":"यह 0 और 100 °C के बीच है, इसलिए पानी <b>द्रव</b> रहता है: जीवन संभव है।",
+  "sw.wBoil":"यह 100 °C या ज़्यादा है: पानी <b>उबलकर उड़</b> जाएगा।",
+  "sw.wFreeze":"यह 0 °C से कम है: पानी <b>जम</b> जाएगा।",
+  "sw.s1":"पृथ्वी को चार भागों वाली एक बड़ी मशीन की तरह देखिए: चट्टान, पानी, हवा और जीवन।",
+  "sw.s2":"इन्हें <b>मंडल</b> कहते हैं: स्थलमंडल (चट्टान), जलमंडल (पानी), वायुमंडल (हवा) और जैवमंडल (जीवन)। सूर्य की ऊर्जा, पानी और कार्बन इनके बीच घूमते रहते हैं।",
+  "sw.s3":"उदाहरण: वर्षा (पानी) चट्टान को घिसकर मिट्टी बनाती है; पौधे (जीवन) हवा से कार्बन डाइऑक्साइड लेते हैं और ऑक्सीजन छोड़ते हैं।",
+  "sw.l1":"एक मौसम गुब्बारा ज़मीन से {h} km (किलोमीटर) ऊपर उठता है। वहाँ हवा {Th} °C है, और वायुदाब {pr} kPa है (समुद्र तल पर 101.3 kPa)।",
+  "sw.o1":"ध्रुवों के बहुत ऊपर, {h} km की ऊँचाई पर, हवा {Th} °C है। यहाँ हम <b>ओज़ोन</b> परत देखते हैं, एक गैस जो हमारी रक्षा करती है।",
+  "sw.l2":"हवा की <b>परतें</b> होती हैं। सबसे नीचे वाली में, जहाँ सारा मौसम बनता है, ऊपर जाने पर हवा ठंडी होती है। ऊँची परतें फिर से गर्म हो सकती हैं।",
+  "sw.o2":"ओज़ोन लगभग 15 से 35 km ऊपर होती है। यह सूर्य के ज़्यादातर <b>पराबैंगनी</b> (UV) प्रकाश को सोख लेती है, जो धूप से जलन और आँखों को नुकसान करता है।",
+  "sw.at":"{h} km पर आप <b>{L}</b> में हैं।",
+  "sw.atGround":"यह ज़मीन का स्तर है, जहाँ हवा सबसे घनी है।",
+  "sw.atThin":"हवा इतनी पतली है कि आप वहाँ साँस नहीं ले सकते।",
+  "sw.atLess":"हवा ज़मीन की तुलना में पतली है।",
+  "sw.oIn":"तो आप <b>ओज़ोन परत</b> के अंदर हैं। पुराने स्प्रे और फ़्रिज की गैसों (CFC) ने इसे पतला किया; एक विश्व समझौते ने उन पर रोक लगाई, और अब यह धीरे-धीरे ठीक हो रही है।",
+  "sw.oOut":"आप ओज़ोन परत (15 से 35 km) के बाहर हैं। पुराने स्प्रे की CFC गैसों ने इसे पतला किया; अब उन पर रोक है, और परत धीरे-धीरे ठीक हो रही है।",
+  "sw.l4":"सारी हवा का आधा हिस्सा लगभग 5.5 km से नीचे है। इसीलिए पहाड़ों की चोटियाँ ठंडी होती हैं और वहाँ हवा पतली होती है।",
+  "sw.al1":"{lat}° अक्षांश पर (भूमध्य रेखा से कितनी दूर), दोपहर का सूर्य लगभग {s} W/m² (हर वर्ग मीटर पर वाट शक्ति) देता है। ज़मीन उसका {Ap} % लौटा देती है।",
+  "sw.al2":"<b>ऐल्बिडो</b> धूप का वह हिस्सा है जिसे कोई सतह वापस लौटा देती है। बर्फ़ और बादल बहुत लौटाते हैं; समुद्र और जंगल ज़्यादातर सोख लेते हैं। ध्रुवों के पास धूप फैलकर कमज़ोर भी हो जाती है।",
+  "sw.al3":"सोखी गई = {s} × (1 − {A}) ≈ <b>{abs} W/m²</b>; बाकी {refl} W/m² लौट जाती है।",
+  "sw.al4":"इसलिए भूमध्य रेखा ध्रुवों से ज़्यादा गर्म होती है। यह असमान गर्मी हवाओं और समुद्री धाराओं को चलाती है।",
+  "sw.h1":"एक ग्रह किसी तारे का {d} AU की दूरी पर चक्कर लगाता है (AU: सूर्य से पृथ्वी की दूरी)। क्या वह <b>रहने योग्य क्षेत्र</b> में है: न बहुत गर्म, न बहुत ठंडा?",
+  "sw.h2":"तारे के बहुत पास पानी उबलकर उड़ जाता है। बहुत दूर, वह जम जाता है। बीच में पानी द्रव रहता है, और जैसा जीवन हम जानते हैं उसे <b>द्रव पानी</b> चाहिए।",
+  "sw.tryH":"करके देखिए: ऊँचाई वाला स्लाइडर खिसकाइए और परत का नाम तथा तापमान बदलते देखिए।",
+  "sw.tryA":"करके देखिए: ऐल्बिडो वाला स्लाइडर बढ़ाइए और सोखी गई धूप को घटते देखिए।",
+  "sw.tryD":"करके देखिए: दूरी वाला स्लाइडर खिसकाइए और ग्रह के ऊपर का लेबल बदलते देखिए।"
  },
  te:{
   "name":"భూమి ఒక వ్యవస్థ: ఆవరణాలు, వాతావరణం, ఓజోన్, నివాసయోగ్య మండలం",
@@ -309,7 +389,34 @@ i18n:{
   "c.uneven":"తక్కువ ఎత్తు సూర్యుడు = శక్తి పలుచగా","c.zone":"నివాసయోగ్య మండలం","c.ve":"శుక్రుడు","c.ea":"భూమి","c.ma":"అంగారకుడు","c.ok":"ద్రవ నీరు సాధ్యం","c.hot":"చాలా వేడి","c.cold":"చాలా చలి",
   "c.noair":"గాలి లేకుండా: {t} °C","c.blank":"దుప్పటితో: {t} °C","c.water":"నీరు 0 నుండి 100 °C మధ్య ద్రవం",
   "c.atmo":"వాతావరణం (గాలి)","c.hydro":"జలావరణం (నీరు)","c.geo":"శిలావరణం (శిల, మట్టి)","c.bio":"జీవావరణం (జీవం)","c.i1":"వాన శిలను అరగదీస్తుంది","c.i2":"మొక్కలు O₂ ఇస్తాయి","c.i3":"అగ్నిపర్వత వాయువులు","c.i4":"బాష్పీభవనం",
-  "c.system":"సూర్యశక్తి చక్రాలను నడుపుతుంది"
+  "c.system":"సూర్యశక్తి చక్రాలను నడుపుతుంది",
+  "sw.temp":"గాలి లేకపోతే, సూర్యుడికి {d} AU దూరంలో ఉండి సూర్యకాంతిలో {Ap} % పరావర్తనం చేసే గ్రహం సగటు ఉష్ణోగ్రత {T0} °C. భూమి లాంటి గాలి వేడి పొర సుమారు 33 కలుపుతుంది: {T0} + 33 = <b>{Tg} °C</b>.",
+  "sw.wLiquid":"ఇది 0, 100 °C మధ్య ఉంది, కాబట్టి నీరు <b>ద్రవంగా</b> ఉంటుంది: జీవం సాధ్యం.",
+  "sw.wBoil":"ఇది 100 °C లేదా అంతకంటే ఎక్కువ: నీరు <b>మరిగి ఆవిరైపోతుంది</b>.",
+  "sw.wFreeze":"ఇది 0 °C కంటే తక్కువ: నీరు <b>గడ్డకడుతుంది</b>.",
+  "sw.s1":"భూమిని నాలుగు భాగాలున్న ఒక పెద్ద యంత్రంలా చూడండి: రాయి, నీరు, గాలి, జీవం.",
+  "sw.s2":"వీటిని <b>ఆవరణాలు</b> అంటారు: శిలావరణం (రాయి), జలావరణం (నీరు), వాతావరణం (గాలి), జీవావరణం (జీవం). సూర్యుడి శక్తి, నీరు, కార్బన్ వీటి మధ్య కదులుతూనే ఉంటాయి.",
+  "sw.s3":"ఉదాహరణ: వాన (నీరు) రాయిని అరగదీసి మట్టిగా చేస్తుంది; మొక్కలు (జీవం) గాలి నుంచి కార్బన్ డయాక్సైడ్ తీసుకుని ఆక్సిజన్ విడుదల చేస్తాయి.",
+  "sw.l1":"ఒక వాతావరణ బెలూన్ నేల నుంచి {h} km (కిలోమీటర్లు) పైకి లేస్తుంది. అక్కడ గాలి {Th} °C, వాయు పీడనం {pr} kPa (సముద్ర మట్టం వద్ద 101.3 kPa).",
+  "sw.o1":"ధ్రువాల పైన చాలా ఎత్తులో, {h} km పైన, గాలి {Th} °C. ఇక్కడ మనం <b>ఓజోన్</b> పొరను చూస్తాం, అది మనల్ని కాపాడే వాయువు.",
+  "sw.l2":"గాలికి <b>పొరలు</b> ఉన్నాయి. అన్నిటికంటే కింది పొరలో, అక్కడే వాతావరణ మార్పులన్నీ జరుగుతాయి, పైకి వెళ్ళే కొద్దీ గాలి చల్లబడుతుంది. పై పొరలు మళ్ళీ వేడెక్కవచ్చు.",
+  "sw.o2":"ఓజోన్ సుమారు 15 నుంచి 35 km ఎత్తులో ఉంటుంది. అది సూర్యుడి <b>అతినీలలోహిత</b> (UV) కాంతిలో ఎక్కువ భాగాన్ని పీల్చుకుంటుంది; ఆ కాంతి ఎండ కాలిన గాయాలు, కంటి హాని కలిగిస్తుంది.",
+  "sw.at":"{h} km ఎత్తులో మీరు ఉన్న పొర: <b>{L}</b>.",
+  "sw.atGround":"ఇది నేల మట్టం, ఇక్కడ గాలి అత్యంత దట్టంగా ఉంటుంది.",
+  "sw.atThin":"గాలి ఎంత పలుచగా ఉందంటే అక్కడ మీరు ఊపిరి పీల్చలేరు.",
+  "sw.atLess":"గాలి నేల మీద కంటే పలుచగా ఉంది.",
+  "sw.oIn":"కాబట్టి మీరు <b>ఓజోన్ పొర</b> లోపల ఉన్నారు. పాత స్ప్రేలు, ఫ్రిజ్ వాయువులు (CFCలు) దాన్ని పలుచన చేశాయి; ఒక ప్రపంచ ఒప్పందం వాటిని నిషేధించింది, ఇప్పుడు అది నెమ్మదిగా కోలుకుంటోంది.",
+  "sw.oOut":"మీరు ఓజోన్ పొర (15 నుంచి 35 km) బయట ఉన్నారు. పాత స్ప్రేల CFC వాయువులు దాన్ని పలుచన చేశాయి; ఇప్పుడు నిషేధం ఉంది, పొర నెమ్మదిగా కోలుకుంటోంది.",
+  "sw.l4":"మొత్తం గాలిలో సగం సుమారు 5.5 km కంటే కింద ఉంటుంది. అందుకే కొండ శిఖరాలు చల్లగా ఉంటాయి, అక్కడ గాలి పలుచగా ఉంటుంది.",
+  "sw.al1":"అక్షాంశం {lat}° వద్ద (భూమధ్యరేఖ నుంచి ఎంత దూరం), మధ్యాహ్న సూర్యుడు సుమారు {s} W/m² (ప్రతి చదరపు మీటరుపై వాట్ల సామర్థ్యం) ఇస్తాడు. నేల అందులో {Ap} % పరావర్తనం చేస్తుంది.",
+  "sw.al2":"<b>ఆల్బిడో</b> అంటే ఒక ఉపరితలం తిరిగి పంపే సూర్యకాంతి భాగం. మంచు, మేఘాలు ఎక్కువ పరావర్తనం చేస్తాయి; సముద్రం, అడవి ఎక్కువగా పీల్చుకుంటాయి. ధ్రువాల దగ్గర సూర్యకాంతి పలుచగా పరచుకుంటుంది కూడా.",
+  "sw.al3":"పీల్చుకున్నది = {s} × (1 − {A}) ≈ <b>{abs} W/m²</b>; మిగతా {refl} W/m² పరావర్తనం అవుతుంది.",
+  "sw.al4":"కాబట్టి భూమధ్యరేఖ ధ్రువాల కంటే ఎక్కువ వేడెక్కుతుంది. ఆ అసమాన వేడి గాలులను, సముద్ర ప్రవాహాలను నడిపిస్తుంది.",
+  "sw.h1":"ఒక గ్రహం ఒక నక్షత్రం చుట్టూ {d} AU దూరంలో తిరుగుతుంది (AU: సూర్యుడి నుంచి భూమి దూరం). అది <b>నివాసయోగ్య మండలంలో</b> ఉందా: మరీ వేడీ కాదు, మరీ చల్లనూ కాదు?",
+  "sw.h2":"నక్షత్రానికి మరీ దగ్గరైతే నీరు మరిగి ఆవిరైపోతుంది. మరీ దూరమైతే గడ్డకడుతుంది. మధ్యలో నీరు ద్రవంగా ఉంటుంది, మనకు తెలిసిన జీవానికి <b>ద్రవ నీరు</b> కావాలి.",
+  "sw.tryH":"ప్రయత్నించండి: ఎత్తు స్లైడర్‌ను కదిలించి, పొర పేరు, ఉష్ణోగ్రత మారడం చూడండి.",
+  "sw.tryA":"ప్రయత్నించండి: ఆల్బిడో స్లైడర్‌ను పెంచి, పీల్చుకున్న సూర్యకాంతి తగ్గడం చూడండి.",
+  "sw.tryD":"ప్రయత్నించండి: దూరం స్లైడర్‌ను కదిలించి, గ్రహం పైన ఉన్న లేబుల్ మారడం చూడండి."
  },
  ta:{
   "name":"பூமி ஓர் அமைப்பு: கோளங்கள், வளிமண்டலம், ஓசோன், வாழத்தகு மண்டலம்",
@@ -350,7 +457,34 @@ i18n:{
   "c.uneven":"தாழ்ந்த சூரியன் = ஆற்றல் பரவல்","c.zone":"வாழத்தகு மண்டலம்","c.ve":"வெள்ளி","c.ea":"பூமி","c.ma":"செவ்வாய்","c.ok":"திரவ நீர் இயலும்","c.hot":"மிகச் சூடு","c.cold":"மிகக் குளிர்",
   "c.noair":"காற்றில்லாமல்: {t} °C","c.blank":"போர்வையுடன்: {t} °C","c.water":"நீர் 0 முதல் 100 °C வரை திரவம்",
   "c.atmo":"வளிமண்டலம் (காற்று)","c.hydro":"நீர்க்கோளம் (நீர்)","c.geo":"நிலக்கோளம் (பாறை, மண்)","c.bio":"உயிர்க்கோளம் (உயிர்)","c.i1":"மழை பாறையை அரிக்கிறது","c.i2":"தாவரங்கள் O₂ தருகின்றன","c.i3":"எரிமலை வாயுக்கள்","c.i4":"ஆவியாதல்",
-  "c.system":"சூரிய ஆற்றல் சுழற்சிகளை இயக்குகிறது"
+  "c.system":"சூரிய ஆற்றல் சுழற்சிகளை இயக்குகிறது",
+  "sw.temp":"காற்று இல்லாவிட்டால், சூரியனிலிருந்து {d} AU தொலைவில், சூரிய ஒளியில் {Ap} % ஐத் திருப்பி அனுப்பும் ஒரு கோளின் சராசரி வெப்பநிலை {T0} °C. பூமியைப் போன்ற காற்றின் வெப்பப் போர்வை சுமார் 33 சேர்க்கிறது: {T0} + 33 = <b>{Tg} °C</b>.",
+  "sw.wLiquid":"இது 0 க்கும் 100 °C க்கும் இடையில் உள்ளது, எனவே நீர் <b>திரவமாக</b> இருக்கும்: உயிர் வாழ முடியும்.",
+  "sw.wBoil":"இது 100 °C அல்லது அதற்கு மேல்: நீர் <b>கொதித்து ஆவியாகிவிடும்</b>.",
+  "sw.wFreeze":"இது 0 °C க்குக் கீழே: நீர் <b>உறைந்துவிடும்</b>.",
+  "sw.s1":"பூமியை நான்கு பகுதிகள் உள்ள ஒரு பெரிய இயந்திரமாகப் பாருங்கள்: பாறை, நீர், காற்று, உயிர்.",
+  "sw.s2":"இவை <b>கோளங்கள்</b> எனப்படும்: நிலக்கோளம் (பாறை), நீர்க்கோளம் (நீர்), வளிமண்டலம் (காற்று), உயிர்க்கோளம் (உயிர்). சூரியனின் ஆற்றல், நீர், கார்பன் இவற்றுக்கு இடையே நகர்ந்துகொண்டே இருக்கின்றன.",
+  "sw.s3":"எடுத்துக்காட்டு: மழை (நீர்) பாறையை அரித்து மண்ணாக்குகிறது; தாவரங்கள் (உயிர்) காற்றிலிருந்து கார்பன் டைஆக்சைடை எடுத்து ஆக்சிஜனை வெளியிடுகின்றன.",
+  "sw.l1":"ஒரு வானிலை பலூன் தரையிலிருந்து {h} km (கிலோமீட்டர்) மேலே எழுகிறது. அங்கே காற்று {Th} °C, காற்றழுத்தம் {pr} kPa (கடல் மட்டத்தில் 101.3 kPa).",
+  "sw.o1":"துருவங்களுக்கு மேலே மிக உயரத்தில், {h} km உயரத்தில், காற்று {Th} °C. இங்கே நாம் <b>ஓசோன்</b> படலத்தைப் பார்க்கிறோம், நம்மைக் காக்கும் ஒரு வாயு.",
+  "sw.l2":"காற்றுக்கு <b>அடுக்குகள்</b> உண்டு. எல்லா வானிலையும் நிகழும் மிகக் கீழ் அடுக்கில், மேலே செல்லச் செல்லக் காற்று குளிர்கிறது. மேல் அடுக்குகள் மீண்டும் சூடாகலாம்.",
+  "sw.o2":"ஓசோன் சுமார் 15 முதல் 35 km உயரத்தில் உள்ளது. அது சூரியனின் <b>புற ஊதா</b> (UV) ஒளியில் பெரும்பகுதியை உறிஞ்சுகிறது; அந்த ஒளி வெயில் காயத்தையும் கண் பாதிப்பையும் ஏற்படுத்தும்.",
+  "sw.at":"{h} km உயரத்தில் நீங்கள் இருக்கும் அடுக்கு: <b>{L}</b>.",
+  "sw.atGround":"இது தரை மட்டம், இங்கே காற்று மிக அடர்த்தியானது.",
+  "sw.atThin":"காற்று மிக மெல்லியதாக இருப்பதால் அங்கே நீங்கள் மூச்சுவிட முடியாது.",
+  "sw.atLess":"காற்று தரையை விட மெல்லியதாக உள்ளது.",
+  "sw.oIn":"எனவே நீங்கள் <b>ஓசோன் படலத்துக்குள்</b> இருக்கிறீர்கள். பழைய தெளிப்பான்களும் குளிர்சாதனப் பெட்டி வாயுக்களும் (CFC) அதை மெலிதாக்கின; ஓர் உலக ஒப்பந்தம் அவற்றைத் தடை செய்தது, இப்போது அது மெதுவாகச் சரியாகி வருகிறது.",
+  "sw.oOut":"நீங்கள் ஓசோன் படலத்துக்கு (15 முதல் 35 km) வெளியே இருக்கிறீர்கள். பழைய தெளிப்பான்களின் CFC வாயுக்கள் அதை மெலிதாக்கின; இப்போது தடை உள்ளது, படலம் மெதுவாகச் சரியாகி வருகிறது.",
+  "sw.l4":"மொத்தக் காற்றில் பாதி சுமார் 5.5 km க்குக் கீழே உள்ளது. அதனால்தான் மலை உச்சிகள் குளிராக உள்ளன, அங்கே காற்று மெல்லியதாக உள்ளது.",
+  "sw.al1":"அட்சரேகை {lat}° இல் (நிலநடுக்கோட்டிலிருந்து எவ்வளவு தொலைவு), நண்பகல் சூரியன் சுமார் {s} W/m² (ஒவ்வொரு சதுர மீட்டருக்கும் வாட் திறன்) தருகிறது. தரை அதில் {Ap} % ஐத் திருப்பி அனுப்புகிறது.",
+  "sw.al2":"<b>ஆல்பிடோ</b> என்பது ஒரு பரப்பு திருப்பி அனுப்பும் சூரிய ஒளியின் பங்கு. பனியும் மேகங்களும் அதிகம் திருப்புகின்றன; கடலும் காடும் பெரும்பகுதியை உறிஞ்சுகின்றன. துருவங்களுக்கு அருகே சூரிய ஒளி மெல்லியதாகப் பரவுகிறது.",
+  "sw.al3":"உறிஞ்சியது = {s} × (1 − {A}) ≈ <b>{abs} W/m²</b>; மீதி {refl} W/m² திருப்பி அனுப்பப்படுகிறது.",
+  "sw.al4":"எனவே நிலநடுக்கோடு துருவங்களை விட அதிகம் சூடாகிறது. அந்தச் சீரற்ற வெப்பம் காற்றுகளையும் கடல் நீரோட்டங்களையும் இயக்குகிறது.",
+  "sw.h1":"ஒரு கோள் ஒரு விண்மீனைச் சுற்றி {d} AU தொலைவில் வலம் வருகிறது (AU: சூரியனிலிருந்து பூமியின் தொலைவு). அது <b>வாழத்தகு மண்டலத்தில்</b> உள்ளதா: மிகச் சூடும் இல்லை, மிகக் குளிரும் இல்லை?",
+  "sw.h2":"விண்மீனுக்கு மிக அருகில் நீர் கொதித்து ஆவியாகிறது. மிகத் தொலைவில் அது உறைகிறது. இடையில் நீர் திரவமாக இருக்கிறது, நமக்குத் தெரிந்த உயிருக்குத் <b>திரவ நீர்</b> தேவை.",
+  "sw.tryH":"முயன்று பாருங்கள்: உயர நகர்த்தியை நகர்த்தி, அடுக்கின் பெயரும் வெப்பநிலையும் மாறுவதைப் பாருங்கள்.",
+  "sw.tryA":"முயன்று பாருங்கள்: ஆல்பிடோ நகர்த்தியை உயர்த்தி, உறிஞ்சப்படும் சூரிய ஒளி குறைவதைப் பாருங்கள்.",
+  "sw.tryD":"முயன்று பாருங்கள்: தூர நகர்த்தியை நகர்த்தி, கோளின் மேலே உள்ள குறிப்பு மாறுவதைப் பாருங்கள்."
  },
  kn:{
   "name":"ಭೂಮಿ ಒಂದು ವ್ಯವಸ್ಥೆ: ಗೋಳಗಳು, ವಾತಾವರಣ, ಓಝೋನ್, ವಾಸಯೋಗ್ಯ ವಲಯ",
@@ -391,7 +525,34 @@ i18n:{
   "c.uneven":"ಕೆಳಗಿನ ಸೂರ್ಯ = ಶಕ್ತಿ ಹರಡುವಿಕೆ","c.zone":"ವಾಸಯೋಗ್ಯ ವಲಯ","c.ve":"ಶುಕ್ರ","c.ea":"ಭೂಮಿ","c.ma":"ಮಂಗಳ","c.ok":"ದ್ರವ ನೀರು ಸಾಧ್ಯ","c.hot":"ಅತಿ ಬಿಸಿ","c.cold":"ಅತಿ ಚಳಿ",
   "c.noair":"ಗಾಳಿಯಿಲ್ಲದೆ: {t} °C","c.blank":"ಹೊದಿಕೆಯೊಂದಿಗೆ: {t} °C","c.water":"ನೀರು 0 ರಿಂದ 100 °C ನಡುವೆ ದ್ರವ",
   "c.atmo":"ವಾತಾವರಣ (ಗಾಳಿ)","c.hydro":"ಜಲಗೋಳ (ನೀರು)","c.geo":"ಶಿಲಾಗೋಳ (ಶಿಲೆ, ಮಣ್ಣು)","c.bio":"ಜೀವಗೋಳ (ಜೀವ)","c.i1":"ಮಳೆ ಶಿಲೆ ಸವೆಸುತ್ತದೆ","c.i2":"ಸಸ್ಯಗಳು O₂ ನೀಡುತ್ತವೆ","c.i3":"ಜ್ವಾಲಾಮುಖಿ ಅನಿಲಗಳು","c.i4":"ಆವಿಯಾಗುವಿಕೆ",
-  "c.system":"ಸೂರ್ಯನ ಶಕ್ತಿ ಚಕ್ರಗಳನ್ನು ನಡೆಸುತ್ತದೆ"
+  "c.system":"ಸೂರ್ಯನ ಶಕ್ತಿ ಚಕ್ರಗಳನ್ನು ನಡೆಸುತ್ತದೆ",
+  "sw.temp":"ಗಾಳಿ ಇಲ್ಲದಿದ್ದರೆ, ಸೂರ್ಯನಿಂದ {d} AU ದೂರದಲ್ಲಿದ್ದು ಸೂರ್ಯನ ಬೆಳಕಿನ {Ap} % ಪ್ರತಿಫಲಿಸುವ ಗ್ರಹದ ಸರಾಸರಿ ತಾಪಮಾನ {T0} °C. ಭೂಮಿಯಂತಹ ಗಾಳಿಯ ಶಾಖದ ಪದರ ಸುಮಾರು 33 ಸೇರಿಸುತ್ತದೆ: {T0} + 33 = <b>{Tg} °C</b>.",
+  "sw.wLiquid":"ಇದು 0 ಮತ್ತು 100 °C ನಡುವೆ ಇದೆ, ಆದ್ದರಿಂದ ನೀರು <b>ದ್ರವವಾಗಿ</b> ಉಳಿಯುತ್ತದೆ: ಜೀವ ಸಾಧ್ಯ.",
+  "sw.wBoil":"ಇದು 100 °C ಅಥವಾ ಹೆಚ್ಚು: ನೀರು <b>ಕುದಿದು ಆವಿಯಾಗುತ್ತದೆ</b>.",
+  "sw.wFreeze":"ಇದು 0 °C ಗಿಂತ ಕಡಿಮೆ: ನೀರು <b>ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ</b>.",
+  "sw.s1":"ಭೂಮಿಯನ್ನು ನಾಲ್ಕು ಭಾಗಗಳಿರುವ ಒಂದು ದೊಡ್ಡ ಯಂತ್ರದಂತೆ ನೋಡಿ: ಶಿಲೆ, ನೀರು, ಗಾಳಿ ಮತ್ತು ಜೀವ.",
+  "sw.s2":"ಇವನ್ನು <b>ಗೋಳಗಳು</b> ಎನ್ನುತ್ತಾರೆ: ಶಿಲಾಗೋಳ (ಶಿಲೆ), ಜಲಗೋಳ (ನೀರು), ವಾತಾವರಣ (ಗಾಳಿ) ಮತ್ತು ಜೀವಗೋಳ (ಜೀವ). ಸೂರ್ಯನ ಶಕ್ತಿ, ನೀರು ಮತ್ತು ಇಂಗಾಲ ಇವುಗಳ ನಡುವೆ ಚಲಿಸುತ್ತಲೇ ಇರುತ್ತವೆ.",
+  "sw.s3":"ಉದಾಹರಣೆ: ಮಳೆ (ನೀರು) ಶಿಲೆಯನ್ನು ಸವೆಸಿ ಮಣ್ಣಾಗಿಸುತ್ತದೆ; ಸಸ್ಯಗಳು (ಜೀವ) ಗಾಳಿಯಿಂದ ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ ತೆಗೆದುಕೊಂಡು ಆಮ್ಲಜನಕ ಬಿಡುತ್ತವೆ.",
+  "sw.l1":"ಒಂದು ಹವಾಮಾನ ಬಲೂನ್ ನೆಲದಿಂದ {h} km (ಕಿಲೋಮೀಟರ್) ಮೇಲೇರುತ್ತದೆ. ಅಲ್ಲಿ ಗಾಳಿ {Th} °C, ವಾಯುಭಾರ {pr} kPa (ಸಮುದ್ರ ಮಟ್ಟದಲ್ಲಿ 101.3 kPa).",
+  "sw.o1":"ಧ್ರುವಗಳ ಮೇಲೆ ತುಂಬಾ ಎತ್ತರದಲ್ಲಿ, {h} km ಎತ್ತರದಲ್ಲಿ, ಗಾಳಿ {Th} °C. ಇಲ್ಲಿ ನಾವು <b>ಓಝೋನ್</b> ಪದರವನ್ನು ನೋಡುತ್ತೇವೆ, ನಮ್ಮನ್ನು ರಕ್ಷಿಸುವ ಒಂದು ಅನಿಲ.",
+  "sw.l2":"ಗಾಳಿಗೆ <b>ಪದರಗಳು</b> ಇವೆ. ಎಲ್ಲಾ ಹವಾಮಾನ ನಡೆಯುವ ಅತಿ ಕೆಳಗಿನ ಪದರದಲ್ಲಿ, ಮೇಲೆ ಹೋದಂತೆ ಗಾಳಿ ತಣ್ಣಗಾಗುತ್ತದೆ. ಮೇಲಿನ ಪದರಗಳು ಮತ್ತೆ ಬಿಸಿಯಾಗಬಹುದು.",
+  "sw.o2":"ಓಝೋನ್ ಸುಮಾರು 15 ರಿಂದ 35 km ಎತ್ತರದಲ್ಲಿದೆ. ಅದು ಸೂರ್ಯನ <b>ನೇರಳಾತೀತ</b> (UV) ಬೆಳಕಿನ ಹೆಚ್ಚಿನ ಭಾಗವನ್ನು ಹೀರುತ್ತದೆ; ಆ ಬೆಳಕು ಬಿಸಿಲಿನ ಸುಟ್ಟಗಾಯ ಮತ್ತು ಕಣ್ಣಿನ ಹಾನಿ ಉಂಟುಮಾಡುತ್ತದೆ.",
+  "sw.at":"{h} km ಎತ್ತರದಲ್ಲಿ ನೀವು ಇರುವ ಪದರ: <b>{L}</b>.",
+  "sw.atGround":"ಇದು ನೆಲದ ಮಟ್ಟ, ಇಲ್ಲಿ ಗಾಳಿ ಅತಿ ದಟ್ಟವಾಗಿರುತ್ತದೆ.",
+  "sw.atThin":"ಗಾಳಿ ಎಷ್ಟು ತೆಳುವಾಗಿದೆಯೆಂದರೆ ಅಲ್ಲಿ ನೀವು ಉಸಿರಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+  "sw.atLess":"ಗಾಳಿ ನೆಲಕ್ಕಿಂತ ತೆಳುವಾಗಿದೆ.",
+  "sw.oIn":"ಆದ್ದರಿಂದ ನೀವು <b>ಓಝೋನ್ ಪದರದ</b> ಒಳಗಿದ್ದೀರಿ. ಹಳೆಯ ಸ್ಪ್ರೇಗಳು ಮತ್ತು ಫ್ರಿಜ್ ಅನಿಲಗಳು (CFC) ಅದನ್ನು ತೆಳುವಾಗಿಸಿದವು; ಒಂದು ವಿಶ್ವ ಒಪ್ಪಂದ ಅವನ್ನು ನಿಷೇಧಿಸಿತು, ಈಗ ಅದು ನಿಧಾನವಾಗಿ ಸರಿಯಾಗುತ್ತಿದೆ.",
+  "sw.oOut":"ನೀವು ಓಝೋನ್ ಪದರದ (15 ರಿಂದ 35 km) ಹೊರಗಿದ್ದೀರಿ. ಹಳೆಯ ಸ್ಪ್ರೇಗಳ CFC ಅನಿಲಗಳು ಅದನ್ನು ತೆಳುವಾಗಿಸಿದವು; ಈಗ ನಿಷೇಧವಿದೆ, ಪದರ ನಿಧಾನವಾಗಿ ಸರಿಯಾಗುತ್ತಿದೆ.",
+  "sw.l4":"ಒಟ್ಟು ಗಾಳಿಯ ಅರ್ಧ ಭಾಗ ಸುಮಾರು 5.5 km ಗಿಂತ ಕೆಳಗಿದೆ. ಅದಕ್ಕೇ ಬೆಟ್ಟದ ತುದಿಗಳು ತಣ್ಣಗಿರುತ್ತವೆ, ಅಲ್ಲಿ ಗಾಳಿ ತೆಳುವಾಗಿರುತ್ತದೆ.",
+  "sw.al1":"ಅಕ್ಷಾಂಶ {lat}° ನಲ್ಲಿ (ಸಮಭಾಜಕ ವೃತ್ತದಿಂದ ಎಷ್ಟು ದೂರ), ಮಧ್ಯಾಹ್ನದ ಸೂರ್ಯ ಸುಮಾರು {s} W/m² (ಪ್ರತಿ ಚದರ ಮೀಟರ್‌ಗೆ ವ್ಯಾಟ್ ಸಾಮರ್ಥ್ಯ) ಕೊಡುತ್ತಾನೆ. ನೆಲ ಅದರ {Ap} % ಪ್ರತಿಫಲಿಸುತ್ತದೆ.",
+  "sw.al2":"<b>ಆಲ್ಬಿಡೋ</b> ಎಂದರೆ ಒಂದು ಮೇಲ್ಮೈ ಹಿಂದಕ್ಕೆ ಕಳುಹಿಸುವ ಸೂರ್ಯನ ಬೆಳಕಿನ ಪಾಲು. ಹಿಮ ಮತ್ತು ಮೋಡಗಳು ಹೆಚ್ಚು ಪ್ರತಿಫಲಿಸುತ್ತವೆ; ಸಮುದ್ರ ಮತ್ತು ಕಾಡು ಹೆಚ್ಚಿನದನ್ನು ಹೀರುತ್ತವೆ. ಧ್ರುವಗಳ ಹತ್ತಿರ ಸೂರ್ಯನ ಬೆಳಕು ತೆಳುವಾಗಿ ಹರಡುತ್ತದೆ ಕೂಡ.",
+  "sw.al3":"ಹೀರಿದ್ದು = {s} × (1 − {A}) ≈ <b>{abs} W/m²</b>; ಉಳಿದ {refl} W/m² ಪ್ರತಿಫಲಿಸುತ್ತದೆ.",
+  "sw.al4":"ಆದ್ದರಿಂದ ಸಮಭಾಜಕ ವೃತ್ತ ಧ್ರುವಗಳಿಗಿಂತ ಹೆಚ್ಚು ಬಿಸಿಯಾಗುತ್ತದೆ. ಆ ಅಸಮಾನ ಬಿಸಿ ಗಾಳಿಗಳನ್ನೂ ಸಮುದ್ರದ ಪ್ರವಾಹಗಳನ್ನೂ ನಡೆಸುತ್ತದೆ.",
+  "sw.h1":"ಒಂದು ಗ್ರಹ ಒಂದು ನಕ್ಷತ್ರವನ್ನು {d} AU ದೂರದಲ್ಲಿ ಸುತ್ತುತ್ತದೆ (AU: ಸೂರ್ಯನಿಂದ ಭೂಮಿಯ ದೂರ). ಅದು <b>ವಾಸಯೋಗ್ಯ ವಲಯದಲ್ಲಿ</b> ಇದೆಯೇ: ತುಂಬಾ ಬಿಸಿಯೂ ಅಲ್ಲ, ತುಂಬಾ ತಣ್ಣಗೂ ಅಲ್ಲ?",
+  "sw.h2":"ನಕ್ಷತ್ರಕ್ಕೆ ತುಂಬಾ ಹತ್ತಿರವಾದರೆ ನೀರು ಕುದಿದು ಆವಿಯಾಗುತ್ತದೆ. ತುಂಬಾ ದೂರವಾದರೆ ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ. ನಡುವೆ ನೀರು ದ್ರವವಾಗಿರುತ್ತದೆ, ನಮಗೆ ತಿಳಿದಿರುವ ಜೀವಕ್ಕೆ <b>ದ್ರವ ನೀರು</b> ಬೇಕು.",
+  "sw.tryH":"ಪ್ರಯತ್ನಿಸಿ: ಎತ್ತರದ ಸ್ಲೈಡರ್ ಸರಿಸಿ, ಪದರದ ಹೆಸರು ಮತ್ತು ತಾಪಮಾನ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.",
+  "sw.tryA":"ಪ್ರಯತ್ನಿಸಿ: ಆಲ್ಬಿಡೋ ಸ್ಲೈಡರ್ ಹೆಚ್ಚಿಸಿ, ಹೀರಿದ ಸೂರ್ಯನ ಬೆಳಕು ಕಡಿಮೆಯಾಗುವುದನ್ನು ನೋಡಿ.",
+  "sw.tryD":"ಪ್ರಯತ್ನಿಸಿ: ದೂರದ ಸ್ಲೈಡರ್ ಸರಿಸಿ, ಗ್ರಹದ ಮೇಲಿನ ಲೇಬಲ್ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ."
  }
 },
 kw:{

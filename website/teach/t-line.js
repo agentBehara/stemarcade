@@ -30,23 +30,21 @@ examples:[
 calc(p){ const m=+p.m||0, c=+p.c||0, ok2=Math.abs(m)>1e-12&&Math.abs(c)>1e-12; const pl=pli(p.pl), m2=m*1.25, c2=c*0.5, pm=Math.abs(m)>1e-12?-1/m:NaN;
   return {y:m*p.x+c,f:fi(p.form),ok2,a:ok2?-c/m:NaN,N:nform(m,c),pl,m2,c2,pm}; },
 vals(p,r,ex){ const xu=exT(this,ex,'xu'), xu1=exT(this,ex,'xu1'); return [[tx('v.m'),tx('per',{m:fmt(p.m),u:xu1})],[tx('v.c'),fmt(p.c)+(ex.yu?' '+ex.yu:'')],['x',fmt(p.x)+' '+xu],['y = m·x + c',`${fmt(p.m)} × ${fmt(p.x)} + ${fmt(p.c)}`],[exT(this,ex,'yl'),fmt(r.y)+(ex.yu?' '+ex.yu:'')],[tx('v.form'),r.f===2&&!r.ok2?tx('noint'):formEq(r.f,p,r)]].concat(r.f===3?[['p, ω',fmt(r.N.p,3)+', '+fmt(r.N.w,1)+'°']]:r.f===2&&r.ok2?[['a, b',fmt(r.a)+', '+fmt(p.c)]]:[]); },
-simple(p,r,ex){ const out=[], f=v=>String(fmt(v)).replace('-','−'), N=v=>+String(fmt(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], f=v=>String(fmt(v)).replace('-','−'), N=v=>+String(fmt(v)).replace(/,/g,''), eq=(x,res)=>Math.abs(x-N(res))<1e-9*Math.max(1,Math.abs(x))?'=':'≈', S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
   const m=f(p.m), c=f(p.c), x=f(p.x), y=f(r.y), yv=eq(N(p.m)*N(p.x)+N(p.c),r.y);
-  out.push({taxi:`A taxi charges ${c} to start plus ${m} for every km. The trip is ${x} km.`,
-    phone:`A phone plan costs ${c} a month plus ${m} for every extra GB of data. You use ${x} GB extra.`,
-    save:`A savings jar starts with ${c}, and you add ${m} every week. That runs for ${x} weeks.`,
-    temp:`To change °C (degrees Celsius) into °F (degrees Fahrenheit), multiply by ${m} and add ${c}. The temperature is ${x} °C.`}[ex.id]);
-  out.push('When something grows by the <b>same amount each step</b>, its graph is a straight line. The start, c, is where the line meets the up-down axis; the step, m, is the <b>slope</b>: how far it rises for 1 step across.');
-  const yl={taxi:'the fare is',phone:'the bill is',save:'the jar holds',temp:'it is'}[ex.id];
-  out.push(`${m} × ${x} + ${c} ${yv} <b>${y}</b>, so ${yl} ${y}${ex.id==='temp'?' °F':''}.`+(p.m<0?' The slope is negative, so the line goes <b>down</b>.':p.m===0?' The slope is 0, so the line is flat: nothing grows.':'')+(r.y<0&&ex.id!=='temp'?' A negative answer makes no sense here: check the numbers.':''));
-  if(!r.f&&!r.pl) out.push(`As a table: x = 0 gives ${c}, x = 1 gives ${String(fmt(p.m+p.c,2)).replace('-','−')}, x = 2 gives ${String(fmt(2*p.m+p.c,2)).replace('-','−')}. Each row adds the same ${m}, so the points line up.`);
-  if(r.f===1) out.push(`Same line, written from one known point: y − ${f(r.y)} = ${m} × (x − ${x}). It says: from the point (${x}, ${y}), every step across rises ${m}.`);
-  else if(r.f===2) out.push(r.ok2?`Same line, written by where it crosses the axes: across-axis at ${f(r.a)}, up-down axis at ${c}.`:'This line goes through (0, 0) or is flat, so it has no "where it crosses the axes" form.');
-  else if(r.f===3) out.push(`Same line, written by its shortest distance from the corner point (0, 0): ${fmt(r.N.p,3)}, measured at an angle of ${fmt(r.N.w,1)}°.`);
-  if(r.pl===1) out.push(`The green partner line has the <b>same slope</b>, ${m}, so it never meets the blue line: they are <b>parallel</b>.`);
-  else if(r.pl===2) out.push(isFinite(r.pm)?`The green partner line crosses at a right angle (<b>perpendicular</b>). Its slope is −1 ÷ ${m} ${eq(-1/N(p.m),r.pm)} ${String(fmt(r.pm,3)).replace('-','−')}.`:'A flat line\'s perpendicular partner stands straight up, so it has no slope number.');
-  else if(r.pl===3) out.push(`Plan B, given as a table, starts at ${f(r.c2)} and rises ${f(r.m2)} each step. `+(isFinite((r.c2-p.c)/(p.m-r.m2))?`The two lines cross at x ≈ ${f((r.c2-p.c)/(p.m-r.m2))}: there both plans give the same answer.`:'With equal slopes they never cross.'));
-  out.push('Try it: change the rate m and watch the blue line tip up or down; change c and watch it slide up or down.');
+  out.push(S('ex.'+ex.id,{m,c,x}));
+  out.push(S('idea'));
+  out.push(S('ans.'+ex.id,{m,x,c,q:yv,y})+(p.m<0?' '+S('slopeNeg'):p.m===0?' '+S('slopeZero'):'')+(r.y<0&&ex.id!=='temp'?' '+S('negAns'):''));
+  if(!r.f&&!r.pl) out.push(S('table',{c,y1:String(fmt(p.m+p.c,2)).replace('-','−'),y2:String(fmt(2*p.m+p.c,2)).replace('-','−'),m}));
+  if(r.f===1) out.push(S('pointSlope',{yy:f(r.y),m,x,y}));
+  else if(r.f===2) out.push(r.ok2?S('intercepts',{a:f(r.a),c}):S('noIntercepts'));
+  else if(r.f===3) out.push(S('normal',{p:fmt(r.N.p,3),w:fmt(r.N.w,1)}));
+  if(r.pl===1) out.push(S('parallel',{m}));
+  else if(r.pl===2) out.push(isFinite(r.pm)?S('perp',{m,q:eq(-1/N(p.m),r.pm),pm:String(fmt(r.pm,3)).replace('-','−')}):S('perpFlat'));
+  else if(r.pl===3) out.push(S('planB',{c2:f(r.c2),m2:f(r.m2)})+' '+(isFinite((r.c2-p.c)/(p.m-r.m2))?S('cross',{xe:f((r.c2-p.c)/(p.m-r.m2))}):S('noCross')));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const T=this.talk0(p,r,ex), y=r.y, o={x:fmt(p.x),y:fmt(y),y1:fmt(y+1),m:fmt(p.m),c:fmt(p.c),xl:exT(this,ex,'xl'),yl:exT(this,ex,'yl'),pm:fmt(r.pm,3),m2:fmt(r.m2),c2:fmt(r.c2),xe:isFinite((r.c2-p.c)/(p.m-r.m2))?fmt((r.c2-p.c)/(p.m-r.m2)):'—'};
   T.push(tx('t6',o),tx('t7',o),tx('t9',{xl:o.xl,yl:o.yl,m:o.m,c:o.c,u:exT(this,ex,'xu1')})); if(r.pl) T.push(tx(['','t8.p','t8.q','t8.t'][r.pl],o)); return T; },
@@ -221,7 +219,31 @@ i18n:{
   "c.sim":"rise {a} ÷ run {b} = {m}","c.par":"parallel: m = {m}","c.perp":"m₁ × m₂ = {m} × {n} = −1","c.plan2":"plan B (table)","c.pp":"parallel partner line","c.pq":"perpendicular partner line",
   "q8":"Find the line perpendicular to a line with slope {m} through the point ({a}, {b}).","s8a":"Perpendicular slope = −1 ÷ {m} = {n}",
   "q9":"Plan A costs y = {mA}x + {cA}. Plan B is given by the table {t}. Which plan rises faster, and when do they cost the same?","s9a":"From the table, plan B: y = {mB}x + {cB}","s9b":"Slopes: A rises {mA} per step, B rises {mB} per step, so B rises faster","a9":"B rises faster; equal at x = {x}",
-  "q10":"Is the point ({x}, {y}) on the line y = {m}x + {c}?","s10y":"{v} = {y}: the equation is true","s10n":"{v} ≠ {y}: the equation is false","a10y":"yes, it is on the line","a10n":"no, it is not on the line"
+  "q10":"Is the point ({x}, {y}) on the line y = {m}x + {c}?","s10y":"{v} = {y}: the equation is true","s10n":"{v} ≠ {y}: the equation is false","a10y":"yes, it is on the line","a10n":"no, it is not on the line",
+  "sw.ex.taxi":"A taxi charges {c} to start plus {m} for every km. The trip is {x} km.",
+  "sw.ex.phone":"A phone plan costs {c} a month plus {m} for every extra GB of data. You use {x} GB extra.",
+  "sw.ex.save":"A savings jar starts with {c}, and you add {m} every week. That runs for {x} weeks.",
+  "sw.ex.temp":"To change °C (degrees Celsius) into °F (degrees Fahrenheit), multiply by {m} and add {c}. The temperature is {x} °C.",
+  "sw.idea":"When something grows by the <b>same amount each step</b>, its graph is a straight line. The start, c, is where the line meets the up-down axis; the step, m, is the <b>slope</b>: how far it rises for 1 step across.",
+  "sw.ans.taxi":"{m} × {x} + {c} {q} <b>{y}</b>, so the fare is {y}.",
+  "sw.ans.phone":"{m} × {x} + {c} {q} <b>{y}</b>, so the bill is {y}.",
+  "sw.ans.save":"{m} × {x} + {c} {q} <b>{y}</b>, so the jar holds {y}.",
+  "sw.ans.temp":"{m} × {x} + {c} {q} <b>{y}</b>, so it is {y} °F.",
+  "sw.slopeNeg":"The slope is negative, so the line goes <b>down</b>.",
+  "sw.slopeZero":"The slope is 0, so the line is flat: nothing grows.",
+  "sw.negAns":"A negative answer makes no sense here: check the numbers.",
+  "sw.table":"As a table: x = 0 gives {c}, x = 1 gives {y1}, x = 2 gives {y2}. Each row adds the same {m}, so the points line up.",
+  "sw.pointSlope":"Same line, written from one known point: y − {yy} = {m} × (x − {x}). It says: from the point ({x}, {y}), every step across rises {m}.",
+  "sw.intercepts":"Same line, written by where it crosses the axes: across-axis at {a}, up-down axis at {c}.",
+  "sw.noIntercepts":"This line goes through (0, 0) or is flat, so it has no \"where it crosses the axes\" form.",
+  "sw.normal":"Same line, written by its shortest distance from the corner point (0, 0): {p}, measured at an angle of {w}°.",
+  "sw.parallel":"The green partner line has the <b>same slope</b>, {m}, so it never meets the blue line: they are <b>parallel</b>.",
+  "sw.perp":"The green partner line crosses at a right angle (<b>perpendicular</b>). Its slope is −1 ÷ {m} {q} {pm}.",
+  "sw.perpFlat":"A flat line's perpendicular partner stands straight up, so it has no slope number.",
+  "sw.planB":"Plan B, given as a table, starts at {c2} and rises {m2} each step.",
+  "sw.cross":"The two lines cross at x ≈ {xe}: there both plans give the same answer.",
+  "sw.noCross":"With equal slopes they never cross.",
+  "sw.try":"Try it: change the rate m and watch the blue line tip up or down; change c and watch it slide up or down."
  },
  es:{
   "t9":"Modelizar empieza eligiendo las magnitudes: entrada x = {xl}, salida y = {yl}, tasa m = {m} por {u}, valor inicial c = {c}. Di qué significa cada número y su unidad antes de calcular; después comprueba que las respuestas tienen sentido (no hay distancias negativas).",
@@ -259,7 +281,31 @@ i18n:{
   "c.sim":"subida {a} ÷ avance {b} = {m}","c.par":"paralela: m = {m}","c.perp":"m₁ × m₂ = {m} × {n} = −1","c.plan2":"plan B (tabla)","c.pp":"recta paralela compañera","c.pq":"recta perpendicular compañera",
   "q8":"Halla la recta perpendicular a una recta de pendiente {m} que pasa por ({a}, {b}).","s8a":"Pendiente perpendicular = −1 ÷ {m} = {n}",
   "q9":"El plan A cuesta y = {mA}x + {cA}. El plan B viene dado por la tabla {t}. ¿Qué plan sube más rápido y cuándo cuestan lo mismo?","s9a":"Según la tabla, plan B: y = {mB}x + {cB}","s9b":"Pendientes: A sube {mA} por paso y B sube {mB}, así que B sube más rápido","a9":"B sube más rápido; iguales en x = {x}",
-  "q10":"¿Está el punto ({x}, {y}) en la recta y = {m}x + {c}?","s10y":"{v} = {y}: la ecuación se cumple","s10n":"{v} ≠ {y}: la ecuación no se cumple","a10y":"sí, está en la recta","a10n":"no, no está en la recta"
+  "q10":"¿Está el punto ({x}, {y}) en la recta y = {m}x + {c}?","s10y":"{v} = {y}: la ecuación se cumple","s10n":"{v} ≠ {y}: la ecuación no se cumple","a10y":"sí, está en la recta","a10n":"no, no está en la recta",
+  "sw.ex.taxi":"Un taxi cobra {c} al empezar más {m} por cada km. El viaje es de {x} km.",
+  "sw.ex.phone":"Un plan de celular cuesta {c} al mes más {m} por cada GB extra de datos. Usas {x} GB extra.",
+  "sw.ex.save":"Una alcancía empieza con {c} y cada semana añades {m}. Eso dura {x} semanas.",
+  "sw.ex.temp":"Para pasar de °C (grados Celsius) a °F (grados Fahrenheit), multiplica por {m} y suma {c}. La temperatura es {x} °C.",
+  "sw.idea":"Cuando algo crece la <b>misma cantidad en cada paso</b>, su gráfica es una línea recta. El inicio, c, es donde la recta corta el eje vertical; el paso, m, es la <b>pendiente</b>: cuánto sube por cada paso hacia la derecha.",
+  "sw.ans.taxi":"{m} × {x} + {c} {q} <b>{y}</b>, así que la tarifa es {y}.",
+  "sw.ans.phone":"{m} × {x} + {c} {q} <b>{y}</b>, así que la factura es {y}.",
+  "sw.ans.save":"{m} × {x} + {c} {q} <b>{y}</b>, así que la alcancía tiene {y}.",
+  "sw.ans.temp":"{m} × {x} + {c} {q} <b>{y}</b>, así que son {y} °F.",
+  "sw.slopeNeg":"La pendiente es negativa, así que la recta va hacia <b>abajo</b>.",
+  "sw.slopeZero":"La pendiente es 0, así que la recta es plana: nada crece.",
+  "sw.negAns":"Aquí un resultado negativo no tiene sentido: revisa los números.",
+  "sw.table":"Como tabla: x = 0 da {c}, x = 1 da {y1}, x = 2 da {y2}. Cada fila suma el mismo {m}, así que los puntos quedan alineados.",
+  "sw.pointSlope":"La misma recta, escrita desde un punto conocido: y − {yy} = {m} × (x − {x}). Dice: desde el punto ({x}, {y}), cada paso hacia la derecha sube {m}.",
+  "sw.intercepts":"La misma recta, escrita por dónde corta los ejes: eje horizontal en {a}, eje vertical en {c}.",
+  "sw.noIntercepts":"Esta recta pasa por (0, 0) o es plana, así que no tiene la forma «por dónde corta los ejes».",
+  "sw.normal":"La misma recta, escrita por su distancia más corta al punto de la esquina (0, 0): {p}, medida con un ángulo de {w}°.",
+  "sw.parallel":"La recta compañera verde tiene la <b>misma pendiente</b>, {m}, así que nunca toca la recta azul: son <b>paralelas</b>.",
+  "sw.perp":"La recta compañera verde la corta en ángulo recto (<b>perpendicular</b>). Su pendiente es −1 ÷ {m} {q} {pm}.",
+  "sw.perpFlat":"La compañera perpendicular de una recta plana es vertical, así que no tiene número de pendiente.",
+  "sw.planB":"El plan B, dado como tabla, empieza en {c2} y sube {m2} en cada paso.",
+  "sw.cross":"Las dos rectas se cortan en x ≈ {xe}: ahí los dos planes dan el mismo resultado.",
+  "sw.noCross":"Con pendientes iguales nunca se cortan.",
+  "sw.try":"Pruébalo: cambia la tasa m y mira cómo la recta azul se inclina hacia arriba o hacia abajo; cambia c y mira cómo sube o baja."
  },
  hi:{
   "t9":"मॉडल बनाना राशियाँ चुनने से शुरू होता है: निवेश x = {xl}, निर्गत y = {yl}, दर m = {m} प्रति {u}, प्रारंभिक मान c = {c}। गणना से पहले बताइए हर संख्या का अर्थ और उसकी इकाई क्या है; फिर जाँचिए कि उत्तर सार्थक हैं (ऋणात्मक दूरी नहीं)।",
@@ -297,7 +343,31 @@ i18n:{
   "c.sim":"ऊँचाई {a} ÷ दूरी {b} = {m}","c.par":"समांतर: m = {m}","c.perp":"m₁ × m₂ = {m} × {n} = −1","c.plan2":"योजना B (सारणी)","c.pp":"समांतर साथी रेखा","c.pq":"लंब साथी रेखा",
   "q8":"प्रवणता {m} वाली रेखा पर लंब और बिंदु ({a}, {b}) से जाने वाली रेखा ज्ञात कीजिए।","s8a":"लंब प्रवणता = −1 ÷ {m} = {n}",
   "q9":"योजना A का खर्च y = {mA}x + {cA} है। योजना B सारणी {t} से दी गई है। कौन-सी योजना तेज़ी से बढ़ती है, और दोनों का खर्च कब बराबर है?","s9a":"सारणी से, योजना B: y = {mB}x + {cB}","s9b":"प्रवणताएँ: A हर चरण {mA}, B हर चरण {mB} बढ़ती है, इसलिए B तेज़ है","a9":"B तेज़ बढ़ती है; x = {x} पर बराबर",
-  "q10":"क्या बिंदु ({x}, {y}) रेखा y = {m}x + {c} पर है?","s10y":"{v} = {y}: समीकरण सत्य है","s10n":"{v} ≠ {y}: समीकरण असत्य है","a10y":"हाँ, रेखा पर है","a10n":"नहीं, रेखा पर नहीं है"
+  "q10":"क्या बिंदु ({x}, {y}) रेखा y = {m}x + {c} पर है?","s10y":"{v} = {y}: समीकरण सत्य है","s10n":"{v} ≠ {y}: समीकरण असत्य है","a10y":"हाँ, रेखा पर है","a10n":"नहीं, रेखा पर नहीं है",
+  "sw.ex.taxi":"एक टैक्सी शुरू में {c} लेती है और हर km के {m} अलग से। सफ़र {x} km का है।",
+  "sw.ex.phone":"एक फ़ोन प्लान का खर्च {c} प्रति माह है, और हर अतिरिक्त GB डेटा के {m} अलग से। आप {x} GB अतिरिक्त इस्तेमाल करते हैं।",
+  "sw.ex.save":"बचत की गुल्लक में शुरू में {c} हैं, और आप हर हफ़्ते {m} डालते हैं। ऐसा {x} हफ़्ते चलता है।",
+  "sw.ex.temp":"°C (डिग्री सेल्सियस) को °F (डिग्री फ़ारेनहाइट) में बदलने के लिए {m} से गुणा कीजिए और {c} जोड़िए। तापमान {x} °C है।",
+  "sw.idea":"जब कोई चीज़ <b>हर कदम पर समान मात्रा</b> से बढ़ती है, तो उसका ग्राफ़ एक सरल रेखा होता है। शुरुआत c वह जगह है जहाँ रेखा ऊपर-नीचे वाले अक्ष से मिलती है; कदम m <b>ढाल</b> है: आगे 1 कदम चलने पर रेखा कितनी ऊपर उठती है।",
+  "sw.ans.taxi":"{m} × {x} + {c} {q} <b>{y}</b>, इसलिए किराया {y} है।",
+  "sw.ans.phone":"{m} × {x} + {c} {q} <b>{y}</b>, इसलिए बिल {y} है।",
+  "sw.ans.save":"{m} × {x} + {c} {q} <b>{y}</b>, इसलिए गुल्लक में {y} हैं।",
+  "sw.ans.temp":"{m} × {x} + {c} {q} <b>{y}</b>, इसलिए तापमान {y} °F है।",
+  "sw.slopeNeg":"ढाल ऋणात्मक है, इसलिए रेखा <b>नीचे</b> जाती है।",
+  "sw.slopeZero":"ढाल 0 है, इसलिए रेखा सपाट है: कुछ नहीं बढ़ता।",
+  "sw.negAns":"यहाँ ऋणात्मक उत्तर का कोई मतलब नहीं: संख्याएँ जाँचिए।",
+  "sw.table":"सारणी के रूप में: x = 0 पर {c}, x = 1 पर {y1}, x = 2 पर {y2}। हर पंक्ति में वही {m} जुड़ता है, इसलिए बिंदु एक रेखा में आते हैं।",
+  "sw.pointSlope":"वही रेखा, एक ज्ञात बिंदु से लिखी गई: y − {yy} = {m} × (x − {x})। इसका मतलब: बिंदु ({x}, {y}) से हर कदम आगे चलने पर रेखा {m} ऊपर उठती है।",
+  "sw.intercepts":"वही रेखा, इस हिसाब से लिखी गई कि वह अक्षों को कहाँ काटती है: आड़ा अक्ष {a} पर, ऊपर-नीचे वाला अक्ष {c} पर।",
+  "sw.noIntercepts":"यह रेखा (0, 0) से होकर जाती है या सपाट है, इसलिए इसका \"अक्षों को कहाँ काटती है\" वाला रूप नहीं है।",
+  "sw.normal":"वही रेखा, कोने के बिंदु (0, 0) से उसकी सबसे छोटी दूरी से लिखी गई: {p}, जो {w}° के कोण पर नापी गई है।",
+  "sw.parallel":"हरी साथी रेखा का <b>ढाल वही</b> है, {m}, इसलिए वह नीली रेखा से कभी नहीं मिलती: दोनों <b>समांतर</b> हैं।",
+  "sw.perp":"हरी साथी रेखा समकोण पर काटती है (<b>लंब</b>)। उसका ढाल −1 ÷ {m} {q} {pm} है।",
+  "sw.perpFlat":"सपाट रेखा की लंब साथी रेखा सीधी खड़ी होती है, इसलिए उसके ढाल की कोई संख्या नहीं होती।",
+  "sw.planB":"प्लान B, जो सारणी में दिया है, {c2} से शुरू होता है और हर कदम पर {m2} बढ़ता है।",
+  "sw.cross":"दोनों रेखाएँ x ≈ {xe} पर कटती हैं: वहाँ दोनों प्लान एक ही उत्तर देते हैं।",
+  "sw.noCross":"ढाल बराबर होने से वे कभी नहीं कटतीं।",
+  "sw.try":"करके देखिए: दर m बदलिए और नीली रेखा को ऊपर या नीचे झुकते देखिए; c बदलिए और उसे ऊपर या नीचे खिसकते देखिए।"
  },
  te:{
   "t9":"నమూనా తయారీ రాశులను ఎంచుకోవడంతో మొదలవుతుంది: ప్రవేశం x = {xl}, ఫలితం y = {yl}, రేటు m = ఒక్కో {u} కు {m}, ప్రారంభ విలువ c = {c}. లెక్కించే ముందు ప్రతి సంఖ్య అర్థం, దాని ప్రమాణం చెప్పండి; తర్వాత జవాబులు అర్థవంతంగా ఉన్నాయో చూడండి (ఋణ దూరాలు ఉండవు).",
@@ -335,7 +405,31 @@ i18n:{
   "c.sim":"ఎత్తు {a} ÷ దూరం {b} = {m}","c.par":"సమాంతరం: m = {m}","c.perp":"m₁ × m₂ = {m} × {n} = −1","c.plan2":"పథకం B (పట్టిక)","c.pp":"సమాంతర జత రేఖ","c.pq":"లంబ జత రేఖ",
   "q8":"వాలు {m} గల రేఖకు లంబంగా, ({a}, {b}) గుండా పోయే రేఖను కనుగొనండి.","s8a":"లంబ వాలు = −1 ÷ {m} = {n}",
   "q9":"పథకం A ఖర్చు y = {mA}x + {cA}. పథకం B పట్టిక {t} ద్వారా ఇవ్వబడింది. ఏ పథకం వేగంగా పెరుగుతుంది, రెండింటి ఖర్చు ఎప్పుడు సమానం?","s9a":"పట్టిక నుండి పథకం B: y = {mB}x + {cB}","s9b":"వాలులు: A ప్రతి దశకు {mA}, B ప్రతి దశకు {mB}, కాబట్టి B వేగం","a9":"B వేగంగా పెరుగుతుంది; x = {x} వద్ద సమానం",
-  "q10":"బిందువు ({x}, {y}) రేఖ y = {m}x + {c} పై ఉందా?","s10y":"{v} = {y}: సమీకరణం సత్యం","s10n":"{v} ≠ {y}: సమీకరణం అసత్యం","a10y":"అవును, రేఖపై ఉంది","a10n":"లేదు, రేఖపై లేదు"
+  "q10":"బిందువు ({x}, {y}) రేఖ y = {m}x + {c} పై ఉందా?","s10y":"{v} = {y}: సమీకరణం సత్యం","s10n":"{v} ≠ {y}: సమీకరణం అసత్యం","a10y":"అవును, రేఖపై ఉంది","a10n":"లేదు, రేఖపై లేదు",
+  "sw.ex.taxi":"ఒక టాక్సీ మొదట్లో {c} తీసుకుంటుంది, అదనంగా ప్రతి km కి {m}. ప్రయాణం దూరం {x} km.",
+  "sw.ex.phone":"ఒక ఫోన్ ప్లాన్ ధర నెలకు {c}, అదనంగా ప్రతి అదనపు GB డేటాకు {m}. మీరు వాడిన అదనపు డేటా: {x} GB.",
+  "sw.ex.save":"ఒక పొదుపు డబ్బాలో మొదట {c} ఉంది, మీరు ప్రతి వారం {m} వేస్తారు. ఇలా {x} వారాలు జరుగుతుంది.",
+  "sw.ex.temp":"°C (డిగ్రీల సెల్సియస్) ను °F (డిగ్రీల ఫారెన్‌హీట్) గా మార్చడానికి {m} అనే సంఖ్యతో గుణించి {c} కలపండి. ఉష్ణోగ్రత {x} °C.",
+  "sw.idea":"ఏదైనా <b>ప్రతి అడుగుకు ఒకే మొత్తంలో</b> పెరిగితే, దాని గ్రాఫ్ సరళరేఖ అవుతుంది. మొదలు c అంటే రేఖ పైకి-కిందికి ఉండే అక్షాన్ని తాకే చోటు; అడుగు m అంటే <b>వాలు</b>: అడ్డంగా 1 అడుగు వెళ్తే రేఖ ఎంత పైకి లేస్తుంది.",
+  "sw.ans.taxi":"{m} × {x} + {c} {q} <b>{y}</b>, కాబట్టి ఛార్జీ {y}.",
+  "sw.ans.phone":"{m} × {x} + {c} {q} <b>{y}</b>, కాబట్టి బిల్లు {y}.",
+  "sw.ans.save":"{m} × {x} + {c} {q} <b>{y}</b>, కాబట్టి డబ్బాలో ఉన్నది {y}.",
+  "sw.ans.temp":"{m} × {x} + {c} {q} <b>{y}</b>, కాబట్టి ఉష్ణోగ్రత {y} °F.",
+  "sw.slopeNeg":"వాలు రుణాత్మకం, కాబట్టి రేఖ <b>కిందికి</b> వెళ్తుంది.",
+  "sw.slopeZero":"వాలు 0, కాబట్టి రేఖ చదునుగా ఉంటుంది: ఏదీ పెరగదు.",
+  "sw.negAns":"ఇక్కడ రుణ జవాబుకు అర్థం లేదు: సంఖ్యలను సరిచూడండి.",
+  "sw.table":"పట్టికగా: x = 0 అయితే {c}, x = 1 అయితే {y1}, x = 2 అయితే {y2}. ప్రతి వరుసలో అదే {m} కలుస్తుంది, కాబట్టి బిందువులు ఒకే రేఖపై ఉంటాయి.",
+  "sw.pointSlope":"అదే రేఖ, తెలిసిన ఒక బిందువు నుంచి రాసినది: y − {yy} = {m} × (x − {x}). దీని అర్థం: బిందువు ({x}, {y}) నుంచి అడ్డంగా ప్రతి అడుగుకు రేఖ {m} పైకి లేస్తుంది.",
+  "sw.intercepts":"అదే రేఖ, అక్షాలను ఎక్కడ ఖండిస్తుందో దాని ప్రకారం రాసినది: అడ్డ అక్షం మీద {a}, పైకి-కిందికి అక్షం మీద {c}.",
+  "sw.noIntercepts":"ఈ రేఖ (0, 0) గుండా వెళ్తుంది లేదా చదునుగా ఉంది, కాబట్టి దీనికి \"అక్షాలను ఎక్కడ ఖండిస్తుంది\" రూపం లేదు.",
+  "sw.normal":"అదే రేఖ, మూల బిందువు (0, 0) నుంచి దాని అతి తక్కువ దూరంతో రాసినది: {p}, {w}° కోణంలో కొలిచినది.",
+  "sw.parallel":"ఆకుపచ్చ జత రేఖకు <b>అదే వాలు</b> {m} ఉంది, కాబట్టి అది నీలి రేఖను ఎప్పుడూ కలవదు: రెండూ <b>సమాంతర</b> రేఖలు.",
+  "sw.perp":"ఆకుపచ్చ జత రేఖ లంబ కోణంలో ఖండిస్తుంది (<b>లంబం</b>). దాని వాలు −1 ÷ {m} {q} {pm}.",
+  "sw.perpFlat":"చదునైన రేఖకు లంబంగా ఉండే జత రేఖ నిటారుగా నిలబడుతుంది, కాబట్టి దానికి వాలు సంఖ్య లేదు.",
+  "sw.planB":"పట్టికగా ఇచ్చిన ప్లాన్ B, {c2} వద్ద మొదలై ప్రతి అడుగుకు {m2} పెరుగుతుంది.",
+  "sw.cross":"రెండు రేఖలు x ≈ {xe} వద్ద ఖండించుకుంటాయి: అక్కడ రెండు ప్లాన్లూ ఒకే జవాబు ఇస్తాయి.",
+  "sw.noCross":"వాలులు సమానం కాబట్టి అవి ఎప్పుడూ ఖండించుకోవు.",
+  "sw.try":"ప్రయత్నించండి: రేటు m మార్చి నీలి రేఖ పైకి లేదా కిందికి వంగడం చూడండి; c మార్చి అది పైకి లేదా కిందికి జరగడం చూడండి."
  },
  ta:{
   "t9":"மாதிரி அமைத்தல் அளவுகளைத் தேர்ந்தெடுப்பதில் தொடங்குகிறது: உள்ளீடு x = {xl}, வெளியீடு y = {yl}, வீதம் m = ஒரு {u} க்கு {m}, தொடக்க மதிப்பு c = {c}. கணக்கிடும் முன் ஒவ்வொரு எண்ணின் பொருளையும் அலகையும் சொல்லுங்கள்; பிறகு விடைகள் பொருள் தருகின்றனவா எனப் பாருங்கள் (குறை தொலைவுகள் இல்லை).",
@@ -373,7 +467,31 @@ i18n:{
   "c.sim":"ஏற்றம் {a} ÷ ஓட்டம் {b} = {m}","c.par":"இணை: m = {m}","c.perp":"m₁ × m₂ = {m} × {n} = −1","c.plan2":"திட்டம் B (அட்டவணை)","c.pp":"இணைத் துணைக் கோடு","c.pq":"செங்குத்துத் துணைக் கோடு",
   "q8":"சாய்வு {m} உள்ள கோட்டுக்குச் செங்குத்தாக ({a}, {b}) வழியே செல்லும் கோட்டைக் காண்க.","s8a":"செங்குத்துச் சாய்வு = −1 ÷ {m} = {n}",
   "q9":"திட்டம் A செலவு y = {mA}x + {cA}. திட்டம் B அட்டவணை {t} ஆல் தரப்பட்டுள்ளது. எந்தத் திட்டம் வேகமாகக் கூடுகிறது, எப்போது செலவு சமம்?","s9a":"அட்டவணைப்படி திட்டம் B: y = {mB}x + {cB}","s9b":"சாய்வுகள்: A ஒவ்வொரு படிக்கும் {mA}, B {mB}; எனவே B வேகம்","a9":"B வேகமாகக் கூடுகிறது; x = {x} இல் சமம்",
-  "q10":"புள்ளி ({x}, {y}) கோடு y = {m}x + {c} இல் உள்ளதா?","s10y":"{v} = {y}: சமன்பாடு உண்மை","s10n":"{v} ≠ {y}: சமன்பாடு பொய்","a10y":"ஆம், கோட்டில் உள்ளது","a10n":"இல்லை, கோட்டில் இல்லை"
+  "q10":"புள்ளி ({x}, {y}) கோடு y = {m}x + {c} இல் உள்ளதா?","s10y":"{v} = {y}: சமன்பாடு உண்மை","s10n":"{v} ≠ {y}: சமன்பாடு பொய்","a10y":"ஆம், கோட்டில் உள்ளது","a10n":"இல்லை, கோட்டில் இல்லை",
+  "sw.ex.taxi":"ஒரு டாக்ஸி தொடக்கத்தில் {c} வசூலிக்கிறது, கூடுதலாக ஒவ்வொரு km க்கும் {m}. பயண தூரம் {x} km.",
+  "sw.ex.phone":"ஒரு கைப்பேசித் திட்டத்தின் கட்டணம் மாதம் {c}, கூடுதலாக ஒவ்வொரு கூடுதல் GB தரவுக்கும் {m}. நீங்கள் பயன்படுத்திய கூடுதல் தரவு: {x} GB.",
+  "sw.ex.save":"ஒரு சேமிப்பு உண்டியலில் தொடக்கத்தில் {c} உள்ளது, நீங்கள் ஒவ்வொரு வாரமும் {m} போடுகிறீர்கள். இது {x} வாரங்கள் நடக்கிறது.",
+  "sw.ex.temp":"°C (டிகிரி செல்சியஸ்) ஐ °F (டிகிரி ஃபாரன்ஹீட்) ஆக மாற்ற, {m} என்ற எண்ணால் பெருக்கி {c} கூட்டுங்கள். வெப்பநிலை {x} °C.",
+  "sw.idea":"ஒன்று <b>ஒவ்வொரு படியிலும் ஒரே அளவு</b> வளர்ந்தால், அதன் வரைபடம் ஒரு நேர்க்கோடு. தொடக்கம் c என்பது கோடு மேல்-கீழ் அச்சைச் சந்திக்கும் இடம்; படி m என்பது <b>சாய்வு</b>: குறுக்கே 1 படி சென்றால் கோடு எவ்வளவு உயர்கிறது.",
+  "sw.ans.taxi":"{m} × {x} + {c} {q} <b>{y}</b>, எனவே கட்டணம் {y}.",
+  "sw.ans.phone":"{m} × {x} + {c} {q} <b>{y}</b>, எனவே கட்டணச் சீட்டு {y}.",
+  "sw.ans.save":"{m} × {x} + {c} {q} <b>{y}</b>, எனவே உண்டியலில் உள்ளது {y}.",
+  "sw.ans.temp":"{m} × {x} + {c} {q} <b>{y}</b>, எனவே வெப்பநிலை {y} °F.",
+  "sw.slopeNeg":"சாய்வு குறை எண், எனவே கோடு <b>கீழே</b> இறங்குகிறது.",
+  "sw.slopeZero":"சாய்வு 0, எனவே கோடு தட்டையாக உள்ளது: எதுவும் வளர்வதில்லை.",
+  "sw.negAns":"இங்கே குறை விடைக்குப் பொருள் இல்லை: எண்களைச் சரிபாருங்கள்.",
+  "sw.table":"அட்டவணையாக: x = 0 எனில் {c}, x = 1 எனில் {y1}, x = 2 எனில் {y2}. ஒவ்வொரு வரிசையிலும் அதே {m} கூடுகிறது, எனவே புள்ளிகள் ஒரே கோட்டில் அமைகின்றன.",
+  "sw.pointSlope":"அதே கோடு, தெரிந்த ஒரு புள்ளியிலிருந்து எழுதியது: y − {yy} = {m} × (x − {x}). இதன் பொருள்: புள்ளி ({x}, {y}) என்பதிலிருந்து குறுக்கே ஒவ்வொரு படிக்கும் கோடு {m} உயர்கிறது.",
+  "sw.intercepts":"அதே கோடு, அச்சுகளை எங்கே வெட்டுகிறது என்பதன்படி எழுதியது: கிடை அச்சில் {a}, மேல்-கீழ் அச்சில் {c}.",
+  "sw.noIntercepts":"இந்தக் கோடு (0, 0) வழியாகச் செல்கிறது அல்லது தட்டையாக உள்ளது, எனவே இதற்கு \"அச்சுகளை எங்கே வெட்டுகிறது\" வடிவம் இல்லை.",
+  "sw.normal":"அதே கோடு, மூலைப் புள்ளி (0, 0) இலிருந்து அதன் மிகக் குறைந்த தூரத்தால் எழுதியது: {p}, {w}° கோணத்தில் அளந்தது.",
+  "sw.parallel":"பச்சைத் துணைக் கோட்டுக்கு <b>அதே சாய்வு</b> {m}, எனவே அது நீலக் கோட்டை ஒருபோதும் சந்திக்காது: இரண்டும் <b>இணை</b>க் கோடுகள்.",
+  "sw.perp":"பச்சைத் துணைக் கோடு செங்கோணத்தில் வெட்டுகிறது (<b>செங்குத்து</b>). அதன் சாய்வு −1 ÷ {m} {q} {pm}.",
+  "sw.perpFlat":"தட்டையான கோட்டின் செங்குத்துத் துணைக் கோடு நேராக நிற்கிறது, எனவே அதற்குச் சாய்வு எண் இல்லை.",
+  "sw.planB":"அட்டவணையாகக் கொடுக்கப்பட்ட திட்டம் B: தொடக்க மதிப்பு {c2}, ஒவ்வொரு படிக்கும் {m2} உயர்கிறது.",
+  "sw.cross":"இரண்டு கோடுகளும் x ≈ {xe} ஆகும் இடத்தில் வெட்டிக்கொள்கின்றன: அங்கே இரு திட்டங்களும் ஒரே விடையைத் தருகின்றன.",
+  "sw.noCross":"சாய்வுகள் சமமாக இருப்பதால் அவை ஒருபோதும் வெட்டிக்கொள்வதில்லை.",
+  "sw.try":"முயன்று பாருங்கள்: வீதம் m-ஐ மாற்றி நீலக் கோடு மேலே அல்லது கீழே சாய்வதைப் பாருங்கள்; c-ஐ மாற்றி அது மேலே அல்லது கீழே நகர்வதைப் பாருங்கள்."
  },
  kn:{
   "t9":"ಮಾದರಿ ರಚನೆ ಪ್ರಮಾಣಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡುವುದರಿಂದ ಆರಂಭವಾಗುತ್ತದೆ: ಒಳಹರಿವು x = {xl}, ಹೊರಹರಿವು y = {yl}, ದರ m = ಪ್ರತಿ {u} ಗೆ {m}, ಆರಂಭಿಕ ಮೌಲ್ಯ c = {c}. ಲೆಕ್ಕಿಸುವ ಮೊದಲು ಪ್ರತಿ ಸಂಖ್ಯೆಯ ಅರ್ಥ ಮತ್ತು ಏಕಮಾನ ಹೇಳಿ; ನಂತರ ಉತ್ತರಗಳು ಅರ್ಥಪೂರ್ಣವೇ ಎಂದು ನೋಡಿ (ಋಣ ದೂರಗಳಿಲ್ಲ).",
@@ -411,7 +529,31 @@ i18n:{
   "c.sim":"ಏರಿಕೆ {a} ÷ ಓಟ {b} = {m}","c.par":"ಸಮಾಂತರ: m = {m}","c.perp":"m₁ × m₂ = {m} × {n} = −1","c.plan2":"ಯೋಜನೆ B (ಕೋಷ್ಟಕ)","c.pp":"ಸಮಾಂತರ ಜೊತೆ ರೇಖೆ","c.pq":"ಲಂಬ ಜೊತೆ ರೇಖೆ",
   "q8":"ಇಳಿಜಾರು {m} ಇರುವ ರೇಖೆಗೆ ಲಂಬವಾಗಿ ({a}, {b}) ಮೂಲಕ ಹೋಗುವ ರೇಖೆ ಕಂಡುಹಿಡಿಯಿರಿ.","s8a":"ಲಂಬ ಇಳಿಜಾರು = −1 ÷ {m} = {n}",
   "q9":"ಯೋಜನೆ A ವೆಚ್ಚ y = {mA}x + {cA}. ಯೋಜನೆ B ಕೋಷ್ಟಕ {t} ಮೂಲಕ ನೀಡಲಾಗಿದೆ. ಯಾವುದು ವೇಗವಾಗಿ ಏರುತ್ತದೆ, ಯಾವಾಗ ವೆಚ್ಚ ಸಮ?","s9a":"ಕೋಷ್ಟಕದಿಂದ ಯೋಜನೆ B: y = {mB}x + {cB}","s9b":"ಇಳಿಜಾರುಗಳು: A ಪ್ರತಿ ಹಂತ {mA}, B {mB}; ಆದ್ದರಿಂದ B ವೇಗ","a9":"B ವೇಗವಾಗಿ ಏರುತ್ತದೆ; x = {x} ನಲ್ಲಿ ಸಮ",
-  "q10":"ಬಿಂದು ({x}, {y}) ರೇಖೆ y = {m}x + {c} ಮೇಲಿದೆಯೇ?","s10y":"{v} = {y}: ಸಮೀಕರಣ ಸತ್ಯ","s10n":"{v} ≠ {y}: ಸಮೀಕರಣ ಅಸತ್ಯ","a10y":"ಹೌದು, ರೇಖೆಯ ಮೇಲಿದೆ","a10n":"ಇಲ್ಲ, ರೇಖೆಯ ಮೇಲಿಲ್ಲ"
+  "q10":"ಬಿಂದು ({x}, {y}) ರೇಖೆ y = {m}x + {c} ಮೇಲಿದೆಯೇ?","s10y":"{v} = {y}: ಸಮೀಕರಣ ಸತ್ಯ","s10n":"{v} ≠ {y}: ಸಮೀಕರಣ ಅಸತ್ಯ","a10y":"ಹೌದು, ರೇಖೆಯ ಮೇಲಿದೆ","a10n":"ಇಲ್ಲ, ರೇಖೆಯ ಮೇಲಿಲ್ಲ",
+  "sw.ex.taxi":"ಒಂದು ಟ್ಯಾಕ್ಸಿ ಆರಂಭದಲ್ಲಿ {c} ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಜೊತೆಗೆ ಪ್ರತಿ km ಗೆ {m}. ಪ್ರಯಾಣದ ದೂರ {x} km.",
+  "sw.ex.phone":"ಒಂದು ಫೋನ್ ಯೋಜನೆಯ ಬೆಲೆ ತಿಂಗಳಿಗೆ {c}, ಜೊತೆಗೆ ಪ್ರತಿ ಹೆಚ್ಚುವರಿ GB ಡೇಟಾಗೆ {m}. ನೀವು ಬಳಸಿದ ಹೆಚ್ಚುವರಿ ಡೇಟಾ: {x} GB.",
+  "sw.ex.save":"ಒಂದು ಉಳಿತಾಯದ ಹುಂಡಿಯಲ್ಲಿ ಆರಂಭದಲ್ಲಿ {c} ಇದೆ, ನೀವು ಪ್ರತಿ ವಾರ {m} ಹಾಕುತ್ತೀರಿ. ಇದು {x} ವಾರ ನಡೆಯುತ್ತದೆ.",
+  "sw.ex.temp":"°C (ಡಿಗ್ರಿ ಸೆಲ್ಸಿಯಸ್) ಅನ್ನು °F (ಡಿಗ್ರಿ ಫ್ಯಾರನ್‌ಹೀಟ್) ಆಗಿ ಬದಲಿಸಲು, {m} ಎಂಬ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸಿ {c} ಕೂಡಿಸಿ. ತಾಪಮಾನ {x} °C.",
+  "sw.idea":"ಯಾವುದಾದರೂ <b>ಪ್ರತಿ ಹಂತದಲ್ಲೂ ಒಂದೇ ಪ್ರಮಾಣದಲ್ಲಿ</b> ಬೆಳೆದರೆ, ಅದರ ನಕ್ಷೆ ಸರಳರೇಖೆಯಾಗುತ್ತದೆ. ಆರಂಭ c ಎಂದರೆ ರೇಖೆ ಮೇಲೆ-ಕೆಳಗಿನ ಅಕ್ಷವನ್ನು ಸಂಧಿಸುವ ಜಾಗ; ಹಂತ m ಎಂದರೆ <b>ಇಳಿಜಾರು</b>: ಅಡ್ಡವಾಗಿ 1 ಹಂತ ಹೋದರೆ ರೇಖೆ ಎಷ್ಟು ಮೇಲೇರುತ್ತದೆ.",
+  "sw.ans.taxi":"{m} × {x} + {c} {q} <b>{y}</b>, ಆದ್ದರಿಂದ ಶುಲ್ಕ {y}.",
+  "sw.ans.phone":"{m} × {x} + {c} {q} <b>{y}</b>, ಆದ್ದರಿಂದ ಬಿಲ್ {y}.",
+  "sw.ans.save":"{m} × {x} + {c} {q} <b>{y}</b>, ಆದ್ದರಿಂದ ಹುಂಡಿಯಲ್ಲಿ ಇರುವುದು {y}.",
+  "sw.ans.temp":"{m} × {x} + {c} {q} <b>{y}</b>, ಆದ್ದರಿಂದ ತಾಪಮಾನ {y} °F.",
+  "sw.slopeNeg":"ಇಳಿಜಾರು ಋಣ, ಆದ್ದರಿಂದ ರೇಖೆ <b>ಕೆಳಗೆ</b> ಹೋಗುತ್ತದೆ.",
+  "sw.slopeZero":"ಇಳಿಜಾರು 0, ಆದ್ದರಿಂದ ರೇಖೆ ಸಮತಟ್ಟಾಗಿದೆ: ಏನೂ ಬೆಳೆಯುವುದಿಲ್ಲ.",
+  "sw.negAns":"ಇಲ್ಲಿ ಋಣ ಉತ್ತರಕ್ಕೆ ಅರ್ಥವಿಲ್ಲ: ಸಂಖ್ಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+  "sw.table":"ಕೋಷ್ಟಕವಾಗಿ: x = 0 ಆದರೆ {c}, x = 1 ಆದರೆ {y1}, x = 2 ಆದರೆ {y2}. ಪ್ರತಿ ಸಾಲಿನಲ್ಲಿ ಅದೇ {m} ಸೇರುತ್ತದೆ, ಆದ್ದರಿಂದ ಬಿಂದುಗಳು ಒಂದೇ ರೇಖೆಯಲ್ಲಿ ಬರುತ್ತವೆ.",
+  "sw.pointSlope":"ಅದೇ ರೇಖೆ, ತಿಳಿದಿರುವ ಒಂದು ಬಿಂದುವಿನಿಂದ ಬರೆದದ್ದು: y − {yy} = {m} × (x − {x}). ಇದರ ಅರ್ಥ: ಬಿಂದು ({x}, {y}) ಎಂಬಲ್ಲಿಂದ ಅಡ್ಡವಾಗಿ ಪ್ರತಿ ಹಂತಕ್ಕೆ ರೇಖೆ {m} ಮೇಲೇರುತ್ತದೆ.",
+  "sw.intercepts":"ಅದೇ ರೇಖೆ, ಅಕ್ಷಗಳನ್ನು ಎಲ್ಲಿ ಛೇದಿಸುತ್ತದೆ ಎಂಬುದರಿಂದ ಬರೆದದ್ದು: ಅಡ್ಡ ಅಕ್ಷದಲ್ಲಿ {a}, ಮೇಲೆ-ಕೆಳಗಿನ ಅಕ್ಷದಲ್ಲಿ {c}.",
+  "sw.noIntercepts":"ಈ ರೇಖೆ (0, 0) ಮೂಲಕ ಹೋಗುತ್ತದೆ ಅಥವಾ ಸಮತಟ್ಟಾಗಿದೆ, ಆದ್ದರಿಂದ ಇದಕ್ಕೆ \"ಅಕ್ಷಗಳನ್ನು ಎಲ್ಲಿ ಛೇದಿಸುತ್ತದೆ\" ರೂಪ ಇಲ್ಲ.",
+  "sw.normal":"ಅದೇ ರೇಖೆ, ಮೂಲೆಯ ಬಿಂದು (0, 0) ಯಿಂದ ಅದರ ಅತಿ ಕಡಿಮೆ ದೂರದಿಂದ ಬರೆದದ್ದು: {p}, {w}° ಕೋನದಲ್ಲಿ ಅಳೆದದ್ದು.",
+  "sw.parallel":"ಹಸಿರು ಜೊತೆ ರೇಖೆಗೆ <b>ಅದೇ ಇಳಿಜಾರು</b> {m} ಇದೆ, ಆದ್ದರಿಂದ ಅದು ನೀಲಿ ರೇಖೆಯನ್ನು ಎಂದಿಗೂ ಸಂಧಿಸುವುದಿಲ್ಲ: ಎರಡೂ <b>ಸಮಾಂತರ</b> ರೇಖೆಗಳು.",
+  "sw.perp":"ಹಸಿರು ಜೊತೆ ರೇಖೆ ಲಂಬ ಕೋನದಲ್ಲಿ ಛೇದಿಸುತ್ತದೆ (<b>ಲಂಬ</b>). ಅದರ ಇಳಿಜಾರು −1 ÷ {m} {q} {pm}.",
+  "sw.perpFlat":"ಸಮತಟ್ಟಾದ ರೇಖೆಯ ಲಂಬ ಜೊತೆ ರೇಖೆ ನೇರವಾಗಿ ನಿಂತಿರುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದಕ್ಕೆ ಇಳಿಜಾರಿನ ಸಂಖ್ಯೆ ಇಲ್ಲ.",
+  "sw.planB":"ಕೋಷ್ಟಕವಾಗಿ ಕೊಟ್ಟ ಯೋಜನೆ B: ಆರಂಭದ ಮೌಲ್ಯ {c2}, ಪ್ರತಿ ಹಂತಕ್ಕೆ {m2} ಏರುತ್ತದೆ.",
+  "sw.cross":"ಎರಡು ರೇಖೆಗಳು x ≈ {xe} ಆಗುವಲ್ಲಿ ಛೇದಿಸುತ್ತವೆ: ಅಲ್ಲಿ ಎರಡೂ ಯೋಜನೆಗಳು ಒಂದೇ ಉತ್ತರ ಕೊಡುತ್ತವೆ.",
+  "sw.noCross":"ಇಳಿಜಾರುಗಳು ಸಮವಾಗಿರುವುದರಿಂದ ಅವು ಎಂದಿಗೂ ಛೇದಿಸುವುದಿಲ್ಲ.",
+  "sw.try":"ಪ್ರಯತ್ನಿಸಿ: ದರ m ಬದಲಿಸಿ ನೀಲಿ ರೇಖೆ ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ವಾಲುವುದನ್ನು ನೋಡಿ; c ಬದಲಿಸಿ ಅದು ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ಸರಿಯುವುದನ್ನು ನೋಡಿ."
  }
 },
 // words a teacher may type, by language: law = the topic, ex.<id> = each example, param = "double the …" words, other groups are read by parse()

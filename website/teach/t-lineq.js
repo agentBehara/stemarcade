@@ -32,32 +32,32 @@ calc(p){ const a=clamp(Math.round(+p.a||1),1,12), b=Math.round(+p.b||0), c=Math.
   return {e:0,two:false,a,b,c,R,x,xs:fmt(x,2),whole:Math.abs(x-Math.round(x))<1e-9,eq:eqs(a,b,c),s1:`${ax(a)} = ${fmt(c)} ${b<0?'+':'−'} ${fmt(Math.abs(b))} = ${fmt(R)}`,s2:`x = ${fmt(R)} ÷ ${a} = ${fmt(x,2)}`}; },
 vals(p,r,ex){ if(r.two) return [[tx('v.eq'),r.eq],[tx('v.both'),r.s1],[tx('v.div'),r.s2],[tx('v.x'),r.kind==='one'?r.xs:tx(r.kind==='all'?'c.all':'c.none')]];
   return [[tx('v.eq'),r.eq],[tx(r.b<0?'v.addb':'v.takeb'),r.s1],[tx('v.div'),r.s2],[tx('v.x')+' ('+tx(ex.id+'.x')+')',r.xs+' '+tx(ex.id+'.u')],[tx('v.chk'),`${r.a} × ${r.xs} ${sg(r.b)} = ${fmt(r.a*r.x+r.b,2)}`]]; },
-simple(p,r,ex){ const out=[], f=(v,d)=>String(fmt(v,d)).replace('-','−'), a=r.a, b=r.b, c=r.c, ab=f(Math.abs(b)), ng=v=>v<0?'('+f(v)+')':f(v);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], f=(v,d)=>String(fmt(v,d)).replace('-','−'), a=r.a, b=r.b, c=r.c, ab=f(Math.abs(b)), ng=v=>v<0?'('+f(v)+')':f(v), S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
   const u=tx(ex.id+'.u'), x=String(r.xs).replace('-','−'), ex1=isFinite(r.x)&&Math.abs(r.x-(+String(r.xs).replace(/,/g,'')))<1e-9, Q=ex1?'=':'≈';
+  const o={a,ab,c:f(c),R:f(r.R),x,Q,u,eq:r.eq,s:b<0?'−':'+'};
   if(!r.two){
-    const st=b<0?null:{sweets:`${a===1?'1 friend gets some':a+' friends each get the same number of'} sweets (x), ${b>0?'and '+ab+' are left over':'with none left over'}. There were ${f(c)} sweets.`,
-      age:`${a===1?'A':a+' times a'} child's age (x)${b>0?', plus '+ab+',':''} makes ${f(c)}.`,
-      mobile:`A phone bill is ${ab} fixed plus ${a} for each GB of data used (x). The bill is ${f(c)}.`,
-      perim:`A frame's ${a===1?'length':a+' lengths'} (x, in cm)${b>0?' plus its widths, '+ab+' cm,':''} make ${f(c)} cm all the way round.`}[ex.id];
-    out.push((st?st+' ':'')+`As an equation: <b>${r.eq}</b> (${a===1?'x is the unknown number':a+'x means '+a+' times the unknown x'}).`);
-    out.push('An equation is like a <b>balance scale</b>: both sides weigh the same. Do the same thing to both sides and it stays balanced, until x is alone.');
-    if(b>0) out.push(`Take ${ab} off both sides: ${f(c)} − ${ab} = ${f(r.R)}, so ${a===1?'x':a+'x'} = ${f(r.R)}.`);
-    else if(b<0) out.push(`The left side is ${ab} short, so add ${ab} to both sides: ${f(c)} + ${ab} = ${f(r.R)}, so ${a===1?'x':a+'x'} = ${f(r.R)}.`);
-    out.push((a===1?`Only one x, so nothing to share: <b>x = ${x}</b>`:`Share both sides into ${a} equal groups: ${f(r.R)} ÷ ${a} ${Q} <b>${x}</b>, so x = ${x}`)+(ex.id==='sweets'||ex.id==='age'||ex.id==='mobile'||ex.id==='perim'?` ${u}.`:'.')
-      +(r.x<0?' A <b>negative</b> answer: the maths works, but the story cannot be true (you cannot have less than nothing).':r.x===0?' Zero: the unknown amount is nothing at all.':!r.whole&&(ex.id==='sweets'||ex.id==='age')?' Not a whole number, so the story cannot work out exactly.':''));
-    out.push(`Check: ${a} × ${x} ${b<0?'−':'+'} ${ab} ${Q} ${f(c)}. ✓`); }
-  else { const e=r.e, k=r.k;
-    const st=ex.id==='plans'&&b>=0&&c>=0?`Plan 1 costs ${ab} to join plus ${a} a month; plan 2 costs ${f(c)} plus ${e} a month. After how many months (x) do they cost the same? `
-      :ex.id==='shops'&&b>=0?`Shop 1 charges ${ab} plus ${a} per item; shop 2 charges ${f(c)} plus ${e} per item. For how many items (x) do they cost the same? `:'';
-    out.push(st+`As an equation: <b>${r.eq}</b>`+(a>1&&!st?` (${a}x means ${a} times x).`:'.'));
-    out.push('An equation is a <b>balance scale</b>. With x on both sides, take the same x\'s and the same plain number off both sides.');
+    const one=ex.id==='sweets'||ex.id==='age'||ex.id==='mobile'||ex.id==='perim';
+    const st=b<0||!one?null:ex.id==='mobile'?S('st.mobile',o):S('st.'+ex.id+'.'+(a===1?'1':'N')+(ex.id==='perim'?(b>0?'b':'n'):(b>0?'b':'n')),o);
+    out.push((st?st+' ':'')+S(a===1?'eq1':'eqN',o));
+    out.push(S('balance1'));
+    if(b>0) out.push(S(a===1?'takeOff1':'takeOffN',o));
+    else if(b<0) out.push(S(a===1?'addOn1':'addOnN',o));
+    out.push(S((a===1?'only1':'share')+(one?'U':''),o)
+      +(r.x<0?' '+S('negNote'):r.x===0?' '+S('zeroNote'):!r.whole&&(ex.id==='sweets'||ex.id==='age')?' '+S('wholeNote'):''));
+    out.push(S('check',o)); }
+  else { const e=r.e, k=r.k, o2=Object.assign({e,nb:ng(b),k:f(k),nk:ng(k),v:f(a*r.x+b,2),b:f(b)},o);
+    const st=ex.id==='plans'&&b>=0&&c>=0?S('st.plans',o2):ex.id==='shops'&&b>=0?S('st.shops',o2):'';
+    out.push(st?st+' '+S('eq2',o2):S(a>1?'eq2N':'eq2',o2));
+    out.push(S('balance2'));
     if(r.kind==='one'){
-      out.push(`Take ${e}x and ${ng(b)} off both sides: ${a} − ${e} = ${f(k)} x's are left, and ${f(c)} − ${ng(b)} = ${f(r.R)}. So ${f(k)}x = ${f(r.R)}.`);
-      out.push(`Divide both sides by ${ng(k)}: ${f(r.R)} ÷ ${ng(k)} ${Q} <b>${x}</b>, so x = ${x}.`+(ex.id==='plans'||ex.id==='shops'?(r.x>0?` After ${x} ${u} the two cost the same.`:' A zero or negative answer means they never cost the same in real life.'):''));
-      out.push(`Check: both sides come to ${a} × ${x} ${b<0?'−':'+'} ${ab} ${Q} ${f(a*r.x+b,2)}. ✓`); }
-    else if(r.kind==='none') out.push(`Both sides have ${a} x's, so they cancel and leave ${f(b)} = ${f(c)}, which is never true: <b>no solution</b>.`+(ex.id==='shops'?' The shops add the same each time but start at different prices, so they never match.':''));
-    else out.push(`Both sides are exactly the same, so <b>every</b> value of x works: endless solutions.`); }
-  out.push(r.two&&r.kind!=='one'?'Try it: move the "x on the right" slider so the two sides have different numbers of x\'s, and one answer appears.':r.two?'Try it: make "x on the right" equal to "number of x\'s" and see the answer become no solution (or every x).':'Try it: change the "other side c" slider and watch the green x answer on the scale change.');
+      out.push(S('take2',o2));
+      out.push(S('div2',o2)+(ex.id==='plans'||ex.id==='shops'?' '+(r.x>0?S('after',o2):S('never')):''));
+      out.push(S('check2',o2)); }
+    else if(r.kind==='none') out.push(S('none',o2)+(ex.id==='shops'?' '+S('noneShops'):''));
+    else out.push(S('every')); }
+  out.push(S(r.two&&r.kind!=='one'?'try2none':r.two?'try2':'try1'));
   return out; },
 talk(p,r,ex){ const o={eq:r.eq,a:r.a,b:fmt(Math.abs(r.b)),c:fmt(r.c),R:fmt(r.R),x:r.xs,u:tx(ex.id+'.u')};
   if(r.two){ Object.assign(o,{e:r.e,k:r.k,cc:fmt(r.c),bb:fmt(r.b),x:r.xs}); const t4=tx('t4.'+(ex.id==='plans'||ex.id==='shops'?ex.id:'two'),o);
@@ -227,7 +227,51 @@ i18n:{
   "plans.x":"months",
   "plans.u":"months",
   "shops.x":"items",
-  "shops.u":"items"
+  "shops.u":"items",
+  "sw.st.sweets.1b":"1 friend gets some sweets (x), and {ab} are left over. There were {c} sweets.",
+  "sw.st.sweets.1n":"1 friend gets some sweets (x), with none left over. There were {c} sweets.",
+  "sw.st.sweets.Nb":"{a} friends each get the same number of sweets (x), and {ab} are left over. There were {c} sweets.",
+  "sw.st.sweets.Nn":"{a} friends each get the same number of sweets (x), with none left over. There were {c} sweets.",
+  "sw.st.age.1b":"A child's age (x), plus {ab}, makes {c}.",
+  "sw.st.age.1n":"A child's age (x) makes {c}.",
+  "sw.st.age.Nb":"{a} times a child's age (x), plus {ab}, makes {c}.",
+  "sw.st.age.Nn":"{a} times a child's age (x) makes {c}.",
+  "sw.st.mobile":"A phone bill is {ab} fixed plus {a} for each GB of data used (x). The bill is {c}.",
+  "sw.st.perim.1b":"A frame's length (x, in cm) plus its widths, {ab} cm, make {c} cm all the way round.",
+  "sw.st.perim.1n":"A frame's length (x, in cm) make {c} cm all the way round.",
+  "sw.st.perim.Nb":"A frame's {a} lengths (x, in cm) plus its widths, {ab} cm, make {c} cm all the way round.",
+  "sw.st.perim.Nn":"A frame's {a} lengths (x, in cm) make {c} cm all the way round.",
+  "sw.eq1":"As an equation: <b>{eq}</b> (x is the unknown number).",
+  "sw.eqN":"As an equation: <b>{eq}</b> ({a}x means {a} times the unknown x).",
+  "sw.balance1":"An equation is like a <b>balance scale</b>: both sides weigh the same. Do the same thing to both sides and it stays balanced, until x is alone.",
+  "sw.takeOff1":"Take {ab} off both sides: {c} − {ab} = {R}, so x = {R}.",
+  "sw.takeOffN":"Take {ab} off both sides: {c} − {ab} = {R}, so {a}x = {R}.",
+  "sw.addOn1":"The left side is {ab} short, so add {ab} to both sides: {c} + {ab} = {R}, so x = {R}.",
+  "sw.addOnN":"The left side is {ab} short, so add {ab} to both sides: {c} + {ab} = {R}, so {a}x = {R}.",
+  "sw.only1":"Only one x, so nothing to share: <b>x = {x}</b>.",
+  "sw.only1U":"Only one x, so nothing to share: <b>x = {x}</b> {u}.",
+  "sw.share":"Share both sides into {a} equal groups: {R} ÷ {a} {Q} <b>{x}</b>, so x = {x}.",
+  "sw.shareU":"Share both sides into {a} equal groups: {R} ÷ {a} {Q} <b>{x}</b>, so x = {x} {u}.",
+  "sw.negNote":"A <b>negative</b> answer: the maths works, but the story cannot be true (you cannot have less than nothing).",
+  "sw.zeroNote":"Zero: the unknown amount is nothing at all.",
+  "sw.wholeNote":"Not a whole number, so the story cannot work out exactly.",
+  "sw.check":"Check: {a} × {x} {s} {ab} {Q} {c}. ✓",
+  "sw.st.plans":"Plan 1 costs {ab} to join plus {a} a month; plan 2 costs {c} plus {e} a month. After how many months (x) do they cost the same?",
+  "sw.st.shops":"Shop 1 charges {ab} plus {a} per item; shop 2 charges {c} plus {e} per item. For how many items (x) do they cost the same?",
+  "sw.eq2":"As an equation: <b>{eq}</b>.",
+  "sw.eq2N":"As an equation: <b>{eq}</b> ({a}x means {a} times x).",
+  "sw.balance2":"An equation is a <b>balance scale</b>. With x on both sides, take the same x's and the same plain number off both sides.",
+  "sw.take2":"Take {e}x and {nb} off both sides: {a} − {e} = {k} x's are left, and {c} − {nb} = {R}. So {k}x = {R}.",
+  "sw.div2":"Divide both sides by {nk}: {R} ÷ {nk} {Q} <b>{x}</b>, so x = {x}.",
+  "sw.after":"After {x} {u} the two cost the same.",
+  "sw.never":"A zero or negative answer means they never cost the same in real life.",
+  "sw.check2":"Check: both sides come to {a} × {x} {s} {ab} {Q} {v}. ✓",
+  "sw.none":"Both sides have {a} x's, so they cancel and leave {b} = {c}, which is never true: <b>no solution</b>.",
+  "sw.noneShops":"The shops add the same each time but start at different prices, so they never match.",
+  "sw.every":"Both sides are exactly the same, so <b>every</b> value of x works: endless solutions.",
+  "sw.try2none":"Try it: move the \"x on the right\" slider so the two sides have different numbers of x's, and one answer appears.",
+  "sw.try2":"Try it: make \"x on the right\" equal to \"number of x's\" and see the answer become no solution (or every x).",
+  "sw.try1":"Try it: change the \"other side c\" slider and watch the green x answer on the scale change."
  },
  es:{
   "t5r":"Las ecuaciones racionales tienen x en un denominador, como 12/(x + 2) = 3. Multiplica ambos lados por el denominador, resuelve y comprueba: una solución que anula un denominador es extraña y se descarta.",
@@ -281,7 +325,51 @@ i18n:{
   "plans.x":"meses",
   "plans.u":"meses",
   "shops.x":"artículos",
-  "shops.u":"artículos"
+  "shops.u":"artículos",
+  "sw.st.sweets.1b":"1 amigo recibe algunos caramelos (x) y sobran {ab}. Había {c} caramelos.",
+  "sw.st.sweets.1n":"1 amigo recibe algunos caramelos (x) y no sobra ninguno. Había {c} caramelos.",
+  "sw.st.sweets.Nb":"{a} amigos reciben cada uno el mismo número de caramelos (x) y sobran {ab}. Había {c} caramelos.",
+  "sw.st.sweets.Nn":"{a} amigos reciben cada uno el mismo número de caramelos (x) y no sobra ninguno. Había {c} caramelos.",
+  "sw.st.age.1b":"La edad de un niño (x), más {ab}, da {c}.",
+  "sw.st.age.1n":"La edad de un niño (x) da {c}.",
+  "sw.st.age.Nb":"{a} veces la edad de un niño (x), más {ab}, da {c}.",
+  "sw.st.age.Nn":"{a} veces la edad de un niño (x) da {c}.",
+  "sw.st.mobile":"Una factura de teléfono tiene {ab} fijos más {a} por cada GB de datos usado (x). La factura es {c}.",
+  "sw.st.perim.1b":"El largo de un marco (x, en cm) más sus anchos, {ab} cm, dan {c} cm de contorno.",
+  "sw.st.perim.1n":"El largo de un marco (x, en cm) da {c} cm de contorno.",
+  "sw.st.perim.Nb":"Los {a} largos de un marco (x, en cm) más sus anchos, {ab} cm, dan {c} cm de contorno.",
+  "sw.st.perim.Nn":"Los {a} largos de un marco (x, en cm) dan {c} cm de contorno.",
+  "sw.eq1":"Como ecuación: <b>{eq}</b> (x es el número desconocido).",
+  "sw.eqN":"Como ecuación: <b>{eq}</b> ({a}x significa {a} veces la incógnita x).",
+  "sw.balance1":"Una ecuación es como una <b>balanza</b>: los dos lados pesan lo mismo. Haz lo mismo en los dos lados y sigue equilibrada, hasta que x quede sola.",
+  "sw.takeOff1":"Quita {ab} de los dos lados: {c} − {ab} = {R}, así que x = {R}.",
+  "sw.takeOffN":"Quita {ab} de los dos lados: {c} − {ab} = {R}, así que {a}x = {R}.",
+  "sw.addOn1":"Al lado izquierdo le faltan {ab}, así que suma {ab} a los dos lados: {c} + {ab} = {R}, así que x = {R}.",
+  "sw.addOnN":"Al lado izquierdo le faltan {ab}, así que suma {ab} a los dos lados: {c} + {ab} = {R}, así que {a}x = {R}.",
+  "sw.only1":"Solo hay una x, así que no hay nada que repartir: <b>x = {x}</b>.",
+  "sw.only1U":"Solo hay una x, así que no hay nada que repartir: <b>x = {x}</b> {u}.",
+  "sw.share":"Reparte los dos lados en {a} grupos iguales: {R} ÷ {a} {Q} <b>{x}</b>, así que x = {x}.",
+  "sw.shareU":"Reparte los dos lados en {a} grupos iguales: {R} ÷ {a} {Q} <b>{x}</b>, así que x = {x} {u}.",
+  "sw.negNote":"Una respuesta <b>negativa</b>: las matemáticas funcionan, pero la historia no puede ser cierta (no se puede tener menos que nada).",
+  "sw.zeroNote":"Cero: la cantidad desconocida es nada.",
+  "sw.wholeNote":"No es un número entero, así que la historia no puede salir exacta.",
+  "sw.check":"Comprueba: {a} × {x} {s} {ab} {Q} {c}. ✓",
+  "sw.st.plans":"El plan 1 cuesta {ab} de alta más {a} al mes; el plan 2 cuesta {c} más {e} al mes. ¿Después de cuántos meses (x) cuestan lo mismo?",
+  "sw.st.shops":"La tienda 1 cobra {ab} más {a} por artículo; la tienda 2 cobra {c} más {e} por artículo. ¿Con cuántos artículos (x) cuestan lo mismo?",
+  "sw.eq2":"Como ecuación: <b>{eq}</b>.",
+  "sw.eq2N":"Como ecuación: <b>{eq}</b> ({a}x significa {a} veces x).",
+  "sw.balance2":"Una ecuación es una <b>balanza</b>. Con x en los dos lados, quita las mismas x y el mismo número suelto de los dos lados.",
+  "sw.take2":"Quita {e}x y {nb} de los dos lados: quedan {a} − {e} = {k} x, y {c} − {nb} = {R}. Así que {k}x = {R}.",
+  "sw.div2":"Divide los dos lados entre {nk}: {R} ÷ {nk} {Q} <b>{x}</b>, así que x = {x}.",
+  "sw.after":"Después de {x} {u} los dos cuestan lo mismo.",
+  "sw.never":"Una respuesta cero o negativa significa que en la vida real nunca cuestan lo mismo.",
+  "sw.check2":"Comprueba: los dos lados dan {a} × {x} {s} {ab} {Q} {v}. ✓",
+  "sw.none":"Los dos lados tienen {a} x, así que se anulan y queda {b} = {c}, que nunca es cierto: <b>no hay solución</b>.",
+  "sw.noneShops":"Las tiendas suman lo mismo cada vez pero empiezan con precios distintos, así que nunca coinciden.",
+  "sw.every":"Los dos lados son exactamente iguales, así que <b>cualquier</b> valor de x funciona: infinitas soluciones.",
+  "sw.try2none":"Pruébalo: mueve el control «x del lado derecho» para que los dos lados tengan distinto número de x, y aparece una respuesta.",
+  "sw.try2":"Pruébalo: haz «x del lado derecho» igual a «cantidad de x» y mira cómo la respuesta pasa a ser sin solución (o cualquier x).",
+  "sw.try1":"Pruébalo: cambia el control «otro lado c» y mira cómo cambia la respuesta verde de x en la balanza."
  },
  hi:{
   "t5r":"परिमेय समीकरणों में x हर में होता है, जैसे 12/(x + 2) = 3। दोनों ओर हर से गुणा कीजिए, हल कीजिए, फिर जाँचिए: जो उत्तर किसी हर को 0 बना दे वह बाह्य मूल है और उसे छोड़ देना चाहिए।",
@@ -335,7 +423,51 @@ i18n:{
   "plans.x":"महीने",
   "plans.u":"महीने",
   "shops.x":"वस्तुएँ",
-  "shops.u":"वस्तुएँ"
+  "shops.u":"वस्तुएँ",
+  "sw.st.sweets.1b":"1 दोस्त को कुछ मिठाइयाँ (x) मिलती हैं, और {ab} बच जाती हैं। कुल {c} मिठाइयाँ थीं।",
+  "sw.st.sweets.1n":"1 दोस्त को कुछ मिठाइयाँ (x) मिलती हैं, और कुछ नहीं बचता। कुल {c} मिठाइयाँ थीं।",
+  "sw.st.sweets.Nb":"{a} दोस्तों में से हर एक को बराबर मिठाइयाँ (x) मिलती हैं, और {ab} बच जाती हैं। कुल {c} मिठाइयाँ थीं।",
+  "sw.st.sweets.Nn":"{a} दोस्तों में से हर एक को बराबर मिठाइयाँ (x) मिलती हैं, और कुछ नहीं बचता। कुल {c} मिठाइयाँ थीं।",
+  "sw.st.age.1b":"एक बच्चे की उम्र (x) में {ab} जोड़ने पर {c} मिलता है।",
+  "sw.st.age.1n":"एक बच्चे की उम्र (x) {c} है।",
+  "sw.st.age.Nb":"एक बच्चे की उम्र (x) का {a} गुना, और उसमें {ab} जोड़ने पर {c} मिलता है।",
+  "sw.st.age.Nn":"एक बच्चे की उम्र (x) का {a} गुना {c} है।",
+  "sw.st.mobile":"फ़ोन का बिल {ab} तय राशि है, साथ में इस्तेमाल हुए हर GB डेटा (x) के {a}। बिल {c} है।",
+  "sw.st.perim.1b":"एक फ़्रेम की लंबाई (x, cm में) और उसकी चौड़ाइयाँ, {ab} cm, मिलकर चारों ओर {c} cm बनाती हैं।",
+  "sw.st.perim.1n":"एक फ़्रेम की लंबाई (x, cm में) चारों ओर {c} cm बनाती है।",
+  "sw.st.perim.Nb":"एक फ़्रेम की {a} लंबाइयाँ (x, cm में) और उसकी चौड़ाइयाँ, {ab} cm, मिलकर चारों ओर {c} cm बनाती हैं।",
+  "sw.st.perim.Nn":"एक फ़्रेम की {a} लंबाइयाँ (x, cm में) मिलकर चारों ओर {c} cm बनाती हैं।",
+  "sw.eq1":"समीकरण के रूप में: <b>{eq}</b> (x अज्ञात संख्या है)।",
+  "sw.eqN":"समीकरण के रूप में: <b>{eq}</b> ({a}x का मतलब है अज्ञात x का {a} गुना)।",
+  "sw.balance1":"समीकरण एक <b>तराजू</b> जैसा है: दोनों पलड़ों का भार बराबर है। दोनों ओर एक ही काम कीजिए तो संतुलन बना रहता है, जब तक x अकेला न रह जाए।",
+  "sw.takeOff1":"दोनों ओर से {ab} हटाइए: {c} − {ab} = {R}, इसलिए x = {R}।",
+  "sw.takeOffN":"दोनों ओर से {ab} हटाइए: {c} − {ab} = {R}, इसलिए {a}x = {R}।",
+  "sw.addOn1":"बाईं ओर {ab} कम है, इसलिए दोनों ओर {ab} जोड़िए: {c} + {ab} = {R}, इसलिए x = {R}।",
+  "sw.addOnN":"बाईं ओर {ab} कम है, इसलिए दोनों ओर {ab} जोड़िए: {c} + {ab} = {R}, इसलिए {a}x = {R}।",
+  "sw.only1":"सिर्फ़ एक x है, इसलिए बाँटना नहीं है: <b>x = {x}</b>।",
+  "sw.only1U":"सिर्फ़ एक x है, इसलिए बाँटना नहीं है: <b>x = {x}</b> {u}।",
+  "sw.share":"दोनों ओर को {a} बराबर समूहों में बाँटिए: {R} ÷ {a} {Q} <b>{x}</b>, इसलिए x = {x}।",
+  "sw.shareU":"दोनों ओर को {a} बराबर समूहों में बाँटिए: {R} ÷ {a} {Q} <b>{x}</b>, इसलिए x = {x} {u}।",
+  "sw.negNote":"<b>ऋणात्मक</b> उत्तर: गणित सही है, पर कहानी सच नहीं हो सकती (कुछ नहीं से कम नहीं हो सकता)।",
+  "sw.zeroNote":"शून्य: अज्ञात मात्रा कुछ भी नहीं है।",
+  "sw.wholeNote":"यह पूर्ण संख्या नहीं है, इसलिए कहानी ठीक-ठीक नहीं बैठती।",
+  "sw.check":"जाँच: {a} × {x} {s} {ab} {Q} {c}। ✓",
+  "sw.st.plans":"प्लान 1 में जुड़ने के {ab} और हर महीने {a} लगते हैं; प्लान 2 में {c} और हर महीने {e}। कितने महीनों (x) के बाद दोनों का खर्च बराबर होगा?",
+  "sw.st.shops":"दुकान 1 {ab} और हर वस्तु के {a} लेती है; दुकान 2 {c} और हर वस्तु के {e}। कितनी वस्तुओं (x) पर दोनों का खर्च बराबर होगा?",
+  "sw.eq2":"समीकरण के रूप में: <b>{eq}</b>।",
+  "sw.eq2N":"समीकरण के रूप में: <b>{eq}</b> ({a}x का मतलब है x का {a} गुना)।",
+  "sw.balance2":"समीकरण एक <b>तराजू</b> है। जब x दोनों ओर हो, तो दोनों ओर से उतने ही x और उतनी ही सादी संख्या हटाइए।",
+  "sw.take2":"दोनों ओर से {e}x और {nb} हटाइए: {a} − {e} = {k} x बचते हैं, और {c} − {nb} = {R}। इसलिए {k}x = {R}।",
+  "sw.div2":"दोनों ओर को {nk} से भाग दीजिए: {R} ÷ {nk} {Q} <b>{x}</b>, इसलिए x = {x}।",
+  "sw.after":"{x} {u} बाद दोनों का खर्च बराबर हो जाता है।",
+  "sw.never":"शून्य या ऋणात्मक उत्तर का मतलब है कि असल ज़िंदगी में दोनों का खर्च कभी बराबर नहीं होता।",
+  "sw.check2":"जाँच: दोनों ओर {a} × {x} {s} {ab} {Q} {v} आता है। ✓",
+  "sw.none":"दोनों ओर {a} x हैं, इसलिए वे कट जाते हैं और {b} = {c} बचता है, जो कभी सच नहीं: <b>कोई हल नहीं</b>।",
+  "sw.noneShops":"दुकानें हर बार उतना ही जोड़ती हैं पर अलग कीमत से शुरू करती हैं, इसलिए कभी बराबर नहीं होतीं।",
+  "sw.every":"दोनों ओर बिल्कुल एक जैसे हैं, इसलिए x का <b>हर</b> मान सही है: अनगिनत हल।",
+  "sw.try2none":"करके देखिए: \"दाएँ पक्ष में x\" स्लाइडर ऐसे खिसकाइए कि दोनों ओर x की संख्या अलग हो, तब एक उत्तर दिखेगा।",
+  "sw.try2":"करके देखिए: \"दाएँ पक्ष में x\" को \"x की संख्या\" के बराबर कीजिए और देखिए कि उत्तर \"कोई हल नहीं\" (या हर x) बन जाता है।",
+  "sw.try1":"करके देखिए: \"दूसरा पक्ष c\" स्लाइडर बदलिए और तराजू पर x के हरे उत्तर को बदलते देखिए।"
  },
  te:{
   "t5r":"అకరణీయ సమీకరణాల్లో x హారంలో ఉంటుంది, ఉదా. 12/(x + 2) = 3. రెండు వైపులా హారంతో గుణించి, సాధించి, సరిచూడండి: ఏదైనా హారాన్ని 0 చేసే జవాబు బాహ్య మూలం, దాన్ని వదిలేయాలి.",
@@ -389,7 +521,51 @@ i18n:{
   "plans.x":"నెలలు",
   "plans.u":"నెలలు",
   "shops.x":"వస్తువులు",
-  "shops.u":"వస్తువులు"
+  "shops.u":"వస్తువులు",
+  "sw.st.sweets.1b":"1 స్నేహితుడికి కొన్ని మిఠాయిలు (x) వస్తాయి, మిగిలినవి {ab}. మొత్తం మిఠాయిలు {c}.",
+  "sw.st.sweets.1n":"1 స్నేహితుడికి కొన్ని మిఠాయిలు (x) వస్తాయి, ఏమీ మిగలవు. మొత్తం మిఠాయిలు {c}.",
+  "sw.st.sweets.Nb":"స్నేహితుల సంఖ్య {a}; ప్రతి ఒక్కరికీ సమాన సంఖ్యలో మిఠాయిలు (x) వస్తాయి, మిగిలినవి {ab}. మొత్తం మిఠాయిలు {c}.",
+  "sw.st.sweets.Nn":"స్నేహితుల సంఖ్య {a}; ప్రతి ఒక్కరికీ సమాన సంఖ్యలో మిఠాయిలు (x) వస్తాయి, ఏమీ మిగలవు. మొత్తం మిఠాయిలు {c}.",
+  "sw.st.age.1b":"ఒక పిల్లవాడి వయస్సు (x) కి {ab} కలిపితే వచ్చేది {c}.",
+  "sw.st.age.1n":"ఒక పిల్లవాడి వయస్సు (x) = {c}.",
+  "sw.st.age.Nb":"ఒక పిల్లవాడి వయస్సు (x) ను {a} రెట్లు చేసి, {ab} కలిపితే వచ్చేది {c}.",
+  "sw.st.age.Nn":"ఒక పిల్లవాడి వయస్సు (x) ను {a} రెట్లు చేస్తే వచ్చేది {c}.",
+  "sw.st.mobile":"ఫోన్ బిల్లులో స్థిర మొత్తం {ab}, అదనంగా వాడిన ప్రతి GB డేటాకు (x) {a}. బిల్లు {c}.",
+  "sw.st.perim.1b":"ఒక ఫ్రేమ్ పొడవు (x, cm లో), దాని వెడల్పులు {ab} cm కలిసి చుట్టూ మొత్తం {c} cm అవుతాయి.",
+  "sw.st.perim.1n":"ఒక ఫ్రేమ్ పొడవు (x, cm లో) చుట్టూ మొత్తం {c} cm అవుతుంది.",
+  "sw.st.perim.Nb":"ఒక ఫ్రేమ్ పొడవులు (x, cm లో; మొత్తం {a} పొడవులు), దాని వెడల్పులు {ab} cm కలిసి చుట్టూ మొత్తం {c} cm అవుతాయి.",
+  "sw.st.perim.Nn":"ఒక ఫ్రేమ్ పొడవులు (x, cm లో; మొత్తం {a} పొడవులు) చుట్టూ మొత్తం {c} cm అవుతాయి.",
+  "sw.eq1":"సమీకరణంగా: <b>{eq}</b> (x తెలియని సంఖ్య).",
+  "sw.eqN":"సమీకరణంగా: <b>{eq}</b> ({a}x అంటే తెలియని x ను {a} రెట్లు చేయడం).",
+  "sw.balance1":"సమీకరణం ఒక <b>త్రాసు</b> లాంటిది: రెండు వైపులా బరువు సమానం. రెండు వైపులా ఒకే పని చేస్తే సమతుల్యం ఉంటుంది, x ఒంటరిగా మిగిలే వరకు.",
+  "sw.takeOff1":"రెండు వైపుల నుంచి {ab} తీసివేయండి: {c} − {ab} = {R}, కాబట్టి x = {R}.",
+  "sw.takeOffN":"రెండు వైపుల నుంచి {ab} తీసివేయండి: {c} − {ab} = {R}, కాబట్టి {a}x = {R}.",
+  "sw.addOn1":"ఎడమ వైపు {ab} తక్కువ ఉంది, కాబట్టి రెండు వైపులా {ab} కలపండి: {c} + {ab} = {R}, కాబట్టి x = {R}.",
+  "sw.addOnN":"ఎడమ వైపు {ab} తక్కువ ఉంది, కాబట్టి రెండు వైపులా {ab} కలపండి: {c} + {ab} = {R}, కాబట్టి {a}x = {R}.",
+  "sw.only1":"ఒకే x ఉంది, కాబట్టి పంచాల్సిన పని లేదు: <b>x = {x}</b>.",
+  "sw.only1U":"ఒకే x ఉంది, కాబట్టి పంచాల్సిన పని లేదు: <b>x = {x}</b> {u}.",
+  "sw.share":"రెండు వైపులనూ {a} సమాన గుంపులుగా పంచండి: {R} ÷ {a} {Q} <b>{x}</b>, కాబట్టి x = {x}.",
+  "sw.shareU":"రెండు వైపులనూ {a} సమాన గుంపులుగా పంచండి: {R} ÷ {a} {Q} <b>{x}</b>, కాబట్టి x = {x} {u}.",
+  "sw.negNote":"<b>ఋణ</b> జవాబు: గణితం సరైనదే, కానీ కథ నిజం కాదు (ఏమీ లేనిదాని కంటే తక్కువ ఉండలేం).",
+  "sw.zeroNote":"సున్నా: తెలియని మొత్తం అసలు ఏమీ లేదు.",
+  "sw.wholeNote":"ఇది పూర్ణ సంఖ్య కాదు, కాబట్టి కథ సరిగ్గా కుదరదు.",
+  "sw.check":"సరిచూడండి: {a} × {x} {s} {ab} {Q} {c}. ✓",
+  "sw.st.plans":"ప్లాన్ 1 లో చేరడానికి {ab}, నెలకు {a}; ప్లాన్ 2 లో {c}, నెలకు {e}. ఎన్ని నెలల (x) తర్వాత రెండింటి ఖర్చు సమానం?",
+  "sw.st.shops":"దుకాణం 1 వసూలు చేసేది {ab}, ప్రతి వస్తువుకు {a}; దుకాణం 2 వసూలు చేసేది {c}, ప్రతి వస్తువుకు {e}. ఎన్ని వస్తువులకు (x) రెండింటి ఖర్చు సమానం?",
+  "sw.eq2":"సమీకరణంగా: <b>{eq}</b>.",
+  "sw.eq2N":"సమీకరణంగా: <b>{eq}</b> ({a}x అంటే x ను {a} రెట్లు చేయడం).",
+  "sw.balance2":"సమీకరణం ఒక <b>త్రాసు</b>. రెండు వైపులా x ఉన్నప్పుడు, రెండు వైపుల నుంచి అన్నే x లను, అదే మామూలు సంఖ్యను తీసివేయండి.",
+  "sw.take2":"రెండు వైపుల నుంచి {e}x, {nb} తీసివేయండి: మిగిలిన x లు {a} − {e} = {k}, ఇంకా {c} − {nb} = {R}. కాబట్టి {k}x = {R}.",
+  "sw.div2":"రెండు వైపులనూ {nk} అనే సంఖ్యతో భాగించండి: {R} ÷ {nk} {Q} <b>{x}</b>, కాబట్టి x = {x}.",
+  "sw.after":"x = {x} ({u}) అయినప్పుడు రెండింటి ఖర్చు సమానం.",
+  "sw.never":"సున్నా లేదా ఋణ జవాబు అంటే నిజ జీవితంలో రెండింటి ఖర్చు ఎప్పుడూ సమానం కాదు.",
+  "sw.check2":"సరిచూడండి: రెండు వైపులా వచ్చేది {a} × {x} {s} {ab} {Q} {v}. ✓",
+  "sw.none":"రెండు వైపులా x లు {a} చొప్పున ఉన్నాయి, కాబట్టి అవి రద్దై {b} = {c} మిగులుతుంది, ఇది ఎప్పుడూ నిజం కాదు: <b>సాధన లేదు</b>.",
+  "sw.noneShops":"దుకాణాలు ప్రతిసారీ ఒకే మొత్తం కలుపుతాయి, కానీ వేర్వేరు ధరలతో మొదలవుతాయి, కాబట్టి ఎప్పుడూ సమానం కావు.",
+  "sw.every":"రెండు వైపులా సరిగ్గా ఒకటే, కాబట్టి x కు <b>ఏ</b> విలువైనా పని చేస్తుంది: అనంతమైన సాధనలు.",
+  "sw.try2none":"ప్రయత్నించండి: \"కుడి వైపు x\" స్లైడర్‌ను రెండు వైపులా x ల సంఖ్య వేరుగా ఉండేలా కదిలించండి, అప్పుడు ఒక జవాబు కనిపిస్తుంది.",
+  "sw.try2":"ప్రయత్నించండి: \"కుడి వైపు x\" ను \"x ల సంఖ్య\" కి సమానం చేసి, జవాబు \"సాధన లేదు\" (లేదా ప్రతి x) గా మారడం చూడండి.",
+  "sw.try1":"ప్రయత్నించండి: \"రెండో వైపు c\" స్లైడర్ మార్చి, త్రాసుపై x యొక్క ఆకుపచ్చ జవాబు మారడం చూడండి."
  },
  ta:{
   "t5r":"விகிதமுறு சமன்பாடுகளில் x பகுதியில் இருக்கும், எ.கா. 12/(x + 2) = 3. இருபுறமும் பகுதியால் பெருக்கி, தீர்த்து, சரிபார்க்கவும்: எந்தப் பகுதியையாவது 0 ஆக்கும் விடை புறம்பான மூலம்; அதை நீக்க வேண்டும்.",
@@ -443,7 +619,51 @@ i18n:{
   "plans.x":"மாதங்கள்",
   "plans.u":"மாதங்கள்",
   "shops.x":"பொருள்கள்",
-  "shops.u":"பொருள்கள்"
+  "shops.u":"பொருள்கள்",
+  "sw.st.sweets.1b":"1 நண்பருக்குச் சில இனிப்புகள் (x) கிடைக்கின்றன, மீதமிருப்பவை {ab}. மொத்த இனிப்புகள் {c}.",
+  "sw.st.sweets.1n":"1 நண்பருக்குச் சில இனிப்புகள் (x) கிடைக்கின்றன, எதுவும் மீதமில்லை. மொத்த இனிப்புகள் {c}.",
+  "sw.st.sweets.Nb":"நண்பர்களின் எண்ணிக்கை {a}; ஒவ்வொருவருக்கும் சம எண்ணிக்கையில் இனிப்புகள் (x) கிடைக்கின்றன, மீதமிருப்பவை {ab}. மொத்த இனிப்புகள் {c}.",
+  "sw.st.sweets.Nn":"நண்பர்களின் எண்ணிக்கை {a}; ஒவ்வொருவருக்கும் சம எண்ணிக்கையில் இனிப்புகள் (x) கிடைக்கின்றன, எதுவும் மீதமில்லை. மொத்த இனிப்புகள் {c}.",
+  "sw.st.age.1b":"ஒரு குழந்தையின் வயதுடன் (x) {ab} கூட்டினால் வருவது {c}.",
+  "sw.st.age.1n":"ஒரு குழந்தையின் வயது (x) = {c}.",
+  "sw.st.age.Nb":"ஒரு குழந்தையின் வயதை (x) {a} மடங்காக்கி, {ab} கூட்டினால் வருவது {c}.",
+  "sw.st.age.Nn":"ஒரு குழந்தையின் வயதை (x) {a} மடங்காக்கினால் வருவது {c}.",
+  "sw.st.mobile":"கைபேசிக் கட்டணத்தில் நிலையான தொகை {ab}, கூடுதலாகப் பயன்படுத்திய ஒவ்வொரு GB தரவுக்கும் (x) {a}. கட்டணம் {c}.",
+  "sw.st.perim.1b":"ஒரு சட்டத்தின் நீளமும் (x, cm இல்) அதன் அகலங்கள் {ab} cm உம் சேர்ந்து சுற்றிலும் {c} cm ஆகின்றன.",
+  "sw.st.perim.1n":"ஒரு சட்டத்தின் நீளம் (x, cm இல்) சுற்றிலும் {c} cm ஆகிறது.",
+  "sw.st.perim.Nb":"ஒரு சட்டத்தின் நீளங்களும் (x, cm இல்; மொத்தம் {a} நீளங்கள்) அதன் அகலங்கள் {ab} cm உம் சேர்ந்து சுற்றிலும் {c} cm ஆகின்றன.",
+  "sw.st.perim.Nn":"ஒரு சட்டத்தின் நீளங்கள் (x, cm இல்; மொத்தம் {a} நீளங்கள்) சுற்றிலும் {c} cm ஆகின்றன.",
+  "sw.eq1":"சமன்பாடாக: <b>{eq}</b> (x என்பது தெரியாத எண்).",
+  "sw.eqN":"சமன்பாடாக: <b>{eq}</b> ({a}x என்றால் தெரியாத x-ஐ {a} மடங்காக்குவது).",
+  "sw.balance1":"சமன்பாடு ஒரு <b>தராசு</b> போன்றது: இரு பக்கமும் எடை சமம். இரு பக்கமும் ஒரே செயலைச் செய்தால் சமநிலை நிலைக்கும், x தனியாக வரும் வரை.",
+  "sw.takeOff1":"இரு பக்கத்திலிருந்தும் {ab} எடுங்கள்: {c} − {ab} = {R}, எனவே x = {R}.",
+  "sw.takeOffN":"இரு பக்கத்திலிருந்தும் {ab} எடுங்கள்: {c} − {ab} = {R}, எனவே {a}x = {R}.",
+  "sw.addOn1":"இடது பக்கம் {ab} குறைவாக உள்ளது, எனவே இரு பக்கமும் {ab} கூட்டுங்கள்: {c} + {ab} = {R}, எனவே x = {R}.",
+  "sw.addOnN":"இடது பக்கம் {ab} குறைவாக உள்ளது, எனவே இரு பக்கமும் {ab} கூட்டுங்கள்: {c} + {ab} = {R}, எனவே {a}x = {R}.",
+  "sw.only1":"ஒரே ஒரு x, எனவே பகிர வேண்டியதில்லை: <b>x = {x}</b>.",
+  "sw.only1U":"ஒரே ஒரு x, எனவே பகிர வேண்டியதில்லை: <b>x = {x}</b> {u}.",
+  "sw.share":"இரு பக்கத்தையும் {a} சம குழுக்களாகப் பகிருங்கள்: {R} ÷ {a} {Q} <b>{x}</b>, எனவே x = {x}.",
+  "sw.shareU":"இரு பக்கத்தையும் {a} சம குழுக்களாகப் பகிருங்கள்: {R} ÷ {a} {Q} <b>{x}</b>, எனவே x = {x} {u}.",
+  "sw.negNote":"<b>குறை</b> விடை: கணக்கு சரி, ஆனால் கதை உண்மையாக இருக்க முடியாது (ஒன்றுமில்லாததை விடக் குறைவாக இருக்க முடியாது).",
+  "sw.zeroNote":"பூஜ்ஜியம்: தெரியாத அளவு ஒன்றுமே இல்லை.",
+  "sw.wholeNote":"இது முழு எண் அல்ல, எனவே கதை சரியாகப் பொருந்தாது.",
+  "sw.check":"சரிபாருங்கள்: {a} × {x} {s} {ab} {Q} {c}. ✓",
+  "sw.st.plans":"திட்டம் 1: சேரக் கட்டணம் {ab}, மாதம் {a}; திட்டம் 2: {c}, மாதம் {e}. எத்தனை மாதங்களுக்குப் (x) பிறகு இரண்டின் செலவும் சமம்?",
+  "sw.st.shops":"கடை 1: {ab}, ஒவ்வொரு பொருளுக்கும் {a}; கடை 2: {c}, ஒவ்வொரு பொருளுக்கும் {e}. எத்தனை பொருள்களுக்கு (x) இரண்டின் செலவும் சமம்?",
+  "sw.eq2":"சமன்பாடாக: <b>{eq}</b>.",
+  "sw.eq2N":"சமன்பாடாக: <b>{eq}</b> ({a}x என்றால் x-ஐ {a} மடங்காக்குவது).",
+  "sw.balance2":"சமன்பாடு ஒரு <b>தராசு</b>. இரு பக்கமும் x இருக்கும்போது, இரு பக்கத்திலிருந்தும் அதே அளவு x-களையும் அதே வெறும் எண்ணையும் எடுங்கள்.",
+  "sw.take2":"இரு பக்கத்திலிருந்தும் {e}x, {nb} எடுங்கள்: மீதமுள்ள x-கள் {a} − {e} = {k}, மேலும் {c} − {nb} = {R}. எனவே {k}x = {R}.",
+  "sw.div2":"இரு பக்கத்தையும் {nk} என்ற எண்ணால் வகுங்கள்: {R} ÷ {nk} {Q} <b>{x}</b>, எனவே x = {x}.",
+  "sw.after":"x = {x} ({u}) ஆகும்போது இரண்டின் செலவும் சமம்.",
+  "sw.never":"பூஜ்ஜியம் அல்லது குறை விடை என்றால் நிஜ வாழ்க்கையில் இரண்டின் செலவும் ஒருபோதும் சமமாகாது.",
+  "sw.check2":"சரிபாருங்கள்: இரு பக்கமும் வருவது {a} × {x} {s} {ab} {Q} {v}. ✓",
+  "sw.none":"இரு பக்கமும் x-கள் {a} வீதம் உள்ளன, எனவே அவை நீங்கி {b} = {c} மீதமிருக்கிறது, இது ஒருபோதும் உண்மையல்ல: <b>தீர்வு இல்லை</b>.",
+  "sw.noneShops":"கடைகள் ஒவ்வொரு முறையும் அதே அளவு கூட்டுகின்றன, ஆனால் வெவ்வேறு விலைகளில் தொடங்குகின்றன, எனவே ஒருபோதும் சமமாவதில்லை.",
+  "sw.every":"இரு பக்கமும் சரியாக ஒன்றே, எனவே x-இன் <b>எந்த</b> மதிப்பும் பொருந்தும்: முடிவில்லாத தீர்வுகள்.",
+  "sw.try2none":"முயன்று பாருங்கள்: \"வலப்பக்க x\" நகர்த்தியை இரு பக்கமும் x-களின் எண்ணிக்கை வேறுபடும்படி நகர்த்துங்கள், அப்போது ஒரு விடை தோன்றும்.",
+  "sw.try2":"முயன்று பாருங்கள்: \"வலப்பக்க x\" ஐ \"x-களின் எண்ணிக்கை\" க்குச் சமமாக்கி, விடை \"தீர்வு இல்லை\" (அல்லது எந்த x-உம்) ஆவதைப் பாருங்கள்.",
+  "sw.try1":"முயன்று பாருங்கள்: \"மறுபக்கம் c\" நகர்த்தியை மாற்றி, தராசில் x-இன் பச்சை விடை மாறுவதைப் பாருங்கள்."
  },
  kn:{
   "t5r":"ಭಾಗಲಬ್ಧ ಸಮೀಕರಣಗಳಲ್ಲಿ x ಛೇದದಲ್ಲಿರುತ್ತದೆ, ಉದಾ. 12/(x + 2) = 3. ಎರಡೂ ಕಡೆ ಛೇದದಿಂದ ಗುಣಿಸಿ, ಬಿಡಿಸಿ, ನಂತರ ಪರಿಶೀಲಿಸಿ: ಯಾವುದೇ ಛೇದವನ್ನು 0 ಮಾಡುವ ಉತ್ತರ ಬಾಹ್ಯ ಮೂಲ, ಅದನ್ನು ಬಿಡಬೇಕು.",
@@ -497,7 +717,51 @@ i18n:{
   "plans.x":"ತಿಂಗಳು",
   "plans.u":"ತಿಂಗಳು",
   "shops.x":"ವಸ್ತುಗಳು",
-  "shops.u":"ವಸ್ತುಗಳು"
+  "shops.u":"ವಸ್ತುಗಳು",
+  "sw.st.sweets.1b":"1 ಸ್ನೇಹಿತನಿಗೆ ಕೆಲವು ಸಿಹಿತಿಂಡಿಗಳು (x) ಸಿಗುತ್ತವೆ, ಉಳಿದವು {ab}. ಒಟ್ಟು ಸಿಹಿತಿಂಡಿಗಳು {c}.",
+  "sw.st.sweets.1n":"1 ಸ್ನೇಹಿತನಿಗೆ ಕೆಲವು ಸಿಹಿತಿಂಡಿಗಳು (x) ಸಿಗುತ್ತವೆ, ಏನೂ ಉಳಿಯುವುದಿಲ್ಲ. ಒಟ್ಟು ಸಿಹಿತಿಂಡಿಗಳು {c}.",
+  "sw.st.sweets.Nb":"ಸ್ನೇಹಿತರ ಸಂಖ್ಯೆ {a}; ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಸಮ ಸಂಖ್ಯೆಯ ಸಿಹಿತಿಂಡಿಗಳು (x) ಸಿಗುತ್ತವೆ, ಉಳಿದವು {ab}. ಒಟ್ಟು ಸಿಹಿತಿಂಡಿಗಳು {c}.",
+  "sw.st.sweets.Nn":"ಸ್ನೇಹಿತರ ಸಂಖ್ಯೆ {a}; ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಸಮ ಸಂಖ್ಯೆಯ ಸಿಹಿತಿಂಡಿಗಳು (x) ಸಿಗುತ್ತವೆ, ಏನೂ ಉಳಿಯುವುದಿಲ್ಲ. ಒಟ್ಟು ಸಿಹಿತಿಂಡಿಗಳು {c}.",
+  "sw.st.age.1b":"ಒಂದು ಮಗುವಿನ ವಯಸ್ಸಿಗೆ (x) {ab} ಸೇರಿಸಿದರೆ ಬರುವುದು {c}.",
+  "sw.st.age.1n":"ಒಂದು ಮಗುವಿನ ವಯಸ್ಸು (x) = {c}.",
+  "sw.st.age.Nb":"ಒಂದು ಮಗುವಿನ ವಯಸ್ಸನ್ನು (x) {a} ಪಟ್ಟು ಮಾಡಿ, {ab} ಸೇರಿಸಿದರೆ ಬರುವುದು {c}.",
+  "sw.st.age.Nn":"ಒಂದು ಮಗುವಿನ ವಯಸ್ಸನ್ನು (x) {a} ಪಟ್ಟು ಮಾಡಿದರೆ ಬರುವುದು {c}.",
+  "sw.st.mobile":"ಫೋನ್ ಬಿಲ್‌ನಲ್ಲಿ ಸ್ಥಿರ ಮೊತ್ತ {ab}, ಜೊತೆಗೆ ಬಳಸಿದ ಪ್ರತಿ GB ಡೇಟಾಗೆ (x) {a}. ಬಿಲ್ {c}.",
+  "sw.st.perim.1b":"ಒಂದು ಚೌಕಟ್ಟಿನ ಉದ್ದ (x, cm ನಲ್ಲಿ) ಮತ್ತು ಅದರ ಅಗಲಗಳು {ab} cm ಸೇರಿ ಸುತ್ತಲೂ {c} cm ಆಗುತ್ತವೆ.",
+  "sw.st.perim.1n":"ಒಂದು ಚೌಕಟ್ಟಿನ ಉದ್ದ (x, cm ನಲ್ಲಿ) ಸುತ್ತಲೂ {c} cm ಆಗುತ್ತದೆ.",
+  "sw.st.perim.Nb":"ಒಂದು ಚೌಕಟ್ಟಿನ ಉದ್ದಗಳು (x, cm ನಲ್ಲಿ; ಒಟ್ಟು {a} ಉದ್ದಗಳು) ಮತ್ತು ಅದರ ಅಗಲಗಳು {ab} cm ಸೇರಿ ಸುತ್ತಲೂ {c} cm ಆಗುತ್ತವೆ.",
+  "sw.st.perim.Nn":"ಒಂದು ಚೌಕಟ್ಟಿನ ಉದ್ದಗಳು (x, cm ನಲ್ಲಿ; ಒಟ್ಟು {a} ಉದ್ದಗಳು) ಸುತ್ತಲೂ {c} cm ಆಗುತ್ತವೆ.",
+  "sw.eq1":"ಸಮೀಕರಣವಾಗಿ: <b>{eq}</b> (x ಎಂದರೆ ತಿಳಿಯದ ಸಂಖ್ಯೆ).",
+  "sw.eqN":"ಸಮೀಕರಣವಾಗಿ: <b>{eq}</b> ({a}x ಎಂದರೆ ತಿಳಿಯದ x ಅನ್ನು {a} ಪಟ್ಟು ಮಾಡುವುದು).",
+  "sw.balance1":"ಸಮೀಕರಣವು ಒಂದು <b>ತಕ್ಕಡಿ</b> ಇದ್ದಂತೆ: ಎರಡೂ ಕಡೆ ತೂಕ ಸಮ. ಎರಡೂ ಕಡೆ ಒಂದೇ ಕೆಲಸ ಮಾಡಿದರೆ ಸಮತೋಲನ ಉಳಿಯುತ್ತದೆ, x ಒಂಟಿಯಾಗುವವರೆಗೆ.",
+  "sw.takeOff1":"ಎರಡೂ ಕಡೆಯಿಂದ {ab} ತೆಗೆಯಿರಿ: {c} − {ab} = {R}, ಆದ್ದರಿಂದ x = {R}.",
+  "sw.takeOffN":"ಎರಡೂ ಕಡೆಯಿಂದ {ab} ತೆಗೆಯಿರಿ: {c} − {ab} = {R}, ಆದ್ದರಿಂದ {a}x = {R}.",
+  "sw.addOn1":"ಎಡ ಕಡೆ {ab} ಕಡಿಮೆ ಇದೆ, ಆದ್ದರಿಂದ ಎರಡೂ ಕಡೆ {ab} ಸೇರಿಸಿ: {c} + {ab} = {R}, ಆದ್ದರಿಂದ x = {R}.",
+  "sw.addOnN":"ಎಡ ಕಡೆ {ab} ಕಡಿಮೆ ಇದೆ, ಆದ್ದರಿಂದ ಎರಡೂ ಕಡೆ {ab} ಸೇರಿಸಿ: {c} + {ab} = {R}, ಆದ್ದರಿಂದ {a}x = {R}.",
+  "sw.only1":"ಒಂದೇ x ಇದೆ, ಆದ್ದರಿಂದ ಹಂಚುವ ಅಗತ್ಯವಿಲ್ಲ: <b>x = {x}</b>.",
+  "sw.only1U":"ಒಂದೇ x ಇದೆ, ಆದ್ದರಿಂದ ಹಂಚುವ ಅಗತ್ಯವಿಲ್ಲ: <b>x = {x}</b> {u}.",
+  "sw.share":"ಎರಡೂ ಕಡೆಯನ್ನು {a} ಸಮ ಗುಂಪುಗಳಾಗಿ ಹಂಚಿ: {R} ÷ {a} {Q} <b>{x}</b>, ಆದ್ದರಿಂದ x = {x}.",
+  "sw.shareU":"ಎರಡೂ ಕಡೆಯನ್ನು {a} ಸಮ ಗುಂಪುಗಳಾಗಿ ಹಂಚಿ: {R} ÷ {a} {Q} <b>{x}</b>, ಆದ್ದರಿಂದ x = {x} {u}.",
+  "sw.negNote":"<b>ಋಣ</b> ಉತ್ತರ: ಗಣಿತ ಸರಿ, ಆದರೆ ಕಥೆ ನಿಜವಾಗಲು ಸಾಧ್ಯವಿಲ್ಲ (ಏನೂ ಇಲ್ಲದ್ದಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಲು ಸಾಧ್ಯವಿಲ್ಲ).",
+  "sw.zeroNote":"ಸೊನ್ನೆ: ತಿಳಿಯದ ಮೊತ್ತ ಏನೂ ಇಲ್ಲ.",
+  "sw.wholeNote":"ಇದು ಪೂರ್ಣ ಸಂಖ್ಯೆಯಲ್ಲ, ಆದ್ದರಿಂದ ಕಥೆ ನಿಖರವಾಗಿ ಹೊಂದುವುದಿಲ್ಲ.",
+  "sw.check":"ಪರಿಶೀಲಿಸಿ: {a} × {x} {s} {ab} {Q} {c}. ✓",
+  "sw.st.plans":"ಯೋಜನೆ 1: ಸೇರಲು {ab}, ತಿಂಗಳಿಗೆ {a}; ಯೋಜನೆ 2: {c}, ತಿಂಗಳಿಗೆ {e}. ಎಷ್ಟು ತಿಂಗಳುಗಳ (x) ನಂತರ ಎರಡರ ಖರ್ಚೂ ಸಮ?",
+  "sw.st.shops":"ಅಂಗಡಿ 1: {ab}, ಪ್ರತಿ ವಸ್ತುವಿಗೆ {a}; ಅಂಗಡಿ 2: {c}, ಪ್ರತಿ ವಸ್ತುವಿಗೆ {e}. ಎಷ್ಟು ವಸ್ತುಗಳಿಗೆ (x) ಎರಡರ ಖರ್ಚೂ ಸಮ?",
+  "sw.eq2":"ಸಮೀಕರಣವಾಗಿ: <b>{eq}</b>.",
+  "sw.eq2N":"ಸಮೀಕರಣವಾಗಿ: <b>{eq}</b> ({a}x ಎಂದರೆ x ಅನ್ನು {a} ಪಟ್ಟು ಮಾಡುವುದು).",
+  "sw.balance2":"ಸಮೀಕರಣವು ಒಂದು <b>ತಕ್ಕಡಿ</b>. ಎರಡೂ ಕಡೆ x ಇದ್ದಾಗ, ಎರಡೂ ಕಡೆಯಿಂದ ಅಷ್ಟೇ x ಗಳನ್ನು ಮತ್ತು ಅದೇ ಸಾಮಾನ್ಯ ಸಂಖ್ಯೆಯನ್ನು ತೆಗೆಯಿರಿ.",
+  "sw.take2":"ಎರಡೂ ಕಡೆಯಿಂದ {e}x ಮತ್ತು {nb} ತೆಗೆಯಿರಿ: ಉಳಿದ x ಗಳು {a} − {e} = {k}, ಮತ್ತು {c} − {nb} = {R}. ಆದ್ದರಿಂದ {k}x = {R}.",
+  "sw.div2":"ಎರಡೂ ಕಡೆಯನ್ನು {nk} ಎಂಬ ಸಂಖ್ಯೆಯಿಂದ ಭಾಗಿಸಿ: {R} ÷ {nk} {Q} <b>{x}</b>, ಆದ್ದರಿಂದ x = {x}.",
+  "sw.after":"x = {x} ({u}) ಆದಾಗ ಎರಡರ ಖರ್ಚೂ ಸಮ.",
+  "sw.never":"ಸೊನ್ನೆ ಅಥವಾ ಋಣ ಉತ್ತರ ಎಂದರೆ ನಿಜ ಜೀವನದಲ್ಲಿ ಎರಡರ ಖರ್ಚೂ ಎಂದಿಗೂ ಸಮವಾಗುವುದಿಲ್ಲ.",
+  "sw.check2":"ಪರಿಶೀಲಿಸಿ: ಎರಡೂ ಕಡೆ ಬರುವುದು {a} × {x} {s} {ab} {Q} {v}. ✓",
+  "sw.none":"ಎರಡೂ ಕಡೆ x ಗಳು {a} ರಂತೆ ಇವೆ, ಆದ್ದರಿಂದ ಅವು ರದ್ದಾಗಿ {b} = {c} ಉಳಿಯುತ್ತದೆ, ಇದು ಎಂದಿಗೂ ನಿಜವಲ್ಲ: <b>ಪರಿಹಾರವಿಲ್ಲ</b>.",
+  "sw.noneShops":"ಅಂಗಡಿಗಳು ಪ್ರತಿ ಬಾರಿ ಅಷ್ಟೇ ಸೇರಿಸುತ್ತವೆ, ಆದರೆ ಬೇರೆ ಬೇರೆ ಬೆಲೆಗಳಿಂದ ಆರಂಭಿಸುತ್ತವೆ, ಆದ್ದರಿಂದ ಎಂದಿಗೂ ಸಮವಾಗುವುದಿಲ್ಲ.",
+  "sw.every":"ಎರಡೂ ಕಡೆ ನಿಖರವಾಗಿ ಒಂದೇ, ಆದ್ದರಿಂದ x ನ <b>ಯಾವುದೇ</b> ಬೆಲೆ ಸರಿಹೊಂದುತ್ತದೆ: ಅನಂತ ಪರಿಹಾರಗಳು.",
+  "sw.try2none":"ಪ್ರಯತ್ನಿಸಿ: \"ಬಲಬದಿಯ x\" ಸ್ಲೈಡರ್ ಅನ್ನು ಎರಡೂ ಕಡೆ x ಗಳ ಸಂಖ್ಯೆ ಬೇರೆಯಾಗುವಂತೆ ಸರಿಸಿ, ಆಗ ಒಂದು ಉತ್ತರ ಕಾಣುತ್ತದೆ.",
+  "sw.try2":"ಪ್ರಯತ್ನಿಸಿ: \"ಬಲಬದಿಯ x\" ಅನ್ನು \"x ಗಳ ಸಂಖ್ಯೆ\" ಗೆ ಸಮ ಮಾಡಿ, ಉತ್ತರ \"ಪರಿಹಾರವಿಲ್ಲ\" (ಅಥವಾ ಪ್ರತಿ x) ಆಗುವುದನ್ನು ನೋಡಿ.",
+  "sw.try1":"ಪ್ರಯತ್ನಿಸಿ: \"ಇನ್ನೊಂದು ಕಡೆ c\" ಸ್ಲೈಡರ್ ಬದಲಿಸಿ, ತಕ್ಕಡಿಯ ಮೇಲೆ x ನ ಹಸಿರು ಉತ್ತರ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ."
  }
 },
 kw:{

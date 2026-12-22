@@ -33,43 +33,46 @@ vals(p,r,ex){ const lP=exT(this,ex,'lP'), lr=exT(this,ex,'lr'), ln=exT(this,ex,'
   if(ex.id==='shop') return [[lP,fmt(p.P)],[lr,fmt(p.r)+' %'],[tx('v.after'),m2(r.a)],[tx('v.tax'),fmt(p.x)+' %'],[tx('v.each'),m2(r.fin)],[ln,String(r.items)],[tx('v.total'),m2(r.total)]];
   if(ex.id==='town') return [[lP,fmt(p.P)],[lr,fmt(p.r)+' %'],[ln,fmt(p.n)],[tx('v.pop')+' = P(1 + R/100)ⁿ',fmt(r.pop)],[tx('v.simple'),fmt(p.P+r.SI)]];
   return [[lP,fmt(p.P)],[lr,fmt(p.r)+' %'],[ln,fmt(p.n)],[tx('v.si')+' = P × R × n ÷ 100',m2(r.SI)],[tx('v.asi'),m2(r.Asi)],[tx('v.aci')+' = P(1 + R/100)ⁿ',m2(r.Aci)],[tx('v.ci'),m2(r.CI)],[tx('v.gap'),m2(r.gap)]]; },
-simple(p,r,ex){ const out=[], P=fmt(p.P), R=fmt(p.r), n=p.n, id=ex.id, yr=n===1?'year':'years', pc='% (per cent means "out of 100")';
-  if(id==='bank'){ out.push(`You save ${P} in a bank at ${R}${pc} a year, for ${n} ${yr}.`);
-    out.push('<b>Interest</b> is the extra money the bank pays you. <b>Simple</b> interest pays the same amount every year; <b>compound</b> interest also pays interest on the interest already earned.');
-    out.push(`Simple: ${P} × ${R} ÷ 100 = ${m2(p.P*p.r/100)} a year, × ${n} = <b>${m2(r.SI)}</b>. Total ${m2(r.Asi)}.`);
-    out.push(p.r===0?'At 0% nothing grows: both ways stay at '+P+'.':`Compound: multiply by ${fmt(r.g,3)} each year, ${n} ${n===1?'time':'times'}: <b>${m2(r.Aci)}</b>. That is ${m2(r.gap)} more than simple.`);
-    out.push('Try it: raise the years. The compound line pulls further ahead.'); return out; }
-  if(id==='loan'){ out.push(`You borrow ${P} for a phone at ${R}${pc} a year, and pay it back over ${n} ${yr} (${r.m} months).`);
-    out.push('An <b>EMI</b> is the same payment every month. Each one pays that month\'s interest first; the rest cuts what you still owe.');
-    out.push(p.r===0?`At 0% there is no interest: ${P} ÷ ${r.m} = <b>${m2(r.emi)}</b> a month.`:`Monthly rate: ${R} ÷ 12 = ${fmt(r.i*100,3)}%. The bank's EMI rule then gives <b>${m2(r.emi)}</b> a month.`);
-    out.push(`Total paid: ${m2(r.emi)} × ${r.m} = ${m2(r.tot)}, which is ${P} borrowed + <b>${m2(r.int)}</b> interest.`);
-    out.push('Try it: make the loan longer. The EMI shrinks, but the total interest grows.'); return out; }
-  if(id==='shop'){ out.push(`A jacket is marked ${P}. The shop gives ${R}${pc} off, then adds ${fmt(p.x)}% tax.`);
-    out.push('A percentage is a part out of 100. Find it with: amount × percent ÷ 100.');
-    out.push(`Discount: ${P} × ${R} ÷ 100 = ${m2(r.d)}, so the price drops to ${m2(r.a)}.`);
-    out.push(`Tax: ${m2(r.a)} × ${fmt(p.x)} ÷ 100 = ${m2(r.tax)}, so you pay <b>${m2(r.fin)}</b> each${r.items>1?`, or ${m2(r.total)} for ${r.items}`:''}. ${r.k<1?'Still less than the marked price.':r.k>1?'More than the marked price!':'Exactly the marked price.'}`);
-    out.push('Try it: set the discount and the tax both to 20%. You do not end up back at the marked price.'); return out; }
-  if(id==='town'){ out.push(`A town has ${P} people and grows ${R}% a year. How many after ${n} ${yr}?`);
-    out.push('Growth by a percent each year is <b>compound</b>: each year adds a percent of the <b>new</b>, bigger number.');
-    out.push(`Each year multiply by 1 + ${R}/100 = ${fmt(r.g,3)}. After ${n} ${yr}: about <b>${fmt(r.pop)}</b> people.`);
-    out.push(p.r===0?'At 0% the town stays the same.':`Adding just ${R}% of the starting number each year would give only ${fmt(p.P+r.SI)}. It doubles in about 72 ÷ ${R} ${Math.abs(r.y72*10-Math.round(r.y72*10))<1e-9?"=":"≈"} ${fmt(r.y72,1)} years.`);
-    out.push('Try it: raise the growth rate. The curve bends upward faster.'); return out; }
-  if(id==='tip'){ out.push(`A restaurant bill is ${P}. You add a ${R}${pc} tip and ${r.np} ${r.np===1?'person pays':'people share it'}.`);
-    out.push('Adding a percent: the extra is amount × percent ÷ 100. Or in one step, multiply by 1 + percent/100.');
-    out.push(`Tip: ${P} × ${R} ÷ 100 = ${m2(r.tip)}. Total: ${P} + ${m2(r.tip)} = <b>${m2(r.tt)}</b> (the same as ${P} × ${fmt(1+p.r/100,3)}).`);
-    out.push(r.np>1?`Each pays ${m2(r.tt)} ÷ ${r.np} ${Math.abs(r.pp*100-Math.round(r.pp*100))<1e-6?'=':'≈'} <b>${m2(r.pp)}</b>.`:'One person pays it all.');
-    out.push('Try it: set the tip to 0. The total is just the bill.'); return out; }
-  if(id==='votes'){ out.push(`The winner got ${P} votes, which was ${R}% of all votes. How many votes were there in total?`);
-    if(p.r===0){ out.push('With 0% we cannot work back: any total gives 0 votes at 0%.'); out.push('Try it: raise the percent above 0.'); return out; }
-    out.push('Work backwards: find <b>1%</b> first, then 100%.');
-    out.push(`1%: ${P} ÷ ${R} = ${fmt(p.P/p.r,2)}. 100%: ${fmt(p.P/p.r,2)} × 100 ${Number.isInteger(r.whole)?'=':'≈'} <b>${fmt(r.whole,1)}</b> votes.${Number.isInteger(r.whole)?'':' (Real vote counts are whole numbers, so the percent was rounded.)'}`);
-    out.push(`Check: ${R}% of ${fmt(r.whole,1)} is ${P}.`);
-    out.push('Try it: halve the percent. The total doubles.'); return out; }
-  out.push(`Something truly weighs ${P} g, but the scale shows ${m2(r.meas)} g.`);
-  out.push('<b>Percent error</b> compares the mistake with the true value: error ÷ true value × 100.');
-  out.push(`Error: ${m2(r.meas)} − ${P} = ${m2(r.diff)} g. Percent error: ${m2(r.diff)} ÷ ${P} × 100 = <b>${R}%</b>.`);
-  out.push('The same error matters more on a small amount than on a big one.');
-  out.push('Try it: set the error to 0%. The scale reads exactly right.'); return out; },
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], P=fmt(p.P), R=fmt(p.r), n=p.n, id=ex.id, S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const o={P,R,n,pc:S('pc'),ny:S(n===1?'yr1':'yrN',{n})};
+  if(id==='bank'){ out.push(S('bank1',o));
+    out.push(S('bank2'));
+    out.push(S('bank3',Object.assign({y1:m2(p.P*p.r/100),SI:m2(r.SI),Asi:m2(r.Asi)},o)));
+    out.push(p.r===0?S('bank0',o):S('bank4',{g:fmt(r.g,3),nt:S(n===1?'time1':'timeN',{n}),Aci:m2(r.Aci),gap:m2(r.gap)}));
+    out.push(S('tryBank')); return out; }
+  if(id==='loan'){ out.push(S('loan1',Object.assign({m:r.m},o)));
+    out.push(S('loan2'));
+    out.push(p.r===0?S('loan0',{P,m:r.m,emi:m2(r.emi)}):S('loan3',{R,mi:fmt(r.i*100,3),emi:m2(r.emi)}));
+    out.push(S('loan4',{emi:m2(r.emi),m:r.m,tot:m2(r.tot),P,int:m2(r.int)}));
+    out.push(S('tryLoan')); return out; }
+  if(id==='shop'){ out.push(S('shop1',Object.assign({x:fmt(p.x)},o)));
+    out.push(S('shop2'));
+    out.push(S('shop3',{P,R,d:m2(r.d),a:m2(r.a)}));
+    out.push(S(r.items>1?'shop4i':'shop4',{a:m2(r.a),x:fmt(p.x),tax:m2(r.tax),fin:m2(r.fin),total:m2(r.total),items:r.items})+' '+S(r.k<1?'shopLess':r.k>1?'shopMore':'shopSame'));
+    out.push(S('tryShop')); return out; }
+  if(id==='town'){ out.push(S('town1',o));
+    out.push(S('town2'));
+    out.push(S('town3',Object.assign({g:fmt(r.g,3),pop:fmt(r.pop)},o)));
+    out.push(p.r===0?S('town0'):S('town4',{R,lin:fmt(p.P+r.SI),q:Math.abs(r.y72*10-Math.round(r.y72*10))<1e-9?"=":"≈",y72:fmt(r.y72,1)}));
+    out.push(S('tryTown')); return out; }
+  if(id==='tip'){ out.push(S(r.np===1?'tip1one':'tip1',Object.assign({np:r.np},o)));
+    out.push(S('tip2'));
+    out.push(S('tip3',{P,R,tip:m2(r.tip),tt:m2(r.tt),g:fmt(1+p.r/100,3)}));
+    out.push(r.np>1?S('tipEach',{tt:m2(r.tt),np:r.np,q:Math.abs(r.pp*100-Math.round(r.pp*100))<1e-6?'=':'≈',pp:m2(r.pp)}):S('tipOne'));
+    out.push(S('tryTip')); return out; }
+  if(id==='votes'){ out.push(S('votes1',o));
+    if(p.r===0){ out.push(S('votes0')); out.push(S('tryVotes0')); return out; }
+    out.push(S('votes2'));
+    out.push(S(Number.isInteger(r.whole)?'votes3':'votes3r',{P,R,one:fmt(p.P/p.r,2),q:Number.isInteger(r.whole)?'=':'≈',whole:fmt(r.whole,1)}));
+    out.push(S('votes4',{R,whole:fmt(r.whole,1),P}));
+    out.push(S('tryVotes')); return out; }
+  out.push(S('err1',{P,meas:m2(r.meas)}));
+  out.push(S('err2'));
+  out.push(S('err3',{meas:m2(r.meas),P,diff:m2(r.diff),R}));
+  out.push(S('err4'));
+  out.push(S('tryErr')); return out; },
 talk(p,r,ex){ const P=fmt(p.P), R=fmt(p.r), n=fmt(p.n), id=ex.id;
   if(id==='tip') return [tx('t1.tip',{P,R,t:m2(r.tip),T:m2(r.tt)}),tx('t2.tip',{P,R,m:fmt(1+p.r/100,3),T:m2(r.tt)}),tx('t3.tip',{n:r.np,e:m2(r.pp)}),tx('t4.tip')];
   if(id==='votes') return [tx(p.r>0?'t1.votes':'t1.vz',{P,R,W:fmt(r.whole,1)}),tx('t2.votes',{P,R}),tx('t3.votes'),tx('t4.votes')];
@@ -286,7 +289,59 @@ i18n:{
   "q5":"{p} is {r} % of what number?",
   "q6":"A 'true' length of {t} mm is measured as {m} mm. What is the percent error?",
   "c.whole":"part → whole: × 100 ÷ percent",
-  "c.perr":"percent error = error ÷ true value × 100"
+  "c.perr":"percent error = error ÷ true value × 100",
+  "sw.pc":"% (per cent means \"out of 100\")",
+  "sw.yr1":"{n} year",
+  "sw.yrN":"{n} years",
+  "sw.time1":"{n} time",
+  "sw.timeN":"{n} times",
+  "sw.bank1":"You save {P} in a bank at {R}{pc} a year, for {ny}.",
+  "sw.bank2":"<b>Interest</b> is the extra money the bank pays you. <b>Simple</b> interest pays the same amount every year; <b>compound</b> interest also pays interest on the interest already earned.",
+  "sw.bank3":"Simple: {P} × {R} ÷ 100 = {y1} a year, × {n} = <b>{SI}</b>. Total {Asi}.",
+  "sw.bank0":"At 0% nothing grows: both ways stay at {P}.",
+  "sw.bank4":"Compound: multiply by {g} each year, {nt}: <b>{Aci}</b>. That is {gap} more than simple.",
+  "sw.tryBank":"Try it: raise the years. The compound line pulls further ahead.",
+  "sw.loan1":"You borrow {P} for a phone at {R}{pc} a year, and pay it back over {ny} ({m} months).",
+  "sw.loan2":"An <b>EMI</b> is the same payment every month. Each one pays that month's interest first; the rest cuts what you still owe.",
+  "sw.loan0":"At 0% there is no interest: {P} ÷ {m} = <b>{emi}</b> a month.",
+  "sw.loan3":"Monthly rate: {R} ÷ 12 = {mi}%. The bank's EMI rule then gives <b>{emi}</b> a month.",
+  "sw.loan4":"Total paid: {emi} × {m} = {tot}, which is {P} borrowed + <b>{int}</b> interest.",
+  "sw.tryLoan":"Try it: make the loan longer. The EMI shrinks, but the total interest grows.",
+  "sw.shop1":"A jacket is marked {P}. The shop gives {R}{pc} off, then adds {x}% tax.",
+  "sw.shop2":"A percentage is a part out of 100. Find it with: amount × percent ÷ 100.",
+  "sw.shop3":"Discount: {P} × {R} ÷ 100 = {d}, so the price drops to {a}.",
+  "sw.shop4":"Tax: {a} × {x} ÷ 100 = {tax}, so you pay <b>{fin}</b> each.",
+  "sw.shop4i":"Tax: {a} × {x} ÷ 100 = {tax}, so you pay <b>{fin}</b> each, or {total} for {items}.",
+  "sw.shopLess":"Still less than the marked price.",
+  "sw.shopMore":"More than the marked price!",
+  "sw.shopSame":"Exactly the marked price.",
+  "sw.tryShop":"Try it: set the discount and the tax both to 20%. You do not end up back at the marked price.",
+  "sw.town1":"A town has {P} people and grows {R}% a year. How many after {ny}?",
+  "sw.town2":"Growth by a percent each year is <b>compound</b>: each year adds a percent of the <b>new</b>, bigger number.",
+  "sw.town3":"Each year multiply by 1 + {R}/100 = {g}. After {ny}: about <b>{pop}</b> people.",
+  "sw.town0":"At 0% the town stays the same.",
+  "sw.town4":"Adding just {R}% of the starting number each year would give only {lin}. It doubles in about 72 ÷ {R} {q} {y72} years.",
+  "sw.tryTown":"Try it: raise the growth rate. The curve bends upward faster.",
+  "sw.tip1one":"A restaurant bill is {P}. You add a {R}{pc} tip and {np} person pays.",
+  "sw.tip1":"A restaurant bill is {P}. You add a {R}{pc} tip and {np} people share it.",
+  "sw.tip2":"Adding a percent: the extra is amount × percent ÷ 100. Or in one step, multiply by 1 + percent/100.",
+  "sw.tip3":"Tip: {P} × {R} ÷ 100 = {tip}. Total: {P} + {tip} = <b>{tt}</b> (the same as {P} × {g}).",
+  "sw.tipEach":"Each pays {tt} ÷ {np} {q} <b>{pp}</b>.",
+  "sw.tipOne":"One person pays it all.",
+  "sw.tryTip":"Try it: set the tip to 0. The total is just the bill.",
+  "sw.votes1":"The winner got {P} votes, which was {R}% of all votes. How many votes were there in total?",
+  "sw.votes0":"With 0% we cannot work back: any total gives 0 votes at 0%.",
+  "sw.tryVotes0":"Try it: raise the percent above 0.",
+  "sw.votes2":"Work backwards: find <b>1%</b> first, then 100%.",
+  "sw.votes3":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> votes.",
+  "sw.votes3r":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> votes. (Real vote counts are whole numbers, so the percent was rounded.)",
+  "sw.votes4":"Check: {R}% of {whole} is {P}.",
+  "sw.tryVotes":"Try it: halve the percent. The total doubles.",
+  "sw.err1":"Something truly weighs {P} g, but the scale shows {meas} g.",
+  "sw.err2":"<b>Percent error</b> compares the mistake with the true value: error ÷ true value × 100.",
+  "sw.err3":"Error: {meas} − {P} = {diff} g. Percent error: {diff} ÷ {P} × 100 = <b>{R}%</b>.",
+  "sw.err4":"The same error matters more on a small amount than on a big one.",
+  "sw.tryErr":"Try it: set the error to 0%. The scale reads exactly right."
  },
  es:{
   "name":"Porcentajes e interés",
@@ -361,7 +416,59 @@ i18n:{
   "q5":"¿{p} es el {r} % de qué número?",
   "q6":"Una longitud real de {t} mm se mide como {m} mm. ¿Cuál es el error porcentual?",
   "c.whole":"parte → total: × 100 ÷ porcentaje",
-  "c.perr":"error porcentual = error ÷ valor real × 100"
+  "c.perr":"error porcentual = error ÷ valor real × 100",
+  "sw.pc":"% (por ciento significa \"de cada 100\")",
+  "sw.yr1":"{n} año",
+  "sw.yrN":"{n} años",
+  "sw.time1":"{n} vez",
+  "sw.timeN":"{n} veces",
+  "sw.bank1":"Ahorras {P} en un banco al {R}{pc} anual, durante {ny}.",
+  "sw.bank2":"El <b>interés</b> es el dinero extra que te paga el banco. El interés <b>simple</b> paga lo mismo cada año; el interés <b>compuesto</b> también paga interés sobre el interés ya ganado.",
+  "sw.bank3":"Simple: {P} × {R} ÷ 100 = {y1} al año, × {n} = <b>{SI}</b>. Total {Asi}.",
+  "sw.bank0":"Al 0% nada crece: de las dos formas se queda en {P}.",
+  "sw.bank4":"Compuesto: multiplica por {g} cada año, {nt}: <b>{Aci}</b>. Son {gap} más que con el simple.",
+  "sw.tryBank":"Pruébalo: sube los años. La línea del compuesto se adelanta cada vez más.",
+  "sw.loan1":"Pides prestados {P} para un celular al {R}{pc} anual y los devuelves en {ny} ({m} meses).",
+  "sw.loan2":"Una <b>cuota</b> es el mismo pago cada mes. Cada una paga primero el interés de ese mes; el resto reduce lo que todavía debes.",
+  "sw.loan0":"Al 0% no hay interés: {P} ÷ {m} = <b>{emi}</b> al mes.",
+  "sw.loan3":"Tasa mensual: {R} ÷ 12 = {mi}%. La regla de cuotas del banco da entonces <b>{emi}</b> al mes.",
+  "sw.loan4":"Total pagado: {emi} × {m} = {tot}, que son {P} prestados + <b>{int}</b> de interés.",
+  "sw.tryLoan":"Pruébalo: alarga el préstamo. La cuota baja, pero el interés total sube.",
+  "sw.shop1":"Una chaqueta tiene un precio marcado de {P}. La tienda descuenta un {R}{pc} y luego añade un {x}% de impuesto.",
+  "sw.shop2":"Un porcentaje es una parte de cada 100. Se calcula así: cantidad × porcentaje ÷ 100.",
+  "sw.shop3":"Descuento: {P} × {R} ÷ 100 = {d}, así que el precio baja a {a}.",
+  "sw.shop4":"Impuesto: {a} × {x} ÷ 100 = {tax}, así que pagas <b>{fin}</b> cada una.",
+  "sw.shop4i":"Impuesto: {a} × {x} ÷ 100 = {tax}, así que pagas <b>{fin}</b> cada una, o {total} por {items}.",
+  "sw.shopLess":"Sigue siendo menos que el precio marcado.",
+  "sw.shopMore":"¡Más que el precio marcado!",
+  "sw.shopSame":"Exactamente el precio marcado.",
+  "sw.tryShop":"Pruébalo: pon el descuento y el impuesto los dos en 20%. No vuelves al precio marcado.",
+  "sw.town1":"Un pueblo tiene {P} habitantes y crece un {R}% al año. ¿Cuántos habrá después de {ny}?",
+  "sw.town2":"Crecer un porcentaje cada año es crecimiento <b>compuesto</b>: cada año se suma un porcentaje del número <b>nuevo</b>, más grande.",
+  "sw.town3":"Cada año multiplica por 1 + {R}/100 = {g}. Después de {ny}: unos <b>{pop}</b> habitantes.",
+  "sw.town0":"Al 0% el pueblo se queda igual.",
+  "sw.town4":"Sumar solo el {R}% del número inicial cada año daría solo {lin}. Se duplica en unos 72 ÷ {R} {q} {y72} años.",
+  "sw.tryTown":"Pruébalo: sube la tasa de crecimiento. La curva se dobla hacia arriba más rápido.",
+  "sw.tip1one":"La cuenta de un restaurante es {P}. Añades una propina del {R}{pc} y paga {np} persona.",
+  "sw.tip1":"La cuenta de un restaurante es {P}. Añades una propina del {R}{pc} y {np} personas la comparten.",
+  "sw.tip2":"Sumar un porcentaje: lo extra es cantidad × porcentaje ÷ 100. O en un solo paso, multiplica por 1 + porcentaje/100.",
+  "sw.tip3":"Propina: {P} × {R} ÷ 100 = {tip}. Total: {P} + {tip} = <b>{tt}</b> (lo mismo que {P} × {g}).",
+  "sw.tipEach":"Cada uno paga {tt} ÷ {np} {q} <b>{pp}</b>.",
+  "sw.tipOne":"Una sola persona lo paga todo.",
+  "sw.tryTip":"Pruébalo: pon la propina en 0. El total es solo la cuenta.",
+  "sw.votes1":"El ganador obtuvo {P} votos, que fueron el {R}% de todos los votos. ¿Cuántos votos hubo en total?",
+  "sw.votes0":"Con un 0% no se puede calcular hacia atrás: cualquier total da 0 votos al 0%.",
+  "sw.tryVotes0":"Pruébalo: sube el porcentaje por encima de 0.",
+  "sw.votes2":"Trabaja hacia atrás: halla primero el <b>1%</b> y luego el 100%.",
+  "sw.votes3":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> votos.",
+  "sw.votes3r":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> votos. (Los votos reales son números enteros, así que el porcentaje estaba redondeado.)",
+  "sw.votes4":"Comprueba: el {R}% de {whole} es {P}.",
+  "sw.tryVotes":"Pruébalo: reduce el porcentaje a la mitad. El total se duplica.",
+  "sw.err1":"Algo pesa de verdad {P} g, pero la báscula marca {meas} g.",
+  "sw.err2":"El <b>error porcentual</b> compara el error con el valor real: error ÷ valor real × 100.",
+  "sw.err3":"Error: {meas} − {P} = {diff} g. Error porcentual: {diff} ÷ {P} × 100 = <b>{R}%</b>.",
+  "sw.err4":"El mismo error importa más en una cantidad pequeña que en una grande.",
+  "sw.tryErr":"Pruébalo: pon el error en 0%. La báscula marca justo lo correcto."
  },
  hi:{
   "name":"प्रतिशत और ब्याज",
@@ -436,7 +543,59 @@ i18n:{
   "q5":"{p} किस संख्या का {r} % है?",
   "q6":"{t} mm की 'सही' लंबाई को {m} mm मापा गया। प्रतिशत त्रुटि क्या है?",
   "c.whole":"भाग → पूर्ण: × 100 ÷ प्रतिशत",
-  "c.perr":"प्रतिशत त्रुटि = त्रुटि ÷ सही मान × 100"
+  "c.perr":"प्रतिशत त्रुटि = त्रुटि ÷ सही मान × 100",
+  "sw.pc":"% (प्रतिशत का मतलब \"100 में से\")",
+  "sw.yr1":"{n} वर्ष",
+  "sw.yrN":"{n} वर्ष",
+  "sw.time1":"{n} बार",
+  "sw.timeN":"{n} बार",
+  "sw.bank1":"आप {R}{pc} सालाना दर पर बैंक में {P} बचाते हैं, {ny} के लिए।",
+  "sw.bank2":"<b>ब्याज</b> वह अतिरिक्त पैसा है जो बैंक आपको देता है। <b>साधारण</b> ब्याज हर वर्ष उतना ही देता है; <b>चक्रवृद्धि</b> ब्याज पहले मिले ब्याज पर भी ब्याज देता है।",
+  "sw.bank3":"साधारण: {P} × {R} ÷ 100 = {y1} प्रति वर्ष, × {n} = <b>{SI}</b>। कुल {Asi}।",
+  "sw.bank0":"0% पर कुछ नहीं बढ़ता: दोनों तरीकों से {P} ही रहता है।",
+  "sw.bank4":"चक्रवृद्धि: हर वर्ष {g} से गुणा कीजिए, {nt}: <b>{Aci}</b>। यह साधारण से {gap} ज़्यादा है।",
+  "sw.tryBank":"करके देखिए: वर्ष बढ़ाइए। चक्रवृद्धि वाली रेखा और आगे निकलती जाती है।",
+  "sw.loan1":"आप फ़ोन के लिए {R}{pc} सालाना दर पर {P} उधार लेते हैं, और {ny} ({m} महीने) में चुकाते हैं।",
+  "sw.loan2":"<b>ईएमआई</b> हर महीने का एक जैसा भुगतान है। हर किस्त पहले उस महीने का ब्याज चुकाती है; बाकी से आपका बचा हुआ कर्ज घटता है।",
+  "sw.loan0":"0% पर कोई ब्याज नहीं: {P} ÷ {m} = <b>{emi}</b> प्रति माह।",
+  "sw.loan3":"मासिक दर: {R} ÷ 12 = {mi}%। बैंक का ईएमआई नियम तब <b>{emi}</b> प्रति माह देता है।",
+  "sw.loan4":"कुल भुगतान: {emi} × {m} = {tot}, यानी {P} उधार + <b>{int}</b> ब्याज।",
+  "sw.tryLoan":"करके देखिए: ऋण की अवधि बढ़ाइए। ईएमआई घटती है, पर कुल ब्याज बढ़ता है।",
+  "sw.shop1":"एक जैकेट पर {P} लिखा है। दुकान {R}{pc} छूट देती है, फिर {x}% कर जोड़ती है।",
+  "sw.shop2":"प्रतिशत 100 में से एक भाग है। इसे ऐसे निकालिए: राशि × प्रतिशत ÷ 100।",
+  "sw.shop3":"छूट: {P} × {R} ÷ 100 = {d}, इसलिए कीमत घटकर {a} हो जाती है।",
+  "sw.shop4":"कर: {a} × {x} ÷ 100 = {tax}, इसलिए आप हर एक के <b>{fin}</b> देते हैं।",
+  "sw.shop4i":"कर: {a} × {x} ÷ 100 = {tax}, इसलिए आप हर एक के <b>{fin}</b> देते हैं, या {items} के {total}।",
+  "sw.shopLess":"फिर भी लिखी कीमत से कम।",
+  "sw.shopMore":"लिखी कीमत से ज़्यादा!",
+  "sw.shopSame":"ठीक लिखी कीमत जितना।",
+  "sw.tryShop":"करके देखिए: छूट और कर दोनों 20% कीजिए। आप वापस लिखी कीमत पर नहीं पहुँचते।",
+  "sw.town1":"एक कस्बे में {P} लोग हैं और आबादी हर वर्ष {R}% बढ़ती है। {ny} बाद कितने लोग होंगे?",
+  "sw.town2":"हर वर्ष प्रतिशत से बढ़ना <b>चक्रवृद्धि</b> है: हर वर्ष <b>नई</b>, बड़ी संख्या का प्रतिशत जुड़ता है।",
+  "sw.town3":"हर वर्ष 1 + {R}/100 = {g} से गुणा कीजिए। {ny} बाद: लगभग <b>{pop}</b> लोग।",
+  "sw.town0":"0% पर कस्बा वैसा ही रहता है।",
+  "sw.town4":"अगर हर वर्ष शुरुआती संख्या का सिर्फ़ {R}% जोड़ें तो केवल {lin} होते। यह लगभग 72 ÷ {R} {q} {y72} वर्षों में दोगुना हो जाता है।",
+  "sw.tryTown":"करके देखिए: वृद्धि दर बढ़ाइए। वक्र तेज़ी से ऊपर मुड़ता है।",
+  "sw.tip1one":"रेस्तराँ का बिल {P} है। आप {R}{pc} टिप जोड़ते हैं और {np} व्यक्ति पैसे देता है।",
+  "sw.tip1":"रेस्तराँ का बिल {P} है। आप {R}{pc} टिप जोड़ते हैं और {np} लोग इसे बाँटते हैं।",
+  "sw.tip2":"प्रतिशत जोड़ना: अतिरिक्त = राशि × प्रतिशत ÷ 100। या एक ही कदम में 1 + प्रतिशत/100 से गुणा कीजिए।",
+  "sw.tip3":"टिप: {P} × {R} ÷ 100 = {tip}। कुल: {P} + {tip} = <b>{tt}</b> (उतना ही जितना {P} × {g})।",
+  "sw.tipEach":"हर व्यक्ति देता है {tt} ÷ {np} {q} <b>{pp}</b>।",
+  "sw.tipOne":"एक ही व्यक्ति पूरा भुगतान करता है।",
+  "sw.tryTip":"करके देखिए: टिप 0 कीजिए। कुल सिर्फ़ बिल रह जाता है।",
+  "sw.votes1":"विजेता को {P} वोट मिले, जो सभी वोटों का {R}% थे। कुल कितने वोट थे?",
+  "sw.votes0":"0% से उल्टा हिसाब नहीं हो सकता: 0% पर कोई भी कुल 0 वोट देता है।",
+  "sw.tryVotes0":"करके देखिए: प्रतिशत 0 से ऊपर कीजिए।",
+  "sw.votes2":"उल्टा हिसाब लगाइए: पहले <b>1%</b> निकालिए, फिर 100%।",
+  "sw.votes3":"1%: {P} ÷ {R} = {one}। 100%: {one} × 100 {q} <b>{whole}</b> वोट।",
+  "sw.votes3r":"1%: {P} ÷ {R} = {one}। 100%: {one} × 100 {q} <b>{whole}</b> वोट। (असली वोट पूर्ण संख्याएँ होते हैं, इसलिए प्रतिशत को पूर्णांकित किया गया था।)",
+  "sw.votes4":"जाँच: {whole} का {R}% = {P}।",
+  "sw.tryVotes":"करके देखिए: प्रतिशत आधा कीजिए। कुल दोगुना हो जाता है।",
+  "sw.err1":"किसी चीज़ का असली भार {P} g है, पर तराज़ू {meas} g दिखाता है।",
+  "sw.err2":"<b>प्रतिशत त्रुटि</b> गलती की तुलना सही मान से करती है: त्रुटि ÷ सही मान × 100।",
+  "sw.err3":"त्रुटि: {meas} − {P} = {diff} g। प्रतिशत त्रुटि: {diff} ÷ {P} × 100 = <b>{R}%</b>।",
+  "sw.err4":"एक ही त्रुटि बड़ी मात्रा की तुलना में छोटी मात्रा पर ज़्यादा मायने रखती है।",
+  "sw.tryErr":"करके देखिए: त्रुटि 0% कीजिए। तराज़ू बिल्कुल सही पढ़ता है।"
  },
  te:{
   "name":"శాతాలు, వడ్డీ",
@@ -511,7 +670,59 @@ i18n:{
   "q5":"{p} ఏ సంఖ్యలో {r} %?",
   "q6":"{t} mm 'నిజ' పొడవును {m} mm గా కొలిచారు. శాతం దోషం ఎంత?",
   "c.whole":"భాగం → మొత్తం: × 100 ÷ శాతం",
-  "c.perr":"శాతం దోషం = దోషం ÷ నిజ విలువ × 100"
+  "c.perr":"శాతం దోషం = దోషం ÷ నిజ విలువ × 100",
+  "sw.pc":"% (శాతం అంటే \"100 లో\")",
+  "sw.yr1":"{n} సంవత్సరం",
+  "sw.yrN":"{n} సంవత్సరాలు",
+  "sw.time1":"{n} సారి",
+  "sw.timeN":"{n} సార్లు",
+  "sw.bank1":"మీరు బ్యాంకులో {P} పొదుపు చేస్తారు; వార్షిక రేటు {R}{pc}; కాలం {ny}.",
+  "sw.bank2":"<b>వడ్డీ</b> అంటే బ్యాంకు మీకు ఇచ్చే అదనపు డబ్బు. <b>సాధారణ</b> వడ్డీ ప్రతి సంవత్సరం ఒకే మొత్తం ఇస్తుంది; <b>చక్రవడ్డీ</b> ఇప్పటికే వచ్చిన వడ్డీ మీద కూడా వడ్డీ ఇస్తుంది.",
+  "sw.bank3":"సాధారణ: {P} × {R} ÷ 100 = సంవత్సరానికి {y1}, × {n} = <b>{SI}</b>. మొత్తం {Asi}.",
+  "sw.bank0":"0% వద్ద ఏదీ పెరగదు: రెండు విధాలుగానూ మొత్తం {P} అలాగే ఉంటుంది.",
+  "sw.bank4":"చక్రవడ్డీ: ప్రతి సంవత్సరం {g} అనే సంఖ్యతో గుణించండి, {nt}: <b>{Aci}</b>. ఇది సాధారణ వడ్డీ కంటే {gap} ఎక్కువ.",
+  "sw.tryBank":"ప్రయత్నించండి: సంవత్సరాలు పెంచండి. చక్రవడ్డీ రేఖ ఇంకా ముందుకు దూసుకెళ్తుంది.",
+  "sw.loan1":"మీరు ఫోన్ కోసం {P} అప్పు తీసుకుంటారు; వార్షిక రేటు {R}{pc}; తిరిగి చెల్లించే కాలం {ny} ({m} నెలలు).",
+  "sw.loan2":"<b>ఈఎంఐ</b> అంటే ప్రతి నెలా ఒకే చెల్లింపు. ప్రతి వాయిదా ముందు ఆ నెల వడ్డీ కడుతుంది; మిగతాది మీరు ఇంకా బాకీ ఉన్నదాన్ని తగ్గిస్తుంది.",
+  "sw.loan0":"0% వద్ద వడ్డీ లేదు: {P} ÷ {m} = నెలకు <b>{emi}</b>.",
+  "sw.loan3":"నెలవారీ రేటు: {R} ÷ 12 = {mi}%. బ్యాంకు ఈఎంఐ నియమం అప్పుడు నెలకు <b>{emi}</b> ఇస్తుంది.",
+  "sw.loan4":"మొత్తం చెల్లింపు: {emi} × {m} = {tot}, అంటే అప్పు {P} + వడ్డీ <b>{int}</b>.",
+  "sw.tryLoan":"ప్రయత్నించండి: అప్పు కాలాన్ని పెంచండి. ఈఎంఐ తగ్గుతుంది, కానీ మొత్తం వడ్డీ పెరుగుతుంది.",
+  "sw.shop1":"ఒక జాకెట్‌పై రాసిన ధర {P}. దుకాణం {R}{pc} రాయితీ ఇస్తుంది, తర్వాత {x}% పన్ను కలుపుతుంది.",
+  "sw.shop2":"శాతం అంటే 100 లో ఒక భాగం. ఇలా కనుగొనండి: మొత్తం × శాతం ÷ 100.",
+  "sw.shop3":"రాయితీ: {P} × {R} ÷ 100 = {d}, కాబట్టి ధర తగ్గి {a} అవుతుంది.",
+  "sw.shop4":"పన్ను: {a} × {x} ÷ 100 = {tax}, కాబట్టి ఒక్కోదానికి మీరు చెల్లించేది <b>{fin}</b>.",
+  "sw.shop4i":"పన్ను: {a} × {x} ÷ 100 = {tax}, కాబట్టి ఒక్కోదానికి మీరు చెల్లించేది <b>{fin}</b>; మొత్తం వస్తువులు {items}, మొత్తం ధర {total}.",
+  "sw.shopLess":"అయినా రాసిన ధర కంటే తక్కువే.",
+  "sw.shopMore":"రాసిన ధర కంటే ఎక్కువ!",
+  "sw.shopSame":"సరిగ్గా రాసిన ధరే.",
+  "sw.tryShop":"ప్రయత్నించండి: రాయితీ, పన్ను రెండింటినీ 20% చేయండి. మీరు తిరిగి రాసిన ధరకు రారు.",
+  "sw.town1":"ఒక పట్టణంలో జనాభా {P}; అది సంవత్సరానికి {R}% పెరుగుతుంది. {ny} తర్వాత ఎంత మంది?",
+  "sw.town2":"ప్రతి సంవత్సరం శాతంగా పెరగడం <b>చక్రవడ్డీ</b> లాంటిది: ప్రతి సంవత్సరం <b>కొత్త</b>, పెద్ద సంఖ్యలో శాతం కలుస్తుంది.",
+  "sw.town3":"ప్రతి సంవత్సరం 1 + {R}/100 = {g} అనే సంఖ్యతో గుణించండి. {ny} తర్వాత: సుమారు <b>{pop}</b> మంది.",
+  "sw.town0":"0% వద్ద పట్టణం అలాగే ఉంటుంది.",
+  "sw.town4":"ప్రతి సంవత్సరం మొదటి సంఖ్యలో {R}% మాత్రమే కలిపితే {lin} మాత్రమే వస్తుంది. ఇది సుమారు 72 ÷ {R} {q} {y72} సంవత్సరాల్లో రెట్టింపు అవుతుంది.",
+  "sw.tryTown":"ప్రయత్నించండి: పెరుగుదల రేటు పెంచండి. వక్రం ఇంకా వేగంగా పైకి వంగుతుంది.",
+  "sw.tip1one":"రెస్టారెంట్ బిల్లు {P}. మీరు {R}{pc} టిప్ కలుపుతారు; చెల్లించే వ్యక్తుల సంఖ్య {np}.",
+  "sw.tip1":"రెస్టారెంట్ బిల్లు {P}. మీరు {R}{pc} టిప్ కలుపుతారు; పంచుకునే వ్యక్తుల సంఖ్య {np}.",
+  "sw.tip2":"శాతం కలపడం: అదనం = మొత్తం × శాతం ÷ 100. లేదా ఒకే అడుగులో 1 + శాతం/100 తో గుణించండి.",
+  "sw.tip3":"టిప్: {P} × {R} ÷ 100 = {tip}. మొత్తం: {P} + {tip} = <b>{tt}</b> ({P} × {g} కూడా ఇదే).",
+  "sw.tipEach":"ఒక్కొక్కరు చెల్లించేది {tt} ÷ {np} {q} <b>{pp}</b>.",
+  "sw.tipOne":"ఒక్కరే మొత్తం చెల్లిస్తారు.",
+  "sw.tryTip":"ప్రయత్నించండి: టిప్‌ను 0 చేయండి. మొత్తం అంటే బిల్లు మాత్రమే.",
+  "sw.votes1":"విజేతకు వచ్చిన ఓట్లు {P}; ఇవి మొత్తం ఓట్లలో {R}%. మొత్తం ఓట్లు ఎన్ని?",
+  "sw.votes0":"0% తో వెనక్కి లెక్కించలేం: 0% వద్ద ఏ మొత్తమైనా 0 ఓట్లే ఇస్తుంది.",
+  "sw.tryVotes0":"ప్రయత్నించండి: శాతాన్ని 0 పైకి పెంచండి.",
+  "sw.votes2":"వెనక్కి లెక్కించండి: ముందు <b>1%</b> కనుగొనండి, తర్వాత 100%.",
+  "sw.votes3":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> ఓట్లు.",
+  "sw.votes3r":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> ఓట్లు. (నిజమైన ఓట్లు పూర్ణ సంఖ్యలు, కాబట్టి శాతాన్ని సరిచేసి చూపారు.)",
+  "sw.votes4":"సరిచూడండి: {whole} అనే మొత్తంలో {R}% = {P}.",
+  "sw.tryVotes":"ప్రయత్నించండి: శాతాన్ని సగం చేయండి. మొత్తం రెట్టింపు అవుతుంది.",
+  "sw.err1":"ఒక వస్తువు నిజమైన బరువు {P} g, కానీ త్రాసు చూపేది {meas} g.",
+  "sw.err2":"<b>శాతం దోషం</b> తప్పును నిజ విలువతో పోలుస్తుంది: దోషం ÷ నిజ విలువ × 100.",
+  "sw.err3":"దోషం: {meas} − {P} = {diff} g. శాతం దోషం: {diff} ÷ {P} × 100 = <b>{R}%</b>.",
+  "sw.err4":"అదే దోషం పెద్ద మొత్తంలో కంటే చిన్న మొత్తంలో ఎక్కువ ప్రభావం చూపుతుంది.",
+  "sw.tryErr":"ప్రయత్నించండి: దోషాన్ని 0% చేయండి. త్రాసు సరిగ్గా చూపిస్తుంది."
  },
  ta:{
   "name":"சதவீதமும் வட்டியும்",
@@ -586,7 +797,59 @@ i18n:{
   "q5":"{p} எந்த எண்ணின் {r} %?",
   "q6":"{t} mm 'உண்மை' நீளம் {m} mm என அளக்கப்பட்டது. சதவீதப் பிழை என்ன?",
   "c.whole":"பகுதி → முழுமை: × 100 ÷ சதவீதம்",
-  "c.perr":"சதவீதப் பிழை = பிழை ÷ உண்மை மதிப்பு × 100"
+  "c.perr":"சதவீதப் பிழை = பிழை ÷ உண்மை மதிப்பு × 100",
+  "sw.pc":"% (சதவீதம் என்றால் \"100 இல்\")",
+  "sw.yr1":"{n} ஆண்டு",
+  "sw.yrN":"{n} ஆண்டுகள்",
+  "sw.time1":"{n} முறை",
+  "sw.timeN":"{n} முறை",
+  "sw.bank1":"நீங்கள் வங்கியில் {P} சேமிக்கிறீர்கள்; ஆண்டு வீதம் {R}{pc}; காலம் {ny}.",
+  "sw.bank2":"<b>வட்டி</b> என்பது வங்கி உங்களுக்குத் தரும் கூடுதல் பணம். <b>தனி</b>வட்டி ஒவ்வோர் ஆண்டும் ஒரே தொகை தரும்; <b>கூட்டு</b>வட்டி ஏற்கெனவே கிடைத்த வட்டிக்கும் வட்டி தரும்.",
+  "sw.bank3":"தனிவட்டி: {P} × {R} ÷ 100 = ஆண்டுக்கு {y1}, × {n} = <b>{SI}</b>. மொத்தம் {Asi}.",
+  "sw.bank0":"0% இல் எதுவும் வளராது: இரண்டு வழியிலும் தொகை {P} என்றே இருக்கும்.",
+  "sw.bank4":"கூட்டுவட்டி: ஒவ்வோர் ஆண்டும் {g} என்ற எண்ணால் பெருக்குங்கள், {nt}: <b>{Aci}</b>. இது தனிவட்டியை விட {gap} அதிகம்.",
+  "sw.tryBank":"முயன்று பாருங்கள்: ஆண்டுகளைக் கூட்டுங்கள். கூட்டுவட்டிக் கோடு இன்னும் முன்னேறுகிறது.",
+  "sw.loan1":"நீங்கள் கைப்பேசிக்காக {P} கடன் வாங்குகிறீர்கள்; ஆண்டு வீதம் {R}{pc}; திருப்பிச் செலுத்தும் காலம் {ny} ({m} மாதங்கள்).",
+  "sw.loan2":"<b>இஎம்ஐ</b> என்பது ஒவ்வொரு மாதமும் ஒரே தவணை. ஒவ்வொரு தவணையும் முதலில் அந்த மாத வட்டியைச் செலுத்தும்; மீதி நீங்கள் இன்னும் தர வேண்டியதைக் குறைக்கும்.",
+  "sw.loan0":"0% இல் வட்டி இல்லை: {P} ÷ {m} = மாதம் <b>{emi}</b>.",
+  "sw.loan3":"மாத வீதம்: {R} ÷ 12 = {mi}%. வங்கியின் இஎம்ஐ விதி அப்போது மாதம் <b>{emi}</b> தரும்.",
+  "sw.loan4":"மொத்தம் செலுத்தியது: {emi} × {m} = {tot}, அதாவது கடன் {P} + வட்டி <b>{int}</b>.",
+  "sw.tryLoan":"முயன்று பாருங்கள்: கடன் காலத்தை நீட்டுங்கள். இஎம்ஐ குறையும், ஆனால் மொத்த வட்டி கூடும்.",
+  "sw.shop1":"ஒரு மேலாடையின் குறித்த விலை {P}. கடை {R}{pc} தள்ளுபடி தருகிறது, பிறகு {x}% வரி சேர்க்கிறது.",
+  "sw.shop2":"சதவீதம் என்பது 100 இல் ஒரு பகுதி. இப்படிக் காணுங்கள்: தொகை × சதவீதம் ÷ 100.",
+  "sw.shop3":"தள்ளுபடி: {P} × {R} ÷ 100 = {d}, எனவே விலை குறைந்து {a} ஆகிறது.",
+  "sw.shop4":"வரி: {a} × {x} ÷ 100 = {tax}, எனவே ஒவ்வொன்றுக்கும் நீங்கள் செலுத்துவது <b>{fin}</b>.",
+  "sw.shop4i":"வரி: {a} × {x} ÷ 100 = {tax}, எனவே ஒவ்வொன்றுக்கும் நீங்கள் செலுத்துவது <b>{fin}</b>; பொருள்கள் {items}, மொத்த விலை {total}.",
+  "sw.shopLess":"இன்னும் குறித்த விலையை விடக் குறைவு.",
+  "sw.shopMore":"குறித்த விலையை விட அதிகம்!",
+  "sw.shopSame":"சரியாகக் குறித்த விலையே.",
+  "sw.tryShop":"முயன்று பாருங்கள்: தள்ளுபடியையும் வரியையும் 20% ஆக்குங்கள். மீண்டும் குறித்த விலைக்கு வர மாட்டீர்கள்.",
+  "sw.town1":"ஒரு நகரின் மக்கள்தொகை {P}; அது ஆண்டுக்கு {R}% வளர்கிறது. {ny} கழித்து எத்தனை பேர்?",
+  "sw.town2":"ஒவ்வோர் ஆண்டும் சதவீதமாக வளர்வது <b>கூட்டு</b> வளர்ச்சி: ஒவ்வோர் ஆண்டும் <b>புதிய</b>, பெரிய எண்ணின் சதவீதம் சேர்கிறது.",
+  "sw.town3":"ஒவ்வோர் ஆண்டும் 1 + {R}/100 = {g} என்ற எண்ணால் பெருக்குங்கள். {ny} கழித்து: சுமார் <b>{pop}</b> பேர்.",
+  "sw.town0":"0% இல் நகரம் அப்படியே இருக்கும்.",
+  "sw.town4":"ஒவ்வோர் ஆண்டும் தொடக்க எண்ணின் {R}% மட்டும் சேர்த்தால் {lin} மட்டுமே வரும். இது சுமார் 72 ÷ {R} {q} {y72} ஆண்டுகளில் இருமடங்காகும்.",
+  "sw.tryTown":"முயன்று பாருங்கள்: வளர்ச்சி வீதத்தைக் கூட்டுங்கள். வளைவு இன்னும் வேகமாக மேல்நோக்கி வளைகிறது.",
+  "sw.tip1one":"உணவக ரசீது {P}. நீங்கள் {R}{pc} டிப் சேர்க்கிறீர்கள்; செலுத்துபவர்களின் எண்ணிக்கை {np}.",
+  "sw.tip1":"உணவக ரசீது {P}. நீங்கள் {R}{pc} டிப் சேர்க்கிறீர்கள்; பகிர்பவர்களின் எண்ணிக்கை {np}.",
+  "sw.tip2":"சதவீதம் சேர்த்தல்: கூடுதல் = தொகை × சதவீதம் ÷ 100. அல்லது ஒரே படியில் 1 + சதவீதம்/100 ஆல் பெருக்குங்கள்.",
+  "sw.tip3":"டிப்: {P} × {R} ÷ 100 = {tip}. மொத்தம்: {P} + {tip} = <b>{tt}</b> ({P} × {g} உம் இதுவே).",
+  "sw.tipEach":"ஒவ்வொருவரும் செலுத்துவது {tt} ÷ {np} {q} <b>{pp}</b>.",
+  "sw.tipOne":"ஒருவரே முழுவதையும் செலுத்துகிறார்.",
+  "sw.tryTip":"முயன்று பாருங்கள்: டிப்பை 0 ஆக்குங்கள். மொத்தம் என்பது ரசீது மட்டுமே.",
+  "sw.votes1":"வெற்றியாளர் பெற்ற வாக்குகள் {P}; இவை மொத்த வாக்குகளில் {R}%. மொத்தம் எத்தனை வாக்குகள்?",
+  "sw.votes0":"0% கொண்டு பின்னோக்கிக் கணக்கிட முடியாது: 0% இல் எந்த மொத்தமும் 0 வாக்குகளே தரும்.",
+  "sw.tryVotes0":"முயன்று பாருங்கள்: சதவீதத்தை 0 க்கு மேல் உயர்த்துங்கள்.",
+  "sw.votes2":"பின்னோக்கிக் கணக்கிடுங்கள்: முதலில் <b>1%</b> காணுங்கள், பிறகு 100%.",
+  "sw.votes3":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> வாக்குகள்.",
+  "sw.votes3r":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> வாக்குகள். (உண்மையான வாக்குகள் முழு எண்கள், எனவே சதவீதம் முழுமையாக்கப்பட்டது.)",
+  "sw.votes4":"சரிபாருங்கள்: {whole} என்பதன் {R}% = {P}.",
+  "sw.tryVotes":"முயன்று பாருங்கள்: சதவீதத்தைப் பாதியாக்குங்கள். மொத்தம் இருமடங்காகும்.",
+  "sw.err1":"ஒரு பொருளின் உண்மையான எடை {P} g, ஆனால் தராசு காட்டுவது {meas} g.",
+  "sw.err2":"<b>சதவீதப் பிழை</b> தவறை உண்மை மதிப்புடன் ஒப்பிடுகிறது: பிழை ÷ உண்மை மதிப்பு × 100.",
+  "sw.err3":"பிழை: {meas} − {P} = {diff} g. சதவீதப் பிழை: {diff} ÷ {P} × 100 = <b>{R}%</b>.",
+  "sw.err4":"அதே பிழை பெரிய அளவை விடச் சிறிய அளவில் அதிக முக்கியத்துவம் பெறுகிறது.",
+  "sw.tryErr":"முயன்று பாருங்கள்: பிழையை 0% ஆக்குங்கள். தராசு சரியாகக் காட்டும்."
  },
  kn:{
   "name":"ಶೇಕಡಾ ಮತ್ತು ಬಡ್ಡಿ",
@@ -661,7 +924,59 @@ i18n:{
   "q5":"{p} ಯಾವ ಸಂಖ್ಯೆಯ {r} %?",
   "q6":"{t} mm 'ನಿಜ' ಉದ್ದವನ್ನು {m} mm ಎಂದು ಅಳೆಯಲಾಗಿದೆ. ಶೇಕಡಾ ದೋಷ ಎಷ್ಟು?",
   "c.whole":"ಭಾಗ → ಪೂರ್ಣ: × 100 ÷ ಶೇಕಡಾ",
-  "c.perr":"ಶೇಕಡಾ ದೋಷ = ದೋಷ ÷ ನಿಜ ಬೆಲೆ × 100"
+  "c.perr":"ಶೇಕಡಾ ದೋಷ = ದೋಷ ÷ ನಿಜ ಬೆಲೆ × 100",
+  "sw.pc":"% (ಶೇಕಡಾ ಎಂದರೆ \"100 ರಲ್ಲಿ\")",
+  "sw.yr1":"{n} ವರ್ಷ",
+  "sw.yrN":"{n} ವರ್ಷಗಳು",
+  "sw.time1":"{n} ಬಾರಿ",
+  "sw.timeN":"{n} ಬಾರಿ",
+  "sw.bank1":"ನೀವು ಬ್ಯಾಂಕಿನಲ್ಲಿ {P} ಉಳಿತಾಯ ಮಾಡುತ್ತೀರಿ; ವಾರ್ಷಿಕ ದರ {R}{pc}; ಅವಧಿ {ny}.",
+  "sw.bank2":"<b>ಬಡ್ಡಿ</b> ಎಂದರೆ ಬ್ಯಾಂಕ್ ನಿಮಗೆ ಕೊಡುವ ಹೆಚ್ಚುವರಿ ಹಣ. <b>ಸರಳ</b> ಬಡ್ಡಿ ಪ್ರತಿ ವರ್ಷ ಅದೇ ಮೊತ್ತ ಕೊಡುತ್ತದೆ; <b>ಚಕ್ರ</b>ಬಡ್ಡಿ ಈಗಾಗಲೇ ಗಳಿಸಿದ ಬಡ್ಡಿಯ ಮೇಲೂ ಬಡ್ಡಿ ಕೊಡುತ್ತದೆ.",
+  "sw.bank3":"ಸರಳ: {P} × {R} ÷ 100 = ವರ್ಷಕ್ಕೆ {y1}, × {n} = <b>{SI}</b>. ಒಟ್ಟು {Asi}.",
+  "sw.bank0":"0% ನಲ್ಲಿ ಏನೂ ಬೆಳೆಯುವುದಿಲ್ಲ: ಎರಡೂ ರೀತಿಯಲ್ಲಿ {P} ಆಗಿಯೇ ಉಳಿಯುತ್ತದೆ.",
+  "sw.bank4":"ಚಕ್ರಬಡ್ಡಿ: ಪ್ರತಿ ವರ್ಷ {g} ಎಂಬ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸಿ, {nt}: <b>{Aci}</b>. ಇದು ಸರಳ ಬಡ್ಡಿಗಿಂತ {gap} ಹೆಚ್ಚು.",
+  "sw.tryBank":"ಪ್ರಯತ್ನಿಸಿ: ವರ್ಷಗಳನ್ನು ಹೆಚ್ಚಿಸಿ. ಚಕ್ರಬಡ್ಡಿಯ ರೇಖೆ ಇನ್ನಷ್ಟು ಮುಂದೆ ಸಾಗುತ್ತದೆ.",
+  "sw.loan1":"ನೀವು ಫೋನ್‌ಗಾಗಿ {P} ಸಾಲ ಪಡೆಯುತ್ತೀರಿ; ವಾರ್ಷಿಕ ದರ {R}{pc}; ಮರುಪಾವತಿ ಅವಧಿ {ny} ({m} ತಿಂಗಳು).",
+  "sw.loan2":"<b>ಇಎಂಐ</b> ಎಂದರೆ ಪ್ರತಿ ತಿಂಗಳು ಒಂದೇ ಪಾವತಿ. ಪ್ರತಿ ಕಂತು ಮೊದಲು ಆ ತಿಂಗಳ ಬಡ್ಡಿ ಕಟ್ಟುತ್ತದೆ; ಉಳಿದದ್ದು ನೀವು ಇನ್ನೂ ಕೊಡಬೇಕಾದ್ದನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ.",
+  "sw.loan0":"0% ನಲ್ಲಿ ಬಡ್ಡಿ ಇಲ್ಲ: {P} ÷ {m} = ತಿಂಗಳಿಗೆ <b>{emi}</b>.",
+  "sw.loan3":"ಮಾಸಿಕ ದರ: {R} ÷ 12 = {mi}%. ಬ್ಯಾಂಕಿನ ಇಎಂಐ ನಿಯಮ ಆಗ ತಿಂಗಳಿಗೆ <b>{emi}</b> ಕೊಡುತ್ತದೆ.",
+  "sw.loan4":"ಒಟ್ಟು ಪಾವತಿ: {emi} × {m} = {tot}, ಅಂದರೆ ಸಾಲ {P} + ಬಡ್ಡಿ <b>{int}</b>.",
+  "sw.tryLoan":"ಪ್ರಯತ್ನಿಸಿ: ಸಾಲದ ಅವಧಿಯನ್ನು ಹೆಚ್ಚಿಸಿ. ಇಎಂಐ ಕಡಿಮೆಯಾಗುತ್ತದೆ, ಆದರೆ ಒಟ್ಟು ಬಡ್ಡಿ ಹೆಚ್ಚುತ್ತದೆ.",
+  "sw.shop1":"ಒಂದು ಜಾಕೆಟ್‌ನ ಗುರುತಿನ ಬೆಲೆ {P}. ಅಂಗಡಿ {R}{pc} ರಿಯಾಯಿತಿ ಕೊಡುತ್ತದೆ, ನಂತರ {x}% ತೆರಿಗೆ ಸೇರಿಸುತ್ತದೆ.",
+  "sw.shop2":"ಶೇಕಡಾ ಎಂದರೆ 100 ರಲ್ಲಿ ಒಂದು ಭಾಗ. ಹೀಗೆ ಕಂಡುಹಿಡಿಯಿರಿ: ಮೊತ್ತ × ಶೇಕಡಾ ÷ 100.",
+  "sw.shop3":"ರಿಯಾಯಿತಿ: {P} × {R} ÷ 100 = {d}, ಆದ್ದರಿಂದ ಬೆಲೆ ಇಳಿದು {a} ಆಗುತ್ತದೆ.",
+  "sw.shop4":"ತೆರಿಗೆ: {a} × {x} ÷ 100 = {tax}, ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದಕ್ಕೆ ನೀವು ಕೊಡುವುದು <b>{fin}</b>.",
+  "sw.shop4i":"ತೆರಿಗೆ: {a} × {x} ÷ 100 = {tax}, ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದಕ್ಕೆ ನೀವು ಕೊಡುವುದು <b>{fin}</b>; ವಸ್ತುಗಳು {items}, ಒಟ್ಟು ಬೆಲೆ {total}.",
+  "sw.shopLess":"ಆದರೂ ಗುರುತಿನ ಬೆಲೆಗಿಂತ ಕಡಿಮೆ.",
+  "sw.shopMore":"ಗುರುತಿನ ಬೆಲೆಗಿಂತ ಹೆಚ್ಚು!",
+  "sw.shopSame":"ನಿಖರವಾಗಿ ಗುರುತಿನ ಬೆಲೆಯೇ.",
+  "sw.tryShop":"ಪ್ರಯತ್ನಿಸಿ: ರಿಯಾಯಿತಿ ಮತ್ತು ತೆರಿಗೆ ಎರಡನ್ನೂ 20% ಮಾಡಿ. ನೀವು ಮತ್ತೆ ಗುರುತಿನ ಬೆಲೆಗೆ ಬರುವುದಿಲ್ಲ.",
+  "sw.town1":"ಒಂದು ಪಟ್ಟಣದ ಜನಸಂಖ್ಯೆ {P}; ಅದು ವರ್ಷಕ್ಕೆ {R}% ಬೆಳೆಯುತ್ತದೆ. {ny} ನಂತರ ಎಷ್ಟು ಜನ?",
+  "sw.town2":"ಪ್ರತಿ ವರ್ಷ ಶೇಕಡಾದಂತೆ ಬೆಳೆಯುವುದು <b>ಚಕ್ರ</b> ಬೆಳವಣಿಗೆ: ಪ್ರತಿ ವರ್ಷ <b>ಹೊಸ</b>, ದೊಡ್ಡ ಸಂಖ್ಯೆಯ ಶೇಕಡಾ ಸೇರುತ್ತದೆ.",
+  "sw.town3":"ಪ್ರತಿ ವರ್ಷ 1 + {R}/100 = {g} ಎಂಬ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸಿ. {ny} ನಂತರ: ಸುಮಾರು <b>{pop}</b> ಜನ.",
+  "sw.town0":"0% ನಲ್ಲಿ ಪಟ್ಟಣ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.",
+  "sw.town4":"ಪ್ರತಿ ವರ್ಷ ಆರಂಭದ ಸಂಖ್ಯೆಯ {R}% ಮಾತ್ರ ಸೇರಿಸಿದರೆ {lin} ಮಾತ್ರ ಆಗುತ್ತಿತ್ತು. ಇದು ಸುಮಾರು 72 ÷ {R} {q} {y72} ವರ್ಷಗಳಲ್ಲಿ ಇಮ್ಮಡಿಯಾಗುತ್ತದೆ.",
+  "sw.tryTown":"ಪ್ರಯತ್ನಿಸಿ: ಬೆಳವಣಿಗೆಯ ದರ ಹೆಚ್ಚಿಸಿ. ವಕ್ರರೇಖೆ ಇನ್ನಷ್ಟು ವೇಗವಾಗಿ ಮೇಲಕ್ಕೆ ಬಾಗುತ್ತದೆ.",
+  "sw.tip1one":"ರೆಸ್ಟೋರೆಂಟ್ ಬಿಲ್ {P}. ನೀವು {R}{pc} ಟಿಪ್ ಸೇರಿಸುತ್ತೀರಿ; ಪಾವತಿಸುವವರ ಸಂಖ್ಯೆ {np}.",
+  "sw.tip1":"ರೆಸ್ಟೋರೆಂಟ್ ಬಿಲ್ {P}. ನೀವು {R}{pc} ಟಿಪ್ ಸೇರಿಸುತ್ತೀರಿ; ಹಂಚಿಕೊಳ್ಳುವವರ ಸಂಖ್ಯೆ {np}.",
+  "sw.tip2":"ಶೇಕಡಾ ಸೇರಿಸುವುದು: ಹೆಚ್ಚುವರಿ = ಮೊತ್ತ × ಶೇಕಡಾ ÷ 100. ಅಥವಾ ಒಂದೇ ಹಂತದಲ್ಲಿ 1 + ಶೇಕಡಾ/100 ರಿಂದ ಗುಣಿಸಿ.",
+  "sw.tip3":"ಟಿಪ್: {P} × {R} ÷ 100 = {tip}. ಒಟ್ಟು: {P} + {tip} = <b>{tt}</b> ({P} × {g} ಕೂಡ ಇದೇ).",
+  "sw.tipEach":"ಪ್ರತಿಯೊಬ್ಬರು ಕೊಡುವುದು {tt} ÷ {np} {q} <b>{pp}</b>.",
+  "sw.tipOne":"ಒಬ್ಬರೇ ಪೂರ್ತಿ ಪಾವತಿಸುತ್ತಾರೆ.",
+  "sw.tryTip":"ಪ್ರಯತ್ನಿಸಿ: ಟಿಪ್ ಅನ್ನು 0 ಮಾಡಿ. ಒಟ್ಟು ಎಂದರೆ ಬಿಲ್ ಮಾತ್ರ.",
+  "sw.votes1":"ವಿಜೇತರಿಗೆ ಬಂದ ಮತಗಳು {P}; ಇವು ಒಟ್ಟು ಮತಗಳ {R}%. ಒಟ್ಟು ಎಷ್ಟು ಮತಗಳಿದ್ದವು?",
+  "sw.votes0":"0% ಇಂದ ಹಿಂದಕ್ಕೆ ಲೆಕ್ಕಹಾಕಲಾಗದು: 0% ನಲ್ಲಿ ಯಾವುದೇ ಒಟ್ಟು 0 ಮತಗಳನ್ನೇ ಕೊಡುತ್ತದೆ.",
+  "sw.tryVotes0":"ಪ್ರಯತ್ನಿಸಿ: ಶೇಕಡಾವನ್ನು 0 ಕ್ಕಿಂತ ಮೇಲೆ ಏರಿಸಿ.",
+  "sw.votes2":"ಹಿಂದಕ್ಕೆ ಲೆಕ್ಕಹಾಕಿ: ಮೊದಲು <b>1%</b> ಕಂಡುಹಿಡಿಯಿರಿ, ನಂತರ 100%.",
+  "sw.votes3":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> ಮತಗಳು.",
+  "sw.votes3r":"1%: {P} ÷ {R} = {one}. 100%: {one} × 100 {q} <b>{whole}</b> ಮತಗಳು. (ನಿಜವಾದ ಮತಗಳು ಪೂರ್ಣ ಸಂಖ್ಯೆಗಳು, ಆದ್ದರಿಂದ ಶೇಕಡಾವನ್ನು ಪೂರ್ಣಾಂಕಗೊಳಿಸಲಾಗಿತ್ತು.)",
+  "sw.votes4":"ಪರಿಶೀಲಿಸಿ: {whole} ಎಂಬುದರ {R}% = {P}.",
+  "sw.tryVotes":"ಪ್ರಯತ್ನಿಸಿ: ಶೇಕಡಾವನ್ನು ಅರ್ಧ ಮಾಡಿ. ಒಟ್ಟು ಇಮ್ಮಡಿಯಾಗುತ್ತದೆ.",
+  "sw.err1":"ಒಂದು ವಸ್ತುವಿನ ನಿಜವಾದ ತೂಕ {P} g, ಆದರೆ ತಕ್ಕಡಿ ತೋರಿಸುವುದು {meas} g.",
+  "sw.err2":"<b>ಶೇಕಡಾ ದೋಷ</b> ತಪ್ಪನ್ನು ನಿಜ ಬೆಲೆಯೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ: ದೋಷ ÷ ನಿಜ ಬೆಲೆ × 100.",
+  "sw.err3":"ದೋಷ: {meas} − {P} = {diff} g. ಶೇಕಡಾ ದೋಷ: {diff} ÷ {P} × 100 = <b>{R}%</b>.",
+  "sw.err4":"ಅದೇ ದೋಷ ದೊಡ್ಡ ಮೊತ್ತಕ್ಕಿಂತ ಸಣ್ಣ ಮೊತ್ತದಲ್ಲಿ ಹೆಚ್ಚು ಮುಖ್ಯವಾಗುತ್ತದೆ.",
+  "sw.tryErr":"ಪ್ರಯತ್ನಿಸಿ: ದೋಷವನ್ನು 0% ಮಾಡಿ. ತಕ್ಕಡಿ ನಿಖರವಾಗಿ ತೋರಿಸುತ್ತದೆ."
  }
 },
 // words a teacher may type, by language: law = the topic, ex.<id> = each example, param = "double the …" words, other groups are read by parse()

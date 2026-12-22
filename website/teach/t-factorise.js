@@ -25,17 +25,18 @@ examples:[
 calc(p){ const m=Math.round(p.m), P=Math.round(p.p), Q=Math.round(p.q), a=m, b=m*Q+P, c=P*Q;
   return {m,P,Q,a,b,c,ac:a*c,u:m*Q,v:P,e:poly(a,b,c),f1:fac(m,P),f2:fac(1,Q),r1:-P/m,r2:-Q,A10:(10*m+P)*(10+Q)}; },
 vals(p,r,ex){ return [[tx('v.e'),r.e],[tx('v.f'),`(${r.f1})(${r.f2})`],['a × c',`${fmt(r.a)} × ${fmt(r.c)} = ${fmt(r.ac)}`],[tx('v.pair'),`${fmt(r.u)}, ${fmt(r.v)}`],[tx('v.roots'),`x = ${fmt(r.r1)}, x = ${fmt(r.r2)}`]]; },
-simple(p,r,ex){ const out=[], f=v=>String(fmt(v)).replace(/-/g,'−'), br=v=>v<0?'('+f(v)+')':f(v), F1=r.f1.replace(/-/g,'−'), F2=r.f2.replace(/-/g,'−'), E=r.e.replace(/-/g,'−'), nx=Math.abs(r.u)+Math.abs(r.v), nu=Math.abs(r.c);
-  out.push({garden:'A square garden x m on each side gets extra strips, so it becomes a rectangle.',tiles:'Square floor tiles are laid out in a rectangle with sides that depend on x.',
-    box:'A box designer needs a rectangle whose area depends on a length x.',puzzle:'A rectangle puzzle: its area is a rule in x, but what are its sides?'}[ex.id]+` Its sides are (${F1}) and (${F2}). (x² means x times x.)`);
-  out.push('<b>Factorising</b> undoes multiplying out: it writes the area rule as two brackets (the sides) multiplied.');
-  out.push(`Multiply out: (${F1}) × (${F2}) = <b>${E}</b>. On the board that is ${r.m} big blue square${r.m>1?'s':''} (x²), ${nx} green strip${nx===1?'':'s'} (x) and ${nu} small yellow square${nu===1?'':'s'}`+(r.c<0||r.P<0||r.Q<0?'; red pieces count as minus':'')+'.');
-  out.push(`Going back: find two numbers that multiply to ${f(r.a)} × ${br(r.c)} = ${f(r.ac)} and add to ${f(r.b)}. They are <b>${f(r.u)}</b> and <b>${f(r.v)}</b>.`);
-  out.push({garden:`If x = 10 m, the area is ${br(10*r.m+r.P)} × ${br(10+r.Q)} = ${f(r.A10)} m².`+(r.A10<=0?' Zero or less: impossible for a real garden.':''),
-    tiles:r.m===1&&r.P===r.Q?`Both brackets are the same, so the tiles make a perfect <b>square</b>: (${F2}) times itself.`:'The two brackets differ, so the tiles make a rectangle, not a square.',
-    box:`So the designer reads off the sides: ${F1} by ${F2}.`,
-    puzzle:`The area is 0 when a bracket is 0: x = ${f(r.r1)} or x = ${f(r.r2)}.`}[ex.id]);
-  out.push('Try it: change q and watch the green strips and yellow squares rearrange into a new rectangle.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], f=v=>String(fmt(v)).replace(/-/g,'−'), br=v=>v<0?'('+f(v)+')':f(v), F1=r.f1.replace(/-/g,'−'), F2=r.f2.replace(/-/g,'−'), E=r.e.replace(/-/g,'−'), nx=Math.abs(r.u)+Math.abs(r.v), nu=Math.abs(r.c), S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  out.push(S('ex.'+ex.id,{f1:F1,f2:F2}));
+  out.push(S('idea'));
+  const mv={f1:F1,f2:F2,e:E,sq:S(r.m>1?'sqN':'sq1',{n:r.m}),st:S(nx===1?'st1':'stN',{n:nx}),ys:S(nu===1?'ys1':'ysN',{n:nu})};
+  out.push(S(r.c<0||r.P<0||r.Q<0?'multRed':'mult',mv));
+  out.push(S('back',{a:f(r.a),c:br(r.c),ac:f(r.ac),b:f(r.b),u:f(r.u),v:f(r.v)}));
+  out.push(ex.id==='garden'?S(r.A10<=0?'gardenBad':'garden',{w:br(10*r.m+r.P),h:br(10+r.Q),A:f(r.A10)}):
+    ex.id==='tiles'?(r.m===1&&r.P===r.Q?S('tilesSq',{f2:F2}):S('tilesRect')):
+    ex.id==='box'?S('box',{f1:F1,f2:F2}):S('puzzle',{r1:f(r.r1),r2:f(r.r2)}));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const o={f1:r.f1,f2:r.f2,e:r.e,ac:fmt(r.ac),b:fmt(r.b),u:fmt(r.u),v:fmt(r.v),m:r.m,nx:Math.abs(r.u)+Math.abs(r.v),nu:Math.abs(r.c),r1:fmt(r.r1),r2:fmt(r.r2),A:fmt(r.A10)};
   return [tx('t1',o),tx('t2',o),tx('t3',o),tx('t4.'+ex.id,o)]; },
@@ -125,7 +126,28 @@ i18n:{
   "q2":"Factorise {e}.",
   "s2a":"Two numbers with product {c} and sum {b}: {u} and {v}.",
   "q4":"A rectangle has area {e} m². One side is ({f}) m. Find the other side.",
-  "und.f":"{e} = {f}","und.no":"{e} does not split into (mx + p)(x + q) with whole numbers on this board"
+  "und.f":"{e} = {f}","und.no":"{e} does not split into (mx + p)(x + q) with whole numbers on this board",
+  "sw.ex.garden":"A square garden x m on each side gets extra strips, so it becomes a rectangle. Its sides are ({f1}) and ({f2}). (x² means x times x.)",
+  "sw.ex.tiles":"Square floor tiles are laid out in a rectangle with sides that depend on x. Its sides are ({f1}) and ({f2}). (x² means x times x.)",
+  "sw.ex.box":"A box designer needs a rectangle whose area depends on a length x. Its sides are ({f1}) and ({f2}). (x² means x times x.)",
+  "sw.ex.puzzle":"A rectangle puzzle: its area is a rule in x, but what are its sides? Its sides are ({f1}) and ({f2}). (x² means x times x.)",
+  "sw.idea":"<b>Factorising</b> undoes multiplying out: it writes the area rule as two brackets (the sides) multiplied.",
+  "sw.sq1":"{n} big blue square",
+  "sw.sqN":"{n} big blue squares",
+  "sw.st1":"{n} green strip",
+  "sw.stN":"{n} green strips",
+  "sw.ys1":"{n} small yellow square",
+  "sw.ysN":"{n} small yellow squares",
+  "sw.mult":"Multiply out: ({f1}) × ({f2}) = <b>{e}</b>. On the board that is {sq} (x²), {st} (x) and {ys}.",
+  "sw.multRed":"Multiply out: ({f1}) × ({f2}) = <b>{e}</b>. On the board that is {sq} (x²), {st} (x) and {ys}; red pieces count as minus.",
+  "sw.back":"Going back: find two numbers that multiply to {a} × {c} = {ac} and add to {b}. They are <b>{u}</b> and <b>{v}</b>.",
+  "sw.garden":"If x = 10 m, the area is {w} × {h} = {A} m².",
+  "sw.gardenBad":"If x = 10 m, the area is {w} × {h} = {A} m². Zero or less: impossible for a real garden.",
+  "sw.tilesSq":"Both brackets are the same, so the tiles make a perfect <b>square</b>: ({f2}) times itself.",
+  "sw.tilesRect":"The two brackets differ, so the tiles make a rectangle, not a square.",
+  "sw.box":"So the designer reads off the sides: {f1} by {f2}.",
+  "sw.puzzle":"The area is 0 when a bracket is 0: x = {r1} or x = {r2}.",
+  "sw.try":"Try it: change q and watch the green strips and yellow squares rearrange into a new rectangle."
  },
  es:{
   "name":"Factorización de cuadráticas",
@@ -146,7 +168,28 @@ i18n:{
   "q2":"Factoriza {e}.",
   "s2a":"Dos números con producto {c} y suma {b}: {u} y {v}.",
   "q4":"Un rectángulo tiene un área de {e} m². Un lado mide ({f}) m. Halla el otro lado.",
-  "und.f":"{e} = {f}","und.no":"{e} no se puede escribir como (mx + p)(x + q) con números enteros en esta pizarra"
+  "und.f":"{e} = {f}","und.no":"{e} no se puede escribir como (mx + p)(x + q) con números enteros en esta pizarra",
+  "sw.ex.garden":"Un jardín cuadrado de x m de lado recibe franjas extra, así que se convierte en un rectángulo. Sus lados son ({f1}) y ({f2}). (x² significa x por x.)",
+  "sw.ex.tiles":"Unas baldosas cuadradas se colocan en un rectángulo cuyos lados dependen de x. Sus lados son ({f1}) y ({f2}). (x² significa x por x.)",
+  "sw.ex.box":"Un diseñador de cajas necesita un rectángulo cuya área depende de una longitud x. Sus lados son ({f1}) y ({f2}). (x² significa x por x.)",
+  "sw.ex.puzzle":"Un rompecabezas del rectángulo: su área es una regla con x, pero ¿cuáles son sus lados? Sus lados son ({f1}) y ({f2}). (x² significa x por x.)",
+  "sw.idea":"<b>Factorizar</b> deshace la multiplicación: escribe la regla del área como dos paréntesis (los lados) multiplicados.",
+  "sw.sq1":"{n} cuadrado azul grande",
+  "sw.sqN":"{n} cuadrados azules grandes",
+  "sw.st1":"{n} tira verde",
+  "sw.stN":"{n} tiras verdes",
+  "sw.ys1":"{n} cuadradito amarillo",
+  "sw.ysN":"{n} cuadraditos amarillos",
+  "sw.mult":"Multiplica: ({f1}) × ({f2}) = <b>{e}</b>. En la pizarra son {sq} (x²), {st} (x) y {ys}.",
+  "sw.multRed":"Multiplica: ({f1}) × ({f2}) = <b>{e}</b>. En la pizarra son {sq} (x²), {st} (x) y {ys}; las piezas rojas cuentan como menos.",
+  "sw.back":"Al revés: busca dos números que multiplicados den {a} × {c} = {ac} y sumados den {b}. Son <b>{u}</b> y <b>{v}</b>.",
+  "sw.garden":"Si x = 10 m, el área es {w} × {h} = {A} m².",
+  "sw.gardenBad":"Si x = 10 m, el área es {w} × {h} = {A} m². Cero o menos: imposible para un jardín de verdad.",
+  "sw.tilesSq":"Los dos paréntesis son iguales, así que las baldosas forman un <b>cuadrado</b> perfecto: ({f2}) por sí mismo.",
+  "sw.tilesRect":"Los dos paréntesis son distintos, así que las baldosas forman un rectángulo, no un cuadrado.",
+  "sw.box":"Así el diseñador lee los lados: {f1} por {f2}.",
+  "sw.puzzle":"El área es 0 cuando un paréntesis vale 0: x = {r1} o x = {r2}.",
+  "sw.try":"Pruébalo: cambia q y mira cómo las tiras verdes y los cuadraditos amarillos se reordenan en un nuevo rectángulo."
  },
  hi:{
   "name":"द्विघात व्यंजकों के गुणनखंड",
@@ -167,7 +210,28 @@ i18n:{
   "q2":"{e} के गुणनखंड कीजिए।",
   "s2a":"ऐसी दो संख्याएँ जिनका गुणनफल {c} और योग {b} है: {u} और {v}।",
   "q4":"एक आयत का क्षेत्रफल {e} m² है। एक भुजा ({f}) m है। दूसरी भुजा ज्ञात कीजिए।",
-  "und.f":"{e} = {f}","und.no":"इस बोर्ड पर {e} को पूर्ण संख्याओं वाले (mx + p)(x + q) में नहीं तोड़ा जा सकता"
+  "und.f":"{e} = {f}","und.no":"इस बोर्ड पर {e} को पूर्ण संख्याओं वाले (mx + p)(x + q) में नहीं तोड़ा जा सकता",
+  "sw.ex.garden":"x m भुजा वाले एक वर्गाकार बगीचे में अतिरिक्त पट्टियाँ जुड़ती हैं, इसलिए वह आयत बन जाता है। उसकी भुजाएँ ({f1}) और ({f2}) हैं। (x² का अर्थ है x गुणा x।)",
+  "sw.ex.tiles":"वर्गाकार फ़र्श की टाइलें एक आयत में बिछाई जाती हैं, जिसकी भुजाएँ x पर निर्भर हैं। उसकी भुजाएँ ({f1}) और ({f2}) हैं। (x² का अर्थ है x गुणा x।)",
+  "sw.ex.box":"डिब्बा बनाने वाले को ऐसा आयत चाहिए जिसका क्षेत्रफल एक लंबाई x पर निर्भर हो। उसकी भुजाएँ ({f1}) और ({f2}) हैं। (x² का अर्थ है x गुणा x।)",
+  "sw.ex.puzzle":"आयत की पहेली: उसका क्षेत्रफल x का एक नियम है, पर उसकी भुजाएँ क्या हैं? उसकी भुजाएँ ({f1}) और ({f2}) हैं। (x² का अर्थ है x गुणा x।)",
+  "sw.idea":"<b>गुणनखंड</b> करना गुणा को उल्टा करता है: यह क्षेत्रफल के नियम को दो कोष्ठकों (भुजाओं) के गुणा के रूप में लिखता है।",
+  "sw.sq1":"{n} बड़ा नीला वर्ग",
+  "sw.sqN":"{n} बड़े नीले वर्ग",
+  "sw.st1":"{n} हरी पट्टी",
+  "sw.stN":"{n} हरी पट्टियाँ",
+  "sw.ys1":"{n} छोटा पीला वर्ग",
+  "sw.ysN":"{n} छोटे पीले वर्ग",
+  "sw.mult":"गुणा करके खोलिए: ({f1}) × ({f2}) = <b>{e}</b>। बोर्ड पर यह {sq} (x²), {st} (x) और {ys} है।",
+  "sw.multRed":"गुणा करके खोलिए: ({f1}) × ({f2}) = <b>{e}</b>। बोर्ड पर यह {sq} (x²), {st} (x) और {ys} है; लाल टुकड़े घटाने (ऋण) वाले गिने जाते हैं।",
+  "sw.back":"उल्टा चलिए: ऐसी दो संख्याएँ ढूँढिए जिनका गुणनफल {a} × {c} = {ac} हो और योग {b} हो। वे <b>{u}</b> और <b>{v}</b> हैं।",
+  "sw.garden":"अगर x = 10 m, तो क्षेत्रफल {w} × {h} = {A} m² है।",
+  "sw.gardenBad":"अगर x = 10 m, तो क्षेत्रफल {w} × {h} = {A} m² है। शून्य या उससे कम: असली बगीचे के लिए असंभव।",
+  "sw.tilesSq":"दोनों कोष्ठक एक जैसे हैं, इसलिए टाइलें एक पूर्ण <b>वर्ग</b> बनाती हैं: ({f2}) गुणा खुद ({f2})।",
+  "sw.tilesRect":"दोनों कोष्ठक अलग हैं, इसलिए टाइलें आयत बनाती हैं, वर्ग नहीं।",
+  "sw.box":"तो डिज़ाइनर भुजाएँ पढ़ लेता है: {f1} और {f2}।",
+  "sw.puzzle":"जब कोई कोष्ठक 0 हो, तब क्षेत्रफल 0 होता है: x = {r1} या x = {r2}।",
+  "sw.try":"करके देखिए: q बदलिए और देखिए कि हरी पट्टियाँ और पीले वर्ग कैसे एक नए आयत में सज जाते हैं।"
  },
  te:{
   "name":"వర్గ సమాసాల కారణాంకాలు",
@@ -188,7 +252,28 @@ i18n:{
   "q2":"{e} ను కారణాంకాలుగా విభజించండి.",
   "s2a":"లబ్ధం {c}, మొత్తం {b} అయ్యే రెండు సంఖ్యలు: {u}, {v}.",
   "q4":"ఒక దీర్ఘచతురస్ర వైశాల్యం {e} m². ఒక భుజం ({f}) m. రెండో భుజం కనుగొనండి.",
-  "und.f":"{e} = {f}","und.no":"ఈ బోర్డుపై {e} ను పూర్ణసంఖ్యలతో (mx + p)(x + q) గా విభజించలేం"
+  "und.f":"{e} = {f}","und.no":"ఈ బోర్డుపై {e} ను పూర్ణసంఖ్యలతో (mx + p)(x + q) గా విభజించలేం",
+  "sw.ex.garden":"ప్రతి భుజం x m ఉన్న ఒక చతురస్రాకార తోటకు అదనపు పట్టీలు కలుస్తాయి, కాబట్టి అది దీర్ఘచతురస్రం అవుతుంది. దాని భుజాలు ({f1}), ({f2}). (x² అంటే x గుణించు x.)",
+  "sw.ex.tiles":"చతురస్రాకార నేల పలకలను ఒక దీర్ఘచతురస్రంగా పరుస్తారు; దాని భుజాలు x మీద ఆధారపడతాయి. దాని భుజాలు ({f1}), ({f2}). (x² అంటే x గుణించు x.)",
+  "sw.ex.box":"పెట్టె రూపకర్తకు ఒక దీర్ఘచతురస్రం కావాలి; దాని వైశాల్యం ఒక పొడవు x మీద ఆధారపడుతుంది. దాని భుజాలు ({f1}), ({f2}). (x² అంటే x గుణించు x.)",
+  "sw.ex.puzzle":"దీర్ఘచతురస్ర పజిల్: దాని వైశాల్యం x తో ఒక నియమం, కానీ దాని భుజాలు ఏమిటి? దాని భుజాలు ({f1}), ({f2}). (x² అంటే x గుణించు x.)",
+  "sw.idea":"<b>కారణాంకాలుగా విభజించడం</b> గుణకారాన్ని వెనక్కి తిప్పుతుంది: వైశాల్య నియమాన్ని రెండు బ్రాకెట్ల (భుజాల) గుణకారంగా రాస్తుంది.",
+  "sw.sq1":"{n} పెద్ద నీలి చతురస్రం",
+  "sw.sqN":"{n} పెద్ద నీలి చతురస్రాలు",
+  "sw.st1":"{n} ఆకుపచ్చ పట్టీ",
+  "sw.stN":"{n} ఆకుపచ్చ పట్టీలు",
+  "sw.ys1":"{n} చిన్న పసుపు చతురస్రం",
+  "sw.ysN":"{n} చిన్న పసుపు చతురస్రాలు",
+  "sw.mult":"గుణించి విస్తరించండి: ({f1}) × ({f2}) = <b>{e}</b>. బోర్డుపై ఇవి: {sq} (x²), {st} (x), {ys}.",
+  "sw.multRed":"గుణించి విస్తరించండి: ({f1}) × ({f2}) = <b>{e}</b>. బోర్డుపై ఇవి: {sq} (x²), {st} (x), {ys}. ఎరుపు ముక్కలు తీసివేతగా (రుణంగా) లెక్కిస్తారు.",
+  "sw.back":"వెనక్కి వెళ్తే: గుణిస్తే {a} × {c} = {ac}, కలిపితే {b} వచ్చే రెండు సంఖ్యలు వెతకండి. అవి <b>{u}</b>, <b>{v}</b>.",
+  "sw.garden":"x = 10 m అయితే, వైశాల్యం {w} × {h} = {A} m².",
+  "sw.gardenBad":"x = 10 m అయితే, వైశాల్యం {w} × {h} = {A} m². సున్నా లేదా అంతకంటే తక్కువ: నిజమైన తోటకు అసాధ్యం.",
+  "sw.tilesSq":"రెండు బ్రాకెట్లూ ఒకటే, కాబట్టి పలకలు పూర్ణ <b>చతురస్రం</b> ఏర్పరుస్తాయి: ({f2}) × ({f2}).",
+  "sw.tilesRect":"రెండు బ్రాకెట్లూ వేరు వేరు, కాబట్టి పలకలు చతురస్రం కాదు, దీర్ఘచతురస్రం ఏర్పరుస్తాయి.",
+  "sw.box":"కాబట్టి రూపకర్త భుజాలను నేరుగా చదువుతారు: ఒక భుజం {f1}, మరో భుజం {f2}.",
+  "sw.puzzle":"ఏదైనా ఒక బ్రాకెట్ 0 అయినప్పుడు వైశాల్యం 0: x = {r1} లేదా x = {r2}.",
+  "sw.try":"ప్రయత్నించండి: q మార్చి, ఆకుపచ్చ పట్టీలు, పసుపు చతురస్రాలు కొత్త దీర్ఘచతురస్రంగా ఎలా సర్దుకుంటాయో చూడండి."
  },
  ta:{
   "name":"இருபடிக் கோவைகளைக் காரணிப்படுத்தல்",
@@ -209,7 +294,28 @@ i18n:{
   "q2":"{e}-ஐக் காரணிப்படுத்துக.",
   "s2a":"பெருக்கற்பலன் {c}, கூடுதல் {b} உள்ள இரு எண்கள்: {u}, {v}.",
   "q4":"ஒரு செவ்வகத்தின் பரப்பு {e} m². ஒரு பக்கம் ({f}) m. மற்றொரு பக்கத்தைக் காண்க.",
-  "und.f":"{e} = {f}","und.no":"இந்தப் பலகையில் {e}-ஐ முழு எண்களுடன் (mx + p)(x + q) ஆகப் பிரிக்க முடியாது"
+  "und.f":"{e} = {f}","und.no":"இந்தப் பலகையில் {e}-ஐ முழு எண்களுடன் (mx + p)(x + q) ஆகப் பிரிக்க முடியாது",
+  "sw.ex.garden":"ஒவ்வொரு பக்கமும் x m உள்ள ஒரு சதுரத் தோட்டத்தில் கூடுதல் பட்டைகள் சேர்கின்றன, எனவே அது செவ்வகமாகிறது. அதன் பக்கங்கள் ({f1}), ({f2}). (x² என்றால் x பெருக்கல் x.)",
+  "sw.ex.tiles":"சதுரத் தரை ஓடுகள் ஒரு செவ்வகமாகப் பதிக்கப்படுகின்றன; அதன் பக்கங்கள் x-ஐப் பொறுத்தவை. அதன் பக்கங்கள் ({f1}), ({f2}). (x² என்றால் x பெருக்கல் x.)",
+  "sw.ex.box":"பெட்டி வடிவமைப்பாளருக்கு ஒரு செவ்வகம் தேவை; அதன் பரப்பு ஒரு நீளம் x-ஐப் பொறுத்தது. அதன் பக்கங்கள் ({f1}), ({f2}). (x² என்றால் x பெருக்கல் x.)",
+  "sw.ex.puzzle":"செவ்வகப் புதிர்: அதன் பரப்பு x உள்ள ஒரு விதி, ஆனால் அதன் பக்கங்கள் என்ன? அதன் பக்கங்கள் ({f1}), ({f2}). (x² என்றால் x பெருக்கல் x.)",
+  "sw.idea":"<b>காரணிப்படுத்தல்</b> பெருக்கலைத் திருப்பிச் செய்கிறது: பரப்பு விதியை இரண்டு அடைப்புக்குறிகளின் (பக்கங்களின்) பெருக்கலாக எழுதுகிறது.",
+  "sw.sq1":"{n} பெரிய நீலச் சதுரம்",
+  "sw.sqN":"{n} பெரிய நீலச் சதுரங்கள்",
+  "sw.st1":"{n} பச்சைப் பட்டை",
+  "sw.stN":"{n} பச்சைப் பட்டைகள்",
+  "sw.ys1":"{n} சிறிய மஞ்சள் சதுரம்",
+  "sw.ysN":"{n} சிறிய மஞ்சள் சதுரங்கள்",
+  "sw.mult":"பெருக்கி விரியுங்கள்: ({f1}) × ({f2}) = <b>{e}</b>. பலகையில் இவை: {sq} (x²), {st} (x), {ys}.",
+  "sw.multRed":"பெருக்கி விரியுங்கள்: ({f1}) × ({f2}) = <b>{e}</b>. பலகையில் இவை: {sq} (x²), {st} (x), {ys}. சிவப்புத் துண்டுகள் கழித்தலாக (குறையாக) எண்ணப்படும்.",
+  "sw.back":"திரும்பிச் செல்ல: பெருக்கினால் {a} × {c} = {ac}, கூட்டினால் {b} வரும் இரண்டு எண்களைக் கண்டுபிடியுங்கள். அவை <b>{u}</b>, <b>{v}</b>.",
+  "sw.garden":"x = 10 m எனில், பரப்பு {w} × {h} = {A} m².",
+  "sw.gardenBad":"x = 10 m எனில், பரப்பு {w} × {h} = {A} m². பூஜ்ஜியம் அல்லது அதைவிடக் குறைவு: உண்மையான தோட்டத்துக்கு இயலாது.",
+  "sw.tilesSq":"இரண்டு அடைப்புக்குறிகளும் ஒன்றே, எனவே ஓடுகள் ஒரு முழு <b>சதுரம்</b> அமைக்கின்றன: ({f2}) × ({f2}).",
+  "sw.tilesRect":"இரண்டு அடைப்புக்குறிகளும் வேறுவேறு, எனவே ஓடுகள் சதுரம் அல்ல, செவ்வகம் அமைக்கின்றன.",
+  "sw.box":"எனவே வடிவமைப்பாளர் பக்கங்களை நேரடியாகப் படிக்கிறார்: ஒரு பக்கம் {f1}, மற்றொரு பக்கம் {f2}.",
+  "sw.puzzle":"ஏதாவது ஓர் அடைப்புக்குறி 0 ஆகும்போது பரப்பு 0: x = {r1} அல்லது x = {r2}.",
+  "sw.try":"முயன்று பாருங்கள்: q-ஐ மாற்றி, பச்சைப் பட்டைகளும் மஞ்சள் சதுரங்களும் புதிய செவ்வகமாக எப்படி அடுக்கப்படுகின்றன என்று பாருங்கள்."
  },
  kn:{
   "name":"ವರ್ಗ ಸಮೀಕರಣದ ಅಪವರ್ತನ",
@@ -230,7 +336,28 @@ i18n:{
   "q2":"{e} ಅನ್ನು ಅಪವರ್ತಿಸಿ.",
   "s2a":"ಗುಣಲಬ್ಧ {c}, ಮೊತ್ತ {b} ಆಗುವ ಎರಡು ಸಂಖ್ಯೆಗಳು: {u} ಮತ್ತು {v}.",
   "q4":"ಒಂದು ಆಯತದ ವಿಸ್ತೀರ್ಣ {e} m². ಒಂದು ಬಾಹು ({f}) m. ಇನ್ನೊಂದು ಬಾಹು ಕಂಡುಹಿಡಿಯಿರಿ.",
-  "und.f":"{e} = {f}","und.no":"ಈ ಫಲಕದಲ್ಲಿ {e} ಅನ್ನು ಪೂರ್ಣಾಂಕಗಳಿಂದ (mx + p)(x + q) ಆಗಿ ಒಡೆಯಲಾಗುವುದಿಲ್ಲ"
+  "und.f":"{e} = {f}","und.no":"ಈ ಫಲಕದಲ್ಲಿ {e} ಅನ್ನು ಪೂರ್ಣಾಂಕಗಳಿಂದ (mx + p)(x + q) ಆಗಿ ಒಡೆಯಲಾಗುವುದಿಲ್ಲ",
+  "sw.ex.garden":"ಪ್ರತಿ ಬಾಹು x m ಇರುವ ಒಂದು ಚೌಕಾಕಾರದ ತೋಟಕ್ಕೆ ಹೆಚ್ಚುವರಿ ಪಟ್ಟಿಗಳು ಸೇರುತ್ತವೆ, ಆದ್ದರಿಂದ ಅದು ಆಯತವಾಗುತ್ತದೆ. ಅದರ ಬಾಹುಗಳು ({f1}) ಮತ್ತು ({f2}). (x² ಎಂದರೆ x ಗುಣಿಸು x.)",
+  "sw.ex.tiles":"ಚೌಕಾಕಾರದ ನೆಲದ ಹೆಂಚುಗಳನ್ನು ಒಂದು ಆಯತವಾಗಿ ಹಾಸಲಾಗುತ್ತದೆ; ಅದರ ಬಾಹುಗಳು x ಮೇಲೆ ಅವಲಂಬಿತ. ಅದರ ಬಾಹುಗಳು ({f1}) ಮತ್ತು ({f2}). (x² ಎಂದರೆ x ಗುಣಿಸು x.)",
+  "sw.ex.box":"ಪೆಟ್ಟಿಗೆ ವಿನ್ಯಾಸಕರಿಗೆ ಒಂದು ಆಯತ ಬೇಕು; ಅದರ ವಿಸ್ತೀರ್ಣ ಒಂದು ಉದ್ದ x ಮೇಲೆ ಅವಲಂಬಿತ. ಅದರ ಬಾಹುಗಳು ({f1}) ಮತ್ತು ({f2}). (x² ಎಂದರೆ x ಗುಣಿಸು x.)",
+  "sw.ex.puzzle":"ಆಯತದ ಒಗಟು: ಅದರ ವಿಸ್ತೀರ್ಣ x ಇರುವ ಒಂದು ನಿಯಮ, ಆದರೆ ಅದರ ಬಾಹುಗಳು ಯಾವುವು? ಅದರ ಬಾಹುಗಳು ({f1}) ಮತ್ತು ({f2}). (x² ಎಂದರೆ x ಗುಣಿಸು x.)",
+  "sw.idea":"<b>ಅಪವರ್ತನ</b> ಗುಣಾಕಾರವನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ: ವಿಸ್ತೀರ್ಣದ ನಿಯಮವನ್ನು ಎರಡು ಆವರಣಗಳ (ಬಾಹುಗಳ) ಗುಣಾಕಾರವಾಗಿ ಬರೆಯುತ್ತದೆ.",
+  "sw.sq1":"{n} ದೊಡ್ಡ ನೀಲಿ ಚೌಕ",
+  "sw.sqN":"{n} ದೊಡ್ಡ ನೀಲಿ ಚೌಕಗಳು",
+  "sw.st1":"{n} ಹಸಿರು ಪಟ್ಟಿ",
+  "sw.stN":"{n} ಹಸಿರು ಪಟ್ಟಿಗಳು",
+  "sw.ys1":"{n} ಸಣ್ಣ ಹಳದಿ ಚೌಕ",
+  "sw.ysN":"{n} ಸಣ್ಣ ಹಳದಿ ಚೌಕಗಳು",
+  "sw.mult":"ಗುಣಿಸಿ ವಿಸ್ತರಿಸಿ: ({f1}) × ({f2}) = <b>{e}</b>. ಫಲಕದಲ್ಲಿ ಇವು: {sq} (x²), {st} (x), {ys}.",
+  "sw.multRed":"ಗುಣಿಸಿ ವಿಸ್ತರಿಸಿ: ({f1}) × ({f2}) = <b>{e}</b>. ಫಲಕದಲ್ಲಿ ಇವು: {sq} (x²), {st} (x), {ys}. ಕೆಂಪು ತುಂಡುಗಳನ್ನು ಕಳೆಯುವಿಕೆ (ಋಣ) ಎಂದು ಎಣಿಸಲಾಗುತ್ತದೆ.",
+  "sw.back":"ಹಿಂದಕ್ಕೆ ಹೋಗಲು: ಗುಣಿಸಿದರೆ {a} × {c} = {ac}, ಕೂಡಿಸಿದರೆ {b} ಬರುವ ಎರಡು ಸಂಖ್ಯೆಗಳನ್ನು ಹುಡುಕಿ. ಅವು <b>{u}</b> ಮತ್ತು <b>{v}</b>.",
+  "sw.garden":"x = 10 m ಆದರೆ, ವಿಸ್ತೀರ್ಣ {w} × {h} = {A} m².",
+  "sw.gardenBad":"x = 10 m ಆದರೆ, ವಿಸ್ತೀರ್ಣ {w} × {h} = {A} m². ಸೊನ್ನೆ ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ: ನಿಜವಾದ ತೋಟಕ್ಕೆ ಅಸಾಧ್ಯ.",
+  "sw.tilesSq":"ಎರಡೂ ಆವರಣಗಳು ಒಂದೇ, ಆದ್ದರಿಂದ ಹೆಂಚುಗಳು ಪೂರ್ಣ <b>ಚೌಕ</b> ರಚಿಸುತ್ತವೆ: ({f2}) × ({f2}).",
+  "sw.tilesRect":"ಎರಡು ಆವರಣಗಳು ಬೇರೆ ಬೇರೆ, ಆದ್ದರಿಂದ ಹೆಂಚುಗಳು ಚೌಕವಲ್ಲ, ಆಯತ ರಚಿಸುತ್ತವೆ.",
+  "sw.box":"ಆದ್ದರಿಂದ ವಿನ್ಯಾಸಕರು ಬಾಹುಗಳನ್ನು ನೇರವಾಗಿ ಓದುತ್ತಾರೆ: ಒಂದು ಬಾಹು {f1}, ಇನ್ನೊಂದು ಬಾಹು {f2}.",
+  "sw.puzzle":"ಯಾವುದಾದರೂ ಒಂದು ಆವರಣ 0 ಆದಾಗ ವಿಸ್ತೀರ್ಣ 0: x = {r1} ಅಥವಾ x = {r2}.",
+  "sw.try":"ಪ್ರಯತ್ನಿಸಿ: q ಬದಲಿಸಿ, ಹಸಿರು ಪಟ್ಟಿಗಳು ಮತ್ತು ಹಳದಿ ಚೌಕಗಳು ಹೊಸ ಆಯತವಾಗಿ ಹೇಗೆ ಜೋಡಣೆಯಾಗುತ್ತವೆ ಎಂದು ನೋಡಿ."
  }
 },
 // words a teacher may type: law = the topic, ex.<id> = each example; fcw = route boost (factorising, not solving)

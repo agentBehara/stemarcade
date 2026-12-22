@@ -44,26 +44,27 @@ vals(p,r0,ex){ if(ex.id==='ruler'){ const u=this.rul(p); return [[tx('v.start'),
     [tx('v.cor'),fd(r.cor,r.d)+' mm'],[tx('v.mean'),fd(r.mean,r.d+1)+' ± '+fd(r.dA,r.d+1)+' mm'],[tx('v.rel'),fmt(r.rel,2)+' %'],[tx('v.sf'),String(r.sf)]]; },
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
 // "In simple words" for students (English): short steps, everyday words, the board's live numbers. Shown above the full explanation.
-simple(p,r0,ex){ const out=[];
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r0,ex){ const out=[], S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
   if(ex.id==='ruler'||ex.id==='thread'){ const u=this.rul(p), cm=fmt(u.cm,2);
     if(ex.id==='ruler'){ const z=fmt(u.z), e=fmt(u.end/10,2);
-      out.push(u.z?`An eraser lies on a ruler whose zero end is broken. It starts at the ${z} cm mark and ends at the ${e} cm mark (cm, centimetres).`:`An eraser lies on a ruler. It starts at the 0 mark and ends at the ${e} cm mark (cm, centimetres).`);
-      out.push(`<b>Length</b> = where it ends − where it starts. The tiny marks are mm (millimetres): 10 mm make 1 cm, and 100 cm make 1 m.`);
-      out.push(`${e} − ${z} = <b>${cm} cm</b>, which is ${fmt(u.L,1)} mm.`);
-      out.push(u.sp?`Your eye is leaning to one side, so you would read about ${fmt(u.par,1)} mm too much. This is called <b>parallax</b>: always look straight down at the mark.`:`Your eye is straight above the mark, so there is no extra error from looking at a slant.`);
-      out.push(`Try it: change the start mark with the second slider. The blue start label moves, but the length stays ${cm} cm.`); }
-    else { out.push(`A road on a map is curvy. A thread is laid along it, then pulled straight on a ruler: it is ${cm} cm long.`);
-      out.push(`A ruler only measures straight lines, so the <b>thread</b> bends along the curves for us. The <b>map scale</b> "1 cm = 2 km" means every 1 cm on the map is 2 km of real road.`);
-      out.push(`${cm} × 2 = <b>${fmt(u.km,2)} km</b> of real road.`);
-      out.push(`Try it: move the first slider and watch the pink thread and the real road length change.`); }
+      out.push(u.z?S('rul1z',{z,e}):S('rul1',{e}));
+      out.push(S('rul2'));
+      out.push(S('rul3',{e,z,cm,mm:fmt(u.L,1)}));
+      out.push(u.sp?S('rulPar',{par:fmt(u.par,1)}):S('rulStraight'));
+      out.push(S('tryRul',{cm})); }
+    else { out.push(S('thr1',{cm}));
+      out.push(S('thr2'));
+      out.push(S('thr3',{cm,km:fmt(u.km,2)}));
+      out.push(S('tryThr')); }
     return out; }
-  const r=this.full(p,ex), L=v=>fd(v,r.d), ins=r.ver?'vernier caliper (a sliding ruler with a tiny extra scale)':'screw gauge (a screw that closes on the object)';
-  const what={coin:'the width of a coin',wire:'the thickness of a copper wire',bangle:'the inside width of a bangle',tablet:'the thickness of a tablet'}[r.id];
-  out.push(`A ${ins} measures ${what}. Its <b>least count</b>, the smallest step it can show, is ${L(r.LC)} mm (millimetres).`);
-  out.push(`Read the big scale first: ${fd(r.msr,r.ver?0:1)} mm. Then find the small-scale line that matches: number ${r.n}. Add them: ${fd(r.msr,r.ver?0:1)} + ${r.n} × ${L(r.LC)} = <b>${L(r.shown)} mm</b>.`);
-  out.push(r.z?`When closed, it already shows ${sgn(r.ze,r.d)} mm instead of 0. This <b>zero error</b> must be taken away: ${L(r.shown)} − (${sgn(r.ze,r.d)}) = <b>${L(r.cor)} mm</b>.`:`When closed it shows exactly 0, so there is no zero error: the answer is <b>${L(r.cor)} mm</b>.`);
-  out.push(r.sp?`Measuring 5 times gives slightly different numbers. Their average (before any zero-error fix) is ${fd(r.mean,r.d+1)} mm, give or take ${fd(r.dA,r.d+1)} mm.`:`Measuring 5 times gives the same number every time, so the readings are very steady.`);
-  out.push(`Try it: move the zero error slider and watch the corrected reading at the bottom of the right panel change.`);
+  const r=this.full(p,ex), L=v=>fd(v,r.d);
+  out.push(S('inst1',{ins:S(r.ver?'insV':'insS'),what:S('w.'+r.id),lc:L(r.LC)}));
+  out.push(S('read',{msr:fd(r.msr,r.ver?0:1),n:r.n,lc:L(r.LC),shown:L(r.shown)}));
+  out.push(r.z?S('zero',{ze:sgn(r.ze,r.d),shown:L(r.shown),cor:L(r.cor)}):S('noZero',{cor:L(r.cor)}));
+  out.push(r.sp?S('spread',{mean:fd(r.mean,r.d+1),dA:fd(r.dA,r.d+1)}):S('steady'));
+  out.push(S('tryInst'));
   return out; },
 talk(p,r0,ex){ if(ex.id==='ruler'||ex.id==='thread'){ const u=this.rul(p), o={z:fmt(u.z),e:fmt(u.end/10,2),cm:fmt(u.cm,2),mm:fmt(u.L,1),m:fmt(u.m,4),par:fmt(u.par,1),km:fmt(u.km,2)};
     return ex.id==='ruler'?[tx('r1',o),tx('r2'),tx(u.sp?'r3p':'r3',o),tx('r4'),tx('r5')]:[tx('h1',o),tx('h2'),tx('r2'),tx('r4')]; }
@@ -266,7 +267,31 @@ i18n:{
   "q7":"A student times one swing of a pendulum five times: {list} s. Find the mean, the mean absolute error and the relative error.",
   "u.rad":"rad",
   "c.zoom":"zoomed scales","c.ms":"main scale","c.vs":"vernier","c.cs":"circular scale","c.target":"accuracy and precision","c.acc":"accurate","c.nacc":"not accurate","c.prec":"precise","c.nprec":"not precise",
-  "c.read":"5 readings","c.mean":"mean","c.rel":"relative error","c.sf":"significant figures","c.reading":"reading","c.cor":"corrected"
+  "c.read":"5 readings","c.mean":"mean","c.rel":"relative error","c.sf":"significant figures","c.reading":"reading","c.cor":"corrected",
+  "sw.rul1z":"An eraser lies on a ruler whose zero end is broken. It starts at the {z} cm mark and ends at the {e} cm mark (cm, centimetres).",
+  "sw.rul1":"An eraser lies on a ruler. It starts at the 0 mark and ends at the {e} cm mark (cm, centimetres).",
+  "sw.rul2":"<b>Length</b> = where it ends − where it starts. The tiny marks are mm (millimetres): 10 mm make 1 cm, and 100 cm make 1 m.",
+  "sw.rul3":"{e} − {z} = <b>{cm} cm</b>, which is {mm} mm.",
+  "sw.rulPar":"Your eye is leaning to one side, so you would read about {par} mm too much. This is called <b>parallax</b>: always look straight down at the mark.",
+  "sw.rulStraight":"Your eye is straight above the mark, so there is no extra error from looking at a slant.",
+  "sw.tryRul":"Try it: change the start mark with the second slider. The blue start label moves, but the length stays {cm} cm.",
+  "sw.thr1":"A road on a map is curvy. A thread is laid along it, then pulled straight on a ruler: it is {cm} cm long.",
+  "sw.thr2":"A ruler only measures straight lines, so the <b>thread</b> bends along the curves for us. The <b>map scale</b> \"1 cm = 2 km\" means every 1 cm on the map is 2 km of real road.",
+  "sw.thr3":"{cm} × 2 = <b>{km} km</b> of real road.",
+  "sw.tryThr":"Try it: move the first slider and watch the pink thread and the real road length change.",
+  "sw.insV":"vernier caliper (a sliding ruler with a tiny extra scale)",
+  "sw.insS":"screw gauge (a screw that closes on the object)",
+  "sw.w.coin":"the width of a coin",
+  "sw.w.wire":"the thickness of a copper wire",
+  "sw.w.bangle":"the inside width of a bangle",
+  "sw.w.tablet":"the thickness of a tablet",
+  "sw.inst1":"A {ins} measures {what}. Its <b>least count</b>, the smallest step it can show, is {lc} mm (millimetres).",
+  "sw.read":"Read the big scale first: {msr} mm. Then find the small-scale line that matches: number {n}. Add them: {msr} + {n} × {lc} = <b>{shown} mm</b>.",
+  "sw.zero":"When closed, it already shows {ze} mm instead of 0. This <b>zero error</b> must be taken away: {shown} − ({ze}) = <b>{cor} mm</b>.",
+  "sw.noZero":"When closed it shows exactly 0, so there is no zero error: the answer is <b>{cor} mm</b>.",
+  "sw.spread":"Measuring 5 times gives slightly different numbers. Their average (before any zero-error fix) is {mean} mm, give or take {dA} mm.",
+  "sw.steady":"Measuring 5 times gives the same number every time, so the readings are very steady.",
+  "sw.tryInst":"Try it: move the zero error slider and watch the corrected reading at the bottom of the right panel change."
  },
  es:{
   "name":"Medición: instrumentos, errores y cifras significativas",
@@ -303,7 +328,31 @@ i18n:{
   "q7":"Un estudiante mide cinco veces una oscilación de un péndulo: {list} s. Halla la media, el error absoluto medio y el error relativo.",
   "u.rad":"radianes",
   "c.zoom":"escalas ampliadas","c.ms":"escala principal","c.vs":"nonio","c.cs":"escala circular","c.target":"exactitud y precisión","c.acc":"exacto","c.nacc":"no exacto","c.prec":"preciso","c.nprec":"no preciso",
-  "c.read":"5 lecturas","c.mean":"media","c.rel":"error relativo","c.sf":"cifras significativas","c.reading":"lectura","c.cor":"corregida"
+  "c.read":"5 lecturas","c.mean":"media","c.rel":"error relativo","c.sf":"cifras significativas","c.reading":"lectura","c.cor":"corregida",
+  "sw.rul1z":"Una goma está sobre una regla cuyo extremo del cero está roto. Empieza en la marca de {z} cm y termina en la de {e} cm (cm, centímetros).",
+  "sw.rul1":"Una goma está sobre una regla. Empieza en la marca 0 y termina en la de {e} cm (cm, centímetros).",
+  "sw.rul2":"<b>Largo</b> = donde termina − donde empieza. Las marcas pequeñitas son mm (milímetros): 10 mm forman 1 cm, y 100 cm forman 1 m.",
+  "sw.rul3":"{e} − {z} = <b>{cm} cm</b>, que son {mm} mm.",
+  "sw.rulPar":"Tu ojo está inclinado hacia un lado, así que leerías unos {par} mm de más. Esto se llama <b>paralaje</b>: mira siempre justo desde arriba de la marca.",
+  "sw.rulStraight":"Tu ojo está justo encima de la marca, así que no hay error extra por mirar inclinado.",
+  "sw.tryRul":"Pruébalo: cambia la marca de inicio con el segundo control. La etiqueta azul de inicio se mueve, pero el largo sigue siendo {cm} cm.",
+  "sw.thr1":"Un camino en un mapa tiene curvas. Se coloca un hilo a lo largo de él y luego se estira sobre una regla: mide {cm} cm.",
+  "sw.thr2":"Una regla solo mide líneas rectas, así que el <b>hilo</b> se dobla por las curvas por nosotros. La <b>escala del mapa</b> «1 cm = 2 km» significa que cada 1 cm del mapa son 2 km de camino real.",
+  "sw.thr3":"{cm} × 2 = <b>{km} km</b> de camino real.",
+  "sw.tryThr":"Pruébalo: mueve el primer control y mira cómo cambian el hilo rosa y el largo real del camino.",
+  "sw.insV":"calibre vernier (una regla deslizante con una pequeña escala extra)",
+  "sw.insS":"tornillo micrométrico (un tornillo que se cierra sobre el objeto)",
+  "sw.w.coin":"el ancho de una moneda",
+  "sw.w.wire":"el grosor de un alambre de cobre",
+  "sw.w.bangle":"el ancho interior de un brazalete",
+  "sw.w.tablet":"el grosor de una pastilla",
+  "sw.inst1":"Un {ins} mide {what}. Su <b>mínima lectura</b>, el paso más pequeño que puede mostrar, es {lc} mm (milímetros).",
+  "sw.read":"Lee primero la escala grande: {msr} mm. Luego busca la línea de la escala pequeña que coincide: la número {n}. Súmalas: {msr} + {n} × {lc} = <b>{shown} mm</b>.",
+  "sw.zero":"Cerrado, ya marca {ze} mm en vez de 0. Este <b>error de cero</b> hay que restarlo: {shown} − ({ze}) = <b>{cor} mm</b>.",
+  "sw.noZero":"Cerrado marca exactamente 0, así que no hay error de cero: el resultado es <b>{cor} mm</b>.",
+  "sw.spread":"Medir 5 veces da números un poco distintos. Su promedio (antes de corregir el error de cero) es {mean} mm, más o menos {dA} mm.",
+  "sw.steady":"Medir 5 veces da siempre el mismo número, así que las lecturas son muy estables.",
+  "sw.tryInst":"Pruébalo: mueve el control del error de cero y mira cómo cambia la lectura corregida abajo en el panel derecho."
  },
  hi:{
   "name":"मापन: यंत्र, त्रुटियाँ और सार्थक अंक",
@@ -340,7 +389,31 @@ i18n:{
   "q7":"एक छात्र लोलक के एक दोलन का समय पाँच बार मापता है: {list} s। माध्य, माध्य निरपेक्ष त्रुटि और सापेक्ष त्रुटि ज्ञात कीजिए।",
   "u.rad":"रेडियन",
   "c.zoom":"बड़े किए पैमाने","c.ms":"मुख्य पैमाना","c.vs":"वर्नियर","c.cs":"वृत्तीय पैमाना","c.target":"यथार्थता और परिशुद्धता","c.acc":"यथार्थ","c.nacc":"यथार्थ नहीं","c.prec":"परिशुद्ध","c.nprec":"परिशुद्ध नहीं",
-  "c.read":"5 पाठ्यांक","c.mean":"माध्य","c.rel":"सापेक्ष त्रुटि","c.sf":"सार्थक अंक","c.reading":"पाठ्यांक","c.cor":"संशोधित"
+  "c.read":"5 पाठ्यांक","c.mean":"माध्य","c.rel":"सापेक्ष त्रुटि","c.sf":"सार्थक अंक","c.reading":"पाठ्यांक","c.cor":"संशोधित",
+  "sw.rul1z":"एक रबड़ ऐसे पैमाने पर रखी है जिसका शून्य वाला सिरा टूटा है। वह {z} cm के निशान से शुरू होकर {e} cm के निशान पर खत्म होती है (cm, सेंटीमीटर)।",
+  "sw.rul1":"एक रबड़ पैमाने पर रखी है। वह 0 के निशान से शुरू होकर {e} cm के निशान पर खत्म होती है (cm, सेंटीमीटर)।",
+  "sw.rul2":"<b>लंबाई</b> = जहाँ खत्म हो − जहाँ शुरू हो। छोटे निशान mm (मिलीमीटर) हैं: 10 mm = 1 cm, और 100 cm = 1 m।",
+  "sw.rul3":"{e} − {z} = <b>{cm} cm</b>, यानी {mm} mm।",
+  "sw.rulPar":"आपकी आँख एक ओर झुकी है, इसलिए आप लगभग {par} mm ज़्यादा पढ़ेंगे। इसे <b>लंबन</b> कहते हैं: निशान को हमेशा ठीक ऊपर से देखिए।",
+  "sw.rulStraight":"आपकी आँख निशान के ठीक ऊपर है, इसलिए तिरछा देखने से कोई अतिरिक्त त्रुटि नहीं।",
+  "sw.tryRul":"करके देखिए: दूसरे स्लाइडर से शुरुआती निशान बदलिए। नीला शुरुआती लेबल खिसकता है, पर लंबाई {cm} cm ही रहती है।",
+  "sw.thr1":"नक्शे पर एक सड़क घुमावदार है। उस पर एक धागा रखकर फिर पैमाने पर सीधा खींचा जाता है: वह {cm} cm लंबा है।",
+  "sw.thr2":"पैमाना सिर्फ़ सीधी रेखाएँ मापता है, इसलिए <b>धागा</b> हमारे लिए मोड़ों के साथ मुड़ता है। <b>नक्शे का पैमाना</b> \"1 cm = 2 km\" का मतलब है नक्शे का हर 1 cm असली सड़क के 2 km के बराबर है।",
+  "sw.thr3":"{cm} × 2 = असली सड़क के <b>{km} km</b>।",
+  "sw.tryThr":"करके देखिए: पहला स्लाइडर खिसकाइए और गुलाबी धागे तथा असली सड़क की लंबाई को बदलते देखिए।",
+  "sw.insV":"वर्नियर कैलिपर (एक छोटे अतिरिक्त पैमाने वाला सरकने वाला पैमाना)",
+  "sw.insS":"पेंचमापी (एक पेंच जो वस्तु पर बंद होता है)",
+  "sw.w.coin":"एक सिक्के की चौड़ाई",
+  "sw.w.wire":"तांबे के तार की मोटाई",
+  "sw.w.bangle":"चूड़ी की भीतरी चौड़ाई",
+  "sw.w.tablet":"दवा की गोली की मोटाई",
+  "sw.inst1":"एक {ins} से {what} मापी जाती है। इसका <b>अल्पतमांक</b>, यानी सबसे छोटा कदम जो यह दिखा सकता है, {lc} mm (मिलीमीटर) है।",
+  "sw.read":"पहले बड़ा पैमाना पढ़िए: {msr} mm। फिर छोटे पैमाने की वह रेखा ढूँढिए जो मेल खाती है: संख्या {n}। इन्हें जोड़िए: {msr} + {n} × {lc} = <b>{shown} mm</b>।",
+  "sw.zero":"बंद करने पर यह 0 की जगह पहले से {ze} mm दिखाता है। यह <b>शून्यांक त्रुटि</b> घटानी होगी: {shown} − ({ze}) = <b>{cor} mm</b>।",
+  "sw.noZero":"बंद करने पर यह ठीक 0 दिखाता है, इसलिए कोई शून्यांक त्रुटि नहीं: उत्तर <b>{cor} mm</b> है।",
+  "sw.spread":"5 बार मापने पर थोड़ी अलग संख्याएँ मिलती हैं। उनका औसत (शून्यांक त्रुटि सुधारने से पहले) {mean} mm है, लगभग {dA} mm कम-ज़्यादा।",
+  "sw.steady":"5 बार मापने पर हर बार वही संख्या मिलती है, इसलिए पाठ्यांक बहुत स्थिर हैं।",
+  "sw.tryInst":"करके देखिए: शून्यांक त्रुटि वाला स्लाइडर खिसकाइए और दाएँ पैनल के नीचे सुधरे हुए पाठ्यांक को बदलते देखिए।"
  },
  te:{
   "name":"కొలత: పరికరాలు, దోషాలు, సార్థక అంకెలు",
@@ -377,7 +450,31 @@ i18n:{
   "q7":"ఒక విద్యార్థి లోలకం ఒక డోలనం కాలాన్ని ఐదుసార్లు కొలిచాడు: {list} s. సగటు, సగటు పరమ దోషం, సాపేక్ష దోషం కనుగొనండి.",
   "u.rad":"రేడియన్",
   "c.zoom":"పెద్దవి చేసిన స్కేళ్ళు","c.ms":"ప్రధాన స్కేలు","c.vs":"వెర్నియర్","c.cs":"వృత్తాకార స్కేలు","c.target":"ఖచ్చితత్వం, నిర్దుష్టత","c.acc":"ఖచ్చితం","c.nacc":"ఖచ్చితం కాదు","c.prec":"నిర్దుష్టం","c.nprec":"నిర్దుష్టం కాదు",
-  "c.read":"5 రీడింగ్‌లు","c.mean":"సగటు","c.rel":"సాపేక్ష దోషం","c.sf":"సార్థక అంకెలు","c.reading":"రీడింగ్","c.cor":"సవరించినది"
+  "c.read":"5 రీడింగ్‌లు","c.mean":"సగటు","c.rel":"సాపేక్ష దోషం","c.sf":"సార్థక అంకెలు","c.reading":"రీడింగ్","c.cor":"సవరించినది",
+  "sw.rul1z":"సున్నా చివర విరిగిన స్కేలు మీద ఒక రబ్బరు ఉంది. అది {z} cm గుర్తు వద్ద మొదలై {e} cm గుర్తు వద్ద ముగుస్తుంది (cm, సెంటీమీటర్లు).",
+  "sw.rul1":"స్కేలు మీద ఒక రబ్బరు ఉంది. అది 0 గుర్తు వద్ద మొదలై {e} cm గుర్తు వద్ద ముగుస్తుంది (cm, సెంటీమీటర్లు).",
+  "sw.rul2":"<b>పొడవు</b> = ముగిసే చోటు − మొదలయ్యే చోటు. చిన్న గుర్తులు mm (మిల్లీమీటర్లు): 10 mm = 1 cm, 100 cm = 1 m.",
+  "sw.rul3":"{e} − {z} = <b>{cm} cm</b>, అంటే {mm} mm.",
+  "sw.rulPar":"మీ కన్ను ఒక వైపుకు వంగి ఉంది, కాబట్టి మీరు సుమారు {par} mm ఎక్కువ చదువుతారు. దీన్ని <b>దృష్టి భ్రంశం</b> (పారలాక్స్) అంటారు: ఎప్పుడూ గుర్తును నేరుగా పై నుంచి చూడండి.",
+  "sw.rulStraight":"మీ కన్ను గుర్తుకు నేరుగా పైన ఉంది, కాబట్టి వంకరగా చూడటం వల్ల అదనపు దోషం లేదు.",
+  "sw.tryRul":"ప్రయత్నించండి: రెండో స్లైడర్‌తో మొదలు గుర్తును మార్చండి. నీలి మొదలు లేబుల్ కదులుతుంది, కానీ పొడవు {cm} cm గానే ఉంటుంది.",
+  "sw.thr1":"పటంలో ఒక రోడ్డు వంకరగా ఉంది. దాని వెంట ఒక దారం పెట్టి, తర్వాత స్కేలు మీద నేరుగా లాగుతారు: దాని పొడవు {cm} cm.",
+  "sw.thr2":"స్కేలు నేరు గీతలను మాత్రమే కొలుస్తుంది, కాబట్టి <b>దారం</b> మన కోసం వంపుల వెంట వంగుతుంది. <b>పట స్కేలు</b> \"1 cm = 2 km\" అంటే పటంపై ప్రతి 1 cm నిజమైన రోడ్డులో 2 km.",
+  "sw.thr3":"{cm} × 2 = నిజమైన రోడ్డు <b>{km} km</b>.",
+  "sw.tryThr":"ప్రయత్నించండి: మొదటి స్లైడర్‌ను కదిలించి, గులాబీ దారం, నిజమైన రోడ్డు పొడవు మారడం చూడండి.",
+  "sw.insV":"వెర్నియర్ కాలిపర్ (చిన్న అదనపు స్కేలు ఉన్న జారే స్కేలు)",
+  "sw.insS":"స్క్రూ గేజ్ (వస్తువుపై మూసుకునే మర)",
+  "sw.w.coin":"నాణెం వెడల్పు",
+  "sw.w.wire":"రాగి తీగ మందం",
+  "sw.w.bangle":"కడియం లోపలి వెడల్పు",
+  "sw.w.tablet":"మాత్ర మందం",
+  "sw.inst1":"కొలిచే పరికరం: {ins}. కొలిచేది: {what}. దాని <b>కనీసపు కొలత</b>, అంటే అది చూపగల అతి చిన్న అడుగు, {lc} mm (మిల్లీమీటర్లు).",
+  "sw.read":"ముందు పెద్ద స్కేలు చదవండి: {msr} mm. తర్వాత సరిపోయే చిన్న స్కేలు గీతను కనుగొనండి: సంఖ్య {n}. వీటిని కలపండి: {msr} + {n} × {lc} = <b>{shown} mm</b>.",
+  "sw.zero":"మూసినప్పుడే అది 0 బదులు {ze} mm చూపిస్తుంది. ఈ <b>శూన్య దోషాన్ని</b> తీసివేయాలి: {shown} − ({ze}) = <b>{cor} mm</b>.",
+  "sw.noZero":"మూసినప్పుడు అది సరిగ్గా 0 చూపిస్తుంది, కాబట్టి శూన్య దోషం లేదు: జవాబు <b>{cor} mm</b>.",
+  "sw.spread":"5 సార్లు కొలిస్తే కొంచెం వేర్వేరు సంఖ్యలు వస్తాయి. వాటి సగటు (శూన్య దోషం సరిచేయక ముందు) {mean} mm, సుమారు {dA} mm అటూ ఇటూ.",
+  "sw.steady":"5 సార్లు కొలిచినా ప్రతిసారీ అదే సంఖ్య వస్తుంది, కాబట్టి రీడింగ్‌లు చాలా స్థిరంగా ఉన్నాయి.",
+  "sw.tryInst":"ప్రయత్నించండి: శూన్య దోషం స్లైడర్‌ను కదిలించి, కుడి ప్యానెల్ కింద సరిచేసిన రీడింగ్ మారడం చూడండి."
  },
  ta:{
   "name":"அளவீடு: கருவிகள், பிழைகள், முக்கிய எண்ணுருக்கள்",
@@ -414,7 +511,31 @@ i18n:{
   "q7":"ஒரு மாணவர் ஊசலின் ஓர் அலைவு நேரத்தை ஐந்து முறை அளக்கிறார்: {list} s. சராசரி, சராசரி தனிப் பிழை, ஒப்புப் பிழை காண்க.",
   "u.rad":"ரேடியன்",
   "c.zoom":"பெரிதாக்கிய அளவுகோல்கள்","c.ms":"முதன்மைக்கோல்","c.vs":"வெர்னியர்","c.cs":"வட்டக்கோல்","c.target":"துல்லியமும் நுட்பமும்","c.acc":"துல்லியம்","c.nacc":"துல்லியமில்லை","c.prec":"நுட்பம்","c.nprec":"நுட்பமில்லை",
-  "c.read":"5 அளவீடுகள்","c.mean":"சராசரி","c.rel":"ஒப்புப் பிழை","c.sf":"முக்கிய எண்ணுருக்கள்","c.reading":"அளவீடு","c.cor":"திருத்தியது"
+  "c.read":"5 அளவீடுகள்","c.mean":"சராசரி","c.rel":"ஒப்புப் பிழை","c.sf":"முக்கிய எண்ணுருக்கள்","c.reading":"அளவீடு","c.cor":"திருத்தியது",
+  "sw.rul1z":"பூஜ்ஜிய முனை உடைந்த ஓர் அளவுகோலின் மேல் ஓர் அழிப்பான் உள்ளது. அது {z} cm குறியில் தொடங்கி {e} cm குறியில் முடிகிறது (cm, சென்டிமீட்டர்).",
+  "sw.rul1":"ஓர் அளவுகோலின் மேல் ஓர் அழிப்பான் உள்ளது. அது 0 குறியில் தொடங்கி {e} cm குறியில் முடிகிறது (cm, சென்டிமீட்டர்).",
+  "sw.rul2":"<b>நீளம்</b> = முடியும் இடம் − தொடங்கும் இடம். சிறிய குறிகள் mm (மில்லிமீட்டர்): 10 mm = 1 cm, 100 cm = 1 m.",
+  "sw.rul3":"{e} − {z} = <b>{cm} cm</b>, அதாவது {mm} mm.",
+  "sw.rulPar":"உங்கள் கண் ஒரு பக்கமாகச் சாய்ந்துள்ளது, எனவே சுமார் {par} mm அதிகமாகப் படிப்பீர்கள். இது <b>இடமாறு தோற்றம்</b> எனப்படும்: குறியை எப்போதும் நேராக மேலிருந்து பாருங்கள்.",
+  "sw.rulStraight":"உங்கள் கண் குறிக்கு நேர் மேலே உள்ளது, எனவே சாய்வாகப் பார்ப்பதால் கூடுதல் பிழை இல்லை.",
+  "sw.tryRul":"முயன்று பாருங்கள்: இரண்டாவது நகர்த்தியால் தொடக்கக் குறியை மாற்றுங்கள். நீலத் தொடக்கக் குறிப்பு நகர்கிறது, ஆனால் நீளம் {cm} cm ஆகவே இருக்கிறது.",
+  "sw.thr1":"வரைபடத்தில் ஒரு சாலை வளைந்து செல்கிறது. அதன் மேல் ஒரு நூல் வைக்கப்பட்டு, பிறகு அளவுகோலில் நேராக இழுக்கப்படுகிறது: அதன் நீளம் {cm} cm.",
+  "sw.thr2":"அளவுகோல் நேர்க்கோடுகளை மட்டுமே அளக்கும், எனவே <b>நூல்</b> நமக்காக வளைவுகளில் வளைகிறது. <b>வரைபட அளவு</b> \"1 cm = 2 km\" என்றால் வரைபடத்தின் ஒவ்வொரு 1 cm உம் உண்மைச் சாலையில் 2 km.",
+  "sw.thr3":"{cm} × 2 = உண்மைச் சாலை <b>{km} km</b>.",
+  "sw.tryThr":"முயன்று பாருங்கள்: முதல் நகர்த்தியை நகர்த்தி, இளஞ்சிவப்பு நூலும் உண்மைச் சாலையின் நீளமும் மாறுவதைப் பாருங்கள்.",
+  "sw.insV":"வெர்னியர் அளவி (சிறிய கூடுதல் அளவுடன் நழுவும் அளவுகோல்)",
+  "sw.insS":"திருகு அளவி (பொருளின் மேல் மூடும் திருகு)",
+  "sw.w.coin":"நாணயத்தின் அகலம்",
+  "sw.w.wire":"செப்புக் கம்பியின் தடிமன்",
+  "sw.w.bangle":"வளையலின் உள் அகலம்",
+  "sw.w.tablet":"மாத்திரையின் தடிமன்",
+  "sw.inst1":"அளக்கும் கருவி: {ins}. அளப்பது: {what}. அதன் <b>மீச்சிற்றளவு</b>, அதாவது அது காட்டக்கூடிய மிகச் சிறிய படி, {lc} mm (மில்லிமீட்டர்).",
+  "sw.read":"முதலில் பெரிய அளவைப் படியுங்கள்: {msr} mm. பிறகு பொருந்தும் சிறிய அளவுக் கோட்டைக் கண்டுபிடியுங்கள்: எண் {n}. இவற்றைக் கூட்டுங்கள்: {msr} + {n} × {lc} = <b>{shown} mm</b>.",
+  "sw.zero":"மூடியிருக்கும்போதே அது 0 க்குப் பதில் {ze} mm காட்டுகிறது. இந்தச் <b>சுழிப் பிழையைக்</b> கழிக்க வேண்டும்: {shown} − ({ze}) = <b>{cor} mm</b>.",
+  "sw.noZero":"மூடியிருக்கும்போது அது சரியாக 0 காட்டுகிறது, எனவே சுழிப் பிழை இல்லை: விடை <b>{cor} mm</b>.",
+  "sw.spread":"5 முறை அளந்தால் சற்று வேறுபட்ட எண்கள் வருகின்றன. அவற்றின் சராசரி (சுழிப் பிழை திருத்தும் முன்) {mean} mm, சுமார் {dA} mm கூடக் குறைய.",
+  "sw.steady":"5 முறை அளந்தாலும் ஒவ்வொரு முறையும் அதே எண் வருகிறது, எனவே அளவீடுகள் மிக நிலையாக உள்ளன.",
+  "sw.tryInst":"முயன்று பாருங்கள்: சுழிப் பிழை நகர்த்தியை நகர்த்தி, வலப் பலகையின் கீழே திருத்திய அளவீடு மாறுவதைப் பாருங்கள்."
  },
  kn:{
   "name":"ಅಳತೆ: ಉಪಕರಣಗಳು, ದೋಷಗಳು ಮತ್ತು ಮಹತ್ವದ ಅಂಕಿಗಳು",
@@ -451,7 +572,31 @@ i18n:{
   "q7":"ಒಬ್ಬ ವಿದ್ಯಾರ್ಥಿ ಲೋಲಕದ ಒಂದು ಆಂದೋಲನದ ಕಾಲವನ್ನು ಐದು ಬಾರಿ ಅಳೆಯುತ್ತಾನೆ: {list} s. ಸರಾಸರಿ, ಸರಾಸರಿ ನಿರಪೇಕ್ಷ ದೋಷ ಮತ್ತು ಸಾಪೇಕ್ಷ ದೋಷ ಕಂಡುಹಿಡಿಯಿರಿ.",
   "u.rad":"ರೇಡಿಯನ್",
   "c.zoom":"ದೊಡ್ಡದಾಗಿಸಿದ ಅಳತೆಪಟ್ಟಿಗಳು","c.ms":"ಮುಖ್ಯ ಅಳತೆಪಟ್ಟಿ","c.vs":"ವರ್ನಿಯರ್","c.cs":"ವೃತ್ತೀಯ ಅಳತೆಪಟ್ಟಿ","c.target":"ನಿಖರತೆ ಮತ್ತು ಸೂಕ್ಷ್ಮತೆ","c.acc":"ನಿಖರ","c.nacc":"ನಿಖರವಲ್ಲ","c.prec":"ಸೂಕ್ಷ್ಮ","c.nprec":"ಸೂಕ್ಷ್ಮವಲ್ಲ",
-  "c.read":"5 ಓದುಗಳು","c.mean":"ಸರಾಸರಿ","c.rel":"ಸಾಪೇಕ್ಷ ದೋಷ","c.sf":"ಮಹತ್ವದ ಅಂಕಿಗಳು","c.reading":"ಓದು","c.cor":"ಸರಿಪಡಿಸಿದ್ದು"
+  "c.read":"5 ಓದುಗಳು","c.mean":"ಸರಾಸರಿ","c.rel":"ಸಾಪೇಕ್ಷ ದೋಷ","c.sf":"ಮಹತ್ವದ ಅಂಕಿಗಳು","c.reading":"ಓದು","c.cor":"ಸರಿಪಡಿಸಿದ್ದು",
+  "sw.rul1z":"ಸೊನ್ನೆಯ ತುದಿ ಮುರಿದಿರುವ ಒಂದು ಅಳತೆಪಟ್ಟಿಯ ಮೇಲೆ ಒಂದು ರಬ್ಬರ್ ಇದೆ. ಅದು {z} cm ಗುರುತಿನಲ್ಲಿ ಆರಂಭವಾಗಿ {e} cm ಗುರುತಿನಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ (cm, ಸೆಂಟಿಮೀಟರ್).",
+  "sw.rul1":"ಒಂದು ಅಳತೆಪಟ್ಟಿಯ ಮೇಲೆ ಒಂದು ರಬ್ಬರ್ ಇದೆ. ಅದು 0 ಗುರುತಿನಲ್ಲಿ ಆರಂಭವಾಗಿ {e} cm ಗುರುತಿನಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ (cm, ಸೆಂಟಿಮೀಟರ್).",
+  "sw.rul2":"<b>ಉದ್ದ</b> = ಮುಗಿಯುವ ಜಾಗ − ಆರಂಭವಾಗುವ ಜಾಗ. ಸಣ್ಣ ಗುರುತುಗಳು mm (ಮಿಲಿಮೀಟರ್): 10 mm = 1 cm, 100 cm = 1 m.",
+  "sw.rul3":"{e} − {z} = <b>{cm} cm</b>, ಅಂದರೆ {mm} mm.",
+  "sw.rulPar":"ನಿಮ್ಮ ಕಣ್ಣು ಒಂದು ಕಡೆಗೆ ವಾಲಿದೆ, ಆದ್ದರಿಂದ ನೀವು ಸುಮಾರು {par} mm ಹೆಚ್ಚು ಓದುತ್ತೀರಿ. ಇದನ್ನು <b>ದೃಷ್ಟಿಭ್ರಂಶ</b> (ಪ್ಯಾರಲಾಕ್ಸ್) ಎನ್ನುತ್ತಾರೆ: ಯಾವಾಗಲೂ ಗುರುತನ್ನು ನೇರವಾಗಿ ಮೇಲಿನಿಂದ ನೋಡಿ.",
+  "sw.rulStraight":"ನಿಮ್ಮ ಕಣ್ಣು ಗುರುತಿನ ನೇರ ಮೇಲಿದೆ, ಆದ್ದರಿಂದ ಓರೆಯಾಗಿ ನೋಡುವುದರಿಂದ ಹೆಚ್ಚುವರಿ ದೋಷವಿಲ್ಲ.",
+  "sw.tryRul":"ಪ್ರಯತ್ನಿಸಿ: ಎರಡನೇ ಸ್ಲೈಡರ್‌ನಿಂದ ಆರಂಭದ ಗುರುತನ್ನು ಬದಲಿಸಿ. ನೀಲಿ ಆರಂಭದ ಲೇಬಲ್ ಸರಿಯುತ್ತದೆ, ಆದರೆ ಉದ್ದ {cm} cm ಆಗಿಯೇ ಉಳಿಯುತ್ತದೆ.",
+  "sw.thr1":"ನಕ್ಷೆಯಲ್ಲಿ ಒಂದು ರಸ್ತೆ ಅಂಕುಡೊಂಕಾಗಿದೆ. ಅದರ ಮೇಲೆ ಒಂದು ದಾರವನ್ನು ಇಟ್ಟು, ನಂತರ ಅಳತೆಪಟ್ಟಿಯ ಮೇಲೆ ನೇರವಾಗಿ ಎಳೆಯಲಾಗುತ್ತದೆ: ಅದರ ಉದ್ದ {cm} cm.",
+  "sw.thr2":"ಅಳತೆಪಟ್ಟಿ ನೇರ ರೇಖೆಗಳನ್ನು ಮಾತ್ರ ಅಳೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ <b>ದಾರ</b> ನಮಗಾಗಿ ತಿರುವುಗಳಲ್ಲಿ ಬಾಗುತ್ತದೆ. <b>ನಕ್ಷೆಯ ಪ್ರಮಾಣ</b> \"1 cm = 2 km\" ಎಂದರೆ ನಕ್ಷೆಯ ಪ್ರತಿ 1 cm ನಿಜವಾದ ರಸ್ತೆಯ 2 km.",
+  "sw.thr3":"{cm} × 2 = ನಿಜವಾದ ರಸ್ತೆ <b>{km} km</b>.",
+  "sw.tryThr":"ಪ್ರಯತ್ನಿಸಿ: ಮೊದಲ ಸ್ಲೈಡರ್ ಸರಿಸಿ, ಗುಲಾಬಿ ದಾರ ಮತ್ತು ನಿಜವಾದ ರಸ್ತೆಯ ಉದ್ದ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.",
+  "sw.insV":"ವರ್ನಿಯರ್ ಕ್ಯಾಲಿಪರ್ (ಸಣ್ಣ ಹೆಚ್ಚುವರಿ ಅಳತೆಯಿರುವ ಜಾರುವ ಅಳತೆಪಟ್ಟಿ)",
+  "sw.insS":"ಸ್ಕ್ರೂ ಗೇಜ್ (ವಸ್ತುವಿನ ಮೇಲೆ ಮುಚ್ಚಿಕೊಳ್ಳುವ ತಿರುಪು)",
+  "sw.w.coin":"ನಾಣ್ಯದ ಅಗಲ",
+  "sw.w.wire":"ತಾಮ್ರದ ತಂತಿಯ ದಪ್ಪ",
+  "sw.w.bangle":"ಬಳೆಯ ಒಳ ಅಗಲ",
+  "sw.w.tablet":"ಮಾತ್ರೆಯ ದಪ್ಪ",
+  "sw.inst1":"ಅಳೆಯುವ ಉಪಕರಣ: {ins}. ಅಳೆಯುವುದು: {what}. ಅದರ <b>ಕನಿಷ್ಠ ಎಣಿಕೆ</b>, ಅಂದರೆ ಅದು ತೋರಿಸಬಲ್ಲ ಅತಿ ಸಣ್ಣ ಹಂತ, {lc} mm (ಮಿಲಿಮೀಟರ್).",
+  "sw.read":"ಮೊದಲು ದೊಡ್ಡ ಅಳತೆಯನ್ನು ಓದಿ: {msr} mm. ನಂತರ ಹೊಂದಿಕೆಯಾಗುವ ಸಣ್ಣ ಅಳತೆಯ ಗೆರೆಯನ್ನು ಹುಡುಕಿ: ಸಂಖ್ಯೆ {n}. ಇವನ್ನು ಕೂಡಿಸಿ: {msr} + {n} × {lc} = <b>{shown} mm</b>.",
+  "sw.zero":"ಮುಚ್ಚಿದಾಗಲೇ ಅದು 0 ಬದಲು {ze} mm ತೋರಿಸುತ್ತದೆ. ಈ <b>ಶೂನ್ಯ ದೋಷವನ್ನು</b> ಕಳೆಯಬೇಕು: {shown} − ({ze}) = <b>{cor} mm</b>.",
+  "sw.noZero":"ಮುಚ್ಚಿದಾಗ ಅದು ನಿಖರವಾಗಿ 0 ತೋರಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಶೂನ್ಯ ದೋಷವಿಲ್ಲ: ಉತ್ತರ <b>{cor} mm</b>.",
+  "sw.spread":"5 ಬಾರಿ ಅಳೆದರೆ ಸ್ವಲ್ಪ ಬೇರೆ ಬೇರೆ ಸಂಖ್ಯೆಗಳು ಬರುತ್ತವೆ. ಅವುಗಳ ಸರಾಸರಿ (ಶೂನ್ಯ ದೋಷ ಸರಿಪಡಿಸುವ ಮೊದಲು) {mean} mm, ಸುಮಾರು {dA} mm ಹೆಚ್ಚು ಕಡಿಮೆ.",
+  "sw.steady":"5 ಬಾರಿ ಅಳೆದರೂ ಪ್ರತಿ ಬಾರಿ ಅದೇ ಸಂಖ್ಯೆ ಬರುತ್ತದೆ, ಆದ್ದರಿಂದ ಓದುಗಳು ತುಂಬಾ ಸ್ಥಿರವಾಗಿವೆ.",
+  "sw.tryInst":"ಪ್ರಯತ್ನಿಸಿ: ಶೂನ್ಯ ದೋಷದ ಸ್ಲೈಡರ್ ಸರಿಸಿ, ಬಲ ಫಲಕದ ಕೆಳಗೆ ಸರಿಪಡಿಸಿದ ಓದು ಬದಲಾಗುವುದನ್ನು ನೋಡಿ."
  }
 },
 kw:{

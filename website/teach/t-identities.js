@@ -32,31 +32,33 @@ calc(p){ const a=clamp(+p.a||1,1,200), b=clamp(+p.b||0.5,0.5,100), m=md(p.id), A
 vals(p,r,ex){ if(ex.id==='cube') return [[tx('v.id'),'(a + b)³ = a³ + 3a²b + 3ab² + b³'],['a, b',fmt(r.a)+', '+fmt(r.b)+' cm'],['a³, 3a²b',fmt(r.a**3)+', '+fmt(3*r.A*r.b)],['3ab², b³',fmt(3*r.a*r.B)+', '+fmt(r.b**3)],['(a + b)³',fmt(r.s**3)+' cm³']];
   const u=exT(this,ex,'u');
   return [[tx('v.id'),FORM[r.m]],['a',fmt(r.a)+U(u)],['b',fmt(r.b)+U(u)],['a²',fmt(r.A)],['2ab',fmt(2*r.AB)],['b²',fmt(r.B)],[r.lhs,fmt(r.v)]]; },
-simple(p,r,ex){ const out=[], f=fmt, a=f(r.a), b=f(r.b), A=f(r.A), B=f(r.B), AB=f(r.AB), AB2=f(2*r.AB), v=f(r.v), u=exT(this,ex,'u')||'', U2=u?' '+u+'²':'';
-  const N=x=>+String(fmt(x)).replace(/,/g,''), Q=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], f=x=>{ const y=Math.round(x*100)/100; return y<0?'(−'+fmt(-y,Number.isInteger(y)?0:Number.isInteger(y*10)?1:2)+')':fmt(y,Number.isInteger(y)?0:Number.isInteger(y*10)?1:2); }, a=f(r.a), b=f(r.b), A=f(r.A), B=f(r.B), AB=f(r.AB), AB2=f(2*r.AB), v=f(r.v), u=exT(this,ex,'u')||'', U2=u?' '+u+'²':'', S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const N=x=>Math.round(x*100)/100, Q=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
   if(ex.id==='cube'){ const s=f(r.s);
-    out.push(`A cube with edges ${a} + ${b} = ${s} cm is cut into 8 blocks. How much space does it fill?`);
-    out.push('Cutting each edge into two parts (a and b) splits the cube into <b>8 blocks</b>: 1 big cube, 3 slabs, 3 rods and 1 small cube.');
-    out.push(`Red big cube: ${a} × ${a} × ${a} = ${f(r.a**3)}. Three blue slabs: 3 × ${a} × ${a} × ${b} = ${f(3*r.A*r.b)}. Three green rods: 3 × ${a} × ${b} × ${b} = ${f(3*r.a*r.B)}. Yellow small cube: ${f(r.b**3)}.`);
-    out.push(`Add them: <b>${f(r.s**3)} cm³</b>, the same as ${s} × ${s} × ${s}.`);
-    out.push('Try it: change b and watch the slabs, rods and small cube grow.'); return out; }
-  const fl={path:`A square garden ${a} m on each side, with a ${b} m strip added`,mental:`Mental maths with ${a} and ${b}`,tiles:`A tile design with sides ${a} cm and ${b} cm`,fields:`Two square fields, ${a} m and ${b} m on a side`}[ex.id];
+    out.push(S('cube1',{a,b,s}));
+    out.push(S('cube2'));
+    out.push(S('cube3',{a,b,a3:f(r.a**3),sl:f(3*r.A*r.b),ro:f(3*r.a*r.B),b3:f(r.b**3)}));
+    out.push(S('cube4',{v:f(r.s**3),s}));
+    out.push(S('cubeTry')); return out; }
+  const fl=S('fl.'+ex.id,{a,b}), o={fl,a,b,A,B,AB,AB2,v,U2,s:f(r.s),d:f(r.d)};
   if(r.m===0){
-    out.push(`${fl}: work out (${a} + ${b})², the area of a square with side ${a} + ${b} = ${f(r.s)}. (² means times itself.)`);
-    out.push('Draw it as <b>areas</b>: the big square splits into a square a × a, a small square b × b, and <b>two</b> rectangles a × b'+` (here a = ${a}, b = ${b}).`);
-    out.push(`${A} + ${AB} + ${AB} + ${B} = <b>${v}</b>${U2}. Easier than ${f(r.s)} × ${f(r.s)} in your head!`);
-    out.push(`Check: ${f(r.s)} × ${f(r.s)} ${Q(N(r.s)*N(r.s),r.v)} ${v}. ✓ It is not just ${A} + ${B}: the two rectangles (${AB2}) would be missing.`); }
+    out.push(S('sq1',o));
+    out.push(S('sq2',o));
+    out.push(S('sq3',o));
+    out.push(S('sq4',Object.assign({q:Q(N(r.s)*N(r.s),r.v)},o))); }
   else if(r.m===1){
-    out.push(`${fl}: work out (${a} − ${b})², a square with side ${a} − ${b} = ${f(r.d)}. (² means times itself.)`);
-    out.push('Draw it as <b>areas</b>: start with the square a × a, cut off two strips a × b, then add back the small b × b corner (it was cut twice)'+` (here a = ${a}, b = ${b}).`);
-    out.push(`${A} − 2 × ${AB} + ${B} = <b>${v}</b>${U2}.`+(r.d<0?` Here ${a} − ${b} is negative, but a number times itself is never negative, so the answer is still positive.`:''));
-    out.push(`Check: ${f(r.d)} × ${f(r.d)} ${Q(N(r.d)*N(r.d),r.v)} ${v}. ✓`); }
+    out.push(S('d1',o));
+    out.push(S('d2',o));
+    out.push(S(r.d<0?'d3neg':'d3',o));
+    out.push(S('d4',Object.assign({q:Q(N(r.d)*N(r.d),r.v)},o))); }
   else {
-    out.push(`${fl}: how much bigger is ${a}² than ${b}²? (² means times itself.)`);
-    out.push('Draw it as <b>areas</b>: cut the small square from a corner of the big one. The L-shape left over can be moved into a <b>rectangle</b> (a + b) by (a − b)'+` (here a = ${a}, b = ${b}).`);
-    out.push(`${A} − ${B} = <b>${v}</b>${U2}, and ${f(r.s)} × ${f(r.d)} ${Q(N(r.s)*N(r.d),r.v)} ${v} too. ✓`+(r.d<0?' The answer is negative: the "small" square is actually the bigger one.':''));
-    out.push(`Mental trick: ${a}² − ${b}² is quicker as ${f(r.s)} × ${f(r.d)}.`); }
-  out.push('Try it: pick a different identity in the list and watch the coloured area pieces rearrange.');
+    out.push(S('e1',o));
+    out.push(S('e2',o));
+    out.push(S(r.d<0?'e3neg':'e3',Object.assign({q:Q(N(r.s)*N(r.d),r.v)},o)));
+    out.push(S('e4',o)); }
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const o={a:fmt(r.a),b:fmt(r.b),A:fmt(r.A),B:fmt(r.B),AB:fmt(r.AB),AB2:fmt(2*r.AB),s:fmt(r.s),d:fmt(r.d),v:fmt(r.v),chk:r.chk,lhs:r.lhs,d2:fmt(r.d*r.d),ds:fmt(r.A-r.B)};
   const t4=ex.id==='tiles'&&r.b>=r.a?'t4.tiles2':ex.id==='fields'&&r.b>=r.a?'t4.fields2':'t4.'+ex.id;
@@ -204,7 +206,31 @@ i18n:{
   "q6":"Use (x + y + z)² to find ({x} + {y} + {z})².",
   "q7":"Simplify {e}.",
   "s7":"Cancel the common factor",
-  "q8":"Use a³ + b³ = (a + b)(a² − ab + b²) to work out {e}."
+  "q8":"Use a³ + b³ = (a + b)(a² − ab + b²) to work out {e}.",
+  "sw.cube1":"A cube with edges {a} + {b} = {s} cm is cut into 8 blocks. How much space does it fill?",
+  "sw.cube2":"Cutting each edge into two parts (a and b) splits the cube into <b>8 blocks</b>: 1 big cube, 3 slabs, 3 rods and 1 small cube.",
+  "sw.cube3":"Red big cube: {a} × {a} × {a} = {a3}. Three blue slabs: 3 × {a} × {a} × {b} = {sl}. Three green rods: 3 × {a} × {b} × {b} = {ro}. Yellow small cube: {b3}.",
+  "sw.cube4":"Add them: <b>{v} cm³</b>, the same as {s} × {s} × {s}.",
+  "sw.cubeTry":"Try it: change b and watch the slabs, rods and small cube grow.",
+  "sw.fl.path":"A square garden {a} m on each side, with a {b} m strip added",
+  "sw.fl.mental":"Mental maths with {a} and {b}",
+  "sw.fl.tiles":"A tile design with sides {a} cm and {b} cm",
+  "sw.fl.fields":"Two square fields, {a} m and {b} m on a side",
+  "sw.sq1":"{fl}: work out ({a} + {b})², the area of a square with side {a} + {b} = {s}. (² means times itself.)",
+  "sw.sq2":"Draw it as <b>areas</b>: the big square splits into a square a × a, a small square b × b, and <b>two</b> rectangles a × b (here a = {a}, b = {b}).",
+  "sw.sq3":"{A} + {AB} + {AB} + {B} = <b>{v}</b>{U2}. Easier than {s} × {s} in your head!",
+  "sw.sq4":"Check: {s} × {s} {q} {v}. ✓ It is not just {A} + {B}: the two rectangles ({AB2}) would be missing.",
+  "sw.d1":"{fl}: work out ({a} − {b})², a square with side {a} − {b} = {d}. (² means times itself.)",
+  "sw.d2":"Draw it as <b>areas</b>: start with the square a × a, cut off two strips a × b, then add back the small b × b corner (it was cut twice) (here a = {a}, b = {b}).",
+  "sw.d3":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}.",
+  "sw.d3neg":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}. Here {a} − {b} is negative, but a number times itself is never negative, so the answer is still positive.",
+  "sw.d4":"Check: {d} × {d} {q} {v}. ✓",
+  "sw.e1":"{fl}: how much bigger is {a}² than {b}²? (² means times itself.)",
+  "sw.e2":"Draw it as <b>areas</b>: cut the small square from a corner of the big one. The L-shape left over can be moved into a <b>rectangle</b> (a + b) by (a − b) (here a = {a}, b = {b}).",
+  "sw.e3":"{A} − {B} = <b>{v}</b>{U2}, and {s} × {d} {q} {v} too. ✓",
+  "sw.e3neg":"{A} − {B} = <b>{v}</b>{U2}, and {s} × {d} {q} {v} too. ✓ The answer is negative: the \"small\" square is actually the bigger one.",
+  "sw.e4":"Mental trick: {a}² − {b}² is quicker as {s} × {d}.",
+  "sw.try":"Try it: pick a different identity in the list and watch the coloured area pieces rearrange."
  },
  es:{
   "name":"Identidades notables ((a + b)², a² − b²)",
@@ -241,7 +267,31 @@ i18n:{
   "q6":"Usa (x + y + z)² para hallar ({x} + {y} + {z})².",
   "q7":"Simplifica {e}.",
   "s7":"Cancela el factor común",
-  "q8":"Usa a³ + b³ = (a + b)(a² − ab + b²) para calcular {e}."
+  "q8":"Usa a³ + b³ = (a + b)(a² − ab + b²) para calcular {e}.",
+  "sw.cube1":"Un cubo con aristas de {a} + {b} = {s} cm se corta en 8 bloques. ¿Cuánto espacio ocupa?",
+  "sw.cube2":"Al cortar cada arista en dos partes (a y b), el cubo se divide en <b>8 bloques</b>: 1 cubo grande, 3 placas, 3 barras y 1 cubo pequeño.",
+  "sw.cube3":"Cubo grande rojo: {a} × {a} × {a} = {a3}. Tres placas azules: 3 × {a} × {a} × {b} = {sl}. Tres barras verdes: 3 × {a} × {b} × {b} = {ro}. Cubo pequeño amarillo: {b3}.",
+  "sw.cube4":"Súmalos: <b>{v} cm³</b>, lo mismo que {s} × {s} × {s}.",
+  "sw.cubeTry":"Pruébalo: cambia b y mira cómo crecen las placas, las barras y el cubo pequeño.",
+  "sw.fl.path":"Un jardín cuadrado de {a} m de lado al que se añade una franja de {b} m",
+  "sw.fl.mental":"Cálculo mental con {a} y {b}",
+  "sw.fl.tiles":"Un diseño de baldosas con lados de {a} cm y {b} cm",
+  "sw.fl.fields":"Dos campos cuadrados de {a} m y {b} m de lado",
+  "sw.sq1":"{fl}: calcula ({a} + {b})², el área de un cuadrado de lado {a} + {b} = {s}. (² significa multiplicar el número por sí mismo.)",
+  "sw.sq2":"Dibújalo con <b>áreas</b>: el cuadrado grande se divide en un cuadrado a × a, un cuadrado pequeño b × b y <b>dos</b> rectángulos a × b (aquí a = {a}, b = {b}).",
+  "sw.sq3":"{A} + {AB} + {AB} + {B} = <b>{v}</b>{U2}. ¡Más fácil que calcular {s} × {s} de cabeza!",
+  "sw.sq4":"Comprueba: {s} × {s} {q} {v}. ✓ No es solo {A} + {B}: faltarían los dos rectángulos ({AB2}).",
+  "sw.d1":"{fl}: calcula ({a} − {b})², un cuadrado de lado {a} − {b} = {d}. (² significa multiplicar el número por sí mismo.)",
+  "sw.d2":"Dibújalo con <b>áreas</b>: empieza con el cuadrado a × a, quita dos tiras a × b y vuelve a poner la esquina pequeña b × b (se quitó dos veces) (aquí a = {a}, b = {b}).",
+  "sw.d3":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}.",
+  "sw.d3neg":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}. Aquí {a} − {b} es negativo, pero un número multiplicado por sí mismo nunca es negativo, así que el resultado sigue siendo positivo.",
+  "sw.d4":"Comprueba: {d} × {d} {q} {v}. ✓",
+  "sw.e1":"{fl}: ¿cuánto mayor es {a}² que {b}²? (² significa multiplicar el número por sí mismo.)",
+  "sw.e2":"Dibújalo con <b>áreas</b>: recorta el cuadrado pequeño de una esquina del grande. La forma de L que queda se puede mover para formar un <b>rectángulo</b> de (a + b) por (a − b) (aquí a = {a}, b = {b}).",
+  "sw.e3":"{A} − {B} = <b>{v}</b>{U2}, y {s} × {d} {q} {v} también. ✓",
+  "sw.e3neg":"{A} − {B} = <b>{v}</b>{U2}, y {s} × {d} {q} {v} también. ✓ El resultado es negativo: el cuadrado «pequeño» es en realidad el más grande.",
+  "sw.e4":"Truco mental: {a}² − {b}² se calcula más rápido como {s} × {d}.",
+  "sw.try":"Pruébalo: elige otra identidad de la lista y mira cómo se reordenan las piezas de colores."
  },
  hi:{
   "name":"बीजीय सर्वसमिकाएँ ((a + b)², a² − b²)",
@@ -278,7 +328,31 @@ i18n:{
   "q6":"(x + y + z)² से ({x} + {y} + {z})² ज्ञात कीजिए।",
   "q7":"सरल कीजिए: {e}।",
   "s7":"उभयनिष्ठ गुणनखंड काटिए",
-  "q8":"a³ + b³ = (a + b)(a² − ab + b²) से {e} निकालिए।"
+  "q8":"a³ + b³ = (a + b)(a² − ab + b²) से {e} निकालिए।",
+  "sw.cube1":"{a} + {b} = {s} cm किनारे वाले एक घन को 8 ब्लॉकों में काटा जाता है। वह कितनी जगह घेरता है?",
+  "sw.cube2":"हर किनारे को दो भागों (a और b) में काटने से घन <b>8 ब्लॉकों</b> में बँट जाता है: 1 बड़ा घन, 3 पटिए, 3 छड़ें और 1 छोटा घन।",
+  "sw.cube3":"लाल बड़ा घन: {a} × {a} × {a} = {a3}। तीन नीले पटिए: 3 × {a} × {a} × {b} = {sl}। तीन हरी छड़ें: 3 × {a} × {b} × {b} = {ro}। पीला छोटा घन: {b3}।",
+  "sw.cube4":"इन्हें जोड़िए: <b>{v} cm³</b>, उतना ही जितना {s} × {s} × {s}।",
+  "sw.cubeTry":"करके देखिए: b बदलिए और पटियों, छड़ों और छोटे घन को बढ़ते देखिए।",
+  "sw.fl.path":"हर ओर {a} m का एक वर्गाकार बगीचा, जिसमें {b} m की पट्टी जोड़ी गई है",
+  "sw.fl.mental":"{a} और {b} के साथ मौखिक गणित",
+  "sw.fl.tiles":"{a} cm और {b} cm भुजाओं वाला एक टाइल डिज़ाइन",
+  "sw.fl.fields":"दो वर्गाकार खेत, जिनकी भुजाएँ {a} m और {b} m हैं",
+  "sw.sq1":"{fl}: ({a} + {b})² निकालिए, यानी {a} + {b} = {s} भुजा वाले वर्ग का क्षेत्रफल। (² का अर्थ है संख्या को उसी से गुणा करना।)",
+  "sw.sq2":"इसे <b>क्षेत्रफलों</b> से बनाइए: बड़ा वर्ग एक a × a वर्ग, एक छोटे b × b वर्ग और <b>दो</b> a × b आयतों में बँटता है (यहाँ a = {a}, b = {b})।",
+  "sw.sq3":"{A} + {AB} + {AB} + {B} = <b>{v}</b>{U2}। मन में {s} × {s} करने से आसान!",
+  "sw.sq4":"जाँचिए: {s} × {s} {q} {v}। ✓ यह सिर्फ़ {A} + {B} नहीं है: तब दोनों आयत ({AB2}) छूट जाते।",
+  "sw.d1":"{fl}: ({a} − {b})² निकालिए, यानी {a} − {b} = {d} भुजा वाला वर्ग। (² का अर्थ है संख्या को उसी से गुणा करना।)",
+  "sw.d2":"इसे <b>क्षेत्रफलों</b> से बनाइए: a × a वर्ग से शुरू कीजिए, दो a × b पट्टियाँ काट दीजिए, फिर छोटा b × b कोना वापस जोड़िए (वह दो बार कटा था) (यहाँ a = {a}, b = {b})।",
+  "sw.d3":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}।",
+  "sw.d3neg":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}। यहाँ {a} − {b} ऋणात्मक है, पर किसी संख्या को उसी से गुणा करने पर उत्तर कभी ऋणात्मक नहीं होता, इसलिए उत्तर फिर भी धनात्मक है।",
+  "sw.d4":"जाँचिए: {d} × {d} {q} {v}। ✓",
+  "sw.e1":"{fl}: {a}², {b}² से कितना बड़ा है? (² का अर्थ है संख्या को उसी से गुणा करना।)",
+  "sw.e2":"इसे <b>क्षेत्रफलों</b> से बनाइए: बड़े वर्ग के एक कोने से छोटा वर्ग काट दीजिए। बचा हुआ L-आकार खिसकाकर (a + b) × (a − b) का एक <b>आयत</b> बनाया जा सकता है (यहाँ a = {a}, b = {b})।",
+  "sw.e3":"{A} − {B} = <b>{v}</b>{U2}, और {s} × {d} {q} {v} भी। ✓",
+  "sw.e3neg":"{A} − {B} = <b>{v}</b>{U2}, और {s} × {d} {q} {v} भी। ✓ उत्तर ऋणात्मक है: \"छोटा\" वर्ग असल में बड़ा वाला है।",
+  "sw.e4":"मौखिक तरकीब: {a}² − {b}² को {s} × {d} से जल्दी निकाला जा सकता है।",
+  "sw.try":"करके देखिए: सूची से कोई दूसरी सर्वसमिका चुनिए और रंगीन टुकड़ों को नए ढंग से सजते देखिए।"
  },
  te:{
   "name":"బీజీయ సర్వసమీకరణాలు ((a + b)², a² − b²)",
@@ -315,7 +389,31 @@ i18n:{
   "q6":"(x + y + z)² తో ({x} + {y} + {z})² కనుక్కోండి.",
   "q7":"సూక్ష్మీకరించండి: {e}.",
   "s7":"ఉమ్మడి కారణాంకాన్ని కొట్టివేయండి",
-  "q8":"a³ + b³ = (a + b)(a² − ab + b²) తో {e} లెక్కించండి."
+  "q8":"a³ + b³ = (a + b)(a² − ab + b²) తో {e} లెక్కించండి.",
+  "sw.cube1":"{a} + {b} = {s} cm అంచులు ఉన్న ఒక ఘనాన్ని 8 దిమ్మెలుగా కోస్తారు. అది ఎంత స్థలం ఆక్రమిస్తుంది?",
+  "sw.cube2":"ప్రతి అంచునూ రెండు భాగాలుగా (a, b) కోస్తే ఘనం <b>8 దిమ్మెలుగా</b> విడిపోతుంది: 1 పెద్ద ఘనం, 3 పలకలు, 3 కడ్డీలు, 1 చిన్న ఘనం.",
+  "sw.cube3":"ఎరుపు పెద్ద ఘనం: {a} × {a} × {a} = {a3}. మూడు నీలి పలకలు: 3 × {a} × {a} × {b} = {sl}. మూడు ఆకుపచ్చ కడ్డీలు: 3 × {a} × {b} × {b} = {ro}. పసుపు చిన్న ఘనం: {b3}.",
+  "sw.cube4":"వీటిని కలపండి: <b>{v} cm³</b>; ఇది {s} × {s} × {s} అనే దానికి సమానం.",
+  "sw.cubeTry":"ప్రయత్నించండి: b మార్చి, పలకలు, కడ్డీలు, చిన్న ఘనం పెరగడం చూడండి.",
+  "sw.fl.path":"ప్రతి వైపు {a} m ఉన్న చతురస్రాకార తోట, దానికి {b} m పట్టీ కలిపారు",
+  "sw.fl.mental":"{a}, {b} లతో మానసిక గణితం",
+  "sw.fl.tiles":"భుజాలు {a} cm, {b} cm ఉన్న టైల్ డిజైన్",
+  "sw.fl.fields":"రెండు చతురస్రాకార పొలాలు, భుజాలు {a} m, {b} m",
+  "sw.sq1":"{fl}: ({a} + {b})² కనుగొనండి, అంటే భుజం {a} + {b} = {s} ఉన్న చతురస్రం వైశాల్యం. (² అంటే సంఖ్యను అదే సంఖ్యతో గుణించడం.)",
+  "sw.sq2":"దీన్ని <b>వైశాల్యాలుగా</b> గీయండి: పెద్ద చతురస్రం ఒక a × a చతురస్రం, ఒక చిన్న b × b చతురస్రం, <b>రెండు</b> a × b దీర్ఘచతురస్రాలుగా విడిపోతుంది (ఇక్కడ a = {a}, b = {b}).",
+  "sw.sq3":"{A} + {AB} + {AB} + {B} = <b>{v}</b>{U2}. మనసులో {s} × {s} చేయడం కంటే ఇది సులభం!",
+  "sw.sq4":"సరిచూడండి: {s} × {s} {q} {v}. ✓ ఇది కేవలం {A} + {B} కాదు: అలా అయితే రెండు దీర్ఘచతురస్రాలు ({AB2}) తప్పిపోతాయి.",
+  "sw.d1":"{fl}: ({a} − {b})² కనుగొనండి, అంటే భుజం {a} − {b} = {d} ఉన్న చతురస్రం. (² అంటే సంఖ్యను అదే సంఖ్యతో గుణించడం.)",
+  "sw.d2":"దీన్ని <b>వైశాల్యాలుగా</b> గీయండి: a × a చతురస్రంతో మొదలుపెట్టి, రెండు a × b పట్టీలు కోసేయండి, తర్వాత చిన్న b × b మూలను తిరిగి కలపండి (అది రెండుసార్లు కోతకు గురైంది) (ఇక్కడ a = {a}, b = {b}).",
+  "sw.d3":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}.",
+  "sw.d3neg":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}. ఇక్కడ {a} − {b} రుణ సంఖ్య, కానీ ఒక సంఖ్యను అదే సంఖ్యతో గుణిస్తే ఎప్పుడూ రుణం రాదు, కాబట్టి జవాబు ధనాత్మకమే.",
+  "sw.d4":"సరిచూడండి: {d} × {d} {q} {v}. ✓",
+  "sw.e1":"{fl}: {a}² అనేది {b}² కంటే ఎంత పెద్దది? (² అంటే సంఖ్యను అదే సంఖ్యతో గుణించడం.)",
+  "sw.e2":"దీన్ని <b>వైశాల్యాలుగా</b> గీయండి: పెద్ద చతురస్రం ఒక మూల నుంచి చిన్న చతురస్రాన్ని కోసేయండి. మిగిలిన L-ఆకారాన్ని జరిపి (a + b) × (a − b) <b>దీర్ఘచతురస్రంగా</b> మార్చవచ్చు (ఇక్కడ a = {a}, b = {b}).",
+  "sw.e3":"{A} − {B} = <b>{v}</b>{U2}; అలాగే {s} × {d} {q} {v} కూడా. ✓",
+  "sw.e3neg":"{A} − {B} = <b>{v}</b>{U2}; అలాగే {s} × {d} {q} {v} కూడా. ✓ జవాబు రుణం: \"చిన్న\" చతురస్రం నిజానికి పెద్దది.",
+  "sw.e4":"మానసిక చిట్కా: {a}² − {b}² అనే దాన్ని {s} × {d} అని త్వరగా లెక్కించవచ్చు.",
+  "sw.try":"ప్రయత్నించండి: జాబితాలో మరో సర్వసమీకరణం ఎంచుకుని, రంగు ముక్కలు ఎలా తిరిగి సర్దుకుంటాయో చూడండి."
  },
  ta:{
   "name":"இயற்கணித முற்றொருமைகள் ((a + b)², a² − b²)",
@@ -352,7 +450,31 @@ i18n:{
   "q6":"(x + y + z)² கொண்டு ({x} + {y} + {z})² காண்க.",
   "q7":"சுருக்குக: {e}.",
   "s7":"பொதுக் காரணியை நீக்குக",
-  "q8":"a³ + b³ = (a + b)(a² − ab + b²) கொண்டு {e} கணக்கிடுக."
+  "q8":"a³ + b³ = (a + b)(a² − ab + b²) கொண்டு {e} கணக்கிடுக.",
+  "sw.cube1":"{a} + {b} = {s} cm விளிம்புகள் உள்ள ஒரு கனசதுரம் 8 கட்டைகளாக வெட்டப்படுகிறது. அது எவ்வளவு இடத்தை நிரப்புகிறது?",
+  "sw.cube2":"ஒவ்வொரு விளிம்பையும் இரண்டு பகுதிகளாக (a, b) வெட்டினால் கனசதுரம் <b>8 கட்டைகளாகப்</b> பிரிகிறது: 1 பெரிய கனசதுரம், 3 பலகைகள், 3 கம்பிகள், 1 சிறிய கனசதுரம்.",
+  "sw.cube3":"சிவப்புப் பெரிய கனசதுரம்: {a} × {a} × {a} = {a3}. மூன்று நீலப் பலகைகள்: 3 × {a} × {a} × {b} = {sl}. மூன்று பச்சைக் கம்பிகள்: 3 × {a} × {b} × {b} = {ro}. மஞ்சள் சிறிய கனசதுரம்: {b3}.",
+  "sw.cube4":"இவற்றைக் கூட்டுங்கள்: <b>{v} cm³</b>; இது {s} × {s} × {s} என்பதற்குச் சமம்.",
+  "sw.cubeTry":"முயன்று பாருங்கள்: b-ஐ மாற்றி, பலகைகள், கம்பிகள், சிறிய கனசதுரம் வளர்வதைப் பாருங்கள்.",
+  "sw.fl.path":"ஒவ்வொரு பக்கமும் {a} m உள்ள ஒரு சதுரத் தோட்டம், அதில் {b} m பட்டை சேர்க்கப்பட்டது",
+  "sw.fl.mental":"{a}, {b} கொண்டு மனக்கணக்கு",
+  "sw.fl.tiles":"பக்கங்கள் {a} cm, {b} cm உள்ள ஓடு வடிவமைப்பு",
+  "sw.fl.fields":"இரண்டு சதுர வயல்கள், பக்கங்கள் {a} m, {b} m",
+  "sw.sq1":"{fl}: ({a} + {b})² கணக்கிடுங்கள், அதாவது பக்கம் {a} + {b} = {s} உள்ள சதுரத்தின் பரப்பு. (² என்றால் ஓர் எண்ணை அதே எண்ணால் பெருக்குவது.)",
+  "sw.sq2":"இதைப் <b>பரப்புகளாக</b> வரையுங்கள்: பெரிய சதுரம் ஒரு a × a சதுரம், ஒரு சிறிய b × b சதுரம், <b>இரண்டு</b> a × b செவ்வகங்கள் எனப் பிரிகிறது (இங்கே a = {a}, b = {b}).",
+  "sw.sq3":"{A} + {AB} + {AB} + {B} = <b>{v}</b>{U2}. மனதில் {s} × {s} செய்வதைவிட எளிது!",
+  "sw.sq4":"சரிபாருங்கள்: {s} × {s} {q} {v}. ✓ இது வெறும் {A} + {B} அல்ல: அப்படியானால் இரண்டு செவ்வகங்கள் ({AB2}) விடுபட்டுவிடும்.",
+  "sw.d1":"{fl}: ({a} − {b})² கணக்கிடுங்கள், அதாவது பக்கம் {a} − {b} = {d} உள்ள சதுரம். (² என்றால் ஓர் எண்ணை அதே எண்ணால் பெருக்குவது.)",
+  "sw.d2":"இதைப் <b>பரப்புகளாக</b> வரையுங்கள்: a × a சதுரத்தில் தொடங்கி, இரண்டு a × b பட்டைகளை வெட்டி எடுங்கள், பிறகு சிறிய b × b மூலையைத் திரும்பச் சேருங்கள் (அது இரண்டு முறை வெட்டப்பட்டது) (இங்கே a = {a}, b = {b}).",
+  "sw.d3":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}.",
+  "sw.d3neg":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}. இங்கே {a} − {b} குறை எண், ஆனால் ஓர் எண்ணை அதே எண்ணால் பெருக்கினால் விடை ஒருபோதும் குறையாகாது, எனவே விடை இன்னும் நேர்மமே.",
+  "sw.d4":"சரிபாருங்கள்: {d} × {d} {q} {v}. ✓",
+  "sw.e1":"{fl}: {a}² என்பது {b}² என்பதைவிட எவ்வளவு பெரியது? (² என்றால் ஓர் எண்ணை அதே எண்ணால் பெருக்குவது.)",
+  "sw.e2":"இதைப் <b>பரப்புகளாக</b> வரையுங்கள்: பெரிய சதுரத்தின் ஒரு மூலையிலிருந்து சிறிய சதுரத்தை வெட்டுங்கள். மீதமுள்ள L-வடிவத்தை நகர்த்தி (a + b) × (a − b) <b>செவ்வகமாக</b> மாற்றலாம் (இங்கே a = {a}, b = {b}).",
+  "sw.e3":"{A} − {B} = <b>{v}</b>{U2}; அதேபோல் {s} × {d} {q} {v} கூட. ✓",
+  "sw.e3neg":"{A} − {B} = <b>{v}</b>{U2}; அதேபோல் {s} × {d} {q} {v} கூட. ✓ விடை குறை எண்: \"சிறிய\" சதுரம் உண்மையில் பெரியது.",
+  "sw.e4":"மனக்கணக்கு உத்தி: {a}² − {b}² என்பதை {s} × {d} என்று விரைவாகக் கணக்கிடலாம்.",
+  "sw.try":"முயன்று பாருங்கள்: பட்டியலில் வேறொரு முற்றொருமையைத் தேர்ந்தெடுத்து, வண்ணத் துண்டுகள் எப்படி மீண்டும் அடுக்கப்படுகின்றன என்று பாருங்கள்."
  },
  kn:{
   "name":"ಬೀಜಗಣಿತದ ನಿತ್ಯಸಮೀಕರಣಗಳು ((a + b)², a² − b²)",
@@ -389,7 +511,31 @@ i18n:{
   "q6":"(x + y + z)² ಇಂದ ({x} + {y} + {z})² ಕಂಡುಹಿಡಿಯಿರಿ.",
   "q7":"ಸುಲಭಗೊಳಿಸಿ: {e}.",
   "s7":"ಸಾಮಾನ್ಯ ಅಪವರ್ತನವನ್ನು ತೆಗೆಯಿರಿ",
-  "q8":"a³ + b³ = (a + b)(a² − ab + b²) ಬಳಸಿ {e} ಲೆಕ್ಕಿಸಿ."
+  "q8":"a³ + b³ = (a + b)(a² − ab + b²) ಬಳಸಿ {e} ಲೆಕ್ಕಿಸಿ.",
+  "sw.cube1":"{a} + {b} = {s} cm ಅಂಚುಗಳಿರುವ ಒಂದು ಘನವನ್ನು 8 ಬ್ಲಾಕ್‌ಗಳಾಗಿ ಕತ್ತರಿಸಲಾಗುತ್ತದೆ. ಅದು ಎಷ್ಟು ಜಾಗ ತುಂಬುತ್ತದೆ?",
+  "sw.cube2":"ಪ್ರತಿ ಅಂಚನ್ನು ಎರಡು ಭಾಗಗಳಾಗಿ (a ಮತ್ತು b) ಕತ್ತರಿಸಿದರೆ ಘನ <b>8 ಬ್ಲಾಕ್‌ಗಳಾಗಿ</b> ಒಡೆಯುತ್ತದೆ: 1 ದೊಡ್ಡ ಘನ, 3 ಹಲಗೆಗಳು, 3 ಕಡ್ಡಿಗಳು ಮತ್ತು 1 ಸಣ್ಣ ಘನ.",
+  "sw.cube3":"ಕೆಂಪು ದೊಡ್ಡ ಘನ: {a} × {a} × {a} = {a3}. ಮೂರು ನೀಲಿ ಹಲಗೆಗಳು: 3 × {a} × {a} × {b} = {sl}. ಮೂರು ಹಸಿರು ಕಡ್ಡಿಗಳು: 3 × {a} × {b} × {b} = {ro}. ಹಳದಿ ಸಣ್ಣ ಘನ: {b3}.",
+  "sw.cube4":"ಇವನ್ನು ಕೂಡಿಸಿ: <b>{v} cm³</b>; ಇದು {s} × {s} × {s} ಎಂಬುದಕ್ಕೆ ಸಮ.",
+  "sw.cubeTry":"ಪ್ರಯತ್ನಿಸಿ: b ಬದಲಿಸಿ, ಹಲಗೆಗಳು, ಕಡ್ಡಿಗಳು ಮತ್ತು ಸಣ್ಣ ಘನ ಬೆಳೆಯುವುದನ್ನು ನೋಡಿ.",
+  "sw.fl.path":"ಪ್ರತಿ ಬದಿ {a} m ಇರುವ ಒಂದು ಚೌಕಾಕಾರದ ತೋಟ, ಅದಕ್ಕೆ {b} m ಪಟ್ಟಿ ಸೇರಿಸಲಾಗಿದೆ",
+  "sw.fl.mental":"{a} ಮತ್ತು {b} ಬಳಸಿ ಮಾನಸಿಕ ಗಣಿತ",
+  "sw.fl.tiles":"ಬಾಹುಗಳು {a} cm ಮತ್ತು {b} cm ಇರುವ ಟೈಲ್ ವಿನ್ಯಾಸ",
+  "sw.fl.fields":"ಎರಡು ಚೌಕ ಹೊಲಗಳು, ಬಾಹುಗಳು {a} m ಮತ್ತು {b} m",
+  "sw.sq1":"{fl}: ({a} + {b})² ಕಂಡುಹಿಡಿಯಿರಿ, ಅಂದರೆ ಬಾಹು {a} + {b} = {s} ಇರುವ ಚೌಕದ ವಿಸ್ತೀರ್ಣ. (² ಎಂದರೆ ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಅದೇ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸುವುದು.)",
+  "sw.sq2":"ಇದನ್ನು <b>ವಿಸ್ತೀರ್ಣಗಳಾಗಿ</b> ಬರೆಯಿರಿ: ದೊಡ್ಡ ಚೌಕ ಒಂದು a × a ಚೌಕ, ಒಂದು ಸಣ್ಣ b × b ಚೌಕ ಮತ್ತು <b>ಎರಡು</b> a × b ಆಯತಗಳಾಗಿ ಒಡೆಯುತ್ತದೆ (ಇಲ್ಲಿ a = {a}, b = {b}).",
+  "sw.sq3":"{A} + {AB} + {AB} + {B} = <b>{v}</b>{U2}. ಮನಸ್ಸಿನಲ್ಲಿ {s} × {s} ಮಾಡುವುದಕ್ಕಿಂತ ಸುಲಭ!",
+  "sw.sq4":"ಪರಿಶೀಲಿಸಿ: {s} × {s} {q} {v}. ✓ ಇದು ಕೇವಲ {A} + {B} ಅಲ್ಲ: ಹಾಗಾದರೆ ಎರಡು ಆಯತಗಳು ({AB2}) ಬಿಟ್ಟುಹೋಗುತ್ತವೆ.",
+  "sw.d1":"{fl}: ({a} − {b})² ಕಂಡುಹಿಡಿಯಿರಿ, ಅಂದರೆ ಬಾಹು {a} − {b} = {d} ಇರುವ ಚೌಕ. (² ಎಂದರೆ ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಅದೇ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸುವುದು.)",
+  "sw.d2":"ಇದನ್ನು <b>ವಿಸ್ತೀರ್ಣಗಳಾಗಿ</b> ಬರೆಯಿರಿ: a × a ಚೌಕದಿಂದ ಆರಂಭಿಸಿ, ಎರಡು a × b ಪಟ್ಟಿಗಳನ್ನು ಕತ್ತರಿಸಿ ತೆಗೆಯಿರಿ, ನಂತರ ಸಣ್ಣ b × b ಮೂಲೆಯನ್ನು ಮತ್ತೆ ಸೇರಿಸಿ (ಅದು ಎರಡು ಬಾರಿ ಕತ್ತರಿಸಲ್ಪಟ್ಟಿತ್ತು) (ಇಲ್ಲಿ a = {a}, b = {b}).",
+  "sw.d3":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}.",
+  "sw.d3neg":"{A} − 2 × {AB} + {B} = <b>{v}</b>{U2}. ಇಲ್ಲಿ {a} − {b} ಋಣ ಸಂಖ್ಯೆ, ಆದರೆ ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಅದೇ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸಿದರೆ ಉತ್ತರ ಎಂದಿಗೂ ಋಣವಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಉತ್ತರ ಇನ್ನೂ ಧನವೇ.",
+  "sw.d4":"ಪರಿಶೀಲಿಸಿ: {d} × {d} {q} {v}. ✓",
+  "sw.e1":"{fl}: {a}² ಎಂಬುದು {b}² ಎಂಬುದಕ್ಕಿಂತ ಎಷ್ಟು ದೊಡ್ಡದು? (² ಎಂದರೆ ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಅದೇ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸುವುದು.)",
+  "sw.e2":"ಇದನ್ನು <b>ವಿಸ್ತೀರ್ಣಗಳಾಗಿ</b> ಬರೆಯಿರಿ: ದೊಡ್ಡ ಚೌಕದ ಒಂದು ಮೂಲೆಯಿಂದ ಸಣ್ಣ ಚೌಕವನ್ನು ಕತ್ತರಿಸಿ. ಉಳಿದ L-ಆಕಾರವನ್ನು ಸರಿಸಿ (a + b) × (a − b) <b>ಆಯತವಾಗಿ</b> ಮಾಡಬಹುದು (ಇಲ್ಲಿ a = {a}, b = {b}).",
+  "sw.e3":"{A} − {B} = <b>{v}</b>{U2}; ಹಾಗೆಯೇ {s} × {d} {q} {v} ಕೂಡ. ✓",
+  "sw.e3neg":"{A} − {B} = <b>{v}</b>{U2}; ಹಾಗೆಯೇ {s} × {d} {q} {v} ಕೂಡ. ✓ ಉತ್ತರ ಋಣ: \"ಸಣ್ಣ\" ಚೌಕ ನಿಜವಾಗಿ ದೊಡ್ಡದು.",
+  "sw.e4":"ಮಾನಸಿಕ ತಂತ್ರ: {a}² − {b}² ಎಂಬುದನ್ನು {s} × {d} ಎಂದು ಬೇಗ ಲೆಕ್ಕಹಾಕಬಹುದು.",
+  "sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಪಟ್ಟಿಯಲ್ಲಿ ಬೇರೆ ನಿತ್ಯಸಮೀಕರಣ ಆಯ್ಕೆಮಾಡಿ, ಬಣ್ಣದ ತುಂಡುಗಳು ಹೇಗೆ ಮರುಜೋಡಣೆಯಾಗುತ್ತವೆ ಎಂದು ನೋಡಿ."
  }
 },
 // words a teacher may type: law = the topic, ex.<id> = each example; idw = route boost; ip / im / ds = which identity

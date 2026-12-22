@@ -48,48 +48,50 @@ vals(p,r,ex){ const rows=[[tx('v.mode'),tx('m'+r.m)],['x',N(r.x)]];
   else if(r.m===6) rows.push([tx('v.rule'),r.e],['n',String(r.n)],[tx('v.sticks'),String(r.v)]);
   else rows.push([tx('v.base'),fmt(r.base)],['%',N(r.b)],[tx('v.mul'),fmt(r.mul,2)],[tx('v.total'),fmt(r.v,2)]);
   return rows; },
-simple(p,r,ex){ const out=[], m=r.m, x=r.x, a=r.a, b=r.b, own=['shop','canteen','cricket','grocery','garden','fruit','match','tax'][m]===ex.id;
-  const L='A letter like x stands for a number we can change; "3x" means 3 × x.';
-  if(m===0){ out.push(own?`Notebooks cost ${a} each, plus ${N(b)} for a bag. You buy x notebooks; here x = ${N(x)}.`:`The expression ${r.e}, with x = ${N(x)}.`);
-    out.push(`An <b>expression</b> is a recipe for a number. ${L}`);
-    out.push(`${r.e} has two <b>terms</b> (parts joined by + or −): ${T(a,'x')} (the number in front, ${a}, is the <b>coefficient</b>) and ${N(b)} (a fixed number, the <b>constant</b>).`);
-    out.push(`Put x = ${N(x)}: ${a} × ${P(x)}${S(b)} = <b>${N(r.v)}</b>.${own&&x<0?' (A negative number of notebooks makes no sense in a shop.)':''}`);
-    out.push('Try it: change x. One rule gives the bill for any number of notebooks.'); return out; }
-  if(m===1){ out.push(own?`${N(x)} friends each buy a juice (${a}) and a sandwich (${N(b)}).`:`Compare ${a} + ${N(b)} × ${P(x)} with (${a} + ${N(b)}) × ${P(x)}.`);
-    out.push('<b>Order of operations</b>: brackets first, then × and ÷, then + and −.');
-    out.push(`Without brackets: ${a} + ${P(b)} × ${P(x)} = <b>${N(r.v1)}</b> (only the sandwich is multiplied).`);
-    out.push(`With brackets: (${a} + ${P(b)}) × ${P(x)} = <b>${N(r.v2)}</b>. ${r.v1===r.v2?'Here they happen to match.':'Brackets change the answer, so the bill needs them.'}`);
-    out.push('Try it: change the number of friends. The gap between the two answers grows.'); return out; }
-  if(m===2){ out.push(own?`Two batters score ${N(x)} and ${N(b)}. Another pair scores ${N(r.x1)} and ${N(r.b1)}. Same total?`:`Compare ${N(x)} + ${P(b)} with ${N(r.x1)} + ${P(r.b1)}, without adding.`);
-    out.push('You can often <b>compare</b> two expressions by looking at how they differ, with no adding at all.');
-    out.push(`One number went up by 1 and the other down by 1, so the sums are <b>equal</b> (both ${N(r.s)}).`);
-    out.push(`Also: ${a} × ${P(r.x1)} is exactly ${a} more than ${a} × ${P(x)}: one extra group of ${a}.`);
-    out.push('Try it: move x. The two sums always stay equal.'); return out; }
-  if(m===3){ out.push(own?`At the shop you add up prices ${a}, ${N(x)} and so on.`:`Numbers ${a}, ${N(x)} and ${N(b)}.`);
-    out.push('For + and × you can <b>swap</b> the order and <b>group</b> in any way: the answer is the same.');
-    out.push(`${a} + ${P(x)} = ${P(x)} + ${a} = <b>${N(r.s)}</b>. ${a} × ${P(x)} × ${P(b)} = (${a} × ${P(b)}) × ${P(x)} = <b>${N(r.p)}</b>.`);
-    out.push(`But not for − : ${a} − ${P(b)} = ${N(r.m1)}, while ${P(b)} − ${a} = ${N(r.m2)}.`);
-    out.push('Try it: set b so that a × b is 100. Then the product is easy to do in your head.'); return out; }
-  if(m===4){ out.push(own?`A garden bed is ${a} m wide and (x + ${N(b)}) m long, with x = ${N(x)}.`.replace('+ −','− '):`Expand ${r.fa} with x = ${N(x)}.`);
-    out.push(`The <b>distributive property</b>: a number outside brackets multiplies <b>each</b> term inside. ${L}`);
-    out.push(`${r.fa} = ${a} × x + ${a} × ${P(b)} = <b>${r.ex}</b>.`);
-    out.push(`Check with x = ${N(x)}: ${a} × ${P(x+b)} = ${N(r.v)}, and ${a} × ${P(x)} + ${N(r.ab)} = ${N(r.v)} too.${own&&x+b<=0?' (A length of 0 or less is not a real garden.)':''}`);
-    out.push('Try it: change x. Both forms always give the same area.'); return out; }
-  if(m===5){ out.push(own?`A fruit stall: bags of x apples and loose apples. Expression: ${r.e}.`:`Simplify ${r.e}.`);
-    out.push(`<b>Like terms</b> have the same letter part: x-terms join x-terms, plain numbers join plain numbers. ${L}`);
-    out.push(`x-terms: ${a}x + 2x = ${a+2}x. Numbers: ${N(b)} + 3 = ${N(b+3)}. So it becomes <b>${r.rs}</b>.`);
-    out.push(`Check with x = ${N(x)}: both forms give ${N(r.v)}.`);
-    out.push('Try it: change x. The long form and the short form always agree.'); return out; }
-  if(m===6){ out.push(own?`Matchstick shapes in a row: the first uses ${r.s1}, and each new shape adds ${a}.`:`A pattern that starts at ${r.s0} and adds ${a} for each shape.`);
-    out.push('Write the rule with n, the <b>shape number</b>: start + step × n.');
-    out.push(`Rule: <b>${r.e}</b>. For n = ${r.n}: ${a} × ${r.n} + ${r.s0} = <b>${r.v}</b> matchsticks.${x!==r.n?' (The shape number must be 1 to 40, so the board uses '+r.n+'.)':''}`);
-    out.push(`With 100 matchsticks you can make ${r.k} ${r.k===1?'shape':'shapes'}.`);
-    out.push('Try it: raise x (the shape number). Each step adds the same number of sticks.'); return out; }
-  out.push(own?`${a} ${a===1?'item':'items'} at ${N(x)} each, ${b<0?'with':'plus'} ${b<0?Math.abs(b)+'% off':b+'% tax'} (% means "out of 100").`:`Price ${a} × ${N(x)}, then ${b<0?'take off':'add'} ${Math.abs(b)}% (% means "out of 100").`);
-  out.push(`Rewrite to see the meaning: x ${b<0?'−':'+'} ${Math.abs(b)/100}x = ${fmt(r.mul,2)}x. Multiplying by ${fmt(r.mul,2)} ${b<0?'takes off':'adds'} ${Math.abs(b)}% in one step.`);
-  out.push(`Before tax: ${a} × ${N(x)} = ${fmt(r.base)}. ${b<0?'Taken off':'Tax'}: ${fmt(Math.abs(r.tax),2)}.`);
-  out.push(`Total: ${fmt(r.mul,2)} × ${fmt(r.base)} = <b>${fmt(r.v,2)}</b>.`);
-  out.push('Try it: set the tax to 0. The total equals the price.'); return out; },
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], m=r.m, x=r.x, a=r.a, b=r.b, own=['shop','canteen','cricket','grocery','garden','fruit','match','tax'][m]===ex.id, SW=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  if(m===0){ out.push(own?SW('m0a',{a,b:N(b),x:N(x)}):SW('m0g',{e:r.e,x:N(x)}));
+    out.push(SW('m0idea'));
+    out.push(SW('m0terms',{e:r.e,t:T(a,'x'),a,b:N(b)}));
+    out.push(SW('m0put',{x:N(x),a,px:P(x),sb:S(b),v:N(r.v)})+(own&&x<0?' '+SW('m0neg'):''));
+    out.push(SW('m0try')); return out; }
+  if(m===1){ out.push(own?SW('m1a',{x:N(x),a,b:N(b)}):SW('m1g',{a,b:N(b),px:P(x)}));
+    out.push(SW('m1rule'));
+    out.push(SW('m1no',{a,pb:P(b),px:P(x),v1:N(r.v1)}));
+    out.push(SW('m1with',{a,pb:P(b),px:P(x),v2:N(r.v2)})+' '+SW(r.v1===r.v2?'m1match':'m1need'));
+    out.push(SW('m1try')); return out; }
+  if(m===2){ out.push(own?SW('m2a',{x:N(x),b:N(b),x1:N(r.x1),b1:N(r.b1)}):SW('m2g',{x:N(x),pb:P(b),x1:N(r.x1),pb1:P(r.b1)}));
+    out.push(SW('m2idea'));
+    out.push(SW('m2eq',{s:N(r.s)}));
+    out.push(SW('m2also',{a,px1:P(r.x1),px:P(x)}));
+    out.push(SW('m2try')); return out; }
+  if(m===3){ out.push(own?SW('m3a',{a,x:N(x)}):SW('m3g',{a,x:N(x),b:N(b)}));
+    out.push(SW('m3idea'));
+    out.push(SW('m3calc',{a,px:P(x),s:N(r.s),pb:P(b),p:N(r.p)}));
+    out.push(SW('m3not',{a,pb:P(b),m1:N(r.m1),m2:N(r.m2)}));
+    out.push(SW('m3try')); return out; }
+  if(m===4){ out.push(own?SW('m4a',{a,b:N(b),x:N(x)}).replace('+ −','− '):SW('m4g',{fa:r.fa,x:N(x)}));
+    out.push(SW('m4idea'));
+    out.push(SW('m4exp',{fa:r.fa,a,pb:P(b),ex:r.ex}));
+    out.push(SW('m4chk',{x:N(x),a,pxb:P(x+b),v:N(r.v),px:P(x),ab:N(r.ab)})+(own&&x+b<=0?' '+SW('m4neg'):''));
+    out.push(SW('m4try')); return out; }
+  if(m===5){ out.push(own?SW('m5a',{e:r.e}):SW('m5g',{e:r.e}));
+    out.push(SW('m5idea'));
+    out.push(SW('m5calc',{a,a2:a+2,b:N(b),b3:N(b+3),rs:r.rs}));
+    out.push(SW('m5chk',{x:N(x),v:N(r.v)}));
+    out.push(SW('m5try')); return out; }
+  if(m===6){ out.push(own?SW('m6a',{s1:r.s1,a}):SW('m6g',{s0:r.s0,a}));
+    out.push(SW('m6rule'));
+    out.push(SW('m6calc',{e:r.e,n:r.n,a,s0:r.s0,v:r.v})+(x!==r.n?' '+SW('m6clip',{n:r.n}):''));
+    out.push(SW(r.k===1?'m6k1':'m6kN',{k:r.k}));
+    out.push(SW('m6try')); return out; }
+  const off=b<0, o7={a,x:N(x),b,ab:Math.abs(b),f:Math.abs(b)/100,mul:fmt(r.mul,2),base:fmt(r.base),t:fmt(Math.abs(r.tax),2),v:fmt(r.v,2)};
+  out.push(own?SW('m7a.'+(a===1?'1':'N')+(off?'o':'t'),o7):SW(off?'m7gO':'m7gT',o7));
+  out.push(SW(off?'m7rwO':'m7rwT',o7));
+  out.push(SW(off?'m7bO':'m7bT',o7));
+  out.push(SW('m7tot',o7));
+  out.push(SW('m7try')); return out; },
 talk(p,r,ex){ const K=r.key, o={x:N(r.x),a:r.a,b:N(r.b),v:N(r.v),e:r.e};
   if(r.m===0) Object.assign(o,{ax:T(r.a,'x'),calc:r.a+' × '+P(r.x)+S(r.b)});
   else if(r.m===1) Object.assign(o,{v1:N(r.v1),v2:N(r.v2),b:P(r.b),x:P(r.x)});
@@ -309,7 +311,67 @@ i18n:{
   "re.q2":"A shop gives {d} % off. Write x − {d}/100 × x as one term and find the price of an item marked {p}.",
   "q3":"A taxi charges {f} to start plus {r} for each km. Write the fare for x km and find it for {k} km.","s3a":"fare = {e}",
   "q4":"Are {e1} and {e2} equivalent? Test with x = 1 and x = 2.","q4y":"yes: equal for every x","q4n":"no: the values differ",
-  "c.term":"term","c.order":"brackets → × ÷ → + −","c.same":"+1 and −1: same sum","c.more":"one more group of {a}","c.less":"taking away 1 more","c.sticks":"{n} shapes: {v} matchsticks"
+  "c.term":"term","c.order":"brackets → × ÷ → + −","c.same":"+1 and −1: same sum","c.more":"one more group of {a}","c.less":"taking away 1 more","c.sticks":"{n} shapes: {v} matchsticks",
+  "sw.m0a":"Notebooks cost {a} each, plus {b} for a bag. You buy x notebooks; here x = {x}.",
+  "sw.m0g":"The expression {e}, with x = {x}.",
+  "sw.m0idea":"An <b>expression</b> is a recipe for a number. A letter like x stands for a number we can change; \"3x\" means 3 × x.",
+  "sw.m0terms":"{e} has two <b>terms</b> (parts joined by + or −): {t} (the number in front, {a}, is the <b>coefficient</b>) and {b} (a fixed number, the <b>constant</b>).",
+  "sw.m0put":"Put x = {x}: {a} × {px}{sb} = <b>{v}</b>.",
+  "sw.m0neg":"(A negative number of notebooks makes no sense in a shop.)",
+  "sw.m0try":"Try it: change x. One rule gives the bill for any number of notebooks.",
+  "sw.m1a":"{x} friends each buy a juice ({a}) and a sandwich ({b}).",
+  "sw.m1g":"Compare {a} + {b} × {px} with ({a} + {b}) × {px}.",
+  "sw.m1rule":"<b>Order of operations</b>: brackets first, then × and ÷, then + and −.",
+  "sw.m1no":"Without brackets: {a} + {pb} × {px} = <b>{v1}</b> (only the sandwich is multiplied).",
+  "sw.m1with":"With brackets: ({a} + {pb}) × {px} = <b>{v2}</b>.",
+  "sw.m1match":"Here they happen to match.",
+  "sw.m1need":"Brackets change the answer, so the bill needs them.",
+  "sw.m1try":"Try it: change the number of friends. The gap between the two answers grows.",
+  "sw.m2a":"Two batters score {x} and {b}. Another pair scores {x1} and {b1}. Same total?",
+  "sw.m2g":"Compare {x} + {pb} with {x1} + {pb1}, without adding.",
+  "sw.m2idea":"You can often <b>compare</b> two expressions by looking at how they differ, with no adding at all.",
+  "sw.m2eq":"One number went up by 1 and the other down by 1, so the sums are <b>equal</b> (both {s}).",
+  "sw.m2also":"Also: {a} × {px1} is exactly {a} more than {a} × {px}: one extra group of {a}.",
+  "sw.m2try":"Try it: move x. The two sums always stay equal.",
+  "sw.m3a":"At the shop you add up prices {a}, {x} and so on.",
+  "sw.m3g":"Numbers {a}, {x} and {b}.",
+  "sw.m3idea":"For + and × you can <b>swap</b> the order and <b>group</b> in any way: the answer is the same.",
+  "sw.m3calc":"{a} + {px} = {px} + {a} = <b>{s}</b>. {a} × {px} × {pb} = ({a} × {pb}) × {px} = <b>{p}</b>.",
+  "sw.m3not":"But not for − : {a} − {pb} = {m1}, while {pb} − {a} = {m2}.",
+  "sw.m3try":"Try it: set b so that a × b is 100. Then the product is easy to do in your head.",
+  "sw.m4a":"A garden bed is {a} m wide and (x + {b}) m long, with x = {x}.",
+  "sw.m4g":"Expand {fa} with x = {x}.",
+  "sw.m4idea":"The <b>distributive property</b>: a number outside brackets multiplies <b>each</b> term inside. A letter like x stands for a number we can change; \"3x\" means 3 × x.",
+  "sw.m4exp":"{fa} = {a} × x + {a} × {pb} = <b>{ex}</b>.",
+  "sw.m4chk":"Check with x = {x}: {a} × {pxb} = {v}, and {a} × {px} + {ab} = {v} too.",
+  "sw.m4neg":"(A length of 0 or less is not a real garden.)",
+  "sw.m4try":"Try it: change x. Both forms always give the same area.",
+  "sw.m5a":"A fruit stall: bags of x apples and loose apples. Expression: {e}.",
+  "sw.m5g":"Simplify {e}.",
+  "sw.m5idea":"<b>Like terms</b> have the same letter part: x-terms join x-terms, plain numbers join plain numbers. A letter like x stands for a number we can change; \"3x\" means 3 × x.",
+  "sw.m5calc":"x-terms: {a}x + 2x = {a2}x. Numbers: {b} + 3 = {b3}. So it becomes <b>{rs}</b>.",
+  "sw.m5chk":"Check with x = {x}: both forms give {v}.",
+  "sw.m5try":"Try it: change x. The long form and the short form always agree.",
+  "sw.m6a":"Matchstick shapes in a row: the first uses {s1}, and each new shape adds {a}.",
+  "sw.m6g":"A pattern that starts at {s0} and adds {a} for each shape.",
+  "sw.m6rule":"Write the rule with n, the <b>shape number</b>: start + step × n.",
+  "sw.m6calc":"Rule: <b>{e}</b>. For n = {n}: {a} × {n} + {s0} = <b>{v}</b> matchsticks.",
+  "sw.m6clip":"(The shape number must be 1 to 40, so the board uses {n}.)",
+  "sw.m6k1":"With 100 matchsticks you can make {k} shape.",
+  "sw.m6kN":"With 100 matchsticks you can make {k} shapes.",
+  "sw.m6try":"Try it: raise x (the shape number). Each step adds the same number of sticks.",
+  "sw.m7a.1o":"{a} item at {x} each, with {ab}% off (% means \"out of 100\").",
+  "sw.m7a.1t":"{a} item at {x} each, plus {b}% tax (% means \"out of 100\").",
+  "sw.m7a.No":"{a} items at {x} each, with {ab}% off (% means \"out of 100\").",
+  "sw.m7a.Nt":"{a} items at {x} each, plus {b}% tax (% means \"out of 100\").",
+  "sw.m7gO":"Price {a} × {x}, then take off {ab}% (% means \"out of 100\").",
+  "sw.m7gT":"Price {a} × {x}, then add {ab}% (% means \"out of 100\").",
+  "sw.m7rwO":"Rewrite to see the meaning: x − {f}x = {mul}x. Multiplying by {mul} takes off {ab}% in one step.",
+  "sw.m7rwT":"Rewrite to see the meaning: x + {f}x = {mul}x. Multiplying by {mul} adds {ab}% in one step.",
+  "sw.m7bO":"Before tax: {a} × {x} = {base}. Taken off: {t}.",
+  "sw.m7bT":"Before tax: {a} × {x} = {base}. Tax: {t}.",
+  "sw.m7tot":"Total: {mul} × {base} = <b>{v}</b>.",
+  "sw.m7try":"Try it: set the tax to 0. The total equals the price."
  },
  es:{
   "name":"Expresiones algebraicas: términos, paréntesis y propiedad distributiva",
@@ -371,7 +433,67 @@ i18n:{
   "re.q2":"Una tienda descuenta un {d} %. Escribe x − {d}/100 × x como un solo término y halla el precio de un artículo marcado {p}.",
   "q3":"Un taxi cobra {f} al empezar más {r} por km. Escribe la tarifa para x km y calcúlala para {k} km.","s3a":"tarifa = {e}",
   "q4":"¿Son equivalentes {e1} y {e2}? Prueba con x = 1 y x = 2.","q4y":"sí: iguales para toda x","q4n":"no: los valores difieren",
-  "c.term":"término","c.order":"paréntesis → × ÷ → + −","c.same":"+1 y −1: misma suma","c.more":"un grupo más de {a}","c.less":"se quita 1 más","c.sticks":"{n} figuras: {v} palitos"
+  "c.term":"término","c.order":"paréntesis → × ÷ → + −","c.same":"+1 y −1: misma suma","c.more":"un grupo más de {a}","c.less":"se quita 1 más","c.sticks":"{n} figuras: {v} palitos",
+  "sw.m0a":"Los cuadernos cuestan {a} cada uno, más {b} por una bolsa. Compras x cuadernos; aquí x = {x}.",
+  "sw.m0g":"La expresión {e}, con x = {x}.",
+  "sw.m0idea":"Una <b>expresión</b> es una receta para un número. Una letra como x representa un número que podemos cambiar; \"3x\" significa 3 × x.",
+  "sw.m0terms":"{e} tiene dos <b>términos</b> (partes unidas por + o −): {t} (el número de delante, {a}, es el <b>coeficiente</b>) y {b} (un número fijo, la <b>constante</b>).",
+  "sw.m0put":"Pon x = {x}: {a} × {px}{sb} = <b>{v}</b>.",
+  "sw.m0neg":"(Un número negativo de cuadernos no tiene sentido en una tienda.)",
+  "sw.m0try":"Pruébalo: cambia x. Una sola regla da la cuenta para cualquier número de cuadernos.",
+  "sw.m1a":"{x} amigos compran cada uno un jugo ({a}) y un sándwich ({b}).",
+  "sw.m1g":"Compara {a} + {b} × {px} con ({a} + {b}) × {px}.",
+  "sw.m1rule":"<b>Orden de las operaciones</b>: primero los paréntesis, luego × y ÷, luego + y −.",
+  "sw.m1no":"Sin paréntesis: {a} + {pb} × {px} = <b>{v1}</b> (solo se multiplica el sándwich).",
+  "sw.m1with":"Con paréntesis: ({a} + {pb}) × {px} = <b>{v2}</b>.",
+  "sw.m1match":"Aquí coinciden por casualidad.",
+  "sw.m1need":"Los paréntesis cambian el resultado, así que la cuenta los necesita.",
+  "sw.m1try":"Pruébalo: cambia el número de amigos. La diferencia entre los dos resultados crece.",
+  "sw.m2a":"Dos bateadores anotan {x} y {b}. Otra pareja anota {x1} y {b1}. ¿Mismo total?",
+  "sw.m2g":"Compara {x} + {pb} con {x1} + {pb1}, sin sumar.",
+  "sw.m2idea":"A menudo puedes <b>comparar</b> dos expresiones mirando en qué se diferencian, sin sumar nada.",
+  "sw.m2eq":"Un número subió 1 y el otro bajó 1, así que las sumas son <b>iguales</b> (las dos {s}).",
+  "sw.m2also":"Además: {a} × {px1} es exactamente {a} más que {a} × {px}: un grupo extra de {a}.",
+  "sw.m2try":"Pruébalo: mueve x. Las dos sumas siempre siguen iguales.",
+  "sw.m3a":"En la tienda sumas precios {a}, {x}, etcétera.",
+  "sw.m3g":"Números {a}, {x} y {b}.",
+  "sw.m3idea":"Con + y × puedes <b>cambiar</b> el orden y <b>agrupar</b> como quieras: el resultado es el mismo.",
+  "sw.m3calc":"{a} + {px} = {px} + {a} = <b>{s}</b>. {a} × {px} × {pb} = ({a} × {pb}) × {px} = <b>{p}</b>.",
+  "sw.m3not":"Pero no con − : {a} − {pb} = {m1}, mientras que {pb} − {a} = {m2}.",
+  "sw.m3try":"Pruébalo: pon b de modo que a × b sea 100. Así el producto es fácil de hacer de cabeza.",
+  "sw.m4a":"Un macizo de jardín mide {a} m de ancho y (x + {b}) m de largo, con x = {x}.",
+  "sw.m4g":"Desarrolla {fa} con x = {x}.",
+  "sw.m4idea":"La <b>propiedad distributiva</b>: un número fuera del paréntesis multiplica a <b>cada</b> término de dentro. Una letra como x representa un número que podemos cambiar; \"3x\" significa 3 × x.",
+  "sw.m4exp":"{fa} = {a} × x + {a} × {pb} = <b>{ex}</b>.",
+  "sw.m4chk":"Comprueba con x = {x}: {a} × {pxb} = {v}, y {a} × {px} + {ab} = {v} también.",
+  "sw.m4neg":"(Un largo de 0 o menos no es un jardín de verdad.)",
+  "sw.m4try":"Pruébalo: cambia x. Las dos formas siempre dan la misma área.",
+  "sw.m5a":"Un puesto de fruta: bolsas de x manzanas y manzanas sueltas. Expresión: {e}.",
+  "sw.m5g":"Simplifica {e}.",
+  "sw.m5idea":"Los <b>términos semejantes</b> tienen la misma parte de letra: los términos con x se juntan con los de x, los números sueltos con los números sueltos. Una letra como x representa un número que podemos cambiar; \"3x\" significa 3 × x.",
+  "sw.m5calc":"Términos con x: {a}x + 2x = {a2}x. Números: {b} + 3 = {b3}. Así queda <b>{rs}</b>.",
+  "sw.m5chk":"Comprueba con x = {x}: las dos formas dan {v}.",
+  "sw.m5try":"Pruébalo: cambia x. La forma larga y la corta siempre coinciden.",
+  "sw.m6a":"Figuras de palitos en fila: la primera usa {s1}, y cada figura nueva añade {a}.",
+  "sw.m6g":"Un patrón que empieza en {s0} y añade {a} por cada figura.",
+  "sw.m6rule":"Escribe la regla con n, el <b>número de figura</b>: inicio + paso × n.",
+  "sw.m6calc":"Regla: <b>{e}</b>. Para n = {n}: {a} × {n} + {s0} = <b>{v}</b> palitos.",
+  "sw.m6clip":"(El número de figura debe ser de 1 a 40, así que la pizarra usa {n}.)",
+  "sw.m6k1":"Con 100 palitos puedes hacer {k} figura.",
+  "sw.m6kN":"Con 100 palitos puedes hacer {k} figuras.",
+  "sw.m6try":"Pruébalo: sube x (el número de figura). Cada paso añade el mismo número de palitos.",
+  "sw.m7a.1o":"{a} artículo a {x} cada uno, con un {ab}% de descuento (% significa \"de cada 100\").",
+  "sw.m7a.1t":"{a} artículo a {x} cada uno, más un {b}% de impuesto (% significa \"de cada 100\").",
+  "sw.m7a.No":"{a} artículos a {x} cada uno, con un {ab}% de descuento (% significa \"de cada 100\").",
+  "sw.m7a.Nt":"{a} artículos a {x} cada uno, más un {b}% de impuesto (% significa \"de cada 100\").",
+  "sw.m7gO":"Precio {a} × {x}, y luego quita un {ab}% (% significa \"de cada 100\").",
+  "sw.m7gT":"Precio {a} × {x}, y luego suma un {ab}% (% significa \"de cada 100\").",
+  "sw.m7rwO":"Reescríbelo para ver qué significa: x − {f}x = {mul}x. Multiplicar por {mul} quita un {ab}% en un solo paso.",
+  "sw.m7rwT":"Reescríbelo para ver qué significa: x + {f}x = {mul}x. Multiplicar por {mul} suma un {ab}% en un solo paso.",
+  "sw.m7bO":"Antes del impuesto: {a} × {x} = {base}. Descontado: {t}.",
+  "sw.m7bT":"Antes del impuesto: {a} × {x} = {base}. Impuesto: {t}.",
+  "sw.m7tot":"Total: {mul} × {base} = <b>{v}</b>.",
+  "sw.m7try":"Pruébalo: pon el impuesto en 0. El total es igual al precio."
  },
  hi:{
   "name":"बीजीय व्यंजक: पद, कोष्ठक और वितरण गुण",
@@ -433,7 +555,67 @@ i18n:{
   "re.q2":"एक दुकान {d} % छूट देती है। x − {d}/100 × x को एक पद में लिखिए और {p} अंकित वस्तु की कीमत निकालिए।",
   "q3":"एक टैक्सी शुरू में {f} और हर km के {r} लेती है। x km का किराया लिखिए और {k} km के लिए निकालिए।","s3a":"किराया = {e}",
   "q4":"क्या {e1} और {e2} तुल्य हैं? x = 1 और x = 2 से जाँचिए।","q4y":"हाँ: हर x के लिए बराबर","q4n":"नहीं: मान अलग हैं",
-  "c.term":"पद","c.order":"कोष्ठक → × ÷ → + −","c.same":"+1 और −1: वही योग","c.more":"{a} का एक समूह और","c.less":"1 और घटाया","c.sticks":"{n} आकृतियाँ: {v} तीलियाँ"
+  "c.term":"पद","c.order":"कोष्ठक → × ÷ → + −","c.same":"+1 और −1: वही योग","c.more":"{a} का एक समूह और","c.less":"1 और घटाया","c.sticks":"{n} आकृतियाँ: {v} तीलियाँ",
+  "sw.m0a":"हर कॉपी {a} की है, और एक थैले के {b} अलग। आप x कॉपियाँ खरीदते हैं; यहाँ x = {x}।",
+  "sw.m0g":"व्यंजक {e}, जहाँ x = {x}।",
+  "sw.m0idea":"<b>व्यंजक</b> किसी संख्या की विधि है। x जैसा अक्षर एक ऐसी संख्या है जिसे हम बदल सकते हैं; \"3x\" का मतलब 3 × x।",
+  "sw.m0terms":"{e} में दो <b>पद</b> हैं (+ या − से जुड़े भाग): {t} (आगे की संख्या {a} <b>गुणांक</b> है) और {b} (एक तय संख्या, <b>अचर</b>)।",
+  "sw.m0put":"x = {x} रखिए: {a} × {px}{sb} = <b>{v}</b>।",
+  "sw.m0neg":"(दुकान में ऋणात्मक संख्या में कॉपियाँ होने का कोई मतलब नहीं।)",
+  "sw.m0try":"करके देखिए: x बदलिए। एक ही नियम कितनी भी कॉपियों का बिल देता है।",
+  "sw.m1a":"{x} दोस्तों में से हर एक जूस ({a}) और सैंडविच ({b}) खरीदता है।",
+  "sw.m1g":"{a} + {b} × {px} की तुलना ({a} + {b}) × {px} से कीजिए।",
+  "sw.m1rule":"<b>संक्रियाओं का क्रम</b>: पहले कोष्ठक, फिर × और ÷, फिर + और −।",
+  "sw.m1no":"बिना कोष्ठक: {a} + {pb} × {px} = <b>{v1}</b> (सिर्फ़ सैंडविच का गुणा होता है)।",
+  "sw.m1with":"कोष्ठक के साथ: ({a} + {pb}) × {px} = <b>{v2}</b>।",
+  "sw.m1match":"यहाँ संयोग से दोनों बराबर हैं।",
+  "sw.m1need":"कोष्ठक उत्तर बदल देते हैं, इसलिए बिल में उनकी ज़रूरत है।",
+  "sw.m1try":"करके देखिए: दोस्तों की संख्या बदलिए। दोनों उत्तरों का अंतर बढ़ता है।",
+  "sw.m2a":"दो बल्लेबाज़ {x} और {b} रन बनाते हैं। दूसरी जोड़ी {x1} और {b1} बनाती है। क्या कुल बराबर है?",
+  "sw.m2g":"बिना जोड़े {x} + {pb} की तुलना {x1} + {pb1} से कीजिए।",
+  "sw.m2idea":"अक्सर दो व्यंजकों की <b>तुलना</b> बिना जोड़े सिर्फ़ यह देखकर की जा सकती है कि वे कैसे अलग हैं।",
+  "sw.m2eq":"एक संख्या 1 बढ़ी और दूसरी 1 घटी, इसलिए योग <b>बराबर</b> हैं (दोनों {s})।",
+  "sw.m2also":"साथ ही: {a} × {px1} ठीक {a} ज़्यादा है {a} × {px} से: {a} का एक अतिरिक्त समूह।",
+  "sw.m2try":"करके देखिए: x खिसकाइए। दोनों योग हमेशा बराबर रहते हैं।",
+  "sw.m3a":"दुकान पर आप {a}, {x} जैसी कीमतें जोड़ते हैं।",
+  "sw.m3g":"संख्याएँ {a}, {x} और {b}।",
+  "sw.m3idea":"+ और × में आप क्रम <b>बदल</b> सकते हैं और किसी भी तरह <b>समूह</b> बना सकते हैं: उत्तर वही रहता है।",
+  "sw.m3calc":"{a} + {px} = {px} + {a} = <b>{s}</b>। {a} × {px} × {pb} = ({a} × {pb}) × {px} = <b>{p}</b>।",
+  "sw.m3not":"पर − में नहीं: {a} − {pb} = {m1}, जबकि {pb} − {a} = {m2}।",
+  "sw.m3try":"करके देखिए: b ऐसा रखिए कि a × b = 100 हो। तब गुणनफल मन में निकालना आसान है।",
+  "sw.m4a":"एक क्यारी {a} m चौड़ी और (x + {b}) m लंबी है, जहाँ x = {x}।",
+  "sw.m4g":"{fa} को x = {x} के साथ खोलिए।",
+  "sw.m4idea":"<b>वितरण गुण</b>: कोष्ठक के बाहर की संख्या अंदर के <b>हर</b> पद से गुणा होती है। x जैसा अक्षर एक ऐसी संख्या है जिसे हम बदल सकते हैं; \"3x\" का मतलब 3 × x।",
+  "sw.m4exp":"{fa} = {a} × x + {a} × {pb} = <b>{ex}</b>।",
+  "sw.m4chk":"x = {x} से जाँचिए: {a} × {pxb} = {v}, और {a} × {px} + {ab} = {v} भी।",
+  "sw.m4neg":"(0 या उससे कम लंबाई असली क्यारी नहीं होती।)",
+  "sw.m4try":"करके देखिए: x बदलिए। दोनों रूप हमेशा वही क्षेत्रफल देते हैं।",
+  "sw.m5a":"फलों की दुकान: x सेबों वाले थैले और खुले सेब। व्यंजक: {e}।",
+  "sw.m5g":"{e} को सरल कीजिए।",
+  "sw.m5idea":"<b>सजातीय पदों</b> का अक्षर वाला भाग एक जैसा होता है: x वाले पद x वाले पदों से जुड़ते हैं, सादी संख्याएँ सादी संख्याओं से। x जैसा अक्षर एक ऐसी संख्या है जिसे हम बदल सकते हैं; \"3x\" का मतलब 3 × x।",
+  "sw.m5calc":"x वाले पद: {a}x + 2x = {a2}x। संख्याएँ: {b} + 3 = {b3}। इसलिए यह <b>{rs}</b> बन जाता है।",
+  "sw.m5chk":"x = {x} से जाँचिए: दोनों रूप {v} देते हैं।",
+  "sw.m5try":"करके देखिए: x बदलिए। लंबा और छोटा रूप हमेशा एक जैसा उत्तर देते हैं।",
+  "sw.m6a":"एक पंक्ति में तीलियों की आकृतियाँ: पहली में {s1} तीलियाँ लगती हैं, और हर नई आकृति {a} जोड़ती है।",
+  "sw.m6g":"एक पैटर्न जो {s0} से शुरू होता है और हर आकृति पर {a} जोड़ता है।",
+  "sw.m6rule":"नियम n से लिखिए, जो <b>आकृति की संख्या</b> है: शुरुआत + कदम × n।",
+  "sw.m6calc":"नियम: <b>{e}</b>। n = {n} के लिए: {a} × {n} + {s0} = <b>{v}</b> तीलियाँ।",
+  "sw.m6clip":"(आकृति की संख्या 1 से 40 तक होनी चाहिए, इसलिए बोर्ड {n} लेता है।)",
+  "sw.m6k1":"100 तीलियों से आप {k} आकृति बना सकते हैं।",
+  "sw.m6kN":"100 तीलियों से आप {k} आकृतियाँ बना सकते हैं।",
+  "sw.m6try":"करके देखिए: x (आकृति की संख्या) बढ़ाइए। हर कदम पर उतनी ही तीलियाँ जुड़ती हैं।",
+  "sw.m7a.1o":"{a} वस्तु, हर एक {x} की, {ab}% छूट के साथ (% का मतलब \"100 में से\")।",
+  "sw.m7a.1t":"{a} वस्तु, हर एक {x} की, साथ में {b}% कर (% का मतलब \"100 में से\")।",
+  "sw.m7a.No":"{a} वस्तुएँ, हर एक {x} की, {ab}% छूट के साथ (% का मतलब \"100 में से\")।",
+  "sw.m7a.Nt":"{a} वस्तुएँ, हर एक {x} की, साथ में {b}% कर (% का मतलब \"100 में से\")।",
+  "sw.m7gO":"कीमत {a} × {x}, फिर {ab}% घटाइए (% का मतलब \"100 में से\")।",
+  "sw.m7gT":"कीमत {a} × {x}, फिर {ab}% जोड़िए (% का मतलब \"100 में से\")।",
+  "sw.m7rwO":"मतलब समझने के लिए दोबारा लिखिए: x − {f}x = {mul}x। {mul} से गुणा करना एक ही कदम में {ab}% घटा देता है।",
+  "sw.m7rwT":"मतलब समझने के लिए दोबारा लिखिए: x + {f}x = {mul}x। {mul} से गुणा करना एक ही कदम में {ab}% जोड़ देता है।",
+  "sw.m7bO":"कर से पहले: {a} × {x} = {base}। घटाया गया: {t}।",
+  "sw.m7bT":"कर से पहले: {a} × {x} = {base}। कर: {t}।",
+  "sw.m7tot":"कुल: {mul} × {base} = <b>{v}</b>।",
+  "sw.m7try":"करके देखिए: कर 0 कीजिए। कुल कीमत के बराबर हो जाता है।"
  },
  te:{
   "name":"బీజీయ సమాసాలు: పదాలు, కోష్టకాలు, విభాగ న్యాయం",
@@ -495,7 +677,67 @@ i18n:{
   "re.q2":"ఒక దుకాణం {d} % తగ్గింపు ఇస్తుంది. x − {d}/100 × x ను ఒకే పదంగా రాసి, {p} ధర ఉన్న వస్తువు ధర కనుగొనండి.",
   "q3":"టాక్సీ మొదట {f}, ప్రతి km కు {r} తీసుకుంటుంది. x km కు ఛార్జీ రాసి, {k} km కు కనుగొనండి.","s3a":"ఛార్జీ = {e}",
   "q4":"{e1}, {e2} సమానమైనవా? x = 1, x = 2 తో పరీక్షించండి.","q4y":"అవును: ప్రతి x కీ సమానం","q4n":"కాదు: విలువలు వేరు",
-  "c.term":"పదం","c.order":"కోష్టకాలు → × ÷ → + −","c.same":"+1, −1: అదే మొత్తం","c.more":"{a} యొక్క ఇంకో సమూహం","c.less":"ఇంకా 1 తీసివేత","c.sticks":"{n} ఆకారాలు: {v} అగ్గిపుల్లలు"
+  "c.term":"పదం","c.order":"కోష్టకాలు → × ÷ → + −","c.same":"+1, −1: అదే మొత్తం","c.more":"{a} యొక్క ఇంకో సమూహం","c.less":"ఇంకా 1 తీసివేత","c.sticks":"{n} ఆకారాలు: {v} అగ్గిపుల్లలు",
+  "sw.m0a":"ఒక్కో నోటుపుస్తకం ధర {a}, అదనంగా ఒక సంచికి {b}. మీరు x నోటుపుస్తకాలు కొంటారు; ఇక్కడ x = {x}.",
+  "sw.m0g":"సమాసం {e}, ఇక్కడ x = {x}.",
+  "sw.m0idea":"<b>సమాసం</b> ఒక సంఖ్యకు వంటకం లాంటిది. x లాంటి అక్షరం మనం మార్చగల సంఖ్యను సూచిస్తుంది; \"3x\" అంటే 3 × x.",
+  "sw.m0terms":"{e} అనే సమాసంలో రెండు <b>పదాలు</b> ఉన్నాయి (+ లేదా − తో కలిసిన భాగాలు): {t} (ముందున్న సంఖ్య {a} <b>గుణకం</b>), {b} (స్థిరమైన సంఖ్య, <b>స్థిరాంకం</b>).",
+  "sw.m0put":"x = {x} పెట్టండి: {a} × {px}{sb} = <b>{v}</b>.",
+  "sw.m0neg":"(దుకాణంలో రుణ సంఖ్యలో నోటుపుస్తకాలకు అర్థం లేదు.)",
+  "sw.m0try":"ప్రయత్నించండి: x మార్చండి. ఒకే నియమం ఎన్ని నోటుపుస్తకాలకైనా బిల్లు ఇస్తుంది.",
+  "sw.m1a":"స్నేహితుల సంఖ్య {x}; ప్రతి ఒక్కరూ ఒక జ్యూస్ ({a}), ఒక శాండ్‌విచ్ ({b}) కొంటారు.",
+  "sw.m1g":"మొదటిది: {a} + {b} × {px}. రెండోది: ({a} + {b}) × {px}. ఈ రెండింటినీ పోల్చండి.",
+  "sw.m1rule":"<b>పరిక్రియల క్రమం</b>: ముందు కోష్టకాలు, తర్వాత × , ÷, తర్వాత + , −.",
+  "sw.m1no":"కోష్టకాలు లేకుండా: {a} + {pb} × {px} = <b>{v1}</b> (శాండ్‌విచ్‌ను మాత్రమే గుణిస్తాం).",
+  "sw.m1with":"కోష్టకాలతో: ({a} + {pb}) × {px} = <b>{v2}</b>.",
+  "sw.m1match":"ఇక్కడ అనుకోకుండా రెండూ సమానం అయ్యాయి.",
+  "sw.m1need":"కోష్టకాలు జవాబును మారుస్తాయి, కాబట్టి బిల్లుకు అవి అవసరం.",
+  "sw.m1try":"ప్రయత్నించండి: స్నేహితుల సంఖ్య మార్చండి. రెండు జవాబుల మధ్య తేడా పెరుగుతుంది.",
+  "sw.m2a":"ఇద్దరు బ్యాటర్లు చేసిన పరుగులు {x}, {b}. మరో జంట చేసినవి {x1}, {b1}. మొత్తం సమానమా?",
+  "sw.m2g":"కలపకుండా పోల్చండి: మొదటిది {x} + {pb}, రెండోది {x1} + {pb1}.",
+  "sw.m2idea":"రెండు సమాసాలను అవి ఎలా వేరుగా ఉన్నాయో చూసి, ఏమీ కలపకుండానే తరచుగా <b>పోల్చవచ్చు</b>.",
+  "sw.m2eq":"ఒక సంఖ్య 1 పెరిగింది, మరొకటి 1 తగ్గింది, కాబట్టి మొత్తాలు <b>సమానం</b> (రెండూ {s}).",
+  "sw.m2also":"అలాగే: {a} × {px1} అనేది {a} × {px} కంటే సరిగ్గా {a} ఎక్కువ: అదనంగా ఒక గుంపు (గుంపు పరిమాణం {a}).",
+  "sw.m2try":"ప్రయత్నించండి: x కదిలించండి. రెండు మొత్తాలూ ఎప్పుడూ సమానంగానే ఉంటాయి.",
+  "sw.m3a":"దుకాణంలో మీరు {a}, {x} లాంటి ధరలను కలుపుతారు.",
+  "sw.m3g":"సంఖ్యలు {a}, {x}, {b}.",
+  "sw.m3idea":"+ , × లో క్రమాన్ని <b>మార్చవచ్చు</b>, ఎలాగైనా <b>గుంపులు</b> చేయవచ్చు: జవాబు అదే.",
+  "sw.m3calc":"{a} + {px} = {px} + {a} = <b>{s}</b>. {a} × {px} × {pb} = ({a} × {pb}) × {px} = <b>{p}</b>.",
+  "sw.m3not":"కానీ − కి కాదు: {a} − {pb} = {m1}, అయితే {pb} − {a} = {m2}.",
+  "sw.m3try":"ప్రయత్నించండి: a × b = 100 అయ్యేలా b పెట్టండి. అప్పుడు లబ్ధాన్ని మనసులో చేయడం సులభం.",
+  "sw.m4a":"ఒక తోట మడి వెడల్పు {a} m, పొడవు (x + {b}) m, ఇక్కడ x = {x}.",
+  "sw.m4g":"{fa} అనే సమాసాన్ని విస్తరించండి; x = {x}.",
+  "sw.m4idea":"<b>విభాగ న్యాయం</b>: కోష్టకం బయట ఉన్న సంఖ్య లోపలి <b>ప్రతి</b> పదాన్నీ గుణిస్తుంది. x లాంటి అక్షరం మనం మార్చగల సంఖ్యను సూచిస్తుంది; \"3x\" అంటే 3 × x.",
+  "sw.m4exp":"{fa} = {a} × x + {a} × {pb} = <b>{ex}</b>.",
+  "sw.m4chk":"x = {x} అయినప్పుడు సరిచూడండి: {a} × {pxb} = {v}, అలాగే {a} × {px} + {ab} = {v} కూడా.",
+  "sw.m4neg":"(0 లేదా అంతకంటే తక్కువ పొడవు ఉంటే అది నిజమైన తోట కాదు.)",
+  "sw.m4try":"ప్రయత్నించండి: x మార్చండి. రెండు రూపాలూ ఎప్పుడూ అదే వైశాల్యం ఇస్తాయి.",
+  "sw.m5a":"పండ్ల దుకాణం: x ఆపిల్‌ల సంచులు, విడి ఆపిల్‌లు. సమాసం: {e}.",
+  "sw.m5g":"{e} అనే సమాసాన్ని సూక్ష్మీకరించండి.",
+  "sw.m5idea":"<b>సజాతి పదాలకు</b> అక్షర భాగం ఒకటే: x పదాలు x పదాలతో, మామూలు సంఖ్యలు మామూలు సంఖ్యలతో కలుస్తాయి. x లాంటి అక్షరం మనం మార్చగల సంఖ్యను సూచిస్తుంది; \"3x\" అంటే 3 × x.",
+  "sw.m5calc":"x పదాలు: {a}x + 2x = {a2}x. సంఖ్యలు: {b} + 3 = {b3}. కాబట్టి ఇది <b>{rs}</b> అవుతుంది.",
+  "sw.m5chk":"x = {x} అయినప్పుడు సరిచూడండి: రెండు రూపాలూ {v} ఇస్తాయి.",
+  "sw.m5try":"ప్రయత్నించండి: x మార్చండి. పొడవు రూపం, చిన్న రూపం ఎప్పుడూ ఒకే జవాబు ఇస్తాయి.",
+  "sw.m6a":"వరుసగా అగ్గిపుల్లల ఆకారాలు: మొదటిదానికి పుల్లలు {s1}, ప్రతి కొత్త ఆకారం {a} కలుపుతుంది.",
+  "sw.m6g":"మొదలు {s0}, ప్రతి ఆకారానికి {a} కలిపే ఒక అమరిక.",
+  "sw.m6rule":"నియమాన్ని n తో రాయండి, n అంటే <b>ఆకారపు సంఖ్య</b>: మొదలు + అడుగు × n.",
+  "sw.m6calc":"నియమం: <b>{e}</b>. n = {n} అయితే: {a} × {n} + {s0} = <b>{v}</b> అగ్గిపుల్లలు.",
+  "sw.m6clip":"(ఆకారపు సంఖ్య 1 నుంచి 40 మధ్య ఉండాలి, కాబట్టి బోర్డు {n} తీసుకుంటుంది.)",
+  "sw.m6k1":"100 అగ్గిపుల్లలతో మీరు చేయగల ఆకారాలు: {k}.",
+  "sw.m6kN":"100 అగ్గిపుల్లలతో మీరు చేయగల ఆకారాలు: {k}.",
+  "sw.m6try":"ప్రయత్నించండి: x (ఆకారపు సంఖ్య) పెంచండి. ప్రతి అడుగుకు అన్నే పుల్లలు కలుస్తాయి.",
+  "sw.m7a.1o":"వస్తువులు {a}, ఒక్కోటి ధర {x}, {ab}% రాయితీతో (% అంటే \"100 లో\").",
+  "sw.m7a.1t":"వస్తువులు {a}, ఒక్కోటి ధర {x}, అదనంగా {b}% పన్ను (% అంటే \"100 లో\").",
+  "sw.m7a.No":"వస్తువులు {a}, ఒక్కోటి ధర {x}, {ab}% రాయితీతో (% అంటే \"100 లో\").",
+  "sw.m7a.Nt":"వస్తువులు {a}, ఒక్కోటి ధర {x}, అదనంగా {b}% పన్ను (% అంటే \"100 లో\").",
+  "sw.m7gO":"ధర {a} × {x}, తర్వాత {ab}% తీసివేయండి (% అంటే \"100 లో\").",
+  "sw.m7gT":"ధర {a} × {x}, తర్వాత {ab}% కలపండి (% అంటే \"100 లో\").",
+  "sw.m7rwO":"అర్థం చూడటానికి మళ్ళీ రాయండి: x − {f}x = {mul}x. {mul} అనే సంఖ్యతో గుణిస్తే ఒకే అడుగులో {ab}% తగ్గుతుంది.",
+  "sw.m7rwT":"అర్థం చూడటానికి మళ్ళీ రాయండి: x + {f}x = {mul}x. {mul} అనే సంఖ్యతో గుణిస్తే ఒకే అడుగులో {ab}% కలుస్తుంది.",
+  "sw.m7bO":"పన్నుకు ముందు: {a} × {x} = {base}. తీసివేసినది: {t}.",
+  "sw.m7bT":"పన్నుకు ముందు: {a} × {x} = {base}. పన్ను: {t}.",
+  "sw.m7tot":"మొత్తం: {mul} × {base} = <b>{v}</b>.",
+  "sw.m7try":"ప్రయత్నించండి: పన్నును 0 చేయండి. మొత్తం ధరకు సమానం అవుతుంది."
  },
  ta:{
   "name":"இயற்கணிதக் கோவைகள்: உறுப்புகள், அடைப்புகள், பங்கீட்டுப் பண்பு",
@@ -557,7 +799,67 @@ i18n:{
   "re.q2":"ஒரு கடை {d} % தள்ளுபடி தருகிறது. x − {d}/100 × x ஐ ஒரே உறுப்பாக எழுதி, {p} எனக் குறிக்கப்பட்ட பொருளின் விலையைக் காண்க.",
   "q3":"ஒரு டாக்சி தொடக்கத்தில் {f}, ஒவ்வொரு km க்கும் {r} வசூலிக்கிறது. x km க்கான கட்டணத்தை எழுதி {k} km க்குக் காண்க.","s3a":"கட்டணம் = {e}",
   "q4":"{e1}, {e2} சமானமானவையா? x = 1, x = 2 கொண்டு சோதிக்கவும்.","q4y":"ஆம்: எல்லா x க்கும் சமம்","q4n":"இல்லை: மதிப்புகள் வேறு",
-  "c.term":"உறுப்பு","c.order":"அடைப்பு → × ÷ → + −","c.same":"+1, −1: அதே கூடுதல்","c.more":"{a} இன் இன்னொரு குழு","c.less":"இன்னும் 1 கழிப்பு","c.sticks":"{n} வடிவம்: {v} குச்சிகள்"
+  "c.term":"உறுப்பு","c.order":"அடைப்பு → × ÷ → + −","c.same":"+1, −1: அதே கூடுதல்","c.more":"{a} இன் இன்னொரு குழு","c.less":"இன்னும் 1 கழிப்பு","c.sticks":"{n} வடிவம்: {v} குச்சிகள்",
+  "sw.m0a":"ஒவ்வொரு குறிப்பேட்டின் விலை {a}, கூடுதலாக ஒரு பைக்கு {b}. நீங்கள் x குறிப்பேடுகள் வாங்குகிறீர்கள்; இங்கே x = {x}.",
+  "sw.m0g":"கோவை {e}, இங்கே x = {x}.",
+  "sw.m0idea":"<b>கோவை</b> என்பது ஓர் எண்ணுக்கான செய்முறை. x போன்ற எழுத்து நாம் மாற்றக்கூடிய ஓர் எண்ணைக் குறிக்கிறது; \"3x\" என்றால் 3 × x.",
+  "sw.m0terms":"{e} என்ற கோவையில் இரண்டு <b>உறுப்புகள்</b> உள்ளன (+ அல்லது − ஆல் இணைந்த பகுதிகள்): {t} (முன்னுள்ள எண் {a} <b>கெழு</b>), {b} (நிலையான எண், <b>மாறிலி</b>).",
+  "sw.m0put":"x = {x} வையுங்கள்: {a} × {px}{sb} = <b>{v}</b>.",
+  "sw.m0neg":"(கடையில் குறை எண்ணிக்கையில் குறிப்பேடுகளுக்குப் பொருள் இல்லை.)",
+  "sw.m0try":"முயன்று பாருங்கள்: x-ஐ மாற்றுங்கள். ஒரே விதி எத்தனை குறிப்பேடுகளுக்கும் ரசீது தருகிறது.",
+  "sw.m1a":"நண்பர்களின் எண்ணிக்கை {x}; ஒவ்வொருவரும் ஒரு பழச்சாறு ({a}), ஒரு சாண்ட்விச் ({b}) வாங்குகிறார்கள்.",
+  "sw.m1g":"முதலாவது: {a} + {b} × {px}. இரண்டாவது: ({a} + {b}) × {px}. இவ்விரண்டையும் ஒப்பிடுங்கள்.",
+  "sw.m1rule":"<b>செயல்களின் வரிசை</b>: முதலில் அடைப்புகள், பிறகு ×, ÷, பிறகு +, −.",
+  "sw.m1no":"அடைப்புகள் இல்லாமல்: {a} + {pb} × {px} = <b>{v1}</b> (சாண்ட்விச் மட்டுமே பெருக்கப்படுகிறது).",
+  "sw.m1with":"அடைப்புகளுடன்: ({a} + {pb}) × {px} = <b>{v2}</b>.",
+  "sw.m1match":"இங்கே தற்செயலாக இரண்டும் சமம்.",
+  "sw.m1need":"அடைப்புகள் விடையை மாற்றுகின்றன, எனவே ரசீதுக்கு அவை தேவை.",
+  "sw.m1try":"முயன்று பாருங்கள்: நண்பர்களின் எண்ணிக்கையை மாற்றுங்கள். இரண்டு விடைகளுக்கும் இடையிலான இடைவெளி கூடுகிறது.",
+  "sw.m2a":"இரண்டு மட்டையாளர்கள் எடுத்த ஓட்டங்கள் {x}, {b}. இன்னொரு ஜோடி எடுத்தவை {x1}, {b1}. மொத்தம் சமமா?",
+  "sw.m2g":"கூட்டாமலேயே ஒப்பிடுங்கள்: முதலாவது {x} + {pb}, இரண்டாவது {x1} + {pb1}.",
+  "sw.m2idea":"இரண்டு கோவைகள் எப்படி வேறுபடுகின்றன என்று பார்த்தே, எதையும் கூட்டாமல் அவற்றை அடிக்கடி <b>ஒப்பிடலாம்</b>.",
+  "sw.m2eq":"ஓர் எண் 1 கூடியது, மற்றது 1 குறைந்தது, எனவே கூட்டுத்தொகைகள் <b>சமம்</b> (இரண்டும் {s}).",
+  "sw.m2also":"மேலும்: {a} × {px1} என்பது {a} × {px} என்பதை விடச் சரியாக {a} அதிகம்: கூடுதலாக ஒரு {a} குழு.",
+  "sw.m2try":"முயன்று பாருங்கள்: x-ஐ நகர்த்துங்கள். இரண்டு கூட்டுத்தொகைகளும் எப்போதும் சமமாகவே இருக்கும்.",
+  "sw.m3a":"கடையில் நீங்கள் {a}, {x} போன்ற விலைகளைக் கூட்டுகிறீர்கள்.",
+  "sw.m3g":"எண்கள் {a}, {x}, {b}.",
+  "sw.m3idea":"+, × இல் வரிசையை <b>மாற்றலாம்</b>, எப்படியும் <b>குழுவாக்கலாம்</b>: விடை ஒன்றே.",
+  "sw.m3calc":"{a} + {px} = {px} + {a} = <b>{s}</b>. {a} × {px} × {pb} = ({a} × {pb}) × {px} = <b>{p}</b>.",
+  "sw.m3not":"ஆனால் − க்கு அல்ல: {a} − {pb} = {m1}, ஆனால் {pb} − {a} = {m2}.",
+  "sw.m3try":"முயன்று பாருங்கள்: a × b = 100 ஆகும்படி b-ஐ வையுங்கள். அப்போது பெருக்கலை மனதில் செய்வது எளிது.",
+  "sw.m4a":"ஒரு தோட்டப் பாத்தியின் அகலம் {a} m, நீளம் (x + {b}) m, இங்கே x = {x}.",
+  "sw.m4g":"x = {x} கொண்டு {fa} என்பதை விரியுங்கள்.",
+  "sw.m4idea":"<b>பங்கீட்டுப் பண்பு</b>: அடைப்புக்கு வெளியே உள்ள எண் உள்ளே உள்ள <b>ஒவ்வோர்</b> உறுப்பையும் பெருக்குகிறது. x போன்ற எழுத்து நாம் மாற்றக்கூடிய ஓர் எண்ணைக் குறிக்கிறது; \"3x\" என்றால் 3 × x.",
+  "sw.m4exp":"{fa} = {a} × x + {a} × {pb} = <b>{ex}</b>.",
+  "sw.m4chk":"x = {x} கொண்டு சரிபாருங்கள்: {a} × {pxb} = {v}, அதேபோல் {a} × {px} + {ab} = {v} கூட.",
+  "sw.m4neg":"(0 அல்லது அதைவிடக் குறைவான நீளம் உண்மையான தோட்டம் அல்ல.)",
+  "sw.m4try":"முயன்று பாருங்கள்: x-ஐ மாற்றுங்கள். இரண்டு வடிவங்களும் எப்போதும் அதே பரப்பைத் தருகின்றன.",
+  "sw.m5a":"பழக் கடை: x ஆப்பிள்கள் உள்ள பைகளும் தனி ஆப்பிள்களும். கோவை: {e}.",
+  "sw.m5g":"{e} என்பதைச் சுருக்குங்கள்.",
+  "sw.m5idea":"<b>ஒத்த உறுப்புகளுக்கு</b> எழுத்துப் பகுதி ஒன்றே: x உறுப்புகள் x உறுப்புகளுடன், வெறும் எண்கள் வெறும் எண்களுடன் சேரும். x போன்ற எழுத்து நாம் மாற்றக்கூடிய ஓர் எண்ணைக் குறிக்கிறது; \"3x\" என்றால் 3 × x.",
+  "sw.m5calc":"x உறுப்புகள்: {a}x + 2x = {a2}x. எண்கள்: {b} + 3 = {b3}. எனவே இது <b>{rs}</b> ஆகிறது.",
+  "sw.m5chk":"x = {x} கொண்டு சரிபாருங்கள்: இரண்டு வடிவங்களும் {v} தருகின்றன.",
+  "sw.m5try":"முயன்று பாருங்கள்: x-ஐ மாற்றுங்கள். நீண்ட வடிவமும் சுருக்க வடிவமும் எப்போதும் ஒத்துப்போகின்றன.",
+  "sw.m6a":"வரிசையில் தீக்குச்சி வடிவங்கள்: முதல் வடிவத்துக்குக் குச்சிகள் {s1}, ஒவ்வொரு புதிய வடிவமும் {a} சேர்க்கிறது.",
+  "sw.m6g":"தொடக்கம் {s0}, ஒவ்வொரு வடிவத்துக்கும் {a} சேர்க்கும் ஓர் அமைப்பு.",
+  "sw.m6rule":"விதியை n கொண்டு எழுதுங்கள், n என்பது <b>வடிவ எண்</b>: தொடக்கம் + படி × n.",
+  "sw.m6calc":"விதி: <b>{e}</b>. n = {n} எனில்: {a} × {n} + {s0} = <b>{v}</b> தீக்குச்சிகள்.",
+  "sw.m6clip":"(வடிவ எண் 1 முதல் 40 வரை இருக்க வேண்டும், எனவே பலகை {n} எடுத்துக்கொள்கிறது.)",
+  "sw.m6k1":"100 தீக்குச்சிகளால் நீங்கள் செய்யக்கூடிய வடிவங்கள்: {k}.",
+  "sw.m6kN":"100 தீக்குச்சிகளால் நீங்கள் செய்யக்கூடிய வடிவங்கள்: {k}.",
+  "sw.m6try":"முயன்று பாருங்கள்: x (வடிவ எண்) உயர்த்துங்கள். ஒவ்வொரு படிக்கும் அதே எண்ணிக்கை குச்சிகள் சேர்கின்றன.",
+  "sw.m7a.1o":"பொருள்கள் {a}, ஒவ்வொன்றின் விலை {x}, {ab}% தள்ளுபடியுடன் (% என்றால் \"100 இல்\").",
+  "sw.m7a.1t":"பொருள்கள் {a}, ஒவ்வொன்றின் விலை {x}, கூடுதலாக {b}% வரி (% என்றால் \"100 இல்\").",
+  "sw.m7a.No":"பொருள்கள் {a}, ஒவ்வொன்றின் விலை {x}, {ab}% தள்ளுபடியுடன் (% என்றால் \"100 இல்\").",
+  "sw.m7a.Nt":"பொருள்கள் {a}, ஒவ்வொன்றின் விலை {x}, கூடுதலாக {b}% வரி (% என்றால் \"100 இல்\").",
+  "sw.m7gO":"விலை {a} × {x}, பிறகு {ab}% கழியுங்கள் (% என்றால் \"100 இல்\").",
+  "sw.m7gT":"விலை {a} × {x}, பிறகு {ab}% கூட்டுங்கள் (% என்றால் \"100 இல்\").",
+  "sw.m7rwO":"பொருளைப் பார்க்க மீண்டும் எழுதுங்கள்: x − {f}x = {mul}x. {mul} என்ற எண்ணால் பெருக்கினால் ஒரே படியில் {ab}% குறைகிறது.",
+  "sw.m7rwT":"பொருளைப் பார்க்க மீண்டும் எழுதுங்கள்: x + {f}x = {mul}x. {mul} என்ற எண்ணால் பெருக்கினால் ஒரே படியில் {ab}% கூடுகிறது.",
+  "sw.m7bO":"வரிக்கு முன்: {a} × {x} = {base}. கழித்தது: {t}.",
+  "sw.m7bT":"வரிக்கு முன்: {a} × {x} = {base}. வரி: {t}.",
+  "sw.m7tot":"மொத்தம்: {mul} × {base} = <b>{v}</b>.",
+  "sw.m7try":"முயன்று பாருங்கள்: வரியை 0 ஆக்குங்கள். மொத்தம் விலைக்குச் சமமாகிறது."
  },
  kn:{
   "name":"ಬೀಜೋಕ್ತಿಗಳು: ಪದಗಳು, ಆವರಣಗಳು ಮತ್ತು ವಿಭಾಜಕ ನಿಯಮ",
@@ -619,7 +921,67 @@ i18n:{
   "re.q2":"ಒಂದು ಅಂಗಡಿ {d} % ರಿಯಾಯಿತಿ ಕೊಡುತ್ತದೆ. x − {d}/100 × x ಅನ್ನು ಒಂದೇ ಪದವಾಗಿ ಬರೆದು {p} ಬೆಲೆ ಗುರುತಿಸಿದ ವಸ್ತುವಿನ ಬೆಲೆ ಕಂಡುಹಿಡಿಯಿರಿ.",
   "q3":"ಟ್ಯಾಕ್ಸಿ ಆರಂಭಕ್ಕೆ {f} ಮತ್ತು ಪ್ರತಿ km ಗೆ {r} ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. x km ಗೆ ಶುಲ್ಕ ಬರೆದು {k} km ಗೆ ಕಂಡುಹಿಡಿಯಿರಿ.","s3a":"ಶುಲ್ಕ = {e}",
   "q4":"{e1} ಮತ್ತು {e2} ಸಮಾನವೇ? x = 1 ಮತ್ತು x = 2 ಇಂದ ಪರೀಕ್ಷಿಸಿ.","q4y":"ಹೌದು: ಪ್ರತಿ x ಗೂ ಸಮ","q4n":"ಇಲ್ಲ: ಬೆಲೆಗಳು ಬೇರೆ",
-  "c.term":"ಪದ","c.order":"ಆವರಣ → × ÷ → + −","c.same":"+1, −1: ಅದೇ ಮೊತ್ತ","c.more":"{a} ಯ ಇನ್ನೊಂದು ಗುಂಪು","c.less":"ಇನ್ನೂ 1 ಕಳೆಯುವಿಕೆ","c.sticks":"{n} ಆಕೃತಿ: {v} ಕಡ್ಡಿಗಳು"
+  "c.term":"ಪದ","c.order":"ಆವರಣ → × ÷ → + −","c.same":"+1, −1: ಅದೇ ಮೊತ್ತ","c.more":"{a} ಯ ಇನ್ನೊಂದು ಗುಂಪು","c.less":"ಇನ್ನೂ 1 ಕಳೆಯುವಿಕೆ","c.sticks":"{n} ಆಕೃತಿ: {v} ಕಡ್ಡಿಗಳು",
+  "sw.m0a":"ಪ್ರತಿ ನೋಟ್‌ಬುಕ್ ಬೆಲೆ {a}, ಜೊತೆಗೆ ಒಂದು ಚೀಲಕ್ಕೆ {b}. ನೀವು x ನೋಟ್‌ಬುಕ್‌ಗಳನ್ನು ಕೊಳ್ಳುತ್ತೀರಿ; ಇಲ್ಲಿ x = {x}.",
+  "sw.m0g":"ಬೀಜೋಕ್ತಿ {e}, ಇಲ್ಲಿ x = {x}.",
+  "sw.m0idea":"<b>ಬೀಜೋಕ್ತಿ</b> ಒಂದು ಸಂಖ್ಯೆಯ ಪಾಕವಿಧಾನ. x ನಂತಹ ಅಕ್ಷರ ನಾವು ಬದಲಿಸಬಹುದಾದ ಸಂಖ್ಯೆಯನ್ನು ಸೂಚಿಸುತ್ತದೆ; \"3x\" ಎಂದರೆ 3 × x.",
+  "sw.m0terms":"{e} ಎಂಬುದರಲ್ಲಿ ಎರಡು <b>ಪದಗಳು</b> ಇವೆ (+ ಅಥವಾ − ಇಂದ ಸೇರಿದ ಭಾಗಗಳು): {t} (ಮುಂದಿನ ಸಂಖ್ಯೆ {a} <b>ಸಹಗುಣಕ</b>) ಮತ್ತು {b} (ಸ್ಥಿರ ಸಂಖ್ಯೆ, <b>ಸ್ಥಿರಾಂಕ</b>).",
+  "sw.m0put":"x = {x} ಇಡಿ: {a} × {px}{sb} = <b>{v}</b>.",
+  "sw.m0neg":"(ಅಂಗಡಿಯಲ್ಲಿ ಋಣ ಸಂಖ್ಯೆಯ ನೋಟ್‌ಬುಕ್‌ಗಳಿಗೆ ಅರ್ಥವಿಲ್ಲ.)",
+  "sw.m0try":"ಪ್ರಯತ್ನಿಸಿ: x ಬದಲಿಸಿ. ಒಂದೇ ನಿಯಮ ಎಷ್ಟೇ ನೋಟ್‌ಬುಕ್‌ಗಳಿಗೂ ಬಿಲ್ ಕೊಡುತ್ತದೆ.",
+  "sw.m1a":"ಸ್ನೇಹಿತರ ಸಂಖ್ಯೆ {x}; ಪ್ರತಿಯೊಬ್ಬರೂ ಒಂದು ಜ್ಯೂಸ್ ({a}) ಮತ್ತು ಒಂದು ಸ್ಯಾಂಡ್‌ವಿಚ್ ({b}) ಕೊಳ್ಳುತ್ತಾರೆ.",
+  "sw.m1g":"ಮೊದಲನೆಯದು: {a} + {b} × {px}. ಎರಡನೆಯದು: ({a} + {b}) × {px}. ಇವೆರಡನ್ನೂ ಹೋಲಿಸಿ.",
+  "sw.m1rule":"<b>ಕ್ರಿಯೆಗಳ ಕ್ರಮ</b>: ಮೊದಲು ಆವರಣಗಳು, ನಂತರ × ಮತ್ತು ÷, ನಂತರ + ಮತ್ತು −.",
+  "sw.m1no":"ಆವರಣಗಳಿಲ್ಲದೆ: {a} + {pb} × {px} = <b>{v1}</b> (ಸ್ಯಾಂಡ್‌ವಿಚ್ ಮಾತ್ರ ಗುಣಿಸಲ್ಪಡುತ್ತದೆ).",
+  "sw.m1with":"ಆವರಣಗಳೊಂದಿಗೆ: ({a} + {pb}) × {px} = <b>{v2}</b>.",
+  "sw.m1match":"ಇಲ್ಲಿ ಆಕಸ್ಮಿಕವಾಗಿ ಎರಡೂ ಸಮ.",
+  "sw.m1need":"ಆವರಣಗಳು ಉತ್ತರವನ್ನು ಬದಲಿಸುತ್ತವೆ, ಆದ್ದರಿಂದ ಬಿಲ್‌ಗೆ ಅವು ಬೇಕು.",
+  "sw.m1try":"ಪ್ರಯತ್ನಿಸಿ: ಸ್ನೇಹಿತರ ಸಂಖ್ಯೆ ಬದಲಿಸಿ. ಎರಡು ಉತ್ತರಗಳ ನಡುವಿನ ಅಂತರ ಹೆಚ್ಚುತ್ತದೆ.",
+  "sw.m2a":"ಇಬ್ಬರು ಬ್ಯಾಟರ್‌ಗಳು ಗಳಿಸಿದ ರನ್‌ಗಳು {x} ಮತ್ತು {b}. ಇನ್ನೊಂದು ಜೋಡಿ ಗಳಿಸಿದ್ದು {x1} ಮತ್ತು {b1}. ಒಟ್ಟು ಸಮವೇ?",
+  "sw.m2g":"ಕೂಡಿಸದೆ ಹೋಲಿಸಿ: ಮೊದಲನೆಯದು {x} + {pb}, ಎರಡನೆಯದು {x1} + {pb1}.",
+  "sw.m2idea":"ಎರಡು ಬೀಜೋಕ್ತಿಗಳು ಹೇಗೆ ಬೇರೆಯಾಗಿವೆ ಎಂದು ನೋಡಿಯೇ, ಏನನ್ನೂ ಕೂಡಿಸದೆ ಅವನ್ನು ಹಲವು ಬಾರಿ <b>ಹೋಲಿಸಬಹುದು</b>.",
+  "sw.m2eq":"ಒಂದು ಸಂಖ್ಯೆ 1 ಏರಿತು, ಇನ್ನೊಂದು 1 ಇಳಿಯಿತು, ಆದ್ದರಿಂದ ಮೊತ್ತಗಳು <b>ಸಮ</b> (ಎರಡೂ {s}).",
+  "sw.m2also":"ಹಾಗೆಯೇ: {a} × {px1} ಎಂಬುದು {a} × {px} ಎಂಬುದಕ್ಕಿಂತ ನಿಖರವಾಗಿ {a} ಹೆಚ್ಚು: ಒಂದು ಹೆಚ್ಚುವರಿ ಗುಂಪು (ಗುಂಪಿನ ಗಾತ್ರ {a}).",
+  "sw.m2try":"ಪ್ರಯತ್ನಿಸಿ: x ಸರಿಸಿ. ಎರಡು ಮೊತ್ತಗಳೂ ಯಾವಾಗಲೂ ಸಮವಾಗಿಯೇ ಇರುತ್ತವೆ.",
+  "sw.m3a":"ಅಂಗಡಿಯಲ್ಲಿ ನೀವು {a}, {x} ಮುಂತಾದ ಬೆಲೆಗಳನ್ನು ಕೂಡಿಸುತ್ತೀರಿ.",
+  "sw.m3g":"ಸಂಖ್ಯೆಗಳು {a}, {x} ಮತ್ತು {b}.",
+  "sw.m3idea":"+ ಮತ್ತು × ನಲ್ಲಿ ಕ್ರಮವನ್ನು <b>ಬದಲಿಸಬಹುದು</b>, ಹೇಗಾದರೂ <b>ಗುಂಪು</b> ಮಾಡಬಹುದು: ಉತ್ತರ ಅದೇ.",
+  "sw.m3calc":"{a} + {px} = {px} + {a} = <b>{s}</b>. {a} × {px} × {pb} = ({a} × {pb}) × {px} = <b>{p}</b>.",
+  "sw.m3not":"ಆದರೆ − ಗೆ ಅಲ್ಲ: {a} − {pb} = {m1}, ಆದರೆ {pb} − {a} = {m2}.",
+  "sw.m3try":"ಪ್ರಯತ್ನಿಸಿ: a × b = 100 ಆಗುವಂತೆ b ಇಡಿ. ಆಗ ಗುಣಲಬ್ಧವನ್ನು ಮನಸ್ಸಿನಲ್ಲಿ ಮಾಡುವುದು ಸುಲಭ.",
+  "sw.m4a":"ಒಂದು ತೋಟದ ಮಡಿಯ ಅಗಲ {a} m, ಉದ್ದ (x + {b}) m, ಇಲ್ಲಿ x = {x}.",
+  "sw.m4g":"{fa} ಎಂಬ ಬೀಜೋಕ್ತಿಯನ್ನು ವಿಸ್ತರಿಸಿ; x = {x}.",
+  "sw.m4idea":"<b>ವಿಭಾಜಕ ನಿಯಮ</b>: ಆವರಣದ ಹೊರಗಿನ ಸಂಖ್ಯೆ ಒಳಗಿನ <b>ಪ್ರತಿ</b> ಪದವನ್ನೂ ಗುಣಿಸುತ್ತದೆ. x ನಂತಹ ಅಕ್ಷರ ನಾವು ಬದಲಿಸಬಹುದಾದ ಸಂಖ್ಯೆಯನ್ನು ಸೂಚಿಸುತ್ತದೆ; \"3x\" ಎಂದರೆ 3 × x.",
+  "sw.m4exp":"{fa} = {a} × x + {a} × {pb} = <b>{ex}</b>.",
+  "sw.m4chk":"x = {x} ಬಳಸಿ ಪರಿಶೀಲಿಸಿ: {a} × {pxb} = {v}, ಹಾಗೆಯೇ {a} × {px} + {ab} = {v} ಕೂಡ.",
+  "sw.m4neg":"(0 ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ ಉದ್ದ ನಿಜವಾದ ತೋಟವಲ್ಲ.)",
+  "sw.m4try":"ಪ್ರಯತ್ನಿಸಿ: x ಬದಲಿಸಿ. ಎರಡೂ ರೂಪಗಳು ಯಾವಾಗಲೂ ಅದೇ ವಿಸ್ತೀರ್ಣ ಕೊಡುತ್ತವೆ.",
+  "sw.m5a":"ಹಣ್ಣಿನ ಅಂಗಡಿ: x ಸೇಬುಗಳ ಚೀಲಗಳು ಮತ್ತು ಬಿಡಿ ಸೇಬುಗಳು. ಬೀಜೋಕ್ತಿ: {e}.",
+  "sw.m5g":"{e} ಎಂಬ ಬೀಜೋಕ್ತಿಯನ್ನು ಸರಳಗೊಳಿಸಿ.",
+  "sw.m5idea":"<b>ಸಜಾತೀಯ ಪದಗಳಿಗೆ</b> ಅಕ್ಷರದ ಭಾಗ ಒಂದೇ: x ಪದಗಳು x ಪದಗಳೊಂದಿಗೆ, ಸಾಮಾನ್ಯ ಸಂಖ್ಯೆಗಳು ಸಾಮಾನ್ಯ ಸಂಖ್ಯೆಗಳೊಂದಿಗೆ ಸೇರುತ್ತವೆ. x ನಂತಹ ಅಕ್ಷರ ನಾವು ಬದಲಿಸಬಹುದಾದ ಸಂಖ್ಯೆಯನ್ನು ಸೂಚಿಸುತ್ತದೆ; \"3x\" ಎಂದರೆ 3 × x.",
+  "sw.m5calc":"x ಪದಗಳು: {a}x + 2x = {a2}x. ಸಂಖ್ಯೆಗಳು: {b} + 3 = {b3}. ಆದ್ದರಿಂದ ಇದು <b>{rs}</b> ಆಗುತ್ತದೆ.",
+  "sw.m5chk":"x = {x} ಬಳಸಿ ಪರಿಶೀಲಿಸಿ: ಎರಡೂ ರೂಪಗಳು {v} ಕೊಡುತ್ತವೆ.",
+  "sw.m5try":"ಪ್ರಯತ್ನಿಸಿ: x ಬದಲಿಸಿ. ಉದ್ದದ ರೂಪ ಮತ್ತು ಚಿಕ್ಕ ರೂಪ ಯಾವಾಗಲೂ ಒಂದೇ ಉತ್ತರ ಕೊಡುತ್ತವೆ.",
+  "sw.m6a":"ಸಾಲಿನಲ್ಲಿ ಬೆಂಕಿಕಡ್ಡಿ ಆಕೃತಿಗಳು: ಮೊದಲನೆಯದಕ್ಕೆ ಕಡ್ಡಿಗಳು {s1}, ಪ್ರತಿ ಹೊಸ ಆಕೃತಿ {a} ಸೇರಿಸುತ್ತದೆ.",
+  "sw.m6g":"ಆರಂಭ {s0}, ಪ್ರತಿ ಆಕೃತಿಗೆ {a} ಸೇರಿಸುವ ಒಂದು ಮಾದರಿ.",
+  "sw.m6rule":"ನಿಯಮವನ್ನು n ಬಳಸಿ ಬರೆಯಿರಿ, n ಎಂದರೆ <b>ಆಕೃತಿಯ ಸಂಖ್ಯೆ</b>: ಆರಂಭ + ಹಂತ × n.",
+  "sw.m6calc":"ನಿಯಮ: <b>{e}</b>. n = {n} ಆದಾಗ: {a} × {n} + {s0} = <b>{v}</b> ಬೆಂಕಿಕಡ್ಡಿಗಳು.",
+  "sw.m6clip":"(ಆಕೃತಿಯ ಸಂಖ್ಯೆ 1 ರಿಂದ 40 ರ ನಡುವೆ ಇರಬೇಕು, ಆದ್ದರಿಂದ ಫಲಕ {n} ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.)",
+  "sw.m6k1":"100 ಬೆಂಕಿಕಡ್ಡಿಗಳಿಂದ ನೀವು ಮಾಡಬಹುದಾದ ಆಕೃತಿಗಳು: {k}.",
+  "sw.m6kN":"100 ಬೆಂಕಿಕಡ್ಡಿಗಳಿಂದ ನೀವು ಮಾಡಬಹುದಾದ ಆಕೃತಿಗಳು: {k}.",
+  "sw.m6try":"ಪ್ರಯತ್ನಿಸಿ: x (ಆಕೃತಿಯ ಸಂಖ್ಯೆ) ಹೆಚ್ಚಿಸಿ. ಪ್ರತಿ ಹಂತಕ್ಕೆ ಅಷ್ಟೇ ಕಡ್ಡಿಗಳು ಸೇರುತ್ತವೆ.",
+  "sw.m7a.1o":"ವಸ್ತುಗಳು {a}, ಪ್ರತಿಯೊಂದರ ಬೆಲೆ {x}, {ab}% ರಿಯಾಯಿತಿಯೊಂದಿಗೆ (% ಎಂದರೆ \"100 ರಲ್ಲಿ\").",
+  "sw.m7a.1t":"ವಸ್ತುಗಳು {a}, ಪ್ರತಿಯೊಂದರ ಬೆಲೆ {x}, ಜೊತೆಗೆ {b}% ತೆರಿಗೆ (% ಎಂದರೆ \"100 ರಲ್ಲಿ\").",
+  "sw.m7a.No":"ವಸ್ತುಗಳು {a}, ಪ್ರತಿಯೊಂದರ ಬೆಲೆ {x}, {ab}% ರಿಯಾಯಿತಿಯೊಂದಿಗೆ (% ಎಂದರೆ \"100 ರಲ್ಲಿ\").",
+  "sw.m7a.Nt":"ವಸ್ತುಗಳು {a}, ಪ್ರತಿಯೊಂದರ ಬೆಲೆ {x}, ಜೊತೆಗೆ {b}% ತೆರಿಗೆ (% ಎಂದರೆ \"100 ರಲ್ಲಿ\").",
+  "sw.m7gO":"ಬೆಲೆ {a} × {x}, ನಂತರ {ab}% ಕಳೆಯಿರಿ (% ಎಂದರೆ \"100 ರಲ್ಲಿ\").",
+  "sw.m7gT":"ಬೆಲೆ {a} × {x}, ನಂತರ {ab}% ಸೇರಿಸಿ (% ಎಂದರೆ \"100 ರಲ್ಲಿ\").",
+  "sw.m7rwO":"ಅರ್ಥ ನೋಡಲು ಮತ್ತೆ ಬರೆಯಿರಿ: x − {f}x = {mul}x. {mul} ಎಂಬ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸಿದರೆ ಒಂದೇ ಹಂತದಲ್ಲಿ {ab}% ಕಡಿಮೆಯಾಗುತ್ತದೆ.",
+  "sw.m7rwT":"ಅರ್ಥ ನೋಡಲು ಮತ್ತೆ ಬರೆಯಿರಿ: x + {f}x = {mul}x. {mul} ಎಂಬ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸಿದರೆ ಒಂದೇ ಹಂತದಲ್ಲಿ {ab}% ಸೇರುತ್ತದೆ.",
+  "sw.m7bO":"ತೆರಿಗೆಯ ಮೊದಲು: {a} × {x} = {base}. ಕಳೆದದ್ದು: {t}.",
+  "sw.m7bT":"ತೆರಿಗೆಯ ಮೊದಲು: {a} × {x} = {base}. ತೆರಿಗೆ: {t}.",
+  "sw.m7tot":"ಒಟ್ಟು: {mul} × {base} = <b>{v}</b>.",
+  "sw.m7try":"ಪ್ರಯತ್ನಿಸಿ: ತೆರಿಗೆಯನ್ನು 0 ಮಾಡಿ. ಒಟ್ಟು ಬೆಲೆಗೆ ಸಮವಾಗುತ್ತದೆ."
  }
 },
 // words a teacher may type: law = the topic, ex.<id> = each example; exw = route boost; m0…m7 = view words read by parse

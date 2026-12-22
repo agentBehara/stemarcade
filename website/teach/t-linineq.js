@@ -34,26 +34,26 @@ vals(p,r,ex){ const xl=exT(this,ex,'xl');
     [tx('v.org'),`0 ${r.op} ${fmt(p.L)}: ${tx(r.le?'c.yes':'c.no2')}`],[tx('v.np'),r.np==null?'∞':fmt(r.np)]];
   return [[tx('v.ineq'),`${fmt(p.b)} + ${fmt(p.a)}x ${r.op} ${fmt(p.L)}`],[tx('v.step'),`${fmt(p.a)}x ${r.op} ${fmt(r.d)}`],[tx('v.sol'),`x ${r.op} ${fmt(r.xb)}`],
     [tx(r.le?'v.max':'v.min'),r.w==null?tx('v.none'):fmt(r.w)+' '+xl]]; },
-simple(p,r,ex){ const out=[], f=fmt, a=f(p.a), b=f(p.b), L=f(p.L), op=r.op, xl=exT(this,ex,'xl');
-  const W={'≤':'at most','<':'less than','≥':'at least','>':'more than'}[op], sym=`${op} means "${W}"`;
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], f=fmt, a=f(p.a), b=f(p.b), L=f(p.L), op=r.op, xl=exT(this,ex,'xl'), S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const K={'≤':'le','<':'lt','≥':'ge','>':'gt'}[op], sym=S('sym.'+K);
   const N=v=>+String(fmt(v)).replace(/,/g,''), Q=(x,y)=>Math.abs(x-N(y))<1e-9*Math.max(1,Math.abs(x))?'=':'≈';
+  const o={a,b,L,op,sym,xl,WL:S('W.'+K,{L})};
   if(r.two){
-    out.push(`Two unknowns: ${a} × x + ${b} × y ${op} ${L} (${sym}). Many pairs (x, y) can work, not just one.`);
-    out.push('An <b>inequality</b> in two unknowns has a whole <b>region</b> of answers. Draw the boundary line (where both sides are equal), then shade the side that works.');
-    out.push(isFinite(r.yi)?`The boundary line crosses the across-axis at x = ${f(r.xi)} and the up-axis at y = ${f(r.yi)}.`:`With 0 in front of y, the boundary is a straight up-and-down line at x = ${f(r.xi)}.`);
-    out.push(`Test the corner point (0, 0): 0 ${op} ${L} is ${r.le?'true, so shade the side <b>with</b> (0, 0)':'false, so shade the side <b>away from</b> (0, 0)'}.`);
-    out.push(r.np==null?'The shaded side goes on for ever, so there are endless whole-number answers.':`Counting whole numbers 0 or more, there are <b>${f(r.np)}</b> pairs that work.`);
-    out.push('Try it: change the limit L and watch the boundary line slide, making the shaded region bigger or smaller.'); return out; }
-  out.push({data:`You have already used ${b} GB of data and use ${a} GB each day. The plan allows ${W} ${L} GB. For how many days (x)?`,
-    snacks:`A party has already cost ${b}, and each snack packet costs ${a}. The budget is ${W} ${L}. How many packets (x)?`,
-    speed:`A bus goes ${b} km/h and speeds up by ${a} km/h each second. Its speed must stay ${W} ${L} km/h. For how many seconds (x)?`,
-    marks:`You already have ${b} marks, and each correct answer gives ${a} more. You need ${W} ${L} to pass. How many correct answers (x)?`}[ex.id]);
-  out.push(`So ${b} + ${a} × x ${op} ${L} (${sym}). An <b>inequality</b> is solved like an equation, but the answer is a <b>range</b> of numbers, not just one.`);
-  out.push(`Take ${b} from both sides: ${a} × x ${op} ${f(r.d)}. Divide both sides by ${a}: ${f(r.d)} ÷ ${a} ${Q(N(r.d)/N(p.a),r.xb)} ${f(r.xb)}, so <b>x ${op} ${f(r.xb)}</b>.`);
-  out.push(r.le?(r.w==null?`Impossible: even x = 0 breaks the limit, because ${b} is already over ${L}.`:`Counting whole ${xl}, the most is <b>${f(r.w)}</b>`+(ex.id==='snacks'?' (round down: half a packet cannot be bought).':'.'))
-    :(r.xb<=0?`Even x = 0 is enough, because ${b} already reaches ${L}.`:`Counting whole ${xl}, the fewest is <b>${f(r.w)}</b> (round up: fewer would not reach ${L}).`));
-  out.push(`On the number line the dot at ${f(r.xb)} is ${r.st?'an <b>open</b> circle: that number itself is not allowed':'<b>filled in</b>: that number itself is allowed'}.`);
-  out.push(`Try it: pick ${r.st?'≤ or ≥':'< or >'} in the list and watch the dot become ${r.st?'filled':'an open circle'}.`);
+    out.push(S('two1',o));
+    out.push(S('two2'));
+    out.push(isFinite(r.yi)?S('axes',{xi:f(r.xi),yi:f(r.yi)}):S('vert',{xi:f(r.xi)}));
+    out.push(S(r.le?'testT':'testF',o));
+    out.push(r.np==null?S('endless'):S('count',{np:f(r.np)}));
+    out.push(S('try2')); return out; }
+  out.push(S('ex.'+ex.id,o));
+  out.push(S('so',o));
+  out.push(S('take',Object.assign({d:f(r.d),q:Q(N(r.d)/N(p.a),r.xb),xb:f(r.xb)},o)));
+  out.push(r.le?(r.w==null?S('imp',o):S(ex.id==='snacks'?'mostSnacks':'most',Object.assign({w:f(r.w)},o)))
+    :(r.xb<=0?S('enough0',o):S('fewest',Object.assign({w:f(r.w)},o))));
+  out.push(S(r.st?'open':'filled',{xb:f(r.xb)}));
+  out.push(S(r.st?'tryOpen':'tryFilled'));
   return out; },
 talk(p,r,ex){ const xl=exT(this,ex,'xl'), k={b:fmt(p.b),a:fmt(p.a),op:r.op,L:fmt(p.L),d:fmt(r.d),xb:fmt(r.xb),w:r.w==null?'—':fmt(r.w),xl};
   if(r.two){ Object.assign(k,{xi:fmt(r.xi),yi:isFinite(r.yi)?fmt(r.yi):'—',n:r.np==null?'∞':fmt(r.np),px:r.ex1?r.ex1[0]:0,py:r.ex1?r.ex1[1]:0});
@@ -286,7 +286,39 @@ i18n:{
   "a3":"{k} correct answers",
   "q4":"Solve {c} − {k}x ≥ {d}.",
   "s4":"Dividing by a negative number flips the sign",
-  "und.a":"per step = {v}","und.b":"start = {v}","und.L":"limit = {v}"
+  "und.a":"per step = {v}","und.b":"start = {v}","und.L":"limit = {v}",
+  "sw.W.le":"at most {L}",
+  "sw.W.lt":"less than {L}",
+  "sw.W.ge":"at least {L}",
+  "sw.W.gt":"more than {L}",
+  "sw.sym.le":"≤ means \"at most\"",
+  "sw.sym.lt":"< means \"less than\"",
+  "sw.sym.ge":"≥ means \"at least\"",
+  "sw.sym.gt":"> means \"more than\"",
+  "sw.two1":"Two unknowns: {a} × x + {b} × y {op} {L} ({sym}). Many pairs (x, y) can work, not just one.",
+  "sw.two2":"An <b>inequality</b> in two unknowns has a whole <b>region</b> of answers. Draw the boundary line (where both sides are equal), then shade the side that works.",
+  "sw.axes":"The boundary line crosses the across-axis at x = {xi} and the up-axis at y = {yi}.",
+  "sw.vert":"With 0 in front of y, the boundary is a straight up-and-down line at x = {xi}.",
+  "sw.testT":"Test the corner point (0, 0): 0 {op} {L} is true, so shade the side <b>with</b> (0, 0).",
+  "sw.testF":"Test the corner point (0, 0): 0 {op} {L} is false, so shade the side <b>away from</b> (0, 0).",
+  "sw.endless":"The shaded side goes on for ever, so there are endless whole-number answers.",
+  "sw.count":"Counting whole numbers 0 or more, there are <b>{np}</b> pairs that work.",
+  "sw.try2":"Try it: change the limit L and watch the boundary line slide, making the shaded region bigger or smaller.",
+  "sw.ex.data":"You have already used {b} GB of data and use {a} GB each day. The plan allows {WL} GB. For how many days (x)?",
+  "sw.ex.snacks":"A party has already cost {b}, and each snack packet costs {a}. The budget is {WL}. How many packets (x)?",
+  "sw.ex.speed":"A bus goes {b} km/h and speeds up by {a} km/h each second. Its speed must stay {WL} km/h. For how many seconds (x)?",
+  "sw.ex.marks":"You already have {b} marks, and each correct answer gives {a} more. You need {WL} to pass. How many correct answers (x)?",
+  "sw.so":"So {b} + {a} × x {op} {L} ({sym}). An <b>inequality</b> is solved like an equation, but the answer is a <b>range</b> of numbers, not just one.",
+  "sw.take":"Take {b} from both sides: {a} × x {op} {d}. Divide both sides by {a}: {d} ÷ {a} {q} {xb}, so <b>x {op} {xb}</b>.",
+  "sw.imp":"Impossible: even x = 0 breaks the limit, because {b} is already over {L}.",
+  "sw.most":"Counting whole {xl}, the most is <b>{w}</b>.",
+  "sw.mostSnacks":"Counting whole {xl}, the most is <b>{w}</b> (round down: half a packet cannot be bought).",
+  "sw.enough0":"Even x = 0 is enough, because {b} already reaches {L}.",
+  "sw.fewest":"Counting whole {xl}, the fewest is <b>{w}</b> (round up: fewer would not reach {L}).",
+  "sw.open":"On the number line the dot at {xb} is an <b>open</b> circle: that number itself is not allowed.",
+  "sw.filled":"On the number line the dot at {xb} is <b>filled in</b>: that number itself is allowed.",
+  "sw.tryOpen":"Try it: pick ≤ or ≥ in the list and watch the dot become filled.",
+  "sw.tryFilled":"Try it: pick < or > in the list and watch the dot become an open circle."
  },
  es:{
   "t5c":"En la recta numérica: un punto relleno ● en {xb} significa que {xb} también vale (≤ o ≥). Con < o > sería un círculo vacío ○.",
@@ -344,7 +376,39 @@ i18n:{
   "a3":"{k} respuestas correctas",
   "q4":"Resuelve {c} − {k}x ≥ {d}.",
   "s4":"Al dividir entre un número negativo, el signo se invierte",
-  "und.a":"por paso = {v}","und.b":"inicio = {v}","und.L":"límite = {v}"
+  "und.a":"por paso = {v}","und.b":"inicio = {v}","und.L":"límite = {v}",
+  "sw.W.le":"como máximo {L}",
+  "sw.W.lt":"menos de {L}",
+  "sw.W.ge":"como mínimo {L}",
+  "sw.W.gt":"más de {L}",
+  "sw.sym.le":"≤ significa «como máximo»",
+  "sw.sym.lt":"< significa «menos que»",
+  "sw.sym.ge":"≥ significa «como mínimo»",
+  "sw.sym.gt":"> significa «más que»",
+  "sw.two1":"Dos incógnitas: {a} × x + {b} × y {op} {L} ({sym}). Pueden servir muchos pares (x, y), no solo uno.",
+  "sw.two2":"Una <b>inecuación</b> con dos incógnitas tiene toda una <b>región</b> de respuestas. Dibuja la recta frontera (donde los dos lados son iguales) y sombrea el lado que funciona.",
+  "sw.axes":"La recta frontera corta el eje horizontal en x = {xi} y el eje vertical en y = {yi}.",
+  "sw.vert":"Con 0 delante de y, la frontera es una recta vertical en x = {xi}.",
+  "sw.testT":"Prueba el punto de la esquina (0, 0): 0 {op} {L} es verdadero, así que sombrea el lado <b>con</b> (0, 0).",
+  "sw.testF":"Prueba el punto de la esquina (0, 0): 0 {op} {L} es falso, así que sombrea el lado <b>sin</b> (0, 0).",
+  "sw.endless":"El lado sombreado sigue sin fin, así que hay infinitas respuestas con números enteros.",
+  "sw.count":"Contando números enteros desde 0, hay <b>{np}</b> pares que funcionan.",
+  "sw.try2":"Pruébalo: cambia el límite L y mira cómo se desliza la recta frontera y la región sombreada crece o se encoge.",
+  "sw.ex.data":"Ya has usado {b} GB de datos y usas {a} GB cada día. El plan permite {WL} GB. ¿Durante cuántos días (x)?",
+  "sw.ex.snacks":"Una fiesta ya ha costado {b}, y cada paquete de bocadillos cuesta {a}. El presupuesto es {WL}. ¿Cuántos paquetes (x)?",
+  "sw.ex.speed":"Un autobús va a {b} km/h y acelera {a} km/h cada segundo. Su velocidad debe ser {WL} km/h. ¿Durante cuántos segundos (x)?",
+  "sw.ex.marks":"Ya tienes {b} puntos, y cada respuesta correcta da {a} más. Necesitas {WL} para aprobar. ¿Cuántas respuestas correctas (x)?",
+  "sw.so":"Entonces {b} + {a} × x {op} {L} ({sym}). Una <b>inecuación</b> se resuelve como una ecuación, pero la respuesta es un <b>rango</b> de números, no uno solo.",
+  "sw.take":"Resta {b} a los dos lados: {a} × x {op} {d}. Divide los dos lados entre {a}: {d} ÷ {a} {q} {xb}, así que <b>x {op} {xb}</b>.",
+  "sw.imp":"Imposible: incluso x = 0 rompe el límite, porque {b} ya pasa de {L}.",
+  "sw.most":"Contando {xl} enteros, el máximo es <b>{w}</b>.",
+  "sw.mostSnacks":"Contando {xl} enteros, el máximo es <b>{w}</b> (redondea hacia abajo: no se puede comprar medio paquete).",
+  "sw.enough0":"Incluso x = 0 basta, porque {b} ya llega a {L}.",
+  "sw.fewest":"Contando {xl} enteros, el mínimo es <b>{w}</b> (redondea hacia arriba: con menos no se llegaría a {L}).",
+  "sw.open":"En la recta numérica el punto en {xb} es un círculo <b>abierto</b>: ese número no está permitido.",
+  "sw.filled":"En la recta numérica el punto en {xb} está <b>relleno</b>: ese número sí está permitido.",
+  "sw.tryOpen":"Pruébalo: elige ≤ o ≥ en la lista y mira cómo el punto se rellena.",
+  "sw.tryFilled":"Pruébalo: elige < o > en la lista y mira cómo el punto se convierte en un círculo abierto."
  },
  hi:{
   "t5c":"संख्या रेखा पर: {xb} पर भरा बिंदु ● का अर्थ है कि {xb} स्वयं भी मान्य है (≤ या ≥)। < या > में यह खाली वृत्त ○ होता।",
@@ -402,7 +466,39 @@ i18n:{
   "a3":"{k} सही उत्तर",
   "q4":"हल कीजिए: {c} − {k}x ≥ {d}।",
   "s4":"ऋणात्मक संख्या से भाग देने पर चिह्न उलट जाता है",
-  "und.a":"प्रति कदम = {v}","und.b":"शुरुआत = {v}","und.L":"सीमा = {v}"
+  "und.a":"प्रति कदम = {v}","und.b":"शुरुआत = {v}","und.L":"सीमा = {v}",
+  "sw.W.le":"अधिक से अधिक {L}",
+  "sw.W.lt":"{L} से कम",
+  "sw.W.ge":"कम से कम {L}",
+  "sw.W.gt":"{L} से ज़्यादा",
+  "sw.sym.le":"≤ का मतलब \"अधिक से अधिक\"",
+  "sw.sym.lt":"< का मतलब \"से कम\"",
+  "sw.sym.ge":"≥ का मतलब \"कम से कम\"",
+  "sw.sym.gt":"> का मतलब \"से ज़्यादा\"",
+  "sw.two1":"दो अज्ञात: {a} × x + {b} × y {op} {L} ({sym})। सिर्फ़ एक नहीं, कई जोड़े (x, y) सही हो सकते हैं।",
+  "sw.two2":"दो अज्ञात वाली <b>असमिका</b> के उत्तरों का पूरा एक <b>क्षेत्र</b> होता है। सीमा रेखा खींचिए (जहाँ दोनों पक्ष बराबर हों), फिर सही वाली ओर छायांकित कीजिए।",
+  "sw.axes":"सीमा रेखा आड़े अक्ष को x = {xi} पर और खड़े अक्ष को y = {yi} पर काटती है।",
+  "sw.vert":"y के आगे 0 है, इसलिए सीमा x = {xi} पर एक सीधी खड़ी रेखा है।",
+  "sw.testT":"कोने के बिंदु (0, 0) से जाँचिए: 0 {op} {L} सही है, इसलिए (0, 0) <b>वाली</b> ओर छायांकित कीजिए।",
+  "sw.testF":"कोने के बिंदु (0, 0) से जाँचिए: 0 {op} {L} गलत है, इसलिए (0, 0) <b>से दूर</b> वाली ओर छायांकित कीजिए।",
+  "sw.endless":"छायांकित भाग अनंत तक जाता है, इसलिए पूर्ण संख्याओं वाले उत्तर अनगिनत हैं।",
+  "sw.count":"0 या उससे बड़ी पूर्ण संख्याएँ गिनें तो <b>{np}</b> जोड़े सही हैं।",
+  "sw.try2":"करके देखिए: सीमा L बदलिए और सीमा रेखा को खिसकते देखिए, जिससे छायांकित क्षेत्र बड़ा या छोटा होता है।",
+  "sw.ex.data":"आप पहले ही {b} GB डेटा इस्तेमाल कर चुके हैं और हर दिन {a} GB इस्तेमाल करते हैं। प्लान की सीमा: कुल {WL} GB। कितने दिन (x) तक?",
+  "sw.ex.snacks":"पार्टी का खर्च पहले ही {b} हो चुका है, और नाश्ते का हर पैकेट {a} का है। बजट: {WL}। कितने पैकेट (x)?",
+  "sw.ex.speed":"एक बस {b} km/h से चल रही है और हर सेकंड {a} km/h तेज़ होती है। उसकी गति की सीमा: {WL} km/h। कितने सेकंड (x) तक?",
+  "sw.ex.marks":"आपके पास पहले से {b} अंक हैं, और हर सही उत्तर से {a} और मिलते हैं। पास होने के लिए चाहिए: {WL}। कितने सही उत्तर (x)?",
+  "sw.so":"तो {b} + {a} × x {op} {L} ({sym})। <b>असमिका</b> समीकरण की तरह हल होती है, पर उत्तर एक संख्या नहीं, संख्याओं की एक <b>सीमा</b> (रेंज) होती है।",
+  "sw.take":"दोनों ओर से {b} घटाइए: {a} × x {op} {d}। दोनों ओर को {a} से भाग दीजिए: {d} ÷ {a} {q} {xb}, इसलिए <b>x {op} {xb}</b>।",
+  "sw.imp":"असंभव: x = 0 पर भी सीमा टूट जाती है, क्योंकि {b} पहले ही {L} से ज़्यादा है।",
+  "sw.most":"पूरे {xl} गिनें तो अधिक से अधिक <b>{w}</b>।",
+  "sw.mostSnacks":"पूरे {xl} गिनें तो अधिक से अधिक <b>{w}</b> (नीचे की ओर पूर्णांक बनाइए: आधा पैकेट नहीं खरीदा जा सकता)।",
+  "sw.enough0":"x = 0 भी काफ़ी है, क्योंकि {b} पहले ही {L} तक पहुँच जाता है।",
+  "sw.fewest":"पूरे {xl} गिनें तो कम से कम <b>{w}</b> (ऊपर की ओर पूर्णांक बनाइए: इससे कम पर {L} तक नहीं पहुँचेंगे)।",
+  "sw.open":"संख्या रेखा पर {xb} वाला बिंदु <b>खुला</b> वृत्त है: वह संख्या खुद शामिल नहीं है।",
+  "sw.filled":"संख्या रेखा पर {xb} वाला बिंदु <b>भरा हुआ</b> है: वह संख्या खुद शामिल है।",
+  "sw.tryOpen":"करके देखिए: सूची में ≤ या ≥ चुनिए और बिंदु को भरते देखिए।",
+  "sw.tryFilled":"करके देखिए: सूची में < या > चुनिए और बिंदु को खुला वृत्त बनते देखिए।"
  },
  te:{
   "t5c":"సంఖ్యారేఖపై: {xb} వద్ద నిండు చుక్క ● అంటే {xb} కూడా అనుమతించబడుతుంది (≤ లేదా ≥). < లేదా > అయితే అది ఖాళీ వృత్తం ○ అవుతుంది.",
@@ -460,7 +556,39 @@ i18n:{
   "a3":"{k} సరైన జవాబులు",
   "q4":"సాధించండి: {c} − {k}x ≥ {d}.",
   "s4":"రుణ సంఖ్యతో భాగిస్తే గుర్తు తిరగబడుతుంది",
-  "und.a":"ప్రతి అడుగుకు = {v}","und.b":"ప్రారంభం = {v}","und.L":"పరిమితి = {v}"
+  "und.a":"ప్రతి అడుగుకు = {v}","und.b":"ప్రారంభం = {v}","und.L":"పరిమితి = {v}",
+  "sw.W.le":"గరిష్ఠంగా {L}",
+  "sw.W.lt":"{L} కంటే తక్కువ",
+  "sw.W.ge":"కనీసం {L}",
+  "sw.W.gt":"{L} కంటే ఎక్కువ",
+  "sw.sym.le":"≤ అంటే \"గరిష్ఠంగా\"",
+  "sw.sym.lt":"< అంటే \"కంటే తక్కువ\"",
+  "sw.sym.ge":"≥ అంటే \"కనీసం\"",
+  "sw.sym.gt":"> అంటే \"కంటే ఎక్కువ\"",
+  "sw.two1":"రెండు తెలియనివి: {a} × x + {b} × y {op} {L} ({sym}). ఒక్కటే కాదు, ఎన్నో జతలు (x, y) పని చేస్తాయి.",
+  "sw.two2":"రెండు తెలియనివి ఉన్న <b>అసమానతకు</b> సమాధానాల మొత్తం ఒక <b>ప్రాంతం</b> ఉంటుంది. సరిహద్దు రేఖ గీయండి (రెండు వైపులా సమానమయ్యే చోటు), తర్వాత పని చేసే వైపు నీడ వేయండి.",
+  "sw.axes":"సరిహద్దు రేఖ అడ్డ అక్షాన్ని x = {xi} వద్ద, నిలువు అక్షాన్ని y = {yi} వద్ద ఖండిస్తుంది.",
+  "sw.vert":"y ముందు 0 ఉంది, కాబట్టి సరిహద్దు x = {xi} వద్ద నిటారుగా ఉండే రేఖ.",
+  "sw.testT":"మూల బిందువు (0, 0) తో పరీక్షించండి: 0 {op} {L} నిజం, కాబట్టి (0, 0) <b>ఉన్న</b> వైపు నీడ వేయండి.",
+  "sw.testF":"మూల బిందువు (0, 0) తో పరీక్షించండి: 0 {op} {L} తప్పు, కాబట్టి (0, 0) <b>లేని</b> వైపు నీడ వేయండి.",
+  "sw.endless":"నీడ వేసిన వైపు అంతులేకుండా కొనసాగుతుంది, కాబట్టి పూర్ణ సంఖ్య సమాధానాలు అనంతం.",
+  "sw.count":"0 లేదా అంతకంటే పెద్ద పూర్ణ సంఖ్యలను లెక్కిస్తే, పని చేసే జతలు <b>{np}</b>.",
+  "sw.try2":"ప్రయత్నించండి: పరిమితి L మార్చి, సరిహద్దు రేఖ జరగడం, నీడ ప్రాంతం పెద్దది లేదా చిన్నది కావడం చూడండి.",
+  "sw.ex.data":"మీరు ఇప్పటికే {b} GB డేటా వాడారు, ప్రతి రోజు {a} GB వాడతారు. ప్లాన్ పరిమితి: మొత్తం {WL} GB. ఎన్ని రోజులు (x)?",
+  "sw.ex.snacks":"పార్టీకి ఇప్పటికే అయిన ఖర్చు {b}, ప్రతి చిరుతిండి ప్యాకెట్ ధర {a}. బడ్జెట్: {WL}. ఎన్ని ప్యాకెట్లు (x)?",
+  "sw.ex.speed":"ఒక బస్సు వేగం {b} km/h, ప్రతి సెకనుకు {a} km/h పెరుగుతుంది. దాని వేగ పరిమితి: {WL} km/h. ఎన్ని సెకన్లు (x)?",
+  "sw.ex.marks":"మీ దగ్గర ఇప్పటికే {b} మార్కులు ఉన్నాయి, ప్రతి సరైన జవాబుకు ఇంకా {a}. ఉత్తీర్ణతకు కావలసింది: {WL}. ఎన్ని సరైన జవాబులు (x)?",
+  "sw.so":"కాబట్టి {b} + {a} × x {op} {L} ({sym}). <b>అసమానతను</b> సమీకరణంలాగే సాధిస్తాం, కానీ జవాబు ఒక్క సంఖ్య కాదు, సంఖ్యల <b>శ్రేణి</b> (పరిధి).",
+  "sw.take":"రెండు వైపుల నుంచి {b} తీసివేయండి: {a} × x {op} {d}. రెండు వైపులనూ {a} అనే సంఖ్యతో భాగించండి: {d} ÷ {a} {q} {xb}, కాబట్టి <b>x {op} {xb}</b>.",
+  "sw.imp":"అసాధ్యం: x = 0 అయినా పరిమితి దాటుతుంది, ఎందుకంటే {b} ఇప్పటికే {L} కంటే ఎక్కువ.",
+  "sw.most":"పూర్తి {xl} లెక్కిస్తే, గరిష్ఠం <b>{w}</b>.",
+  "sw.mostSnacks":"పూర్తి {xl} లెక్కిస్తే, గరిష్ఠం <b>{w}</b> (కిందికి సరిచేయండి: సగం ప్యాకెట్ కొనలేం).",
+  "sw.enough0":"x = 0 అయినా సరిపోతుంది, ఎందుకంటే {b} ఇప్పటికే {L} చేరింది.",
+  "sw.fewest":"పూర్తి {xl} లెక్కిస్తే, కనీసం <b>{w}</b> (పైకి సరిచేయండి: అంతకంటే తక్కువైతే {L} చేరదు).",
+  "sw.open":"సంఖ్యా రేఖపై {xb} వద్ద ఉన్న చుక్క <b>ఖాళీ</b> వృత్తం: ఆ సంఖ్యకు మాత్రం అనుమతి లేదు.",
+  "sw.filled":"సంఖ్యా రేఖపై {xb} వద్ద ఉన్న చుక్క <b>నిండిన</b> వృత్తం: ఆ సంఖ్యకూ అనుమతి ఉంది.",
+  "sw.tryOpen":"ప్రయత్నించండి: జాబితాలో ≤ లేదా ≥ ఎంచుకుని, చుక్క నిండడం చూడండి.",
+  "sw.tryFilled":"ప్రయత్నించండి: జాబితాలో < లేదా > ఎంచుకుని, చుక్క ఖాళీ వృత్తంగా మారడం చూడండి."
  },
  ta:{
   "t5c":"எண்கோட்டில்: {xb} இல் நிரம்பிய புள்ளி ● என்றால் {xb} உம் அனுமதிக்கப்படும் (≤ அல்லது ≥). < அல்லது > என்றால் அது வெற்று வட்டம் ○ ஆகும்.",
@@ -518,7 +646,39 @@ i18n:{
   "a3":"{k} சரியான விடைகள்",
   "q4":"தீர்க்கவும்: {c} − {k}x ≥ {d}.",
   "s4":"குறை எண்ணால் வகுத்தால் குறி திரும்பும்",
-  "und.a":"ஒவ்வொரு படிக்கும் = {v}","und.b":"தொடக்கம் = {v}","und.L":"வரம்பு = {v}"
+  "und.a":"ஒவ்வொரு படிக்கும் = {v}","und.b":"தொடக்கம் = {v}","und.L":"வரம்பு = {v}",
+  "sw.W.le":"அதிகபட்சம் {L}",
+  "sw.W.lt":"{L} எட்டாத அளவு",
+  "sw.W.ge":"குறைந்தபட்சம் {L}",
+  "sw.W.gt":"{L} தாண்டிய அளவு",
+  "sw.sym.le":"≤ என்றால் \"அதிகபட்சம்\"",
+  "sw.sym.lt":"< என்றால் \"விடக் குறைவு\"",
+  "sw.sym.ge":"≥ என்றால் \"குறைந்தபட்சம்\"",
+  "sw.sym.gt":"> என்றால் \"விட அதிகம்\"",
+  "sw.two1":"இரண்டு தெரியாதவை: {a} × x + {b} × y {op} {L} ({sym}). ஒன்று மட்டுமல்ல, பல ஜோடிகள் (x, y) பொருந்தும்.",
+  "sw.two2":"இரண்டு தெரியாதவை உள்ள <b>அசமன்பாட்டுக்கு</b> விடைகளின் ஒரு முழுப் <b>பகுதி</b> உண்டு. எல்லைக் கோட்டை வரையுங்கள் (இரு பக்கமும் சமமாகும் இடம்), பிறகு பொருந்தும் பக்கத்தை நிழலிடுங்கள்.",
+  "sw.axes":"எல்லைக் கோடு கிடை அச்சை x = {xi} ஆகும் இடத்திலும், நிலை அச்சை y = {yi} ஆகும் இடத்திலும் வெட்டுகிறது.",
+  "sw.vert":"y-க்கு முன் 0 உள்ளது, எனவே எல்லை x = {xi} ஆகும் இடத்தில் நேராக நிற்கும் கோடு.",
+  "sw.testT":"மூலைப் புள்ளி (0, 0) கொண்டு சோதியுங்கள்: 0 {op} {L} உண்மை, எனவே (0, 0) <b>உள்ள</b> பக்கத்தை நிழலிடுங்கள்.",
+  "sw.testF":"மூலைப் புள்ளி (0, 0) கொண்டு சோதியுங்கள்: 0 {op} {L} தவறு, எனவே (0, 0) <b>இல்லாத</b> பக்கத்தை நிழலிடுங்கள்.",
+  "sw.endless":"நிழலிட்ட பக்கம் முடிவில்லாமல் தொடர்கிறது, எனவே முழு எண் விடைகள் எண்ணற்றவை.",
+  "sw.count":"0 அல்லது அதற்கு மேலான முழு எண்களை எண்ணினால், பொருந்தும் ஜோடிகள் <b>{np}</b>.",
+  "sw.try2":"முயன்று பாருங்கள்: வரம்பு L-ஐ மாற்றி, எல்லைக் கோடு நகர்வதையும் நிழல் பகுதி பெரிதாவதையோ சிறிதாவதையோ பாருங்கள்.",
+  "sw.ex.data":"நீங்கள் ஏற்கெனவே {b} GB தரவு பயன்படுத்திவிட்டீர்கள், ஒவ்வொரு நாளும் {a} GB பயன்படுத்துகிறீர்கள். திட்ட வரம்பு: மொத்தம் {WL} GB. எத்தனை நாட்கள் (x)?",
+  "sw.ex.snacks":"விருந்துக்கு ஏற்கெனவே ஆன செலவு {b}, ஒவ்வொரு சிற்றுண்டிப் பொட்டலத்தின் விலை {a}. வரவுசெலவு: {WL}. எத்தனை பொட்டலங்கள் (x)?",
+  "sw.ex.speed":"ஒரு பேருந்தின் வேகம் {b} km/h, ஒவ்வொரு வினாடியும் {a} km/h கூடுகிறது. அதன் வேக வரம்பு: {WL} km/h. எத்தனை வினாடிகள் (x)?",
+  "sw.ex.marks":"உங்களிடம் ஏற்கெனவே {b} மதிப்பெண்கள் உள்ளன, ஒவ்வொரு சரியான விடைக்கும் இன்னும் {a}. தேர்ச்சிக்குத் தேவை: {WL}. எத்தனை சரியான விடைகள் (x)?",
+  "sw.so":"எனவே {b} + {a} × x {op} {L} ({sym}). <b>அசமன்பாடு</b> சமன்பாடு போலவே தீர்க்கப்படுகிறது, ஆனால் விடை ஒரே எண் அல்ல, எண்களின் ஒரு <b>வீச்சு</b>.",
+  "sw.take":"இரு பக்கத்திலிருந்தும் {b} கழியுங்கள்: {a} × x {op} {d}. இரு பக்கத்தையும் {a} என்ற எண்ணால் வகுங்கள்: {d} ÷ {a} {q} {xb}, எனவே <b>x {op} {xb}</b>.",
+  "sw.imp":"இயலாது: x = 0 ஆனாலும் வரம்பு மீறப்படுகிறது, ஏனெனில் {b} ஏற்கெனவே {L} தாண்டிவிட்டது.",
+  "sw.most":"முழு {xl} எண்ணினால், அதிகபட்சம் <b>{w}</b>.",
+  "sw.mostSnacks":"முழு {xl} எண்ணினால், அதிகபட்சம் <b>{w}</b> (கீழ்நோக்கி முழுமையாக்குங்கள்: அரைப் பொட்டலம் வாங்க முடியாது).",
+  "sw.enough0":"x = 0 கூடப் போதும், ஏனெனில் {b} ஏற்கெனவே {L} எட்டிவிட்டது.",
+  "sw.fewest":"முழு {xl} எண்ணினால், குறைந்தபட்சம் <b>{w}</b> (மேல்நோக்கி முழுமையாக்குங்கள்: குறைவானால் {L} எட்டாது).",
+  "sw.open":"எண் கோட்டில் {xb} என்ற இடத்தில் உள்ள புள்ளி <b>திறந்த</b> வட்டம்: அந்த எண் மட்டும் அனுமதிக்கப்படவில்லை.",
+  "sw.filled":"எண் கோட்டில் {xb} என்ற இடத்தில் உள்ள புள்ளி <b>நிரப்பப்பட்டது</b>: அந்த எண்ணும் அனுமதிக்கப்படுகிறது.",
+  "sw.tryOpen":"முயன்று பாருங்கள்: பட்டியலில் ≤ அல்லது ≥ தேர்ந்தெடுத்து, புள்ளி நிரம்புவதைப் பாருங்கள்.",
+  "sw.tryFilled":"முயன்று பாருங்கள்: பட்டியலில் < அல்லது > தேர்ந்தெடுத்து, புள்ளி திறந்த வட்டமாவதைப் பாருங்கள்."
  },
  kn:{
   "t5c":"ಸಂಖ್ಯಾರೇಖೆಯಲ್ಲಿ: {xb} ನಲ್ಲಿ ತುಂಬಿದ ಚುಕ್ಕೆ ● ಎಂದರೆ {xb} ಕೂಡ ಅನುಮತಿಸಲ್ಪಡುತ್ತದೆ (≤ ಅಥವಾ ≥). < ಅಥವಾ > ಆದರೆ ಅದು ಖಾಲಿ ವೃತ್ತ ○ ಆಗುತ್ತದೆ.",
@@ -576,7 +736,39 @@ i18n:{
   "a3":"{k} ಸರಿಯಾದ ಉತ್ತರಗಳು",
   "q4":"ಬಿಡಿಸಿ: {c} − {k}x ≥ {d}.",
   "s4":"ಋಣ ಸಂಖ್ಯೆಯಿಂದ ಭಾಗಿಸಿದರೆ ಚಿಹ್ನೆ ತಿರುಗುತ್ತದೆ",
-  "und.a":"ಪ್ರತಿ ಹಂತಕ್ಕೆ = {v}","und.b":"ಆರಂಭ = {v}","und.L":"ಮಿತಿ = {v}"
+  "und.a":"ಪ್ರತಿ ಹಂತಕ್ಕೆ = {v}","und.b":"ಆರಂಭ = {v}","und.L":"ಮಿತಿ = {v}",
+  "sw.W.le":"ಗರಿಷ್ಠ {L}",
+  "sw.W.lt":"{L} ಮುಟ್ಟದಷ್ಟು",
+  "sw.W.ge":"ಕನಿಷ್ಠ {L}",
+  "sw.W.gt":"{L} ಮೀರುವಷ್ಟು",
+  "sw.sym.le":"≤ ಎಂದರೆ \"ಗರಿಷ್ಠ\"",
+  "sw.sym.lt":"< ಎಂದರೆ \"ಕ್ಕಿಂತ ಕಡಿಮೆ\"",
+  "sw.sym.ge":"≥ ಎಂದರೆ \"ಕನಿಷ್ಠ\"",
+  "sw.sym.gt":"> ಎಂದರೆ \"ಕ್ಕಿಂತ ಹೆಚ್ಚು\"",
+  "sw.two1":"ಎರಡು ತಿಳಿಯದವು: {a} × x + {b} × y {op} {L} ({sym}). ಒಂದೇ ಅಲ್ಲ, ಹಲವು ಜೋಡಿಗಳು (x, y) ಸರಿಹೊಂದಬಹುದು.",
+  "sw.two2":"ಎರಡು ತಿಳಿಯದವು ಇರುವ <b>ಅಸಮತೆಗೆ</b> ಉತ್ತರಗಳ ಒಂದು ಪೂರ್ಣ <b>ಪ್ರದೇಶ</b> ಇರುತ್ತದೆ. ಗಡಿ ರೇಖೆ ಎಳೆಯಿರಿ (ಎರಡೂ ಕಡೆ ಸಮವಾಗುವಲ್ಲಿ), ನಂತರ ಸರಿಹೊಂದುವ ಕಡೆಗೆ ನೆರಳು ಹಾಕಿ.",
+  "sw.axes":"ಗಡಿ ರೇಖೆ ಅಡ್ಡ ಅಕ್ಷವನ್ನು x = {xi} ಆಗುವಲ್ಲಿ ಮತ್ತು ಲಂಬ ಅಕ್ಷವನ್ನು y = {yi} ಆಗುವಲ್ಲಿ ಛೇದಿಸುತ್ತದೆ.",
+  "sw.vert":"y ಮುಂದೆ 0 ಇದೆ, ಆದ್ದರಿಂದ ಗಡಿ x = {xi} ಆಗುವಲ್ಲಿ ನೇರವಾಗಿ ನಿಂತ ರೇಖೆ.",
+  "sw.testT":"ಮೂಲೆಯ ಬಿಂದು (0, 0) ಬಳಸಿ ಪರೀಕ್ಷಿಸಿ: 0 {op} {L} ಸತ್ಯ, ಆದ್ದರಿಂದ (0, 0) <b>ಇರುವ</b> ಕಡೆಗೆ ನೆರಳು ಹಾಕಿ.",
+  "sw.testF":"ಮೂಲೆಯ ಬಿಂದು (0, 0) ಬಳಸಿ ಪರೀಕ್ಷಿಸಿ: 0 {op} {L} ಸುಳ್ಳು, ಆದ್ದರಿಂದ (0, 0) <b>ಇಲ್ಲದ</b> ಕಡೆಗೆ ನೆರಳು ಹಾಕಿ.",
+  "sw.endless":"ನೆರಳಿನ ಕಡೆ ಕೊನೆಯಿಲ್ಲದೆ ಮುಂದುವರಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಪೂರ್ಣ ಸಂಖ್ಯೆಯ ಉತ್ತರಗಳು ಅನಂತ.",
+  "sw.count":"0 ಅಥವಾ ಅದಕ್ಕಿಂತ ದೊಡ್ಡ ಪೂರ್ಣ ಸಂಖ್ಯೆಗಳನ್ನು ಎಣಿಸಿದರೆ, ಸರಿಹೊಂದುವ ಜೋಡಿಗಳು <b>{np}</b>.",
+  "sw.try2":"ಪ್ರಯತ್ನಿಸಿ: ಮಿತಿ L ಬದಲಿಸಿ, ಗಡಿ ರೇಖೆ ಸರಿಯುವುದನ್ನು ಮತ್ತು ನೆರಳಿನ ಪ್ರದೇಶ ದೊಡ್ಡದಾಗುವುದನ್ನು ಅಥವಾ ಚಿಕ್ಕದಾಗುವುದನ್ನು ನೋಡಿ.",
+  "sw.ex.data":"ನೀವು ಈಗಾಗಲೇ {b} GB ಡೇಟಾ ಬಳಸಿದ್ದೀರಿ, ಪ್ರತಿದಿನ {a} GB ಬಳಸುತ್ತೀರಿ. ಯೋಜನೆಯ ಮಿತಿ: ಒಟ್ಟು {WL} GB. ಎಷ್ಟು ದಿನ (x)?",
+  "sw.ex.snacks":"ಪಾರ್ಟಿಗೆ ಈಗಾಗಲೇ ಆದ ಖರ್ಚು {b}, ಪ್ರತಿ ತಿಂಡಿ ಪ್ಯಾಕೆಟ್‌ನ ಬೆಲೆ {a}. ಬಜೆಟ್: {WL}. ಎಷ್ಟು ಪ್ಯಾಕೆಟ್‌ಗಳು (x)?",
+  "sw.ex.speed":"ಒಂದು ಬಸ್ಸಿನ ವೇಗ {b} km/h, ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ {a} km/h ಹೆಚ್ಚುತ್ತದೆ. ಅದರ ವೇಗ ಮಿತಿ: {WL} km/h. ಎಷ್ಟು ಸೆಕೆಂಡುಗಳು (x)?",
+  "sw.ex.marks":"ನಿಮ್ಮ ಬಳಿ ಈಗಾಗಲೇ {b} ಅಂಕಗಳಿವೆ, ಪ್ರತಿ ಸರಿಯಾದ ಉತ್ತರಕ್ಕೆ ಇನ್ನೂ {a}. ಉತ್ತೀರ್ಣರಾಗಲು ಬೇಕು: {WL}. ಎಷ್ಟು ಸರಿಯಾದ ಉತ್ತರಗಳು (x)?",
+  "sw.so":"ಆದ್ದರಿಂದ {b} + {a} × x {op} {L} ({sym}). <b>ಅಸಮತೆಯನ್ನು</b> ಸಮೀಕರಣದಂತೆಯೇ ಬಿಡಿಸುತ್ತೇವೆ, ಆದರೆ ಉತ್ತರ ಒಂದೇ ಸಂಖ್ಯೆಯಲ್ಲ, ಸಂಖ್ಯೆಗಳ ಒಂದು <b>ವ್ಯಾಪ್ತಿ</b>.",
+  "sw.take":"ಎರಡೂ ಕಡೆಯಿಂದ {b} ಕಳೆಯಿರಿ: {a} × x {op} {d}. ಎರಡೂ ಕಡೆಯನ್ನು {a} ಎಂಬ ಸಂಖ್ಯೆಯಿಂದ ಭಾಗಿಸಿ: {d} ÷ {a} {q} {xb}, ಆದ್ದರಿಂದ <b>x {op} {xb}</b>.",
+  "sw.imp":"ಅಸಾಧ್ಯ: x = 0 ಆದರೂ ಮಿತಿ ಮೀರುತ್ತದೆ, ಏಕೆಂದರೆ {b} ಈಗಾಗಲೇ {L} ಮೀರಿದೆ.",
+  "sw.most":"ಪೂರ್ಣ {xl} ಎಣಿಸಿದರೆ, ಗರಿಷ್ಠ <b>{w}</b>.",
+  "sw.mostSnacks":"ಪೂರ್ಣ {xl} ಎಣಿಸಿದರೆ, ಗರಿಷ್ಠ <b>{w}</b> (ಕೆಳಗೆ ಪೂರ್ಣಾಂಕಗೊಳಿಸಿ: ಅರ್ಧ ಪ್ಯಾಕೆಟ್ ಕೊಳ್ಳಲಾಗದು).",
+  "sw.enough0":"x = 0 ಕೂಡ ಸಾಕು, ಏಕೆಂದರೆ {b} ಈಗಾಗಲೇ {L} ತಲುಪಿದೆ.",
+  "sw.fewest":"ಪೂರ್ಣ {xl} ಎಣಿಸಿದರೆ, ಕನಿಷ್ಠ <b>{w}</b> (ಮೇಲೆ ಪೂರ್ಣಾಂಕಗೊಳಿಸಿ: ಕಡಿಮೆಯಾದರೆ {L} ತಲುಪುವುದಿಲ್ಲ).",
+  "sw.open":"ಸಂಖ್ಯಾ ರೇಖೆಯಲ್ಲಿ {xb} ಆಗುವಲ್ಲಿನ ಚುಕ್ಕೆ <b>ತೆರೆದ</b> ವೃತ್ತ: ಆ ಸಂಖ್ಯೆಗೆ ಮಾತ್ರ ಅನುಮತಿ ಇಲ್ಲ.",
+  "sw.filled":"ಸಂಖ್ಯಾ ರೇಖೆಯಲ್ಲಿ {xb} ಆಗುವಲ್ಲಿನ ಚುಕ್ಕೆ <b>ತುಂಬಿದ</b> ವೃತ್ತ: ಆ ಸಂಖ್ಯೆಗೂ ಅನುಮತಿ ಇದೆ.",
+  "sw.tryOpen":"ಪ್ರಯತ್ನಿಸಿ: ಪಟ್ಟಿಯಲ್ಲಿ ≤ ಅಥವಾ ≥ ಆರಿಸಿ, ಚುಕ್ಕೆ ತುಂಬುವುದನ್ನು ನೋಡಿ.",
+  "sw.tryFilled":"ಪ್ರಯತ್ನಿಸಿ: ಪಟ್ಟಿಯಲ್ಲಿ < ಅಥವಾ > ಆರಿಸಿ, ಚುಕ್ಕೆ ತೆರೆದ ವೃತ್ತವಾಗುವುದನ್ನು ನೋಡಿ."
  }
 },
 // words a teacher may type, by language: law = the topic, ex.<id> = each example, param = "double the …" words, other groups are read by parse()

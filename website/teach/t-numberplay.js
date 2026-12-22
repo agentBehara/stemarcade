@@ -60,53 +60,55 @@ vals(p,r,ex){ const rows=[[tx('v.mode'),tx('m'+r.m)],['n',String(r.n)]];
   else if(r.m===8) rows.push([tx('v.sup'),String(r.cnt)],[tx('v.max'),String(r.mx)]);
   else rows.push(['k',String(r.k)],[tx('v.res'),String(r.k)]);
   return rows; },
-simple(p,r,ex){ const out=[], n=r.n, k=r.k, m=r.m, own=['odo','plate','crates','game','puzzle','stadium','calendar','trick'].indexOf(ex.id)===m, pl=(x,a,b)=>`${x} ${x===1?a:b}`;
-  if(m===0){ out.push(own?`A car's distance meter (odometer) shows ${n}. Reverse the digits and add, again and again, until the number reads the same both ways.`:`Start with ${n}. Reverse the digits and add, until it reads the same both ways.`);
-    out.push('A <b>palindrome</b> reads the same forwards and backwards, like 121 or 4884.');
-    out.push(r.ch.length?r.ch.slice(0,3).map(c=>`${c[0]} + ${c[1]} = ${c[2]}`).join('; ')+(r.ch.length>3?'; …':'')+'.':`${n} already reads the same both ways: no steps needed.`);
-    out.push(r.ok?`Palindrome <b>${r.res}</b> after ${pl(r.s,'step','steps')}.`:`No palindrome after ${r.s} steps. Some numbers, like 196, have never been seen to reach one.`);
-    out.push('Try it: start at 89. It takes 24 steps.'); return out; }
-  if(m===1){ out.push(own?`A bus number plate reads ${n}. Play Kaprekar's game with its 4 digits.`:`Play Kaprekar's game with ${r.d} (4 digits).`);
-    out.push('The game: arrange the digits <b>biggest first</b>, then <b>smallest first</b>, and take one from the other. Repeat with the answer.');
-    if(r.rep){ out.push(`All the digits of ${r.d} are the same, so biggest − smallest = 0 and the game stops.`); out.push('Try it: change one digit. Now it heads for 6174.'); return out; }
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], n=r.n, k=r.k, m=r.m, own=['odo','plate','crates','game','puzzle','stadium','calendar','trick'].indexOf(ex.id)===m, SW=(key,o)=>tx('sw.'+key,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  if(m===0){ out.push(SW(own?'m0a':'m0g',{n}));
+    out.push(SW('m0idea'));
+    out.push(r.ch.length?r.ch.slice(0,3).map(c=>`${c[0]} + ${c[1]} = ${c[2]}`).join('; ')+(r.ch.length>3?'; …':'')+'.':SW('m0same',{n}));
+    out.push(r.ok?SW(r.s===1?'m0ok1':'m0okN',{res:r.res,s:r.s}):SW('m0no',{s:r.s}));
+    out.push(SW('m0try')); return out; }
+  if(m===1){ out.push(own?SW('m1a',{n}):SW('m1g',{d:r.d}));
+    out.push(SW('m1rule'));
+    if(r.rep){ out.push(SW('m1rep',{d:r.d})); out.push(SW('m1repTry')); return out; }
     out.push(r.ch.slice(0,3).map(c=>`${c[0]} − ${c[1]} = ${c[2]}`).join('; ')+(r.ch.length>3?'; …':'')+'.');
-    out.push(`It reaches <b>6174</b> after ${pl(r.s,'step','steps')}, and stays there (7641 − 1467 = 6174). Every 4-digit number with two different digits does this.`);
-    out.push('Try it: use this year. It also ends at 6174.'); return out; }
-  if(m===2){ out.push(own?`A trader has ${n} mangoes to pack in crates of 9. Will they fit exactly?`:`Take the number ${n}.`);
-    out.push('The <b>digit sum</b> adds the digits. A number divides by 3 (or 9) exactly when its digit sum does, because 10, 100, 1000 are each 1 more than a multiple of 9.');
-    out.push(`${String(n).split('').join(' + ')} = ${r.ds}${r.roots.length>1?`, and again down to <b>${r.dr}</b>`:''}.`);
-    out.push(`Divides by 3: <b>${r.d3?'yes':'no'}</b>. By 9: <b>${r.d9?'yes':'no'}</b>. ${n} = 9 × ${r.q9} + ${r.r9}, so ${pl(r.q9,'full crate','full crates')} and ${r.r9} left over.`);
-    out.push('Try it: add 9 to n. The digital root stays the same.'); return out; }
-  if(m===3){ out.push(own?`A class game: start at ${n}. Each student says the next number by the rule.`:`Start at ${n}.`);
-    out.push('Rule: if the number is <b>even</b>, halve it; if <b>odd</b>, times 3 and add 1. Nobody has proved it always reaches 1, but every number tried so far does.');
-    out.push(r.seq.slice(0,8).join(' → ')+(r.seq.length>8?' → …':'.')+' (→ means "becomes")');
-    out.push(n===1?'It starts at 1, so 0 steps.':`It reaches 1 after <b>${pl(r.s,'step','steps')}</b>, climbing as high as ${r.mx}.`);
-    out.push('Try it: start at 27. It climbs past 9,000 before coming down.'); return out; }
-  if(m===4){ out.push(own?`A 3 × 3 puzzle uses nine numbers: ${n}, ${n+k}, ${n+2*k}, … going up by ${k}.`:`A 3 × 3 magic square from ${n}, ${n+k}, ${n+2*k}, … (step ${k}).`);
-    out.push('In a <b>magic square</b> every row, column and diagonal adds to the same <b>magic sum</b>.');
-    out.push(`The centre is the middle (5th) number: ${n} + 4 × ${k} = <b>${r.c}</b>.`);
-    out.push(`Magic sum = 3 × centre = <b>${r.S}</b>, because the three rows share the total of all nine numbers equally.`);
-    out.push('Try it: raise n by 1. Every line still matches; the sum grows by 3.'); return out; }
-  if(m===5){ out.push(own?`A stadium's first row has ${n} seats, and each row has one more. There are ${k} rows.`:`Add ${k} numbers in a row: ${n} + ${n+1} + … + ${r.L}.`);
-    out.push('<b>Consecutive</b> numbers follow each other. Pair the first and last: every pair adds to the same total.');
-    out.push(`Sum = ${k} × (${n} + ${r.L}) ÷ 2 = <b>${r.S}</b>. That is ${k} times the middle value ${fmt(r.avg)}.`);
-    out.push(`It is <b>${r.ev?'even':'odd'}</b>: it holds ${r.o} odd ${r.o===1?'number':'numbers'}, and ${r.ev?'an even count of odd numbers gives an even sum':'an odd count of odd numbers gives an odd sum'}.`);
-    out.push('Try it: add one more row. The sum grows by the next number.'); return out; }
-  if(m===6){ out.push(own&&k===7?`Today is Monday. Which day is it in ${n} days?`:`Divide ${n} by ${k}.`);
-    out.push(`A <b>remainder</b> is what is left after making full groups. Remainders go round like a clock: 0, 1, …, ${k-1}, then 0 again.`);
-    out.push(`${n} = ${k} × ${r.q} + ${r.r}: ${pl(r.q,'full group','full groups')} of ${k} and <b>${r.r} left over</b>.`);
-    if(k===7) out.push(`${pl(r.q,'full week','full weeks')} bring you back to Monday; ${pl(r.r,'more day','more days')} lands on <b>${tx('d'+r.day)}</b>.`);
-    out.push('Try it: add exactly k to n. The remainder does not change.'); return out; }
-  if(m===7){ out.push(own?`A magic trick: think of a number (here ${n}). Double it, add ${2*k}, halve it, then take away your number.`:`Think of ${n}: double, add ${2*k}, halve, subtract ${n}.`);
-    out.push(`${n} → ${r.a} → ${r.b} → ${r.c} → <b>${k}</b> (→ means "becomes").`);
-    out.push(`Why it always works: call the secret number x (a letter for "any number"). x → 2x → 2x + ${2*k} → x + ${k} → ${k}. The x <b>cancels out</b>.`);
-    out.push(`So the answer is always <b>${k}</b>, whatever number you think of.`);
-    out.push('Try it: change n. The answer stays the same.'); return out; }
-  out.push(`A 4 × 6 grid of 2-digit numbers. A <b>supercell</b> is bigger than every neighbour (left, right, up, down).`);
-  out.push('Check each cell against the cells touching its sides.');
-  out.push(`This grid has <b>${r.cnt}</b> supercells: ${r.list}. The biggest number, ${r.mx}, is always one.`);
-  out.push('Two supercells can never touch: one would have to be bigger than the other.');
-  out.push('Try it: change n to get a new grid and count again.'); return out; },
+    out.push(SW(r.s===1?'m1end1':'m1endN',{s:r.s}));
+    out.push(SW('m1try')); return out; }
+  if(m===2){ out.push(SW(own?'m2a':'m2g',{n}));
+    out.push(SW('m2idea'));
+    out.push(SW(r.roots.length>1?'m2sumR':'m2sum',{dg:String(n).split('').join(' + '),ds:r.ds,dr:r.dr}));
+    out.push(SW('m2div',{y3:SW(r.d3?'yes':'no'),y9:SW(r.d9?'yes':'no'),n,q9:r.q9,r9:r.r9,cr:SW(r.q9===1?'crate1':'crateN',{q:r.q9})}));
+    out.push(SW('m2try')); return out; }
+  if(m===3){ out.push(SW(own?'m3a':'m3g',{n}));
+    out.push(SW('m3rule'));
+    out.push(r.seq.slice(0,8).join(' → ')+(r.seq.length>8?' → …':'.')+' '+SW('becomes'));
+    out.push(n===1?SW('m3one'):SW(r.s===1?'m3reach1':'m3reachN',{s:r.s,mx:r.mx}));
+    out.push(SW('m3try')); return out; }
+  if(m===4){ out.push(SW(own?'m4a':'m4g',{n,n1:n+k,n2:n+2*k,k}));
+    out.push(SW('m4idea'));
+    out.push(SW('m4c',{n,k,c:r.c}));
+    out.push(SW('m4s',{S:r.S}));
+    out.push(SW('m4try')); return out; }
+  if(m===5){ out.push(own?SW('m5a',{n,k}):SW('m5g',{k,n,n1:n+1,L:r.L}));
+    out.push(SW('m5idea'));
+    out.push(SW('m5sum',{k,n,L:r.L,S:r.S,avg:fmt(r.avg)}));
+    out.push(SW((r.ev?'m5ev':'m5od')+(r.o===1?'1':'N'),{o:r.o}));
+    out.push(SW('m5try')); return out; }
+  if(m===6){ out.push(own&&k===7?SW('m6a',{n}):SW('m6g',{n,k}));
+    out.push(SW('m6idea',{k1:k-1}));
+    out.push(SW('m6res',{n,k,q:r.q,r:r.r,grp:SW(r.q===1?'grp1':'grpN',{q:r.q})}));
+    if(k===7) out.push(SW('m6week',{wk:SW(r.q===1?'wk1':'wkN',{q:r.q}),dy:SW(r.r===1?'dy1':'dyN',{r:r.r}),day:tx('d'+r.day)}));
+    out.push(SW('m6try')); return out; }
+  if(m===7){ out.push(SW(own?'m7a':'m7g',{n,k2:2*k}));
+    out.push(`${n} → ${r.a} → ${r.b} → ${r.c} → <b>${k}</b> `+SW('becomes')+'.');
+    out.push(SW('m7why',{k2:2*k,k}));
+    out.push(SW('m7always',{k}));
+    out.push(SW('m7try')); return out; }
+  out.push(SW('m8a'));
+  out.push(SW('m8b'));
+  out.push(SW('m8c',{cnt:r.cnt,list:r.list,mx:r.mx}));
+  out.push(SW('m8d'));
+  out.push(SW('m8try')); return out; },
 talk(p,r,ex){ const K=r.key, o={n:r.n,k:r.k};
   if(r.m===0){ Object.assign(o,{s:r.s,p:r.res}); return [tx(r.ok?'pal.t1':'pal.t1x',o),tx('pal.t2',o),tx('pal.t3',o),tx('pal.t4',o)]; }
   if(r.m===1){ Object.assign(o,{s:r.s,d:r.d}); return [tx(r.rep?'kap.t1x':'kap.t1',o),tx('kap.t2',o),tx('kap.t3',o),tx('kap.t4',o)]; }
@@ -366,7 +368,79 @@ i18n:{
   "q3":"Without adding: is {a} + {b} + {c} odd or even?","s3a":"count the odd numbers: {o}","s3o":"an odd count of odd numbers gives an odd sum","s3e":"an even count of odd numbers gives an even sum",
   "q4":"Digit puzzle: both boxes hold the same digit. {a}□ + □{b} = {s}. Find the digit.","a4":"□ = {d}: {x} + {y}",
   "c.steps":"{s} steps","c.pal":"palindrome ✓","c.none":"no palindrome yet","c.kap":"Kaprekar's constant","c.rep":"all digits the same",
-  "c.root":"digital root","c.top":"highest {m}","c.now":"now {v}","c.sum":"each line adds to {S}","c.lap":"{q} full rounds, remainder {r}","c.day":"day: {d}","c.always":"always {k}, for any x"
+  "c.root":"digital root","c.top":"highest {m}","c.now":"now {v}","c.sum":"each line adds to {S}","c.lap":"{q} full rounds, remainder {r}","c.day":"day: {d}","c.always":"always {k}, for any x",
+  "sw.m0a":"A car's distance meter (odometer) shows {n}. Reverse the digits and add, again and again, until the number reads the same both ways.",
+  "sw.m0g":"Start with {n}. Reverse the digits and add, until it reads the same both ways.",
+  "sw.m0idea":"A <b>palindrome</b> reads the same forwards and backwards, like 121 or 4884.",
+  "sw.m0same":"{n} already reads the same both ways: no steps needed.",
+  "sw.m0ok1":"Palindrome <b>{res}</b> after {s} step.",
+  "sw.m0okN":"Palindrome <b>{res}</b> after {s} steps.",
+  "sw.m0no":"No palindrome after {s} steps. Some numbers, like 196, have never been seen to reach one.",
+  "sw.m0try":"Try it: start at 89. It takes 24 steps.",
+  "sw.m1a":"A bus number plate reads {n}. Play Kaprekar's game with its 4 digits.",
+  "sw.m1g":"Play Kaprekar's game with {d} (4 digits).",
+  "sw.m1rule":"The game: arrange the digits <b>biggest first</b>, then <b>smallest first</b>, and take one from the other. Repeat with the answer.",
+  "sw.m1rep":"All the digits of {d} are the same, so biggest − smallest = 0 and the game stops.",
+  "sw.m1repTry":"Try it: change one digit. Now it heads for 6174.",
+  "sw.m1end1":"It reaches <b>6174</b> after {s} step, and stays there (7641 − 1467 = 6174). Every 4-digit number with two different digits does this.",
+  "sw.m1endN":"It reaches <b>6174</b> after {s} steps, and stays there (7641 − 1467 = 6174). Every 4-digit number with two different digits does this.",
+  "sw.m1try":"Try it: use this year. It also ends at 6174.",
+  "sw.m2a":"A trader has {n} mangoes to pack in crates of 9. Will they fit exactly?",
+  "sw.m2g":"Take the number {n}.",
+  "sw.m2idea":"The <b>digit sum</b> adds the digits. A number divides by 3 (or 9) exactly when its digit sum does, because 10, 100, 1000 are each 1 more than a multiple of 9.",
+  "sw.m2sum":"{dg} = {ds}.",
+  "sw.m2sumR":"{dg} = {ds}, and again down to <b>{dr}</b>.",
+  "sw.yes":"yes",
+  "sw.no":"no",
+  "sw.crate1":"{q} full crate",
+  "sw.crateN":"{q} full crates",
+  "sw.m2div":"Divides by 3: <b>{y3}</b>. By 9: <b>{y9}</b>. {n} = 9 × {q9} + {r9}, so {cr} and {r9} left over.",
+  "sw.m2try":"Try it: add 9 to n. The digital root stays the same.",
+  "sw.m3a":"A class game: start at {n}. Each student says the next number by the rule.",
+  "sw.m3g":"Start at {n}.",
+  "sw.m3rule":"Rule: if the number is <b>even</b>, halve it; if <b>odd</b>, times 3 and add 1. Nobody has proved it always reaches 1, but every number tried so far does.",
+  "sw.becomes":"(→ means \"becomes\")",
+  "sw.m3one":"It starts at 1, so 0 steps.",
+  "sw.m3reach1":"It reaches 1 after <b>{s} step</b>, climbing as high as {mx}.",
+  "sw.m3reachN":"It reaches 1 after <b>{s} steps</b>, climbing as high as {mx}.",
+  "sw.m3try":"Try it: start at 27. It climbs past 9,000 before coming down.",
+  "sw.m4a":"A 3 × 3 puzzle uses nine numbers: {n}, {n1}, {n2}, … going up by {k}.",
+  "sw.m4g":"A 3 × 3 magic square from {n}, {n1}, {n2}, … (step {k}).",
+  "sw.m4idea":"In a <b>magic square</b> every row, column and diagonal adds to the same <b>magic sum</b>.",
+  "sw.m4c":"The centre is the middle (5th) number: {n} + 4 × {k} = <b>{c}</b>.",
+  "sw.m4s":"Magic sum = 3 × centre = <b>{S}</b>, because the three rows share the total of all nine numbers equally.",
+  "sw.m4try":"Try it: raise n by 1. Every line still matches; the sum grows by 3.",
+  "sw.m5a":"A stadium's first row has {n} seats, and each row has one more. There are {k} rows.",
+  "sw.m5g":"Add {k} numbers in a row: {n} + {n1} + … + {L}.",
+  "sw.m5idea":"<b>Consecutive</b> numbers follow each other. Pair the first and last: every pair adds to the same total.",
+  "sw.m5sum":"Sum = {k} × ({n} + {L}) ÷ 2 = <b>{S}</b>. That is {k} times the middle value {avg}.",
+  "sw.m5ev1":"It is <b>even</b>: it holds {o} odd number, and an even count of odd numbers gives an even sum.",
+  "sw.m5evN":"It is <b>even</b>: it holds {o} odd numbers, and an even count of odd numbers gives an even sum.",
+  "sw.m5od1":"It is <b>odd</b>: it holds {o} odd number, and an odd count of odd numbers gives an odd sum.",
+  "sw.m5odN":"It is <b>odd</b>: it holds {o} odd numbers, and an odd count of odd numbers gives an odd sum.",
+  "sw.m5try":"Try it: add one more row. The sum grows by the next number.",
+  "sw.m6a":"Today is Monday. Which day is it in {n} days?",
+  "sw.m6g":"Divide {n} by {k}.",
+  "sw.m6idea":"A <b>remainder</b> is what is left after making full groups. Remainders go round like a clock: 0, 1, …, {k1}, then 0 again.",
+  "sw.grp1":"{q} full group",
+  "sw.grpN":"{q} full groups",
+  "sw.wk1":"{q} full week",
+  "sw.wkN":"{q} full weeks",
+  "sw.dy1":"{r} more day",
+  "sw.dyN":"{r} more days",
+  "sw.m6res":"{n} = {k} × {q} + {r}: {grp} of {k} and <b>{r} left over</b>.",
+  "sw.m6week":"{wk} bring you back to Monday; {dy} lands on <b>{day}</b>.",
+  "sw.m6try":"Try it: add exactly k to n. The remainder does not change.",
+  "sw.m7a":"A magic trick: think of a number (here {n}). Double it, add {k2}, halve it, then take away your number.",
+  "sw.m7g":"Think of {n}: double, add {k2}, halve, subtract {n}.",
+  "sw.m7why":"Why it always works: call the secret number x (a letter for \"any number\"). x → 2x → 2x + {k2} → x + {k} → {k}. The x <b>cancels out</b>.",
+  "sw.m7always":"So the answer is always <b>{k}</b>, whatever number you think of.",
+  "sw.m7try":"Try it: change n. The answer stays the same.",
+  "sw.m8a":"A 4 × 6 grid of 2-digit numbers. A <b>supercell</b> is bigger than every neighbour (left, right, up, down).",
+  "sw.m8b":"Check each cell against the cells touching its sides.",
+  "sw.m8c":"This grid has <b>{cnt}</b> supercells: {list}. The biggest number, {mx}, is always one.",
+  "sw.m8d":"Two supercells can never touch: one would have to be bigger than the other.",
+  "sw.m8try":"Try it: change n to get a new grid and count again."
  },
  es:{
   "m8":"Supercasillas",
@@ -449,7 +523,79 @@ i18n:{
   "q3":"Sin sumar: ¿{a} + {b} + {c} es par o impar?","s3a":"cuenta los impares: {o}","s3o":"una cantidad impar de impares da suma impar","s3e":"una cantidad par de impares da suma par",
   "q4":"Acertijo de cifras: las dos casillas tienen la misma cifra. {a}□ + □{b} = {s}. Halla la cifra.","a4":"□ = {d}: {x} + {y}",
   "c.steps":"{s} pasos","c.pal":"palíndromo ✓","c.none":"aún no hay palíndromo","c.kap":"constante de Kaprekar","c.rep":"todas las cifras iguales",
-  "c.root":"raíz digital","c.top":"máximo {m}","c.now":"ahora {v}","c.sum":"cada línea suma {S}","c.lap":"{q} vueltas, resto {r}","c.day":"día: {d}","c.always":"siempre {k}, para toda x"
+  "c.root":"raíz digital","c.top":"máximo {m}","c.now":"ahora {v}","c.sum":"cada línea suma {S}","c.lap":"{q} vueltas, resto {r}","c.day":"día: {d}","c.always":"siempre {k}, para toda x",
+  "sw.m0a":"El cuentakilómetros de un coche marca {n}. Invierte las cifras y suma, una y otra vez, hasta que el número se lea igual en los dos sentidos.",
+  "sw.m0g":"Empieza con {n}. Invierte las cifras y suma, hasta que se lea igual en los dos sentidos.",
+  "sw.m0idea":"Un <b>palíndromo</b> se lee igual hacia delante y hacia atrás, como 121 o 4884.",
+  "sw.m0same":"{n} ya se lee igual en los dos sentidos: no hace falta ningún paso.",
+  "sw.m0ok1":"Palíndromo <b>{res}</b> después de {s} paso.",
+  "sw.m0okN":"Palíndromo <b>{res}</b> después de {s} pasos.",
+  "sw.m0no":"Ningún palíndromo después de {s} pasos. De algunos números, como el 196, nunca se ha visto que lleguen a uno.",
+  "sw.m0try":"Pruébalo: empieza en 89. Tarda 24 pasos.",
+  "sw.m1a":"La matrícula de un autobús dice {n}. Juega al juego de Kaprekar con sus 4 cifras.",
+  "sw.m1g":"Juega al juego de Kaprekar con {d} (4 cifras).",
+  "sw.m1rule":"El juego: ordena las cifras <b>de mayor a menor</b>, luego <b>de menor a mayor</b>, y resta un número del otro. Repite con el resultado.",
+  "sw.m1rep":"Todas las cifras de {d} son iguales, así que mayor − menor = 0 y el juego se detiene.",
+  "sw.m1repTry":"Pruébalo: cambia una cifra. Ahora va hacia 6174.",
+  "sw.m1end1":"Llega a <b>6174</b> después de {s} paso y se queda ahí (7641 − 1467 = 6174). Todo número de 4 cifras con al menos dos cifras distintas hace lo mismo.",
+  "sw.m1endN":"Llega a <b>6174</b> después de {s} pasos y se queda ahí (7641 − 1467 = 6174). Todo número de 4 cifras con al menos dos cifras distintas hace lo mismo.",
+  "sw.m1try":"Pruébalo: usa el año actual. También termina en 6174.",
+  "sw.m2a":"Un comerciante tiene {n} mangos para meter en cajas de 9. ¿Caben justos?",
+  "sw.m2g":"Toma el número {n}.",
+  "sw.m2idea":"La <b>suma de cifras</b> suma las cifras. Un número se divide exactamente entre 3 (o 9) cuando su suma de cifras también, porque 10, 100, 1000 son cada uno 1 más que un múltiplo de 9.",
+  "sw.m2sum":"{dg} = {ds}.",
+  "sw.m2sumR":"{dg} = {ds}, y otra vez hasta llegar a <b>{dr}</b>.",
+  "sw.yes":"sí",
+  "sw.no":"no",
+  "sw.crate1":"{q} caja llena",
+  "sw.crateN":"{q} cajas llenas",
+  "sw.m2div":"¿Se divide entre 3?: <b>{y3}</b>. ¿Entre 9?: <b>{y9}</b>. {n} = 9 × {q9} + {r9}, así que {cr} y sobran {r9}.",
+  "sw.m2try":"Pruébalo: suma 9 a n. La raíz digital no cambia.",
+  "sw.m3a":"Un juego en clase: empieza en {n}. Cada estudiante dice el siguiente número según la regla.",
+  "sw.m3g":"Empieza en {n}.",
+  "sw.m3rule":"Regla: si el número es <b>par</b>, divídelo entre 2; si es <b>impar</b>, multiplícalo por 3 y suma 1. Nadie ha demostrado que siempre llegue a 1, pero todos los números probados hasta ahora lo hacen.",
+  "sw.becomes":"(→ significa \"se convierte en\")",
+  "sw.m3one":"Empieza en 1, así que 0 pasos.",
+  "sw.m3reach1":"Llega a 1 después de <b>{s} paso</b>, subiendo hasta {mx}.",
+  "sw.m3reachN":"Llega a 1 después de <b>{s} pasos</b>, subiendo hasta {mx}.",
+  "sw.m3try":"Pruébalo: empieza en 27. Sube por encima de 9,000 antes de bajar.",
+  "sw.m4a":"Un rompecabezas de 3 × 3 usa nueve números: {n}, {n1}, {n2}, … subiendo de {k} en {k}.",
+  "sw.m4g":"Un cuadrado mágico de 3 × 3 con {n}, {n1}, {n2}, … (paso {k}).",
+  "sw.m4idea":"En un <b>cuadrado mágico</b> cada fila, columna y diagonal suma la misma <b>suma mágica</b>.",
+  "sw.m4c":"El centro es el número del medio (el 5.º): {n} + 4 × {k} = <b>{c}</b>.",
+  "sw.m4s":"Suma mágica = 3 × centro = <b>{S}</b>, porque las tres filas se reparten por igual el total de los nueve números.",
+  "sw.m4try":"Pruébalo: sube n en 1. Todas las líneas siguen coincidiendo; la suma crece 3.",
+  "sw.m5a":"La primera fila de un estadio tiene {n} asientos, y cada fila tiene uno más. Hay {k} filas.",
+  "sw.m5g":"Suma {k} números seguidos: {n} + {n1} + … + {L}.",
+  "sw.m5idea":"Los números <b>consecutivos</b> van uno detrás de otro. Empareja el primero con el último: cada pareja suma lo mismo.",
+  "sw.m5sum":"Suma = {k} × ({n} + {L}) ÷ 2 = <b>{S}</b>. Es {k} veces el valor del medio, {avg}.",
+  "sw.m5ev1":"Es <b>par</b>: contiene {o} número impar, y una cantidad par de impares da una suma par.",
+  "sw.m5evN":"Es <b>par</b>: contiene {o} números impares, y una cantidad par de impares da una suma par.",
+  "sw.m5od1":"Es <b>impar</b>: contiene {o} número impar, y una cantidad impar de impares da una suma impar.",
+  "sw.m5odN":"Es <b>impar</b>: contiene {o} números impares, y una cantidad impar de impares da una suma impar.",
+  "sw.m5try":"Pruébalo: añade una fila más. La suma crece en el siguiente número.",
+  "sw.m6a":"Hoy es lunes. ¿Qué día será dentro de {n} días?",
+  "sw.m6g":"Divide {n} entre {k}.",
+  "sw.m6idea":"El <b>resto</b> es lo que queda después de formar grupos completos. Los restos dan la vuelta como un reloj: 0, 1, …, {k1}, y luego otra vez 0.",
+  "sw.grp1":"{q} grupo completo",
+  "sw.grpN":"{q} grupos completos",
+  "sw.wk1":"{q} semana completa",
+  "sw.wkN":"{q} semanas completas",
+  "sw.dy1":"{r} día más",
+  "sw.dyN":"{r} días más",
+  "sw.m6res":"{n} = {k} × {q} + {r}: {grp} de {k} y <b>sobran {r}</b>.",
+  "sw.m6week":"Con {wk} vuelves al lunes; con {dy} llegas al <b>{day}</b>.",
+  "sw.m6try":"Pruébalo: suma exactamente k a n. El resto no cambia.",
+  "sw.m7a":"Un truco de magia: piensa un número (aquí {n}). Duplícalo, suma {k2}, divídelo entre 2 y luego resta tu número.",
+  "sw.m7g":"Piensa {n}: duplica, suma {k2}, divide entre 2, resta {n}.",
+  "sw.m7why":"Por qué funciona siempre: llama x al número secreto (una letra para \"cualquier número\"). x → 2x → 2x + {k2} → x + {k} → {k}. La x <b>se anula</b>.",
+  "sw.m7always":"Así que el resultado es siempre <b>{k}</b>, pienses el número que pienses.",
+  "sw.m7try":"Pruébalo: cambia n. El resultado sigue igual.",
+  "sw.m8a":"Una cuadrícula de 4 × 6 con números de 2 cifras. Una <b>supercasilla</b> es mayor que todas sus vecinas (izquierda, derecha, arriba, abajo).",
+  "sw.m8b":"Compara cada casilla con las que tocan sus lados.",
+  "sw.m8c":"Esta cuadrícula tiene <b>{cnt}</b> supercasillas: {list}. El número mayor, {mx}, siempre es una.",
+  "sw.m8d":"Dos supercasillas nunca pueden tocarse: una tendría que ser mayor que la otra.",
+  "sw.m8try":"Pruébalo: cambia n para tener una cuadrícula nueva y vuelve a contar."
  },
  hi:{
   "m8":"सुपरसेल",
@@ -532,7 +678,79 @@ i18n:{
   "q3":"बिना जोड़े बताइए: {a} + {b} + {c} सम है या विषम?","s3a":"विषम संख्याएँ गिनिए: {o}","s3o":"विषम संख्याओं की विषम गिनती से योग विषम होता है","s3e":"विषम संख्याओं की सम गिनती से योग सम होता है",
   "q4":"अंक पहेली: दोनों खानों में एक ही अंक है। {a}□ + □{b} = {s}। अंक ज्ञात कीजिए।","a4":"□ = {d}: {x} + {y}",
   "c.steps":"{s} चरण","c.pal":"पैलिंड्रोम ✓","c.none":"अभी पैलिंड्रोम नहीं","c.kap":"कापरेकर स्थिरांक","c.rep":"सभी अंक एक जैसे",
-  "c.root":"अंकीय मूल","c.top":"सबसे ऊँचा {m}","c.now":"अभी {v}","c.sum":"हर रेखा का योग {S}","c.lap":"{q} पूरे चक्कर, शेषफल {r}","c.day":"दिन: {d}","c.always":"हमेशा {k}, कोई भी x"
+  "c.root":"अंकीय मूल","c.top":"सबसे ऊँचा {m}","c.now":"अभी {v}","c.sum":"हर रेखा का योग {S}","c.lap":"{q} पूरे चक्कर, शेषफल {r}","c.day":"दिन: {d}","c.always":"हमेशा {k}, कोई भी x",
+  "sw.m0a":"एक कार का दूरी मीटर (ओडोमीटर) {n} दिखाता है। अंकों को उलटिए और जोड़िए, बार-बार, जब तक संख्या दोनों ओर से एक जैसी न पढ़ी जाए।",
+  "sw.m0g":"{n} से शुरू कीजिए। अंकों को उलटिए और जोड़िए, जब तक संख्या दोनों ओर से एक जैसी न पढ़ी जाए।",
+  "sw.m0idea":"<b>पैलिंड्रोम</b> आगे से और पीछे से एक जैसा पढ़ा जाता है, जैसे 121 या 4884।",
+  "sw.m0same":"{n} पहले से ही दोनों ओर से एक जैसी पढ़ी जाती है: कोई कदम नहीं चाहिए।",
+  "sw.m0ok1":"{s} कदम बाद पैलिंड्रोम <b>{res}</b>।",
+  "sw.m0okN":"{s} कदम बाद पैलिंड्रोम <b>{res}</b>।",
+  "sw.m0no":"{s} कदम बाद भी कोई पैलिंड्रोम नहीं। 196 जैसी कुछ संख्याएँ कभी पैलिंड्रोम तक पहुँचती नहीं देखी गईं।",
+  "sw.m0try":"करके देखिए: 89 से शुरू कीजिए। इसमें 24 कदम लगते हैं।",
+  "sw.m1a":"एक बस की नंबर प्लेट पर {n} लिखा है। उसके 4 अंकों से कापरेकर का खेल खेलिए।",
+  "sw.m1g":"{d} (4 अंक) से कापरेकर का खेल खेलिए।",
+  "sw.m1rule":"खेल: अंकों को <b>सबसे बड़ा पहले</b> लगाइए, फिर <b>सबसे छोटा पहले</b>, और एक में से दूसरा घटाइए। उत्तर के साथ फिर यही कीजिए।",
+  "sw.m1rep":"{d} के सारे अंक एक जैसे हैं, इसलिए सबसे बड़ा − सबसे छोटा = 0 और खेल रुक जाता है।",
+  "sw.m1repTry":"करके देखिए: एक अंक बदलिए। अब यह 6174 की ओर जाता है।",
+  "sw.m1end1":"यह {s} कदम बाद <b>6174</b> पर पहुँचता है और वहीं रुकता है (7641 − 1467 = 6174)। कम से कम दो अलग अंकों वाली हर 4 अंकों की संख्या ऐसा करती है।",
+  "sw.m1endN":"यह {s} कदम बाद <b>6174</b> पर पहुँचता है और वहीं रुकता है (7641 − 1467 = 6174)। कम से कम दो अलग अंकों वाली हर 4 अंकों की संख्या ऐसा करती है।",
+  "sw.m1try":"करके देखिए: इस साल की संख्या लीजिए। यह भी 6174 पर खत्म होती है।",
+  "sw.m2a":"एक व्यापारी के पास {n} आम हैं, जिन्हें 9-9 की पेटियों में भरना है। क्या वे ठीक-ठीक भर जाएँगे?",
+  "sw.m2g":"संख्या {n} लीजिए।",
+  "sw.m2idea":"<b>अंकों का योग</b> सारे अंक जोड़ता है। कोई संख्या 3 (या 9) से तभी पूरी बँटती है जब उसके अंकों का योग बँटे, क्योंकि 10, 100, 1000 में से हर एक 9 के किसी गुणज से 1 ज़्यादा है।",
+  "sw.m2sum":"{dg} = {ds}।",
+  "sw.m2sumR":"{dg} = {ds}, और फिर से जोड़ने पर <b>{dr}</b>।",
+  "sw.yes":"हाँ",
+  "sw.no":"नहीं",
+  "sw.crate1":"{q} भरी पेटी",
+  "sw.crateN":"{q} भरी पेटियाँ",
+  "sw.m2div":"3 से बँटती है: <b>{y3}</b>। 9 से: <b>{y9}</b>। {n} = 9 × {q9} + {r9}, इसलिए {cr} और {r9} बचे।",
+  "sw.m2try":"करके देखिए: n में 9 जोड़िए। अंकीय मूल वही रहता है।",
+  "sw.m3a":"कक्षा का एक खेल: {n} से शुरू कीजिए। हर विद्यार्थी नियम से अगली संख्या बोलता है।",
+  "sw.m3g":"{n} से शुरू कीजिए।",
+  "sw.m3rule":"नियम: संख्या <b>सम</b> हो तो आधी कीजिए; <b>विषम</b> हो तो 3 से गुणा करके 1 जोड़िए। किसी ने सिद्ध नहीं किया कि यह हमेशा 1 पर पहुँचती है, पर अब तक आज़माई हर संख्या पहुँची है।",
+  "sw.becomes":"(→ का मतलब \"बन जाता है\")",
+  "sw.m3one":"यह 1 से ही शुरू होती है, इसलिए 0 कदम।",
+  "sw.m3reach1":"यह <b>{s} कदम</b> बाद 1 पर पहुँचती है, और {mx} तक ऊपर चढ़ती है।",
+  "sw.m3reachN":"यह <b>{s} कदम</b> बाद 1 पर पहुँचती है, और {mx} तक ऊपर चढ़ती है।",
+  "sw.m3try":"करके देखिए: 27 से शुरू कीजिए। नीचे आने से पहले यह 9,000 से ऊपर चढ़ती है।",
+  "sw.m4a":"3 × 3 की एक पहेली में नौ संख्याएँ हैं: {n}, {n1}, {n2}, … हर बार {k} बढ़ती हुई।",
+  "sw.m4g":"{n}, {n1}, {n2}, … (कदम {k}) से 3 × 3 का जादुई वर्ग।",
+  "sw.m4idea":"<b>जादुई वर्ग</b> में हर पंक्ति, स्तंभ और विकर्ण का योग एक ही <b>जादुई योग</b> होता है।",
+  "sw.m4c":"बीच का खाना बीच वाली (5वीं) संख्या है: {n} + 4 × {k} = <b>{c}</b>।",
+  "sw.m4s":"जादुई योग = 3 × बीच वाली संख्या = <b>{S}</b>, क्योंकि तीनों पंक्तियाँ सभी नौ संख्याओं का कुल बराबर बाँटती हैं।",
+  "sw.m4try":"करके देखिए: n को 1 बढ़ाइए। हर रेखा फिर भी मिलती है; योग 3 बढ़ता है।",
+  "sw.m5a":"एक स्टेडियम की पहली पंक्ति में {n} सीटें हैं, और हर पंक्ति में एक ज़्यादा। कुल {k} पंक्तियाँ हैं।",
+  "sw.m5g":"लगातार {k} संख्याएँ जोड़िए: {n} + {n1} + … + {L}।",
+  "sw.m5idea":"<b>क्रमागत</b> संख्याएँ एक के बाद एक आती हैं। पहली और आख़िरी की जोड़ी बनाइए: हर जोड़ी का योग एक जैसा होता है।",
+  "sw.m5sum":"योग = {k} × ({n} + {L}) ÷ 2 = <b>{S}</b>। यह बीच वाले मान {avg} का {k} गुना है।",
+  "sw.m5ev1":"यह <b>सम</b> है: इसमें {o} विषम संख्या है, और विषम संख्याओं की सम गिनती से योग सम होता है।",
+  "sw.m5evN":"यह <b>सम</b> है: इसमें {o} विषम संख्याएँ हैं, और विषम संख्याओं की सम गिनती से योग सम होता है।",
+  "sw.m5od1":"यह <b>विषम</b> है: इसमें {o} विषम संख्या है, और विषम संख्याओं की विषम गिनती से योग विषम होता है।",
+  "sw.m5odN":"यह <b>विषम</b> है: इसमें {o} विषम संख्याएँ हैं, और विषम संख्याओं की विषम गिनती से योग विषम होता है।",
+  "sw.m5try":"करके देखिए: एक पंक्ति और जोड़िए। योग अगली संख्या जितना बढ़ता है।",
+  "sw.m6a":"आज सोमवार है। {n} दिन बाद कौन-सा दिन होगा?",
+  "sw.m6g":"{n} को {k} से भाग दीजिए।",
+  "sw.m6idea":"<b>शेषफल</b> वह है जो पूरे समूह बनाने के बाद बचता है। शेषफल घड़ी की तरह घूमते हैं: 0, 1, …, {k1}, फिर से 0।",
+  "sw.grp1":"{q} पूरा समूह",
+  "sw.grpN":"{q} पूरे समूह",
+  "sw.wk1":"{q} पूरा हफ़्ता",
+  "sw.wkN":"{q} पूरे हफ़्ते",
+  "sw.dy1":"{r} और दिन",
+  "sw.dyN":"{r} और दिन",
+  "sw.m6res":"{n} = {k} × {q} + {r}: {k} वाले {grp} और <b>{r} बचे</b>।",
+  "sw.m6week":"{wk} आपको वापस सोमवार पर लाते हैं; {dy} से आप <b>{day}</b> पर पहुँचते हैं।",
+  "sw.m6try":"करके देखिए: n में ठीक k जोड़िए। शेषफल नहीं बदलता।",
+  "sw.m7a":"एक जादू की तरकीब: कोई संख्या सोचिए (यहाँ {n})। उसे दोगुना कीजिए, {k2} जोड़िए, आधा कीजिए, फिर अपनी संख्या घटाइए।",
+  "sw.m7g":"{n} सोचिए: दोगुना कीजिए, {k2} जोड़िए, आधा कीजिए, {n} घटाइए।",
+  "sw.m7why":"यह हमेशा क्यों चलता है: गुप्त संख्या को x कहिए (\"कोई भी संख्या\" के लिए एक अक्षर)। x → 2x → 2x + {k2} → x + {k} → {k}। x <b>कट जाता है</b>।",
+  "sw.m7always":"तो उत्तर हमेशा <b>{k}</b> है, आप कोई भी संख्या सोचें।",
+  "sw.m7try":"करके देखिए: n बदलिए। उत्तर वही रहता है।",
+  "sw.m8a":"2 अंकों वाली संख्याओं का 4 × 6 का ग्रिड। <b>सुपरसेल</b> अपने हर पड़ोसी (बाएँ, दाएँ, ऊपर, नीचे) से बड़ा होता है।",
+  "sw.m8b":"हर खाने की तुलना उसकी भुजाओं से सटे खानों से कीजिए।",
+  "sw.m8c":"इस ग्रिड में <b>{cnt}</b> सुपरसेल हैं: {list}। सबसे बड़ी संख्या {mx} हमेशा एक सुपरसेल होती है।",
+  "sw.m8d":"दो सुपरसेल कभी आपस में सट नहीं सकते: तब एक को दूसरे से बड़ा होना पड़ेगा।",
+  "sw.m8try":"करके देखिए: नया ग्रिड पाने के लिए n बदलिए और फिर से गिनिए।"
  },
  te:{
   "m8":"సూపర్ గడులు",
@@ -615,7 +833,79 @@ i18n:{
   "q3":"కూడకుండా: {a} + {b} + {c} సరి సంఖ్యా బేసి సంఖ్యా?","s3a":"బేసి సంఖ్యలను లెక్కించండి: {o}","s3o":"బేసి సంఖ్యలు బేసి సంఖ్యలో ఉంటే మొత్తం బేసి","s3e":"బేసి సంఖ్యలు సరి సంఖ్యలో ఉంటే మొత్తం సరి",
   "q4":"అంకెల పజిల్: రెండు గడుల్లో ఒకే అంకె ఉంది. {a}□ + □{b} = {s}. అంకె కనుగొనండి.","a4":"□ = {d}: {x} + {y}",
   "c.steps":"{s} సోపానాలు","c.pal":"పాలిండ్రోమ్ ✓","c.none":"ఇంకా పాలిండ్రోమ్ లేదు","c.kap":"కాప్రేకర్ స్థిరాంకం","c.rep":"అన్ని అంకెలూ ఒకటే",
-  "c.root":"అంకీయ మూలం","c.top":"అత్యధికం {m}","c.now":"ఇప్పుడు {v}","c.sum":"ప్రతి రేఖ మొత్తం {S}","c.lap":"{q} పూర్తి చుట్లు, శేషం {r}","c.day":"రోజు: {d}","c.always":"ఎప్పుడూ {k}, ఏ x అయినా"
+  "c.root":"అంకీయ మూలం","c.top":"అత్యధికం {m}","c.now":"ఇప్పుడు {v}","c.sum":"ప్రతి రేఖ మొత్తం {S}","c.lap":"{q} పూర్తి చుట్లు, శేషం {r}","c.day":"రోజు: {d}","c.always":"ఎప్పుడూ {k}, ఏ x అయినా",
+  "sw.m0a":"ఒక కారు దూర మీటర్ (ఓడోమీటర్) {n} చూపిస్తోంది. అంకెలను తిరగరాసి కలపండి, మళ్ళీ మళ్ళీ, సంఖ్య రెండు వైపుల నుంచీ ఒకేలా చదవబడే వరకు.",
+  "sw.m0g":"మొదలు {n}. అంకెలను తిరగరాసి కలపండి, రెండు వైపుల నుంచీ ఒకేలా చదవబడే వరకు.",
+  "sw.m0idea":"<b>పాలిండ్రోమ్</b> ముందు నుంచి, వెనక నుంచి ఒకేలా చదవబడుతుంది, 121 లేదా 4884 లాగా.",
+  "sw.m0same":"{n} ఇప్పటికే రెండు వైపుల నుంచీ ఒకేలా చదవబడుతుంది: అడుగులు అవసరం లేదు.",
+  "sw.m0ok1":"అడుగులు {s} తర్వాత పాలిండ్రోమ్ <b>{res}</b>.",
+  "sw.m0okN":"అడుగులు {s} తర్వాత పాలిండ్రోమ్ <b>{res}</b>.",
+  "sw.m0no":"అడుగులు {s} తర్వాత కూడా పాలిండ్రోమ్ రాలేదు. 196 లాంటి కొన్ని సంఖ్యలు ఎప్పుడూ పాలిండ్రోమ్‌కు చేరినట్లు కనిపించలేదు.",
+  "sw.m0try":"ప్రయత్నించండి: 89 నుంచి మొదలుపెట్టండి. దానికి 24 అడుగులు పడతాయి.",
+  "sw.m1a":"ఒక బస్సు నంబర్ ప్లేట్ మీద {n} ఉంది. దాని 4 అంకెలతో కాప్రేకర్ ఆట ఆడండి.",
+  "sw.m1g":"{d} (4 అంకెలు) తో కాప్రేకర్ ఆట ఆడండి.",
+  "sw.m1rule":"ఆట: అంకెలను <b>పెద్దది ముందు</b> వచ్చేలా, తర్వాత <b>చిన్నది ముందు</b> వచ్చేలా అమర్చి, ఒకదాని నుంచి మరొకటి తీసివేయండి. జవాబుతో మళ్ళీ చేయండి.",
+  "sw.m1rep":"{d} అంకెలన్నీ ఒకటే, కాబట్టి పెద్దది − చిన్నది = 0, ఆట ఆగిపోతుంది.",
+  "sw.m1repTry":"ప్రయత్నించండి: ఒక అంకెను మార్చండి. ఇప్పుడు అది 6174 వైపు వెళ్తుంది.",
+  "sw.m1end1":"అడుగులు {s} తర్వాత అది <b>6174</b> చేరి అక్కడే ఉంటుంది (7641 − 1467 = 6174). కనీసం రెండు వేర్వేరు అంకెలు ఉన్న ప్రతి 4 అంకెల సంఖ్య ఇలాగే చేస్తుంది.",
+  "sw.m1endN":"అడుగులు {s} తర్వాత అది <b>6174</b> చేరి అక్కడే ఉంటుంది (7641 − 1467 = 6174). కనీసం రెండు వేర్వేరు అంకెలు ఉన్న ప్రతి 4 అంకెల సంఖ్య ఇలాగే చేస్తుంది.",
+  "sw.m1try":"ప్రయత్నించండి: ఈ సంవత్సరం సంఖ్య వాడండి. అది కూడా 6174 వద్ద ముగుస్తుంది.",
+  "sw.m2a":"ఒక వ్యాపారి దగ్గర మామిడిపండ్లు {n} ఉన్నాయి, వాటిని 9 చొప్పున పెట్టెల్లో సర్దాలి. సరిగ్గా సరిపోతాయా?",
+  "sw.m2g":"సంఖ్య {n} తీసుకోండి.",
+  "sw.m2idea":"<b>అంకెల మొత్తం</b> అంకెలన్నిటినీ కలుపుతుంది. ఒక సంఖ్య 3 (లేదా 9) తో సరిగ్గా భాగించబడేది దాని అంకెల మొత్తం భాగించబడినప్పుడే, ఎందుకంటే 10, 100, 1000 లో ప్రతిదీ 9 గుణిజం కంటే 1 ఎక్కువ.",
+  "sw.m2sum":"{dg} = {ds}.",
+  "sw.m2sumR":"{dg} = {ds}, మళ్ళీ కలిపితే చివరికి <b>{dr}</b>.",
+  "sw.yes":"అవును",
+  "sw.no":"కాదు",
+  "sw.crate1":"నిండిన పెట్టెలు {q}",
+  "sw.crateN":"నిండిన పెట్టెలు {q}",
+  "sw.m2div":"3 తో భాగించబడుతుందా: <b>{y3}</b>. 9 తో: <b>{y9}</b>. {n} = 9 × {q9} + {r9}, కాబట్టి {cr}, మిగిలినవి {r9}.",
+  "sw.m2try":"ప్రయత్నించండి: n కి 9 కలపండి. అంకీయ మూలం మారదు.",
+  "sw.m3a":"తరగతి ఆట: మొదలు {n}. ప్రతి విద్యార్థి నియమం ప్రకారం తర్వాతి సంఖ్య చెబుతారు.",
+  "sw.m3g":"మొదలు {n}.",
+  "sw.m3rule":"నియమం: సంఖ్య <b>సరి</b> అయితే సగం చేయండి; <b>బేసి</b> అయితే 3 తో గుణించి 1 కలపండి. ఇది ఎప్పుడూ 1 చేరుతుందని ఎవరూ నిరూపించలేదు, కానీ ఇప్పటివరకు ప్రయత్నించిన ప్రతి సంఖ్యా చేరింది.",
+  "sw.becomes":"(→ అంటే \"అవుతుంది\")",
+  "sw.m3one":"ఇది 1 వద్దే మొదలవుతుంది, కాబట్టి 0 అడుగులు.",
+  "sw.m3reach1":"<b>అడుగులు {s}</b> తర్వాత ఇది 1 చేరుతుంది; మధ్యలో అత్యధికంగా {mx} వరకు ఎక్కుతుంది.",
+  "sw.m3reachN":"<b>అడుగులు {s}</b> తర్వాత ఇది 1 చేరుతుంది; మధ్యలో అత్యధికంగా {mx} వరకు ఎక్కుతుంది.",
+  "sw.m3try":"ప్రయత్నించండి: 27 నుంచి మొదలుపెట్టండి. కిందికి రాక ముందు అది 9,000 దాటి ఎక్కుతుంది.",
+  "sw.m4a":"ఒక 3 × 3 పజిల్ తొమ్మిది సంఖ్యలు వాడుతుంది: {n}, {n1}, {n2}, … ప్రతిసారీ {k} పెరుగుతూ.",
+  "sw.m4g":"{n}, {n1}, {n2}, … (అడుగు {k}) తో ఒక 3 × 3 మాయా చదరం.",
+  "sw.m4idea":"<b>మాయా చదరంలో</b> ప్రతి వరుస, నిలువు వరుస, కర్ణం మొత్తం ఒకే <b>మాయా మొత్తం</b> అవుతుంది.",
+  "sw.m4c":"మధ్య గడి మధ్య (5వ) సంఖ్య: {n} + 4 × {k} = <b>{c}</b>.",
+  "sw.m4s":"మాయా మొత్తం = 3 × మధ్య సంఖ్య = <b>{S}</b>, ఎందుకంటే మూడు వరుసలు తొమ్మిది సంఖ్యల మొత్తాన్ని సమానంగా పంచుకుంటాయి.",
+  "sw.m4try":"ప్రయత్నించండి: n ను 1 పెంచండి. ప్రతి గీత ఇంకా సరిపోతుంది; మొత్తం 3 పెరుగుతుంది.",
+  "sw.m5a":"ఒక స్టేడియం మొదటి వరుసలో సీట్లు {n}, ప్రతి వరుసలో ఒకటి ఎక్కువ. మొత్తం వరుసలు {k}.",
+  "sw.m5g":"వరుసగా ఉన్న సంఖ్యలను కలపండి (సంఖ్యల సంఖ్య {k}): {n} + {n1} + … + {L}.",
+  "sw.m5idea":"<b>వరుస</b> సంఖ్యలు ఒకదాని తర్వాత ఒకటి వస్తాయి. మొదటిదాన్ని చివరిదానితో జత చేయండి: ప్రతి జత మొత్తం ఒకటే.",
+  "sw.m5sum":"మొత్తం = {k} × ({n} + {L}) ÷ 2 = <b>{S}</b>. ఇది మధ్య విలువ {avg} అనే సంఖ్యకు {k} రెట్లు.",
+  "sw.m5ev1":"ఇది <b>సరి</b>: ఇందులో బేసి సంఖ్యలు {o}, బేసి సంఖ్యలు సరి సంఖ్యలో ఉంటే మొత్తం సరి.",
+  "sw.m5evN":"ఇది <b>సరి</b>: ఇందులో బేసి సంఖ్యలు {o}, బేసి సంఖ్యలు సరి సంఖ్యలో ఉంటే మొత్తం సరి.",
+  "sw.m5od1":"ఇది <b>బేసి</b>: ఇందులో బేసి సంఖ్యలు {o}, బేసి సంఖ్యలు బేసి సంఖ్యలో ఉంటే మొత్తం బేసి.",
+  "sw.m5odN":"ఇది <b>బేసి</b>: ఇందులో బేసి సంఖ్యలు {o}, బేసి సంఖ్యలు బేసి సంఖ్యలో ఉంటే మొత్తం బేసి.",
+  "sw.m5try":"ప్రయత్నించండి: ఇంకో వరుస కలపండి. మొత్తం తర్వాతి సంఖ్య అంత పెరుగుతుంది.",
+  "sw.m6a":"ఈ రోజు సోమవారం. ఇంకా {n} రోజుల తర్వాత ఏ రోజు?",
+  "sw.m6g":"{n} అనే సంఖ్యను {k} అనే సంఖ్యతో భాగించండి.",
+  "sw.m6idea":"<b>శేషం</b> అంటే పూర్తి గుంపులు చేశాక మిగిలేది. శేషాలు గడియారంలా తిరుగుతాయి: 0, 1, …, {k1}, తర్వాత మళ్ళీ 0.",
+  "sw.grp1":"పూర్తి గుంపులు {q}",
+  "sw.grpN":"పూర్తి గుంపులు {q}",
+  "sw.wk1":"పూర్తి వారాలు {q}",
+  "sw.wkN":"పూర్తి వారాలు {q}",
+  "sw.dy1":"మిగిలిన రోజులు {r}",
+  "sw.dyN":"మిగిలిన రోజులు {r}",
+  "sw.m6res":"{n} = {k} × {q} + {r}: {grp} (ఒక్కో గుంపులో {k}), <b>మిగిలినవి {r}</b>.",
+  "sw.m6week":"{wk}: మళ్ళీ సోమవారం. {dy}: చేరేది <b>{day}</b>.",
+  "sw.m6try":"ప్రయత్నించండి: n కి సరిగ్గా k కలపండి. శేషం మారదు.",
+  "sw.m7a":"ఒక మ్యాజిక్ ట్రిక్: ఒక సంఖ్యను ఊహించుకోండి (ఇక్కడ {n}). దాన్ని రెట్టింపు చేసి, {k2} కలిపి, సగం చేసి, తర్వాత మీ సంఖ్యను తీసివేయండి.",
+  "sw.m7g":"{n} ఊహించుకోండి: రెట్టింపు చేయండి, {k2} కలపండి, సగం చేయండి, {n} తీసివేయండి.",
+  "sw.m7why":"ఇది ఎప్పుడూ ఎందుకు పని చేస్తుంది: రహస్య సంఖ్యను x అనండి (\"ఏ సంఖ్యైనా\" కోసం ఒక అక్షరం). x → 2x → 2x + {k2} → x + {k} → {k}. x <b>రద్దైపోతుంది</b>.",
+  "sw.m7always":"కాబట్టి మీరు ఏ సంఖ్య ఊహించినా జవాబు ఎప్పుడూ <b>{k}</b>.",
+  "sw.m7try":"ప్రయత్నించండి: n మార్చండి. జవాబు మారదు.",
+  "sw.m8a":"2 అంకెల సంఖ్యలతో ఒక 4 × 6 గ్రిడ్. <b>సూపర్ గడి</b> తన ప్రతి పొరుగు గడి (ఎడమ, కుడి, పైన, కింద) కంటే పెద్దది.",
+  "sw.m8b":"ప్రతి గడినీ దాని భుజాలను తాకే గడులతో పోల్చండి.",
+  "sw.m8c":"ఈ గ్రిడ్‌లో సూపర్ గడులు <b>{cnt}</b>: {list}. అతి పెద్ద సంఖ్య {mx} ఎప్పుడూ ఒక సూపర్ గడే.",
+  "sw.m8d":"రెండు సూపర్ గడులు ఎప్పుడూ తాకలేవు: అలా అయితే ఒకటి మరోదాని కంటే పెద్దదిగా ఉండాలి.",
+  "sw.m8try":"ప్రయత్నించండి: కొత్త గ్రిడ్ కోసం n మార్చి, మళ్ళీ లెక్కించండి."
  },
  ta:{
   "m8":"சூப்பர் கட்டங்கள்",
@@ -698,7 +988,79 @@ i18n:{
   "q3":"கூட்டாமல்: {a} + {b} + {c} ஒற்றையா இரட்டையா?","s3a":"ஒற்றை எண்களை எண்ணுங்கள்: {o}","s3o":"ஒற்றை எண்கள் ஒற்றை எண்ணிக்கையில் இருந்தால் கூடுதல் ஒற்றை","s3e":"ஒற்றை எண்கள் இரட்டை எண்ணிக்கையில் இருந்தால் கூடுதல் இரட்டை",
   "q4":"இலக்கப் புதிர்: இரு கட்டங்களிலும் ஒரே இலக்கம். {a}□ + □{b} = {s}. இலக்கத்தைக் காண்க.","a4":"□ = {d}: {x} + {y}",
   "c.steps":"{s} படிகள்","c.pal":"இருபுறச் சம எண் ✓","c.none":"இன்னும் வரவில்லை","c.kap":"காப்ரேகர் மாறிலி","c.rep":"எல்லா இலக்கங்களும் ஒன்றே",
-  "c.root":"இலக்க மூலம்","c.top":"அதிகபட்சம் {m}","c.now":"இப்போது {v}","c.sum":"ஒவ்வொரு கோடும் {S}","c.lap":"{q} முழுச் சுற்று, மீதி {r}","c.day":"நாள்: {d}","c.always":"எப்போதும் {k}, எந்த x-க்கும்"
+  "c.root":"இலக்க மூலம்","c.top":"அதிகபட்சம் {m}","c.now":"இப்போது {v}","c.sum":"ஒவ்வொரு கோடும் {S}","c.lap":"{q} முழுச் சுற்று, மீதி {r}","c.day":"நாள்: {d}","c.always":"எப்போதும் {k}, எந்த x-க்கும்",
+  "sw.m0a":"ஒரு காரின் தூர அளவி (ஓடோமீட்டர்) {n} காட்டுகிறது. இலக்கங்களைத் திருப்பி எழுதிக் கூட்டுங்கள், மீண்டும் மீண்டும், எண் இருபுறமும் ஒன்றுபோலப் படிக்கப்படும் வரை.",
+  "sw.m0g":"தொடக்கம் {n}. இலக்கங்களைத் திருப்பி எழுதிக் கூட்டுங்கள், இருபுறமும் ஒன்றுபோலப் படிக்கப்படும் வரை.",
+  "sw.m0idea":"<b>இருபுறச் சம எண்</b> முன்னிருந்தும் பின்னிருந்தும் ஒன்றுபோலப் படிக்கப்படும், 121 அல்லது 4884 போல.",
+  "sw.m0same":"{n} ஏற்கெனவே இருபுறமும் ஒன்றுபோலப் படிக்கப்படுகிறது: படிகள் தேவையில்லை.",
+  "sw.m0ok1":"படிகள் {s} பிறகு இருபுறச் சம எண் <b>{res}</b>.",
+  "sw.m0okN":"படிகள் {s} பிறகு இருபுறச் சம எண் <b>{res}</b>.",
+  "sw.m0no":"படிகள் {s} பிறகும் இருபுறச் சம எண் வரவில்லை. 196 போன்ற சில எண்கள் ஒருபோதும் அதை அடைந்ததாகக் காணப்படவில்லை.",
+  "sw.m0try":"முயன்று பாருங்கள்: 89 இலிருந்து தொடங்குங்கள். அதற்கு 24 படிகள் ஆகும்.",
+  "sw.m1a":"ஒரு பேருந்தின் வாகன எண் {n}. அதன் 4 இலக்கங்களைக் கொண்டு காப்ரேகர் விளையாட்டை விளையாடுங்கள்.",
+  "sw.m1g":"{d} (4 இலக்கங்கள்) கொண்டு காப்ரேகர் விளையாட்டை விளையாடுங்கள்.",
+  "sw.m1rule":"விளையாட்டு: இலக்கங்களை <b>பெரியது முதலில்</b> வருமாறு, பிறகு <b>சிறியது முதலில்</b> வருமாறு அடுக்கி, ஒன்றிலிருந்து மற்றதைக் கழியுங்கள். விடையைக் கொண்டு மீண்டும் செய்யுங்கள்.",
+  "sw.m1rep":"{d} என்ற எண்ணின் எல்லா இலக்கங்களும் ஒன்றே, எனவே பெரியது − சிறியது = 0, விளையாட்டு நின்றுவிடுகிறது.",
+  "sw.m1repTry":"முயன்று பாருங்கள்: ஓர் இலக்கத்தை மாற்றுங்கள். இப்போது அது 6174 நோக்கிச் செல்கிறது.",
+  "sw.m1end1":"படிகள் {s} பிறகு அது <b>6174</b> அடைந்து அங்கேயே நிற்கிறது (7641 − 1467 = 6174). குறைந்தது இரண்டு வேறுபட்ட இலக்கங்கள் உள்ள ஒவ்வொரு 4 இலக்க எண்ணும் இப்படியே செய்யும்.",
+  "sw.m1endN":"படிகள் {s} பிறகு அது <b>6174</b> அடைந்து அங்கேயே நிற்கிறது (7641 − 1467 = 6174). குறைந்தது இரண்டு வேறுபட்ட இலக்கங்கள் உள்ள ஒவ்வொரு 4 இலக்க எண்ணும் இப்படியே செய்யும்.",
+  "sw.m1try":"முயன்று பாருங்கள்: இந்த ஆண்டின் எண்ணைப் பயன்படுத்துங்கள். அதுவும் 6174 இல் முடிகிறது.",
+  "sw.m2a":"ஒரு வியாபாரியிடம் உள்ள மாம்பழங்கள் {n}; அவற்றை 9 வீதம் பெட்டிகளில் அடைக்க வேண்டும். சரியாகப் பொருந்துமா?",
+  "sw.m2g":"எண் {n} எடுத்துக்கொள்ளுங்கள்.",
+  "sw.m2idea":"<b>இலக்கக் கூட்டல்</b> இலக்கங்களைக் கூட்டுகிறது. ஓர் எண் 3 (அல்லது 9) ஆல் சரியாக வகுபடுவது அதன் இலக்கக் கூட்டல் வகுபடும்போதுதான், ஏனெனில் 10, 100, 1000 ஒவ்வொன்றும் 9 இன் ஒரு மடங்கை விட 1 அதிகம்.",
+  "sw.m2sum":"{dg} = {ds}.",
+  "sw.m2sumR":"{dg} = {ds}, மீண்டும் கூட்டினால் இறுதியில் <b>{dr}</b>.",
+  "sw.yes":"ஆம்",
+  "sw.no":"இல்லை",
+  "sw.crate1":"நிரம்பிய பெட்டிகள் {q}",
+  "sw.crateN":"நிரம்பிய பெட்டிகள் {q}",
+  "sw.m2div":"3 ஆல் வகுபடுமா: <b>{y3}</b>. 9 ஆல்: <b>{y9}</b>. {n} = 9 × {q9} + {r9}, எனவே {cr}, மீதி {r9}.",
+  "sw.m2try":"முயன்று பாருங்கள்: n உடன் 9 கூட்டுங்கள். இலக்க மூலம் மாறாது.",
+  "sw.m3a":"வகுப்பு விளையாட்டு: தொடக்கம் {n}. ஒவ்வொரு மாணவரும் விதிப்படி அடுத்த எண்ணைச் சொல்கிறார்.",
+  "sw.m3g":"தொடக்கம் {n}.",
+  "sw.m3rule":"விதி: எண் <b>இரட்டை</b> எனில் பாதியாக்குங்கள்; <b>ஒற்றை</b> எனில் 3 ஆல் பெருக்கி 1 கூட்டுங்கள். இது எப்போதும் 1 ஐ அடையும் என்று யாரும் நிரூபிக்கவில்லை, ஆனால் இதுவரை முயன்ற ஒவ்வோர் எண்ணும் அடைந்துள்ளது.",
+  "sw.becomes":"(→ என்றால் \"ஆகிறது\")",
+  "sw.m3one":"இது 1 இலேயே தொடங்குகிறது, எனவே 0 படிகள்.",
+  "sw.m3reach1":"<b>படிகள் {s}</b> பிறகு இது 1 ஐ அடைகிறது; இடையில் அதிகபட்சம் {mx} வரை ஏறுகிறது.",
+  "sw.m3reachN":"<b>படிகள் {s}</b> பிறகு இது 1 ஐ அடைகிறது; இடையில் அதிகபட்சம் {mx} வரை ஏறுகிறது.",
+  "sw.m3try":"முயன்று பாருங்கள்: 27 இலிருந்து தொடங்குங்கள். கீழே இறங்கும் முன் அது 9,000 ஐத் தாண்டி ஏறுகிறது.",
+  "sw.m4a":"ஒரு 3 × 3 புதிர் ஒன்பது எண்களைப் பயன்படுத்துகிறது: {n}, {n1}, {n2}, … ஒவ்வொரு முறையும் {k} கூடி.",
+  "sw.m4g":"{n}, {n1}, {n2}, … (படி {k}) கொண்டு ஒரு 3 × 3 மாயச் சதுரம்.",
+  "sw.m4idea":"<b>மாயச் சதுரத்தில்</b> ஒவ்வொரு கிடை வரிசை, நெடுவரிசை, மூலைவிட்டத்தின் கூட்டலும் ஒரே <b>மாயக் கூட்டல்</b>.",
+  "sw.m4c":"நடுக் கட்டம் நடு (5ஆவது) எண்: {n} + 4 × {k} = <b>{c}</b>.",
+  "sw.m4s":"மாயக் கூட்டல் = 3 × நடு எண் = <b>{S}</b>, ஏனெனில் மூன்று வரிசைகளும் ஒன்பது எண்களின் மொத்தத்தைச் சமமாகப் பகிர்கின்றன.",
+  "sw.m4try":"முயன்று பாருங்கள்: n-ஐ 1 உயர்த்துங்கள். ஒவ்வொரு கோடும் இன்னும் பொருந்துகிறது; கூட்டல் 3 கூடுகிறது.",
+  "sw.m5a":"ஓர் அரங்கின் முதல் வரிசையில் இருக்கைகள் {n}, ஒவ்வொரு வரிசையிலும் ஒன்று அதிகம். மொத்த வரிசைகள் {k}.",
+  "sw.m5g":"தொடர்ச்சியான எண்களைக் கூட்டுங்கள் (எண்களின் எண்ணிக்கை {k}): {n} + {n1} + … + {L}.",
+  "sw.m5idea":"<b>தொடர்</b> எண்கள் ஒன்றன்பின் ஒன்றாக வருகின்றன. முதலாவதையும் கடைசியையும் ஜோடியாக்குங்கள்: ஒவ்வொரு ஜோடியின் கூட்டலும் ஒன்றே.",
+  "sw.m5sum":"கூட்டல் = {k} × ({n} + {L}) ÷ 2 = <b>{S}</b>. இது நடு மதிப்பான {avg} என்ற எண்ணின் {k} மடங்கு.",
+  "sw.m5ev1":"இது <b>இரட்டை</b>: இதில் ஒற்றை எண்கள் {o}; ஒற்றை எண்கள் இரட்டை எண்ணிக்கையில் இருந்தால் கூட்டல் இரட்டை.",
+  "sw.m5evN":"இது <b>இரட்டை</b>: இதில் ஒற்றை எண்கள் {o}; ஒற்றை எண்கள் இரட்டை எண்ணிக்கையில் இருந்தால் கூட்டல் இரட்டை.",
+  "sw.m5od1":"இது <b>ஒற்றை</b>: இதில் ஒற்றை எண்கள் {o}; ஒற்றை எண்கள் ஒற்றை எண்ணிக்கையில் இருந்தால் கூட்டல் ஒற்றை.",
+  "sw.m5odN":"இது <b>ஒற்றை</b>: இதில் ஒற்றை எண்கள் {o}; ஒற்றை எண்கள் ஒற்றை எண்ணிக்கையில் இருந்தால் கூட்டல் ஒற்றை.",
+  "sw.m5try":"முயன்று பாருங்கள்: இன்னும் ஒரு வரிசை சேருங்கள். கூட்டல் அடுத்த எண் அளவு கூடுகிறது.",
+  "sw.m6a":"இன்று திங்கள். இன்னும் {n} நாட்கள் கழித்து என்ன கிழமை?",
+  "sw.m6g":"{n} என்பதை {k} என்ற எண்ணால் வகுங்கள்.",
+  "sw.m6idea":"<b>மீதி</b> என்பது முழுக் குழுக்கள் அமைத்த பின் மீதமிருப்பது. மீதிகள் கடிகாரம் போலச் சுற்றுகின்றன: 0, 1, …, {k1}, பிறகு மீண்டும் 0.",
+  "sw.grp1":"முழுக் குழுக்கள் {q}",
+  "sw.grpN":"முழுக் குழுக்கள் {q}",
+  "sw.wk1":"முழு வாரங்கள் {q}",
+  "sw.wkN":"முழு வாரங்கள் {q}",
+  "sw.dy1":"மீதி நாட்கள் {r}",
+  "sw.dyN":"மீதி நாட்கள் {r}",
+  "sw.m6res":"{n} = {k} × {q} + {r}: {grp} (ஒவ்வொரு குழுவிலும் {k}), <b>மீதி {r}</b>.",
+  "sw.m6week":"{wk}: மீண்டும் திங்கள். {dy}: அடைவது <b>{day}</b>.",
+  "sw.m6try":"முயன்று பாருங்கள்: n உடன் சரியாக k கூட்டுங்கள். மீதி மாறாது.",
+  "sw.m7a":"ஒரு மாயத் தந்திரம்: ஓர் எண்ணை நினையுங்கள் (இங்கே {n}). அதை இருமடங்காக்கி, {k2} கூட்டி, பாதியாக்கி, பிறகு உங்கள் எண்ணைக் கழியுங்கள்.",
+  "sw.m7g":"{n} என்பதை நினையுங்கள்: இருமடங்காக்குங்கள், {k2} கூட்டுங்கள், பாதியாக்குங்கள், {n} கழியுங்கள்.",
+  "sw.m7why":"இது ஏன் எப்போதும் வேலை செய்கிறது: ரகசிய எண்ணை x என்று அழையுங்கள் (\"எந்த எண்ணும்\" என்பதற்கான எழுத்து). x → 2x → 2x + {k2} → x + {k} → {k}. x <b>நீங்கிவிடுகிறது</b>.",
+  "sw.m7always":"எனவே நீங்கள் எந்த எண்ணை நினைத்தாலும் விடை எப்போதும் <b>{k}</b>.",
+  "sw.m7try":"முயன்று பாருங்கள்: n-ஐ மாற்றுங்கள். விடை மாறாது.",
+  "sw.m8a":"2 இலக்க எண்களின் ஒரு 4 × 6 கட்டம். <b>சூப்பர் கட்டம்</b> தன் ஒவ்வோர் அண்டைக் கட்டத்தையும் (இடம், வலம், மேல், கீழ்) விடப் பெரியது.",
+  "sw.m8b":"ஒவ்வொரு கட்டத்தையும் அதன் பக்கங்களைத் தொடும் கட்டங்களுடன் ஒப்பிடுங்கள்.",
+  "sw.m8c":"இந்தக் கட்டத்தில் சூப்பர் கட்டங்கள் <b>{cnt}</b>: {list}. மிகப் பெரிய எண் {mx} எப்போதும் ஒரு சூப்பர் கட்டம்.",
+  "sw.m8d":"இரண்டு சூப்பர் கட்டங்கள் ஒருபோதும் தொட முடியாது: அப்படியானால் ஒன்று மற்றதை விடப் பெரியதாக இருக்க வேண்டும்.",
+  "sw.m8try":"முயன்று பாருங்கள்: புதிய கட்டம் பெற n-ஐ மாற்றி, மீண்டும் எண்ணுங்கள்."
  },
  kn:{
   "m8":"ಸೂಪರ್ ಮನೆಗಳು",
@@ -781,7 +1143,79 @@ i18n:{
   "q3":"ಕೂಡಿಸದೆ ಹೇಳಿ: {a} + {b} + {c} ಬೆಸವೇ ಸಮವೇ?","s3a":"ಬೆಸ ಸಂಖ್ಯೆಗಳನ್ನು ಎಣಿಸಿ: {o}","s3o":"ಬೆಸ ಸಂಖ್ಯೆಗಳು ಬೆಸ ಎಣಿಕೆಯಲ್ಲಿದ್ದರೆ ಮೊತ್ತ ಬೆಸ","s3e":"ಬೆಸ ಸಂಖ್ಯೆಗಳು ಸಮ ಎಣಿಕೆಯಲ್ಲಿದ್ದರೆ ಮೊತ್ತ ಸಮ",
   "q4":"ಅಂಕಿ ಒಗಟು: ಎರಡೂ ಮನೆಗಳಲ್ಲಿ ಒಂದೇ ಅಂಕಿ. {a}□ + □{b} = {s}. ಅಂಕಿ ಕಂಡುಹಿಡಿಯಿರಿ.","a4":"□ = {d}: {x} + {y}",
   "c.steps":"{s} ಹಂತಗಳು","c.pal":"ಪಾಲಿಂಡ್ರೋಮ್ ✓","c.none":"ಇನ್ನೂ ಬಂದಿಲ್ಲ","c.kap":"ಕಾಪ್ರೇಕರ್ ಸ್ಥಿರಾಂಕ","c.rep":"ಎಲ್ಲ ಅಂಕಿಗಳು ಒಂದೇ",
-  "c.root":"ಅಂಕೀಯ ಮೂಲ","c.top":"ಗರಿಷ್ಠ {m}","c.now":"ಈಗ {v}","c.sum":"ಪ್ರತಿ ರೇಖೆಯ ಮೊತ್ತ {S}","c.lap":"{q} ಪೂರ್ಣ ಸುತ್ತು, ಶೇಷ {r}","c.day":"ದಿನ: {d}","c.always":"ಯಾವಾಗಲೂ {k}, ಯಾವುದೇ x"
+  "c.root":"ಅಂಕೀಯ ಮೂಲ","c.top":"ಗರಿಷ್ಠ {m}","c.now":"ಈಗ {v}","c.sum":"ಪ್ರತಿ ರೇಖೆಯ ಮೊತ್ತ {S}","c.lap":"{q} ಪೂರ್ಣ ಸುತ್ತು, ಶೇಷ {r}","c.day":"ದಿನ: {d}","c.always":"ಯಾವಾಗಲೂ {k}, ಯಾವುದೇ x",
+  "sw.m0a":"ಒಂದು ಕಾರಿನ ದೂರ ಮೀಟರ್ (ಓಡೋಮೀಟರ್) {n} ತೋರಿಸುತ್ತದೆ. ಅಂಕಿಗಳನ್ನು ತಿರುಗಿಸಿ ಬರೆದು ಕೂಡಿಸಿ, ಮತ್ತೆ ಮತ್ತೆ, ಸಂಖ್ಯೆ ಎರಡೂ ಕಡೆಯಿಂದ ಒಂದೇ ರೀತಿ ಓದುವವರೆಗೆ.",
+  "sw.m0g":"ಆರಂಭ {n}. ಅಂಕಿಗಳನ್ನು ತಿರುಗಿಸಿ ಬರೆದು ಕೂಡಿಸಿ, ಎರಡೂ ಕಡೆಯಿಂದ ಒಂದೇ ರೀತಿ ಓದುವವರೆಗೆ.",
+  "sw.m0idea":"<b>ಪಾಲಿಂಡ್ರೋಮ್</b> ಮುಂದಿನಿಂದ ಮತ್ತು ಹಿಂದಿನಿಂದ ಒಂದೇ ರೀತಿ ಓದುತ್ತದೆ, 121 ಅಥವಾ 4884 ರಂತೆ.",
+  "sw.m0same":"{n} ಈಗಾಗಲೇ ಎರಡೂ ಕಡೆಯಿಂದ ಒಂದೇ ರೀತಿ ಓದುತ್ತದೆ: ಹಂತಗಳು ಬೇಕಿಲ್ಲ.",
+  "sw.m0ok1":"ಹಂತಗಳು {s} ನಂತರ ಪಾಲಿಂಡ್ರೋಮ್ <b>{res}</b>.",
+  "sw.m0okN":"ಹಂತಗಳು {s} ನಂತರ ಪಾಲಿಂಡ್ರೋಮ್ <b>{res}</b>.",
+  "sw.m0no":"ಹಂತಗಳು {s} ನಂತರವೂ ಪಾಲಿಂಡ್ರೋಮ್ ಬರಲಿಲ್ಲ. 196 ರಂತಹ ಕೆಲವು ಸಂಖ್ಯೆಗಳು ಎಂದಿಗೂ ಅದನ್ನು ತಲುಪಿದ್ದು ಕಂಡುಬಂದಿಲ್ಲ.",
+  "sw.m0try":"ಪ್ರಯತ್ನಿಸಿ: 89 ರಿಂದ ಆರಂಭಿಸಿ. ಅದಕ್ಕೆ 24 ಹಂತಗಳು ಬೇಕು.",
+  "sw.m1a":"ಒಂದು ಬಸ್ಸಿನ ನಂಬರ್ ಪ್ಲೇಟ್‌ನಲ್ಲಿ {n} ಇದೆ. ಅದರ 4 ಅಂಕಿಗಳಿಂದ ಕಾಪ್ರೇಕರ್ ಆಟ ಆಡಿ.",
+  "sw.m1g":"{d} (4 ಅಂಕಿಗಳು) ಬಳಸಿ ಕಾಪ್ರೇಕರ್ ಆಟ ಆಡಿ.",
+  "sw.m1rule":"ಆಟ: ಅಂಕಿಗಳನ್ನು <b>ದೊಡ್ಡದು ಮೊದಲು</b> ಬರುವಂತೆ, ನಂತರ <b>ಚಿಕ್ಕದು ಮೊದಲು</b> ಬರುವಂತೆ ಜೋಡಿಸಿ, ಒಂದರಿಂದ ಇನ್ನೊಂದನ್ನು ಕಳೆಯಿರಿ. ಉತ್ತರದೊಂದಿಗೆ ಮತ್ತೆ ಮಾಡಿ.",
+  "sw.m1rep":"{d} ಎಂಬುದರ ಎಲ್ಲಾ ಅಂಕಿಗಳೂ ಒಂದೇ, ಆದ್ದರಿಂದ ದೊಡ್ಡದು − ಚಿಕ್ಕದು = 0 ಮತ್ತು ಆಟ ನಿಲ್ಲುತ್ತದೆ.",
+  "sw.m1repTry":"ಪ್ರಯತ್ನಿಸಿ: ಒಂದು ಅಂಕಿಯನ್ನು ಬದಲಿಸಿ. ಈಗ ಅದು 6174 ಕಡೆಗೆ ಹೋಗುತ್ತದೆ.",
+  "sw.m1end1":"ಹಂತಗಳು {s} ನಂತರ ಅದು <b>6174</b> ತಲುಪಿ ಅಲ್ಲೇ ಉಳಿಯುತ್ತದೆ (7641 − 1467 = 6174). ಕನಿಷ್ಠ ಎರಡು ಬೇರೆ ಅಂಕಿಗಳಿರುವ ಪ್ರತಿ 4 ಅಂಕಿಯ ಸಂಖ್ಯೆಯೂ ಹೀಗೆಯೇ ಮಾಡುತ್ತದೆ.",
+  "sw.m1endN":"ಹಂತಗಳು {s} ನಂತರ ಅದು <b>6174</b> ತಲುಪಿ ಅಲ್ಲೇ ಉಳಿಯುತ್ತದೆ (7641 − 1467 = 6174). ಕನಿಷ್ಠ ಎರಡು ಬೇರೆ ಅಂಕಿಗಳಿರುವ ಪ್ರತಿ 4 ಅಂಕಿಯ ಸಂಖ್ಯೆಯೂ ಹೀಗೆಯೇ ಮಾಡುತ್ತದೆ.",
+  "sw.m1try":"ಪ್ರಯತ್ನಿಸಿ: ಈ ವರ್ಷದ ಸಂಖ್ಯೆ ಬಳಸಿ. ಅದೂ 6174 ನಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ.",
+  "sw.m2a":"ಒಬ್ಬ ವ್ಯಾಪಾರಿಯ ಬಳಿ ಇರುವ ಮಾವಿನಹಣ್ಣುಗಳು {n}; ಅವನ್ನು 9 ರಂತೆ ಪೆಟ್ಟಿಗೆಗಳಲ್ಲಿ ತುಂಬಬೇಕು. ನಿಖರವಾಗಿ ಹಿಡಿಸುತ್ತವೆಯೇ?",
+  "sw.m2g":"ಸಂಖ್ಯೆ {n} ತೆಗೆದುಕೊಳ್ಳಿ.",
+  "sw.m2idea":"<b>ಅಂಕಿಗಳ ಮೊತ್ತ</b> ಅಂಕಿಗಳನ್ನು ಕೂಡಿಸುತ್ತದೆ. ಒಂದು ಸಂಖ್ಯೆ 3 (ಅಥವಾ 9) ರಿಂದ ನಿಖರವಾಗಿ ಭಾಗವಾಗುವುದು ಅದರ ಅಂಕಿಗಳ ಮೊತ್ತ ಭಾಗವಾದಾಗ ಮಾತ್ರ, ಏಕೆಂದರೆ 10, 100, 1000 ಪ್ರತಿಯೊಂದೂ 9 ರ ಒಂದು ಅಪವರ್ತ್ಯಕ್ಕಿಂತ 1 ಹೆಚ್ಚು.",
+  "sw.m2sum":"{dg} = {ds}.",
+  "sw.m2sumR":"{dg} = {ds}, ಮತ್ತೆ ಕೂಡಿಸಿದರೆ ಕೊನೆಗೆ <b>{dr}</b>.",
+  "sw.yes":"ಹೌದು",
+  "sw.no":"ಇಲ್ಲ",
+  "sw.crate1":"ತುಂಬಿದ ಪೆಟ್ಟಿಗೆಗಳು {q}",
+  "sw.crateN":"ತುಂಬಿದ ಪೆಟ್ಟಿಗೆಗಳು {q}",
+  "sw.m2div":"3 ರಿಂದ ಭಾಗವಾಗುತ್ತದೆಯೇ: <b>{y3}</b>. 9 ರಿಂದ: <b>{y9}</b>. {n} = 9 × {q9} + {r9}, ಆದ್ದರಿಂದ {cr}, ಉಳಿದವು {r9}.",
+  "sw.m2try":"ಪ್ರಯತ್ನಿಸಿ: n ಗೆ 9 ಸೇರಿಸಿ. ಅಂಕೀಯ ಮೂಲ ಬದಲಾಗುವುದಿಲ್ಲ.",
+  "sw.m3a":"ತರಗತಿಯ ಆಟ: ಆರಂಭ {n}. ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿ ನಿಯಮದಂತೆ ಮುಂದಿನ ಸಂಖ್ಯೆ ಹೇಳುತ್ತಾರೆ.",
+  "sw.m3g":"ಆರಂಭ {n}.",
+  "sw.m3rule":"ನಿಯಮ: ಸಂಖ್ಯೆ <b>ಸಮ</b> ಆದರೆ ಅರ್ಧ ಮಾಡಿ; <b>ಬೆಸ</b> ಆದರೆ 3 ರಿಂದ ಗುಣಿಸಿ 1 ಸೇರಿಸಿ. ಇದು ಯಾವಾಗಲೂ 1 ತಲುಪುತ್ತದೆ ಎಂದು ಯಾರೂ ಸಾಬೀತುಪಡಿಸಿಲ್ಲ, ಆದರೆ ಇದುವರೆಗೆ ಪ್ರಯತ್ನಿಸಿದ ಪ್ರತಿ ಸಂಖ್ಯೆಯೂ ತಲುಪಿದೆ.",
+  "sw.becomes":"(→ ಎಂದರೆ \"ಆಗುತ್ತದೆ\")",
+  "sw.m3one":"ಇದು 1 ರಿಂದಲೇ ಆರಂಭವಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ 0 ಹಂತಗಳು.",
+  "sw.m3reach1":"<b>ಹಂತಗಳು {s}</b> ನಂತರ ಇದು 1 ತಲುಪುತ್ತದೆ; ನಡುವೆ ಗರಿಷ್ಠ {mx} ವರೆಗೆ ಏರುತ್ತದೆ.",
+  "sw.m3reachN":"<b>ಹಂತಗಳು {s}</b> ನಂತರ ಇದು 1 ತಲುಪುತ್ತದೆ; ನಡುವೆ ಗರಿಷ್ಠ {mx} ವರೆಗೆ ಏರುತ್ತದೆ.",
+  "sw.m3try":"ಪ್ರಯತ್ನಿಸಿ: 27 ರಿಂದ ಆರಂಭಿಸಿ. ಕೆಳಗೆ ಬರುವ ಮೊದಲು ಅದು 9,000 ದಾಟಿ ಏರುತ್ತದೆ.",
+  "sw.m4a":"ಒಂದು 3 × 3 ಒಗಟು ಒಂಬತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ಬಳಸುತ್ತದೆ: {n}, {n1}, {n2}, … ಪ್ರತಿ ಬಾರಿ {k} ಏರುತ್ತಾ.",
+  "sw.m4g":"{n}, {n1}, {n2}, … (ಹಂತ {k}) ಬಳಸಿ ಒಂದು 3 × 3 ಮಾಂತ್ರಿಕ ಚೌಕ.",
+  "sw.m4idea":"<b>ಮಾಂತ್ರಿಕ ಚೌಕದಲ್ಲಿ</b> ಪ್ರತಿ ಅಡ್ಡಸಾಲು, ಕಂಬಸಾಲು ಮತ್ತು ಕರ್ಣದ ಮೊತ್ತ ಒಂದೇ <b>ಮಾಂತ್ರಿಕ ಮೊತ್ತ</b>.",
+  "sw.m4c":"ನಡುವಿನ ಮನೆ ನಡುವಿನ (5ನೇ) ಸಂಖ್ಯೆ: {n} + 4 × {k} = <b>{c}</b>.",
+  "sw.m4s":"ಮಾಂತ್ರಿಕ ಮೊತ್ತ = 3 × ನಡುವಿನ ಸಂಖ್ಯೆ = <b>{S}</b>, ಏಕೆಂದರೆ ಮೂರು ಸಾಲುಗಳು ಒಂಬತ್ತು ಸಂಖ್ಯೆಗಳ ಒಟ್ಟು ಮೊತ್ತವನ್ನು ಸಮವಾಗಿ ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ.",
+  "sw.m4try":"ಪ್ರಯತ್ನಿಸಿ: n ಅನ್ನು 1 ಹೆಚ್ಚಿಸಿ. ಪ್ರತಿ ಸಾಲೂ ಇನ್ನೂ ಹೊಂದುತ್ತದೆ; ಮೊತ್ತ 3 ಹೆಚ್ಚುತ್ತದೆ.",
+  "sw.m5a":"ಒಂದು ಕ್ರೀಡಾಂಗಣದ ಮೊದಲ ಸಾಲಿನಲ್ಲಿ ಆಸನಗಳು {n}, ಪ್ರತಿ ಸಾಲಿನಲ್ಲಿ ಒಂದು ಹೆಚ್ಚು. ಒಟ್ಟು ಸಾಲುಗಳು {k}.",
+  "sw.m5g":"ಸತತ ಸಂಖ್ಯೆಗಳನ್ನು ಕೂಡಿಸಿ (ಸಂಖ್ಯೆಗಳ ಎಣಿಕೆ {k}): {n} + {n1} + … + {L}.",
+  "sw.m5idea":"<b>ಕ್ರಮಾಗತ</b> ಸಂಖ್ಯೆಗಳು ಒಂದರ ನಂತರ ಒಂದು ಬರುತ್ತವೆ. ಮೊದಲನೆಯದನ್ನು ಕೊನೆಯದರೊಂದಿಗೆ ಜೋಡಿಸಿ: ಪ್ರತಿ ಜೋಡಿಯ ಮೊತ್ತ ಒಂದೇ.",
+  "sw.m5sum":"ಮೊತ್ತ = {k} × ({n} + {L}) ÷ 2 = <b>{S}</b>. ಇದು ನಡುವಿನ ಬೆಲೆ {avg} ಎಂಬುದರ {k} ಪಟ್ಟು.",
+  "sw.m5ev1":"ಇದು <b>ಸಮ</b>: ಇದರಲ್ಲಿ ಬೆಸ ಸಂಖ್ಯೆಗಳು {o}; ಬೆಸ ಸಂಖ್ಯೆಗಳು ಸಮ ಎಣಿಕೆಯಲ್ಲಿದ್ದರೆ ಮೊತ್ತ ಸಮ.",
+  "sw.m5evN":"ಇದು <b>ಸಮ</b>: ಇದರಲ್ಲಿ ಬೆಸ ಸಂಖ್ಯೆಗಳು {o}; ಬೆಸ ಸಂಖ್ಯೆಗಳು ಸಮ ಎಣಿಕೆಯಲ್ಲಿದ್ದರೆ ಮೊತ್ತ ಸಮ.",
+  "sw.m5od1":"ಇದು <b>ಬೆಸ</b>: ಇದರಲ್ಲಿ ಬೆಸ ಸಂಖ್ಯೆಗಳು {o}; ಬೆಸ ಸಂಖ್ಯೆಗಳು ಬೆಸ ಎಣಿಕೆಯಲ್ಲಿದ್ದರೆ ಮೊತ್ತ ಬೆಸ.",
+  "sw.m5odN":"ಇದು <b>ಬೆಸ</b>: ಇದರಲ್ಲಿ ಬೆಸ ಸಂಖ್ಯೆಗಳು {o}; ಬೆಸ ಸಂಖ್ಯೆಗಳು ಬೆಸ ಎಣಿಕೆಯಲ್ಲಿದ್ದರೆ ಮೊತ್ತ ಬೆಸ.",
+  "sw.m5try":"ಪ್ರಯತ್ನಿಸಿ: ಇನ್ನೊಂದು ಸಾಲು ಸೇರಿಸಿ. ಮೊತ್ತ ಮುಂದಿನ ಸಂಖ್ಯೆಯಷ್ಟು ಹೆಚ್ಚುತ್ತದೆ.",
+  "sw.m6a":"ಇಂದು ಸೋಮವಾರ. ಇನ್ನು {n} ದಿನಗಳ ನಂತರ ಯಾವ ದಿನ?",
+  "sw.m6g":"{n} ಎಂಬುದನ್ನು {k} ಎಂಬ ಸಂಖ್ಯೆಯಿಂದ ಭಾಗಿಸಿ.",
+  "sw.m6idea":"<b>ಶೇಷ</b> ಎಂದರೆ ಪೂರ್ಣ ಗುಂಪುಗಳನ್ನು ಮಾಡಿದ ನಂತರ ಉಳಿಯುವುದು. ಶೇಷಗಳು ಗಡಿಯಾರದಂತೆ ಸುತ್ತುತ್ತವೆ: 0, 1, …, {k1}, ನಂತರ ಮತ್ತೆ 0.",
+  "sw.grp1":"ಪೂರ್ಣ ಗುಂಪುಗಳು {q}",
+  "sw.grpN":"ಪೂರ್ಣ ಗುಂಪುಗಳು {q}",
+  "sw.wk1":"ಪೂರ್ಣ ವಾರಗಳು {q}",
+  "sw.wkN":"ಪೂರ್ಣ ವಾರಗಳು {q}",
+  "sw.dy1":"ಉಳಿದ ದಿನಗಳು {r}",
+  "sw.dyN":"ಉಳಿದ ದಿನಗಳು {r}",
+  "sw.m6res":"{n} = {k} × {q} + {r}: {grp} (ಪ್ರತಿ ಗುಂಪಿನಲ್ಲಿ {k}), <b>ಉಳಿದವು {r}</b>.",
+  "sw.m6week":"{wk}: ಮತ್ತೆ ಸೋಮವಾರ. {dy}: ತಲುಪುವುದು <b>{day}</b>.",
+  "sw.m6try":"ಪ್ರಯತ್ನಿಸಿ: n ಗೆ ನಿಖರವಾಗಿ k ಸೇರಿಸಿ. ಶೇಷ ಬದಲಾಗುವುದಿಲ್ಲ.",
+  "sw.m7a":"ಒಂದು ಜಾದೂ ತಂತ್ರ: ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಯೋಚಿಸಿ (ಇಲ್ಲಿ {n}). ಅದನ್ನು ಇಮ್ಮಡಿ ಮಾಡಿ, {k2} ಸೇರಿಸಿ, ಅರ್ಧ ಮಾಡಿ, ನಂತರ ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನು ಕಳೆಯಿರಿ.",
+  "sw.m7g":"{n} ಯೋಚಿಸಿ: ಇಮ್ಮಡಿ ಮಾಡಿ, {k2} ಸೇರಿಸಿ, ಅರ್ಧ ಮಾಡಿ, {n} ಕಳೆಯಿರಿ.",
+  "sw.m7why":"ಇದು ಯಾವಾಗಲೂ ಏಕೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ: ರಹಸ್ಯ ಸಂಖ್ಯೆಯನ್ನು x ಎನ್ನಿ (\"ಯಾವುದೇ ಸಂಖ್ಯೆ\"ಗೆ ಒಂದು ಅಕ್ಷರ). x → 2x → 2x + {k2} → x + {k} → {k}. x <b>ರದ್ದಾಗುತ್ತದೆ</b>.",
+  "sw.m7always":"ಆದ್ದರಿಂದ ನೀವು ಯಾವ ಸಂಖ್ಯೆ ಯೋಚಿಸಿದರೂ ಉತ್ತರ ಯಾವಾಗಲೂ <b>{k}</b>.",
+  "sw.m7try":"ಪ್ರಯತ್ನಿಸಿ: n ಬದಲಿಸಿ. ಉತ್ತರ ಬದಲಾಗುವುದಿಲ್ಲ.",
+  "sw.m8a":"2 ಅಂಕಿಯ ಸಂಖ್ಯೆಗಳ ಒಂದು 4 × 6 ಜಾಲ. <b>ಸೂಪರ್ ಮನೆ</b> ತನ್ನ ಪ್ರತಿ ನೆರೆಯ ಮನೆಗಿಂತ (ಎಡ, ಬಲ, ಮೇಲೆ, ಕೆಳಗೆ) ದೊಡ್ಡದು.",
+  "sw.m8b":"ಪ್ರತಿ ಮನೆಯನ್ನು ಅದರ ಬದಿಗಳನ್ನು ಮುಟ್ಟುವ ಮನೆಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ.",
+  "sw.m8c":"ಈ ಜಾಲದಲ್ಲಿ ಸೂಪರ್ ಮನೆಗಳು <b>{cnt}</b>: {list}. ಅತಿ ದೊಡ್ಡ ಸಂಖ್ಯೆ {mx} ಯಾವಾಗಲೂ ಒಂದು ಸೂಪರ್ ಮನೆ.",
+  "sw.m8d":"ಎರಡು ಸೂಪರ್ ಮನೆಗಳು ಎಂದಿಗೂ ಮುಟ್ಟಲಾರವು: ಹಾಗಾದರೆ ಒಂದು ಇನ್ನೊಂದಕ್ಕಿಂತ ದೊಡ್ಡದಾಗಿರಬೇಕು.",
+  "sw.m8try":"ಪ್ರಯತ್ನಿಸಿ: ಹೊಸ ಜಾಲಕ್ಕಾಗಿ n ಬದಲಿಸಿ, ಮತ್ತೆ ಎಣಿಸಿ."
  }
 },
 // words a teacher may type: law = the topic, ex.<id> = each example (each example opens its own game); npw = route boost; m0…m7 = game words read by parse

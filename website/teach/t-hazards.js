@@ -26,30 +26,31 @@ calc(p){ const M=clamp(+p.M||0,0,10), rain=clamp(+p.rain||0,0,2000), d=clamp(+p.
   return {M,rain,d,E,tnt,amp,tt,tc,V,warn,tf,safe:d>=10}; },
 vals(p,r,ex){ return [[tx('p.M'),fmt(r.M,1)],[tx('v.E'),sci(r.E)+' J ≈ '+sci(r.tnt)+' '+tx('u.t')],[tx('v.amp'),fmt(r.amp,r.amp<1?3:0)+' ×'],[tx('p.d'),fmt(r.d)+' km'],
   [tx('v.tt'),fmt(r.tt,1)+' h'],[tx('v.tc'),fmt(r.tc,0)+' h'],[tx('v.warn'),fmt(r.warn,0)+' s'],[tx('p.rain'),fmt(r.rain)+' mm'],[tx('v.V'),sci(r.V)+' m³']]; },
-simple(p,r,ex){ const M=fmt(r.M,1), d=fmt(r.d), id=ex.id, out=[];
-  const hm=h=>h<1?`${fmt(h*60,0)} minutes`:`${fmt(h,h<10?1:0)} hours`, big=x=>x<1?fmt(x*1000,0)+' kg':x<1e6?fmt(x,0)+' tonnes':x<1e9?fmt(x/1e6,1)+' million tonnes':fmt(x/1e9,1)+' billion tonnes';
-  const amp=r.amp>=1?`${fmt(r.amp,0)} times the shaking`:`only 1/${fmt(1/r.amp,0)} of the shaking`;
-  const mag=`A magnitude ${M} quake releases energy like about <b>${big(r.tnt)} of TNT</b> (an explosive). Each step up in magnitude means 10 times more shaking and about 32 times more energy, so this has ${amp} of a magnitude 5.`;
-  if(id==='quake'){ out.push(`An earthquake of magnitude ${M} (a number for how big it is) hits a town.`);
-    out.push(`Earthquakes cannot be stopped or predicted to the day. Most harm comes from <b>buildings that fall</b>; strong, braced buildings stay up.`);
-    out.push(mag); out.push(`Safety: <b>drop, cover, hold on</b> under a sturdy table, keep away from windows, and go outside only after the shaking stops.`); }
-  else if(id==='flood'){ out.push(`${fmt(r.rain)} mm of rain falls in one day on a town of 10 km² (square kilometres).`);
-    out.push(`A <b>flood</b> happens when rain falls faster than the ground can soak it up. Roofs and roads send water straight into drains and rivers.`);
-    out.push(r.rain<=0?`With no rain, no water runs off and there is no flood risk from rain today.`:`Rain on the town = ${fmt(r.rain)} ÷ 1000 m × 10,000,000 m² = ${fmt(r.rain*10000)} m³. If 60 % runs off, about <b>${fmt(r.V)} m³</b> rushes into drains and rivers.`);
-    out.push(`Safety: never walk or drive through flood water: 15 cm of moving water can knock a person down.`); }
-  else if(id==='cyclone'){ out.push(`A cyclone (a huge spinning storm) is ${d} km from the coast, moving about 15 km/h, with ${fmt(r.rain)} mm of rain expected.`);
-    out.push(`Satellites and computer models <b>forecast</b> its path days ahead. The earlier people move to shelters, the more lives are saved.`);
-    out.push(`Time to reach the coast = distance ÷ speed = ${d} ÷ 15 ≈ <b>${hm(r.tc)}</b> to get ready.`);
-    out.push(`Safety: follow official warnings, keep a kit (water, food, medicines, torch, papers), and move to a shelter when told.`); }
-  else if(id==='volcano'){ out.push(`A village lies ${d} km from an active volcano. Small earthquakes (magnitude ${M}) shake under it.`);
-    out.push(`Before an eruption, rising magma (melted rock) causes small quakes, makes the ground <b>swell</b> and changes the gases. Scientists watch all three.`);
-    out.push(r.safe?`At ${d} km, the village is outside the 10 km danger zone, so it is <b>safer</b>, but ash can still fall there.`:`At ${d} km, the village is inside the 10 km danger zone: it must <b>evacuate</b> (leave) when a warning comes.`);
-    out.push(`Safety: always obey exclusion zones; hot gas flows, ash and mudflows move very fast.`); }
-  else { out.push(`A magnitude ${M} earthquake under the ocean starts a <b>tsunami</b> (a giant wave) ${d} km from the coast.`);
-    out.push(`In deep ocean the wave is low but races at about 713 km/h, as fast as a jet plane. Near the shore it slows down and piles up into a high wall of water.`);
-    out.push(`Time to reach the coast = ${d} ÷ 713 ≈ <b>${hm(r.tt)}</b>. Warning centres use this time to tell people to move.`);
-    out.push(`Safety: if the sea suddenly pulls far back after a strong quake, run to <b>high ground</b> at once; do not wait for a warning.`); }
-  out.push(`Try it: ${id==='flood'?'move the rain slider and watch the runoff in the right panel':id==='quake'?'raise the magnitude by 1 and see the energy jump about 32 times':'move the distance slider and watch the warning time change'}.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const M=fmt(r.M,1), d=fmt(r.d), id=ex.id, out=[], S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const hm=h=>h<1?S('min',{v:fmt(h*60,0)}):S('hrs',{v:fmt(h,h<10?1:0)}), big=x=>x<1?fmt(x*1000,0)+' kg':x<1e6?S('t',{v:fmt(x,0)}):x<1e9?S('mt',{v:fmt(x/1e6,1)}):S('bt',{v:fmt(x/1e9,1)});
+  const mag=S(r.amp>=1?'magUp':'magDn',{M,tnt:big(r.tnt),x:r.amp>=1?fmt(r.amp,0):fmt(1/r.amp,0)});
+  if(id==='quake'){ out.push(S('q1',{M}));
+    out.push(S('q2'));
+    out.push(mag); out.push(S('qSafe')); }
+  else if(id==='flood'){ out.push(S('f1',{rain:fmt(r.rain)}));
+    out.push(S('f2'));
+    out.push(r.rain<=0?S('f0'):S('f3',{rain:fmt(r.rain),m3:fmt(r.rain*10000),V:fmt(r.V)}));
+    out.push(S('fSafe')); }
+  else if(id==='cyclone'){ out.push(S('c1',{d,rain:fmt(r.rain)}));
+    out.push(S('c2'));
+    out.push(S('c3',{d,t:hm(r.tc)}));
+    out.push(S('cSafe')); }
+  else if(id==='volcano'){ out.push(S('v1',{d,M}));
+    out.push(S('v2'));
+    out.push(S(r.safe?'vOut':'vIn',{d}));
+    out.push(S('vSafe')); }
+  else { out.push(S('t1',{M,d}));
+    out.push(S('t2'));
+    out.push(S('t3',{d,t:hm(r.tt)}));
+    out.push(S('tSafe')); }
+  out.push(S(id==='flood'?'tryFlood':id==='quake'?'tryQuake':'tryDist'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{M:fmt(r.M,1),tnt:sci(r.tnt),amp:fmt(r.amp,r.amp<1?3:0),d:fmt(r.d),tt:fmt(r.tt,1),tc:fmt(r.tc,0),rain:fmt(r.rain),V:sci(r.V)}),tx('t2.'+ex.id),tx('t3.'+ex.id),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
@@ -171,7 +172,38 @@ i18n:{
   "c.soak":"forest soaks it up","c.runoff":"concrete: fast runoff","c.danger":"danger level","c.cone":"forecast cone","c.shelter":"cyclone shelters","c.landfall":"landfall in ≈ {h} h",
   "c.w1":"watch: be ready","c.w2":"alert: prepare","c.w3":"warning: move to shelter","c.w4":"danger: stay inside",
   "c.seis":"seismometer","c.gps":"ground swelling","c.gas":"gas sensor","c.safe":"outside the danger zone","c.evac":"evacuate","c.zone":"exclusion zones 5 · 10 · 20 km",
-  "c.qk":"undersea quake","c.deep":"deep: fast, low","c.shallow":"shallow: slows, grows tall","c.arrive":"arrives in ≈ {h} h","c.higher":"go to high ground","c.siren":"warning siren"
+  "c.qk":"undersea quake","c.deep":"deep: fast, low","c.shallow":"shallow: slows, grows tall","c.arrive":"arrives in ≈ {h} h","c.higher":"go to high ground","c.siren":"warning siren",
+  "sw.min":"{v} minutes",
+  "sw.hrs":"{v} hours",
+  "sw.t":"{v} tonnes",
+  "sw.mt":"{v} million tonnes",
+  "sw.bt":"{v} billion tonnes",
+  "sw.magUp":"A magnitude {M} quake releases energy like about <b>{tnt} of TNT</b> (an explosive). Each step up in magnitude means 10 times more shaking and about 32 times more energy, so this has {x} times the shaking of a magnitude 5.",
+  "sw.magDn":"A magnitude {M} quake releases energy like about <b>{tnt} of TNT</b> (an explosive). Each step up in magnitude means 10 times more shaking and about 32 times more energy, so this has only 1/{x} of the shaking of a magnitude 5.",
+  "sw.q1":"An earthquake of magnitude {M} (a number for how big it is) hits a town.",
+  "sw.q2":"Earthquakes cannot be stopped or predicted to the day. Most harm comes from <b>buildings that fall</b>; strong, braced buildings stay up.",
+  "sw.qSafe":"Safety: <b>drop, cover, hold on</b> under a sturdy table, keep away from windows, and go outside only after the shaking stops.",
+  "sw.f1":"{rain} mm of rain falls in one day on a town of 10 km² (square kilometres).",
+  "sw.f2":"A <b>flood</b> happens when rain falls faster than the ground can soak it up. Roofs and roads send water straight into drains and rivers.",
+  "sw.f0":"With no rain, no water runs off and there is no flood risk from rain today.",
+  "sw.f3":"Rain on the town = {rain} ÷ 1000 m × 10,000,000 m² = {m3} m³. If 60 % runs off, about <b>{V} m³</b> rushes into drains and rivers.",
+  "sw.fSafe":"Safety: never walk or drive through flood water: 15 cm of moving water can knock a person down.",
+  "sw.c1":"A cyclone (a huge spinning storm) is {d} km from the coast, moving about 15 km/h, with {rain} mm of rain expected.",
+  "sw.c2":"Satellites and computer models <b>forecast</b> its path days ahead. The earlier people move to shelters, the more lives are saved.",
+  "sw.c3":"Time to reach the coast = distance ÷ speed = {d} ÷ 15 ≈ <b>{t}</b> to get ready.",
+  "sw.cSafe":"Safety: follow official warnings, keep a kit (water, food, medicines, torch, papers), and move to a shelter when told.",
+  "sw.v1":"A village lies {d} km from an active volcano. Small earthquakes (magnitude {M}) shake under it.",
+  "sw.v2":"Before an eruption, rising magma (melted rock) causes small quakes, makes the ground <b>swell</b> and changes the gases. Scientists watch all three.",
+  "sw.vOut":"At {d} km, the village is outside the 10 km danger zone, so it is <b>safer</b>, but ash can still fall there.",
+  "sw.vIn":"At {d} km, the village is inside the 10 km danger zone: it must <b>evacuate</b> (leave) when a warning comes.",
+  "sw.vSafe":"Safety: always obey exclusion zones; hot gas flows, ash and mudflows move very fast.",
+  "sw.t1":"A magnitude {M} earthquake under the ocean starts a <b>tsunami</b> (a giant wave) {d} km from the coast.",
+  "sw.t2":"In deep ocean the wave is low but races at about 713 km/h, as fast as a jet plane. Near the shore it slows down and piles up into a high wall of water.",
+  "sw.t3":"Time to reach the coast = {d} ÷ 713 ≈ <b>{t}</b>. Warning centres use this time to tell people to move.",
+  "sw.tSafe":"Safety: if the sea suddenly pulls far back after a strong quake, run to <b>high ground</b> at once; do not wait for a warning.",
+  "sw.tryFlood":"Try it: move the rain slider and watch the runoff in the right panel.",
+  "sw.tryQuake":"Try it: raise the magnitude by 1 and see the energy jump about 32 times.",
+  "sw.tryDist":"Try it: move the distance slider and watch the warning time change."
  },
  es:{
   "name":"Riesgos naturales: previsión y seguridad",
@@ -207,7 +239,38 @@ i18n:{
   "c.soak":"el bosque la absorbe","c.runoff":"hormigón: escorrentía rápida","c.danger":"nivel de peligro","c.cone":"cono de previsión","c.shelter":"refugios contra ciclones","c.landfall":"toca tierra en ≈ {h} h",
   "c.w1":"vigilancia: atentos","c.w2":"alerta: prepárate","c.w3":"aviso: ve al refugio","c.w4":"peligro: quédate dentro",
   "c.seis":"sismómetro","c.gps":"hinchazón del suelo","c.gas":"sensor de gases","c.safe":"fuera de la zona de peligro","c.evac":"evacuar","c.zone":"zonas de exclusión 5 · 10 · 20 km",
-  "c.qk":"terremoto submarino","c.deep":"profundo: rápida y baja","c.shallow":"poco profundo: frena y crece","c.arrive":"llega en ≈ {h} h","c.higher":"sube a un lugar alto","c.siren":"sirena de alerta"
+  "c.qk":"terremoto submarino","c.deep":"profundo: rápida y baja","c.shallow":"poco profundo: frena y crece","c.arrive":"llega en ≈ {h} h","c.higher":"sube a un lugar alto","c.siren":"sirena de alerta",
+  "sw.min":"{v} minutos",
+  "sw.hrs":"{v} horas",
+  "sw.t":"{v} toneladas",
+  "sw.mt":"{v} millones de toneladas",
+  "sw.bt":"{v} mil millones de toneladas",
+  "sw.magUp":"Un terremoto de magnitud {M} libera tanta energía como alrededor de <b>{tnt} de TNT</b> (un explosivo). Cada paso de magnitud significa 10 veces más sacudida y unas 32 veces más energía, así que este tiene {x} veces la sacudida de uno de magnitud 5.",
+  "sw.magDn":"Un terremoto de magnitud {M} libera tanta energía como alrededor de <b>{tnt} de TNT</b> (un explosivo). Cada paso de magnitud significa 10 veces más sacudida y unas 32 veces más energía, así que este tiene solo 1/{x} de la sacudida de uno de magnitud 5.",
+  "sw.q1":"Un terremoto de magnitud {M} (un número que dice lo grande que es) sacude un pueblo.",
+  "sw.q2":"Los terremotos no se pueden detener ni predecir con fecha exacta. La mayor parte del daño viene de <b>edificios que se caen</b>; los edificios fuertes y reforzados aguantan.",
+  "sw.qSafe":"Seguridad: <b>agáchate, cúbrete y agárrate</b> bajo una mesa firme, aléjate de las ventanas y sal solo cuando pare la sacudida.",
+  "sw.f1":"Caen {rain} mm de lluvia en un día sobre un pueblo de 10 km² (kilómetros cuadrados).",
+  "sw.f2":"Una <b>inundación</b> ocurre cuando la lluvia cae más rápido de lo que el suelo puede absorberla. Los tejados y las calles mandan el agua directamente a los desagües y los ríos.",
+  "sw.f0":"Sin lluvia no corre agua, así que hoy no hay riesgo de inundación por lluvia.",
+  "sw.f3":"Lluvia sobre el pueblo = {rain} ÷ 1000 m × 10,000,000 m² = {m3} m³. Si corre el 60 %, unos <b>{V} m³</b> van de golpe a los desagües y los ríos.",
+  "sw.fSafe":"Seguridad: nunca camines ni conduzcas por agua de inundación: 15 cm de agua en movimiento pueden derribar a una persona.",
+  "sw.c1":"Un ciclón (una tormenta enorme que gira) está a {d} km de la costa, avanza a unos 15 km/h y se esperan {rain} mm de lluvia.",
+  "sw.c2":"Los satélites y los modelos de computadora <b>prevén</b> su trayectoria con días de antelación. Cuanto antes vaya la gente a los refugios, más vidas se salvan.",
+  "sw.c3":"Tiempo hasta llegar a la costa = distancia ÷ velocidad = {d} ÷ 15 ≈ <b>{t}</b> para prepararse.",
+  "sw.cSafe":"Seguridad: sigue los avisos oficiales, ten un kit listo (agua, comida, medicinas, linterna, documentos) y ve a un refugio cuando te lo digan.",
+  "sw.v1":"Un pueblo está a {d} km de un volcán activo. Pequeños terremotos (magnitud {M}) se sienten debajo de él.",
+  "sw.v2":"Antes de una erupción, el magma (roca fundida) que sube causa pequeños terremotos, hace que el suelo se <b>hinche</b> y cambia los gases. Los científicos vigilan las tres cosas.",
+  "sw.vOut":"A {d} km, el pueblo está fuera de la zona de peligro de 10 km, así que está <b>más seguro</b>, pero aun así puede caer ceniza.",
+  "sw.vIn":"A {d} km, el pueblo está dentro de la zona de peligro de 10 km: debe <b>evacuar</b> (irse) cuando llegue un aviso.",
+  "sw.vSafe":"Seguridad: respeta siempre las zonas prohibidas; los flujos de gas caliente, la ceniza y las coladas de barro se mueven muy rápido.",
+  "sw.t1":"Un terremoto de magnitud {M} bajo el océano provoca un <b>tsunami</b> (una ola gigante) a {d} km de la costa.",
+  "sw.t2":"En el océano profundo la ola es baja pero corre a unos 713 km/h, tan rápido como un avión a reacción. Cerca de la orilla frena y se amontona en un alto muro de agua.",
+  "sw.t3":"Tiempo hasta llegar a la costa = {d} ÷ 713 ≈ <b>{t}</b>. Los centros de alerta usan este tiempo para avisar a la gente de que se mueva.",
+  "sw.tSafe":"Seguridad: si después de un terremoto fuerte el mar se retira de repente, corre de inmediato a un <b>lugar alto</b>; no esperes a un aviso.",
+  "sw.tryFlood":"Pruébalo: mueve el control de la lluvia y mira la escorrentía en el panel derecho.",
+  "sw.tryQuake":"Pruébalo: sube la magnitud en 1 y mira cómo la energía salta unas 32 veces.",
+  "sw.tryDist":"Pruébalo: mueve el control de la distancia y mira cómo cambia el tiempo de aviso."
  },
  hi:{
   "name":"प्राकृतिक आपदाएँ: पूर्वानुमान और सुरक्षा",
@@ -243,7 +306,38 @@ i18n:{
   "c.soak":"जंगल सोख लेता है","c.runoff":"कंक्रीट: तेज़ अपवाह","c.danger":"ख़तरे का स्तर","c.cone":"पूर्वानुमान शंकु","c.shelter":"चक्रवात आश्रय","c.landfall":"≈ {h} घंटे में तट पर",
   "c.w1":"निगरानी: तैयार रहें","c.w2":"सतर्कता: तैयारी करें","c.w3":"चेतावनी: आश्रय में जाएँ","c.w4":"ख़तरा: भीतर रहें",
   "c.seis":"भूकंपमापी","c.gps":"ज़मीन का फूलना","c.gas":"गैस संवेदक","c.safe":"ख़तरे के क्षेत्र से बाहर","c.evac":"निकासी करें","c.zone":"प्रतिबंधित क्षेत्र 5 · 10 · 20 km",
-  "c.qk":"समुद्र के नीचे भूकंप","c.deep":"गहरा: तेज़, नीची","c.shallow":"उथला: धीमी, ऊँची","c.arrive":"≈ {h} घंटे में पहुँचेगी","c.higher":"ऊँची जगह जाएँ","c.siren":"चेतावनी सायरन"
+  "c.qk":"समुद्र के नीचे भूकंप","c.deep":"गहरा: तेज़, नीची","c.shallow":"उथला: धीमी, ऊँची","c.arrive":"≈ {h} घंटे में पहुँचेगी","c.higher":"ऊँची जगह जाएँ","c.siren":"चेतावनी सायरन",
+  "sw.min":"{v} मिनट",
+  "sw.hrs":"{v} घंटे",
+  "sw.t":"{v} टन",
+  "sw.mt":"{v} मिलियन टन",
+  "sw.bt":"{v} अरब टन",
+  "sw.magUp":"{M} परिमाण का भूकंप लगभग <b>{tnt} टीएनटी</b> (एक विस्फोटक) जितनी ऊर्जा छोड़ता है। परिमाण में हर एक कदम का मतलब 10 गुना ज़्यादा झटके और लगभग 32 गुना ज़्यादा ऊर्जा, इसलिए इसमें परिमाण 5 के झटकों का {x} गुना है।",
+  "sw.magDn":"{M} परिमाण का भूकंप लगभग <b>{tnt} टीएनटी</b> (एक विस्फोटक) जितनी ऊर्जा छोड़ता है। परिमाण में हर एक कदम का मतलब 10 गुना ज़्यादा झटके और लगभग 32 गुना ज़्यादा ऊर्जा, इसलिए इसमें परिमाण 5 के झटकों का सिर्फ़ 1/{x} भाग है।",
+  "sw.q1":"{M} परिमाण (यह संख्या बताती है कि भूकंप कितना बड़ा है) का भूकंप एक कस्बे में आता है।",
+  "sw.q2":"भूकंप को न रोका जा सकता है, न उसकी तारीख़ बताई जा सकती है। ज़्यादातर नुकसान <b>गिरती इमारतों</b> से होता है; मज़बूत, सहारे वाली इमारतें खड़ी रहती हैं।",
+  "sw.qSafe":"सुरक्षा: किसी मज़बूत मेज़ के नीचे <b>झुकिए, ढकिए, पकड़े रहिए</b>, खिड़कियों से दूर रहिए, और झटके रुकने के बाद ही बाहर जाइए।",
+  "sw.f1":"10 km² (वर्ग किलोमीटर) के एक कस्बे पर एक दिन में {rain} mm बारिश होती है।",
+  "sw.f2":"<b>बाढ़</b> तब आती है जब बारिश इतनी तेज़ हो कि ज़मीन उसे सोख न सके। छतें और सड़कें पानी को सीधे नालियों और नदियों में भेजती हैं।",
+  "sw.f0":"बारिश न होने से पानी नहीं बहता, इसलिए आज बारिश से बाढ़ का कोई खतरा नहीं।",
+  "sw.f3":"कस्बे पर बारिश = {rain} ÷ 1000 m × 10,000,000 m² = {m3} m³। अगर 60 % बह जाए, तो लगभग <b>{V} m³</b> पानी नालियों और नदियों में तेज़ी से जाता है।",
+  "sw.fSafe":"सुरक्षा: बाढ़ के पानी में कभी पैदल न चलिए, न गाड़ी चलाइए: 15 cm बहता पानी भी किसी व्यक्ति को गिरा सकता है।",
+  "sw.c1":"एक चक्रवात (एक बहुत बड़ा घूमता तूफ़ान) तट से {d} km दूर है, लगभग 15 km/h से बढ़ रहा है, और {rain} mm बारिश की उम्मीद है।",
+  "sw.c2":"उपग्रह और कंप्यूटर मॉडल कई दिन पहले उसके रास्ते का <b>पूर्वानुमान</b> लगाते हैं। लोग जितनी जल्दी आश्रय में जाते हैं, उतनी ज़्यादा जानें बचती हैं।",
+  "sw.c3":"तट तक पहुँचने का समय = दूरी ÷ चाल = {d} ÷ 15 ≈ <b>{t}</b>, तैयारी के लिए।",
+  "sw.cSafe":"सुरक्षा: सरकारी चेतावनियों का पालन कीजिए, एक किट तैयार रखिए (पानी, खाना, दवाइयाँ, टॉर्च, कागज़ात), और कहे जाने पर आश्रय में जाइए।",
+  "sw.v1":"एक गाँव एक सक्रिय ज्वालामुखी से {d} km दूर है। उसके नीचे छोटे भूकंप (परिमाण {M}) आते हैं।",
+  "sw.v2":"विस्फोट से पहले ऊपर उठता मैग्मा (पिघली चट्टान) छोटे भूकंप लाता है, ज़मीन को <b>फुलाता</b> है और गैसें बदलता है। वैज्ञानिक तीनों पर नज़र रखते हैं।",
+  "sw.vOut":"{d} km पर गाँव 10 km के खतरे वाले क्षेत्र से बाहर है, इसलिए <b>ज़्यादा सुरक्षित</b> है, पर वहाँ भी राख गिर सकती है।",
+  "sw.vIn":"{d} km पर गाँव 10 km के खतरे वाले क्षेत्र के अंदर है: चेतावनी आते ही उसे <b>खाली करना</b> (छोड़ना) होगा।",
+  "sw.vSafe":"सुरक्षा: प्रतिबंधित क्षेत्रों का हमेशा पालन कीजिए; गर्म गैस की धाराएँ, राख और कीचड़ की धाराएँ बहुत तेज़ चलती हैं।",
+  "sw.t1":"समुद्र के नीचे {M} परिमाण का भूकंप तट से {d} km दूर एक <b>सुनामी</b> (एक विशाल लहर) शुरू करता है।",
+  "sw.t2":"गहरे समुद्र में लहर नीची होती है पर लगभग 713 km/h से दौड़ती है, जेट विमान जितनी तेज़। किनारे के पास वह धीमी होकर पानी की ऊँची दीवार बन जाती है।",
+  "sw.t3":"तट तक पहुँचने का समय = {d} ÷ 713 ≈ <b>{t}</b>। चेतावनी केंद्र इसी समय में लोगों को हटने के लिए कहते हैं।",
+  "sw.tSafe":"सुरक्षा: तेज़ भूकंप के बाद अगर समुद्र अचानक बहुत पीछे हट जाए, तो तुरंत <b>ऊँची जगह</b> की ओर भागिए; चेतावनी का इंतज़ार मत कीजिए।",
+  "sw.tryFlood":"करके देखिए: बारिश वाला स्लाइडर खिसकाइए और दाएँ पैनल में अपवाह को देखिए।",
+  "sw.tryQuake":"करके देखिए: परिमाण 1 बढ़ाइए और ऊर्जा को लगभग 32 गुना उछलते देखिए।",
+  "sw.tryDist":"करके देखिए: दूरी वाला स्लाइडर खिसकाइए और चेतावनी के समय को बदलते देखिए।"
  },
  te:{
   "name":"ప్రకృతి విపత్తులు: ముందస్తు అంచనా, భద్రత",
@@ -279,7 +373,38 @@ i18n:{
   "c.soak":"అడవి పీల్చుకుంటుంది","c.runoff":"కాంక్రీటు: వేగమైన ప్రవాహం","c.danger":"ప్రమాద స్థాయి","c.cone":"అంచనా శంకువు","c.shelter":"తుఫాను ఆశ్రయాలు","c.landfall":"≈ {h} గంటల్లో తీరం దాటుతుంది",
   "c.w1":"పర్యవేక్షణ: సిద్ధంగా ఉండండి","c.w2":"అప్రమత్తం: సన్నద్ధం","c.w3":"హెచ్చరిక: ఆశ్రయానికి వెళ్లండి","c.w4":"ప్రమాదం: లోపలే ఉండండి",
   "c.seis":"భూకంపమాపకం","c.gps":"నేల ఉబ్బడం","c.gas":"వాయు సెన్సర్","c.safe":"ప్రమాద మండలం వెలుపల","c.evac":"ఖాళీ చేయండి","c.zone":"నిషేధిత మండలాలు 5 · 10 · 20 km",
-  "c.qk":"సముద్ర అడుగున భూకంపం","c.deep":"లోతు: వేగం, తక్కువ ఎత్తు","c.shallow":"లోతు తక్కువ: నెమ్మది, ఎత్తు","c.arrive":"≈ {h} గంటల్లో చేరుతుంది","c.higher":"ఎత్తైన చోటుకు వెళ్లండి","c.siren":"హెచ్చరిక సైరన్"
+  "c.qk":"సముద్ర అడుగున భూకంపం","c.deep":"లోతు: వేగం, తక్కువ ఎత్తు","c.shallow":"లోతు తక్కువ: నెమ్మది, ఎత్తు","c.arrive":"≈ {h} గంటల్లో చేరుతుంది","c.higher":"ఎత్తైన చోటుకు వెళ్లండి","c.siren":"హెచ్చరిక సైరన్",
+  "sw.min":"{v} నిమిషాలు",
+  "sw.hrs":"{v} గంటలు",
+  "sw.t":"{v} టన్నులు",
+  "sw.mt":"{v} మిలియన్ టన్నులు",
+  "sw.bt":"{v} బిలియన్ టన్నులు",
+  "sw.magUp":"పరిమాణం {M} ఉన్న భూకంపం సుమారు <b>{tnt} టీఎన్‌టీ</b> (ఒక పేలుడు పదార్థం) అంత శక్తిని విడుదల చేస్తుంది. పరిమాణంలో ప్రతి ఒక్క అడుగు అంటే 10 రెట్లు ఎక్కువ కుదుపు, సుమారు 32 రెట్లు ఎక్కువ శక్తి; కాబట్టి దీని కుదుపు పరిమాణం 5 కుదుపుకు {x} రెట్లు.",
+  "sw.magDn":"పరిమాణం {M} ఉన్న భూకంపం సుమారు <b>{tnt} టీఎన్‌టీ</b> (ఒక పేలుడు పదార్థం) అంత శక్తిని విడుదల చేస్తుంది. పరిమాణంలో ప్రతి ఒక్క అడుగు అంటే 10 రెట్లు ఎక్కువ కుదుపు, సుమారు 32 రెట్లు ఎక్కువ శక్తి; కాబట్టి దీని కుదుపు పరిమాణం 5 కుదుపులో 1/{x} మాత్రమే.",
+  "sw.q1":"పరిమాణం {M} (అది ఎంత పెద్దదో చెప్పే సంఖ్య) ఉన్న భూకంపం ఒక పట్టణాన్ని తాకుతుంది.",
+  "sw.q2":"భూకంపాలను ఆపలేం, తేదీతో ముందే చెప్పలేం. ఎక్కువ హాని <b>కూలిపోయే భవనాల</b> వల్లే వస్తుంది; బలమైన, ఆధారాలు ఉన్న భవనాలు నిలబడతాయి.",
+  "sw.qSafe":"భద్రత: బలమైన బల్ల కింద <b>కింద కూర్చోండి, తల కప్పుకోండి, గట్టిగా పట్టుకోండి</b>, కిటికీలకు దూరంగా ఉండండి, కుదుపులు ఆగాకే బయటకు వెళ్ళండి.",
+  "sw.f1":"10 km² (చదరపు కిలోమీటర్లు) ఉన్న ఒక పట్టణంపై ఒక రోజులో {rain} mm వర్షం కురుస్తుంది.",
+  "sw.f2":"నేల పీల్చుకోగలిగే దానికంటే వేగంగా వర్షం పడినప్పుడు <b>వరద</b> వస్తుంది. పైకప్పులు, రోడ్లు నీటిని నేరుగా కాలువల్లోకి, నదుల్లోకి పంపుతాయి.",
+  "sw.f0":"వర్షం లేకపోతే నీరు ప్రవహించదు, కాబట్టి ఈ రోజు వర్షం వల్ల వరద ప్రమాదం లేదు.",
+  "sw.f3":"పట్టణంపై వర్షం = {rain} ÷ 1000 m × 10,000,000 m² = {m3} m³. 60 % ప్రవహిస్తే, సుమారు <b>{V} m³</b> నీరు కాలువల్లోకి, నదుల్లోకి దూసుకెళ్తుంది.",
+  "sw.fSafe":"భద్రత: వరద నీటిలో ఎప్పుడూ నడవకండి, వాహనం నడపకండి: 15 cm కదిలే నీరు కూడా మనిషిని పడగొట్టగలదు.",
+  "sw.c1":"ఒక తుఫాను (చాలా పెద్ద సుడిగాలి వాన) తీరానికి {d} km దూరంలో ఉంది, సుమారు 15 km/h వేగంతో కదులుతోంది; {rain} mm వర్షం పడుతుందని అంచనా.",
+  "sw.c2":"ఉపగ్రహాలు, కంప్యూటర్ నమూనాలు దాని దారిని రోజుల ముందే <b>అంచనా</b> వేస్తాయి. ప్రజలు ఎంత త్వరగా ఆశ్రయాలకు వెళ్తే అన్ని ఎక్కువ ప్రాణాలు కాపాడబడతాయి.",
+  "sw.c3":"తీరం చేరడానికి సమయం = దూరం ÷ వేగం = {d} ÷ 15 ≈ <b>{t}</b>, సిద్ధం కావడానికి.",
+  "sw.cSafe":"భద్రత: అధికారిక హెచ్చరికలను పాటించండి, ఒక కిట్ సిద్ధంగా ఉంచుకోండి (నీరు, ఆహారం, మందులు, టార్చ్, పత్రాలు), చెప్పినప్పుడు ఆశ్రయానికి వెళ్ళండి.",
+  "sw.v1":"ఒక గ్రామం చురుకైన అగ్నిపర్వతానికి {d} km దూరంలో ఉంది. దాని కింద చిన్న భూకంపాలు (పరిమాణం {M}) వస్తున్నాయి.",
+  "sw.v2":"విస్ఫోటనానికి ముందు పైకి వచ్చే శిలాద్రవం (కరిగిన రాయి) చిన్న భూకంపాలు కలిగిస్తుంది, నేలను <b>ఉబ్బిస్తుంది</b>, వాయువులను మారుస్తుంది. శాస్త్రవేత్తలు ఈ మూడింటినీ గమనిస్తారు.",
+  "sw.vOut":"{d} km దూరంలో గ్రామం 10 km ప్రమాద మండలం బయట ఉంది, కాబట్టి <b>ఎక్కువ సురక్షితం</b>, కానీ అక్కడ కూడా బూడిద పడవచ్చు.",
+  "sw.vIn":"{d} km దూరంలో గ్రామం 10 km ప్రమాద మండలం లోపల ఉంది: హెచ్చరిక రాగానే దాన్ని <b>ఖాళీ చేయాలి</b> (వదిలి వెళ్ళాలి).",
+  "sw.vSafe":"భద్రత: నిషిద్ధ మండలాలను ఎప్పుడూ పాటించండి; వేడి వాయు ప్రవాహాలు, బూడిద, బురద ప్రవాహాలు చాలా వేగంగా కదులుతాయి.",
+  "sw.t1":"సముద్రం కింద పరిమాణం {M} ఉన్న భూకంపం తీరానికి {d} km దూరంలో ఒక <b>సునామీ</b> (భారీ అల) ను మొదలుపెడుతుంది.",
+  "sw.t2":"లోతైన సముద్రంలో అల తక్కువ ఎత్తులో ఉంటుంది కానీ సుమారు 713 km/h వేగంతో, జెట్ విమానమంత వేగంగా దూసుకెళ్తుంది. తీరం దగ్గర అది నెమ్మదించి ఎత్తైన నీటి గోడలా పేరుకుంటుంది.",
+  "sw.t3":"తీరం చేరడానికి సమయం = {d} ÷ 713 ≈ <b>{t}</b>. హెచ్చరిక కేంద్రాలు ఈ సమయంలో ప్రజలను తరలిపొమ్మని చెబుతాయి.",
+  "sw.tSafe":"భద్రత: బలమైన భూకంపం తర్వాత సముద్రం అకస్మాత్తుగా చాలా వెనక్కి వెళ్తే, వెంటనే <b>ఎత్తైన ప్రదేశానికి</b> పరుగెత్తండి; హెచ్చరిక కోసం ఎదురుచూడకండి.",
+  "sw.tryFlood":"ప్రయత్నించండి: వర్షం స్లైడర్‌ను కదిలించి, కుడి ప్యానెల్‌లో ప్రవాహాన్ని చూడండి.",
+  "sw.tryQuake":"ప్రయత్నించండి: పరిమాణాన్ని 1 పెంచి, శక్తి సుమారు 32 రెట్లు ఎగరడం చూడండి.",
+  "sw.tryDist":"ప్రయత్నించండి: దూరం స్లైడర్‌ను కదిలించి, హెచ్చరిక సమయం మారడం చూడండి."
  },
  ta:{
   "name":"இயற்கைப் பேரிடர்கள்: முன்கணிப்பும் பாதுகாப்பும்",
@@ -315,7 +440,38 @@ i18n:{
   "c.soak":"காடு உறிஞ்சுகிறது","c.runoff":"காங்கிரீட்: வேக வழிந்தோட்டம்","c.danger":"அபாய நிலை","c.cone":"முன்கணிப்புக் கூம்பு","c.shelter":"புயல் தங்குமிடங்கள்","c.landfall":"≈ {h} மணியில் கரை கடக்கும்",
   "c.w1":"கண்காணிப்பு: தயாராக","c.w2":"விழிப்பு: ஆயத்தம்","c.w3":"எச்சரிக்கை: தங்குமிடம் செல்","c.w4":"அபாயம்: உள்ளே இரு",
   "c.seis":"நில அதிர்வுமானி","c.gps":"நிலம் உப்புதல்","c.gas":"வாயு உணரி","c.safe":"அபாய மண்டலத்துக்கு வெளியே","c.evac":"வெளியேறு","c.zone":"தடை மண்டலங்கள் 5 · 10 · 20 km",
-  "c.qk":"கடலடி நிலநடுக்கம்","c.deep":"ஆழம்: வேகம், தாழ்வு","c.shallow":"ஆழமின்மை: மெதுவு, உயர்வு","c.arrive":"≈ {h} மணியில் வரும்","c.higher":"உயரமான இடம் செல்","c.siren":"எச்சரிக்கை ஒலிப்பான்"
+  "c.qk":"கடலடி நிலநடுக்கம்","c.deep":"ஆழம்: வேகம், தாழ்வு","c.shallow":"ஆழமின்மை: மெதுவு, உயர்வு","c.arrive":"≈ {h} மணியில் வரும்","c.higher":"உயரமான இடம் செல்","c.siren":"எச்சரிக்கை ஒலிப்பான்",
+  "sw.min":"{v} நிமிடங்கள்",
+  "sw.hrs":"{v} மணி நேரம்",
+  "sw.t":"{v} டன்",
+  "sw.mt":"{v} மில்லியன் டன்",
+  "sw.bt":"{v} பில்லியன் டன்",
+  "sw.magUp":"அளவு {M} உள்ள நிலநடுக்கம் சுமார் <b>{tnt} டிஎன்டி</b> (ஒரு வெடிபொருள்) அளவு ஆற்றலை வெளியிடுகிறது. அளவில் ஒவ்வொரு படி உயர்வும் 10 மடங்கு அதிக அதிர்வும் சுமார் 32 மடங்கு அதிக ஆற்றலும் ஆகும்; எனவே இதன் அதிர்வு அளவு 5 இன் அதிர்வை விட {x} மடங்கு.",
+  "sw.magDn":"அளவு {M} உள்ள நிலநடுக்கம் சுமார் <b>{tnt} டிஎன்டி</b> (ஒரு வெடிபொருள்) அளவு ஆற்றலை வெளியிடுகிறது. அளவில் ஒவ்வொரு படி உயர்வும் 10 மடங்கு அதிக அதிர்வும் சுமார் 32 மடங்கு அதிக ஆற்றலும் ஆகும்; எனவே இதன் அதிர்வு அளவு 5 இன் அதிர்வில் 1/{x} பங்கு மட்டுமே.",
+  "sw.q1":"அளவு {M} (அது எவ்வளவு பெரியது என்று சொல்லும் எண்) உள்ள நிலநடுக்கம் ஒரு நகரைத் தாக்குகிறது.",
+  "sw.q2":"நிலநடுக்கங்களைத் தடுக்கவோ நாளுடன் முன்கணிக்கவோ முடியாது. பெரும்பாலான பாதிப்பு <b>இடிந்து விழும் கட்டடங்களால்</b> வருகிறது; வலுவான, தாங்குதல் உள்ள கட்டடங்கள் நிற்கின்றன.",
+  "sw.qSafe":"பாதுகாப்பு: உறுதியான மேசையின் கீழ் <b>குனியுங்கள், மறையுங்கள், பிடித்துக்கொள்ளுங்கள்</b>, சன்னல்களிலிருந்து விலகி இருங்கள், அதிர்வு நின்ற பிறகே வெளியே செல்லுங்கள்.",
+  "sw.f1":"10 km² (சதுர கிலோமீட்டர்) உள்ள ஒரு நகரின் மேல் ஒரே நாளில் {rain} mm மழை பெய்கிறது.",
+  "sw.f2":"நிலம் உறிஞ்சுவதை விட வேகமாக மழை பெய்யும்போது <b>வெள்ளம்</b> ஏற்படுகிறது. கூரைகளும் சாலைகளும் நீரை நேராக வடிகால்களுக்கும் ஆறுகளுக்கும் அனுப்புகின்றன.",
+  "sw.f0":"மழை இல்லாததால் நீர் வழிந்தோடுவதில்லை, எனவே இன்று மழையால் வெள்ள அபாயம் இல்லை.",
+  "sw.f3":"நகரின் மேல் மழை = {rain} ÷ 1000 m × 10,000,000 m² = {m3} m³. 60 % வழிந்தோடினால், சுமார் <b>{V} m³</b> நீர் வடிகால்களிலும் ஆறுகளிலும் பாய்கிறது.",
+  "sw.fSafe":"பாதுகாப்பு: வெள்ள நீரில் ஒருபோதும் நடக்காதீர்கள், வாகனம் ஓட்டாதீர்கள்: 15 cm ஓடும் நீர் கூட ஒருவரை விழச் செய்யும்.",
+  "sw.c1":"ஒரு புயல் (மிகப் பெரிய சுழலும் புயல்) கரையிலிருந்து {d} km தொலைவில் உள்ளது, சுமார் 15 km/h வேகத்தில் நகர்கிறது; {rain} mm மழை எதிர்பார்க்கப்படுகிறது.",
+  "sw.c2":"செயற்கைக்கோள்களும் கணினி மாதிரிகளும் அதன் பாதையைப் பல நாட்கள் முன்பே <b>முன்கணிக்கின்றன</b>. மக்கள் எவ்வளவு சீக்கிரம் தங்குமிடங்களுக்குச் செல்கிறார்களோ அவ்வளவு அதிக உயிர்கள் காக்கப்படும்.",
+  "sw.c3":"கரையை அடைய ஆகும் நேரம் = தூரம் ÷ வேகம் = {d} ÷ 15 ≈ <b>{t}</b>, தயாராவதற்கு.",
+  "sw.cSafe":"பாதுகாப்பு: அதிகாரப்பூர்வ எச்சரிக்கைகளைப் பின்பற்றுங்கள், ஒரு பெட்டியைத் தயாராக வையுங்கள் (நீர், உணவு, மருந்துகள், டார்ச், ஆவணங்கள்), சொன்னதும் தங்குமிடத்துக்குச் செல்லுங்கள்.",
+  "sw.v1":"ஒரு கிராமம் இயங்கும் எரிமலையிலிருந்து {d} km தொலைவில் உள்ளது. அதன் கீழ் சிறிய நிலநடுக்கங்கள் (அளவு {M}) ஏற்படுகின்றன.",
+  "sw.v2":"வெடிப்புக்கு முன், மேலெழும் மாக்மா (உருகிய பாறை) சிறிய நிலநடுக்கங்களை ஏற்படுத்துகிறது, நிலத்தை <b>உப்பச்</b> செய்கிறது, வாயுக்களை மாற்றுகிறது. விஞ்ஞானிகள் மூன்றையும் கண்காணிக்கிறார்கள்.",
+  "sw.vOut":"{d} km தொலைவில் கிராமம் 10 km அபாய மண்டலத்துக்கு வெளியே உள்ளது, எனவே <b>அதிகப் பாதுகாப்பானது</b>, ஆனால் அங்கும் சாம்பல் விழலாம்.",
+  "sw.vIn":"{d} km தொலைவில் கிராமம் 10 km அபாய மண்டலத்துக்குள் உள்ளது: எச்சரிக்கை வந்ததும் அது <b>வெளியேற</b> (விட்டுச் செல்ல) வேண்டும்.",
+  "sw.vSafe":"பாதுகாப்பு: தடை மண்டலங்களை எப்போதும் மதியுங்கள்; சூடான வாயு ஓட்டங்கள், சாம்பல், சேற்று ஓட்டங்கள் மிக வேகமாக நகரும்.",
+  "sw.t1":"கடலுக்கடியில் அளவு {M} உள்ள நிலநடுக்கம் கரையிலிருந்து {d} km தொலைவில் ஒரு <b>சுனாமியை</b> (மாபெரும் அலை) தொடங்குகிறது.",
+  "sw.t2":"ஆழ்கடலில் அலை தாழ்வாக இருக்கும், ஆனால் சுமார் 713 km/h வேகத்தில், ஜெட் விமானம் போல விரைகிறது. கரையருகே அது மெதுவாகி உயரமான நீர்ச் சுவராகக் குவிகிறது.",
+  "sw.t3":"கரையை அடைய ஆகும் நேரம் = {d} ÷ 713 ≈ <b>{t}</b>. எச்சரிக்கை மையங்கள் இந்த நேரத்தில் மக்களை இடம்பெயரச் சொல்கின்றன.",
+  "sw.tSafe":"பாதுகாப்பு: கடும் நிலநடுக்கத்துக்குப் பின் கடல் திடீரென்று வெகுதூரம் பின்வாங்கினால், உடனே <b>உயரமான இடத்துக்கு</b> ஓடுங்கள்; எச்சரிக்கைக்காகக் காத்திருக்காதீர்கள்.",
+  "sw.tryFlood":"முயன்று பாருங்கள்: மழை நகர்த்தியை நகர்த்தி, வலப் பலகையில் வழிந்தோட்டத்தைப் பாருங்கள்.",
+  "sw.tryQuake":"முயன்று பாருங்கள்: அளவை 1 உயர்த்தி, ஆற்றல் சுமார் 32 மடங்கு தாவுவதைப் பாருங்கள்.",
+  "sw.tryDist":"முயன்று பாருங்கள்: தூர நகர்த்தியை நகர்த்தி, எச்சரிக்கை நேரம் மாறுவதைப் பாருங்கள்."
  },
  kn:{
   "name":"ನೈಸರ್ಗಿಕ ಅಪಾಯಗಳು: ಮುನ್ಸೂಚನೆ ಮತ್ತು ಸುರಕ್ಷತೆ",
@@ -351,7 +507,38 @@ i18n:{
   "c.soak":"ಕಾಡು ಹೀರುತ್ತದೆ","c.runoff":"ಕಾಂಕ್ರೀಟ್: ವೇಗದ ಹರಿವು","c.danger":"ಅಪಾಯದ ಮಟ್ಟ","c.cone":"ಮುನ್ಸೂಚನೆ ಶಂಕು","c.shelter":"ಚಂಡಮಾರುತ ಆಶ್ರಯಗಳು","c.landfall":"≈ {h} ಗಂಟೆಯಲ್ಲಿ ತೀರ ದಾಟುತ್ತದೆ",
   "c.w1":"ನಿಗಾ: ಸಿದ್ಧರಾಗಿ","c.w2":"ಎಚ್ಚರ: ಸಜ್ಜಾಗಿ","c.w3":"ಎಚ್ಚರಿಕೆ: ಆಶ್ರಯಕ್ಕೆ ಹೋಗಿ","c.w4":"ಅಪಾಯ: ಒಳಗೇ ಇರಿ",
   "c.seis":"ಭೂಕಂಪಮಾಪಕ","c.gps":"ನೆಲ ಉಬ್ಬುವಿಕೆ","c.gas":"ಅನಿಲ ಸಂವೇದಕ","c.safe":"ಅಪಾಯ ವಲಯದ ಹೊರಗೆ","c.evac":"ಸ್ಥಳಾಂತರಿಸಿ","c.zone":"ನಿಷೇಧಿತ ವಲಯಗಳು 5 · 10 · 20 km",
-  "c.qk":"ಸಮುದ್ರದಡಿ ಭೂಕಂಪ","c.deep":"ಆಳ: ವೇಗ, ಕಡಿಮೆ ಎತ್ತರ","c.shallow":"ಕಡಿಮೆ ಆಳ: ನಿಧಾನ, ಎತ್ತರ","c.arrive":"≈ {h} ಗಂಟೆಯಲ್ಲಿ ತಲುಪುತ್ತದೆ","c.higher":"ಎತ್ತರದ ಸ್ಥಳಕ್ಕೆ ಹೋಗಿ","c.siren":"ಎಚ್ಚರಿಕೆ ಸೈರನ್"
+  "c.qk":"ಸಮುದ್ರದಡಿ ಭೂಕಂಪ","c.deep":"ಆಳ: ವೇಗ, ಕಡಿಮೆ ಎತ್ತರ","c.shallow":"ಕಡಿಮೆ ಆಳ: ನಿಧಾನ, ಎತ್ತರ","c.arrive":"≈ {h} ಗಂಟೆಯಲ್ಲಿ ತಲುಪುತ್ತದೆ","c.higher":"ಎತ್ತರದ ಸ್ಥಳಕ್ಕೆ ಹೋಗಿ","c.siren":"ಎಚ್ಚರಿಕೆ ಸೈರನ್",
+  "sw.min":"{v} ನಿಮಿಷಗಳು",
+  "sw.hrs":"{v} ಗಂಟೆಗಳು",
+  "sw.t":"{v} ಟನ್",
+  "sw.mt":"{v} ಮಿಲಿಯನ್ ಟನ್",
+  "sw.bt":"{v} ಬಿಲಿಯನ್ ಟನ್",
+  "sw.magUp":"ಪ್ರಮಾಣ {M} ಇರುವ ಭೂಕಂಪ ಸುಮಾರು <b>{tnt} ಟಿಎನ್‌ಟಿ</b> (ಒಂದು ಸ್ಫೋಟಕ) ಯಷ್ಟು ಶಕ್ತಿಯನ್ನು ಬಿಡುಗಡೆ ಮಾಡುತ್ತದೆ. ಪ್ರಮಾಣದಲ್ಲಿ ಪ್ರತಿ ಒಂದು ಹಂತ ಏರಿಕೆ ಎಂದರೆ 10 ಪಟ್ಟು ಹೆಚ್ಚು ಅಲುಗಾಟ ಮತ್ತು ಸುಮಾರು 32 ಪಟ್ಟು ಹೆಚ್ಚು ಶಕ್ತಿ; ಆದ್ದರಿಂದ ಇದರ ಅಲುಗಾಟ ಪ್ರಮಾಣ 5 ರ ಅಲುಗಾಟದ {x} ಪಟ್ಟು.",
+  "sw.magDn":"ಪ್ರಮಾಣ {M} ಇರುವ ಭೂಕಂಪ ಸುಮಾರು <b>{tnt} ಟಿಎನ್‌ಟಿ</b> (ಒಂದು ಸ್ಫೋಟಕ) ಯಷ್ಟು ಶಕ್ತಿಯನ್ನು ಬಿಡುಗಡೆ ಮಾಡುತ್ತದೆ. ಪ್ರಮಾಣದಲ್ಲಿ ಪ್ರತಿ ಒಂದು ಹಂತ ಏರಿಕೆ ಎಂದರೆ 10 ಪಟ್ಟು ಹೆಚ್ಚು ಅಲುಗಾಟ ಮತ್ತು ಸುಮಾರು 32 ಪಟ್ಟು ಹೆಚ್ಚು ಶಕ್ತಿ; ಆದ್ದರಿಂದ ಇದರ ಅಲುಗಾಟ ಪ್ರಮಾಣ 5 ರ ಅಲುಗಾಟದ 1/{x} ಭಾಗ ಮಾತ್ರ.",
+  "sw.q1":"ಪ್ರಮಾಣ {M} (ಅದು ಎಷ್ಟು ದೊಡ್ಡದು ಎಂದು ಹೇಳುವ ಸಂಖ್ಯೆ) ಇರುವ ಭೂಕಂಪ ಒಂದು ಪಟ್ಟಣಕ್ಕೆ ಅಪ್ಪಳಿಸುತ್ತದೆ.",
+  "sw.q2":"ಭೂಕಂಪಗಳನ್ನು ತಡೆಯಲಾಗದು, ದಿನದೊಂದಿಗೆ ಮುನ್ಸೂಚಿಸಲೂ ಆಗದು. ಹೆಚ್ಚಿನ ಹಾನಿ <b>ಬೀಳುವ ಕಟ್ಟಡಗಳಿಂದ</b> ಬರುತ್ತದೆ; ಬಲವಾದ, ಆಧಾರವಿರುವ ಕಟ್ಟಡಗಳು ನಿಲ್ಲುತ್ತವೆ.",
+  "sw.qSafe":"ಸುರಕ್ಷತೆ: ಗಟ್ಟಿಯಾದ ಮೇಜಿನ ಕೆಳಗೆ <b>ಬಗ್ಗಿ, ಮರೆಯಾಗಿ, ಹಿಡಿದುಕೊಳ್ಳಿ</b>, ಕಿಟಕಿಗಳಿಂದ ದೂರವಿರಿ, ಅಲುಗಾಟ ನಿಂತ ನಂತರವೇ ಹೊರಗೆ ಹೋಗಿ.",
+  "sw.f1":"10 km² (ಚದರ ಕಿಲೋಮೀಟರ್) ಇರುವ ಒಂದು ಪಟ್ಟಣದ ಮೇಲೆ ಒಂದೇ ದಿನದಲ್ಲಿ {rain} mm ಮಳೆ ಬೀಳುತ್ತದೆ.",
+  "sw.f2":"ನೆಲ ಹೀರಿಕೊಳ್ಳುವುದಕ್ಕಿಂತ ವೇಗವಾಗಿ ಮಳೆ ಬಿದ್ದಾಗ <b>ಪ್ರವಾಹ</b> ಉಂಟಾಗುತ್ತದೆ. ಛಾವಣಿಗಳು ಮತ್ತು ರಸ್ತೆಗಳು ನೀರನ್ನು ನೇರವಾಗಿ ಚರಂಡಿಗಳಿಗೂ ನದಿಗಳಿಗೂ ಕಳುಹಿಸುತ್ತವೆ.",
+  "sw.f0":"ಮಳೆ ಇಲ್ಲದಿದ್ದರೆ ನೀರು ಹರಿಯುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಇಂದು ಮಳೆಯಿಂದ ಪ್ರವಾಹದ ಅಪಾಯವಿಲ್ಲ.",
+  "sw.f3":"ಪಟ್ಟಣದ ಮೇಲಿನ ಮಳೆ = {rain} ÷ 1000 m × 10,000,000 m² = {m3} m³. 60 % ಹರಿದುಹೋದರೆ, ಸುಮಾರು <b>{V} m³</b> ನೀರು ಚರಂಡಿಗಳಿಗೂ ನದಿಗಳಿಗೂ ನುಗ್ಗುತ್ತದೆ.",
+  "sw.fSafe":"ಸುರಕ್ಷತೆ: ಪ್ರವಾಹದ ನೀರಿನಲ್ಲಿ ಎಂದಿಗೂ ನಡೆಯಬೇಡಿ, ವಾಹನ ಓಡಿಸಬೇಡಿ: 15 cm ಹರಿಯುವ ನೀರೂ ಒಬ್ಬ ವ್ಯಕ್ತಿಯನ್ನು ಬೀಳಿಸಬಲ್ಲದು.",
+  "sw.c1":"ಒಂದು ಚಂಡಮಾರುತ (ತುಂಬಾ ದೊಡ್ಡ ಸುತ್ತುವ ಬಿರುಗಾಳಿ) ಕರಾವಳಿಯಿಂದ {d} km ದೂರದಲ್ಲಿದೆ, ಸುಮಾರು 15 km/h ವೇಗದಲ್ಲಿ ಚಲಿಸುತ್ತಿದೆ; {rain} mm ಮಳೆ ನಿರೀಕ್ಷಿಸಲಾಗಿದೆ.",
+  "sw.c2":"ಉಪಗ್ರಹಗಳು ಮತ್ತು ಕಂಪ್ಯೂಟರ್ ಮಾದರಿಗಳು ಅದರ ದಾರಿಯನ್ನು ದಿನಗಳ ಮುಂಚೆಯೇ <b>ಮುನ್ಸೂಚಿಸುತ್ತವೆ</b>. ಜನರು ಎಷ್ಟು ಬೇಗ ಆಶ್ರಯ ತಾಣಗಳಿಗೆ ಹೋಗುತ್ತಾರೋ ಅಷ್ಟು ಹೆಚ್ಚು ಜೀವಗಳು ಉಳಿಯುತ್ತವೆ.",
+  "sw.c3":"ಕರಾವಳಿ ತಲುಪುವ ಸಮಯ = ದೂರ ÷ ವೇಗ = {d} ÷ 15 ≈ <b>{t}</b>, ಸಿದ್ಧರಾಗಲು.",
+  "sw.cSafe":"ಸುರಕ್ಷತೆ: ಅಧಿಕೃತ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪಾಲಿಸಿ, ಒಂದು ಕಿಟ್ ಸಿದ್ಧವಾಗಿಡಿ (ನೀರು, ಆಹಾರ, ಔಷಧಿಗಳು, ಟಾರ್ಚ್, ದಾಖಲೆಗಳು), ಹೇಳಿದಾಗ ಆಶ್ರಯ ತಾಣಕ್ಕೆ ಹೋಗಿ.",
+  "sw.v1":"ಒಂದು ಹಳ್ಳಿ ಸಕ್ರಿಯ ಜ್ವಾಲಾಮುಖಿಯಿಂದ {d} km ದೂರದಲ್ಲಿದೆ. ಅದರ ಕೆಳಗೆ ಸಣ್ಣ ಭೂಕಂಪಗಳು (ಪ್ರಮಾಣ {M}) ಆಗುತ್ತಿವೆ.",
+  "sw.v2":"ಸ್ಫೋಟದ ಮೊದಲು ಮೇಲೇರುವ ಶಿಲಾಪಾಕ (ಕರಗಿದ ಬಂಡೆ) ಸಣ್ಣ ಭೂಕಂಪಗಳನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ, ನೆಲವನ್ನು <b>ಉಬ್ಬಿಸುತ್ತದೆ</b>, ಅನಿಲಗಳನ್ನು ಬದಲಿಸುತ್ತದೆ. ವಿಜ್ಞಾನಿಗಳು ಈ ಮೂರನ್ನೂ ಗಮನಿಸುತ್ತಾರೆ.",
+  "sw.vOut":"{d} km ದೂರದಲ್ಲಿ ಹಳ್ಳಿ 10 km ಅಪಾಯ ವಲಯದ ಹೊರಗಿದೆ, ಆದ್ದರಿಂದ <b>ಹೆಚ್ಚು ಸುರಕ್ಷಿತ</b>, ಆದರೆ ಅಲ್ಲೂ ಬೂದಿ ಬೀಳಬಹುದು.",
+  "sw.vIn":"{d} km ದೂರದಲ್ಲಿ ಹಳ್ಳಿ 10 km ಅಪಾಯ ವಲಯದ ಒಳಗಿದೆ: ಎಚ್ಚರಿಕೆ ಬಂದ ತಕ್ಷಣ ಅದನ್ನು <b>ಖಾಲಿ ಮಾಡಬೇಕು</b> (ಬಿಟ್ಟು ಹೋಗಬೇಕು).",
+  "sw.vSafe":"ಸುರಕ್ಷತೆ: ನಿಷೇಧಿತ ವಲಯಗಳನ್ನು ಯಾವಾಗಲೂ ಪಾಲಿಸಿ; ಬಿಸಿ ಅನಿಲದ ಹರಿವುಗಳು, ಬೂದಿ ಮತ್ತು ಕೆಸರಿನ ಹರಿವುಗಳು ತುಂಬಾ ವೇಗವಾಗಿ ಚಲಿಸುತ್ತವೆ.",
+  "sw.t1":"ಸಮುದ್ರದ ಕೆಳಗೆ ಪ್ರಮಾಣ {M} ಇರುವ ಭೂಕಂಪ ಕರಾವಳಿಯಿಂದ {d} km ದೂರದಲ್ಲಿ ಒಂದು <b>ಸುನಾಮಿ</b> (ದೈತ್ಯ ಅಲೆ) ಆರಂಭಿಸುತ್ತದೆ.",
+  "sw.t2":"ಆಳ ಸಮುದ್ರದಲ್ಲಿ ಅಲೆ ತಗ್ಗಾಗಿರುತ್ತದೆ, ಆದರೆ ಸುಮಾರು 713 km/h ವೇಗದಲ್ಲಿ, ಜೆಟ್ ವಿಮಾನದಷ್ಟು ವೇಗವಾಗಿ ಓಡುತ್ತದೆ. ದಡದ ಹತ್ತಿರ ಅದು ನಿಧಾನವಾಗಿ ಎತ್ತರದ ನೀರಿನ ಗೋಡೆಯಾಗಿ ಏರುತ್ತದೆ.",
+  "sw.t3":"ಕರಾವಳಿ ತಲುಪುವ ಸಮಯ = {d} ÷ 713 ≈ <b>{t}</b>. ಎಚ್ಚರಿಕೆ ಕೇಂದ್ರಗಳು ಈ ಸಮಯದಲ್ಲಿ ಜನರಿಗೆ ಸ್ಥಳ ಬಿಡಲು ಹೇಳುತ್ತವೆ.",
+  "sw.tSafe":"ಸುರಕ್ಷತೆ: ಬಲವಾದ ಭೂಕಂಪದ ನಂತರ ಸಮುದ್ರ ಇದ್ದಕ್ಕಿದ್ದಂತೆ ತುಂಬಾ ಹಿಂದೆ ಸರಿದರೆ, ತಕ್ಷಣ <b>ಎತ್ತರದ ಜಾಗಕ್ಕೆ</b> ಓಡಿ; ಎಚ್ಚರಿಕೆಗಾಗಿ ಕಾಯಬೇಡಿ.",
+  "sw.tryFlood":"ಪ್ರಯತ್ನಿಸಿ: ಮಳೆಯ ಸ್ಲೈಡರ್ ಸರಿಸಿ, ಬಲ ಫಲಕದಲ್ಲಿ ಹರಿವನ್ನು ನೋಡಿ.",
+  "sw.tryQuake":"ಪ್ರಯತ್ನಿಸಿ: ಪ್ರಮಾಣವನ್ನು 1 ಹೆಚ್ಚಿಸಿ, ಶಕ್ತಿ ಸುಮಾರು 32 ಪಟ್ಟು ಜಿಗಿಯುವುದನ್ನು ನೋಡಿ.",
+  "sw.tryDist":"ಪ್ರಯತ್ನಿಸಿ: ದೂರದ ಸ್ಲೈಡರ್ ಸರಿಸಿ, ಎಚ್ಚರಿಕೆಯ ಸಮಯ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ."
  }
 },
 kw:{

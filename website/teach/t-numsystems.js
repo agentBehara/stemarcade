@@ -52,38 +52,40 @@ vals(p,r,ex){ const md=MODE[ex.id];
   if(md==='roman') return [[tx('v.num'),intl(r.n)],[tx('v.roman'),r.ro||tx('c.noroman')],[tx('v.parts'),r.ro?romanParts(r.n).map(x=>x[0]).join(' + '):'—']];
   if(md==='base') return [[tx('v.num'),intl(r.n)],[tx('v.base'),String(r.b)],[tx('v.digits'),'('+r.bd.join(r.b>10?' ; ':' ')+')'+'₍'+String(r.b).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('')+'₎'],[tx('v.hms'),r.hms[0]+' h '+r.hms[1]+' '+MIN+' '+r.hms[2]+' s']];
   return [[tx('v.in'),ind(r.n)],[tx('v.us'),intl(r.n)],[tx('v.lakh'),fmt(r.lakh,2)],[tx('v.crore'),fmt(r.crore,3)],[tx('v.mil'),fmt(r.mil,3)]]; },
-simple(p,r,ex){ const out=[], md=MODE[ex.id];
-  if(md==='cmp'){ const dl=String(r.n).length, ml=String(r.m).length;
-    out.push(`Two numbers: ${intl(r.n)} and ${intl(r.m)}. Which is bigger?`);
-    out.push('First count the <b>digits</b>: more digits means a bigger number. If the count is the same, compare digit by digit <b>from the left</b>.');
-    out.push(dl!==ml?`${intl(r.n)} has ${dl} digits and ${intl(r.m)} has ${ml}, so ${dl>ml?intl(r.n):intl(r.m)} is bigger.`
-      :r.first<0?'Every digit is the same, so the two numbers are <b>equal</b>.':`Both have ${dl} digits. The first digit that differs is ${r.pn[r.first]} against ${r.pm[r.first]}, so ${intl(r.n)} is <b>${r.sign==='>'?'bigger':'smaller'}</b>.`);
-    if(r.first>=0||dl!==ml) out.push(`The difference (bigger minus smaller): ${intl(Math.max(r.n,r.m))} − ${intl(Math.min(r.n,r.m))} = <b>${intl(r.diff)}</b>.`);
-    out.push(`Rounded: ${intl(r.n)} is about ${intl(r.th)} to the nearest thousand, and ${ind(r.lk)} to the nearest lakh (1 lakh = 1,00,000 = 100,000).`);
-    out.push('Try it: change the second number by one digit and watch which digit decides.'); return out; }
-  if(md==='tally'){
-    out.push(`A shepherd makes one stroke for each sheep: ${intl(r.n)} strokes in all.`);
-    out.push('<b>Tally marks</b> are the oldest way to count. Every fifth stroke crosses the four before it, making easy <b>groups of five</b>.');
-    out.push(`${intl(r.n)} ÷ 5 = ${r.q5} group${r.q5===1?'':'s'} of five, with ${r.r5} left over: ${r.q5} × 5 + ${r.r5} = ${intl(r.n)}.`);
-    out.push(r.ro?`In Roman numerals (letters as numbers) ${intl(r.n)} is ${r.ro}.`:'Roman numerals stop at 3,999, so this number has no ordinary Roman numeral.');
-    out.push('Try it: make the number big and see why tallies are slow: our place-value digits need just a few symbols.'); return out; }
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], md=MODE[ex.id], S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  if(md==='cmp'){ const dl=String(r.n).length, ml=String(r.m).length, o={n:intl(r.n),m:intl(r.m),dl,ml};
+    out.push(S('cmp1',o));
+    out.push(S('cmp2'));
+    out.push(dl!==ml?S('cmpLen',Object.assign({big:dl>ml?intl(r.n):intl(r.m)},o))
+      :r.first<0?S('cmpEq'):S(r.sign==='>'?'cmpBig':'cmpSmall',Object.assign({a:r.pn[r.first],b:r.pm[r.first]},o)));
+    if(r.first>=0||dl!==ml) out.push(S('diff',{big:intl(Math.max(r.n,r.m)),small:intl(Math.min(r.n,r.m)),d:intl(r.diff)}));
+    out.push(S('round',{n:intl(r.n),th:intl(r.th),lk:ind(r.lk)}));
+    out.push(S('tryCmp')); return out; }
+  if(md==='tally'){ const o={n:intl(r.n),q:r.q5,r:r.r5,ro:r.ro};
+    out.push(S('tally1',o));
+    out.push(S('tally2'));
+    out.push(S(r.q5===1?'tally3one':'tally3',o));
+    out.push(r.ro?S('tallyRo',o):S('tallyNoRo'));
+    out.push(S('tryTally')); return out; }
   if(md==='roman'){
-    out.push(`Write ${intl(r.n)} the Roman way, with letters as numbers.`);
-    out.push('Roman letters: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. A smaller letter <b>before</b> a bigger one is taken away: IV = 4, IX = 9, XL = 40, XC = 90.');
-    out.push(r.ro?`Break it into parts: ${romanParts(r.n).map(x=>x[0]).join(' + ')} = ${intl(r.n)}, so it is <b>${r.ro}</b>.`:`<b>Impossible</b>: Roman numerals stop at 3,999 (MMMCMXCIX), so ${intl(r.n)} has no ordinary Roman numeral.`);
-    out.push('Romans had no zero and no place value, so sums were hard. Our digits, with zero, came from India.');
-    out.push('Try it: set the number to 4, 9, 40 and 90 and watch the "take away" pairs appear.'); return out; }
-  if(md==='base'){ const dg=r.bd.join(r.b>10?' ; ':' ');
-    out.push(`Write ${intl(r.n)} in <b>base ${r.b}</b>: counting in groups of ${r.b} instead of groups of 10.`);
-    out.push(`In base ${r.b}, each place is worth ${r.b} times the place to its right (in base 10: ones, tens, hundreds).`);
-    out.push(`${intl(r.n)} becomes (${dg}) in base ${r.b}`+(r.b>10?' (each number between ";" is one place).':'.')+(r.bd.length>1&&r.bd.length<=3?` Check: ${r.bd.map((d,i)=>d+(r.bd.length-1-i?' × '+r.b+(r.bd.length-1-i>1?' × '+r.b:''):'')).join(' + ')} = ${intl(r.n)}.`:''));
-    out.push(`Base 60 lives on in clocks: ${intl(r.n)} seconds = ${r.hms[0]} h ${r.hms[1]} min ${r.hms[2]} s. The Maya counted in base 20 (fingers and toes).`);
-    out.push('Try it: change the base to 2 and see how many places the number needs.'); return out; }
-  out.push(`A city has ${ind(r.n)} ${r.n===1?'person':'people'}, written the Indian way. Internationally it is ${intl(r.n)}.`);
-  out.push('<b>Place value</b>: a digit\'s worth depends on where it stands. Commas split the digits into groups so we can read big numbers.');
-  out.push('The Indian way groups 3 digits on the right, then 2 at a time (thousand, lakh, crore). The international way always groups 3 (thousand, million).');
-  out.push(r.n<1e5?`${ind(r.n)} is less than 1 lakh (100,000), so lakh, crore and million are not needed yet. 1 lakh = 100,000; 1 crore = 10,000,000 = 10 million.`:`So ${ind(r.n)} = ${sg(r.lakh)} lakh = ${sg(r.crore)} crore = ${sg(r.mil)} million. 1 lakh = 100,000; 1 crore = 10,000,000 = 10 million.`);
-  out.push('Try it: add a zero to the number and watch the commas jump to new places in both ways.');
+    out.push(S('rom1',{n:intl(r.n)}));
+    out.push(S('rom2'));
+    out.push(r.ro?S('romParts',{parts:romanParts(r.n).map(x=>x[0]).join(' + '),n:intl(r.n),ro:r.ro}):S('romImp',{n:intl(r.n)}));
+    out.push(S('rom4'));
+    out.push(S('tryRom')); return out; }
+  if(md==='base'){ const dg=r.bd.join(r.b>10?' ; ':' '), o={n:intl(r.n),b:r.b,dg};
+    out.push(S('base1',o));
+    out.push(S('base2',o));
+    out.push(S(r.b>10?'base3s':'base3',o)+(r.bd.length>1&&r.bd.length<=3?' '+S('baseCheck',{chk:r.bd.map((d,i)=>d+(r.bd.length-1-i?' × '+r.b+(r.bd.length-1-i>1?' × '+r.b:''):'')).join(' + '),n:intl(r.n)}):''));
+    out.push(S('base4',{n:intl(r.n),h:r.hms[0],mi:r.hms[1],s:r.hms[2]}));
+    out.push(S('tryBase')); return out; }
+  out.push(S(r.n===1?'cen1one':'cen1',{ind:ind(r.n),intl:intl(r.n)}));
+  out.push(S('cen2'));
+  out.push(S('cen3'));
+  out.push(r.n<1e5?S('cenSmall',{ind:ind(r.n)}):S('cenBig',{ind:ind(r.n),lakh:sg(r.lakh),crore:sg(r.crore),mil:sg(r.mil)}));
+  out.push(S('tryCen'));
   return out; },
 talk(p,r,ex){ const md=MODE[ex.id];
   const o={i:ind(r.n),u:intl(r.n),l:sg(r.lakh),c:sg(r.crore),mi:sg(r.mil),a:intl(r.n),b:intl(r.m),s:r.sign,d:intl(r.diff),th:intl(r.th),lk:ind(r.lk),
@@ -257,7 +259,43 @@ i18n:{
   "c.in":"Indian","c.us":"International","c.near":"nearest lakh:","c.more":"+ {k} more marks","c.hindu":"our digits","c.roman":"Roman","c.egypt":"Egyptian",
   "c.noroman":"Roman numerals stop at 3999","c.base":"base {b}","c.digits":"{n} digits",
   "u.roman":"{r} = {n}",
-  "c.r1":"1 lakh = 1,00,000 = 100,000","c.r2":"10 lakh = 1 million","c.r3":"1 crore = 10 million","c.r4":"{l} lakh = {m} million"
+  "c.r1":"1 lakh = 1,00,000 = 100,000","c.r2":"10 lakh = 1 million","c.r3":"1 crore = 10 million","c.r4":"{l} lakh = {m} million",
+  "sw.cmp1":"Two numbers: {n} and {m}. Which is bigger?",
+  "sw.cmp2":"First count the <b>digits</b>: more digits means a bigger number. If the count is the same, compare digit by digit <b>from the left</b>.",
+  "sw.cmpLen":"{n} has {dl} digits and {m} has {ml}, so {big} is bigger.",
+  "sw.cmpEq":"Every digit is the same, so the two numbers are <b>equal</b>.",
+  "sw.cmpBig":"Both have {dl} digits. The first digit that differs is {a} against {b}, so {n} is <b>bigger</b>.",
+  "sw.cmpSmall":"Both have {dl} digits. The first digit that differs is {a} against {b}, so {n} is <b>smaller</b>.",
+  "sw.diff":"The difference (bigger minus smaller): {big} − {small} = <b>{d}</b>.",
+  "sw.round":"Rounded: {n} is about {th} to the nearest thousand, and {lk} to the nearest lakh (1 lakh = 1,00,000 = 100,000).",
+  "sw.tryCmp":"Try it: change the second number by one digit and watch which digit decides.",
+  "sw.tally1":"A shepherd makes one stroke for each sheep: {n} strokes in all.",
+  "sw.tally2":"<b>Tally marks</b> are the oldest way to count. Every fifth stroke crosses the four before it, making easy <b>groups of five</b>.",
+  "sw.tally3one":"{n} ÷ 5 = {q} group of five, with {r} left over: {q} × 5 + {r} = {n}.",
+  "sw.tally3":"{n} ÷ 5 = {q} groups of five, with {r} left over: {q} × 5 + {r} = {n}.",
+  "sw.tallyRo":"In Roman numerals (letters as numbers) {n} is {ro}.",
+  "sw.tallyNoRo":"Roman numerals stop at 3,999, so this number has no ordinary Roman numeral.",
+  "sw.tryTally":"Try it: make the number big and see why tallies are slow: our place-value digits need just a few symbols.",
+  "sw.rom1":"Write {n} the Roman way, with letters as numbers.",
+  "sw.rom2":"Roman letters: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. A smaller letter <b>before</b> a bigger one is taken away: IV = 4, IX = 9, XL = 40, XC = 90.",
+  "sw.romParts":"Break it into parts: {parts} = {n}, so it is <b>{ro}</b>.",
+  "sw.romImp":"<b>Impossible</b>: Roman numerals stop at 3,999 (MMMCMXCIX), so {n} has no ordinary Roman numeral.",
+  "sw.rom4":"Romans had no zero and no place value, so sums were hard. Our digits, with zero, came from India.",
+  "sw.tryRom":"Try it: set the number to 4, 9, 40 and 90 and watch the \"take away\" pairs appear.",
+  "sw.base1":"Write {n} in <b>base {b}</b>: counting in groups of {b} instead of groups of 10.",
+  "sw.base2":"In base {b}, each place is worth {b} times the place to its right (in base 10: ones, tens, hundreds).",
+  "sw.base3":"{n} becomes ({dg}) in base {b}.",
+  "sw.base3s":"{n} becomes ({dg}) in base {b} (each number between \";\" is one place).",
+  "sw.baseCheck":"Check: {chk} = {n}.",
+  "sw.base4":"Base 60 lives on in clocks: {n} seconds = {h} h {mi} min {s} s. The Maya counted in base 20 (fingers and toes).",
+  "sw.tryBase":"Try it: change the base to 2 and see how many places the number needs.",
+  "sw.cen1one":"A city has {ind} person, written the Indian way. Internationally it is {intl}.",
+  "sw.cen1":"A city has {ind} people, written the Indian way. Internationally it is {intl}.",
+  "sw.cen2":"<b>Place value</b>: a digit's worth depends on where it stands. Commas split the digits into groups so we can read big numbers.",
+  "sw.cen3":"The Indian way groups 3 digits on the right, then 2 at a time (thousand, lakh, crore). The international way always groups 3 (thousand, million).",
+  "sw.cenSmall":"{ind} is less than 1 lakh (100,000), so lakh, crore and million are not needed yet. 1 lakh = 100,000; 1 crore = 10,000,000 = 10 million.",
+  "sw.cenBig":"So {ind} = {lakh} lakh = {crore} crore = {mil} million. 1 lakh = 100,000; 1 crore = 10,000,000 = 10 million.",
+  "sw.tryCen":"Try it: add a zero to the number and watch the commas jump to new places in both ways."
  },
  es:{
   "name":"Sistemas de numeración: valor posicional y numerales",
@@ -305,7 +343,43 @@ i18n:{
   "c.in":"Indio","c.us":"Internacional","c.near":"lakh más cercano:","c.more":"+ {k} marcas más","c.hindu":"nuestras cifras","c.roman":"Romano","c.egypt":"Egipcio",
   "c.noroman":"Los romanos llegan a 3999","c.base":"en base {b}","c.digits":"{n} cifras",
   "u.roman":"{r} = {n}",
-  "c.r1":"1 lakh = 1,00,000 = 100 000","c.r2":"10 lakh = 1 millón","c.r3":"1 crore = 10 millones","c.r4":"{l} lakh = {m} millones"
+  "c.r1":"1 lakh = 1,00,000 = 100 000","c.r2":"10 lakh = 1 millón","c.r3":"1 crore = 10 millones","c.r4":"{l} lakh = {m} millones",
+  "sw.cmp1":"Dos números: {n} y {m}. ¿Cuál es mayor?",
+  "sw.cmp2":"Primero cuenta las <b>cifras</b>: más cifras significa un número mayor. Si tienen las mismas, compara cifra a cifra <b>desde la izquierda</b>.",
+  "sw.cmpLen":"{n} tiene {dl} cifras y {m} tiene {ml}, así que {big} es mayor.",
+  "sw.cmpEq":"Todas las cifras son iguales, así que los dos números son <b>iguales</b>.",
+  "sw.cmpBig":"Los dos tienen {dl} cifras. La primera cifra distinta es {a} frente a {b}, así que {n} es <b>mayor</b>.",
+  "sw.cmpSmall":"Los dos tienen {dl} cifras. La primera cifra distinta es {a} frente a {b}, así que {n} es <b>menor</b>.",
+  "sw.diff":"La diferencia (mayor menos menor): {big} − {small} = <b>{d}</b>.",
+  "sw.round":"Redondeado: {n} es unos {th} al millar más cercano y {lk} al lakh más cercano (1 lakh = 1,00,000 = 100,000).",
+  "sw.tryCmp":"Pruébalo: cambia una cifra del segundo número y mira qué cifra decide.",
+  "sw.tally1":"Un pastor hace una raya por cada oveja: {n} rayas en total.",
+  "sw.tally2":"Las <b>marcas de conteo</b> son la forma más antigua de contar. Cada quinta raya cruza las cuatro anteriores y forma <b>grupos de cinco</b> fáciles de ver.",
+  "sw.tally3one":"{n} ÷ 5 = {q} grupo de cinco y sobran {r}: {q} × 5 + {r} = {n}.",
+  "sw.tally3":"{n} ÷ 5 = {q} grupos de cinco y sobran {r}: {q} × 5 + {r} = {n}.",
+  "sw.tallyRo":"En números romanos (letras como números) {n} es {ro}.",
+  "sw.tallyNoRo":"Los números romanos llegan solo hasta 3,999, así que este número no tiene un número romano normal.",
+  "sw.tryTally":"Pruébalo: haz el número grande y verás por qué las marcas son lentas: nuestras cifras con valor posicional necesitan pocos símbolos.",
+  "sw.rom1":"Escribe {n} a la manera romana, con letras como números.",
+  "sw.rom2":"Letras romanas: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. Una letra menor <b>delante</b> de una mayor se resta: IV = 4, IX = 9, XL = 40, XC = 90.",
+  "sw.romParts":"Divídelo en partes: {parts} = {n}, así que es <b>{ro}</b>.",
+  "sw.romImp":"<b>Imposible</b>: los números romanos llegan solo hasta 3,999 (MMMCMXCIX), así que {n} no tiene un número romano normal.",
+  "sw.rom4":"Los romanos no tenían cero ni valor posicional, así que las cuentas eran difíciles. Nuestras cifras, con el cero, vinieron de la India.",
+  "sw.tryRom":"Pruébalo: pon el número en 4, 9, 40 y 90 y mira cómo aparecen las parejas que «restan».",
+  "sw.base1":"Escribe {n} en <b>base {b}</b>: contando en grupos de {b} en vez de grupos de 10.",
+  "sw.base2":"En base {b}, cada posición vale {b} veces la posición de su derecha (en base 10: unidades, decenas, centenas).",
+  "sw.base3":"{n} se escribe ({dg}) en base {b}.",
+  "sw.base3s":"{n} se escribe ({dg}) en base {b} (cada número entre \";\" es una posición).",
+  "sw.baseCheck":"Comprueba: {chk} = {n}.",
+  "sw.base4":"La base 60 sigue viva en los relojes: {n} segundos = {h} h {mi} min {s} s. Los mayas contaban en base 20 (dedos de manos y pies).",
+  "sw.tryBase":"Pruébalo: cambia la base a 2 y mira cuántas posiciones necesita el número.",
+  "sw.cen1one":"Una ciudad tiene {ind} habitante, escrito a la manera india. A la manera internacional es {intl}.",
+  "sw.cen1":"Una ciudad tiene {ind} habitantes, escrito a la manera india. A la manera internacional es {intl}.",
+  "sw.cen2":"<b>Valor posicional</b>: lo que vale una cifra depende de dónde está. Las comas separan las cifras en grupos para poder leer números grandes.",
+  "sw.cen3":"La manera india agrupa 3 cifras a la derecha y luego de 2 en 2 (mil, lakh, crore). La manera internacional siempre agrupa de 3 en 3 (mil, millón).",
+  "sw.cenSmall":"{ind} es menos de 1 lakh (100,000), así que todavía no hacen falta lakh, crore ni millón. 1 lakh = 100,000; 1 crore = 10,000,000 = 10 millones.",
+  "sw.cenBig":"Así que {ind} = {lakh} lakh = {crore} crore = {mil} millones. 1 lakh = 100,000; 1 crore = 10,000,000 = 10 millones.",
+  "sw.tryCen":"Pruébalo: añade un cero al número y mira cómo las comas saltan a nuevos sitios en las dos maneras."
  },
  hi:{
   "name":"संख्या पद्धतियाँ: स्थानीय मान और अंक",
@@ -353,7 +427,43 @@ i18n:{
   "c.in":"भारतीय","c.us":"अंतर्राष्ट्रीय","c.near":"निकटतम लाख:","c.more":"+ {k} और चिह्न","c.hindu":"हमारे अंक","c.roman":"रोमन","c.egypt":"मिस्री",
   "c.noroman":"रोमन अंक 3999 तक ही","c.base":"आधार {b}","c.digits":"{n} अंक",
   "u.roman":"{r} = {n}",
-  "c.r1":"1 लाख = 1,00,000 = 100 हज़ार","c.r2":"10 लाख = 1 मिलियन","c.r3":"1 करोड़ = 10 मिलियन","c.r4":"{l} लाख = {m} मिलियन"
+  "c.r1":"1 लाख = 1,00,000 = 100 हज़ार","c.r2":"10 लाख = 1 मिलियन","c.r3":"1 करोड़ = 10 मिलियन","c.r4":"{l} लाख = {m} मिलियन",
+  "sw.cmp1":"दो संख्याएँ: {n} और {m}। कौन-सी बड़ी है?",
+  "sw.cmp2":"पहले <b>अंक</b> गिनिए: ज़्यादा अंक मतलब बड़ी संख्या। अगर अंक बराबर हों, तो <b>बाईं ओर से</b> एक-एक अंक की तुलना कीजिए।",
+  "sw.cmpLen":"{n} में {dl} अंक हैं और {m} में {ml}, इसलिए {big} बड़ी है।",
+  "sw.cmpEq":"हर अंक एक जैसा है, इसलिए दोनों संख्याएँ <b>बराबर</b> हैं।",
+  "sw.cmpBig":"दोनों में {dl} अंक हैं। पहला अलग अंक {a} बनाम {b} है, इसलिए {n} <b>बड़ी</b> है।",
+  "sw.cmpSmall":"दोनों में {dl} अंक हैं। पहला अलग अंक {a} बनाम {b} है, इसलिए {n} <b>छोटी</b> है।",
+  "sw.diff":"अंतर (बड़ी घटा छोटी): {big} − {small} = <b>{d}</b>।",
+  "sw.round":"पूर्णांकन: {n} निकटतम हज़ार तक लगभग {th} है, और निकटतम लाख तक {lk} (1 लाख = 1,00,000 = 100,000)।",
+  "sw.tryCmp":"करके देखिए: दूसरी संख्या का एक अंक बदलिए और देखिए कि कौन-सा अंक फ़ैसला करता है।",
+  "sw.tally1":"एक चरवाहा हर भेड़ के लिए एक लकीर खींचता है: कुल {n} लकीरें।",
+  "sw.tally2":"<b>मिलान चिह्न</b> गिनने का सबसे पुराना तरीका है। हर पाँचवीं लकीर पहले की चार को काटती है, जिससे पाँच-पाँच के आसान <b>समूह</b> बनते हैं।",
+  "sw.tally3one":"{n} ÷ 5 = पाँच का {q} समूह, और {r} बचे: {q} × 5 + {r} = {n}।",
+  "sw.tally3":"{n} ÷ 5 = पाँच के {q} समूह, और {r} बचे: {q} × 5 + {r} = {n}।",
+  "sw.tallyRo":"रोमन अंकों में (अक्षर संख्याओं की तरह) {n} = {ro}।",
+  "sw.tallyNoRo":"रोमन अंक 3,999 पर रुक जाते हैं, इसलिए इस संख्या का कोई सामान्य रोमन अंक नहीं है।",
+  "sw.tryTally":"करके देखिए: संख्या बड़ी कीजिए और देखिए कि मिलान चिह्न धीमे क्यों हैं: हमारे स्थानीय मान वाले अंकों को बस कुछ ही चिह्न चाहिए।",
+  "sw.rom1":"{n} को रोमन तरीके से लिखिए, अक्षरों को संख्याओं की तरह।",
+  "sw.rom2":"रोमन अक्षर: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000। बड़े अक्षर से <b>पहले</b> आया छोटा अक्षर घटाया जाता है: IV = 4, IX = 9, XL = 40, XC = 90।",
+  "sw.romParts":"इसे भागों में तोड़िए: {parts} = {n}, इसलिए यह <b>{ro}</b> है।",
+  "sw.romImp":"<b>असंभव</b>: रोमन अंक 3,999 (MMMCMXCIX) पर रुक जाते हैं, इसलिए {n} का कोई सामान्य रोमन अंक नहीं है।",
+  "sw.rom4":"रोमन लोगों के पास न शून्य था, न स्थानीय मान, इसलिए हिसाब कठिन था। शून्य वाले हमारे अंक भारत से आए।",
+  "sw.tryRom":"करके देखिए: संख्या 4, 9, 40 और 90 कीजिए और \"घटाने\" वाले जोड़े बनते देखिए।",
+  "sw.base1":"{n} को <b>आधार {b}</b> में लिखिए: 10 के समूहों की जगह {b} के समूहों में गिनना।",
+  "sw.base2":"आधार {b} में हर स्थान अपने दाईं ओर वाले स्थान का {b} गुना होता है (आधार 10 में: इकाई, दहाई, सैकड़ा)।",
+  "sw.base3":"आधार {b} में {n} बन जाता है ({dg})।",
+  "sw.base3s":"आधार {b} में {n} बन जाता है ({dg}) (\";\" के बीच की हर संख्या एक स्थान है)।",
+  "sw.baseCheck":"जाँच: {chk} = {n}।",
+  "sw.base4":"आधार 60 घड़ियों में आज भी है: {n} सेकंड = {h} h {mi} min {s} s। माया लोग आधार 20 में गिनते थे (हाथ-पैर की उँगलियाँ)।",
+  "sw.tryBase":"करके देखिए: आधार को 2 कीजिए और देखिए कि संख्या को कितने स्थान चाहिए।",
+  "sw.cen1one":"एक शहर में {ind} व्यक्ति है, भारतीय तरीके से लिखा। अंतर्राष्ट्रीय तरीके से यह {intl} है।",
+  "sw.cen1":"एक शहर में {ind} लोग हैं, भारतीय तरीके से लिखा। अंतर्राष्ट्रीय तरीके से यह {intl} है।",
+  "sw.cen2":"<b>स्थानीय मान</b>: किसी अंक का मान इस पर निर्भर है कि वह कहाँ खड़ा है। अल्पविराम अंकों को समूहों में बाँटते हैं ताकि हम बड़ी संख्याएँ पढ़ सकें।",
+  "sw.cen3":"भारतीय तरीका दाईं ओर 3 अंकों का समूह बनाता है, फिर 2-2 का (हज़ार, लाख, करोड़)। अंतर्राष्ट्रीय तरीका हमेशा 3-3 का समूह बनाता है (हज़ार, मिलियन)।",
+  "sw.cenSmall":"{ind} 1 लाख (100,000) से कम है, इसलिए अभी लाख, करोड़ और मिलियन की ज़रूरत नहीं। 1 लाख = 100,000; 1 करोड़ = 10,000,000 = 10 मिलियन।",
+  "sw.cenBig":"तो {ind} = {lakh} लाख = {crore} करोड़ = {mil} मिलियन। 1 लाख = 100,000; 1 करोड़ = 10,000,000 = 10 मिलियन।",
+  "sw.tryCen":"करके देखिए: संख्या में एक शून्य जोड़िए और दोनों तरीकों में अल्पविरामों को नई जगह कूदते देखिए।"
  },
  te:{
   "name":"సంఖ్యా పద్ధతులు: స్థాన విలువ, అంకెలు",
@@ -401,7 +511,43 @@ i18n:{
   "c.in":"భారతీయ","c.us":"అంతర్జాతీయ","c.near":"సమీప లక్ష:","c.more":"+ ఇంకా {k} గీతలు","c.hindu":"మన అంకెలు","c.roman":"రోమన్","c.egypt":"ఈజిప్టు",
   "c.noroman":"రోమన్ అంకెలు 3999 వరకే","c.base":"ఆధారం {b}","c.digits":"{n} అంకెలు",
   "u.roman":"{r} = {n}",
-  "c.r1":"1 లక్ష = 1,00,000 = 100 వేలు","c.r2":"10 లక్షలు = 1 మిలియన్","c.r3":"1 కోటి = 10 మిలియన్లు","c.r4":"{l} లక్షలు = {m} మిలియన్లు"
+  "c.r1":"1 లక్ష = 1,00,000 = 100 వేలు","c.r2":"10 లక్షలు = 1 మిలియన్","c.r3":"1 కోటి = 10 మిలియన్లు","c.r4":"{l} లక్షలు = {m} మిలియన్లు",
+  "sw.cmp1":"రెండు సంఖ్యలు: {n}, {m}. ఏది పెద్దది?",
+  "sw.cmp2":"ముందు <b>అంకెలను</b> లెక్కించండి: ఎక్కువ అంకెలు అంటే పెద్ద సంఖ్య. అంకెల సంఖ్య సమానమైతే, <b>ఎడమ నుంచి</b> ఒక్కో అంకెను పోల్చండి.",
+  "sw.cmpLen":"{n} అనే సంఖ్యలో అంకెలు {dl}, {m} అనే సంఖ్యలో అంకెలు {ml}; కాబట్టి {big} పెద్దది.",
+  "sw.cmpEq":"ప్రతి అంకె ఒకటే, కాబట్టి రెండు సంఖ్యలూ <b>సమానం</b>.",
+  "sw.cmpBig":"రెండింటిలోనూ అంకెలు {dl}. మొదటగా తేడా వచ్చే అంకెలు {a}, {b}; కాబట్టి {n} <b>పెద్దది</b>.",
+  "sw.cmpSmall":"రెండింటిలోనూ అంకెలు {dl}. మొదటగా తేడా వచ్చే అంకెలు {a}, {b}; కాబట్టి {n} <b>చిన్నది</b>.",
+  "sw.diff":"తేడా (పెద్దది తీసివేత చిన్నది): {big} − {small} = <b>{d}</b>.",
+  "sw.round":"సన్నిహితంగా: దగ్గరి వేలకు {n} సుమారు {th}, దగ్గరి లక్షకు {lk} (1 లక్ష = 1,00,000 = 100,000).",
+  "sw.tryCmp":"ప్రయత్నించండి: రెండో సంఖ్యలో ఒక అంకెను మార్చి, ఏ అంకె నిర్ణయిస్తుందో చూడండి.",
+  "sw.tally1":"ఒక గొర్రెల కాపరి ప్రతి గొర్రెకు ఒక గీత గీస్తాడు: మొత్తం గీతలు {n}.",
+  "sw.tally2":"<b>గీతల లెక్క</b> లెక్కపెట్టడానికి అతి పాత పద్ధతి. ప్రతి ఐదో గీత ముందున్న నాలుగింటినీ అడ్డంగా కొడుతుంది, దాంతో సులభంగా కనిపించే <b>ఐదేసి గుంపులు</b> ఏర్పడతాయి.",
+  "sw.tally3one":"{n} ÷ 5 = ఐదేసి గుంపులు {q}, మిగిలినవి {r}: {q} × 5 + {r} = {n}.",
+  "sw.tally3":"{n} ÷ 5 = ఐదేసి గుంపులు {q}, మిగిలినవి {r}: {q} × 5 + {r} = {n}.",
+  "sw.tallyRo":"రోమన్ సంఖ్యల్లో (అక్షరాలే సంఖ్యలు) {n} = {ro}.",
+  "sw.tallyNoRo":"రోమన్ సంఖ్యలు 3,999 వద్ద ఆగిపోతాయి, కాబట్టి ఈ సంఖ్యకు సాధారణ రోమన్ రూపం లేదు.",
+  "sw.tryTally":"ప్రయత్నించండి: సంఖ్యను పెద్దది చేసి, గీతల లెక్క ఎందుకు నెమ్మదో చూడండి: మన స్థాన విలువ అంకెలకు కొన్ని గుర్తులే చాలు.",
+  "sw.rom1":"{n} అనే సంఖ్యను రోమన్ పద్ధతిలో, అక్షరాలను సంఖ్యలుగా వాడి రాయండి.",
+  "sw.rom2":"రోమన్ అక్షరాలు: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. పెద్ద అక్షరం <b>ముందు</b> వచ్చే చిన్న అక్షరాన్ని తీసివేస్తారు: IV = 4, IX = 9, XL = 40, XC = 90.",
+  "sw.romParts":"భాగాలుగా విడగొట్టండి: {parts} = {n}, కాబట్టి ఇది <b>{ro}</b>.",
+  "sw.romImp":"<b>అసాధ్యం</b>: రోమన్ సంఖ్యలు 3,999 (MMMCMXCIX) వద్ద ఆగిపోతాయి, కాబట్టి {n} అనే సంఖ్యకు సాధారణ రోమన్ రూపం లేదు.",
+  "sw.rom4":"రోమన్లకు సున్నా గానీ, స్థాన విలువ గానీ లేవు, కాబట్టి లెక్కలు కష్టంగా ఉండేవి. సున్నాతో కూడిన మన అంకెలు భారతదేశం నుంచి వచ్చాయి.",
+  "sw.tryRom":"ప్రయత్నించండి: సంఖ్యను 4, 9, 40, 90 చేసి \"తీసివేత\" జతలు కనిపించడం చూడండి.",
+  "sw.base1":"{n} అనే సంఖ్యను <b>ఆధారం {b}</b> పద్ధతిలో రాయండి: 10 గుంపుల బదులు {b} గుంపులుగా లెక్కించడం.",
+  "sw.base2":"ఆధారం {b} పద్ధతిలో ప్రతి స్థానం దాని కుడి వైపు స్థానానికి {b} రెట్లు విలువ (ఆధారం 10 లో: ఒకట్లు, పదులు, వందలు).",
+  "sw.base3":"ఆధారం {b} పద్ధతిలో {n} అనే సంఖ్య ({dg}) అవుతుంది.",
+  "sw.base3s":"ఆధారం {b} పద్ధతిలో {n} అనే సంఖ్య ({dg}) అవుతుంది (\";\" మధ్య ఉన్న ప్రతి సంఖ్య ఒక స్థానం).",
+  "sw.baseCheck":"సరిచూడండి: {chk} = {n}.",
+  "sw.base4":"ఆధారం 60 గడియారాల్లో ఇంకా బతికే ఉంది: {n} సెకన్లు = {h} h {mi} min {s} s. మాయన్లు ఆధారం 20 లో లెక్కించారు (చేతి, కాలి వేళ్లు).",
+  "sw.tryBase":"ప్రయత్నించండి: ఆధారాన్ని 2 చేసి, సంఖ్యకు ఎన్ని స్థానాలు కావాలో చూడండి.",
+  "sw.cen1one":"ఒక నగర జనాభా భారతీయ పద్ధతిలో {ind}. అంతర్జాతీయ పద్ధతిలో ఇది {intl}.",
+  "sw.cen1":"ఒక నగర జనాభా భారతీయ పద్ధతిలో {ind}. అంతర్జాతీయ పద్ధతిలో ఇది {intl}.",
+  "sw.cen2":"<b>స్థాన విలువ</b>: ఒక అంకె విలువ అది ఎక్కడ ఉందో దానిపై ఆధారపడుతుంది. పెద్ద సంఖ్యలు చదవడానికి కామాలు అంకెలను గుంపులుగా విడదీస్తాయి.",
+  "sw.cen3":"భారతీయ పద్ధతి కుడి వైపు 3 అంకెల గుంపు చేసి, తర్వాత రెండేసి చొప్పున గుంపులు చేస్తుంది (వేలు, లక్షలు, కోట్లు). అంతర్జాతీయ పద్ధతి ఎప్పుడూ మూడేసి చొప్పున గుంపులు చేస్తుంది (వేలు, మిలియన్లు).",
+  "sw.cenSmall":"{ind} అనేది 1 లక్ష (100,000) కంటే తక్కువ, కాబట్టి లక్ష, కోటి, మిలియన్ ఇంకా అవసరం లేదు. 1 లక్ష = 100,000; 1 కోటి = 10,000,000 = 10 మిలియన్లు.",
+  "sw.cenBig":"కాబట్టి {ind} = {lakh} లక్షలు = {crore} కోట్లు = {mil} మిలియన్లు. 1 లక్ష = 100,000; 1 కోటి = 10,000,000 = 10 మిలియన్లు.",
+  "sw.tryCen":"ప్రయత్నించండి: సంఖ్యకు ఒక సున్నా కలిపి, రెండు పద్ధతుల్లోనూ కామాలు కొత్త చోట్లకు దూకడం చూడండి."
  },
  ta:{
   "name":"எண் முறைகள்: இட மதிப்பும் எண்ணுருக்களும்",
@@ -449,7 +595,43 @@ i18n:{
   "c.in":"இந்திய","c.us":"பன்னாட்டு","c.near":"அருகிலுள்ள லட்சம்:","c.more":"+ மேலும் {k} கோடுகள்","c.hindu":"நம் இலக்கங்கள்","c.roman":"ரோமன்","c.egypt":"எகிப்திய",
   "c.noroman":"ரோமன் எண்ணுரு 3999 வரை","c.base":"அடிமானம் {b}","c.digits":"{n} இலக்கங்கள்",
   "u.roman":"{r} = {n}",
-  "c.r1":"1 லட்சம் = 1,00,000 = 100 ஆயிரம்","c.r2":"10 லட்சம் = 1 மில்லியன்","c.r3":"1 கோடி = 10 மில்லியன்","c.r4":"{l} லட்சம் = {m} மில்லியன்"
+  "c.r1":"1 லட்சம் = 1,00,000 = 100 ஆயிரம்","c.r2":"10 லட்சம் = 1 மில்லியன்","c.r3":"1 கோடி = 10 மில்லியன்","c.r4":"{l} லட்சம் = {m} மில்லியன்",
+  "sw.cmp1":"இரண்டு எண்கள்: {n}, {m}. எது பெரியது?",
+  "sw.cmp2":"முதலில் <b>இலக்கங்களை</b> எண்ணுங்கள்: அதிக இலக்கங்கள் என்றால் பெரிய எண். இலக்கங்களின் எண்ணிக்கை சமமானால், <b>இடமிருந்து</b> ஒவ்வோர் இலக்கமாக ஒப்பிடுங்கள்.",
+  "sw.cmpLen":"{n} என்ற எண்ணில் இலக்கங்கள் {dl}, {m} என்ற எண்ணில் இலக்கங்கள் {ml}; எனவே {big} பெரியது.",
+  "sw.cmpEq":"ஒவ்வோர் இலக்கமும் ஒன்றே, எனவே இரு எண்களும் <b>சமம்</b>.",
+  "sw.cmpBig":"இரண்டிலும் இலக்கங்கள் {dl}. முதலில் வேறுபடும் இலக்கங்கள் {a}, {b}; எனவே {n} <b>பெரியது</b>.",
+  "sw.cmpSmall":"இரண்டிலும் இலக்கங்கள் {dl}. முதலில் வேறுபடும் இலக்கங்கள் {a}, {b}; எனவே {n} <b>சிறியது</b>.",
+  "sw.diff":"வித்தியாசம் (பெரியது கழித்தல் சிறியது): {big} − {small} = <b>{d}</b>.",
+  "sw.round":"முழுமையாக்கல்: அருகிலுள்ள ஆயிரத்துக்கு {n} சுமார் {th}, அருகிலுள்ள லட்சத்துக்கு {lk} (1 லட்சம் = 1,00,000 = 100,000).",
+  "sw.tryCmp":"முயன்று பாருங்கள்: இரண்டாவது எண்ணில் ஓர் இலக்கத்தை மாற்றி, எந்த இலக்கம் முடிவு செய்கிறது என்று பாருங்கள்.",
+  "sw.tally1":"ஓர் ஆடு மேய்ப்பவர் ஒவ்வோர் ஆட்டுக்கும் ஒரு கோடு போடுகிறார்: மொத்தக் கோடுகள் {n}.",
+  "sw.tally2":"<b>எண்ணிக்கைக் கோடுகள்</b> எண்ணுவதற்கான மிகப் பழைய வழி. ஒவ்வோர் ஐந்தாவது கோடும் முந்தைய நான்கையும் குறுக்காக வெட்டுகிறது, இதனால் எளிதான <b>ஐந்து ஐந்து குழுக்கள்</b> உருவாகின்றன.",
+  "sw.tally3one":"{n} ÷ 5 = ஐந்து ஐந்தான குழுக்கள் {q}, மீதி {r}: {q} × 5 + {r} = {n}.",
+  "sw.tally3":"{n} ÷ 5 = ஐந்து ஐந்தான குழுக்கள் {q}, மீதி {r}: {q} × 5 + {r} = {n}.",
+  "sw.tallyRo":"ரோமன் எண்ணுருக்களில் (எழுத்துகளே எண்கள்) {n} = {ro}.",
+  "sw.tallyNoRo":"ரோமன் எண்ணுருக்கள் 3,999 வரை மட்டுமே, எனவே இந்த எண்ணுக்குச் சாதாரண ரோமன் வடிவம் இல்லை.",
+  "sw.tryTally":"முயன்று பாருங்கள்: எண்ணைப் பெரிதாக்கி, எண்ணிக்கைக் கோடுகள் ஏன் மெதுவானவை என்று பாருங்கள்: நம் இட மதிப்பு இலக்கங்களுக்குச் சில குறியீடுகளே போதும்.",
+  "sw.rom1":"{n} என்பதை ரோமன் முறையில், எழுத்துகளை எண்களாகக் கொண்டு எழுதுங்கள்.",
+  "sw.rom2":"ரோமன் எழுத்துகள்: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. பெரிய எழுத்துக்கு <b>முன்</b> வரும் சிறிய எழுத்து கழிக்கப்படும்: IV = 4, IX = 9, XL = 40, XC = 90.",
+  "sw.romParts":"பகுதிகளாகப் பிரியுங்கள்: {parts} = {n}, எனவே இது <b>{ro}</b>.",
+  "sw.romImp":"<b>இயலாது</b>: ரோமன் எண்ணுருக்கள் 3,999 (MMMCMXCIX) வரை மட்டுமே, எனவே {n} என்பதற்குச் சாதாரண ரோமன் வடிவம் இல்லை.",
+  "sw.rom4":"ரோமானியர்களிடம் பூஜ்ஜியமும் இல்லை, இட மதிப்பும் இல்லை, எனவே கணக்குகள் கடினமாக இருந்தன. பூஜ்ஜியத்துடன் கூடிய நம் இலக்கங்கள் இந்தியாவிலிருந்து வந்தவை.",
+  "sw.tryRom":"முயன்று பாருங்கள்: எண்ணை 4, 9, 40, 90 ஆக்கி, \"கழித்தல்\" ஜோடிகள் தோன்றுவதைப் பாருங்கள்.",
+  "sw.base1":"{n} என்பதை <b>அடிமானம் {b}</b> முறையில் எழுதுங்கள்: 10 குழுக்களுக்குப் பதிலாக {b} குழுக்களாக எண்ணுவது.",
+  "sw.base2":"அடிமானம் {b} முறையில் ஒவ்வோர் இடமும் அதன் வலப்பக்க இடத்தைப் போல {b} மடங்கு மதிப்புடையது (அடிமானம் 10 இல்: ஒன்றுகள், பத்துகள், நூறுகள்).",
+  "sw.base3":"அடிமானம் {b} முறையில் {n} என்பது ({dg}) ஆகிறது.",
+  "sw.base3s":"அடிமானம் {b} முறையில் {n} என்பது ({dg}) ஆகிறது (\";\" இடையே உள்ள ஒவ்வோர் எண்ணும் ஓர் இடம்).",
+  "sw.baseCheck":"சரிபாருங்கள்: {chk} = {n}.",
+  "sw.base4":"அடிமானம் 60 கடிகாரங்களில் இன்னும் வாழ்கிறது: {n} விநாடிகள் = {h} h {mi} min {s} s. மாயா மக்கள் அடிமானம் 20 இல் எண்ணினர் (கை, கால் விரல்கள்).",
+  "sw.tryBase":"முயன்று பாருங்கள்: அடிமானத்தை 2 ஆக்கி, எண்ணுக்கு எத்தனை இடங்கள் தேவை என்று பாருங்கள்.",
+  "sw.cen1one":"ஒரு நகரின் மக்கள்தொகை இந்திய முறையில் {ind}. பன்னாட்டு முறையில் இது {intl}.",
+  "sw.cen1":"ஒரு நகரின் மக்கள்தொகை இந்திய முறையில் {ind}. பன்னாட்டு முறையில் இது {intl}.",
+  "sw.cen2":"<b>இட மதிப்பு</b>: ஓர் இலக்கத்தின் மதிப்பு அது எங்கே நிற்கிறது என்பதைப் பொறுத்தது. பெரிய எண்களைப் படிக்க, காற்புள்ளிகள் இலக்கங்களைக் குழுக்களாகப் பிரிக்கின்றன.",
+  "sw.cen3":"இந்திய முறை வலப்பக்கம் 3 இலக்கக் குழு அமைத்து, பிறகு இரண்டு இரண்டாகக் குழுக்கள் அமைக்கிறது (ஆயிரம், லட்சம், கோடி). பன்னாட்டு முறை எப்போதும் மூன்று மூன்றாகக் குழுக்கள் அமைக்கிறது (ஆயிரம், மில்லியன்).",
+  "sw.cenSmall":"{ind} என்பது 1 லட்சத்தை (100,000) விடக் குறைவு, எனவே லட்சம், கோடி, மில்லியன் இன்னும் தேவையில்லை. 1 லட்சம் = 100,000; 1 கோடி = 10,000,000 = 10 மில்லியன்.",
+  "sw.cenBig":"எனவே {ind} = {lakh} லட்சம் = {crore} கோடி = {mil} மில்லியன். 1 லட்சம் = 100,000; 1 கோடி = 10,000,000 = 10 மில்லியன்.",
+  "sw.tryCen":"முயன்று பாருங்கள்: எண்ணில் ஒரு பூஜ்ஜியம் சேர்த்து, இரு முறைகளிலும் காற்புள்ளிகள் புதிய இடங்களுக்குத் தாவுவதைப் பாருங்கள்."
  },
  kn:{
   "name":"ಸಂಖ್ಯಾ ಪದ್ಧತಿಗಳು: ಸ್ಥಾನ ಬೆಲೆ ಮತ್ತು ಅಂಕಿಗಳು",
@@ -497,7 +679,43 @@ i18n:{
   "c.in":"ಭಾರತೀಯ","c.us":"ಅಂತರರಾಷ್ಟ್ರೀಯ","c.near":"ಹತ್ತಿರದ ಲಕ್ಷ:","c.more":"+ ಇನ್ನೂ {k} ಗೆರೆಗಳು","c.hindu":"ನಮ್ಮ ಅಂಕಿಗಳು","c.roman":"ರೋಮನ್","c.egypt":"ಈಜಿಪ್ಟ್",
   "c.noroman":"ರೋಮನ್ ಅಂಕಿಗಳು 3999 ರವರೆಗೆ","c.base":"ಆಧಾರ {b}","c.digits":"{n} ಅಂಕಿಗಳು",
   "u.roman":"{r} = {n}",
-  "c.r1":"1 ಲಕ್ಷ = 1,00,000 = 100 ಸಾವಿರ","c.r2":"10 ಲಕ್ಷ = 1 ಮಿಲಿಯನ್","c.r3":"1 ಕೋಟಿ = 10 ಮಿಲಿಯನ್","c.r4":"{l} ಲಕ್ಷ = {m} ಮಿಲಿಯನ್"
+  "c.r1":"1 ಲಕ್ಷ = 1,00,000 = 100 ಸಾವಿರ","c.r2":"10 ಲಕ್ಷ = 1 ಮಿಲಿಯನ್","c.r3":"1 ಕೋಟಿ = 10 ಮಿಲಿಯನ್","c.r4":"{l} ಲಕ್ಷ = {m} ಮಿಲಿಯನ್",
+  "sw.cmp1":"ಎರಡು ಸಂಖ್ಯೆಗಳು: {n} ಮತ್ತು {m}. ಯಾವುದು ದೊಡ್ಡದು?",
+  "sw.cmp2":"ಮೊದಲು <b>ಅಂಕಿಗಳನ್ನು</b> ಎಣಿಸಿ: ಹೆಚ್ಚು ಅಂಕಿಗಳು ಎಂದರೆ ದೊಡ್ಡ ಸಂಖ್ಯೆ. ಅಂಕಿಗಳ ಸಂಖ್ಯೆ ಸಮವಾದರೆ, <b>ಎಡದಿಂದ</b> ಒಂದೊಂದೇ ಅಂಕಿಯನ್ನು ಹೋಲಿಸಿ.",
+  "sw.cmpLen":"{n} ಎಂಬುದರಲ್ಲಿ ಅಂಕಿಗಳು {dl}, {m} ಎಂಬುದರಲ್ಲಿ ಅಂಕಿಗಳು {ml}; ಆದ್ದರಿಂದ {big} ದೊಡ್ಡದು.",
+  "sw.cmpEq":"ಪ್ರತಿ ಅಂಕಿಯೂ ಒಂದೇ, ಆದ್ದರಿಂದ ಎರಡೂ ಸಂಖ್ಯೆಗಳು <b>ಸಮ</b>.",
+  "sw.cmpBig":"ಎರಡರಲ್ಲೂ ಅಂಕಿಗಳು {dl}. ಮೊದಲು ಬೇರೆಯಾಗುವ ಅಂಕಿಗಳು {a} ಮತ್ತು {b}; ಆದ್ದರಿಂದ {n} <b>ದೊಡ್ಡದು</b>.",
+  "sw.cmpSmall":"ಎರಡರಲ್ಲೂ ಅಂಕಿಗಳು {dl}. ಮೊದಲು ಬೇರೆಯಾಗುವ ಅಂಕಿಗಳು {a} ಮತ್ತು {b}; ಆದ್ದರಿಂದ {n} <b>ಚಿಕ್ಕದು</b>.",
+  "sw.diff":"ವ್ಯತ್ಯಾಸ (ದೊಡ್ಡದು ಕಳೆ ಚಿಕ್ಕದು): {big} − {small} = <b>{d}</b>.",
+  "sw.round":"ಪೂರ್ಣಾಂಕಗೊಳಿಸಿದಾಗ: ಹತ್ತಿರದ ಸಾವಿರಕ್ಕೆ {n} ಸುಮಾರು {th}, ಹತ್ತಿರದ ಲಕ್ಷಕ್ಕೆ {lk} (1 ಲಕ್ಷ = 1,00,000 = 100,000).",
+  "sw.tryCmp":"ಪ್ರಯತ್ನಿಸಿ: ಎರಡನೇ ಸಂಖ್ಯೆಯ ಒಂದು ಅಂಕಿಯನ್ನು ಬದಲಿಸಿ, ಯಾವ ಅಂಕಿ ನಿರ್ಧರಿಸುತ್ತದೆ ಎಂದು ನೋಡಿ.",
+  "sw.tally1":"ಒಬ್ಬ ಕುರುಬ ಪ್ರತಿ ಕುರಿಗೆ ಒಂದು ಗೆರೆ ಎಳೆಯುತ್ತಾನೆ: ಒಟ್ಟು ಗೆರೆಗಳು {n}.",
+  "sw.tally2":"<b>ಎಣಿಕೆಯ ಗೆರೆಗಳು</b> ಎಣಿಸುವ ಅತಿ ಹಳೆಯ ವಿಧಾನ. ಪ್ರತಿ ಐದನೇ ಗೆರೆ ಹಿಂದಿನ ನಾಲ್ಕನ್ನೂ ಅಡ್ಡಲಾಗಿ ಕತ್ತರಿಸುತ್ತದೆ, ಇದರಿಂದ ಸುಲಭವಾದ <b>ಐದೈದರ ಗುಂಪುಗಳು</b> ಆಗುತ್ತವೆ.",
+  "sw.tally3one":"{n} ÷ 5 = ಐದೈದರ ಗುಂಪುಗಳು {q}, ಉಳಿದವು {r}: {q} × 5 + {r} = {n}.",
+  "sw.tally3":"{n} ÷ 5 = ಐದೈದರ ಗುಂಪುಗಳು {q}, ಉಳಿದವು {r}: {q} × 5 + {r} = {n}.",
+  "sw.tallyRo":"ರೋಮನ್ ಅಂಕಿಗಳಲ್ಲಿ (ಅಕ್ಷರಗಳೇ ಸಂಖ್ಯೆಗಳು) {n} = {ro}.",
+  "sw.tallyNoRo":"ರೋಮನ್ ಅಂಕಿಗಳು 3,999 ರವರೆಗೆ ಮಾತ್ರ, ಆದ್ದರಿಂದ ಈ ಸಂಖ್ಯೆಗೆ ಸಾಮಾನ್ಯ ರೋಮನ್ ರೂಪವಿಲ್ಲ.",
+  "sw.tryTally":"ಪ್ರಯತ್ನಿಸಿ: ಸಂಖ್ಯೆಯನ್ನು ದೊಡ್ಡದಾಗಿಸಿ, ಎಣಿಕೆಯ ಗೆರೆಗಳು ಏಕೆ ನಿಧಾನ ಎಂದು ನೋಡಿ: ನಮ್ಮ ಸ್ಥಾನ ಬೆಲೆಯ ಅಂಕಿಗಳಿಗೆ ಕೆಲವೇ ಚಿಹ್ನೆಗಳು ಸಾಕು.",
+  "sw.rom1":"{n} ಎಂಬುದನ್ನು ರೋಮನ್ ರೀತಿಯಲ್ಲಿ, ಅಕ್ಷರಗಳನ್ನು ಸಂಖ್ಯೆಗಳಾಗಿ ಬಳಸಿ ಬರೆಯಿರಿ.",
+  "sw.rom2":"ರೋಮನ್ ಅಕ್ಷರಗಳು: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000. ದೊಡ್ಡ ಅಕ್ಷರದ <b>ಮೊದಲು</b> ಬರುವ ಚಿಕ್ಕ ಅಕ್ಷರವನ್ನು ಕಳೆಯಲಾಗುತ್ತದೆ: IV = 4, IX = 9, XL = 40, XC = 90.",
+  "sw.romParts":"ಭಾಗಗಳಾಗಿ ಒಡೆಯಿರಿ: {parts} = {n}, ಆದ್ದರಿಂದ ಇದು <b>{ro}</b>.",
+  "sw.romImp":"<b>ಅಸಾಧ್ಯ</b>: ರೋಮನ್ ಅಂಕಿಗಳು 3,999 (MMMCMXCIX) ರವರೆಗೆ ಮಾತ್ರ, ಆದ್ದರಿಂದ {n} ಎಂಬುದಕ್ಕೆ ಸಾಮಾನ್ಯ ರೋಮನ್ ರೂಪವಿಲ್ಲ.",
+  "sw.rom4":"ರೋಮನ್ನರ ಬಳಿ ಸೊನ್ನೆಯೂ ಇರಲಿಲ್ಲ, ಸ್ಥಾನ ಬೆಲೆಯೂ ಇರಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಲೆಕ್ಕಗಳು ಕಷ್ಟವಾಗಿದ್ದವು. ಸೊನ್ನೆಯಿರುವ ನಮ್ಮ ಅಂಕಿಗಳು ಭಾರತದಿಂದ ಬಂದವು.",
+  "sw.tryRom":"ಪ್ರಯತ್ನಿಸಿ: ಸಂಖ್ಯೆಯನ್ನು 4, 9, 40 ಮತ್ತು 90 ಮಾಡಿ, \"ಕಳೆಯುವ\" ಜೋಡಿಗಳು ಕಾಣುವುದನ್ನು ನೋಡಿ.",
+  "sw.base1":"{n} ಎಂಬುದನ್ನು <b>ಆಧಾರ {b}</b> ಪದ್ಧತಿಯಲ್ಲಿ ಬರೆಯಿರಿ: 10 ರ ಗುಂಪುಗಳ ಬದಲು {b} ಸಂಖ್ಯೆಯ ಗುಂಪುಗಳಲ್ಲಿ ಎಣಿಸುವುದು.",
+  "sw.base2":"ಆಧಾರ {b} ಪದ್ಧತಿಯಲ್ಲಿ ಪ್ರತಿ ಸ್ಥಾನದ ಬೆಲೆ ಅದರ ಬಲಗಡೆಯ ಸ್ಥಾನದ {b} ಪಟ್ಟು (ಆಧಾರ 10 ರಲ್ಲಿ: ಬಿಡಿ, ಹತ್ತು, ನೂರು).",
+  "sw.base3":"ಆಧಾರ {b} ಪದ್ಧತಿಯಲ್ಲಿ {n} ಎಂಬುದು ({dg}) ಆಗುತ್ತದೆ.",
+  "sw.base3s":"ಆಧಾರ {b} ಪದ್ಧತಿಯಲ್ಲಿ {n} ಎಂಬುದು ({dg}) ಆಗುತ್ತದೆ (\";\" ನಡುವಿನ ಪ್ರತಿ ಸಂಖ್ಯೆ ಒಂದು ಸ್ಥಾನ).",
+  "sw.baseCheck":"ಪರಿಶೀಲಿಸಿ: {chk} = {n}.",
+  "sw.base4":"ಆಧಾರ 60 ಗಡಿಯಾರಗಳಲ್ಲಿ ಇನ್ನೂ ಬದುಕಿದೆ: {n} ಸೆಕೆಂಡುಗಳು = {h} h {mi} min {s} s. ಮಾಯಾ ಜನರು ಆಧಾರ 20 ರಲ್ಲಿ ಎಣಿಸುತ್ತಿದ್ದರು (ಕೈ ಮತ್ತು ಕಾಲಿನ ಬೆರಳುಗಳು).",
+  "sw.tryBase":"ಪ್ರಯತ್ನಿಸಿ: ಆಧಾರವನ್ನು 2 ಮಾಡಿ, ಸಂಖ್ಯೆಗೆ ಎಷ್ಟು ಸ್ಥಾನಗಳು ಬೇಕು ಎಂದು ನೋಡಿ.",
+  "sw.cen1one":"ಒಂದು ನಗರದ ಜನಸಂಖ್ಯೆ ಭಾರತೀಯ ರೀತಿಯಲ್ಲಿ {ind}. ಅಂತರರಾಷ್ಟ್ರೀಯ ರೀತಿಯಲ್ಲಿ ಇದು {intl}.",
+  "sw.cen1":"ಒಂದು ನಗರದ ಜನಸಂಖ್ಯೆ ಭಾರತೀಯ ರೀತಿಯಲ್ಲಿ {ind}. ಅಂತರರಾಷ್ಟ್ರೀಯ ರೀತಿಯಲ್ಲಿ ಇದು {intl}.",
+  "sw.cen2":"<b>ಸ್ಥಾನ ಬೆಲೆ</b>: ಒಂದು ಅಂಕಿಯ ಬೆಲೆ ಅದು ಎಲ್ಲಿ ನಿಂತಿದೆ ಎಂಬುದನ್ನು ಅವಲಂಬಿಸಿದೆ. ದೊಡ್ಡ ಸಂಖ್ಯೆಗಳನ್ನು ಓದಲು ಅಲ್ಪವಿರಾಮಗಳು ಅಂಕಿಗಳನ್ನು ಗುಂಪುಗಳಾಗಿ ವಿಂಗಡಿಸುತ್ತವೆ.",
+  "sw.cen3":"ಭಾರತೀಯ ರೀತಿ ಬಲಗಡೆ 3 ಅಂಕಿಗಳ ಗುಂಪು ಮಾಡಿ, ನಂತರ ಎರಡೆರಡರ ಗುಂಪು ಮಾಡುತ್ತದೆ (ಸಾವಿರ, ಲಕ್ಷ, ಕೋಟಿ). ಅಂತರರಾಷ್ಟ್ರೀಯ ರೀತಿ ಯಾವಾಗಲೂ ಮೂರುಮೂರರ ಗುಂಪು ಮಾಡುತ್ತದೆ (ಸಾವಿರ, ಮಿಲಿಯನ್).",
+  "sw.cenSmall":"{ind} ಎಂಬುದು 1 ಲಕ್ಷಕ್ಕಿಂತ (100,000) ಕಡಿಮೆ, ಆದ್ದರಿಂದ ಲಕ್ಷ, ಕೋಟಿ ಮತ್ತು ಮಿಲಿಯನ್ ಇನ್ನೂ ಬೇಕಿಲ್ಲ. 1 ಲಕ್ಷ = 100,000; 1 ಕೋಟಿ = 10,000,000 = 10 ಮಿಲಿಯನ್.",
+  "sw.cenBig":"ಆದ್ದರಿಂದ {ind} = {lakh} ಲಕ್ಷ = {crore} ಕೋಟಿ = {mil} ಮಿಲಿಯನ್. 1 ಲಕ್ಷ = 100,000; 1 ಕೋಟಿ = 10,000,000 = 10 ಮಿಲಿಯನ್.",
+  "sw.tryCen":"ಪ್ರಯತ್ನಿಸಿ: ಸಂಖ್ಯೆಗೆ ಒಂದು ಸೊನ್ನೆ ಸೇರಿಸಿ, ಎರಡೂ ರೀತಿಗಳಲ್ಲಿ ಅಲ್ಪವಿರಾಮಗಳು ಹೊಸ ಜಾಗಗಳಿಗೆ ಜಿಗಿಯುವುದನ್ನು ನೋಡಿ."
  }
 },
 kw:{

@@ -76,28 +76,27 @@ calc(p){ const I=clamp(+p.I||0,1,2000), e=clamp(+p.e||0,0,0.99), U=2*I/(2-e), B=
 vals(p,r,ex){ if(ex.id==='albedo') return [[tx('p.I'),fmt(r.I)+' W/m²'],[tx('p.e'),fmt(r.e,2)],[tx('v.T'),fmt(r.T,1)+' °C'],[tx('v.dnf'),fmt(r.dnf,1)+' °C'],[tx('v.dfb'),fmt(r.dfb,1)+' °C'],[tx('v.ice'),fmt(r.f0*100,0)+' % → '+fmt(r.f1*100,0)+' %'],[tx('v.Ia'),fmt(r.Ia,0)+' W/m²']];
   if(ex.id==='project') return [[tx('p.C'),fmt(r.C)],[tx('v.ratio'),fmt(r.C/280,2)],[tx('v.dC'),'+'+fmt(r.dC,1)+' °C'],[tx('v.now'),'+'+fmt(r.dNow,1)+' °C'],[tx('v.sc'),tx('c.'+r.sc)],[tx('v.T'),fmt(r.T,1)+' °C']];
   return [[tx('p.I'),fmt(r.I)+' W/m²'],[tx('p.e'),fmt(r.e,2)+' ('+fmt(r.e*100)+' %)'],[tx('v.U'),fmt(r.U,0)+' W/m²'],[tx('v.B'),fmt(r.B,0)+' W/m²'],[tx('v.T0'),fmt(r.T0,1)+' °C'],[tx('v.T'),fmt(r.T,1)+' °C'],[tx('v.dT'),'+'+fmt(r.dT,1)+' °C']]; },
-simple(p,r,ex){ const I=fmt(r.I), e=fmt(r.e,2), ep=fmt(r.e*100), U=fmt(r.U,0), B=fmt(r.B,0), T=fmt(r.T,1), T0=fmt(r.T0,1), d=fmt(r.dT,1), id=ex.id, out=[];
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const I=fmt(r.I), e=fmt(r.e,2), ep=fmt(r.e*100), U=fmt(r.U,0), B=fmt(r.B,0), T=fmt(r.T,1), T0=fmt(r.T0,1), d=fmt(r.dT,1), id=ex.id, out=[], S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
   if(id==='project'){ const x=fmt(r.C/280,2), k=fmt(Math.log2(r.C/280),2);
-    out.push(`Suppose carbon dioxide (CO₂) in the air reaches ${fmt(r.C)} ppm by 2100 (ppm: parts per million, how many CO₂ bits in every million bits of air). In 1850 it was 280 ppm.`);
-    out.push(`More CO₂ makes Earth's heat <b>blanket</b> thicker. Each time CO₂ <b>doubles</b>, the planet slowly warms by about 3 °C.`);
-    out.push(r.C<=280?`${fmt(r.C)} ÷ 280 = 1: no extra CO₂, so <b>no extra warming</b>.`:`${fmt(r.C)} ÷ 280 = ${x}, which is ${k} doublings. Warming ≈ 3 × ${k} ≈ <b>+${fmt(r.dC,1)} °C</b> in the long run, from CO₂ alone.`);
-    out.push(`Compare: the 1.5 °C goal and the 2 °C limit. This is a "${tx('c.'+r.sc)}" path; the future depends on how much CO₂ people emit.`);
-    out.push(`Try it: move the CO₂ slider and watch the red bar on the thermometer pass the 1.5 °C and 2 °C lines.`); return out; }
-  if(id==='albedo'){
-    out.push(`Sea ice covers ${fmt(r.f0*100,0)} % of this model planet. The heat blanket (greenhouse gases) holds back ${ep} % of the heat rays.`);
-    out.push(`White ice <b>reflects</b> sunlight; dark ocean <b>absorbs</b> it. Warming melts ice, the darker sea absorbs more, and that warms it more: a <b>feedback loop</b>.`);
-    out.push(Math.abs(r.dnf)<0.05?`The blanket is at the normal 0.78 level, so there is no change and the ice stays at ${fmt(r.f0*100,0)} %.`
-      :`The blanket alone changes the temperature by ${r.dnf>0?'+':''}${fmt(r.dnf,1)} °C. Then ice cover goes from ${fmt(r.f0*100,0)} % to ${fmt(r.f1*100,0)} %, and the total becomes <b>${r.dfb>0?'+':''}${fmt(r.dfb,1)} °C</b>.`);
-    out.push(`So the loop makes the change ${r.dnf>=0?'bigger':'bigger the other way too: more ice, more cooling'}.`);
-    out.push(`Try it: move the blanket slider up and down, and compare the two bars at the bottom right.`); return out; }
-  out.push({car:`A car is parked in strong sun.`,glass:`A glasshouse farm grows seedlings in cool weather.`,co2:`Sunlight warms the whole Earth.`,ice:`Sunlight warms Earth, and mountain glaciers are melting.`}[id]
-    +` The ground absorbs ${I} W/m² of sunlight (W/m²: watts, power, on each square metre). The ${id==='car'||id==='glass'?'glass':'air'} holds back ${ep} % of the heat rays.`);
-  out.push(`Sunlight passes in easily. The warm ground sends out invisible <b>heat rays</b>, but ${id==='car'||id==='glass'?'glass':'greenhouse gases like CO₂ and water vapour'} catch some and send part back down, like a <b>blanket</b>.`);
-  out.push(r.e<0.005?`With 0 % held back there is no blanket: heat rays = sunlight = ${I} W/m², and the ground stays at <b>${T} °C</b>.`
-    :`Heat rays from the ground = 2 × ${I} ÷ (2 − ${e}) ≈ ${U} W/m², and ${B} W/m² come back down. With no blanket it would be ${T0} °C; now it is <b>${T} °C</b>, ${d} °C warmer.`);
-  out.push({car:`Safety: a closed car can pass 50 °C inside within an hour. Never leave a child or a pet in a parked car.`,glass:`That warmth helps plants grow early. On hot days farmers open vents so the glasshouse does not overheat.`,
-    co2:`CO₂ has risen from about 285 ppm in 1850 to about 420 ppm today, mostly from burning coal, oil and gas. A thicker blanket means a warmer Earth.`,ice:`Earth has warmed about 1.2 °C since the 1800s. Most mountain glaciers are shrinking, and melting land ice raises the sea.`}[id]);
-  out.push(`Try it: move the "blanket absorbs" slider to 0 and watch the temperature drop.`);
+    out.push(S('p1',{C:fmt(r.C)}));
+    out.push(S('p2'));
+    out.push(r.C<=280?S('p0',{C:fmt(r.C)}):S('pW',{C:fmt(r.C),x,k,dC:fmt(r.dC,1)}));
+    out.push(S('p4',{sc:tx('c.'+r.sc)}));
+    out.push(S('pTry')); return out; }
+  if(id==='albedo'){ const f0=fmt(r.f0*100,0);
+    out.push(S('a1',{f0,ep}));
+    out.push(S('a2'));
+    out.push(Math.abs(r.dnf)<0.05?S('a0',{f0}):S('aChg',{s:r.dnf>0?'+':'',dnf:fmt(r.dnf,1),f0,f1:fmt(r.f1*100,0),s2:r.dfb>0?'+':'',dfb:fmt(r.dfb,1)}));
+    out.push(S(r.dnf>=0?'a4Up':'a4Dn'));
+    out.push(S('aTry')); return out; }
+  const gl=id==='car'||id==='glass';
+  out.push(S('ex.'+id)+' '+S(gl?'gGlass':'gAir',{I,ep}));
+  out.push(S(gl?'raysGlass':'raysAir'));
+  out.push(r.e<0.005?S('noBlanket',{I,T}):S('blanket',{I,e,U,B,T0,T,d}));
+  out.push(S('end.'+id));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ if(ex.id==='albedo') return [tx('t1a',{e:fmt(r.e,2),n:fmt(r.dnf,1),f:fmt(r.dfb,1),i0:fmt(r.f0*100,0),i1:fmt(r.f1*100,0)}),tx('t2'),tx('t3.albedo'),tx('t4.albedo')];
   if(ex.id==='project') return [tx('t1p',{C:fmt(r.C),x:fmt(r.C/280,2),d:fmt(r.dC,1),s:tx('c.'+r.sc)}),tx('t2p'),tx('t3.project'),tx('t4.project')];
@@ -288,7 +287,35 @@ i18n:{
   "c.goal15":"1.5 °C goal",
   "c.goal2":"2 °C limit",
   "c.today":"formula at today's CO₂",
-  "c.eq":"long-term, CO₂ only"
+  "c.eq":"long-term, CO₂ only",
+  "sw.p1":"Suppose carbon dioxide (CO₂) in the air reaches {C} ppm by 2100 (ppm: parts per million, how many CO₂ bits in every million bits of air). In 1850 it was 280 ppm.",
+  "sw.p2":"More CO₂ makes Earth's heat <b>blanket</b> thicker. Each time CO₂ <b>doubles</b>, the planet slowly warms by about 3 °C.",
+  "sw.p0":"{C} ÷ 280 = 1: no extra CO₂, so <b>no extra warming</b>.",
+  "sw.pW":"{C} ÷ 280 = {x}, which is {k} doublings. Warming ≈ 3 × {k} ≈ <b>+{dC} °C</b> in the long run, from CO₂ alone.",
+  "sw.p4":"Compare: the 1.5 °C goal and the 2 °C limit. This is a \"{sc}\" path; the future depends on how much CO₂ people emit.",
+  "sw.pTry":"Try it: move the CO₂ slider and watch the red bar on the thermometer pass the 1.5 °C and 2 °C lines.",
+  "sw.a1":"Sea ice covers {f0} % of this model planet. The heat blanket (greenhouse gases) holds back {ep} % of the heat rays.",
+  "sw.a2":"White ice <b>reflects</b> sunlight; dark ocean <b>absorbs</b> it. Warming melts ice, the darker sea absorbs more, and that warms it more: a <b>feedback loop</b>.",
+  "sw.a0":"The blanket is at the normal 0.78 level, so there is no change and the ice stays at {f0} %.",
+  "sw.aChg":"The blanket alone changes the temperature by {s}{dnf} °C. Then ice cover goes from {f0} % to {f1} %, and the total becomes <b>{s2}{dfb} °C</b>.",
+  "sw.a4Up":"So the loop makes the change bigger.",
+  "sw.a4Dn":"So the loop makes the change bigger the other way too: more ice, more cooling.",
+  "sw.aTry":"Try it: move the blanket slider up and down, and compare the two bars at the bottom right.",
+  "sw.ex.car":"A car is parked in strong sun.",
+  "sw.ex.glass":"A glasshouse farm grows seedlings in cool weather.",
+  "sw.ex.co2":"Sunlight warms the whole Earth.",
+  "sw.ex.ice":"Sunlight warms Earth, and mountain glaciers are melting.",
+  "sw.gGlass":"The ground absorbs {I} W/m² of sunlight (W/m²: watts, power, on each square metre). The glass holds back {ep} % of the heat rays.",
+  "sw.gAir":"The ground absorbs {I} W/m² of sunlight (W/m²: watts, power, on each square metre). The air holds back {ep} % of the heat rays.",
+  "sw.raysGlass":"Sunlight passes in easily. The warm ground sends out invisible <b>heat rays</b>, but the glass catches some and send part back down, like a <b>blanket</b>.",
+  "sw.raysAir":"Sunlight passes in easily. The warm ground sends out invisible <b>heat rays</b>, but greenhouse gases like CO₂ and water vapour catch some and send part back down, like a <b>blanket</b>.",
+  "sw.noBlanket":"With 0 % held back there is no blanket: heat rays = sunlight = {I} W/m², and the ground stays at <b>{T} °C</b>.",
+  "sw.blanket":"Heat rays from the ground = 2 × {I} ÷ (2 − {e}) ≈ {U} W/m², and {B} W/m² come back down. With no blanket it would be {T0} °C; now it is <b>{T} °C</b>, {d} °C warmer.",
+  "sw.end.car":"Safety: a closed car can pass 50 °C inside within an hour. Never leave a child or a pet in a parked car.",
+  "sw.end.glass":"That warmth helps plants grow early. On hot days farmers open vents so the glasshouse does not overheat.",
+  "sw.end.co2":"CO₂ has risen from about 285 ppm in 1850 to about 420 ppm today, mostly from burning coal, oil and gas. A thicker blanket means a warmer Earth.",
+  "sw.end.ice":"Earth has warmed about 1.2 °C since the 1800s. Most mountain glaciers are shrinking, and melting land ice raises the sea.",
+  "sw.try":"Try it: move the \"blanket absorbs\" slider to 0 and watch the temperature drop."
  },
  es:{
   "name":"Efecto invernadero y cambio climático",
@@ -367,7 +394,35 @@ i18n:{
   "c.goal15":"meta de 1,5 °C",
   "c.goal2":"límite de 2 °C",
   "c.today":"fórmula con el CO₂ de hoy",
-  "c.eq":"a largo plazo, solo CO₂"
+  "c.eq":"a largo plazo, solo CO₂",
+  "sw.p1":"Supón que el dióxido de carbono (CO₂) del aire llega a {C} ppm en 2100 (ppm: partes por millón, cuántas partículas de CO₂ hay en cada millón de partículas de aire). En 1850 era 280 ppm.",
+  "sw.p2":"Más CO₂ hace más gruesa la <b>capa</b> de calor de la Tierra. Cada vez que el CO₂ se <b>duplica</b>, el planeta se calienta poco a poco unos 3 °C.",
+  "sw.p0":"{C} ÷ 280 = 1: no hay CO₂ extra, así que <b>no hay calentamiento extra</b>.",
+  "sw.pW":"{C} ÷ 280 = {x}, que son {k} duplicaciones. Calentamiento ≈ 3 × {k} ≈ <b>+{dC} °C</b> a largo plazo, solo por el CO₂.",
+  "sw.p4":"Compara con la meta de 1.5 °C y el límite de 2 °C. Este es un camino \"{sc}\"; el futuro depende de cuánto CO₂ emita la gente.",
+  "sw.pTry":"Pruébalo: mueve el control del CO₂ y mira cómo la barra roja del termómetro pasa las líneas de 1.5 °C y 2 °C.",
+  "sw.a1":"El hielo marino cubre el {f0} % de este planeta modelo. La capa de calor (gases de efecto invernadero) retiene el {ep} % de los rayos de calor.",
+  "sw.a2":"El hielo blanco <b>refleja</b> la luz del sol; el océano oscuro la <b>absorbe</b>. El calentamiento derrite hielo, el mar más oscuro absorbe más y eso lo calienta más: un <b>bucle de realimentación</b>.",
+  "sw.a0":"La capa está en el nivel normal de 0.78, así que no hay cambio y el hielo se queda en el {f0} %.",
+  "sw.aChg":"La capa sola cambia la temperatura en {s}{dnf} °C. Luego el hielo pasa del {f0} % al {f1} %, y el total llega a <b>{s2}{dfb} °C</b>.",
+  "sw.a4Up":"Así que el bucle hace más grande el cambio.",
+  "sw.a4Dn":"Así que el bucle también agranda el cambio en sentido contrario: más hielo, más enfriamiento.",
+  "sw.aTry":"Pruébalo: sube y baja el control de la capa, y compara las dos barras de abajo a la derecha.",
+  "sw.ex.car":"Un coche está aparcado a pleno sol.",
+  "sw.ex.glass":"Un invernadero cultiva plantones cuando hace fresco.",
+  "sw.ex.co2":"La luz del sol calienta toda la Tierra.",
+  "sw.ex.ice":"La luz del sol calienta la Tierra, y los glaciares de montaña se están derritiendo.",
+  "sw.gGlass":"El suelo absorbe {I} W/m² de luz solar (W/m²: vatios, potencia, en cada metro cuadrado). El vidrio retiene el {ep} % de los rayos de calor.",
+  "sw.gAir":"El suelo absorbe {I} W/m² de luz solar (W/m²: vatios, potencia, en cada metro cuadrado). El aire retiene el {ep} % de los rayos de calor.",
+  "sw.raysGlass":"La luz del sol entra con facilidad. El suelo caliente envía <b>rayos de calor</b> invisibles, pero el vidrio atrapa algunos y devuelve una parte hacia abajo, como una <b>manta</b>.",
+  "sw.raysAir":"La luz del sol entra con facilidad. El suelo caliente envía <b>rayos de calor</b> invisibles, pero los gases de efecto invernadero como el CO₂ y el vapor de agua atrapan algunos y devuelven una parte hacia abajo, como una <b>manta</b>.",
+  "sw.noBlanket":"Con un 0 % retenido no hay capa: rayos de calor = luz solar = {I} W/m², y el suelo se queda a <b>{T} °C</b>.",
+  "sw.blanket":"Rayos de calor del suelo = 2 × {I} ÷ (2 − {e}) ≈ {U} W/m², y {B} W/m² vuelven hacia abajo. Sin capa serían {T0} °C; ahora son <b>{T} °C</b>, {d} °C más.",
+  "sw.end.car":"Seguridad: un coche cerrado puede pasar de 50 °C por dentro en una hora. Nunca dejes a un niño ni a una mascota en un coche aparcado.",
+  "sw.end.glass":"Ese calor ayuda a que las plantas crezcan antes. Los días de calor los agricultores abren ventanas para que el invernadero no se recaliente.",
+  "sw.end.co2":"El CO₂ ha subido de unos 285 ppm en 1850 a unos 420 ppm hoy, sobre todo por quemar carbón, petróleo y gas. Una capa más gruesa significa una Tierra más caliente.",
+  "sw.end.ice":"La Tierra se ha calentado unos 1.2 °C desde el siglo XIX. La mayoría de los glaciares de montaña se encogen, y el hielo de tierra que se derrite sube el nivel del mar.",
+  "sw.try":"Pruébalo: lleva el control \"la capa absorbe\" a 0 y mira cómo baja la temperatura."
  },
  hi:{
   "name":"हरितगृह प्रभाव और जलवायु परिवर्तन",
@@ -446,7 +501,35 @@ i18n:{
   "c.goal15":"1.5 °C लक्ष्य",
   "c.goal2":"2 °C सीमा",
   "c.today":"आज के CO₂ पर सूत्र",
-  "c.eq":"दीर्घकालिक, केवल CO₂"
+  "c.eq":"दीर्घकालिक, केवल CO₂",
+  "sw.p1":"मान लीजिए 2100 तक हवा में कार्बन डाइऑक्साइड (CO₂) {C} ppm हो जाती है (ppm: दस लाख में भाग, यानी हवा के हर दस लाख कणों में CO₂ के कितने कण)। 1850 में यह 280 ppm थी।",
+  "sw.p2":"ज़्यादा CO₂ धरती की गर्मी की <b>परत</b> को मोटा करती है। हर बार CO₂ <b>दोगुनी</b> होने पर ग्रह धीरे-धीरे लगभग 3 °C गर्म होता है।",
+  "sw.p0":"{C} ÷ 280 = 1: कोई अतिरिक्त CO₂ नहीं, इसलिए <b>कोई अतिरिक्त गर्मी नहीं</b>।",
+  "sw.pW":"{C} ÷ 280 = {x}, यानी {k} बार दोगुना। गर्मी ≈ 3 × {k} ≈ लंबे समय में <b>+{dC} °C</b>, सिर्फ़ CO₂ से।",
+  "sw.p4":"तुलना कीजिए: 1.5 °C का लक्ष्य और 2 °C की सीमा। यह \"{sc}\" वाला रास्ता है; भविष्य इस पर निर्भर है कि लोग कितनी CO₂ छोड़ते हैं।",
+  "sw.pTry":"करके देखिए: CO₂ वाला स्लाइडर खिसकाइए और थर्मामीटर की लाल पट्टी को 1.5 °C और 2 °C की रेखाएँ पार करते देखिए।",
+  "sw.a1":"इस मॉडल ग्रह का {f0} % हिस्सा समुद्री बर्फ़ से ढका है। गर्मी की परत (हरितगृह गैसें) {ep} % ऊष्मा किरणों को रोकती है।",
+  "sw.a2":"सफ़ेद बर्फ़ धूप को <b>लौटा</b> देती है; गहरा समुद्र उसे <b>सोख</b> लेता है। गर्मी बर्फ़ पिघलाती है, गहरा समुद्र ज़्यादा सोखता है, और इससे और गर्मी बढ़ती है: एक <b>प्रतिपुष्टि चक्र</b>।",
+  "sw.a0":"परत सामान्य 0.78 स्तर पर है, इसलिए कोई बदलाव नहीं और बर्फ़ {f0} % पर ही रहती है।",
+  "sw.aChg":"सिर्फ़ परत तापमान को {s}{dnf} °C बदलती है। फिर बर्फ़ का फैलाव {f0} % से {f1} % हो जाता है, और कुल बदलाव <b>{s2}{dfb} °C</b> हो जाता है।",
+  "sw.a4Up":"तो यह चक्र बदलाव को और बड़ा कर देता है।",
+  "sw.a4Dn":"तो यह चक्र उल्टी दिशा में भी बदलाव बड़ा करता है: ज़्यादा बर्फ़, ज़्यादा ठंडक।",
+  "sw.aTry":"करके देखिए: परत वाला स्लाइडर ऊपर-नीचे कीजिए, और नीचे दाईं ओर की दोनों पट्टियों की तुलना कीजिए।",
+  "sw.ex.car":"एक कार तेज़ धूप में खड़ी है।",
+  "sw.ex.glass":"एक काँच-घर वाला खेत ठंडे मौसम में पौध उगाता है।",
+  "sw.ex.co2":"धूप पूरी धरती को गर्म करती है।",
+  "sw.ex.ice":"धूप धरती को गर्म करती है, और पहाड़ों के हिमनद पिघल रहे हैं।",
+  "sw.gGlass":"ज़मीन {I} W/m² धूप सोखती है (W/m²: हर वर्ग मीटर पर वाट, यानी शक्ति)। काँच {ep} % ऊष्मा किरणों को रोकता है।",
+  "sw.gAir":"ज़मीन {I} W/m² धूप सोखती है (W/m²: हर वर्ग मीटर पर वाट, यानी शक्ति)। हवा {ep} % ऊष्मा किरणों को रोकती है।",
+  "sw.raysGlass":"धूप आसानी से अंदर आती है। गर्म ज़मीन अदृश्य <b>ऊष्मा किरणें</b> भेजती है, पर काँच कुछ को पकड़कर उनका हिस्सा वापस नीचे भेजता है, एक <b>कंबल</b> की तरह।",
+  "sw.raysAir":"धूप आसानी से अंदर आती है। गर्म ज़मीन अदृश्य <b>ऊष्मा किरणें</b> भेजती है, पर CO₂ और जलवाष्प जैसी हरितगृह गैसें कुछ को पकड़कर उनका हिस्सा वापस नीचे भेजती हैं, एक <b>कंबल</b> की तरह।",
+  "sw.noBlanket":"0 % रुकने पर कोई परत नहीं: ऊष्मा किरणें = धूप = {I} W/m², और ज़मीन <b>{T} °C</b> पर रहती है।",
+  "sw.blanket":"ज़मीन से ऊष्मा किरणें = 2 × {I} ÷ (2 − {e}) ≈ {U} W/m², और {B} W/m² वापस नीचे आती हैं। बिना परत के यह {T0} °C होता; अब यह <b>{T} °C</b> है, यानी {d} °C ज़्यादा गर्म।",
+  "sw.end.car":"सुरक्षा: बंद कार के अंदर एक घंटे में तापमान 50 °C से ऊपर जा सकता है। किसी बच्चे या पालतू जानवर को कभी खड़ी कार में न छोड़िए।",
+  "sw.end.glass":"यह गर्मी पौधों को जल्दी उगने में मदद करती है। गर्म दिनों में किसान खिड़कियाँ खोलते हैं ताकि काँच-घर ज़्यादा गर्म न हो।",
+  "sw.end.co2":"CO₂ 1850 में लगभग 285 ppm से बढ़कर आज लगभग 420 ppm हो गई है, ज़्यादातर कोयला, तेल और गैस जलाने से। मोटी परत का मतलब गर्म धरती।",
+  "sw.end.ice":"1800 के दशक से धरती लगभग 1.2 °C गर्म हुई है। ज़्यादातर पहाड़ी हिमनद सिकुड़ रहे हैं, और पिघलती ज़मीनी बर्फ़ समुद्र का स्तर बढ़ाती है।",
+  "sw.try":"करके देखिए: \"परत सोखती है\" वाला स्लाइडर 0 पर लाइए और तापमान को गिरते देखिए।"
  },
  te:{
   "name":"హరితగృహ ప్రభావం, వాతావరణ మార్పు",
@@ -525,7 +608,35 @@ i18n:{
   "c.goal15":"1.5 °C లక్ష్యం",
   "c.goal2":"2 °C పరిమితి",
   "c.today":"నేటి CO₂ కు సూత్రం",
-  "c.eq":"దీర్ఘకాలం, CO₂ మాత్రమే"
+  "c.eq":"దీర్ఘకాలం, CO₂ మాత్రమే",
+  "sw.p1":"2100 నాటికి గాలిలో కార్బన్ డయాక్సైడ్ (CO₂) {C} ppm చేరుతుందనుకోండి (ppm: పది లక్షలకు భాగాలు, అంటే గాలిలోని ప్రతి పది లక్షల కణాల్లో CO₂ కణాలు ఎన్ని). 1850 లో అది 280 ppm.",
+  "sw.p2":"ఎక్కువ CO₂ భూమి వేడి <b>పొరను</b> మందంగా చేస్తుంది. CO₂ ప్రతిసారి <b>రెట్టింపు</b> అయినప్పుడు, గ్రహం నెమ్మదిగా సుమారు 3 °C వేడెక్కుతుంది.",
+  "sw.p0":"{C} ÷ 280 = 1: అదనపు CO₂ లేదు, కాబట్టి <b>అదనపు వేడెక్కడం లేదు</b>.",
+  "sw.pW":"{C} ÷ 280 = {x}, అంటే రెట్టింపులు {k}. వేడెక్కడం ≈ 3 × {k} ≈ దీర్ఘకాలంలో <b>+{dC} °C</b>, కేవలం CO₂ వల్లే.",
+  "sw.p4":"పోల్చండి: 1.5 °C లక్ష్యం, 2 °C పరిమితి. ఇది \"{sc}\" దారి; భవిష్యత్తు ప్రజలు ఎంత CO₂ విడుదల చేస్తారో దానిపై ఆధారపడుతుంది.",
+  "sw.pTry":"ప్రయత్నించండి: CO₂ స్లైడర్‌ను కదిలించి, ఉష్ణమాపకంలోని ఎరుపు పట్టీ 1.5 °C, 2 °C గీతలను దాటడం చూడండి.",
+  "sw.a1":"ఈ నమూనా గ్రహంలో సముద్ర మంచు కప్పిన భాగం {f0} %. వేడి పొర (హరితగృహ వాయువులు) వేడి కిరణాల్లో {ep} % ను ఆపుతుంది.",
+  "sw.a2":"తెల్లని మంచు సూర్యకాంతిని <b>పరావర్తనం</b> చేస్తుంది; ముదురు సముద్రం దాన్ని <b>గ్రహిస్తుంది</b>. వేడెక్కడం మంచును కరిగిస్తుంది, ముదురు సముద్రం ఎక్కువ గ్రహిస్తుంది, దాంతో ఇంకా వేడెక్కుతుంది: ఒక <b>పునఃపోషణ చక్రం</b>.",
+  "sw.a0":"పొర సాధారణ 0.78 స్థాయిలో ఉంది, కాబట్టి మార్పు లేదు, మంచు {f0} % వద్దే ఉంటుంది.",
+  "sw.aChg":"పొర ఒక్కటే ఉష్ణోగ్రతను {s}{dnf} °C మారుస్తుంది. తర్వాత మంచు కప్పు {f0} % నుంచి {f1} % అవుతుంది, మొత్తం మార్పు <b>{s2}{dfb} °C</b> అవుతుంది.",
+  "sw.a4Up":"కాబట్టి ఈ చక్రం మార్పును ఇంకా పెద్దది చేస్తుంది.",
+  "sw.a4Dn":"కాబట్టి ఈ చక్రం వ్యతిరేక దిశలో కూడా మార్పును పెద్దది చేస్తుంది: ఎక్కువ మంచు, ఎక్కువ చల్లదనం.",
+  "sw.aTry":"ప్రయత్నించండి: పొర స్లైడర్‌ను పైకి కిందికి కదిలించి, కుడి వైపు కింద ఉన్న రెండు పట్టీలను పోల్చండి.",
+  "sw.ex.car":"ఒక కారు తీవ్రమైన ఎండలో ఆపి ఉంది.",
+  "sw.ex.glass":"ఒక గాజు ఇంటి పొలం చల్లని వాతావరణంలో మొలకలను పెంచుతుంది.",
+  "sw.ex.co2":"సూర్యకాంతి భూమి మొత్తాన్నీ వేడి చేస్తుంది.",
+  "sw.ex.ice":"సూర్యకాంతి భూమిని వేడి చేస్తుంది, పర్వత హిమానీనదాలు కరుగుతున్నాయి.",
+  "sw.gGlass":"నేల గ్రహించే సూర్యకాంతి {I} W/m² (W/m²: ప్రతి చదరపు మీటరుపై వాట్లు, అంటే సామర్థ్యం). గాజు వేడి కిరణాల్లో {ep} % ను ఆపుతుంది.",
+  "sw.gAir":"నేల గ్రహించే సూర్యకాంతి {I} W/m² (W/m²: ప్రతి చదరపు మీటరుపై వాట్లు, అంటే సామర్థ్యం). గాలి వేడి కిరణాల్లో {ep} % ను ఆపుతుంది.",
+  "sw.raysGlass":"సూర్యకాంతి సులభంగా లోపలికి వస్తుంది. వేడి నేల కనిపించని <b>వేడి కిరణాలను</b> పంపుతుంది, కానీ గాజు కొన్నిటిని పట్టుకుని కొంత భాగాన్ని తిరిగి కిందికి పంపుతుంది, ఒక <b>దుప్పటి</b> లాగా.",
+  "sw.raysAir":"సూర్యకాంతి సులభంగా లోపలికి వస్తుంది. వేడి నేల కనిపించని <b>వేడి కిరణాలను</b> పంపుతుంది, కానీ CO₂, నీటి ఆవిరి లాంటి హరితగృహ వాయువులు కొన్నిటిని పట్టుకుని కొంత భాగాన్ని తిరిగి కిందికి పంపుతాయి, ఒక <b>దుప్పటి</b> లాగా.",
+  "sw.noBlanket":"0 % ఆపితే పొర లేనట్లే: వేడి కిరణాలు = సూర్యకాంతి = {I} W/m², నేల <b>{T} °C</b> వద్ద ఉంటుంది.",
+  "sw.blanket":"నేల నుంచి వేడి కిరణాలు = 2 × {I} ÷ (2 − {e}) ≈ {U} W/m², తిరిగి కిందికి వచ్చేవి {B} W/m². పొర లేకపోతే ఉష్ణోగ్రత {T0} °C; ఇప్పుడు <b>{T} °C</b>, అంటే {d} °C ఎక్కువ వేడి.",
+  "sw.end.car":"భద్రత: మూసిన కారు లోపల గంటలోపే 50 °C దాటవచ్చు. పిల్లలను గానీ పెంపుడు జంతువులను గానీ ఆపిన కారులో ఎప్పుడూ వదలకండి.",
+  "sw.end.glass":"ఆ వెచ్చదనం మొక్కలు త్వరగా పెరగడానికి సహాయపడుతుంది. వేడి రోజుల్లో గాజు ఇల్లు మరీ వేడెక్కకుండా రైతులు గాలి కిటికీలు తెరుస్తారు.",
+  "sw.end.co2":"CO₂ 1850 లో సుమారు 285 ppm నుంచి ఇప్పుడు సుమారు 420 ppm కి పెరిగింది, ఎక్కువగా బొగ్గు, చమురు, గ్యాస్ కాల్చడం వల్ల. మందమైన పొర అంటే వేడి భూమి.",
+  "sw.end.ice":"1800 ల నుంచి భూమి సుమారు 1.2 °C వేడెక్కింది. చాలా పర్వత హిమానీనదాలు కుంచించుకుపోతున్నాయి, కరిగే భూమి మంచు సముద్ర మట్టాన్ని పెంచుతుంది.",
+  "sw.try":"ప్రయత్నించండి: \"పొర గ్రహించేది\" స్లైడర్‌ను 0 కి జరిపి, ఉష్ణోగ్రత పడిపోవడం చూడండి."
  },
  ta:{
   "name":"பசுமை இல்ல விளைவும் காலநிலை மாற்றமும்",
@@ -604,7 +715,35 @@ i18n:{
   "c.goal15":"1.5 °C இலக்கு",
   "c.goal2":"2 °C வரம்பு",
   "c.today":"இன்றைய CO₂ க்கு சூத்திரம்",
-  "c.eq":"நீண்டகாலம், CO₂ மட்டும்"
+  "c.eq":"நீண்டகாலம், CO₂ மட்டும்",
+  "sw.p1":"2100 க்குள் காற்றில் கார்பன் டைஆக்சைடு (CO₂) {C} ppm ஆகிறது என்று வைத்துக்கொள்ளுங்கள் (ppm: பத்து லட்சத்தில் பங்குகள், அதாவது காற்றின் ஒவ்வொரு பத்து லட்சம் துகள்களில் எத்தனை CO₂ துகள்கள்). 1850 இல் அது 280 ppm.",
+  "sw.p2":"அதிக CO₂ பூமியின் வெப்பப் <b>போர்வையைத்</b> தடிமனாக்குகிறது. CO₂ ஒவ்வொரு முறை <b>இருமடங்காகும்</b> போதும், கோள் மெதுவாகச் சுமார் 3 °C வெப்பமடைகிறது.",
+  "sw.p0":"{C} ÷ 280 = 1: கூடுதல் CO₂ இல்லை, எனவே <b>கூடுதல் வெப்பமயமாதல் இல்லை</b>.",
+  "sw.pW":"{C} ÷ 280 = {x}, அதாவது இருமடங்காதல்கள் {k}. வெப்பமயமாதல் ≈ 3 × {k} ≈ நீண்ட காலத்தில் <b>+{dC} °C</b>, CO₂ ஆல் மட்டும்.",
+  "sw.p4":"ஒப்பிடுங்கள்: 1.5 °C இலக்கு, 2 °C வரம்பு. இது \"{sc}\" பாதை; எதிர்காலம் மக்கள் எவ்வளவு CO₂ வெளியிடுகிறார்கள் என்பதைப் பொறுத்தது.",
+  "sw.pTry":"முயன்று பாருங்கள்: CO₂ நகர்த்தியை நகர்த்தி, வெப்பமானியின் சிவப்புப் பட்டை 1.5 °C, 2 °C கோடுகளைத் தாண்டுவதைப் பாருங்கள்.",
+  "sw.a1":"இந்த மாதிரிக் கோளில் கடல் பனி மூடிய பகுதி {f0} %. வெப்பப் போர்வை (பசுமை இல்ல வாயுக்கள்) வெப்பக் கதிர்களில் {ep} % ஐத் தடுக்கிறது.",
+  "sw.a2":"வெள்ளைப் பனி சூரிய ஒளியைத் <b>திருப்பி அனுப்புகிறது</b>; கருமையான கடல் அதை <b>உறிஞ்சுகிறது</b>. வெப்பம் பனியை உருக்குகிறது, கருமையான கடல் அதிகம் உறிஞ்சுகிறது, அது மேலும் வெப்பமாக்குகிறது: ஒரு <b>பின்னூட்டச் சுழல்</b>.",
+  "sw.a0":"போர்வை இயல்பான 0.78 நிலையில் உள்ளது, எனவே மாற்றம் இல்லை, பனி {f0} % ஆகவே இருக்கிறது.",
+  "sw.aChg":"போர்வை மட்டுமே வெப்பநிலையை {s}{dnf} °C மாற்றுகிறது. பிறகு பனி மூட்டம் {f0} % இலிருந்து {f1} % ஆகிறது, மொத்த மாற்றம் <b>{s2}{dfb} °C</b> ஆகிறது.",
+  "sw.a4Up":"எனவே இந்தச் சுழல் மாற்றத்தை இன்னும் பெரிதாக்குகிறது.",
+  "sw.a4Dn":"எனவே இந்தச் சுழல் எதிர்த் திசையிலும் மாற்றத்தைப் பெரிதாக்குகிறது: அதிகப் பனி, அதிகக் குளிர்ச்சி.",
+  "sw.aTry":"முயன்று பாருங்கள்: போர்வை நகர்த்தியை மேலும் கீழும் நகர்த்தி, கீழே வலப்புறம் உள்ள இரண்டு பட்டைகளை ஒப்பிடுங்கள்.",
+  "sw.ex.car":"ஒரு கார் கடும் வெயிலில் நிறுத்தப்பட்டுள்ளது.",
+  "sw.ex.glass":"ஒரு கண்ணாடி இல்லப் பண்ணை குளிர் காலத்தில் நாற்றுகளை வளர்க்கிறது.",
+  "sw.ex.co2":"சூரிய ஒளி முழுப் பூமியையும் சூடாக்குகிறது.",
+  "sw.ex.ice":"சூரிய ஒளி பூமியைச் சூடாக்குகிறது, மலைப் பனியாறுகள் உருகுகின்றன.",
+  "sw.gGlass":"தரை உறிஞ்சும் சூரிய ஒளி {I} W/m² (W/m²: ஒவ்வொரு சதுர மீட்டருக்கும் வாட், அதாவது திறன்). கண்ணாடி வெப்பக் கதிர்களில் {ep} % ஐத் தடுக்கிறது.",
+  "sw.gAir":"தரை உறிஞ்சும் சூரிய ஒளி {I} W/m² (W/m²: ஒவ்வொரு சதுர மீட்டருக்கும் வாட், அதாவது திறன்). காற்று வெப்பக் கதிர்களில் {ep} % ஐத் தடுக்கிறது.",
+  "sw.raysGlass":"சூரிய ஒளி எளிதில் உள்ளே வருகிறது. சூடான தரை கண்ணுக்குத் தெரியாத <b>வெப்பக் கதிர்களை</b> அனுப்புகிறது, ஆனால் கண்ணாடி சிலவற்றைப் பிடித்து ஒரு பகுதியைத் திரும்பக் கீழே அனுப்புகிறது, ஒரு <b>போர்வை</b> போல.",
+  "sw.raysAir":"சூரிய ஒளி எளிதில் உள்ளே வருகிறது. சூடான தரை கண்ணுக்குத் தெரியாத <b>வெப்பக் கதிர்களை</b> அனுப்புகிறது, ஆனால் CO₂, நீராவி போன்ற பசுமை இல்ல வாயுக்கள் சிலவற்றைப் பிடித்து ஒரு பகுதியைத் திரும்பக் கீழே அனுப்புகின்றன, ஒரு <b>போர்வை</b> போல.",
+  "sw.noBlanket":"0 % தடுத்தால் போர்வை இல்லை: வெப்பக் கதிர்கள் = சூரிய ஒளி = {I} W/m², தரை <b>{T} °C</b> இல் இருக்கிறது.",
+  "sw.blanket":"தரையிலிருந்து வெப்பக் கதிர்கள் = 2 × {I} ÷ (2 − {e}) ≈ {U} W/m², திரும்பக் கீழே வருபவை {B} W/m². போர்வை இல்லாவிட்டால் வெப்பநிலை {T0} °C; இப்போது <b>{T} °C</b>, அதாவது {d} °C அதிக வெப்பம்.",
+  "sw.end.car":"பாதுகாப்பு: மூடிய காரின் உள்ளே ஒரு மணி நேரத்துக்குள் 50 °C தாண்டலாம். நிறுத்திய காரில் குழந்தையையோ செல்லப் பிராணியையோ ஒருபோதும் விடாதீர்கள்.",
+  "sw.end.glass":"அந்தச் சூடு செடிகள் சீக்கிரம் வளர உதவுகிறது. வெப்பமான நாட்களில் கண்ணாடி இல்லம் அதிகம் சூடாகாமல் இருக்க விவசாயிகள் காற்றோட்டத் திறப்புகளைத் திறக்கிறார்கள்.",
+  "sw.end.co2":"CO₂ 1850 இல் சுமார் 285 ppm இலிருந்து இன்று சுமார் 420 ppm ஆக உயர்ந்துள்ளது, பெரும்பாலும் நிலக்கரி, எண்ணெய், எரிவாயு எரிப்பதால். தடிமனான போர்வை என்றால் வெப்பமான பூமி.",
+  "sw.end.ice":"1800 களிலிருந்து பூமி சுமார் 1.2 °C வெப்பமடைந்துள்ளது. பெரும்பாலான மலைப் பனியாறுகள் சுருங்குகின்றன, உருகும் நிலப் பனி கடல் மட்டத்தை உயர்த்துகிறது.",
+  "sw.try":"முயன்று பாருங்கள்: \"போர்வை உறிஞ்சுவது\" நகர்த்தியை 0 க்குக் கொண்டுவந்து, வெப்பநிலை குறைவதைப் பாருங்கள்."
  },
  kn:{
   "name":"ಹಸಿರುಮನೆ ಪರಿಣಾಮ ಮತ್ತು ಹವಾಮಾನ ಬದಲಾವಣೆ",
@@ -683,7 +822,35 @@ i18n:{
   "c.goal15":"1.5 °C ಗುರಿ",
   "c.goal2":"2 °C ಮಿತಿ",
   "c.today":"ಇಂದಿನ CO₂ ಗೆ ಸೂತ್ರ",
-  "c.eq":"ದೀರ್ಘಾವಧಿ, CO₂ ಮಾತ್ರ"
+  "c.eq":"ದೀರ್ಘಾವಧಿ, CO₂ ಮಾತ್ರ",
+  "sw.p1":"2100 ರ ಹೊತ್ತಿಗೆ ಗಾಳಿಯಲ್ಲಿ ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ (CO₂) {C} ppm ತಲುಪುತ್ತದೆ ಎಂದುಕೊಳ್ಳಿ (ppm: ಹತ್ತು ಲಕ್ಷಕ್ಕೆ ಭಾಗಗಳು, ಅಂದರೆ ಗಾಳಿಯ ಪ್ರತಿ ಹತ್ತು ಲಕ್ಷ ಕಣಗಳಲ್ಲಿ ಎಷ್ಟು CO₂ ಕಣಗಳು). 1850 ರಲ್ಲಿ ಅದು 280 ppm ಇತ್ತು.",
+  "sw.p2":"ಹೆಚ್ಚು CO₂ ಭೂಮಿಯ ಶಾಖದ <b>ಪದರವನ್ನು</b> ದಪ್ಪ ಮಾಡುತ್ತದೆ. CO₂ ಪ್ರತಿ ಬಾರಿ <b>ಇಮ್ಮಡಿಯಾದಾಗ</b>, ಗ್ರಹ ನಿಧಾನವಾಗಿ ಸುಮಾರು 3 °C ಬಿಸಿಯಾಗುತ್ತದೆ.",
+  "sw.p0":"{C} ÷ 280 = 1: ಹೆಚ್ಚುವರಿ CO₂ ಇಲ್ಲ, ಆದ್ದರಿಂದ <b>ಹೆಚ್ಚುವರಿ ಬಿಸಿಯಾಗುವಿಕೆ ಇಲ್ಲ</b>.",
+  "sw.pW":"{C} ÷ 280 = {x}, ಅಂದರೆ ಇಮ್ಮಡಿಗಳು {k}. ಬಿಸಿಯಾಗುವಿಕೆ ≈ 3 × {k} ≈ ದೀರ್ಘಾವಧಿಯಲ್ಲಿ <b>+{dC} °C</b>, CO₂ ಒಂದರಿಂದಲೇ.",
+  "sw.p4":"ಹೋಲಿಸಿ: 1.5 °C ಗುರಿ ಮತ್ತು 2 °C ಮಿತಿ. ಇದು \"{sc}\" ದಾರಿ; ಭವಿಷ್ಯ ಜನರು ಎಷ್ಟು CO₂ ಬಿಡುತ್ತಾರೆ ಎಂಬುದನ್ನು ಅವಲಂಬಿಸಿದೆ.",
+  "sw.pTry":"ಪ್ರಯತ್ನಿಸಿ: CO₂ ಸ್ಲೈಡರ್ ಸರಿಸಿ, ಉಷ್ಣಮಾಪಕದ ಕೆಂಪು ಪಟ್ಟಿ 1.5 °C ಮತ್ತು 2 °C ಗೆರೆಗಳನ್ನು ದಾಟುವುದನ್ನು ನೋಡಿ.",
+  "sw.a1":"ಈ ಮಾದರಿ ಗ್ರಹದಲ್ಲಿ ಸಮುದ್ರದ ಮಂಜುಗಡ್ಡೆ ಮುಚ್ಚಿರುವ ಭಾಗ {f0} %. ಶಾಖದ ಪದರ (ಹಸಿರುಮನೆ ಅನಿಲಗಳು) ಶಾಖ ಕಿರಣಗಳಲ್ಲಿ {ep} % ಅನ್ನು ತಡೆಯುತ್ತದೆ.",
+  "sw.a2":"ಬಿಳಿ ಮಂಜುಗಡ್ಡೆ ಸೂರ್ಯನ ಬೆಳಕನ್ನು <b>ಪ್ರತಿಫಲಿಸುತ್ತದೆ</b>; ಕಪ್ಪು ಸಮುದ್ರ ಅದನ್ನು <b>ಹೀರುತ್ತದೆ</b>. ಬಿಸಿಯಾಗುವಿಕೆ ಮಂಜುಗಡ್ಡೆಯನ್ನು ಕರಗಿಸುತ್ತದೆ, ಕಪ್ಪು ಸಮುದ್ರ ಹೆಚ್ಚು ಹೀರುತ್ತದೆ, ಅದು ಇನ್ನಷ್ಟು ಬಿಸಿಮಾಡುತ್ತದೆ: ಒಂದು <b>ಪ್ರತಿಪುಷ್ಟಿ ಚಕ್ರ</b>.",
+  "sw.a0":"ಪದರ ಸಾಮಾನ್ಯ 0.78 ಮಟ್ಟದಲ್ಲಿದೆ, ಆದ್ದರಿಂದ ಬದಲಾವಣೆ ಇಲ್ಲ, ಮಂಜುಗಡ್ಡೆ {f0} % ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.",
+  "sw.aChg":"ಪದರ ಒಂದೇ ತಾಪಮಾನವನ್ನು {s}{dnf} °C ಬದಲಿಸುತ್ತದೆ. ನಂತರ ಮಂಜುಗಡ್ಡೆಯ ಹೊದಿಕೆ {f0} % ಇಂದ {f1} % ಆಗುತ್ತದೆ, ಒಟ್ಟು ಬದಲಾವಣೆ <b>{s2}{dfb} °C</b> ಆಗುತ್ತದೆ.",
+  "sw.a4Up":"ಆದ್ದರಿಂದ ಈ ಚಕ್ರ ಬದಲಾವಣೆಯನ್ನು ಇನ್ನಷ್ಟು ದೊಡ್ಡದು ಮಾಡುತ್ತದೆ.",
+  "sw.a4Dn":"ಆದ್ದರಿಂದ ಈ ಚಕ್ರ ವಿರುದ್ಧ ದಿಕ್ಕಿನಲ್ಲೂ ಬದಲಾವಣೆಯನ್ನು ದೊಡ್ಡದು ಮಾಡುತ್ತದೆ: ಹೆಚ್ಚು ಮಂಜುಗಡ್ಡೆ, ಹೆಚ್ಚು ತಂಪು.",
+  "sw.aTry":"ಪ್ರಯತ್ನಿಸಿ: ಪದರದ ಸ್ಲೈಡರ್ ಅನ್ನು ಮೇಲೆ ಕೆಳಗೆ ಸರಿಸಿ, ಕೆಳಗೆ ಬಲಭಾಗದ ಎರಡು ಪಟ್ಟಿಗಳನ್ನು ಹೋಲಿಸಿ.",
+  "sw.ex.car":"ಒಂದು ಕಾರು ಸುಡುಬಿಸಿಲಿನಲ್ಲಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ.",
+  "sw.ex.glass":"ಒಂದು ಗಾಜಿನ ಮನೆಯ ತೋಟ ತಂಪು ಹವಾಮಾನದಲ್ಲಿ ಸಸಿಗಳನ್ನು ಬೆಳೆಸುತ್ತದೆ.",
+  "sw.ex.co2":"ಸೂರ್ಯನ ಬೆಳಕು ಇಡೀ ಭೂಮಿಯನ್ನು ಬಿಸಿಮಾಡುತ್ತದೆ.",
+  "sw.ex.ice":"ಸೂರ್ಯನ ಬೆಳಕು ಭೂಮಿಯನ್ನು ಬಿಸಿಮಾಡುತ್ತದೆ, ಪರ್ವತದ ಹಿಮನದಿಗಳು ಕರಗುತ್ತಿವೆ.",
+  "sw.gGlass":"ನೆಲ ಹೀರುವ ಸೂರ್ಯನ ಬೆಳಕು {I} W/m² (W/m²: ಪ್ರತಿ ಚದರ ಮೀಟರ್‌ಗೆ ವ್ಯಾಟ್, ಅಂದರೆ ಸಾಮರ್ಥ್ಯ). ಗಾಜು ಶಾಖ ಕಿರಣಗಳಲ್ಲಿ {ep} % ಅನ್ನು ತಡೆಯುತ್ತದೆ.",
+  "sw.gAir":"ನೆಲ ಹೀರುವ ಸೂರ್ಯನ ಬೆಳಕು {I} W/m² (W/m²: ಪ್ರತಿ ಚದರ ಮೀಟರ್‌ಗೆ ವ್ಯಾಟ್, ಅಂದರೆ ಸಾಮರ್ಥ್ಯ). ಗಾಳಿ ಶಾಖ ಕಿರಣಗಳಲ್ಲಿ {ep} % ಅನ್ನು ತಡೆಯುತ್ತದೆ.",
+  "sw.raysGlass":"ಸೂರ್ಯನ ಬೆಳಕು ಸುಲಭವಾಗಿ ಒಳಗೆ ಬರುತ್ತದೆ. ಬಿಸಿ ನೆಲ ಕಾಣದ <b>ಶಾಖ ಕಿರಣಗಳನ್ನು</b> ಕಳುಹಿಸುತ್ತದೆ, ಆದರೆ ಗಾಜು ಕೆಲವನ್ನು ಹಿಡಿದು ಒಂದು ಭಾಗವನ್ನು ಮತ್ತೆ ಕೆಳಗೆ ಕಳುಹಿಸುತ್ತದೆ, ಒಂದು <b>ಕಂಬಳಿಯಂತೆ</b>.",
+  "sw.raysAir":"ಸೂರ್ಯನ ಬೆಳಕು ಸುಲಭವಾಗಿ ಒಳಗೆ ಬರುತ್ತದೆ. ಬಿಸಿ ನೆಲ ಕಾಣದ <b>ಶಾಖ ಕಿರಣಗಳನ್ನು</b> ಕಳುಹಿಸುತ್ತದೆ, ಆದರೆ CO₂ ಮತ್ತು ನೀರಾವಿಯಂತಹ ಹಸಿರುಮನೆ ಅನಿಲಗಳು ಕೆಲವನ್ನು ಹಿಡಿದು ಒಂದು ಭಾಗವನ್ನು ಮತ್ತೆ ಕೆಳಗೆ ಕಳುಹಿಸುತ್ತವೆ, ಒಂದು <b>ಕಂಬಳಿಯಂತೆ</b>.",
+  "sw.noBlanket":"0 % ತಡೆದರೆ ಪದರವೇ ಇಲ್ಲ: ಶಾಖ ಕಿರಣಗಳು = ಸೂರ್ಯನ ಬೆಳಕು = {I} W/m², ನೆಲ <b>{T} °C</b> ನಲ್ಲಿ ಇರುತ್ತದೆ.",
+  "sw.blanket":"ನೆಲದಿಂದ ಶಾಖ ಕಿರಣಗಳು = 2 × {I} ÷ (2 − {e}) ≈ {U} W/m², ಮತ್ತೆ ಕೆಳಗೆ ಬರುವುದು {B} W/m². ಪದರ ಇಲ್ಲದಿದ್ದರೆ ತಾಪಮಾನ {T0} °C; ಈಗ <b>{T} °C</b>, ಅಂದರೆ {d} °C ಹೆಚ್ಚು ಬಿಸಿ.",
+  "sw.end.car":"ಸುರಕ್ಷತೆ: ಮುಚ್ಚಿದ ಕಾರಿನ ಒಳಗೆ ಒಂದು ಗಂಟೆಯೊಳಗೆ 50 °C ದಾಟಬಹುದು. ಮಗುವನ್ನಾಗಲೀ ಸಾಕುಪ್ರಾಣಿಯನ್ನಾಗಲೀ ನಿಲ್ಲಿಸಿದ ಕಾರಿನಲ್ಲಿ ಎಂದಿಗೂ ಬಿಡಬೇಡಿ.",
+  "sw.end.glass":"ಆ ಬೆಚ್ಚಗು ಗಿಡಗಳು ಬೇಗ ಬೆಳೆಯಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಬಿಸಿ ದಿನಗಳಲ್ಲಿ ಗಾಜಿನ ಮನೆ ಹೆಚ್ಚು ಬಿಸಿಯಾಗದಂತೆ ರೈತರು ಗಾಳಿ ಕಿಂಡಿಗಳನ್ನು ತೆರೆಯುತ್ತಾರೆ.",
+  "sw.end.co2":"CO₂ 1850 ರಲ್ಲಿ ಸುಮಾರು 285 ppm ಇಂದ ಇಂದು ಸುಮಾರು 420 ppm ಗೆ ಏರಿದೆ, ಹೆಚ್ಚಾಗಿ ಕಲ್ಲಿದ್ದಲು, ತೈಲ ಮತ್ತು ಅನಿಲ ಸುಡುವುದರಿಂದ. ದಪ್ಪ ಪದರ ಎಂದರೆ ಬಿಸಿ ಭೂಮಿ.",
+  "sw.end.ice":"1800 ರ ದಶಕದಿಂದ ಭೂಮಿ ಸುಮಾರು 1.2 °C ಬಿಸಿಯಾಗಿದೆ. ಹೆಚ್ಚಿನ ಪರ್ವತ ಹಿಮನದಿಗಳು ಕುಗ್ಗುತ್ತಿವೆ, ಕರಗುವ ನೆಲದ ಮಂಜುಗಡ್ಡೆ ಸಮುದ್ರ ಮಟ್ಟವನ್ನು ಏರಿಸುತ್ತದೆ.",
+  "sw.try":"ಪ್ರಯತ್ನಿಸಿ: \"ಪದರ ಹೀರುವುದು\" ಸ್ಲೈಡರ್ ಅನ್ನು 0 ಗೆ ತಂದು, ತಾಪಮಾನ ಇಳಿಯುವುದನ್ನು ನೋಡಿ."
  }
 },
 kw:{

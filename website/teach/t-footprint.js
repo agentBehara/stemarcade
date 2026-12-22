@@ -26,15 +26,15 @@ calc(p){ const a=Math.max(0,+p.a||0), f=Math.max(0,+p.f||0), D=Math.max(1,Math.r
   return {a,f,D,n,E,F:E/n,T:E/TREE,day:a*f/n}; },
 vals(p,r,ex){ const u=tx('u.'+ex.id);
   return [[tx('p.a'),fmt(r.a)+' '+u],[tx('p.f'),tx('v.fu',{f:fmt(r.f),u})],[tx('p.D'),fmt(r.D)],[tx('p.n'),fmt(r.n)],[tx('v.E'),fmt(r.E,0)+' kg CO₂'],[tx('v.F'),fmt(r.F,1)+' kg CO₂'],[tx('v.day'),fmt(r.day,2)+' kg CO₂'],[tx('v.T'),fmt(Math.ceil(r.T))]]; },
-simple(p,r,ex){ const u=tx('u.'+ex.id), a=fmt(r.a), f=fmt(r.f), D=fmt(r.D), n=fmt(r.n), E=fmt(r.E,r.E<10?1:0), F=fmt(r.F,r.F<0.1?2:1), T=fmt(Math.ceil(r.T)), id=ex.id, out=[];
-  const ppl=r.n===1?'1 person':`${n} people`, dys=r.D===1?'1 day':`${D} days`;
-  out.push({bus:`A school bus drives ${a} km a day for ${dys} a year, shared by ${ppl}.`,home:`A home uses ${a} kWh of electricity a day (kWh: units on the power bill) for ${dys}, shared by ${ppl}.`,
-    food:`A family buys ${a} kg of food a day that has travelled to the market, for ${dys}, shared by ${ppl}.`,trees:`A family car drives ${a} km a day for ${dys}, shared by ${ppl}.`}[id]
-    +` Each ${u} gives ${f} kg of carbon dioxide (CO₂).`);
-  out.push(`A <b>carbon footprint</b> is how much CO₂ (a gas that warms the planet) our activities put into the air. Total = amount a day × CO₂ per unit × days, then shared out.`);
-  out.push(`${a} × ${f} × ${D} ≈ <b>${E} kg</b> of CO₂ a year for everyone together.${r.n>1?` Shared by ${n}: ${E} ÷ ${n} ≈ <b>${F} kg</b> each.`:''}`);
-  out.push(r.E<1e-9?`That is no CO₂ at all, so no trees are needed to take it up.`:`A grown tree takes up about 21 kg of CO₂ a year, so ${E} ÷ 21 means about <b>${T} tree${T==='1'?'':'s'}</b> growing all year.`);
-  out.push(`Try it: change the people sharing slider or the CO₂ per unit slider, and compare the bars: which cuts each person's CO₂ most?`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const u=tx('u.'+ex.id), a=fmt(r.a), f=fmt(r.f), D=fmt(r.D), n=fmt(r.n), E=fmt(r.E,r.E<10?1:0), F=fmt(r.F,r.F<0.1?2:1), T=fmt(Math.ceil(r.T)), id=ex.id, out=[], S=(k,o)=>tx('sw.'+k,o);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const ppl=r.n===1?S('p1'):S('pN',{n}), dys=r.D===1?S('d1'):S('dN',{D});
+  out.push(S('ex.'+id,{a,dys,ppl})+' '+S('each',{u,f}));
+  out.push(S('idea'));
+  out.push(S('tot',{a,f,D,E})+(r.n>1?' '+S('share',{n,E,F}):''));
+  out.push(r.E<1e-9?S('zero'):S(T==='1'?'tree1':'treeN',{E,T}));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const u=tx('u.'+ex.id);
   return [tx('t1',{a:fmt(r.a),u,f:fmt(r.f),D:fmt(r.D),E:fmt(r.E,0),n:fmt(r.n),F:fmt(r.F,1)}),tx('t2',{E:fmt(r.E,0),T:fmt(Math.ceil(r.T))}),tx('t3.'+ex.id),tx('t4'),tx('t5',{F:fmt(r.F,1),T:fmt(r.F*10000/1000,1)}),tx('t6')]; },
@@ -154,7 +154,23 @@ i18n:{
   "a3":"{m} kg a month, {y} kg a year",
   "q4":"A school's buses give {E} kg of CO₂ a year. A grown tree takes up about 21 kg a year. How many trees would take up this CO₂?",
   "s4a":"trees = CO₂ a year ÷ CO₂ one tree takes up",
-  "a4":"{T} trees"
+  "a4":"{T} trees",
+  "sw.p1":"1 person",
+  "sw.pN":"{n} people",
+  "sw.d1":"1 day",
+  "sw.dN":"{D} days",
+  "sw.ex.bus":"A school bus drives {a} km a day for {dys} a year, shared by {ppl}.",
+  "sw.ex.home":"A home uses {a} kWh of electricity a day (kWh: units on the power bill) for {dys}, shared by {ppl}.",
+  "sw.ex.food":"A family buys {a} kg of food a day that has travelled to the market, for {dys}, shared by {ppl}.",
+  "sw.ex.trees":"A family car drives {a} km a day for {dys}, shared by {ppl}.",
+  "sw.each":"Each {u} gives {f} kg of carbon dioxide (CO₂).",
+  "sw.idea":"A <b>carbon footprint</b> is how much CO₂ (a gas that warms the planet) our activities put into the air. Total = amount a day × CO₂ per unit × days, then shared out.",
+  "sw.tot":"{a} × {f} × {D} ≈ <b>{E} kg</b> of CO₂ a year for everyone together.",
+  "sw.share":"Shared by {n}: {E} ÷ {n} ≈ <b>{F} kg</b> each.",
+  "sw.zero":"That is no CO₂ at all, so no trees are needed to take it up.",
+  "sw.tree1":"A grown tree takes up about 21 kg of CO₂ a year, so {E} ÷ 21 means about <b>{T} tree</b> growing all year.",
+  "sw.treeN":"A grown tree takes up about 21 kg of CO₂ a year, so {E} ÷ 21 means about <b>{T} trees</b> growing all year.",
+  "sw.try":"Try it: change the people sharing slider or the CO₂ per unit slider, and compare the bars: which cuts each person's CO₂ most?"
  },
  es:{
   "name":"Huella de carbono",
@@ -194,7 +210,23 @@ i18n:{
   "a3":"{m} kg al mes, {y} kg al año",
   "q4":"Los autobuses de un colegio dan {E} kg de CO₂ al año. Un árbol adulto absorbe unos 21 kg al año. ¿Cuántos árboles absorberían ese CO₂?",
   "s4a":"árboles = CO₂ al año ÷ CO₂ que absorbe un árbol",
-  "a4":"{T} árboles"
+  "a4":"{T} árboles",
+  "sw.p1":"1 persona",
+  "sw.pN":"{n} personas",
+  "sw.d1":"1 día",
+  "sw.dN":"{D} días",
+  "sw.ex.bus":"Un autobús escolar recorre {a} km al día durante {dys} al año, compartido por {ppl}.",
+  "sw.ex.home":"Una casa usa {a} kWh de electricidad al día (kWh: las unidades de la factura de la luz) durante {dys}, compartida por {ppl}.",
+  "sw.ex.food":"Una familia compra cada día {a} kg de comida que ha viajado hasta el mercado, durante {dys}, compartida por {ppl}.",
+  "sw.ex.trees":"El coche de una familia recorre {a} km al día durante {dys}, compartido por {ppl}.",
+  "sw.each":"Cada {u} produce {f} kg de dióxido de carbono (CO₂).",
+  "sw.idea":"La <b>huella de carbono</b> es cuánto CO₂ (un gas que calienta el planeta) echan al aire nuestras actividades. Total = cantidad al día × CO₂ por unidad × días, y luego se reparte.",
+  "sw.tot":"{a} × {f} × {D} ≈ <b>{E} kg</b> de CO₂ al año entre todos.",
+  "sw.share":"Repartido entre {n}: {E} ÷ {n} ≈ <b>{F} kg</b> cada uno.",
+  "sw.zero":"Eso no es nada de CO₂, así que no hacen falta árboles para absorberlo.",
+  "sw.tree1":"Un árbol adulto absorbe unos 21 kg de CO₂ al año, así que {E} ÷ 21 significa unos <b>{T} árbol</b> creciendo todo el año.",
+  "sw.treeN":"Un árbol adulto absorbe unos 21 kg de CO₂ al año, así que {E} ÷ 21 significa unos <b>{T} árboles</b> creciendo todo el año.",
+  "sw.try":"Pruébalo: cambia el control de personas que comparten o el de CO₂ por unidad, y compara las barras: ¿qué reduce más el CO₂ de cada persona?"
  },
  hi:{
   "name":"कार्बन पदचिह्न",
@@ -234,7 +266,23 @@ i18n:{
   "a3":"महीने में {m} kg, वर्ष में {y} kg",
   "q4":"एक स्कूल की बसें वर्ष में {E} kg CO₂ देती हैं। एक बड़ा पेड़ वर्ष में लगभग 21 kg सोखता है। इस CO₂ को कितने पेड़ सोखेंगे?",
   "s4a":"पेड़ = वार्षिक CO₂ ÷ एक पेड़ द्वारा सोखी CO₂",
-  "a4":"{T} पेड़"
+  "a4":"{T} पेड़",
+  "sw.p1":"1 व्यक्ति",
+  "sw.pN":"{n} लोग",
+  "sw.d1":"1 दिन",
+  "sw.dN":"{D} दिन",
+  "sw.ex.bus":"एक स्कूल बस हर दिन {a} km चलती है, साल में {dys}, और इसे {ppl} साझा करते हैं।",
+  "sw.ex.home":"एक घर हर दिन {a} kWh बिजली (kWh: बिजली के बिल की यूनिट) इस्तेमाल करता है, {dys} तक, और इसे {ppl} साझा करते हैं।",
+  "sw.ex.food":"एक परिवार हर दिन {a} kg ऐसा भोजन खरीदता है जो दूर से बाज़ार तक आया है, {dys} तक, और इसे {ppl} साझा करते हैं।",
+  "sw.ex.trees":"एक परिवार की कार हर दिन {a} km चलती है, {dys} तक, और इसे {ppl} साझा करते हैं।",
+  "sw.each":"हर एक {u} से {f} kg कार्बन डाइऑक्साइड (CO₂) निकलती है।",
+  "sw.idea":"<b>कार्बन पदचिह्न</b> यह है कि हमारे काम हवा में कितनी CO₂ (धरती को गर्म करने वाली गैस) छोड़ते हैं। कुल = रोज़ की मात्रा × प्रति यूनिट CO₂ × दिन, फिर बाँट दीजिए।",
+  "sw.tot":"{a} × {f} × {D} ≈ सबके लिए मिलाकर साल में <b>{E} kg</b> CO₂।",
+  "sw.share":"{n} में बाँटने पर: {E} ÷ {n} ≈ हर एक के <b>{F} kg</b>।",
+  "sw.zero":"यह बिल्कुल भी CO₂ नहीं है, इसलिए उसे सोखने के लिए किसी पेड़ की ज़रूरत नहीं।",
+  "sw.tree1":"एक बड़ा पेड़ साल में लगभग 21 kg CO₂ सोखता है, इसलिए {E} ÷ 21 का मतलब है साल भर बढ़ता लगभग <b>{T} पेड़</b>।",
+  "sw.treeN":"एक बड़ा पेड़ साल में लगभग 21 kg CO₂ सोखता है, इसलिए {E} ÷ 21 का मतलब है साल भर बढ़ते लगभग <b>{T} पेड़</b>।",
+  "sw.try":"करके देखिए: साझा करने वाले लोगों का स्लाइडर या प्रति यूनिट CO₂ वाला स्लाइडर बदलिए, और पट्टियों की तुलना कीजिए: किससे हर व्यक्ति की CO₂ सबसे ज़्यादा घटती है?"
  },
  te:{
   "name":"కార్బన్ పాదముద్ర",
@@ -274,7 +322,23 @@ i18n:{
   "a3":"నెలకు {m} kg, ఏడాదికి {y} kg",
   "q4":"ఒక బడి బస్సులు ఏటా {E} kg CO₂ ఇస్తాయి. పెరిగిన చెట్టు ఏటా దాదాపు 21 kg పీల్చుకుంటుంది. ఈ CO₂ ను ఎన్ని చెట్లు పీల్చుకుంటాయి?",
   "s4a":"చెట్లు = ఏటా CO₂ ÷ ఒక చెట్టు పీల్చుకునే CO₂",
-  "a4":"{T} చెట్లు"
+  "a4":"{T} చెట్లు",
+  "sw.p1":"1 వ్యక్తి",
+  "sw.pN":"{n} మంది",
+  "sw.d1":"1 రోజు",
+  "sw.dN":"{D} రోజులు",
+  "sw.ex.bus":"ఒక బడి బస్సు రోజుకు {a} km నడుస్తుంది; సంవత్సరంలో నడిచే రోజులు: {dys}; పంచుకునేవారు: {ppl}.",
+  "sw.ex.home":"ఒక ఇల్లు రోజుకు {a} kWh విద్యుత్తు (kWh: కరెంటు బిల్లులోని యూనిట్లు) వాడుతుంది; రోజులు: {dys}; పంచుకునేవారు: {ppl}.",
+  "sw.ex.food":"ఒక కుటుంబం రోజుకు {a} kg ఆహారం కొంటుంది, అది దూరం నుంచి మార్కెట్‌కు వచ్చింది; రోజులు: {dys}; పంచుకునేవారు: {ppl}.",
+  "sw.ex.trees":"ఒక కుటుంబ కారు రోజుకు {a} km నడుస్తుంది; రోజులు: {dys}; పంచుకునేవారు: {ppl}.",
+  "sw.each":"ఒక్కో ప్రమాణానికి ({u}) వచ్చే కార్బన్ డయాక్సైడ్ (CO₂): {f} kg.",
+  "sw.idea":"<b>కార్బన్ పాదముద్ర</b> అంటే మన పనులు గాలిలోకి ఎంత CO₂ (భూమిని వేడెక్కించే వాయువు) వదులుతాయో. మొత్తం = రోజువారీ పరిమాణం × ఒక్కో ప్రమాణానికి CO₂ × రోజులు, తర్వాత పంచండి.",
+  "sw.tot":"{a} × {f} × {D} ≈ అందరికీ కలిపి సంవత్సరానికి <b>{E} kg</b> CO₂.",
+  "sw.share":"పంచుకునేవారు {n}: {E} ÷ {n} ≈ ఒక్కొక్కరికి <b>{F} kg</b>.",
+  "sw.zero":"ఇది అసలు CO₂ కాదు, కాబట్టి దాన్ని పీల్చుకోవడానికి చెట్లు అవసరం లేదు.",
+  "sw.tree1":"ఒక పెద్ద చెట్టు సంవత్సరానికి సుమారు 21 kg CO₂ పీల్చుకుంటుంది, కాబట్టి {E} ÷ 21 అంటే ఏడాదంతా పెరిగే సుమారు <b>{T} చెట్టు</b>.",
+  "sw.treeN":"ఒక పెద్ద చెట్టు సంవత్సరానికి సుమారు 21 kg CO₂ పీల్చుకుంటుంది, కాబట్టి {E} ÷ 21 అంటే ఏడాదంతా పెరిగే సుమారు <b>{T} చెట్లు</b>.",
+  "sw.try":"ప్రయత్నించండి: పంచుకునే వ్యక్తుల స్లైడర్ లేదా ఒక్కో ప్రమాణానికి CO₂ స్లైడర్ మార్చి, పట్టీలను పోల్చండి: ఏది ఒక్కొక్కరి CO₂ ను ఎక్కువగా తగ్గిస్తుంది?"
  },
  ta:{
   "name":"கார்பன் தடம்",
@@ -314,7 +378,23 @@ i18n:{
   "a3":"மாதத்துக்கு {m} kg, ஆண்டுக்கு {y} kg",
   "q4":"ஒரு பள்ளியின் பேருந்துகள் ஆண்டுக்கு {E} kg CO₂ தருகின்றன. வளர்ந்த மரம் ஆண்டுக்கு ஏறக்குறைய 21 kg உறிஞ்சுகிறது. இந்த CO₂ ஐ எத்தனை மரங்கள் உறிஞ்சும்?",
   "s4a":"மரங்கள் = ஆண்டு CO₂ ÷ ஒரு மரம் உறிஞ்சும் CO₂",
-  "a4":"{T} மரங்கள்"
+  "a4":"{T} மரங்கள்",
+  "sw.p1":"1 நபர்",
+  "sw.pN":"{n} பேர்",
+  "sw.d1":"1 நாள்",
+  "sw.dN":"{D} நாட்கள்",
+  "sw.ex.bus":"ஒரு பள்ளிப் பேருந்து நாளொன்றுக்கு {a} km ஓடுகிறது; ஆண்டில் ஓடும் நாட்கள்: {dys}; பகிர்பவர்கள்: {ppl}.",
+  "sw.ex.home":"ஒரு வீடு நாளொன்றுக்கு {a} kWh மின்சாரம் (kWh: மின் கட்டணச் சீட்டில் உள்ள யூனிட்) பயன்படுத்துகிறது; நாட்கள்: {dys}; பகிர்பவர்கள்: {ppl}.",
+  "sw.ex.food":"ஒரு குடும்பம் நாளொன்றுக்கு {a} kg உணவு வாங்குகிறது, அது தொலைவிலிருந்து சந்தைக்கு வந்தது; நாட்கள்: {dys}; பகிர்பவர்கள்: {ppl}.",
+  "sw.ex.trees":"ஒரு குடும்பக் கார் நாளொன்றுக்கு {a} km ஓடுகிறது; நாட்கள்: {dys}; பகிர்பவர்கள்: {ppl}.",
+  "sw.each":"ஒவ்வோர் அலகுக்கும் ({u}) வெளிவரும் கார்பன் டைஆக்சைடு (CO₂): {f} kg.",
+  "sw.idea":"<b>கார்பன் தடம்</b> என்பது நம் செயல்கள் காற்றில் எவ்வளவு CO₂ (பூமியைச் சூடாக்கும் வாயு) விடுகின்றன என்பது. மொத்தம் = நாள் அளவு × ஓர் அலகுக்கு CO₂ × நாட்கள், பிறகு பகிருங்கள்.",
+  "sw.tot":"{a} × {f} × {D} ≈ எல்லோருக்கும் சேர்த்து ஆண்டுக்கு <b>{E} kg</b> CO₂.",
+  "sw.share":"பகிர்பவர்கள் {n}: {E} ÷ {n} ≈ ஒவ்வொருவருக்கும் <b>{F} kg</b>.",
+  "sw.zero":"இது CO₂ இல்லவே இல்லை, எனவே அதை உறிஞ்ச மரங்கள் தேவையில்லை.",
+  "sw.tree1":"ஒரு வளர்ந்த மரம் ஆண்டுக்குச் சுமார் 21 kg CO₂ உறிஞ்சுகிறது, எனவே {E} ÷ 21 என்றால் ஆண்டு முழுவதும் வளரும் சுமார் <b>{T} மரம்</b>.",
+  "sw.treeN":"ஒரு வளர்ந்த மரம் ஆண்டுக்குச் சுமார் 21 kg CO₂ உறிஞ்சுகிறது, எனவே {E} ÷ 21 என்றால் ஆண்டு முழுவதும் வளரும் சுமார் <b>{T} மரங்கள்</b>.",
+  "sw.try":"முயன்று பாருங்கள்: பகிர்பவர்கள் நகர்த்தியையோ ஓர் அலகுக்கு CO₂ நகர்த்தியையோ மாற்றி, பட்டைகளை ஒப்பிடுங்கள்: எது ஒவ்வொருவரின் CO₂ ஐ அதிகம் குறைக்கிறது?"
  },
  kn:{
   "name":"ಇಂಗಾಲದ ಹೆಜ್ಜೆಗುರುತು",
@@ -354,7 +434,23 @@ i18n:{
   "a3":"ತಿಂಗಳಿಗೆ {m} kg, ವರ್ಷಕ್ಕೆ {y} kg",
   "q4":"ಒಂದು ಶಾಲೆಯ ಬಸ್ಸುಗಳು ವರ್ಷಕ್ಕೆ {E} kg CO₂ ನೀಡುತ್ತವೆ. ಬೆಳೆದ ಮರ ವರ್ಷಕ್ಕೆ ಸುಮಾರು 21 kg ಹೀರುತ್ತದೆ. ಈ CO₂ ಅನ್ನು ಎಷ್ಟು ಮರಗಳು ಹೀರುತ್ತವೆ?",
   "s4a":"ಮರಗಳು = ವಾರ್ಷಿಕ CO₂ ÷ ಒಂದು ಮರ ಹೀರುವ CO₂",
-  "a4":"{T} ಮರಗಳು"
+  "a4":"{T} ಮರಗಳು",
+  "sw.p1":"1 ವ್ಯಕ್ತಿ",
+  "sw.pN":"{n} ಜನ",
+  "sw.d1":"1 ದಿನ",
+  "sw.dN":"{D} ದಿನಗಳು",
+  "sw.ex.bus":"ಒಂದು ಶಾಲಾ ಬಸ್ ದಿನಕ್ಕೆ {a} km ಓಡುತ್ತದೆ; ವರ್ಷದಲ್ಲಿ ಓಡುವ ದಿನಗಳು: {dys}; ಹಂಚಿಕೊಳ್ಳುವವರು: {ppl}.",
+  "sw.ex.home":"ಒಂದು ಮನೆ ದಿನಕ್ಕೆ {a} kWh ವಿದ್ಯುತ್ (kWh: ವಿದ್ಯುತ್ ಬಿಲ್‌ನ ಯೂನಿಟ್) ಬಳಸುತ್ತದೆ; ದಿನಗಳು: {dys}; ಹಂಚಿಕೊಳ್ಳುವವರು: {ppl}.",
+  "sw.ex.food":"ಒಂದು ಕುಟುಂಬ ದಿನಕ್ಕೆ {a} kg ಆಹಾರ ಕೊಳ್ಳುತ್ತದೆ, ಅದು ದೂರದಿಂದ ಮಾರುಕಟ್ಟೆಗೆ ಬಂದಿದೆ; ದಿನಗಳು: {dys}; ಹಂಚಿಕೊಳ್ಳುವವರು: {ppl}.",
+  "sw.ex.trees":"ಒಂದು ಕುಟುಂಬದ ಕಾರು ದಿನಕ್ಕೆ {a} km ಓಡುತ್ತದೆ; ದಿನಗಳು: {dys}; ಹಂಚಿಕೊಳ್ಳುವವರು: {ppl}.",
+  "sw.each":"ಪ್ರತಿ ಏಕಮಾನಕ್ಕೆ ({u}) ಬರುವ ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್ (CO₂): {f} kg.",
+  "sw.idea":"<b>ಇಂಗಾಲದ ಹೆಜ್ಜೆಗುರುತು</b> ಎಂದರೆ ನಮ್ಮ ಚಟುವಟಿಕೆಗಳು ಗಾಳಿಗೆ ಎಷ್ಟು CO₂ (ಭೂಮಿಯನ್ನು ಬಿಸಿ ಮಾಡುವ ಅನಿಲ) ಬಿಡುತ್ತವೆ ಎಂಬುದು. ಒಟ್ಟು = ದಿನದ ಪ್ರಮಾಣ × ಪ್ರತಿ ಏಕಮಾನಕ್ಕೆ CO₂ × ದಿನಗಳು, ನಂತರ ಹಂಚಿ.",
+  "sw.tot":"{a} × {f} × {D} ≈ ಎಲ್ಲರಿಗೂ ಸೇರಿ ವರ್ಷಕ್ಕೆ <b>{E} kg</b> CO₂.",
+  "sw.share":"ಹಂಚಿಕೊಳ್ಳುವವರು {n}: {E} ÷ {n} ≈ ಪ್ರತಿಯೊಬ್ಬರಿಗೆ <b>{F} kg</b>.",
+  "sw.zero":"ಇದು CO₂ ಇಲ್ಲವೇ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದನ್ನು ಹೀರಲು ಮರಗಳು ಬೇಕಿಲ್ಲ.",
+  "sw.tree1":"ಒಂದು ಬೆಳೆದ ಮರ ವರ್ಷಕ್ಕೆ ಸುಮಾರು 21 kg CO₂ ಹೀರುತ್ತದೆ, ಆದ್ದರಿಂದ {E} ÷ 21 ಎಂದರೆ ವರ್ಷವಿಡೀ ಬೆಳೆಯುವ ಸುಮಾರು <b>{T} ಮರ</b>.",
+  "sw.treeN":"ಒಂದು ಬೆಳೆದ ಮರ ವರ್ಷಕ್ಕೆ ಸುಮಾರು 21 kg CO₂ ಹೀರುತ್ತದೆ, ಆದ್ದರಿಂದ {E} ÷ 21 ಎಂದರೆ ವರ್ಷವಿಡೀ ಬೆಳೆಯುವ ಸುಮಾರು <b>{T} ಮರಗಳು</b>.",
+  "sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಹಂಚಿಕೊಳ್ಳುವವರ ಸ್ಲೈಡರ್ ಅಥವಾ ಪ್ರತಿ ಏಕಮಾನಕ್ಕೆ CO₂ ಸ್ಲೈಡರ್ ಬದಲಿಸಿ, ಪಟ್ಟಿಗಳನ್ನು ಹೋಲಿಸಿ: ಯಾವುದು ಪ್ರತಿಯೊಬ್ಬರ CO₂ ಅನ್ನು ಹೆಚ್ಚು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ?"
  }
 },
 // law = the topic, ex.<id> = each example, param = "double the …" words, fp = route-boost words (beat the power topic's kWh / "a day" words and

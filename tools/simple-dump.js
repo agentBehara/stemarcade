@@ -10,7 +10,7 @@ const p=require('/home/claude/t/node_modules/puppeteer-core'); const id=process.
     for(const r of runs){ if(r){ await pg.evaluate(e=>document.querySelectorAll('#exs button')[e].click(),e); await new Promise(r=>setTimeout(r,150));
         await pg.evaluate(([s,w])=>{ const el=document.querySelectorAll('#params input[type=range]')[s]; el.value=el[w]; el.dispatchEvent(new Event('input',{bubbles:true})); },r); }
       await new Promise(r=>setTimeout(r,150));
-      const t=await pg.evaluate(()=>{ const s=document.getElementById('simple'); return s&&!s.hidden?s.querySelector('ol').innerText:'(no simple box)'; });
+      const t=await pg.evaluate(()=>{ const s=document.getElementById('simple'); return s&&!s.hidden?[...s.querySelectorAll('ol>li')].map(li=>li.textContent).join('\n'):'(no simple box)'; });
       const ex=await pg.evaluate(e=>document.querySelectorAll('#exs button')[e].textContent.trim(),e);
       const bad=/NaN|undefined|Infinity|\d\.\d{4,}/.test(t)?'  <<< CHECK':'';
       console.log(`\n== ${ex}${r?' · slider '+(r[0]+1)+' '+r[1]:' · default'}${bad}\n${t}`); } }

@@ -26,14 +26,16 @@ calc(p){ const a=Math.round(p.a), b=Math.round(p.b), fa=primes(a), fb=primes(b),
   fa.forEach(x=>{ const i=ob.indexOf(x); if(i>=0){ com.push(x); ob.splice(i,1); } else oa.push(x); });
   const H=gcd(a,b), L=a/H*b; return {a,b,fa,fb,com,oa,ob,H,L,all:[...com,...oa,...ob].sort((x,y)=>x-y),pa:a*b}; },
 vals(p,r,ex){ const u=exT(this,ex,'u'); return [['a',fmt(r.a)+' '+u],['b',fmt(r.b)+' '+u],[tx('v.fa'),pw(r.fa)],[tx('v.fb'),pw(r.fb)],[tx('v.com'),pw(r.com)],[tx('v.H'),fmt(r.H)],[tx('v.L'),fmt(r.L)],[tx('v.chk'),fmt(r.H*r.L)+' = '+fmt(r.pa)]]; },
-simple(p,r,ex){ const out=[], f=fmt, a=r.a, b=r.b, H=r.H, L=r.L, id=ex.id;
-  const ka=L/a, kb=L/b, na=a/H, nb=b/H, pl=(n,w1,w2)=>`${f(n)} ${n===1?w1:w2}`, hasP=/[²³⁴⁵⁶⁷⁸⁹]/.test(pw(r.fa)+pw(r.fb));
-  out.push({bells:`Two bells ring every ${a} and every ${b} minutes. They ring together now. When again?`,sweets:`Pack ${a} toffees and ${b} chocolates into equal boxes, one kind per box, none left over. How big can a box be?`,lights:`Two traffic lights change every ${a} and every ${b} seconds. When do they change together again?`,tiles:`A floor is ${a} cm by ${b} cm. What is the biggest square tile that fits with no cutting?`}[id]);
-  out.push(`Break each number into <b>primes</b> (numbers only 1 and itself divide: 2, 3, 5, 7…): ${a} = ${pw(r.fa)}, ${b} = ${pw(r.fb)}.${hasP?' (2³ means 2 × 2 × 2.)':''}`);
-  out.push(r.com.length?`<b>HCF</b> (highest common factor, the biggest number dividing both): multiply the shared primes${r.com.length>1?`, ${pw(r.com)}`:''} = <b>${f(H)}</b>.`:'They share no primes, so the <b>HCF</b> (highest common factor) is <b>1</b>.');
-  out.push(`<b>LCM</b> (lowest common multiple, the smallest number both go into): every prime, as often as it appears in either: ${pw(r.all)} = <b>${f(L)}</b>.`);
-  out.push(id==='bells'?`So: together after <b>${f(L)} minutes</b> (bell 1 rings ${pl(ka,'time','times')}, bell 2 rings ${pl(kb,'time','times')}).`:id==='lights'?`So: together every <b>${f(L)} seconds</b>.`:id==='sweets'?`So: boxes of <b>${f(H)}</b>, making ${pl(na,'box','boxes')} of toffees and ${pl(nb,'box','boxes')} of chocolates.`:`So: <b>${f(H)} cm</b> tiles, ${pl(na,'tile','tiles')} by ${pl(nb,'tile','tiles')}.${H===1?' (Tiny tiles: the sides share no factor.)':''}`);
-  out.push(a===b?'Try it: the numbers are equal, so HCF = LCM. Move one slider to split them.':'Try it: make one number a multiple of the other (like 6 and 12). The HCF becomes the small one, the LCM the big one.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], f=fmt, a=r.a, b=r.b, H=r.H, L=r.L, id=ex.id, S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const ka=L/a, kb=L/b, na=a/H, nb=b/H, pl=(n,w)=>S(n===1?w+'1':w+'N',{n:f(n)}), hasP=/[²³⁴⁵⁶⁷⁸⁹]/.test(pw(r.fa)+pw(r.fb));
+  out.push(S('ex.'+id,{a,b}));
+  out.push(S(hasP?'primesP':'primes',{a,b,fa:pw(r.fa),fb:pw(r.fb)}));
+  out.push(r.com.length?S(r.com.length>1?'hcfList':'hcf',{c:pw(r.com),H:f(H)}):S('hcf1'));
+  out.push(S('lcm',{all:pw(r.all),L:f(L)}));
+  out.push(id==='bells'?S('soBells',{L:f(L),ka:pl(ka,'time'),kb:pl(kb,'time')}):id==='lights'?S('soLights',{L:f(L)}):id==='sweets'?S('soSweets',{H:f(H),na:pl(na,'box'),nb:pl(nb,'box')}):S(H===1?'soTilesTiny':'soTiles',{H:f(H),na:pl(na,'tile'),nb:pl(nb,'tile')}));
+  out.push(S(a===b?'tryEq':'try'));
   return out; },
 talk(p,r,ex){ const u=exT(this,ex,'u'), o={a:r.a,b:r.b,fa:pw(r.fa),fb:pw(r.fb),c:pw(r.com),all:pw(r.all),H:r.H,L:r.L,u,na:r.a/r.H,nb:r.b/r.H,ka:r.L/r.a,kb:r.L/r.b};
   return [tx('t1',o),tx('t2',o),tx('t3',o),tx('t4.'+ex.id,o),tx('t5',{a:r.a,b:r.b,H:r.H,na:r.a/r.H,nb:r.b/r.H,s:r.a+r.b})]; },
@@ -141,7 +143,30 @@ i18n:{
   "s3b":"HCF = {H}",
   "q4":"The HCF of two numbers is {h} and their product is {p}. Find their LCM.",
   "s4a":"HCF × LCM = product of the two numbers","a4":"LCM = {L}",
-  "c.hcf":"HCF = {f} = {v}","c.lcm":"LCM = {f} = {v}","c.ansH":"largest equal part: {v} {u}","c.ansL":"together again after {v} {u}"
+  "c.hcf":"HCF = {f} = {v}","c.lcm":"LCM = {f} = {v}","c.ansH":"largest equal part: {v} {u}","c.ansL":"together again after {v} {u}",
+  "sw.ex.bells":"Two bells ring every {a} and every {b} minutes. They ring together now. When again?",
+  "sw.ex.sweets":"Pack {a} toffees and {b} chocolates into equal boxes, one kind per box, none left over. How big can a box be?",
+  "sw.ex.lights":"Two traffic lights change every {a} and every {b} seconds. When do they change together again?",
+  "sw.ex.tiles":"A floor is {a} cm by {b} cm. What is the biggest square tile that fits with no cutting?",
+  "sw.primes":"Break each number into <b>primes</b> (numbers only 1 and itself divide: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}.",
+  "sw.primesP":"Break each number into <b>primes</b> (numbers only 1 and itself divide: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}. (2³ means 2 × 2 × 2.)",
+  "sw.hcf":"<b>HCF</b> (highest common factor, the biggest number dividing both): multiply the shared primes = <b>{H}</b>.",
+  "sw.hcfList":"<b>HCF</b> (highest common factor, the biggest number dividing both): multiply the shared primes, {c} = <b>{H}</b>.",
+  "sw.hcf1":"They share no primes, so the <b>HCF</b> (highest common factor) is <b>1</b>.",
+  "sw.lcm":"<b>LCM</b> (lowest common multiple, the smallest number both go into): every prime, as often as it appears in either: {all} = <b>{L}</b>.",
+  "sw.time1":"{n} time",
+  "sw.timeN":"{n} times",
+  "sw.box1":"{n} box",
+  "sw.boxN":"{n} boxes",
+  "sw.tile1":"{n} tile",
+  "sw.tileN":"{n} tiles",
+  "sw.soBells":"So: together after <b>{L} minutes</b> (bell 1 rings {ka}, bell 2 rings {kb}).",
+  "sw.soLights":"So: together every <b>{L} seconds</b>.",
+  "sw.soSweets":"So: boxes of <b>{H}</b>, making {na} of toffees and {nb} of chocolates.",
+  "sw.soTiles":"So: <b>{H} cm</b> tiles, {na} by {nb}.",
+  "sw.soTilesTiny":"So: <b>{H} cm</b> tiles, {na} by {nb}. (Tiny tiles: the sides share no factor.)",
+  "sw.tryEq":"Try it: the numbers are equal, so HCF = LCM. Move one slider to split them.",
+  "sw.try":"Try it: make one number a multiple of the other (like 6 and 12). The HCF becomes the small one, the LCM the big one."
  },
  es:{
   "t5":"El m.c.d. también factoriza una suma (propiedad distributiva): {a} + {b} = {H} × {na} + {H} × {nb} = {H} × ({na} + {nb}) = {s}.",
@@ -169,7 +194,30 @@ i18n:{
   "s3b":"m.c.d. = {H}",
   "q4":"El m.c.d. de dos números es {h} y su producto es {p}. Halla su m.c.m.",
   "s4a":"m.c.d. × m.c.m. = producto de los dos números","a4":"m.c.m. = {L}",
-  "c.hcf":"m.c.d. = {f} = {v}","c.lcm":"m.c.m. = {f} = {v}","c.ansH":"mayor parte igual: {v} {u}","c.ansL":"juntos otra vez a los {v} {u}"
+  "c.hcf":"m.c.d. = {f} = {v}","c.lcm":"m.c.m. = {f} = {v}","c.ansH":"mayor parte igual: {v} {u}","c.ansL":"juntos otra vez a los {v} {u}",
+  "sw.ex.bells":"Dos campanas suenan cada {a} y cada {b} minutos. Ahora suenan juntas. ¿Cuándo vuelven a sonar juntas?",
+  "sw.ex.sweets":"Mete {a} caramelos y {b} chocolates en cajas iguales, un solo tipo por caja, sin que sobre nada. ¿Qué tamaño puede tener una caja?",
+  "sw.ex.lights":"Dos semáforos cambian cada {a} y cada {b} segundos. ¿Cuándo vuelven a cambiar juntos?",
+  "sw.ex.tiles":"Un suelo mide {a} cm por {b} cm. ¿Cuál es la baldosa cuadrada más grande que cabe sin cortar ninguna?",
+  "sw.primes":"Descompón cada número en <b>primos</b> (números que solo se dividen entre 1 y entre sí mismos: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}.",
+  "sw.primesP":"Descompón cada número en <b>primos</b> (números que solo se dividen entre 1 y entre sí mismos: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}. (2³ significa 2 × 2 × 2.)",
+  "sw.hcf":"<b>m.c.d.</b> (máximo común divisor, el mayor número que divide a los dos): multiplica los primos compartidos = <b>{H}</b>.",
+  "sw.hcfList":"<b>m.c.d.</b> (máximo común divisor, el mayor número que divide a los dos): multiplica los primos compartidos, {c} = <b>{H}</b>.",
+  "sw.hcf1":"No comparten ningún primo, así que el <b>m.c.d.</b> (máximo común divisor) es <b>1</b>.",
+  "sw.lcm":"<b>m.c.m.</b> (mínimo común múltiplo, el menor número en el que caben los dos): cada primo, tantas veces como aparezca en cualquiera de ellos: {all} = <b>{L}</b>.",
+  "sw.time1":"{n} vez",
+  "sw.timeN":"{n} veces",
+  "sw.box1":"{n} caja",
+  "sw.boxN":"{n} cajas",
+  "sw.tile1":"{n} baldosa",
+  "sw.tileN":"{n} baldosas",
+  "sw.soBells":"Entonces: juntas después de <b>{L} minutos</b> (la campana 1 suena {ka} y la campana 2 suena {kb}).",
+  "sw.soLights":"Entonces: juntos cada <b>{L} segundos</b>.",
+  "sw.soSweets":"Entonces: cajas de <b>{H}</b>, que dan {na} de caramelos y {nb} de chocolates.",
+  "sw.soTiles":"Entonces: baldosas de <b>{H} cm</b>, {na} por {nb}.",
+  "sw.soTilesTiny":"Entonces: baldosas de <b>{H} cm</b>, {na} por {nb}. (Baldosas diminutas: los lados no comparten ningún factor.)",
+  "sw.tryEq":"Pruébalo: los números son iguales, así que m.c.d. = m.c.m. Mueve un control para separarlos.",
+  "sw.try":"Pruébalo: haz que un número sea múltiplo del otro (como 6 y 12). El m.c.d. pasa a ser el pequeño y el m.c.m. el grande."
  },
  hi:{
   "t5":"म.स.प. योग का गुणनखंड भी करता है (वितरण गुण): {a} + {b} = {H} × {na} + {H} × {nb} = {H} × ({na} + {nb}) = {s}।",
@@ -197,7 +245,30 @@ i18n:{
   "s3b":"म.स.प. = {H}",
   "q4":"दो संख्याओं का म.स.प. {h} और गुणनफल {p} है। उनका ल.स.प. ज्ञात कीजिए।",
   "s4a":"म.स.प. × ल.स.प. = दोनों संख्याओं का गुणनफल","a4":"ल.स.प. = {L}",
-  "c.hcf":"म.स.प. = {f} = {v}","c.lcm":"ल.स.प. = {f} = {v}","c.ansH":"सबसे बड़ा बराबर भाग: {v} {u}","c.ansL":"{v} {u} बाद फिर एक साथ"
+  "c.hcf":"म.स.प. = {f} = {v}","c.lcm":"ल.स.प. = {f} = {v}","c.ansH":"सबसे बड़ा बराबर भाग: {v} {u}","c.ansL":"{v} {u} बाद फिर एक साथ",
+  "sw.ex.bells":"दो घंटियाँ हर {a} और हर {b} मिनट पर बजती हैं। अभी वे एक साथ बजती हैं। फिर एक साथ कब बजेंगी?",
+  "sw.ex.sweets":"{a} टॉफ़ियाँ और {b} चॉकलेट बराबर डिब्बों में भरिए, हर डिब्बे में एक ही तरह की, कुछ भी न बचे। एक डिब्बा कितना बड़ा हो सकता है?",
+  "sw.ex.lights":"दो ट्रैफ़िक लाइटें हर {a} और हर {b} सेकंड पर बदलती हैं। वे फिर एक साथ कब बदलेंगी?",
+  "sw.ex.tiles":"एक फ़र्श {a} cm × {b} cm का है। बिना काटे ठीक बैठने वाली सबसे बड़ी वर्गाकार टाइल कौन-सी है?",
+  "sw.primes":"हर संख्या को <b>अभाज्य संख्याओं</b> में तोड़िए (वे संख्याएँ जिन्हें सिर्फ़ 1 और वे खुद विभाजित करती हैं: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}।",
+  "sw.primesP":"हर संख्या को <b>अभाज्य संख्याओं</b> में तोड़िए (वे संख्याएँ जिन्हें सिर्फ़ 1 और वे खुद विभाजित करती हैं: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}। (2³ का अर्थ है 2 × 2 × 2।)",
+  "sw.hcf":"<b>म.स.प.</b> (महत्तम समापवर्तक, दोनों को विभाजित करने वाली सबसे बड़ी संख्या): साझा अभाज्य संख्याओं को गुणा कीजिए = <b>{H}</b>।",
+  "sw.hcfList":"<b>म.स.प.</b> (महत्तम समापवर्तक, दोनों को विभाजित करने वाली सबसे बड़ी संख्या): साझा अभाज्य संख्याओं को गुणा कीजिए, {c} = <b>{H}</b>।",
+  "sw.hcf1":"इनमें कोई अभाज्य संख्या साझा नहीं है, इसलिए <b>म.स.प.</b> (महत्तम समापवर्तक) <b>1</b> है।",
+  "sw.lcm":"<b>ल.स.प.</b> (लघुत्तम समापवर्त्य, वह सबसे छोटी संख्या जिसमें दोनों पूरे-पूरे जाते हैं): हर अभाज्य संख्या, उतनी बार जितनी किसी एक में सबसे ज़्यादा आती है: {all} = <b>{L}</b>।",
+  "sw.time1":"{n} बार",
+  "sw.timeN":"{n} बार",
+  "sw.box1":"{n} डिब्बा",
+  "sw.boxN":"{n} डिब्बे",
+  "sw.tile1":"{n} टाइल",
+  "sw.tileN":"{n} टाइलें",
+  "sw.soBells":"तो: <b>{L} मिनट</b> बाद फिर एक साथ (घंटी 1 {ka} बजती है, घंटी 2 {kb} बजती है)।",
+  "sw.soLights":"तो: हर <b>{L} सेकंड</b> पर एक साथ।",
+  "sw.soSweets":"तो: <b>{H}</b> वाले डिब्बे; टॉफ़ियों के {na} और चॉकलेटों के {nb} बनते हैं।",
+  "sw.soTiles":"तो: <b>{H} cm</b> की टाइलें, एक ओर {na} और दूसरी ओर {nb}।",
+  "sw.soTilesTiny":"तो: <b>{H} cm</b> की टाइलें, एक ओर {na} और दूसरी ओर {nb}। (बहुत छोटी टाइलें: भुजाओं में कोई साझा गुणनखंड नहीं है।)",
+  "sw.tryEq":"करके देखिए: दोनों संख्याएँ बराबर हैं, इसलिए म.स.प. = ल.स.प.। उन्हें अलग करने के लिए एक स्लाइडर खिसकाइए।",
+  "sw.try":"करके देखिए: एक संख्या को दूसरी का गुणज बनाइए (जैसे 6 और 12)। तब म.स.प. छोटी संख्या बन जाता है और ल.स.प. बड़ी।"
  },
  te:{
   "t5":"గ.సా.భా. ఒక మొత్తాన్ని కూడా కారణాంకాలుగా విడదీస్తుంది (విభాగ న్యాయం): {a} + {b} = {H} × {na} + {H} × {nb} = {H} × ({na} + {nb}) = {s}.",
@@ -225,7 +296,30 @@ i18n:{
   "s3b":"గ.సా.భా. = {H}",
   "q4":"రెండు సంఖ్యల గ.సా.భా. {h}, వాటి లబ్ధం {p}. వాటి క.సా.గు. కనుగొనండి.",
   "s4a":"గ.సా.భా. × క.సా.గు. = రెండు సంఖ్యల లబ్ధం","a4":"క.సా.గు. = {L}",
-  "c.hcf":"గ.సా.భా. = {f} = {v}","c.lcm":"క.సా.గు. = {f} = {v}","c.ansH":"అతి పెద్ద సమాన భాగం: {v} {u}","c.ansL":"{v} {u} తర్వాత మళ్లీ కలిసి"
+  "c.hcf":"గ.సా.భా. = {f} = {v}","c.lcm":"క.సా.గు. = {f} = {v}","c.ansH":"అతి పెద్ద సమాన భాగం: {v} {u}","c.ansL":"{v} {u} తర్వాత మళ్లీ కలిసి",
+  "sw.ex.bells":"రెండు గంటలు ప్రతి {a} నిమిషాలకు, ప్రతి {b} నిమిషాలకు మోగుతాయి. ఇప్పుడు అవి కలిసి మోగుతున్నాయి. మళ్ళీ ఎప్పుడు కలిసి మోగుతాయి?",
+  "sw.ex.sweets":"{a} టాఫీలు, {b} చాక్లెట్లను సమాన పెట్టెల్లో సర్దండి; ఒక్కో పెట్టెలో ఒకే రకం, ఏదీ మిగలకూడదు. ఒక పెట్టె ఎంత పెద్దది కావచ్చు?",
+  "sw.ex.lights":"రెండు ట్రాఫిక్ దీపాలు ప్రతి {a} సెకన్లకు, ప్రతి {b} సెకన్లకు మారుతాయి. మళ్ళీ ఎప్పుడు కలిసి మారుతాయి?",
+  "sw.ex.tiles":"ఒక నేల కొలతలు {a} cm × {b} cm. ఏదీ కోయకుండా సరిపోయే అతి పెద్ద చతురస్ర టైల్ ఏది?",
+  "sw.primes":"ప్రతి సంఖ్యనూ <b>ప్రధాన సంఖ్యలుగా</b> విడగొట్టండి (1 తో, తమతో మాత్రమే భాగించబడే సంఖ్యలు: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}.",
+  "sw.primesP":"ప్రతి సంఖ్యనూ <b>ప్రధాన సంఖ్యలుగా</b> విడగొట్టండి (1 తో, తమతో మాత్రమే భాగించబడే సంఖ్యలు: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}. (2³ అంటే 2 × 2 × 2.)",
+  "sw.hcf":"<b>గ.సా.భా.</b> (గరిష్ఠ సామాన్య భాజకం, రెండింటినీ భాగించే అతి పెద్ద సంఖ్య): ఉమ్మడి ప్రధాన సంఖ్యలను గుణించండి = <b>{H}</b>.",
+  "sw.hcfList":"<b>గ.సా.భా.</b> (గరిష్ఠ సామాన్య భాజకం, రెండింటినీ భాగించే అతి పెద్ద సంఖ్య): ఉమ్మడి ప్రధాన సంఖ్యలను గుణించండి, {c} = <b>{H}</b>.",
+  "sw.hcf1":"వీటికి ఉమ్మడి ప్రధాన సంఖ్యలు లేవు, కాబట్టి <b>గ.సా.భా.</b> (గరిష్ఠ సామాన్య భాజకం) <b>1</b>.",
+  "sw.lcm":"<b>క.సా.గు.</b> (కనిష్ఠ సామాన్య గుణిజం, రెండూ సరిగ్గా భాగించే అతి చిన్న సంఖ్య): ప్రతి ప్రధాన సంఖ్యనూ, ఏ సంఖ్యలో ఎక్కువసార్లు వస్తే అన్నిసార్లు తీసుకోండి: {all} = <b>{L}</b>.",
+  "sw.time1":"{n} సారి",
+  "sw.timeN":"{n} సార్లు",
+  "sw.box1":"{n} పెట్టె",
+  "sw.boxN":"{n} పెట్టెలు",
+  "sw.tile1":"{n} టైల్",
+  "sw.tileN":"{n} టైల్స్",
+  "sw.soBells":"కాబట్టి: <b>{L} నిమిషాల</b> తర్వాత మళ్ళీ కలిసి మోగుతాయి (గంట 1 {ka} మోగుతుంది, గంట 2 {kb} మోగుతుంది).",
+  "sw.soLights":"కాబట్టి: ప్రతి <b>{L} సెకన్లకు</b> కలిసి మారుతాయి.",
+  "sw.soSweets":"కాబట్టి: ఒక్కో పెట్టెలో <b>{H}</b>; టాఫీలకు {na}, చాక్లెట్లకు {nb}.",
+  "sw.soTiles":"కాబట్టి: <b>{H} cm</b> టైల్స్; ఒక వైపు {na}, మరో వైపు {nb}.",
+  "sw.soTilesTiny":"కాబట్టి: <b>{H} cm</b> టైల్స్; ఒక వైపు {na}, మరో వైపు {nb}. (చాలా చిన్న టైల్స్: భుజాలకు ఉమ్మడి కారణాంకం లేదు.)",
+  "sw.tryEq":"ప్రయత్నించండి: రెండు సంఖ్యలూ సమానం, కాబట్టి గ.సా.భా. = క.సా.గు. వాటిని వేరు చేయడానికి ఒక స్లైడర్‌ను కదిలించండి.",
+  "sw.try":"ప్రయత్నించండి: ఒక సంఖ్యను మరో సంఖ్యకు గుణిజంగా చేయండి (6, 12 లాగా). అప్పుడు గ.సా.భా. చిన్న సంఖ్య అవుతుంది, క.సా.గు. పెద్ద సంఖ్య అవుతుంది."
  },
  ta:{
   "t5":"மீ.பெ.கா. ஒரு கூட்டலையும் காரணிப்படுத்தும் (பங்கீட்டுப் பண்பு): {a} + {b} = {H} × {na} + {H} × {nb} = {H} × ({na} + {nb}) = {s}.",
@@ -253,7 +347,30 @@ i18n:{
   "s3b":"மீ.பெ.கா. = {H}",
   "q4":"இரு எண்களின் மீ.பெ.கா. {h}, அவற்றின் பெருக்கல் {p}. அவற்றின் மீ.சி.ம. காண்க.",
   "s4a":"மீ.பெ.கா. × மீ.சி.ம. = இரு எண்களின் பெருக்கல்","a4":"மீ.சி.ம. = {L}",
-  "c.hcf":"மீ.பெ.கா. = {f} = {v}","c.lcm":"மீ.சி.ம. = {f} = {v}","c.ansH":"மிகப் பெரிய சம பாகம்: {v} {u}","c.ansL":"{v} {u} கழித்து மீண்டும் ஒன்றாக"
+  "c.hcf":"மீ.பெ.கா. = {f} = {v}","c.lcm":"மீ.சி.ம. = {f} = {v}","c.ansH":"மிகப் பெரிய சம பாகம்: {v} {u}","c.ansL":"{v} {u} கழித்து மீண்டும் ஒன்றாக",
+  "sw.ex.bells":"இரண்டு மணிகள் ஒவ்வொரு {a} நிமிடத்துக்கும், ஒவ்வொரு {b} நிமிடத்துக்கும் ஒலிக்கின்றன. இப்போது அவை ஒன்றாக ஒலிக்கின்றன. மீண்டும் எப்போது ஒன்றாக ஒலிக்கும்?",
+  "sw.ex.sweets":"{a} டாஃபிகளையும் {b} சாக்லேட்டுகளையும் சம பெட்டிகளில் அடையுங்கள்; ஒரு பெட்டியில் ஒரே வகை, எதுவும் மீதமிருக்கக் கூடாது. ஒரு பெட்டி எவ்வளவு பெரியதாக இருக்கலாம்?",
+  "sw.ex.lights":"இரண்டு போக்குவரத்து விளக்குகள் ஒவ்வொரு {a} விநாடிக்கும், ஒவ்வொரு {b} விநாடிக்கும் மாறுகின்றன. மீண்டும் எப்போது ஒன்றாக மாறும்?",
+  "sw.ex.tiles":"ஒரு தரையின் அளவு {a} cm × {b} cm. வெட்டாமல் பொருந்தும் மிகப் பெரிய சதுர ஓடு எது?",
+  "sw.primes":"ஒவ்வொரு எண்ணையும் <b>பகா எண்களாகப்</b> பிரியுங்கள் (1 ஆலும் தன்னாலும் மட்டுமே வகுபடும் எண்கள்: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}.",
+  "sw.primesP":"ஒவ்வொரு எண்ணையும் <b>பகா எண்களாகப்</b> பிரியுங்கள் (1 ஆலும் தன்னாலும் மட்டுமே வகுபடும் எண்கள்: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}. (2³ என்றால் 2 × 2 × 2.)",
+  "sw.hcf":"<b>மீ.பெ.கா.</b> (மீப்பெரு பொதுக் காரணி, இரண்டையும் வகுக்கும் மிகப் பெரிய எண்): பொதுவான பகா எண்களைப் பெருக்குங்கள் = <b>{H}</b>.",
+  "sw.hcfList":"<b>மீ.பெ.கா.</b> (மீப்பெரு பொதுக் காரணி, இரண்டையும் வகுக்கும் மிகப் பெரிய எண்): பொதுவான பகா எண்களைப் பெருக்குங்கள், {c} = <b>{H}</b>.",
+  "sw.hcf1":"இவற்றுக்குப் பொதுவான பகா எண் இல்லை, எனவே <b>மீ.பெ.கா.</b> (மீப்பெரு பொதுக் காரணி) <b>1</b>.",
+  "sw.lcm":"<b>மீ.சி.ம.</b> (மீச்சிறு பொது மடங்கு, இரண்டும் சரியாக வகுக்கும் மிகச் சிறிய எண்): ஒவ்வொரு பகா எண்ணையும், எந்த எண்ணில் அதிக முறை வருகிறதோ அத்தனை முறை எடுங்கள்: {all} = <b>{L}</b>.",
+  "sw.time1":"{n} முறை",
+  "sw.timeN":"{n} முறை",
+  "sw.box1":"{n} பெட்டி",
+  "sw.boxN":"{n} பெட்டிகள்",
+  "sw.tile1":"{n} ஓடு",
+  "sw.tileN":"{n} ஓடுகள்",
+  "sw.soBells":"எனவே: <b>{L} நிமிடம்</b> கழித்து மீண்டும் ஒன்றாக ஒலிக்கும் (மணி 1 {ka} ஒலிக்கும், மணி 2 {kb} ஒலிக்கும்).",
+  "sw.soLights":"எனவே: ஒவ்வொரு <b>{L} விநாடிக்கும்</b> ஒன்றாக மாறும்.",
+  "sw.soSweets":"எனவே: ஒரு பெட்டியில் <b>{H}</b>; டாஃபிகளுக்கு {na}, சாக்லேட்டுகளுக்கு {nb}.",
+  "sw.soTiles":"எனவே: <b>{H} cm</b> ஓடுகள்; ஒரு பக்கம் {na}, மறு பக்கம் {nb}.",
+  "sw.soTilesTiny":"எனவே: <b>{H} cm</b> ஓடுகள்; ஒரு பக்கம் {na}, மறு பக்கம் {nb}. (மிகச் சிறிய ஓடுகள்: பக்கங்களுக்குப் பொதுக் காரணி இல்லை.)",
+  "sw.tryEq":"முயன்று பாருங்கள்: இரு எண்களும் சமம், எனவே மீ.பெ.கா. = மீ.சி.ம. அவற்றைப் பிரிக்க ஒரு நகர்த்தியை நகர்த்துங்கள்.",
+  "sw.try":"முயன்று பாருங்கள்: ஓர் எண்ணை மற்றதன் மடங்காக்குங்கள் (6, 12 போல). அப்போது மீ.பெ.கா. சிறிய எண்ணாகவும், மீ.சி.ம. பெரிய எண்ணாகவும் ஆகும்."
  },
  kn:{
   "t5":"ಮ.ಸಾ.ಅ. ಒಂದು ಮೊತ್ತವನ್ನೂ ಅಪವರ್ತಿಸುತ್ತದೆ (ವಿತರಣಾ ಗುಣ): {a} + {b} = {H} × {na} + {H} × {nb} = {H} × ({na} + {nb}) = {s}.",
@@ -281,7 +398,30 @@ i18n:{
   "s3b":"ಮ.ಸಾ.ಅ. = {H}",
   "q4":"ಎರಡು ಸಂಖ್ಯೆಗಳ ಮ.ಸಾ.ಅ. {h}, ಅವುಗಳ ಗುಣಲಬ್ಧ {p}. ಅವುಗಳ ಲ.ಸಾ.ಅ. ಕಂಡುಹಿಡಿಯಿರಿ.",
   "s4a":"ಮ.ಸಾ.ಅ. × ಲ.ಸಾ.ಅ. = ಎರಡು ಸಂಖ್ಯೆಗಳ ಗುಣಲಬ್ಧ","a4":"ಲ.ಸಾ.ಅ. = {L}",
-  "c.hcf":"ಮ.ಸಾ.ಅ. = {f} = {v}","c.lcm":"ಲ.ಸಾ.ಅ. = {f} = {v}","c.ansH":"ಅತಿ ದೊಡ್ಡ ಸಮ ಭಾಗ: {v} {u}","c.ansL":"{v} {u} ನಂತರ ಮತ್ತೆ ಒಟ್ಟಿಗೆ"
+  "c.hcf":"ಮ.ಸಾ.ಅ. = {f} = {v}","c.lcm":"ಲ.ಸಾ.ಅ. = {f} = {v}","c.ansH":"ಅತಿ ದೊಡ್ಡ ಸಮ ಭಾಗ: {v} {u}","c.ansL":"{v} {u} ನಂತರ ಮತ್ತೆ ಒಟ್ಟಿಗೆ",
+  "sw.ex.bells":"ಎರಡು ಗಂಟೆಗಳು ಪ್ರತಿ {a} ನಿಮಿಷಕ್ಕೆ ಮತ್ತು ಪ್ರತಿ {b} ನಿಮಿಷಕ್ಕೆ ಬಾರಿಸುತ್ತವೆ. ಈಗ ಅವು ಒಟ್ಟಿಗೆ ಬಾರಿಸುತ್ತಿವೆ. ಮತ್ತೆ ಯಾವಾಗ ಒಟ್ಟಿಗೆ ಬಾರಿಸುತ್ತವೆ?",
+  "sw.ex.sweets":"{a} ಟಾಫಿಗಳು ಮತ್ತು {b} ಚಾಕಲೇಟುಗಳನ್ನು ಸಮ ಪೆಟ್ಟಿಗೆಗಳಲ್ಲಿ ತುಂಬಿ; ಪ್ರತಿ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಒಂದೇ ಬಗೆ, ಏನೂ ಉಳಿಯಬಾರದು. ಒಂದು ಪೆಟ್ಟಿಗೆ ಎಷ್ಟು ದೊಡ್ಡದಿರಬಹುದು?",
+  "sw.ex.lights":"ಎರಡು ಸಂಚಾರ ದೀಪಗಳು ಪ್ರತಿ {a} ಸೆಕೆಂಡಿಗೆ ಮತ್ತು ಪ್ರತಿ {b} ಸೆಕೆಂಡಿಗೆ ಬದಲಾಗುತ್ತವೆ. ಮತ್ತೆ ಯಾವಾಗ ಒಟ್ಟಿಗೆ ಬದಲಾಗುತ್ತವೆ?",
+  "sw.ex.tiles":"ಒಂದು ನೆಲದ ಅಳತೆ {a} cm × {b} cm. ಕತ್ತರಿಸದೆ ಹೊಂದುವ ಅತಿ ದೊಡ್ಡ ಚೌಕ ಟೈಲ್ ಯಾವುದು?",
+  "sw.primes":"ಪ್ರತಿ ಸಂಖ್ಯೆಯನ್ನು <b>ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆಗಳಾಗಿ</b> ಒಡೆಯಿರಿ (1 ಮತ್ತು ತಮ್ಮಿಂದ ಮಾತ್ರ ಭಾಗವಾಗುವ ಸಂಖ್ಯೆಗಳು: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}.",
+  "sw.primesP":"ಪ್ರತಿ ಸಂಖ್ಯೆಯನ್ನು <b>ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆಗಳಾಗಿ</b> ಒಡೆಯಿರಿ (1 ಮತ್ತು ತಮ್ಮಿಂದ ಮಾತ್ರ ಭಾಗವಾಗುವ ಸಂಖ್ಯೆಗಳು: 2, 3, 5, 7…): {a} = {fa}, {b} = {fb}. (2³ ಎಂದರೆ 2 × 2 × 2.)",
+  "sw.hcf":"<b>ಮ.ಸಾ.ಅ.</b> (ಮಹತ್ತಮ ಸಾಮಾನ್ಯ ಅಪವರ್ತನ, ಎರಡನ್ನೂ ಭಾಗಿಸುವ ಅತಿ ದೊಡ್ಡ ಸಂಖ್ಯೆ): ಸಾಮಾನ್ಯ ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆಗಳನ್ನು ಗುಣಿಸಿ = <b>{H}</b>.",
+  "sw.hcfList":"<b>ಮ.ಸಾ.ಅ.</b> (ಮಹತ್ತಮ ಸಾಮಾನ್ಯ ಅಪವರ್ತನ, ಎರಡನ್ನೂ ಭಾಗಿಸುವ ಅತಿ ದೊಡ್ಡ ಸಂಖ್ಯೆ): ಸಾಮಾನ್ಯ ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆಗಳನ್ನು ಗುಣಿಸಿ, {c} = <b>{H}</b>.",
+  "sw.hcf1":"ಇವುಗಳಿಗೆ ಸಾಮಾನ್ಯ ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆ ಇಲ್ಲ, ಆದ್ದರಿಂದ <b>ಮ.ಸಾ.ಅ.</b> (ಮಹತ್ತಮ ಸಾಮಾನ್ಯ ಅಪವರ್ತನ) <b>1</b>.",
+  "sw.lcm":"<b>ಲ.ಸಾ.ಅ.</b> (ಲಘುತಮ ಸಾಮಾನ್ಯ ಅಪವರ್ತ್ಯ, ಎರಡೂ ಸರಿಯಾಗಿ ಭಾಗಿಸುವ ಅತಿ ಚಿಕ್ಕ ಸಂಖ್ಯೆ): ಪ್ರತಿ ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆಯನ್ನು, ಯಾವ ಸಂಖ್ಯೆಯಲ್ಲಿ ಹೆಚ್ಚು ಬಾರಿ ಬರುತ್ತದೋ ಅಷ್ಟು ಬಾರಿ ತೆಗೆದುಕೊಳ್ಳಿ: {all} = <b>{L}</b>.",
+  "sw.time1":"{n} ಬಾರಿ",
+  "sw.timeN":"{n} ಬಾರಿ",
+  "sw.box1":"{n} ಪೆಟ್ಟಿಗೆ",
+  "sw.boxN":"{n} ಪೆಟ್ಟಿಗೆಗಳು",
+  "sw.tile1":"{n} ಟೈಲ್",
+  "sw.tileN":"{n} ಟೈಲ್‌ಗಳು",
+  "sw.soBells":"ಆದ್ದರಿಂದ: <b>{L} ನಿಮಿಷಗಳ</b> ನಂತರ ಮತ್ತೆ ಒಟ್ಟಿಗೆ ಬಾರಿಸುತ್ತವೆ (ಗಂಟೆ 1 {ka} ಬಾರಿಸುತ್ತದೆ, ಗಂಟೆ 2 {kb} ಬಾರಿಸುತ್ತದೆ).",
+  "sw.soLights":"ಆದ್ದರಿಂದ: ಪ್ರತಿ <b>{L} ಸೆಕೆಂಡಿಗೆ</b> ಒಟ್ಟಿಗೆ ಬದಲಾಗುತ್ತವೆ.",
+  "sw.soSweets":"ಆದ್ದರಿಂದ: ಪ್ರತಿ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ <b>{H}</b>; ಟಾಫಿಗಳಿಗೆ {na}, ಚಾಕಲೇಟುಗಳಿಗೆ {nb}.",
+  "sw.soTiles":"ಆದ್ದರಿಂದ: <b>{H} cm</b> ಟೈಲ್‌ಗಳು; ಒಂದು ಬದಿಗೆ {na}, ಇನ್ನೊಂದು ಬದಿಗೆ {nb}.",
+  "sw.soTilesTiny":"ಆದ್ದರಿಂದ: <b>{H} cm</b> ಟೈಲ್‌ಗಳು; ಒಂದು ಬದಿಗೆ {na}, ಇನ್ನೊಂದು ಬದಿಗೆ {nb}. (ತುಂಬಾ ಚಿಕ್ಕ ಟೈಲ್‌ಗಳು: ಬಾಹುಗಳಿಗೆ ಸಾಮಾನ್ಯ ಅಪವರ್ತನ ಇಲ್ಲ.)",
+  "sw.tryEq":"ಪ್ರಯತ್ನಿಸಿ: ಎರಡೂ ಸಂಖ್ಯೆಗಳು ಸಮ, ಆದ್ದರಿಂದ ಮ.ಸಾ.ಅ. = ಲ.ಸಾ.ಅ. ಅವನ್ನು ಬೇರ್ಪಡಿಸಲು ಒಂದು ಸ್ಲೈಡರ್ ಸರಿಸಿ.",
+  "sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಇನ್ನೊಂದರ ಅಪವರ್ತ್ಯವಾಗಿಸಿ (6 ಮತ್ತು 12 ರಂತೆ). ಆಗ ಮ.ಸಾ.ಅ. ಚಿಕ್ಕ ಸಂಖ್ಯೆ, ಲ.ಸಾ.ಅ. ದೊಡ್ಡ ಸಂಖ್ಯೆ ಆಗುತ್ತದೆ."
  }
 },
 // words a teacher may type: law = the topic, ex.<id> = each example; lhw = route boost (lcm/hcf words in every language)
