@@ -274,3 +274,29 @@ a.subj-tab{text-decoration:none;display:inline-flex;align-items:center}
 .hother{margin-top:22px}
 .hother-hd{font:800 18px var(--ui);padding:10px 0;border-top:2px dashed var(--line)}
 .hother-sub{font:800 17px var(--ui);margin:12px 0 8px}
+
+/* Compact home header (v2.0.1): smaller tabs, hero banner, player card and search row so the games show higher up */
+body .toolbar{padding:4px 0!important;margin-bottom:0!important}
+body .toolbar .langsel,body .toolbar select,body .toolbar button{min-height:0;height:32px;font-size:13.5px;padding-top:0;padding-bottom:0}
+body .land-tabs{gap:6px;margin-bottom:6px}
+body .land-tab{padding:5px 14px!important;font-size:14px!important;min-height:0!important;height:auto!important;border-radius:12px!important}
+body .hero{padding:10px 18px!important;margin:4px 0 10px!important;border-radius:20px!important;gap:10px}
+body .hero h1,body #hTitle{font-size:clamp(26px,3vw,36px)!important;line-height:1.1!important;margin:0!important}
+body .hero .sub,body #hSub{font-size:13.5px!important;margin-top:2px!important}
+body .hero .total{padding:7px 12px!important;border-radius:16px!important}
+body .total .pc-top{font-size:15px}
+body .total .pc-sub{font-size:12px;margin-top:2px}
+body .total .pc-btns button,body .total .pc-btns a{padding:3px 10px!important;font-size:13px!important;min-height:0!important}
+body .subj-tabs{gap:6px!important;margin-bottom:6px!important}
+body .subj-tab{padding:4px 12px!important;font-size:14px!important}
+body .home-tools{gap:6px!important;margin-bottom:8px!important}
+body .hsearch,body .hall{height:36px!important}
+body .hall{padding:0 12px!important;font-size:13px!important}
+body .lv-bar{gap:4px!important;margin-bottom:8px!important}
+body .lv-row{gap:6px!important}
+body .lv-chip{height:30px!important;min-height:0!important;padding:0 12px!important;font-size:13.5px!important}
+body .lv-chip.num{width:30px!important;min-width:30px!important;padding:0!important}
+body .total .xp{margin:4px 0!important}
+body .total .pc-sub{margin:0!important;line-height:1.2}
+body .total .pc-btn{padding:2px 10px!important;font-size:13px!important;min-height:0!important}
+@media (min-width:900px){ body .hero .total{min-width:300px!important;width:auto!important} }

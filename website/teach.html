@@ -219,6 +219,26 @@ canvas{width:100%;display:block;border-radius:12px;background:#0f1638}
 .chips:empty{display:none}
 @media (max-width:900px){.shell{display:block}.tside{position:static;width:auto;height:auto;max-height:55vh;border-right:0;border-bottom:2px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Compact header (v2.0.1): smaller title row, search, subject tabs and the path bar so the board fits higher on the page */
+.wrap{padding-top:8px}
+.top{gap:8px}.top h1{font-size:24px;margin:0;line-height:1.1}.top .back{font-size:14px}
+.top .btn,.top .langsel{padding:3px 9px;font-size:13.5px;border-radius:10px;border-width:1.5px}
+.sub{margin:2px 0 6px;font-size:13px}
+.ask{padding:3px 6px;border-radius:12px;border-width:1.5px}.ask input{font-size:16px;padding:3px}.ask .go{padding:5px 14px;font-size:15px;border-radius:10px}
+.chips{margin:6px 0 2px}
+.understood{min-height:0;margin:3px 2px;font-size:13.5px}.understood:empty{display:none}
+.tabs{margin:6px 0 6px;gap:6px}
+.tab{padding:3px 11px;font-size:14.5px;border-radius:10px;border-width:1.5px}.tab small{font-size:11.5px}
+.pathnav{margin:0 0 8px;padding:4px 8px;border-radius:12px;border-width:1.5px;gap:8px}
+.pathnav .where{font-size:12.5px;line-height:1.25}
+.pathnav button{min-height:32px;padding:2px 10px;border-radius:10px;border-width:1.5px;font-size:14px}.pathnav button small{font-size:11px}
+[data-fold].folded{padding-top:7px!important;padding-bottom:7px!important}
+[data-fold].folded>.fh{margin-top:0!important;margin-bottom:0!important}
+.concept.folded h3{font-size:17px}
+[data-fold].folded>h3.fh,[data-fold].folded>.fh h3,[data-fold].folded>.fh h2{font-size:17px!important}
+.exs .ex{padding:3px 11px;font-size:14.5px}
+.folded h3,.folded h2{font-size:17px!important;margin:0!important}
 </style>
 </head>
 <body>
