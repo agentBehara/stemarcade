@@ -61,3 +61,6 @@ First complete release of STEM Arcade (Physics room).
 
 ## v2.0.0 — Fold panels on games
 - Games: the information panels under each game now fold and unfold — Live physics, Your Teacher says, Key idea, Where this is used in real life, Teach it on the Teacher Board and Study corner. All start folded when a game opens; click a heading (▸) to open it. It stays open for that game and folds again when another game is opened. The play controls (answer slider or buttons, Check) never fold.
+
+## v2.0.1 — Compact headers
+- Smaller headers so the content starts higher: on the Teacher Board the title row, search bar, subject tabs, Previous/Next bar and folded panel headings are slimmer (the board now starts about 150 px higher); on the games home page the Games/Topics/Teacher Board tabs, STEM Arcade banner, player card, subject tabs, search row and level/grade chips are smaller (games start about 130 px higher).
