@@ -51,3 +51,7 @@ First complete release of STEM Arcade (Physics room).
 - "In simple words" is now on all 454 Teacher Board topics in English — grades 6 to 12, all subjects, including 55 grade 11–12 topics (calculus, statistics, matrices, complex numbers, computer science and more).
 - 50 grade 6–8 topics now have simple words in all 6 languages.
 - Removed currency symbols from the derivative-rules and Taylor-series boards.
+
+## v1.99.8 — Grade 6-8 science simple words in 6 languages
+- "In simple words" in all 6 languages (English, Spanish, Hindi, Telugu, Tamil, Kannada) for 114 grade 6–8 science topics: all physics, chemistry and biology topics that start in grades 6–8.
+- Fixes: lab-safety gas-cylinder sentence; Spanish label on the food-chain poisons board.
