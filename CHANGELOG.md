@@ -55,3 +55,6 @@ First complete release of STEM Arcade (Physics room).
 ## v1.99.8 — Grade 6-8 science simple words in 6 languages
 - "In simple words" in all 6 languages (English, Spanish, Hindi, Telugu, Tamil, Kannada) for 114 grade 6–8 science topics: all physics, chemistry and biology topics that start in grades 6–8.
 - Fixes: lab-safety gas-cylinder sentence; Spanish label on the food-chain poisons board.
+
+## v1.99.9 — All panels start folded
+- Teacher Board: every foldable panel now starts folded each time the board is opened (law card, Explain it, On the board now, industry, games, practice problems, practice bank, exam-style). Click a heading to open it; it stays open while you switch examples, and is folded again next visit.
