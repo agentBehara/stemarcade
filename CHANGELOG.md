@@ -67,3 +67,7 @@ First complete release of STEM Arcade (Physics room).
 
 ## v2.0.2 — Half-height home banner with correct counts
 - Games home banner is now half its height and shows the whole arcade with correct live counts (491 games · 454 Teacher Board topics · all subjects) instead of repeating the selected subject (it wrongly said "121 laws of physics"). The player card sits on one row (name, points, Leaderboard, Switch player, progress bar). Translated in all 6 languages.
+
+## v2.0.3 — Grades 6-8 simple words complete in 6 languages
+- Grades 6–8 complete: "In simple words" is now in all 6 languages (English, Spanish, Hindi, Telugu, Tamil, Kannada) on every topic that starts in grades 6–8 — physics, chemistry, biology, maths, computing and Earth & Space (the 14 newest Earth topics stay English-only).
+- Fixes: identities board shows exact decimals and bracketed negatives; greenhouse grammar.
