@@ -172,10 +172,10 @@ const S={law:null,ex:null,p:{},playing:true,slow:false,t:0,last:0,probSeed:1};
 
 // ---- Fold / unfold panels (data-fold="key"; data-fold-default="closed"; data-fold-mobile="closed") ----
 // The first child element is the heading: clicking it (not its buttons/links) folds the rest. Remembered per panel.
-const FOLD=(()=>{ let st={}; try{ st=JSON.parse(localStorage.getItem('tb_fold')||'{}')||{}; }catch(e){}
-  const save=()=>{ try{ localStorage.setItem('tb_fold',JSON.stringify(st)); }catch(e){} };
+const FOLD=(()=>{ let st={}; try{ localStorage.removeItem('tb_fold'); }catch(e){}   // every panel starts folded on each visit; opening one lasts until the page is left
+  const save=()=>{};
   const small=()=>window.matchMedia&&matchMedia('(max-width: 700px)').matches;
-  const isOpen=el=>{ const k=el.dataset.fold; if(k in st) return st[k]; return !(el.dataset.foldDefault==='closed'||(small()&&el.dataset.foldMobile==='closed')); };
+  const isOpen=el=>{ const k=el.dataset.fold; return (k in st)?st[k]:false; };
   function deco(el){ const h=el.firstElementChild; if(!h) return; if(!h.classList.contains('fh')){ h.classList.add('fh'); h.setAttribute('role','button'); h.tabIndex=0;
       const go=e=>{ if(e.target.closest('button,a,select,input,label,summary')) return; st[el.dataset.fold]=el.classList.contains('folded'); save(); el.classList.toggle('folded'); h.setAttribute('aria-expanded',String(!el.classList.contains('folded'))); };
       h.addEventListener('click',go); h.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(e); } }); }
