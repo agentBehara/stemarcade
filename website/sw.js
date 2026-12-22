@@ -2,7 +2,7 @@
 // How updates reach students: the browser re-checks this file on every visit (it is never cached). When VERSION changes,
 // the new version downloads in the background (only changed files cost data), takes over, and the page reloads itself
 // (app-boot.js) at a moment that does not interrupt a game. Every file a page uses comes from one version, never a mix.
-const VERSION='pa-2.0.1';
+const VERSION='pa-2.0.2';
 const CORE=["./", "./drill.html", "./teach.html", "./teach.js", "./teach-i18n.js", "./teach/index.js", "./teach/grades.js", "./game-teach.js", "./game-fold.js", "./home-hero.js", "./teach/curric-earth.js", "./teach/ap-order.js", "./law-index.js", "./classroom-config.js", "./polish.css", "./icon-192.png", "./icon-512.png", "./icon.svg", "./index.html", "./manifest.webmanifest", "./my-videos.js", "./player.html", "./player-lang.js", "./player-main.js", "./privacy.html", "./support.html", "./theme-neon.css", "./tutorials.js", "./tutorials-more.js", "./tutorials-ms.js", "./tutorials-hs.js", "./bundle-index-1-82c099b2a8.js", "./bundle-index-2-4e7377a6bd.js", "./bundle-index-3-f1aed2ce6b.js", "./bundle-index-4-10b42839f1.js", "./bundle-index-5-7ea545ab2f.js", "./bundle-index-6-42aab48968.js", "./bundle-index-7-9b309ba932.js", "./bundle-drill-1-e206875fd0.js", "./bundle-drill-2-e5053bd499.js", "./bundle-drill-3-cf13c63a20.js"];
 // per-language translation files: not downloaded up front, cached the first time a student uses that language;
 // Teacher Board topic files, word lists and chapter data (teach/t-<id>.js, teach/kw-*.js, teach/chapters*.js …): cached the first time a teacher opens them

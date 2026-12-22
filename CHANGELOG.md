@@ -64,3 +64,6 @@ First complete release of STEM Arcade (Physics room).
 
 ## v2.0.1 — Compact headers
 - Smaller headers so the content starts higher: on the Teacher Board the title row, search bar, subject tabs, Previous/Next bar and folded panel headings are slimmer (the board now starts about 150 px higher); on the games home page the Games/Topics/Teacher Board tabs, STEM Arcade banner, player card, subject tabs, search row and level/grade chips are smaller (games start about 130 px higher).
+
+## v2.0.2 — Half-height home banner with correct counts
+- Games home banner is now half its height and shows the whole arcade with correct live counts (491 games · 454 Teacher Board topics · all subjects) instead of repeating the selected subject (it wrongly said "121 laws of physics"). The player card sits on one row (name, points, Leaderboard, Switch player, progress bar). Translated in all 6 languages.
