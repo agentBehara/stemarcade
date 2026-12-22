@@ -12,14 +12,3 @@ cropyield
 biomagnification
 animaltissue
 reproduction
-pyth
-line
-area
-prob
-simulation
-ap
-trig
-interest
-quadratic
-similar
-stats

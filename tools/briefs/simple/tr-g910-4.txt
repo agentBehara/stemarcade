@@ -1,0 +1,14 @@
+sinusoid
+snell
+soaps
+softeng
+stemcell
+surds
+telescope
+terminal
+titration
+transformer
+trigeq
+trigid
+tropism
+variance
