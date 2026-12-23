@@ -30,16 +30,19 @@ full(p,ex){ const id=idOf(ex), b=B[id], m=Math.max(+p.m||0,0.01), R=Math.max(+p.
 vals(p,r0,ex){ const r=this.full(p,ex), d=r.Icm<0.01?5:3;
   return [['k²/R²',BS[r.id]],[tx('v.a'),fmt(r.a)+' m/s²'],[tx('v.v'),fmt(r.v)+' m/s'],[tx('v.w'),fmt(r.w)+' '+tx('u.w')],[tx('v.Kt'),fmt(r.Kt)+' J'],[tx('v.Kr'),fmt(r.Kr)+' J'],
     [tx('v.k'),fmt(r.k,3)+' m'],[tx('v.I')+' ('+r.ax+')',fmt(r.I,d)+' kg·m²']]; },
-simple(p,r0,ex){ const r=this.full(p,ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', d=r.Icm<0.01?5:3;
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r0,ex){ const r=this.full(p,ex), out=[], pr=x=>+String(x).replace(/,/g,''), eq=(x,v)=>Math.abs(x-pr(v))<=1e-9*Math.max(1,Math.abs(x))?'=':'≈', d=r.Icm<0.01?5:3, S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
   const m=fmt(r.m), sh=tx('o.'+r.id), bs=BS[r.id], E=fmt(r.E), v=fmt(r.v);
-  out.push(`A ${m} kg ${sh} of radius ${fmt(r.R)} m starts at rest and rolls down a slope ${fmt(r.h)} m high, tilted at ${fmt(r.th)}°.`);
-  out.push(`A rolling thing both <b>moves</b> and <b>spins</b>. The energy it gets from coming down is shared between moving and spinning, so it is slower than a block sliding on ice. The more mass sits far from the centre, the bigger the spinning share.`);
-  out.push(`Energy from the drop = ${m} × 9.8 × ${fmt(r.h)} ${eq(r.m*9.8*r.h,E)} ${E} J (joules). For a ${sh} the spin share number is ${bs} (ring 1, hollow ball 2/3, disc 1/2, solid ball 2/5).`);
-  out.push(`Speed at the bottom = √(2 × 9.8 × ${fmt(r.h)} ÷ (1 + ${bs})) = <b>${v} m/s</b> (√ means square root): ${fmt(r.Kt)} J of moving and ${fmt(r.Kr)} J of spinning.`);
-  out.push(`It takes ${fmt(r.T)} s to roll down the ${fmt(r.Lr)} m slope; a block sliding with no friction would take only ${fmt(r.T0)} s. The mass does not change the speed at all.`);
-  if(r.ax===AXP) out.push(`About the touching point P, the moment of inertia is ${fmt(r.Icm,d)} + ${m} × ${fmt(r.R)} × ${fmt(r.R)} ${eq(pr(fmt(r.Icm,d))+r.m*r.R*r.R,fmt(r.IP,d))} ${fmt(r.IP,d)} kg·m² (the parallel-axis rule).`);
-  else if(r.ax===AXD) out.push(FLAT[r.id]?`About a diameter of this flat wheel, the moment of inertia is half: ${fmt(r.Icm,d)} ÷ 2 ${eq(pr(fmt(r.Icm,d))/2,fmt(r.Id,d))} ${fmt(r.Id,d)} kg·m².`:`A ball is the same about every diameter: ${fmt(r.Icm,d)} kg·m².`);
-  out.push(`Try it: make the mass 10 times bigger and watch the speed at the bottom stay the same.`);
+  const w={m,sh,bs,E,v,R:fmt(r.R),h:fmt(r.h),th:fmt(r.th),eqE:eq(r.m*9.8*r.h,E),Kt:fmt(r.Kt),Kr:fmt(r.Kr),T:fmt(r.T),Lr:fmt(r.Lr),T0:fmt(r.T0),Icm:fmt(r.Icm,d),eqP:eq(pr(fmt(r.Icm,d))+r.m*r.R*r.R,fmt(r.IP,d)),IP:fmt(r.IP,d),eqD:eq(pr(fmt(r.Icm,d))/2,fmt(r.Id,d)),Id:fmt(r.Id,d)};
+  out.push(S('intro',w));
+  out.push(S('idea'));
+  out.push(S('energy',w));
+  out.push(S('speed',w));
+  out.push(S('time',w));
+  if(r.ax===AXP) out.push(S('axP',w));
+  else if(r.ax===AXD) out.push(S(FLAT[r.id]?'axDflat':'axDball',w));
+  out.push(S('try'));
   return out; },
 talk(p,r0,ex){ const r=this.full(p,ex), d=r.Icm<0.01?5:3, o={v:fmt(r.v),w:fmt(r.w),v2:fmt(2*r.v),E:fmt(r.E),Kt:fmt(r.Kt),Kr:fmt(r.Kr),b:BS[r.id],a:fmt(r.a),t:fmt(r.T),t0:fmt(r.T0),L:fmt(r.Lr),k:fmt(r.k,3),I:fmt(r.Icm,d),IP:fmt(r.IP,d),Id:fmt(r.Id,d),o:tx('o.'+r.id)};
   const t5=r.ax===AXP?'t5.P':r.ax===AXD?(FLAT[r.id]?'t5.D':'t5.S'):'t5.C';
@@ -121,6 +124,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.intro":"A {m} kg {sh} of radius {R} m starts at rest and rolls down a slope {h} m high, tilted at {th}°.","sw.idea":"A rolling thing both <b>moves</b> and <b>spins</b>. The energy it gets from coming down is shared between moving and spinning, so it is slower than a block sliding on ice. The more mass sits far from the centre, the bigger the spinning share.","sw.energy":"Energy from the drop = {m} × 9.8 × {h} {eqE} {E} J (joules). For a {sh} the spin share number is {bs} (ring 1, hollow ball 2/3, disc 1/2, solid ball 2/5).","sw.speed":"Speed at the bottom = √(2 × 9.8 × {h} ÷ (1 + {bs})) = <b>{v} m/s</b> (√ means square root): {Kt} J of moving and {Kr} J of spinning.","sw.time":"It takes {T} s to roll down the {Lr} m slope; a block sliding with no friction would take only {T0} s. The mass does not change the speed at all.","sw.axP":"About the touching point P, the moment of inertia is {Icm} + {m} × {R} × {R} {eqP} {IP} kg·m² (the parallel-axis rule).","sw.axDflat":"About a diameter of this flat wheel, the moment of inertia is half: {Icm} ÷ 2 {eqD} {Id} kg·m².","sw.axDball":"A ball is the same about every diameter: {Icm} kg·m².","sw.try":"Try it: make the mass 10 times bigger and watch the speed at the bottom stay the same.",
   "name":"Rolling Motion & Rotational Kinetic Energy",
   "fsub":"rolling without slipping: v = ωR · KE = ½mv² + ½Iω² = ½mv²(1 + k²/R²) · I = mk² · parallel axes I = I_cm + md² · perpendicular axes I_z = I_x + I_y",
   "idea":"A rolling body both moves forward and spins. Its energy is shared between moving (½mv²) and turning (½Iω²), so a body whose mass sits far from the axis (large radius of gyration k) rolls down a slope more slowly. Mass and size do not matter, only the shape factor k²/R².",
@@ -154,6 +158,7 @@ i18n:{
   "c.energy":"where m·g·h goes","c.pe":"m·g·h left","c.kt":"½mv² moving","c.kr":"½Iω² turning","c.axis":"axis and radius of gyration"
  },
  es:{
+   "sw.intro":"Un objeto ({sh}) de {m} kg y radio {R} m parte del reposo y rueda por una rampa de {h} m de alto, inclinada {th}°.","sw.idea":"Un objeto que rueda a la vez <b>avanza</b> y <b>gira</b>. La energía que gana al bajar se reparte entre avanzar y girar, así que va más lento que un bloque que se desliza sobre hielo. Cuanta más masa está lejos del centro, mayor es la parte del giro.","sw.energy":"Energía de la bajada = {m} × 9.8 × {h} {eqE} {E} J (julios). Para este objeto ({sh}) el número de la parte de giro es {bs} (aro 1, bola hueca 2/3, disco 1/2, bola maciza 2/5).","sw.speed":"Velocidad abajo = √(2 × 9.8 × {h} ÷ (1 + {bs})) = <b>{v} m/s</b> (√ significa raíz cuadrada): {Kt} J de avance y {Kr} J de giro.","sw.time":"Tarda {T} s en bajar rodando la rampa de {Lr} m; un bloque que se deslizara sin rozamiento tardaría solo {T0} s. La masa no cambia la velocidad en absoluto.","sw.axP":"Respecto al punto de contacto P, el momento de inercia es {Icm} + {m} × {R} × {R} {eqP} {IP} kg·m² (la regla de los ejes paralelos).","sw.axDflat":"Respecto a un diámetro de esta rueda plana, el momento de inercia es la mitad: {Icm} ÷ 2 {eqD} {Id} kg·m².","sw.axDball":"Una bola es igual respecto a cualquier diámetro: {Icm} kg·m².","sw.try":"Pruébalo: haz la masa 10 veces mayor y mira cómo la velocidad abajo sigue igual.",
   "name":"Rodadura y energía cinética de rotación",
   "fsub":"rodar sin deslizar: v = ωR · EC = ½mv² + ½Iω² = ½mv²(1 + k²/R²) · I = mk² · ejes paralelos I = I_cm + md² · ejes perpendiculares I_z = I_x + I_y",
   "idea":"Un cuerpo que rueda avanza y gira a la vez. Su energía se reparte entre avanzar (½mv²) y girar (½Iω²), así que un cuerpo con la masa lejos del eje (radio de giro k grande) baja más despacio por una pendiente. La masa y el tamaño no importan, solo el factor de forma k²/R².",
@@ -187,6 +192,7 @@ i18n:{
   "c.energy":"a dónde va m·g·h","c.pe":"m·g·h restante","c.kt":"½mv² avance","c.kr":"½Iω² giro","c.axis":"eje y radio de giro"
  },
  hi:{
+   "sw.intro":"{R} m त्रिज्या वाला {m} kg का {sh} विराम से शुरू होकर {h} m ऊँची, {th}° झुकी ढलान पर लुढ़कता है।","sw.idea":"लुढ़कती चीज़ <b>आगे बढ़ती</b> भी है और <b>घूमती</b> भी है। नीचे आने से मिली ऊर्जा बढ़ने और घूमने में बँटती है, इसलिए वह बर्फ़ पर फिसलते गुटके से धीमी होती है। जितना ज़्यादा द्रव्यमान केंद्र से दूर, घूमने का हिस्सा उतना बड़ा।","sw.energy":"गिरावट से ऊर्जा = {m} × 9.8 × {h} {eqE} {E} J (जूल)। {sh} के लिए घूमने के हिस्से की संख्या {bs} है (छल्ला 1, खोखली गेंद 2/3, चकती 1/2, ठोस गेंद 2/5)।","sw.speed":"नीचे पहुँचकर चाल = √(2 × 9.8 × {h} ÷ (1 + {bs})) = <b>{v} m/s</b> (√ का मतलब वर्गमूल): {Kt} J बढ़ने की और {Kr} J घूमने की।","sw.time":"{Lr} m ढलान पर लुढ़कने में {T} s लगते हैं; बिना घर्षण फिसलता गुटका केवल {T0} s लेता। द्रव्यमान चाल को बिल्कुल नहीं बदलता।","sw.axP":"छूने वाले बिंदु P के परितः जड़त्व आघूर्ण {Icm} + {m} × {R} × {R} {eqP} {IP} kg·m² है (समांतर अक्ष नियम)।","sw.axDflat":"इस चपटे पहिये के व्यास के परितः जड़त्व आघूर्ण आधा है: {Icm} ÷ 2 {eqD} {Id} kg·m²।","sw.axDball":"गेंद हर व्यास के परितः एक जैसी है: {Icm} kg·m²।","sw.try":"करके देखो: द्रव्यमान 10 गुना करो और नीचे की चाल वही रहती देखो।",
   "name":"लोटनिक गति और घूर्णी गतिज ऊर्जा",
   "fsub":"बिना फिसले लुढ़कना: v = ωR · गतिज ऊर्जा = ½mv² + ½Iω² = ½mv²(1 + k²/R²) · I = mk² · समांतर अक्ष I = I_cm + md² · लंब अक्ष I_z = I_x + I_y",
   "idea":"लुढ़कती वस्तु आगे भी बढ़ती है और घूमती भी है। उसकी ऊर्जा आगे बढ़ने (½mv²) और घूमने (½Iω²) में बँटती है, इसलिए जिसका द्रव्यमान अक्ष से दूर हो (बड़ी घूर्णन त्रिज्या k) वह ढलान पर धीरे उतरती है। द्रव्यमान और आकार से फ़र्क नहीं पड़ता, केवल आकृति गुणक k²/R² से।",
@@ -220,6 +226,7 @@ i18n:{
   "c.energy":"m·g·h कहाँ गई","c.pe":"बची m·g·h","c.kt":"½mv² स्थानांतरीय","c.kr":"½Iω² घूर्णी","c.axis":"अक्ष और घूर्णन त्रिज्या"
  },
  te:{
+   "sw.intro":"{R} m వ్యాసార్ధం గల {m} kg {sh} నిశ్చల స్థితి నుంచి మొదలై {h} m ఎత్తు, {th}° వాలు ఉన్న ఏటవాలుపై దొర్లుతుంది.","sw.idea":"దొర్లే వస్తువు <b>ముందుకు కదులుతుంది</b>, <b>తిరుగుతుంది</b> కూడా. కిందికి రావడంతో వచ్చే శక్తి కదలడానికి, తిరగడానికి పంచుకోబడుతుంది, కాబట్టి అది మంచుపై జారే దిమ్మె కంటే నెమ్మది. కేంద్రం నుంచి దూరంగా ఎంత ఎక్కువ ద్రవ్యరాశి ఉంటే, తిరిగే వాటా అంత పెద్దది.","sw.energy":"దిగడం వల్ల శక్తి = {m} × 9.8 × {h} {eqE} {E} J (జౌల్స్). {sh} కి తిరిగే వాటా సంఖ్య {bs} (ఉంగరం 1, బోలు బంతి 2/3, బిళ్ల 1/2, ఘన బంతి 2/5).","sw.speed":"అడుగున వేగం = √(2 × 9.8 × {h} ÷ (1 + {bs})) = <b>{v} m/s</b> (√ అంటే వర్గమూలం): కదలికకు {Kt} J, తిరగడానికి {Kr} J.","sw.time":"{Lr} m ఏటవాలుపై దొర్లడానికి {T} s పడుతుంది; ఘర్షణ లేకుండా జారే దిమ్మెకు {T0} s మాత్రమే పడుతుంది. ద్రవ్యరాశి వేగాన్ని అసలు మార్చదు.","sw.axP":"తాకే బిందువు P చుట్టూ జడత్వ భ్రామకం {Icm} + {m} × {R} × {R} {eqP} {IP} kg·m² (సమాంతర అక్ష నియమం).","sw.axDflat":"ఈ చదునైన చక్రం వ్యాసం చుట్టూ జడత్వ భ్రామకం సగం: {Icm} ÷ 2 {eqD} {Id} kg·m².","sw.axDball":"బంతి ప్రతి వ్యాసం చుట్టూ ఒకేలా ఉంటుంది: {Icm} kg·m².","sw.try":"ప్రయత్నించు: ద్రవ్యరాశిని 10 రెట్లు చేయి, అడుగున వేగం అలాగే ఉండడం చూడు.",
   "name":"దొర్లే చలనం, భ్రమణ గతిజ శక్తి",
   "fsub":"జారకుండా దొర్లడం: v = ωR · గతిజ శక్తి = ½mv² + ½Iω² = ½mv²(1 + k²/R²) · I = mk² · సమాంతర అక్షాలు I = I_cm + md² · లంబ అక్షాలు I_z = I_x + I_y",
   "idea":"దొర్లే వస్తువు ముందుకు కదులుతూ తిరుగుతుంది కూడా. దాని శక్తి ముందుకు కదలడం (½mv²), తిరగడం (½Iω²) మధ్య పంచుకుంటుంది, కాబట్టి ద్రవ్యరాశి అక్షానికి దూరంగా ఉన్న వస్తువు (పెద్ద భ్రమణ వ్యాసార్ధం k) వాలుపై నెమ్మదిగా దిగుతుంది. ద్రవ్యరాశి, పరిమాణం ముఖ్యం కాదు, ఆకార గుణకం k²/R² మాత్రమే.",
@@ -253,6 +260,7 @@ i18n:{
   "c.energy":"m·g·h ఎక్కడికి","c.pe":"మిగిలిన m·g·h","c.kt":"½mv² స్థానాంతర","c.kr":"½Iω² భ్రమణ","c.axis":"అక్షం, భ్రమణ వ్యాసార్ధం"
  },
  ta:{
+   "sw.intro":"{R} m ஆரமுள்ள {m} kg {sh} ஓய்விலிருந்து தொடங்கி {h} m உயரமும் {th}° சாய்வும் கொண்ட சரிவில் உருள்கிறது.","sw.idea":"உருளும் பொருள் <b>நகரவும்</b> செய்கிறது, <b>சுழலவும்</b> செய்கிறது. கீழே வருவதால் கிடைக்கும் ஆற்றல் நகர்வுக்கும் சுழற்சிக்கும் பகிரப்படுகிறது, எனவே அது பனியில் சறுக்கும் கட்டையை விட மெதுவானது. மையத்திலிருந்து தொலைவில் எவ்வளவு அதிக நிறை உள்ளதோ, சுழற்சிப் பங்கு அவ்வளவு பெரியது.","sw.energy":"இறக்கத்தால் ஆற்றல் = {m} × 9.8 × {h} {eqE} {E} J (ஜூல்). இந்த {sh}: சுழற்சிப் பங்கு எண் {bs} (வளையம் 1, உள்ளீடற்ற பந்து 2/3, வட்டு 1/2, திண்மப் பந்து 2/5).","sw.speed":"அடியில் வேகம் = √(2 × 9.8 × {h} ÷ (1 + {bs})) = <b>{v} m/s</b> (√ என்றால் வர்க்கமூலம்): நகர்வுக்கு {Kt} J, சுழற்சிக்கு {Kr} J.","sw.time":"{Lr} m சரிவில் உருள {T} s ஆகிறது; உராய்வின்றிச் சறுக்கும் கட்டைக்கு {T0} s மட்டுமே ஆகும். நிறை வேகத்தைச் சிறிதும் மாற்றுவதில்லை.","sw.axP":"தொடும் புள்ளி P ஐப் பொறுத்து நிலைமத் திருப்புத்திறன் {Icm} + {m} × {R} × {R} {eqP} {IP} kg·m² (இணை அச்சு விதி).","sw.axDflat":"இந்தத் தட்டையான சக்கரத்தின் விட்டத்தைப் பொறுத்து நிலைமத் திருப்புத்திறன் பாதி: {Icm} ÷ 2 {eqD} {Id} kg·m².","sw.axDball":"பந்து ஒவ்வொரு விட்டத்தைப் பொறுத்தும் ஒன்றே: {Icm} kg·m².","sw.try":"செய்து பார்: நிறையை 10 மடங்காக்கி, அடியில் வேகம் மாறாமல் இருப்பதைப் பார்.",
   "name":"உருளும் இயக்கமும் சுழற்சி இயக்க ஆற்றலும்",
   "fsub":"வழுக்காமல் உருளுதல்: v = ωR · இயக்க ஆற்றல் = ½mv² + ½Iω² = ½mv²(1 + k²/R²) · I = mk² · இணை அச்சு I = I_cm + md² · செங்குத்து அச்சு I_z = I_x + I_y",
   "idea":"உருளும் பொருள் முன்னேறவும் செய்யும், சுழலவும் செய்யும். அதன் ஆற்றல் முன்னேறுதல் (½mv²), சுழலுதல் (½Iω²) இடையே பகிரப்படுகிறது; எனவே நிறை அச்சிலிருந்து தொலைவில் உள்ள பொருள் (பெரிய சுழற்சி ஆரம் k) சரிவில் மெதுவாக இறங்கும். நிறையும் அளவும் பொருட்டல்ல, வடிவக் காரணி k²/R² மட்டுமே.",
@@ -286,6 +294,7 @@ i18n:{
   "c.energy":"m·g·h எங்கே போகிறது","c.pe":"மீதமுள்ள m·g·h","c.kt":"½mv² இடப்பெயர்ச்சி","c.kr":"½Iω² சுழற்சி","c.axis":"அச்சும் சுழற்சி ஆரமும்"
  },
  kn:{
+   "sw.intro":"{R} m ತ್ರಿಜ್ಯದ {m} kg {sh} ವಿಶ್ರಾಂತಿಯಿಂದ ಆರಂಭಿಸಿ {h} m ಎತ್ತರದ, {th}° ಓರೆಯ ಇಳಿಜಾರಿನಲ್ಲಿ ಉರುಳುತ್ತದೆ.","sw.idea":"ಉರುಳುವ ವಸ್ತು <b>ಚಲಿಸುತ್ತದೆ</b> ಮತ್ತು <b>ತಿರುಗುತ್ತದೆ</b>. ಕೆಳಗೆ ಬರುವುದರಿಂದ ಸಿಗುವ ಶಕ್ತಿ ಚಲನೆ ಮತ್ತು ತಿರುಗುವಿಕೆಗೆ ಹಂಚಿಕೆಯಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು ಮಂಜುಗಡ್ಡೆಯ ಮೇಲೆ ಜಾರುವ ಬ್ಲಾಕ್‌ಗಿಂತ ನಿಧಾನ. ಕೇಂದ್ರದಿಂದ ದೂರದಲ್ಲಿ ಹೆಚ್ಚು ದ್ರವ್ಯರಾಶಿ ಇದ್ದಷ್ಟೂ ತಿರುಗುವ ಪಾಲು ದೊಡ್ಡದು.","sw.energy":"ಇಳಿತದಿಂದ ಶಕ್ತಿ = {m} × 9.8 × {h} {eqE} {E} J (ಜೂಲ್). ಈ {sh}: ತಿರುಗುವ ಪಾಲಿನ ಸಂಖ್ಯೆ {bs} (ಉಂಗುರ 1, ಟೊಳ್ಳು ಚೆಂಡು 2/3, ಬಿಲ್ಲೆ 1/2, ಘನ ಚೆಂಡು 2/5).","sw.speed":"ತಳದಲ್ಲಿ ವೇಗ = √(2 × 9.8 × {h} ÷ (1 + {bs})) = <b>{v} m/s</b> (√ ಎಂದರೆ ವರ್ಗಮೂಲ): ಚಲನೆಗೆ {Kt} J ಮತ್ತು ತಿರುಗುವಿಕೆಗೆ {Kr} J.","sw.time":"{Lr} m ಇಳಿಜಾರಿನಲ್ಲಿ ಉರುಳಲು {T} s ಬೇಕು; ಘರ್ಷಣೆಯಿಲ್ಲದೆ ಜಾರುವ ಬ್ಲಾಕ್‌ಗೆ {T0} s ಮಾತ್ರ ಸಾಕು. ದ್ರವ್ಯರಾಶಿ ವೇಗವನ್ನು ಸ್ವಲ್ಪವೂ ಬದಲಿಸುವುದಿಲ್ಲ.","sw.axP":"ಸ್ಪರ್ಶ ಬಿಂದು P ಸುತ್ತ ಜಡತ್ವ ಭ್ರಾಮಕ {Icm} + {m} × {R} × {R} {eqP} {IP} kg·m² (ಸಮಾಂತರ ಅಕ್ಷ ನಿಯಮ).","sw.axDflat":"ಈ ಚಪ್ಪಟೆ ಚಕ್ರದ ವ್ಯಾಸದ ಸುತ್ತ ಜಡತ್ವ ಭ್ರಾಮಕ ಅರ್ಧ: {Icm} ÷ 2 {eqD} {Id} kg·m².","sw.axDball":"ಚೆಂಡು ಪ್ರತಿ ವ್ಯಾಸದ ಸುತ್ತ ಒಂದೇ: {Icm} kg·m².","sw.try":"ಮಾಡಿ ನೋಡು: ದ್ರವ್ಯರಾಶಿಯನ್ನು 10 ಪಟ್ಟು ಮಾಡು, ತಳದ ವೇಗ ಅದೇ ಉಳಿಯುವುದನ್ನು ನೋಡು.",
   "name":"ಉರುಳುವ ಚಲನೆ ಮತ್ತು ಭ್ರಮಣ ಚಲನ ಶಕ್ತಿ",
   "fsub":"ಜಾರದೆ ಉರುಳುವುದು: v = ωR · ಚಲನ ಶಕ್ತಿ = ½mv² + ½Iω² = ½mv²(1 + k²/R²) · I = mk² · ಸಮಾಂತರ ಅಕ್ಷ I = I_cm + md² · ಲಂಬ ಅಕ್ಷ I_z = I_x + I_y",
   "idea":"ಉರುಳುವ ಕಾಯ ಮುಂದೆ ಸಾಗುತ್ತದೆ ಮತ್ತು ತಿರುಗುತ್ತದೆ. ಅದರ ಶಕ್ತಿ ಸಾಗುವುದು (½mv²) ಮತ್ತು ತಿರುಗುವುದು (½Iω²) ನಡುವೆ ಹಂಚಿಕೆಯಾಗುತ್ತದೆ; ಆದ್ದರಿಂದ ದ್ರವ್ಯರಾಶಿ ಅಕ್ಷದಿಂದ ದೂರವಿರುವ ಕಾಯ (ದೊಡ್ಡ ಭ್ರಮಣ ತ್ರಿಜ್ಯ k) ಇಳಿಜಾರಿನಲ್ಲಿ ನಿಧಾನವಾಗಿ ಇಳಿಯುತ್ತದೆ. ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ಗಾತ್ರ ಮುಖ್ಯವಲ್ಲ, ಆಕಾರ ಅಂಶ k²/R² ಮಾತ್ರ.",
