@@ -27,16 +27,15 @@ calc(p){ const i=fOf(p), A=Math.max(0.01,+p.A||0.01), T=Math.max(0.1,+p.T||1), D
   return {i,A,T,D,f:1/T,mx:D+A,mn:D-A,pk:PK[i]*T,y4:D+A*G[i](TAU/4),eq:EQ(i,A,T,D)}; },
 vals(p,r,ex){ const u=exT(this,ex,'u'), tu=exT(this,ex,'tu'), U=s=>s?' '+s:'';
   return [[tx('v.eq'),r.eq],[tx('p.A'),fmt(r.A)+U(u)],[tx('p.T'),fmt(r.T)+U(tu)],[tx('v.f'),fmt(r.f,4)+' / '+tu],[tx('p.D'),'y = '+fmt(r.D)+U(u)],[tx('v.range'),fmt(r.mn)+' … '+fmt(r.mx)+U(u)]]; },
-simple(p,r,ex){ const out=[], id=ex.id, A=fmt(r.A), T=fmt(r.T), D=fmt(r.D), q=v=>Math.abs(parseFloat(fmt(v).replace(/,/g,''))-v)<1e-9?'=':'≈';
-  const W={ferris:['m','metres','s','seconds'],tide:['m','metres','h','hours'],daylight:['h','hours','d','days'],pedal:['m','metres','s','seconds']}[id]||['','','',''], u=' '+W[0], tu=' '+W[2];
-  out.push({ferris:`A Ferris wheel seat goes up and down as the wheel turns. Its middle height is ${D} m (${W[1]}), and one turn takes ${T} s (${W[3]}).`,
-    tide:`The water in a harbour rises and falls. Its middle level is ${D} m (${W[1]}), and one full rise and fall takes ${T} h (${W[3]}).`,
-    daylight:`The hours of daylight change through the year. The middle amount is ${D} h (${W[1]}) a day, and the pattern repeats every ${T} d (${W[3]}).`,
-    pedal:`A bicycle pedal goes round and round. Its middle height is ${D} m (${W[1]}), and one turn takes ${T} s (${W[3]}).`}[id]);
-  out.push('A <b>sine curve</b> is a smooth repeating wave. Three numbers set it: the <b>midline</b> (middle level), the <b>amplitude</b> (how far it swings above and below) and the <b>period</b> (time for one cycle).');
-  out.push(`Amplitude ${A}: highest ${D} + ${A} ${q(r.mx)} <b>${fmt(r.mx)}${u}</b>, lowest ${D} − ${A} ${q(r.mn)} <b>${fmt(r.mn)}${u}</b>.${r.mn<0&&id!=='tide'?' (Below 0, which this real thing cannot do.)':id==='daylight'&&r.mx>24?' (A day only has 24 hours, so this is not real.)':''}`);
-  out.push(`Top to bottom takes half a period: ${T} ÷ 2 ${q(r.T/2)} ${fmt(r.T/2)}${tu}. ${['It starts at the midline going up, so its first top is at','It starts at the top, at','It starts at the bottom, so its first top is at'][r.i]} t = ${fmt(r.pk)}${tu}.`);
-  out.push('Try it: double the period. The waves stretch out sideways, but the top and bottom stay the same.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], id=ex.id, A=fmt(r.A), T=fmt(r.T), D=fmt(r.D), q=v=>Math.abs(parseFloat(fmt(v).replace(/,/g,''))-v)<1e-9?'=':'≈', S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers and unit symbols are filled in with {placeholders}.
+  const W={ferris:['m','s'],tide:['m','h'],daylight:['h','d'],pedal:['m','s']}[id]||['',''], u=' '+W[0], tu=' '+W[1];
+  out.push(S('ex_'+(W[0]?id:'ferris'),{D,T}));
+  out.push(S('idea'));
+  out.push(S('amp',{A,D,qx:q(r.mx),mx:fmt(r.mx),qn:q(r.mn),mn:fmt(r.mn),u})+(r.mn<0&&id!=='tide'?' '+S('below0'):id==='daylight'&&r.mx>24?' '+S('day24'):''));
+  out.push(S('half',{T,q:q(r.T/2),h:fmt(r.T/2),tu})+' '+S('start'+r.i,{pk:fmt(r.pk),tu}));
+  out.push(S('try'));
   return out.map(t=>t.replace(/(^|[^\w])-(?=\d)/g,'$1−')); },
 talk(p,r,ex){ const u=exT(this,ex,'u'), tu=exT(this,ex,'tu'), o={A:fmt(r.A),T:fmt(r.T),D:fmt(r.D),mx:fmt(r.mx),mn:fmt(r.mn),f:fmt(r.f,4),u,tu,pk:fmt(r.pk),h:fmt(r.T/2)};
   return [tx('t1',o),tx('t2',o),tx('t5',o),tx('t3.'+ex.id,o),tx('t4.'+ex.id,o)]; },
@@ -138,6 +137,7 @@ tests:[
 // every string, by language; keys are written without the "sinusoid." prefix
 i18n:{
  en:{
+   "sw.ex_ferris":"A Ferris wheel seat goes up and down as the wheel turns. Its middle height is {D} m (metres), and one turn takes {T} s (seconds).","sw.ex_tide":"The water in a harbour rises and falls. Its middle level is {D} m (metres), and one full rise and fall takes {T} h (hours).","sw.ex_daylight":"The hours of daylight change through the year. The middle amount is {D} h (hours) a day, and the pattern repeats every {T} d (days).","sw.ex_pedal":"A bicycle pedal goes round and round. Its middle height is {D} m (metres), and one turn takes {T} s (seconds).","sw.idea":"A <b>sine curve</b> is a smooth repeating wave. Three numbers set it: the <b>midline</b> (middle level), the <b>amplitude</b> (how far it swings above and below) and the <b>period</b> (time for one cycle).","sw.amp":"Amplitude {A}: highest {D} + {A} {qx} <b>{mx}{u}</b>, lowest {D} − {A} {qn} <b>{mn}{u}</b>.","sw.below0":"(Below 0, which this real thing cannot do.)","sw.day24":"(A day only has 24 hours, so this is not real.)","sw.half":"Top to bottom takes half a period: {T} ÷ 2 {q} {h}{tu}.","sw.start0":"It starts at the midline going up, so its first top is at t = {pk}{tu}.","sw.start1":"It starts at the top, at t = {pk}{tu}.","sw.start2":"It starts at the bottom, so its first top is at t = {pk}{tu}.","sw.try":"Try it: double the period. The waves stretch out sideways, but the top and bottom stay the same.",
   "c.max":"max","c.min":"min",
   "name":"Sinusoidal Models: Amplitude, Period & Midline",
   "fsub":"amplitude A = (max − min) ÷ 2, midline D = (max + min) ÷ 2, period T = time for one full cycle, frequency f = 1 ÷ T",
@@ -166,6 +166,7 @@ i18n:{
   "q5":"In a city the longest day has {L} hours of daylight and the shortest has {S}. Write a sine model for daylight over a year of 365 days."
  },
  es:{
+   "sw.ex_ferris":"El asiento de una noria sube y baja al girar la rueda. Su altura media es {D} m (metros), y una vuelta tarda {T} s (segundos).","sw.ex_tide":"El agua de un puerto sube y baja. Su nivel medio es {D} m (metros), y una subida y bajada completas tardan {T} h (horas).","sw.ex_daylight":"Las horas de luz cambian a lo largo del año. La cantidad media es {D} h (horas) al día, y el patrón se repite cada {T} d (días).","sw.ex_pedal":"El pedal de una bici da vueltas y vueltas. Su altura media es {D} m (metros), y una vuelta tarda {T} s (segundos).","sw.idea":"Una <b>curva seno</b> es una onda suave que se repite. Tres números la fijan: la <b>línea media</b> (nivel medio), la <b>amplitud</b> (cuánto sube y baja respecto a ella) y el <b>periodo</b> (tiempo de un ciclo).","sw.amp":"Amplitud {A}: máximo {D} + {A} {qx} <b>{mx}{u}</b>, mínimo {D} − {A} {qn} <b>{mn}{u}</b>.","sw.below0":"(Por debajo de 0, algo que esto en la realidad no puede hacer.)","sw.day24":"(Un día solo tiene 24 horas, así que esto no es real.)","sw.half":"De arriba abajo tarda medio periodo: {T} ÷ 2 {q} {h}{tu}.","sw.start0":"Empieza en la línea media subiendo, así que su primer máximo está en t = {pk}{tu}.","sw.start1":"Empieza arriba, en t = {pk}{tu}.","sw.start2":"Empieza abajo, así que su primer máximo está en t = {pk}{tu}.","sw.try":"Pruébalo: duplica el periodo. Las ondas se estiran hacia los lados, pero el máximo y el mínimo siguen igual.",
   "c.max":"máx","c.min":"mín",
   "name":"Modelos sinusoidales: amplitud, periodo y línea media",
   "fsub":"amplitud A = (máx − mín) ÷ 2, línea media D = (máx + mín) ÷ 2, periodo T = tiempo de un ciclo completo, frecuencia f = 1 ÷ T",
@@ -194,6 +195,7 @@ i18n:{
   "q5":"En una ciudad el día más largo tiene {L} horas de luz y el más corto {S}. Escribe un modelo seno de la luz diaria a lo largo de un año de 365 días."
  },
  hi:{
+   "sw.ex_ferris":"विशाल झूले की सीट पहिया घूमने पर ऊपर-नीचे जाती है। उसकी मध्य ऊँचाई {D} m (मीटर) है, और एक चक्कर में {T} s (सेकंड) लगते हैं।","sw.ex_tide":"बंदरगाह का पानी चढ़ता-उतरता है। उसका मध्य स्तर {D} m (मीटर) है, और एक पूरा चढ़ाव-उतार {T} h (घंटे) लेता है।","sw.ex_daylight":"दिन के उजाले के घंटे साल भर बदलते हैं। मध्य मात्रा {D} h (घंटे) प्रतिदिन है, और यह क्रम हर {T} d (दिन) में दोहराता है।","sw.ex_pedal":"साइकिल का पैडल गोल-गोल घूमता है। उसकी मध्य ऊँचाई {D} m (मीटर) है, और एक चक्कर में {T} s (सेकंड) लगते हैं।","sw.idea":"<b>sin वक्र</b> एक चिकनी, बार-बार दोहराती लहर है। तीन संख्याएँ इसे तय करती हैं: <b>मध्य रेखा</b> (बीच का स्तर), <b>आयाम</b> (ऊपर-नीचे कितना झूलती है) और <b>आवर्तकाल</b> (एक चक्र का समय)।","sw.amp":"आयाम {A}: सबसे ऊँचा {D} + {A} {qx} <b>{mx}{u}</b>, सबसे नीचा {D} − {A} {qn} <b>{mn}{u}</b>।","sw.below0":"(0 से नीचे, जो यह असली चीज़ नहीं कर सकती।)","sw.day24":"(एक दिन में केवल 24 घंटे होते हैं, इसलिए यह असली नहीं।)","sw.half":"ऊपर से नीचे तक आधा आवर्तकाल लगता है: {T} ÷ 2 {q} {h}{tu}।","sw.start0":"यह मध्य रेखा पर ऊपर जाते हुए शुरू होती है, इसलिए इसका पहला शिखर t = {pk}{tu} पर है।","sw.start1":"यह शिखर पर शुरू होती है, t = {pk}{tu} पर।","sw.start2":"यह तल पर शुरू होती है, इसलिए इसका पहला शिखर t = {pk}{tu} पर है।","sw.try":"करके देखो: आवर्तकाल दोगुना करो। लहरें बगल में फैल जाती हैं, पर शिखर और तल वही रहते हैं।",
   "c.max":"अधिकतम","c.min":"न्यूनतम",
   "name":"ज्यावक्रीय मॉडल: आयाम, आवर्तकाल और मध्य रेखा",
   "fsub":"आयाम A = (अधिकतम − न्यूनतम) ÷ 2, मध्य रेखा D = (अधिकतम + न्यूनतम) ÷ 2, आवर्तकाल T = एक पूरे चक्र का समय, आवृत्ति f = 1 ÷ T",
@@ -222,6 +224,7 @@ i18n:{
   "q5":"एक शहर में सबसे लंबे दिन में {L} घंटे उजाला रहता है और सबसे छोटे में {S}। 365 दिनों के साल के लिए उजाले का sin मॉडल लिखिए।"
  },
  te:{
+   "sw.ex_ferris":"పెద్ద రాట్నం తిరిగేటప్పుడు సీటు పైకి కిందికి కదులుతుంది. దాని మధ్య ఎత్తు {D} m (మీటర్లు), ఒక చుట్టుకు {T} s (సెకన్లు) పడుతుంది.","sw.ex_tide":"ఓడరేవులో నీరు పెరుగుతూ తగ్గుతూ ఉంటుంది. దాని మధ్య మట్టం {D} m (మీటర్లు), ఒక పూర్తి పెరుగుదల-తగ్గుదలకు {T} h (గంటలు) పడుతుంది.","sw.ex_daylight":"పగటి వెలుగు గంటలు ఏడాది పొడవునా మారతాయి. మధ్య పరిమాణం రోజుకు {D} h (గంటలు), ఈ క్రమం ప్రతి {T} d (రోజులు) కి పునరావృతమవుతుంది.","sw.ex_pedal":"సైకిల్ పెడల్ గుండ్రంగా తిరుగుతూ ఉంటుంది. దాని మధ్య ఎత్తు {D} m (మీటర్లు), ఒక చుట్టుకు {T} s (సెకన్లు) పడుతుంది.","sw.idea":"<b>sin వక్రం</b> ఒక నునుపైన, పునరావృతమయ్యే తరంగం. మూడు సంఖ్యలు దాన్ని నిర్ణయిస్తాయి: <b>మధ్యరేఖ</b> (మధ్య మట్టం), <b>కంపన పరిమితి</b> (పైకి కిందికి ఎంత ఊగుతుంది), <b>ఆవర్తనకాలం</b> (ఒక చక్రానికి పట్టే సమయం).","sw.amp":"కంపన పరిమితి {A}: అత్యధికం {D} + {A} {qx} <b>{mx}{u}</b>, అత్యల్పం {D} − {A} {qn} <b>{mn}{u}</b>.","sw.below0":"(0 కంటే కిందకు, ఈ నిజమైన వస్తువు అలా చేయలేదు.)","sw.day24":"(ఒక రోజుకు 24 గంటలే ఉంటాయి, కాబట్టి ఇది నిజం కాదు.)","sw.half":"పై నుంచి కిందికి సగం ఆవర్తనకాలం పడుతుంది: {T} ÷ 2 {q} {h}{tu}.","sw.start0":"ఇది మధ్యరేఖ వద్ద పైకి వెళ్తూ మొదలవుతుంది, కాబట్టి దాని మొదటి శిఖరం t = {pk}{tu} వద్ద.","sw.start1":"ఇది శిఖరం వద్ద మొదలవుతుంది, t = {pk}{tu} వద్ద.","sw.start2":"ఇది అడుగున మొదలవుతుంది, కాబట్టి దాని మొదటి శిఖరం t = {pk}{tu} వద్ద.","sw.try":"ప్రయత్నించు: ఆవర్తనకాలాన్ని రెట్టింపు చేయి. తరంగాలు పక్కలకు సాగుతాయి, కానీ శిఖరం, అడుగు అలాగే ఉంటాయి.",
   "c.max":"గరిష్ఠం","c.min":"కనిష్ఠం",
   "name":"సైన్ వక్ర నమూనాలు: కంపన పరిమితి, ఆవర్తనకాలం, మధ్యరేఖ",
   "fsub":"కంపన పరిమితి A = (గరిష్ఠం − కనిష్ఠం) ÷ 2, మధ్యరేఖ D = (గరిష్ఠం + కనిష్ఠం) ÷ 2, ఆవర్తనకాలం T = ఒక పూర్తి చక్రానికి సమయం, పౌనఃపున్యం f = 1 ÷ T",
@@ -250,6 +253,7 @@ i18n:{
   "q5":"ఒక నగరంలో పొడవైన రోజుకు {L} గంటల వెలుగు, పొట్టి రోజుకు {S} గంటలు. 365 రోజుల ఏడాదికి పగటి వెలుగు sin నమూనా రాయండి."
  },
  ta:{
+   "sw.ex_ferris":"ராட்டினம் சுழலும்போது இருக்கை மேலும் கீழும் செல்கிறது. அதன் நடு உயரம் {D} m (மீட்டர்), ஒரு சுற்றுக்கு {T} s (வினாடி) ஆகிறது.","sw.ex_tide":"துறைமுக நீர் ஏறி இறங்குகிறது. அதன் நடு மட்டம் {D} m (மீட்டர்), ஒரு முழு ஏற்ற இறக்கத்துக்கு {T} h (மணி) ஆகிறது.","sw.ex_daylight":"பகல் வெளிச்ச நேரம் ஆண்டு முழுவதும் மாறுகிறது. நடு அளவு நாளுக்கு {D} h (மணி), இந்த அமைப்பு ஒவ்வொரு {T} d (நாள்) க்கும் திரும்ப வருகிறது.","sw.ex_pedal":"மிதிவண்டி மிதி சுற்றிச் சுற்றி வருகிறது. அதன் நடு உயரம் {D} m (மீட்டர்), ஒரு சுற்றுக்கு {T} s (வினாடி) ஆகிறது.","sw.idea":"<b>sin வளைவு</b> ஒரு வழுவழுப்பான, திரும்பத் திரும்ப வரும் அலை. மூன்று எண்கள் அதைத் தீர்மானிக்கின்றன: <b>நடுக்கோடு</b> (நடு மட்டம்), <b>வீச்சு</b> (மேலும் கீழும் எவ்வளவு ஆடுகிறது), <b>அலைவுக்காலம்</b> (ஒரு சுழற்சிக்கான நேரம்).","sw.amp":"வீச்சு {A}: மிக உயர்வு {D} + {A} {qx} <b>{mx}{u}</b>, மிகத் தாழ்வு {D} − {A} {qn} <b>{mn}{u}</b>.","sw.below0":"(0 க்குக் கீழ், இந்த உண்மைப் பொருளால் அது முடியாது.)","sw.day24":"(ஒரு நாளில் 24 மணி நேரமே உண்டு, எனவே இது உண்மையல்ல.)","sw.half":"மேலிருந்து கீழ் வரை பாதி அலைவுக்காலம் ஆகிறது: {T} ÷ 2 {q} {h}{tu}.","sw.start0":"இது நடுக்கோட்டில் மேலே செல்லத் தொடங்குகிறது, எனவே அதன் முதல் உச்சி t = {pk}{tu} இல்.","sw.start1":"இது உச்சியில் தொடங்குகிறது, t = {pk}{tu} இல்.","sw.start2":"இது அடியில் தொடங்குகிறது, எனவே அதன் முதல் உச்சி t = {pk}{tu} இல்.","sw.try":"செய்து பார்: அலைவுக்காலத்தை இரு மடங்காக்கு. அலைகள் பக்கவாட்டில் நீள்கின்றன, ஆனால் உச்சியும் அடியும் அப்படியே இருக்கின்றன.",
   "c.max":"பெருமம்","c.min":"சிறுமம்",
   "name":"சைன் வளைவு மாதிரிகள்: வீச்சு, அலைவுக்காலம், நடுக்கோடு",
   "fsub":"வீச்சு A = (பெருமம் − சிறுமம்) ÷ 2, நடுக்கோடு D = (பெருமம் + சிறுமம்) ÷ 2, அலைவுக்காலம் T = ஒரு முழுச் சுழற்சிக்கான நேரம், அதிர்வெண் f = 1 ÷ T",
@@ -278,6 +282,7 @@ i18n:{
   "q5":"ஒரு நகரத்தில் நீண்ட பகலில் {L} மணி நேரம் வெளிச்சம், குறுகிய பகலில் {S} மணி நேரம். 365 நாள் ஆண்டுக்கான பகல் வெளிச்ச sin மாதிரியை எழுதுக."
  },
  kn:{
+   "sw.ex_ferris":"ದೊಡ್ಡ ತೊಟ್ಟಿಲು ತಿರುಗುವಾಗ ಆಸನ ಮೇಲೆ ಕೆಳಗೆ ಹೋಗುತ್ತದೆ. ಅದರ ಮಧ್ಯದ ಎತ್ತರ {D} m (ಮೀಟರ್), ಒಂದು ಸುತ್ತಿಗೆ {T} s (ಸೆಕೆಂಡ್) ಹಿಡಿಯುತ್ತದೆ.","sw.ex_tide":"ಬಂದರಿನ ನೀರು ಏರಿ ಇಳಿಯುತ್ತದೆ. ಅದರ ಮಧ್ಯದ ಮಟ್ಟ {D} m (ಮೀಟರ್), ಒಂದು ಪೂರ್ಣ ಏರಿಳಿತಕ್ಕೆ {T} h (ಗಂಟೆ) ಹಿಡಿಯುತ್ತದೆ.","sw.ex_daylight":"ಹಗಲು ಬೆಳಕಿನ ಗಂಟೆಗಳು ವರ್ಷವಿಡೀ ಬದಲಾಗುತ್ತವೆ. ಮಧ್ಯದ ಪ್ರಮಾಣ ದಿನಕ್ಕೆ {D} h (ಗಂಟೆ), ಈ ಮಾದರಿ ಪ್ರತಿ {T} d (ದಿನ) ಗೆ ಮರುಕಳಿಸುತ್ತದೆ.","sw.ex_pedal":"ಸೈಕಲ್ ಪೆಡಲ್ ಸುತ್ತಿ ಸುತ್ತಿ ತಿರುಗುತ್ತದೆ. ಅದರ ಮಧ್ಯದ ಎತ್ತರ {D} m (ಮೀಟರ್), ಒಂದು ಸುತ್ತಿಗೆ {T} s (ಸೆಕೆಂಡ್) ಹಿಡಿಯುತ್ತದೆ.","sw.idea":"<b>sin ವಕ್ರ</b> ಒಂದು ನಯವಾದ, ಮರುಕಳಿಸುವ ಅಲೆ. ಮೂರು ಸಂಖ್ಯೆಗಳು ಅದನ್ನು ನಿರ್ಧರಿಸುತ್ತವೆ: <b>ಮಧ್ಯರೇಖೆ</b> (ಮಧ್ಯದ ಮಟ್ಟ), <b>ಕಂಪನ ವಿಸ್ತಾರ</b> (ಮೇಲೆ ಕೆಳಗೆ ಎಷ್ಟು ತೂಗುತ್ತದೆ) ಮತ್ತು <b>ಆವರ್ತಕಾಲ</b> (ಒಂದು ಚಕ್ರದ ಸಮಯ).","sw.amp":"ಕಂಪನ ವಿಸ್ತಾರ {A}: ಗರಿಷ್ಠ {D} + {A} {qx} <b>{mx}{u}</b>, ಕನಿಷ್ಠ {D} − {A} {qn} <b>{mn}{u}</b>.","sw.below0":"(0 ಕ್ಕಿಂತ ಕೆಳಗೆ, ಈ ನಿಜವಾದ ವಸ್ತು ಹಾಗೆ ಮಾಡಲಾರದು.)","sw.day24":"(ಒಂದು ದಿನದಲ್ಲಿ 24 ಗಂಟೆಗಳು ಮಾತ್ರ, ಆದ್ದರಿಂದ ಇದು ನಿಜವಲ್ಲ.)","sw.half":"ಮೇಲಿನಿಂದ ಕೆಳಗಿನವರೆಗೆ ಅರ್ಧ ಆವರ್ತಕಾಲ ಹಿಡಿಯುತ್ತದೆ: {T} ÷ 2 {q} {h}{tu}.","sw.start0":"ಇದು ಮಧ್ಯರೇಖೆಯಲ್ಲಿ ಮೇಲಕ್ಕೆ ಹೋಗುತ್ತಾ ಆರಂಭವಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದರ ಮೊದಲ ಶಿಖರ t = {pk}{tu} ಯಲ್ಲಿ.","sw.start1":"ಇದು ಶಿಖರದಲ್ಲಿ ಆರಂಭವಾಗುತ್ತದೆ, t = {pk}{tu} ಯಲ್ಲಿ.","sw.start2":"ಇದು ತಳದಲ್ಲಿ ಆರಂಭವಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದರ ಮೊದಲ ಶಿಖರ t = {pk}{tu} ಯಲ್ಲಿ.","sw.try":"ಮಾಡಿ ನೋಡು: ಆವರ್ತಕಾಲವನ್ನು ದುಪ್ಪಟ್ಟು ಮಾಡು. ಅಲೆಗಳು ಪಕ್ಕಕ್ಕೆ ಹಿಗ್ಗುತ್ತವೆ, ಆದರೆ ಶಿಖರ ಮತ್ತು ತಳ ಹಾಗೆಯೇ ಇರುತ್ತವೆ.",
   "c.max":"ಗರಿಷ್ಠ","c.min":"ಕನಿಷ್ಠ",
   "name":"ಸೈನ್ ವಕ್ರ ಮಾದರಿಗಳು: ಕಂಪನ ವಿಸ್ತಾರ, ಆವರ್ತಕಾಲ ಮತ್ತು ಮಧ್ಯರೇಖೆ",
   "fsub":"ಕಂಪನ ವಿಸ್ತಾರ A = (ಗರಿಷ್ಠ − ಕನಿಷ್ಠ) ÷ 2, ಮಧ್ಯರೇಖೆ D = (ಗರಿಷ್ಠ + ಕನಿಷ್ಠ) ÷ 2, ಆವರ್ತಕಾಲ T = ಒಂದು ಪೂರ್ಣ ಚಕ್ರದ ಸಮಯ, ಆವೃತ್ತಿ f = 1 ÷ T",
