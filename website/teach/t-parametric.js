@@ -34,13 +34,13 @@ elim(p,r){ const a=p.a, b=p.b, c=Math.cos(b*RAD);
   return r.k===0?'y = '+fmt(Math.tan(b*RAD),3)+'x − '+fmt(4.9/(a*a*c*c),4)+'x²':r.k===1?'x² + y² = '+fmt(a*a):r.k===2?'x = R·cos⁻¹(1 − y/R) − √(2Ry − y²)':'y = 2 + '+fmt(Math.tan(b*RAD),3)+'x'; },
 vals(p,r,ex){ const S=r.S; const o=[['t',fmt(r.te,3)+' s'],['r(t) = ⟨x, y⟩','⟨'+fmt(S[0],3)+', '+fmt(S[1],3)+'⟩ m'],['v(t) = ⟨x′, y′⟩','⟨'+fmt(S[2],3)+', '+fmt(S[3],3)+'⟩ m/s'],['|v|',fmt(r.sp,3)+' m/s'],['a(t) = ⟨x″, y″⟩','⟨'+fmt(S[4],3)+', '+fmt(S[5],3)+'⟩ m/s²'],['dy/dx',r.vertical?'∞ ('+tx('v.vert')+')':fmt(r.dydx,4)],['d²y/dx²',r.vertical?'—':fmt(r.d2,4)],[tx('v.L'),fmt(r.L,4)+' m'],[tx('v.elim'),this.elim(p,r)]];
   if(r.k===0) o.splice(1,0,[tx('v.Tf'),fmt(r.Tf,3)+' s']); if(r.k===1||r.k===2) o.splice(1,0,['ω',fmt(r.w,4)+' 1/s']); return o; },
-simple(p,r,ex){ const k=r.k, S=r.S, M=(v,d)=>fmt(v,d).replace(/^-/,'−'), t=fmt(r.te,2), out=[];
-  out.push([`A football is kicked at ${fmt(p.a)} m/s, ${fmt(p.b)}° above the ground.`,`A Ferris wheel seat goes round a circle of radius ${fmt(p.a)} m, once every ${fmt(p.b)} s.`,`A reflector sits on the rim of a bicycle wheel (radius ${fmt(p.a)} m) moving at ${fmt(p.b)} m/s.`,`A drone starts 2 m up and flies straight at ${fmt(p.a)} m/s, climbing at ${fmt(p.b)}°.`][k]
-    +(k===0&&p.T>r.Tf?` It lands after ${fmt(r.Tf,2)} s, so we look at that moment.`:''));
-  out.push(`<b>Parametric</b> motion gives the across position x and the up position y each as a rule in time t, like two clocks running together.`);
-  out.push(`At t = ${t} s: position (${M(S[0],2)}, ${M(S[1],2)}) m. Across speed ${M(S[2],2)} m/s, up speed ${M(S[3],2)} m/s, so the real speed is √(${S[2]<0?'('+M(S[2],2)+')':M(S[2],2)}² + ${S[3]<0?'('+M(S[3],2)+')':M(S[3],2)}²) = <b>${fmt(r.sp,2)} m/s</b>.`);
-  out.push(r.vertical?`The across speed is 0, so the path points straight up or down here.`:`Slope of the path = up speed ÷ across speed = <b>${M(r.dydx,3)}</b>${Math.abs(r.dydx)<0.005?' (flat: the top or bottom of the path)':''}. Distance travelled so far: ${fmt(r.L,2)} m.`);
-  out.push(`Try it: move the time t slider and watch the blue velocity arrow change along the path.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const k=r.k, S=r.S, M=(v,d)=>fmt(v,d).replace(/^-/,'−'), t=fmt(r.te,2), out=[], T=(key,v)=>tx('sw.'+key,v);
+  out.push(T('q'+k,{a:fmt(p.a),b:fmt(p.b)})+(k===0&&p.T>r.Tf?' '+T('land',{tf:fmt(r.Tf,2)}):''));
+  out.push(T('idea'));
+  out.push(T('at',{t,x:M(S[0],2),y:M(S[1],2),vx:M(S[2],2),vy:M(S[3],2),px:S[2]<0?'('+M(S[2],2)+')':M(S[2],2),py:S[3]<0?'('+M(S[3],2)+')':M(S[3],2),sp:fmt(r.sp,2)}));
+  out.push(r.vertical?T('vert'):T(Math.abs(r.dydx)<0.005?'slope0':'slope',{m:M(r.dydx,3),L:fmt(r.L,2)}));
+  out.push(T('try'));
   return out; },
 talk(p,r,ex){ const S=r.S, o={t:fmt(r.te,3),x:fmt(S[0],3),y:fmt(S[1],3),vx:fmt(S[2],3),vy:fmt(S[3],3),s:fmt(r.sp,3),A:fmt(r.acc,3),d:r.vertical?'∞':fmt(r.dydx,4),d2:r.vertical?'—':fmt(r.d2,4),L:fmt(r.L,4),E:this.elim(p,r),a:fmt(p.a),b:fmt(p.b)};
   return [tx('t1',o),tx('t2.'+r.k,o),tx('t3.'+r.k,o),tx('t4.'+ex.id),tx('t5')]; },
@@ -107,6 +107,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.q0":"A football is kicked at {a} m/s, {b}° above the ground.","sw.q1":"A Ferris wheel seat goes round a circle of radius {a} m, once every {b} s.","sw.q2":"A reflector sits on the rim of a bicycle wheel (radius {a} m) moving at {b} m/s.","sw.q3":"A drone starts 2 m up and flies straight at {a} m/s, climbing at {b}°.","sw.land":"It lands after {tf} s, so we look at that moment.","sw.idea":"<b>Parametric</b> motion gives the across position x and the up position y each as a rule in time t, like two clocks running together.","sw.at":"At t = {t} s: position ({x}, {y}) m. Across speed {vx} m/s, up speed {vy} m/s, so the real speed is √({px}² + {py}²) = <b>{sp} m/s</b>.","sw.vert":"The across speed is 0, so the path points straight up or down here.","sw.slope":"Slope of the path = up speed ÷ across speed = <b>{m}</b>. Distance travelled so far: {L} m.","sw.slope0":"Slope of the path = up speed ÷ across speed = <b>{m}</b> (flat: the top or bottom of the path). Distance travelled so far: {L} m.","sw.try":"Try it: move the time t slider and watch the blue velocity arrow change along the path.",
   "name":"Parametric & Vector-Valued Motion",
   "fsub":"x and y both depend on time t; velocity is the vector of their derivatives, speed is its length, and dy/dx = (dy/dt) ÷ (dx/dt)",
   "idea":"Instead of y = f(x), give each coordinate as a function of a parameter t: r(t) = ⟨x(t), y(t)⟩. Differentiating each part gives the velocity vector, again the acceleration vector. The slope of the path is (dy/dt) ÷ (dx/dt), and the distance travelled adds the speed over time.",
@@ -134,6 +135,7 @@ i18n:{
   "q5":"Find the length of the path x = 3t², y = 2t³ from t = 0 to t = {k}."
  },
  es:{
+   "sw.q0":"Se patea un balón a {a} m/s, {b}° por encima del suelo.","sw.q1":"Un asiento de una noria da vueltas en un círculo de radio {a} m, una vuelta cada {b} s.","sw.q2":"Un reflector va en el borde de la rueda de una bici (radio {a} m) que avanza a {b} m/s.","sw.q3":"Un dron empieza a 2 m de altura y vuela en línea recta a {a} m/s, subiendo con {b}°.","sw.land":"Cae al suelo a los {tf} s, así que miramos ese momento.","sw.idea":"El movimiento <b>paramétrico</b> da la posición horizontal x y la posición vertical y, cada una como una regla en el tiempo t, como dos relojes que avanzan juntos.","sw.at":"En t = {t} s: posición ({x}, {y}) m. Velocidad horizontal {vx} m/s, velocidad vertical {vy} m/s, así que la rapidez real es √({px}² + {py}²) = <b>{sp} m/s</b>.","sw.vert":"La velocidad horizontal es 0, así que aquí la trayectoria apunta recto hacia arriba o hacia abajo.","sw.slope":"Pendiente de la trayectoria = velocidad vertical ÷ velocidad horizontal = <b>{m}</b>. Distancia recorrida hasta ahora: {L} m.","sw.slope0":"Pendiente de la trayectoria = velocidad vertical ÷ velocidad horizontal = <b>{m}</b> (plana: lo más alto o lo más bajo de la trayectoria). Distancia recorrida hasta ahora: {L} m.","sw.try":"Pruébalo: mueve el control del tiempo t y mira cómo cambia la flecha azul de velocidad a lo largo de la trayectoria.",
   "name":"Movimiento paramétrico y funciones vectoriales",
   "fsub":"x e y dependen del tiempo t; la velocidad es el vector de sus derivadas, la rapidez es su longitud y dy/dx = (dy/dt) ÷ (dx/dt)",
   "idea":"En lugar de y = f(x), da cada coordenada en función de un parámetro t: r(t) = ⟨x(t), y(t)⟩. Derivando cada parte se obtiene el vector velocidad; otra vez, el vector aceleración. La pendiente de la trayectoria es (dy/dt) ÷ (dx/dt) y la distancia recorrida suma la rapidez en el tiempo.",
@@ -161,6 +163,7 @@ i18n:{
   "q5":"Halla la longitud de la trayectoria x = 3t², y = 2t³ de t = 0 a t = {k}."
  },
  hi:{
+   "sw.q0":"एक फ़ुटबॉल को {a} m/s से, ज़मीन से {b}° ऊपर, मारा जाता है।","sw.q1":"जायंट व्हील की एक सीट {a} m त्रिज्या के वृत्त में घूमती है, हर {b} s में एक चक्कर।","sw.q2":"{b} m/s से चलती साइकिल के पहिये (त्रिज्या {a} m) के किनारे पर एक रिफ्लेक्टर लगा है।","sw.q3":"एक ड्रोन 2 m ऊँचाई से शुरू होकर {a} m/s से सीधा उड़ता है, {b}° पर चढ़ते हुए।","sw.land":"यह {tf} s बाद ज़मीन पर गिरती है, इसलिए हम उसी पल को देखते हैं।","sw.idea":"<b>प्राचलिक</b> गति क्षैतिज स्थिति x और ऊर्ध्व स्थिति y, दोनों को समय t के नियम के रूप में देती है, जैसे दो घड़ियाँ साथ-साथ चल रही हों।","sw.at":"t = {t} s पर: स्थिति ({x}, {y}) m। क्षैतिज चाल {vx} m/s, ऊर्ध्व चाल {vy} m/s, इसलिए असली चाल √({px}² + {py}²) = <b>{sp} m/s</b>।","sw.vert":"क्षैतिज चाल 0 है, इसलिए यहाँ पथ सीधा ऊपर या नीचे की ओर है।","sw.slope":"पथ की ढाल = ऊर्ध्व चाल ÷ क्षैतिज चाल = <b>{m}</b>। अब तक तय दूरी: {L} m।","sw.slope0":"पथ की ढाल = ऊर्ध्व चाल ÷ क्षैतिज चाल = <b>{m}</b> (सपाट: पथ का सबसे ऊपर या सबसे नीचे का बिंदु)। अब तक तय दूरी: {L} m।","sw.try":"करके देखिए: समय t स्लाइडर खिसकाइए और पथ के साथ नीले वेग तीर को बदलते देखिए।",
   "name":"प्राचलिक और सदिश-मान गति",
   "fsub":"x और y दोनों समय t पर निर्भर हैं; वेग उनके अवकलजों का सदिश है, चाल उसकी लंबाई है, और dy/dx = (dy/dt) ÷ (dx/dt)",
   "idea":"y = f(x) की जगह हर निर्देशांक को प्राचल t के फलन के रूप में दें: r(t) = ⟨x(t), y(t)⟩। हर भाग का अवकलन वेग सदिश देता है, फिर से अवकलन त्वरण सदिश। पथ की प्रवणता (dy/dt) ÷ (dx/dt) है, और तय दूरी समय के साथ चाल को जोड़ती है।",
@@ -188,6 +191,7 @@ i18n:{
   "q5":"t = 0 से t = {k} तक पथ x = 3t², y = 2t³ की लंबाई ज्ञात करें।"
  },
  te:{
+   "sw.q0":"ఒక ఫుట్‌బాల్‌ను {a} m/s వేగంతో, నేల నుండి {b}° పైకి తన్నారు.","sw.q1":"జెయింట్ వీల్ సీటు {a} m వ్యాసార్ధం గల వృత్తంలో తిరుగుతుంది, ప్రతి {b} s కి ఒక చుట్టు.","sw.q2":"{b} m/s వేగంతో వెళ్తున్న సైకిల్ చక్రం (వ్యాసార్ధం {a} m) అంచుపై ఒక రిఫ్లెక్టర్ ఉంది.","sw.q3":"ఒక డ్రోన్ 2 m ఎత్తు నుండి మొదలై {a} m/s వేగంతో నేరుగా ఎగురుతుంది, {b}° కోణంలో పైకి.","sw.land":"ఇది {tf} s తర్వాత నేలను తాకుతుంది, కాబట్టి ఆ క్షణాన్ని చూస్తాం.","sw.idea":"<b>పరామితీయ</b> చలనం అడ్డ స్థానం x, నిలువు స్థానం y లను కాలం t లో నియమాలుగా ఇస్తుంది, రెండు గడియారాలు కలిసి నడిచినట్టు.","sw.at":"t = {t} s వద్ద: స్థానం ({x}, {y}) m. అడ్డ వేగం {vx} m/s, నిలువు వేగం {vy} m/s, కాబట్టి నిజమైన వేగం √({px}² + {py}²) = <b>{sp} m/s</b>.","sw.vert":"అడ్డ వేగం 0, కాబట్టి ఇక్కడ మార్గం నేరుగా పైకి లేదా కిందకి చూపుతుంది.","sw.slope":"మార్గం వాలు = నిలువు వేగం ÷ అడ్డ వేగం = <b>{m}</b>. ఇప్పటి వరకు ప్రయాణించిన దూరం: {L} m.","sw.slope0":"మార్గం వాలు = నిలువు వేగం ÷ అడ్డ వేగం = <b>{m}</b> (చదును: మార్గం అగ్రం లేదా అడుగు). ఇప్పటి వరకు ప్రయాణించిన దూరం: {L} m.","sw.try":"ప్రయత్నించండి: కాలం t స్లైడర్ జరిపి, మార్గం వెంట నీలి వేగ బాణం మారడం చూడండి.",
   "name":"పరామితీయ, సదిశ విలువ చలనం",
   "fsub":"x, y రెండూ కాలం t పై ఆధారపడతాయి; వేగం వాటి అవకలజాల సదిశ, వడి దాని పొడవు, dy/dx = (dy/dt) ÷ (dx/dt)",
   "idea":"y = f(x) బదులు ప్రతి నిరూపకాన్ని పరామితి t ప్రమేయంగా ఇవ్వండి: r(t) = ⟨x(t), y(t)⟩. ప్రతి భాగాన్ని అవకలనం చేస్తే వేగ సదిశ, మళ్లీ చేస్తే త్వరణ సదిశ వస్తాయి. మార్గం వాలు (dy/dt) ÷ (dx/dt), ప్రయాణించిన దూరం కాలంపై వడిని కలుపుతుంది.",
@@ -215,6 +219,7 @@ i18n:{
   "q5":"t = 0 నుంచి t = {k} వరకు మార్గం x = 3t², y = 2t³ పొడవు కనుగొనండి."
  },
  ta:{
+   "sw.q0":"ஒரு கால்பந்து {a} m/s வேகத்தில், தரையிலிருந்து {b}° மேலே உதைக்கப்படுகிறது.","sw.q1":"ராட்டினச் சக்கர இருக்கை {a} m ஆரமுள்ள வட்டத்தில் சுற்றுகிறது, ஒவ்வொரு {b} s இல் ஒரு சுற்று.","sw.q2":"{b} m/s வேகத்தில் செல்லும் மிதிவண்டிச் சக்கரத்தின் (ஆரம் {a} m) விளிம்பில் ஒரு பிரதிபலிப்பான் உள்ளது.","sw.q3":"ஒரு ட்ரோன் 2 m உயரத்திலிருந்து தொடங்கி {a} m/s வேகத்தில் நேராகப் பறக்கிறது, {b}° கோணத்தில் மேலேறியபடி.","sw.land":"அது {tf} s இல் தரையில் விழுகிறது, எனவே அந்தக் கணத்தைப் பார்க்கிறோம்.","sw.idea":"<b>துணையலகு</b> இயக்கம் கிடை நிலை x, செங்குத்து நிலை y ஒவ்வொன்றையும் நேரம் t இன் விதியாகத் தருகிறது, இரண்டு கடிகாரங்கள் சேர்ந்து ஓடுவது போல.","sw.at":"t = {t} s ஆகும்போது: நிலை ({x}, {y}) m. கிடை வேகம் {vx} m/s, செங்குத்து வேகம் {vy} m/s, எனவே உண்மை வேகம் √({px}² + {py}²) = <b>{sp} m/s</b>.","sw.vert":"கிடை வேகம் 0, எனவே இங்கே பாதை நேராக மேலோ கீழோ காட்டுகிறது.","sw.slope":"பாதையின் சாய்வு = செங்குத்து வேகம் ÷ கிடை வேகம் = <b>{m}</b>. இதுவரை கடந்த தூரம்: {L} m.","sw.slope0":"பாதையின் சாய்வு = செங்குத்து வேகம் ÷ கிடை வேகம் = <b>{m}</b> (தட்டை: பாதையின் உச்சி அல்லது அடி). இதுவரை கடந்த தூரம்: {L} m.","sw.try":"செய்து பாருங்கள்: நேரம் t நழுவியை நகர்த்தி, பாதை வழியே நீல வேக அம்பு மாறுவதைப் பாருங்கள்.",
   "name":"துணையலகு மற்றும் வெக்டர் மதிப்பு இயக்கம்",
   "fsub":"x, y இரண்டும் நேரம் t ஐச் சார்ந்தவை; திசைவேகம் அவற்றின் வகைக்கெழுக்களின் வெக்டர், வேகம் அதன் நீளம், dy/dx = (dy/dt) ÷ (dx/dt)",
   "idea":"y = f(x) க்குப் பதில் ஒவ்வொரு ஆயத்தொலைவையும் துணையலகு t இன் சார்பாகத் தருக: r(t) = ⟨x(t), y(t)⟩. ஒவ்வொரு பகுதியையும் வகையிட்டால் திசைவேக வெக்டர், மீண்டும் வகையிட்டால் முடுக்க வெக்டர். பாதையின் சாய்வு (dy/dt) ÷ (dx/dt), கடந்த தூரம் நேரத்தில் வேகத்தைக் கூட்டுகிறது.",
@@ -242,6 +247,7 @@ i18n:{
   "q5":"t = 0 முதல் t = {k} வரை பாதை x = 3t², y = 2t³ இன் நீளம் காண்க."
  },
  kn:{
+   "sw.q0":"ಒಂದು ಫುಟ್‌ಬಾಲ್ ಅನ್ನು {a} m/s ವೇಗದಲ್ಲಿ, ನೆಲದಿಂದ {b}° ಮೇಲೆ ಒದೆಯಲಾಗಿದೆ.","sw.q1":"ದೈತ್ಯ ಚಕ್ರದ ಆಸನ {a} m ತ್ರಿಜ್ಯದ ವೃತ್ತದಲ್ಲಿ ಸುತ್ತುತ್ತದೆ, ಪ್ರತಿ {b} s ಗೆ ಒಂದು ಸುತ್ತು.","sw.q2":"{b} m/s ವೇಗದಲ್ಲಿ ಸಾಗುವ ಸೈಕಲ್ ಚಕ್ರದ (ತ್ರಿಜ್ಯ {a} m) ಅಂಚಿನಲ್ಲಿ ಒಂದು ಪ್ರತಿಫಲಕ ಇದೆ.","sw.q3":"ಒಂದು ಡ್ರೋನ್ 2 m ಎತ್ತರದಿಂದ ಆರಂಭಿಸಿ {a} m/s ವೇಗದಲ್ಲಿ ನೇರವಾಗಿ ಹಾರುತ್ತದೆ, {b}° ಕೋನದಲ್ಲಿ ಏರುತ್ತಾ.","sw.land":"ಅದು {tf} s ನಂತರ ನೆಲಕ್ಕೆ ಬೀಳುತ್ತದೆ, ಆದ್ದರಿಂದ ಆ ಕ್ಷಣವನ್ನು ನೋಡುತ್ತೇವೆ.","sw.idea":"<b>ಪ್ರಾಚಲ</b> ಚಲನೆ ಅಡ್ಡ ಸ್ಥಾನ x ಮತ್ತು ಲಂಬ ಸ್ಥಾನ y ಪ್ರತಿಯೊಂದನ್ನೂ ಸಮಯ t ಯ ನಿಯಮವಾಗಿ ಕೊಡುತ್ತದೆ, ಎರಡು ಗಡಿಯಾರಗಳು ಒಟ್ಟಿಗೆ ಓಡಿದಂತೆ.","sw.at":"t = {t} s ಆದಾಗ: ಸ್ಥಾನ ({x}, {y}) m. ಅಡ್ಡ ವೇಗ {vx} m/s, ಲಂಬ ವೇಗ {vy} m/s, ಆದ್ದರಿಂದ ನಿಜವಾದ ವೇಗ √({px}² + {py}²) = <b>{sp} m/s</b>.","sw.vert":"ಅಡ್ಡ ವೇಗ 0, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಪಥ ನೇರವಾಗಿ ಮೇಲೆ ಅಥವಾ ಕೆಳಗೆ ತೋರುತ್ತದೆ.","sw.slope":"ಪಥದ ಇಳಿಜಾರು = ಲಂಬ ವೇಗ ÷ ಅಡ್ಡ ವೇಗ = <b>{m}</b>. ಇಲ್ಲಿಯವರೆಗೆ ಸಾಗಿದ ದೂರ: {L} m.","sw.slope0":"ಪಥದ ಇಳಿಜಾರು = ಲಂಬ ವೇಗ ÷ ಅಡ್ಡ ವೇಗ = <b>{m}</b> (ಸಮತಟ್ಟು: ಪಥದ ತುದಿ ಅಥವಾ ತಳ). ಇಲ್ಲಿಯವರೆಗೆ ಸಾಗಿದ ದೂರ: {L} m.","sw.try":"ಮಾಡಿ ನೋಡಿ: ಸಮಯ t ಸ್ಲೈಡರ್ ಸರಿಸಿ, ಪಥದ ಉದ್ದಕ್ಕೂ ನೀಲಿ ವೇಗದ ಬಾಣ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.",
   "name":"ಪ್ರಾಚಲ ಮತ್ತು ಸದಿಶ ಮೌಲ್ಯದ ಚಲನೆ",
   "fsub":"x ಮತ್ತು y ಎರಡೂ ಕಾಲ t ಮೇಲೆ ಅವಲಂಬಿತ; ವೇಗ ಅವುಗಳ ಅವಕಲಜಗಳ ಸದಿಶ, ಜವ ಅದರ ಉದ್ದ, dy/dx = (dy/dt) ÷ (dx/dt)",
   "idea":"y = f(x) ಬದಲು ಪ್ರತಿ ನಿರ್ದೇಶಾಂಕವನ್ನು ಪ್ರಾಚಲ t ಯ ಫಲನವಾಗಿ ಕೊಡಿ: r(t) = ⟨x(t), y(t)⟩. ಪ್ರತಿ ಭಾಗವನ್ನು ಅವಕಲಿಸಿದರೆ ವೇಗ ಸದಿಶ, ಮತ್ತೆ ಅವಕಲಿಸಿದರೆ ವೇಗೋತ್ಕರ್ಷ ಸದಿಶ. ಪಥದ ಇಳಿಜಾರು (dy/dt) ÷ (dx/dt), ಕ್ರಮಿಸಿದ ದೂರ ಕಾಲದಲ್ಲಿ ಜವವನ್ನು ಕೂಡಿಸುತ್ತದೆ.",
