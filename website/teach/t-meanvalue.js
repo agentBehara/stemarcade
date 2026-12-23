@@ -38,14 +38,14 @@ vals(p,r,ex){ const u=uOf(ex);
   const rows=[['f(t)',poly([[r.A,3],[r.B,2],[r.C,1],[r.D,0]],'t')],["f′(t)",poly([[3*r.A,2],[2*r.B,1],[r.C,0]],'t')],['[a, b]','['+fmt(r.lo)+', '+fmt(r.hi)+'] '+u.x]];
   if(r.deg) return rows.concat([[tx('v.m'),tx('deg')]]);
   return rows.concat([['f(a), f(b)',fmt(r.fa)+', '+fmt(r.fb)+' '+u.f],[tx('v.m'),fmt(r.m)+' '+u.r],['c',(r.all?tx('v.all'):r.cs.map(c=>fmt(c)).join(', ')+' '+u.x)],[tx('v.thm'),tx(r.rolle?'v.rolle':'v.mvt')]]); },
-simple(p,r,ex){ const u=uOf(ex), M=v=>fmt(v).replace(/^-/,'−'), a=M(r.lo), b=M(r.hi), out=[];
-  out.push({trip:`A car trip: distance f (in km) after t hours.`,ball:`A ball is thrown up and caught: its height f (in m) after t seconds.`,temp:`The temperature f (in °C) through a day, t hours after midnight.`,toll:`A car passes two toll booths: distance f (in km) after t hours.`}[ex.id||'trip']
-    +` We look from t = ${a} to t = ${b} ${u.x}.`);
-  if(r.deg){ out.push(`But the start and end are the same, so there is no stretch of time to look at. Choose a < b.`); return out; }
-  out.push(`<b>Mean value theorem</b>: for a smooth curve, at some moment the instant rate equals the average rate. Like this: if your trip averaged 60 km/h, the speedometer showed exactly 60 at least once.`);
-  out.push(`Average rate = (${M(r.fb)} − ${r.fa<0?'('+M(r.fa)+')':M(r.fa)}) ÷ ${fmt(r.w)} = <b>${M(r.m)} ${u.r}</b>.${r.rolle?' Start and end are equal, so it is 0: <b>Rolle\'s theorem</b>, there is a moment with slope 0 (a top or bottom).':''}`);
-  out.push(r.all?`The graph is a straight line, so the rate is ${M(r.m)} ${u.r} at every moment.`:`The instant rate equals it at t = <b>${r.cs.map(v=>fmt(v,3).replace(/^-/,'−')).join(' and ')} ${u.x}</b>.${ex.id==='toll'?' So the toll check can prove the car went that fast at some moment.':''}`);
-  out.push(`Try it: move the end b and watch the green "c" point slide to where the tangent is parallel to the chord.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const u=uOf(ex), M=v=>fmt(v).replace(/^-/,'−'), a=M(r.lo), b=M(r.hi), out=[], S=(k,v)=>tx('sw.'+k,v);
+  out.push(S('q.'+(ex.id||'trip'))+' '+S('look',{a,b,xu:u.x}));
+  if(r.deg){ out.push(S('deg')); return out; }
+  out.push(S('idea'));
+  out.push(S('avg',{fb:M(r.fb),fa:r.fa<0?'('+M(r.fa)+')':M(r.fa),w:fmt(r.w),m:M(r.m),ru:u.r})+(r.rolle?' '+S('rolle'):''));
+  out.push(r.all?S('all',{m:M(r.m),ru:u.r}):S('inst',{c:r.cs.map(v=>fmt(v,3).replace(/^-/,'−')).join(' '+S('and')+' '),xu:u.x})+(ex.id==='toll'?' '+S('toll'):''));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const u=uOf(ex), id=U[ex&&ex.id]?ex.id:'trip';
   const o={a:fmt(r.lo),b:fmt(r.hi),w:fmt(r.w),df:fmt(r.fb-r.fa),m:fmt(r.m),c:r.cs.map(c=>fmt(c)).join(', ')||'—',fp:poly([[3*r.A,2],[2*r.B,1],[r.C,0]],'t'),xu:u.x,fu:u.f,ru:u.r};
@@ -139,6 +139,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.q.trip":"A car trip: distance f (in km) after t hours.","sw.q.ball":"A ball is thrown up and caught: its height f (in m) after t seconds.","sw.q.temp":"The temperature f (in °C) through a day, t hours after midnight.","sw.q.toll":"A car passes two toll booths: distance f (in km) after t hours.","sw.look":"We look from t = {a} to t = {b} {xu}.","sw.deg":"But the start and end are the same, so there is no stretch of time to look at. Choose a < b.","sw.idea":"<b>Mean value theorem</b>: for a smooth curve, at some moment the instant rate equals the average rate. Like this: if your trip averaged 60 km/h, the speedometer showed exactly 60 at least once.","sw.avg":"Average rate = ({fb} − {fa}) ÷ {w} = <b>{m} {ru}</b>.","sw.rolle":"Start and end are equal, so it is 0: <b>Rolle's theorem</b>, there is a moment with slope 0 (a top or bottom).","sw.all":"The graph is a straight line, so the rate is {m} {ru} at every moment.","sw.inst":"The instant rate equals it at t = <b>{c} {xu}</b>.","sw.and":"and","sw.toll":"So the toll check can prove the car went that fast at some moment.","sw.try":"Try it: move the end b and watch the green \"c\" point slide to where the tangent is parallel to the chord.",
   "name":"Rolle's Theorem & Mean Value Theorem",
   "fsub":"if f is continuous on [a, b] and differentiable on (a, b), then f′(c) = (f(b) − f(a)) ÷ (b − a) for at least one c between a and b; Rolle's theorem is the case f(a) = f(b), where f′(c) = 0",
   "idea":"Somewhere on a smooth curve the tangent is parallel to the chord joining its ends. In motion: if your average speed over a trip was 65 km/h, then at some moment the speedometer showed exactly 65 km/h.",
@@ -164,6 +165,7 @@ i18n:{
   "s4b":"The distance is a smooth function of time, so by the mean value theorem s′(c) = {v} km/h at some moment c."
  },
  es:{
+   "sw.q.trip":"Un viaje en coche: distancia f (en km) después de t horas.","sw.q.ball":"Se lanza una pelota hacia arriba y se atrapa: su altura f (en m) después de t segundos.","sw.q.temp":"La temperatura f (en °C) a lo largo de un día, t horas después de medianoche.","sw.q.toll":"Un coche pasa por dos casetas de peaje: distancia f (en km) después de t horas.","sw.look":"Miramos desde t = {a} hasta t = {b} {xu}.","sw.deg":"Pero el inicio y el final son iguales, así que no hay ningún tramo de tiempo que mirar. Elige a < b.","sw.idea":"<b>Teorema del valor medio</b>: en una curva suave, en algún momento el ritmo instantáneo es igual al ritmo medio. Por ejemplo: si tu viaje tuvo una media de 60 km/h, el velocímetro marcó exactamente 60 al menos una vez.","sw.avg":"Ritmo medio = ({fb} − {fa}) ÷ {w} = <b>{m} {ru}</b>.","sw.rolle":"El inicio y el final son iguales, así que es 0: <b>teorema de Rolle</b>, hay un momento con pendiente 0 (un punto alto o bajo).","sw.all":"La gráfica es una recta, así que el ritmo es {m} {ru} en todo momento.","sw.inst":"El ritmo instantáneo es igual a ese valor en t = <b>{c} {xu}</b>.","sw.and":"y","sw.toll":"Así, el control del peaje puede demostrar que el coche fue así de rápido en algún momento.","sw.try":"Pruébalo: mueve el extremo b y mira cómo el punto verde \"c\" se desliza hasta donde la tangente es paralela a la cuerda.",
   "name":"Teorema de Rolle y teorema del valor medio",
   "fsub":"si f es continua en [a, b] y derivable en (a, b), entonces f′(c) = (f(b) − f(a)) ÷ (b − a) para al menos un c entre a y b; el teorema de Rolle es el caso f(a) = f(b), con f′(c) = 0",
   "idea":"En algún punto de una curva suave la tangente es paralela a la cuerda que une sus extremos. En movimiento: si tu rapidez media en un viaje fue 65 km/h, en algún instante el velocímetro marcó exactamente 65 km/h.",
@@ -189,6 +191,7 @@ i18n:{
   "s4b":"La distancia es una función suave del tiempo, así que por el teorema del valor medio s′(c) = {v} km/h en algún instante c."
  },
  hi:{
+   "sw.q.trip":"एक कार यात्रा: t घंटे बाद दूरी f (km में)।","sw.q.ball":"एक गेंद ऊपर फेंककर पकड़ी जाती है: t सेकंड बाद उसकी ऊँचाई f (m में)।","sw.q.temp":"एक दिन भर का तापमान f (°C में), आधी रात के t घंटे बाद।","sw.q.toll":"एक कार दो टोल बूथ पार करती है: t घंटे बाद दूरी f (km में)।","sw.look":"हम t = {a} से t = {b} {xu} तक देखते हैं।","sw.deg":"पर शुरुआत और अंत एक ही हैं, इसलिए देखने को समय का कोई हिस्सा नहीं है। a < b चुनिए।","sw.idea":"<b>माध्यमान प्रमेय</b>: चिकने वक्र के लिए किसी पल तात्क्षणिक दर औसत दर के बराबर होती है। जैसे: अगर आपकी यात्रा की औसत चाल 60 km/h थी, तो स्पीडोमीटर ने कम से कम एक बार ठीक 60 दिखाया।","sw.avg":"औसत दर = ({fb} − {fa}) ÷ {w} = <b>{m} {ru}</b>।","sw.rolle":"शुरुआत और अंत बराबर हैं, इसलिए यह 0 है: <b>रोले प्रमेय</b>, किसी पल ढाल 0 होती है (एक शिखर या तल)।","sw.all":"ग्राफ़ एक सीधी रेखा है, इसलिए हर पल दर {m} {ru} है।","sw.inst":"तात्क्षणिक दर इसके बराबर होती है जब t = <b>{c} {xu}</b>।","sw.and":"और","sw.toll":"इसलिए टोल जाँच साबित कर सकती है कि कार किसी पल इतनी तेज़ चली।","sw.try":"करके देखिए: अंत b को खिसकाइए और हरे \"c\" बिंदु को वहाँ जाते देखिए जहाँ स्पर्शरेखा जीवा के समांतर है।",
   "name":"रोले का प्रमेय और माध्यमान प्रमेय",
   "fsub":"यदि f, [a, b] पर संतत और (a, b) पर अवकलनीय है, तो a और b के बीच कम से कम एक c के लिए f′(c) = (f(b) − f(a)) ÷ (b − a); रोले का प्रमेय वह स्थिति है जब f(a) = f(b), तब f′(c) = 0",
   "idea":"चिकने वक्र पर कहीं न कहीं स्पर्श रेखा सिरों को जोड़ने वाली जीवा के समांतर होती है। गति में: यदि यात्रा की औसत चाल 65 km/h थी, तो किसी क्षण चालमापी ने ठीक 65 km/h दिखाया।",
@@ -214,6 +217,7 @@ i18n:{
   "s4b":"दूरी समय का चिकना फलन है, इसलिए माध्यमान प्रमेय से किसी क्षण c पर s′(c) = {v} km/h।"
  },
  te:{
+   "sw.q.trip":"ఒక కారు ప్రయాణం: t గంటల తర్వాత దూరం f (km లో).","sw.q.ball":"ఒక బంతిని పైకి విసిరి పట్టుకుంటారు: t సెకన్ల తర్వాత దాని ఎత్తు f (m లో).","sw.q.temp":"ఒక రోజంతా ఉష్ణోగ్రత f (°C లో), అర్ధరాత్రి తర్వాత t గంటలకు.","sw.q.toll":"ఒక కారు రెండు టోల్ గేట్లు దాటుతుంది: t గంటల తర్వాత దూరం f (km లో).","sw.look":"t = {a} నుండి t = {b} {xu} వరకు చూద్దాం.","sw.deg":"కానీ మొదలు, చివర ఒకటే, కాబట్టి చూడటానికి కాల వ్యవధి లేదు. a < b ఎంచుకోండి.","sw.idea":"<b>మధ్యమ విలువ సిద్ధాంతం</b>: నునుపైన వక్రానికి ఏదో ఒక క్షణంలో తక్షణ రేటు సగటు రేటుకు సమానం. ఉదాహరణకు: మీ ప్రయాణ సగటు 60 km/h అయితే, స్పీడోమీటర్ కనీసం ఒకసారి సరిగ్గా 60 చూపింది.","sw.avg":"సగటు రేటు = ({fb} − {fa}) ÷ {w} = <b>{m} {ru}</b>.","sw.rolle":"మొదలు, చివర సమానం, కాబట్టి ఇది 0: <b>రోల్ సిద్ధాంతం</b>, ఏదో ఒక క్షణంలో వాలు 0 (ఒక శిఖరం లేదా అడుగు).","sw.all":"గ్రాఫ్ సరళరేఖ, కాబట్టి ప్రతి క్షణం రేటు {m} {ru}.","sw.inst":"t = <b>{c} {xu}</b> వద్ద తక్షణ రేటు దీనికి సమానం.","sw.and":"మరియు","sw.toll":"కాబట్టి ఏదో ఒక క్షణంలో కారు అంత వేగంగా వెళ్ళిందని టోల్ తనిఖీ నిరూపించగలదు.","sw.try":"ప్రయత్నించండి: చివర b ని జరిపి, ఆకుపచ్చ \"c\" బిందువు స్పర్శరేఖ జ్యాకు సమాంతరంగా ఉండే చోటుకి జారడం చూడండి.",
   "name":"రోల్ సిద్ధాంతం, మధ్యమ విలువ సిద్ధాంతం",
   "fsub":"f, [a, b] పై అవిచ్ఛిన్నం, (a, b) పై అవకలనీయం అయితే, a, b మధ్య కనీసం ఒక c కి f′(c) = (f(b) − f(a)) ÷ (b − a); f(a) = f(b) అయినప్పుడు రోల్ సిద్ధాంతం, అప్పుడు f′(c) = 0",
   "idea":"నునుపైన వక్రంపై ఎక్కడో ఒకచోట స్పర్శరేఖ చివర్లను కలిపే జ్యాకు సమాంతరంగా ఉంటుంది. చలనంలో: ప్రయాణ సగటు వేగం 65 km/h అయితే, ఏదో ఒక క్షణంలో వేగమాపకం సరిగ్గా 65 km/h చూపింది.",
@@ -239,6 +243,7 @@ i18n:{
   "s4b":"దూరం కాలానికి నునుపైన ప్రమేయం, కాబట్టి మధ్యమ విలువ సిద్ధాంతం ప్రకారం ఏదో క్షణం c వద్ద s′(c) = {v} km/h."
  },
  ta:{
+   "sw.q.trip":"ஒரு கார் பயணம்: t மணி நேரத்திற்குப் பிறகு தூரம் f (km அலகில்).","sw.q.ball":"ஒரு பந்து மேலே எறியப்பட்டுப் பிடிக்கப்படுகிறது: t வினாடிகளுக்குப் பிறகு அதன் உயரம் f (m அலகில்).","sw.q.temp":"ஒரு நாள் முழுவதும் வெப்பநிலை f (°C அலகில்), நள்ளிரவுக்குப் பின் t மணி நேரத்தில்.","sw.q.toll":"ஒரு கார் இரண்டு சுங்கச் சாவடிகளைக் கடக்கிறது: t மணி நேரத்திற்குப் பிறகு தூரம் f (km அலகில்).","sw.look":"t = {a} முதல் t = {b} {xu} வரை பார்க்கிறோம்.","sw.deg":"ஆனால் தொடக்கமும் முடிவும் ஒன்றே, எனவே பார்க்க நேர இடைவெளி இல்லை. a < b எனத் தேர்ந்தெடுங்கள்.","sw.idea":"<b>சராசரி மதிப்புத் தேற்றம்</b>: மென்மையான வளைவரைக்கு ஏதோ ஒரு கணத்தில் உடனடி வீதம் சராசரி வீதத்திற்குச் சமம். உதாரணமாக: உங்கள் பயணத்தின் சராசரி 60 km/h என்றால், வேகமானி குறைந்தது ஒருமுறை சரியாக 60 காட்டியது.","sw.avg":"சராசரி வீதம் = ({fb} − {fa}) ÷ {w} = <b>{m} {ru}</b>.","sw.rolle":"தொடக்கமும் முடிவும் சமம், எனவே இது 0: <b>ரோல் தேற்றம்</b>, ஏதோ ஒரு கணத்தில் சாய்வு 0 (ஒரு உச்சி அல்லது அடி).","sw.all":"வரைபடம் ஒரு நேர்கோடு, எனவே ஒவ்வொரு கணமும் வீதம் {m} {ru}.","sw.inst":"t = <b>{c} {xu}</b> ஆகும்போது உடனடி வீதம் இதற்குச் சமம்.","sw.and":"மற்றும்","sw.toll":"எனவே கார் ஏதோ ஒரு கணத்தில் அவ்வளவு வேகமாகச் சென்றது என்று சுங்கச் சோதனை நிரூபிக்க முடியும்.","sw.try":"செய்து பாருங்கள்: முனை b-ஐ நகர்த்தி, பச்சை \"c\" புள்ளி தொடுகோடு நாணுக்கு இணையாக இருக்கும் இடத்திற்கு நழுவுவதைப் பாருங்கள்.",
   "name":"ரோலின் தேற்றம், சராசரி மதிப்புத் தேற்றம்",
   "fsub":"f, [a, b]-இல் தொடர்ச்சியானதாகவும் (a, b)-இல் வகையிடத்தக்கதாகவும் இருந்தால், a, b இடையே குறைந்தது ஒரு c-க்கு f′(c) = (f(b) − f(a)) ÷ (b − a); f(a) = f(b) எனும் நிலை ரோலின் தேற்றம், அப்போது f′(c) = 0",
   "idea":"வழுவழுப்பான வளைவரையில் எங்கோ ஓரிடத்தில் தொடுகோடு முனைகளை இணைக்கும் நாணுக்கு இணையாக இருக்கும். இயக்கத்தில்: பயணத்தின் சராசரி வேகம் 65 km/h எனில், ஏதோ ஒரு கணத்தில் வேகமானி சரியாக 65 km/h காட்டியது.",
@@ -264,6 +269,7 @@ i18n:{
   "s4b":"தூரம் நேரத்தின் வழுவழுப்பான சார்பு, எனவே சராசரி மதிப்புத் தேற்றப்படி ஏதோ கணம் c-இல் s′(c) = {v} km/h."
  },
  kn:{
+   "sw.q.trip":"ಒಂದು ಕಾರು ಪ್ರಯಾಣ: t ಗಂಟೆಗಳ ನಂತರ ದೂರ f (km ನಲ್ಲಿ).","sw.q.ball":"ಒಂದು ಚೆಂಡನ್ನು ಮೇಲೆ ಎಸೆದು ಹಿಡಿಯಲಾಗುತ್ತದೆ: t ಸೆಕೆಂಡುಗಳ ನಂತರ ಅದರ ಎತ್ತರ f (m ನಲ್ಲಿ).","sw.q.temp":"ಒಂದು ದಿನದ ಉಷ್ಣಾಂಶ f (°C ನಲ್ಲಿ), ಮಧ್ಯರಾತ್ರಿಯ ನಂತರ t ಗಂಟೆಗಳಲ್ಲಿ.","sw.q.toll":"ಒಂದು ಕಾರು ಎರಡು ಟೋಲ್ ಗೇಟುಗಳನ್ನು ದಾಟುತ್ತದೆ: t ಗಂಟೆಗಳ ನಂತರ ದೂರ f (km ನಲ್ಲಿ).","sw.look":"t = {a} ಯಿಂದ t = {b} {xu} ವರೆಗೆ ನೋಡೋಣ.","sw.deg":"ಆದರೆ ಆರಂಭ ಮತ್ತು ಅಂತ್ಯ ಒಂದೇ, ಆದ್ದರಿಂದ ನೋಡಲು ಸಮಯದ ಅವಧಿಯೇ ಇಲ್ಲ. a < b ಆರಿಸಿ.","sw.idea":"<b>ಮಧ್ಯಮ ಮೌಲ್ಯ ಪ್ರಮೇಯ</b>: ನಯವಾದ ವಕ್ರಕ್ಕೆ ಯಾವುದೋ ಒಂದು ಕ್ಷಣದಲ್ಲಿ ತಕ್ಷಣದ ದರ ಸರಾಸರಿ ದರಕ್ಕೆ ಸಮ. ಉದಾಹರಣೆಗೆ: ನಿಮ್ಮ ಪ್ರಯಾಣದ ಸರಾಸರಿ 60 km/h ಆಗಿದ್ದರೆ, ಸ್ಪೀಡೋಮೀಟರ್ ಕನಿಷ್ಠ ಒಮ್ಮೆ ಸರಿಯಾಗಿ 60 ತೋರಿಸಿತು.","sw.avg":"ಸರಾಸರಿ ದರ = ({fb} − {fa}) ÷ {w} = <b>{m} {ru}</b>.","sw.rolle":"ಆರಂಭ ಮತ್ತು ಅಂತ್ಯ ಸಮ, ಆದ್ದರಿಂದ ಇದು 0: <b>ರೋಲ್ ಪ್ರಮೇಯ</b>, ಯಾವುದೋ ಕ್ಷಣದಲ್ಲಿ ಇಳಿಜಾರು 0 (ಒಂದು ಶಿಖರ ಅಥವಾ ತಳ).","sw.all":"ಗ್ರಾಫ್ ಒಂದು ಸರಳರೇಖೆ, ಆದ್ದರಿಂದ ಪ್ರತಿ ಕ್ಷಣ ದರ {m} {ru}.","sw.inst":"t = <b>{c} {xu}</b> ಆದಾಗ ತಕ್ಷಣದ ದರ ಇದಕ್ಕೆ ಸಮ.","sw.and":"ಮತ್ತು","sw.toll":"ಆದ್ದರಿಂದ ಕಾರು ಯಾವುದೋ ಕ್ಷಣದಲ್ಲಿ ಅಷ್ಟು ವೇಗವಾಗಿ ಹೋಯಿತು ಎಂದು ಟೋಲ್ ತಪಾಸಣೆ ಸಾಬೀತುಪಡಿಸಬಹುದು.","sw.try":"ಮಾಡಿ ನೋಡಿ: ಕೊನೆ b ಅನ್ನು ಸರಿಸಿ, ಹಸಿರು \"c\" ಬಿಂದು ಸ್ಪರ್ಶಕ ಜ್ಯಾಕ್ಕೆ ಸಮಾಂತರವಾಗಿರುವ ಕಡೆಗೆ ಜಾರುವುದನ್ನು ನೋಡಿ.",
   "name":"ರೋಲ್‌ನ ಪ್ರಮೇಯ ಮತ್ತು ಮಧ್ಯಮ ಮೌಲ್ಯ ಪ್ರಮೇಯ",
   "fsub":"f, [a, b] ಮೇಲೆ ಅವಿಚ್ಛಿನ್ನ ಮತ್ತು (a, b) ಮೇಲೆ ಅವಕಲನೀಯವಾಗಿದ್ದರೆ, a, b ನಡುವೆ ಕನಿಷ್ಠ ಒಂದು c ಗೆ f′(c) = (f(b) − f(a)) ÷ (b − a); f(a) = f(b) ಆದಾಗ ರೋಲ್‌ನ ಪ್ರಮೇಯ, ಆಗ f′(c) = 0",
   "idea":"ನಯವಾದ ವಕ್ರದಲ್ಲಿ ಎಲ್ಲೋ ಒಂದು ಕಡೆ ಸ್ಪರ್ಶರೇಖೆ ತುದಿಗಳನ್ನು ಸೇರಿಸುವ ಜ್ಯಾಕ್ಕೆ ಸಮಾಂತರವಾಗಿರುತ್ತದೆ. ಚಲನೆಯಲ್ಲಿ: ಪ್ರಯಾಣದ ಸರಾಸರಿ ವೇಗ 65 km/h ಆಗಿದ್ದರೆ, ಯಾವುದೋ ಕ್ಷಣದಲ್ಲಿ ವೇಗಮಾಪಕ ಸರಿಯಾಗಿ 65 km/h ತೋರಿಸಿದೆ.",
