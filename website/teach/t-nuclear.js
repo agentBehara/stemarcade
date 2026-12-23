@@ -33,15 +33,18 @@ examples:[
 ],
 calc(p){ const dm=p.m*p.frac/100, E=dm/1000*C2; return {dm,E,coal:E/COAL}; },
 vals(p,r,ex){ return [[tx('v.m'),fmt(p.m)+' g'],[tx('v.frac'),fP(p.frac)+' %'],[tx('v.dm'),fM(r.dm)],[tx('v.E'),sci(r.E)+' J'],[tx('v.coal'),sci(r.coal)+' kg']]; },
-simple(p,r,ex){ const out=[];
-  const W=x=>{ const a=Math.abs(x); return a>=1e15?fmt(x/1e15)+' thousand trillion':a>=1e12?fmt(x/1e12)+' trillion':a>=1e9?fmt(x/1e9)+' billion':a>=1e6?fmt(x/1e6)+' million':fmt(x); };
-  out.push({plant:`A nuclear power plant uses ${fmt(p.m)} g (grams) of uranium fuel.`,sun:`Inside the Sun, ${fmt(p.m)} g (grams) of hydrogen fuses (joins) into helium.`,
-    medical:`A hospital's sealed cobalt-60 source (${fmt(p.m)} g) slowly gives out energy as gamma rays to treat cancer.`,space:`A space probe carries a ${fmt(p.m)} g (grams) plutonium "nuclear battery".`}[ex.id]+` Only ${fP(p.frac)} % of its mass turns into energy.`);
-  out.push(`In a nuclear reaction the pieces at the end weigh a tiny bit <b>less</b> than at the start. That missing mass becomes <b>energy</b>: every kilogram lost gives 90,000,000,000,000,000 J (joules), because light is so fast.`);
-  out.push(`Mass lost = ${fmt(p.m)} × ${fP(p.frac)} ÷ 100 = <b>${r.dm>=1?fmt(r.dm):String(+r.dm.toPrecision(3))} g</b>`+(r.dm<0.001?` = ${fM(r.dm)} (µg: millionths of a gram)`:r.dm<1?` = ${fM(r.dm)} (mg: thousandths of a gram)`:``)+`: far too little to see on a scale.`);
-  out.push(`Energy = mass lost in kg × 90,000,000,000,000,000 = about <b>${W(r.E)} J</b>. Burning coal, you would need about <b>${W(r.coal)} kg</b> for the same energy.`);
-  if(ex.id==='plant'||ex.id==='medical') out.push(`Nuclear sources are handled only by trained staff behind thick shielding.`);
-  out.push(`Try it: double the fuel mass slider and watch the energy bar double.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const W=x=>{ const a=Math.abs(x); return a>=1e15?S('bigQ',{x:fmt(x/1e15)}):a>=1e12?S('bigT',{x:fmt(x/1e12)}):a>=1e9?S('bigB',{x:fmt(x/1e9)}):a>=1e6?S('bigM',{x:fmt(x/1e6)}):fmt(x); };
+  const m=fmt(p.m), f=fP(p.frac);
+  out.push(S('ex_'+(['plant','sun','medical','space'].includes(ex.id)?ex.id:'plant'),{m})+' '+S('only',{f}));
+  out.push(S('idea'));
+  const dm=r.dm>=1?fmt(r.dm):String(+r.dm.toPrecision(3));
+  out.push(S(r.dm<0.001?'lostMu':r.dm<1?'lostMg':'lost',{m,f,dm,fm:fM(r.dm)}));
+  out.push(S('energy',{e:W(r.E),c:W(r.coal)}));
+  if(ex.id==='plant'||ex.id==='medical') out.push(S('safe'));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{dm:fM(r.dm),m:fmt(p.m),E:sci(r.E)}), tx('t2',{coal:sci(r.coal)}), tx('t3'), tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
@@ -117,6 +120,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.bigQ":"{x} thousand trillion","sw.bigT":"{x} trillion","sw.bigB":"{x} billion","sw.bigM":"{x} million","sw.ex_plant":"A nuclear power plant uses {m} g (grams) of uranium fuel.","sw.ex_sun":"Inside the Sun, {m} g (grams) of hydrogen fuses (joins) into helium.","sw.ex_medical":"A hospital's sealed cobalt-60 source ({m} g) slowly gives out energy as gamma rays to treat cancer.","sw.ex_space":"A space probe carries a {m} g (grams) plutonium \"nuclear battery\".","sw.only":"Only {f} % of its mass turns into energy.","sw.idea":"In a nuclear reaction the pieces at the end weigh a tiny bit <b>less</b> than at the start. That missing mass becomes <b>energy</b>: every kilogram lost gives 90,000,000,000,000,000 J (joules), because light is so fast.","sw.lost":"Mass lost = {m} × {f} ÷ 100 = <b>{dm} g</b>: far too little to see on a scale.","sw.lostMu":"Mass lost = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (µg: millionths of a gram): far too little to see on a scale.","sw.lostMg":"Mass lost = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (mg: thousandths of a gram): far too little to see on a scale.","sw.energy":"Energy = mass lost in kg × 90,000,000,000,000,000 = about <b>{e} J</b>. Burning coal, you would need about <b>{c} kg</b> for the same energy.","sw.safe":"Nuclear sources are handled only by trained staff behind thick shielding.","sw.try":"Try it: double the fuel mass slider and watch the energy bar double.",
   "name":"Nuclear Energy (E = mc²)",
   "fsub":"energy released = mass lost × (speed of light)²; c = 3 × 10⁸ m/s, so c² = 9 × 10¹⁶ J for every kg",
   "idea":"In fission (splitting heavy nuclei) and fusion (joining light ones), the products weigh slightly less than what you started with. That missing mass Δm becomes energy: E = Δm c².",
@@ -137,6 +141,7 @@ i18n:{
   "c.before":"before","c.after":"after","c.dm":"Δm (enlarged)","c.coal":"coal","c.scale":"energy (J)"
  },
  es:{
+   "sw.bigQ":"{x} mil billones","sw.bigT":"{x} billones","sw.bigB":"{x} mil millones","sw.bigM":"{x} millones","sw.ex_plant":"Una central nuclear usa {m} g (gramos) de combustible de uranio.","sw.ex_sun":"Dentro del Sol, {m} g (gramos) de hidrógeno se fusionan (se unen) en helio.","sw.ex_medical":"La fuente sellada de cobalto-60 de un hospital ({m} g) libera energía despacio como rayos gamma para tratar el cáncer.","sw.ex_space":"Una sonda espacial lleva una \"batería nuclear\" de plutonio de {m} g (gramos).","sw.only":"Solo el {f} % de su masa se convierte en energía.","sw.idea":"En una reacción nuclear, los trozos del final pesan un poquito <b>menos</b> que al principio. Esa masa que falta se convierte en <b>energía</b>: cada kilogramo perdido da 90,000,000,000,000,000 J (julios), porque la luz es muy rápida.","sw.lost":"Masa perdida = {m} × {f} ÷ 100 = <b>{dm} g</b>: demasiado poco para verlo en una báscula.","sw.lostMu":"Masa perdida = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (µg: millonésimas de gramo): demasiado poco para verlo en una báscula.","sw.lostMg":"Masa perdida = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (mg: milésimas de gramo): demasiado poco para verlo en una báscula.","sw.energy":"Energía = masa perdida en kg × 90,000,000,000,000,000 = unos <b>{e} J</b>. Quemando carbón, necesitarías unos <b>{c} kg</b> para la misma energía.","sw.safe":"Las fuentes nucleares solo las manejan personas entrenadas, detrás de un blindaje grueso.","sw.try":"Pruébalo: duplica el control de masa de combustible y mira cómo se duplica la barra de energía.",
   "name":"Energía nuclear (E = mc²)",
   "fsub":"energía liberada = masa perdida × (velocidad de la luz)²; c = 3 × 10⁸ m/s, así que c² = 9 × 10¹⁶ J por cada kg",
   "idea":"En la fisión (romper núcleos pesados) y en la fusión (unir núcleos ligeros), los productos pesan un poco menos que lo inicial. Esa masa que falta, Δm, se convierte en energía: E = Δm c².",
@@ -157,6 +162,7 @@ i18n:{
   "c.before":"antes","c.after":"después","c.dm":"Δm (ampliada)","c.coal":"carbón","c.scale":"energía (J)"
  },
  hi:{
+   "sw.bigQ":"{x} × 10¹⁵","sw.bigT":"{x} × 10¹²","sw.bigB":"{x} × 10⁹","sw.bigM":"{x} × 10⁶","sw.ex_plant":"एक नाभिकीय बिजलीघर {m} g (ग्राम) यूरेनियम ईंधन उपयोग करता है।","sw.ex_sun":"सूर्य के अंदर {m} g (ग्राम) हाइड्रोजन संलयित होकर (जुड़कर) हीलियम बनती है।","sw.ex_medical":"अस्पताल का बंद कोबाल्ट-60 स्रोत ({m} g) कैंसर के उपचार के लिए धीरे-धीरे गामा किरणों के रूप में ऊर्जा देता है।","sw.ex_space":"एक अंतरिक्ष यान {m} g (ग्राम) प्लूटोनियम की \"नाभिकीय बैटरी\" ले जाता है।","sw.only":"उसके द्रव्यमान का केवल {f} % ऊर्जा बनता है।","sw.idea":"नाभिकीय अभिक्रिया में अंत के टुकड़ों का भार शुरुआत से थोड़ा-सा <b>कम</b> होता है। वह गायब द्रव्यमान <b>ऊर्जा</b> बन जाता है: हर खोया किलोग्राम 90,000,000,000,000,000 J (जूल) देता है, क्योंकि प्रकाश बहुत तेज़ है।","sw.lost":"खोया द्रव्यमान = {m} × {f} ÷ 100 = <b>{dm} g</b>: तराज़ू पर दिखने के लिए बहुत ही कम।","sw.lostMu":"खोया द्रव्यमान = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (µg: ग्राम का दस-लाखवाँ भाग): तराज़ू पर दिखने के लिए बहुत ही कम।","sw.lostMg":"खोया द्रव्यमान = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (mg: ग्राम का हज़ारवाँ भाग): तराज़ू पर दिखने के लिए बहुत ही कम।","sw.energy":"ऊर्जा = kg में खोया द्रव्यमान × 90,000,000,000,000,000 = लगभग <b>{e} J</b>। कोयला जलाकर इतनी ही ऊर्जा के लिए लगभग <b>{c} kg</b> चाहिए।","sw.safe":"नाभिकीय स्रोतों को केवल प्रशिक्षित कर्मचारी मोटे परिरक्षण के पीछे से संभालते हैं।","sw.try":"करके देखो: ईंधन के द्रव्यमान का स्लाइडर दुगना करो और ऊर्जा की पट्टी दुगनी होते देखो।",
   "name":"नाभिकीय ऊर्जा (E = mc²)",
   "fsub":"मुक्त ऊर्जा = घटा द्रव्यमान × (प्रकाश की चाल)²; c = 3 × 10⁸ m/s, इसलिए हर kg के लिए c² = 9 × 10¹⁶ J",
   "idea":"विखंडन (भारी नाभिक टूटना) और संलयन (हल्के नाभिक जुड़ना) में बने उत्पादों का द्रव्यमान शुरुआत से थोड़ा कम होता है। यह घटा हुआ द्रव्यमान Δm ऊर्जा बन जाता है: E = Δm c²।",
@@ -177,6 +183,7 @@ i18n:{
   "c.before":"पहले","c.after":"बाद में","c.dm":"Δm (बड़ा करके)","c.coal":"कोयला","c.scale":"ऊर्जा (J)"
  },
  te:{
+   "sw.bigQ":"{x} × 10¹⁵","sw.bigT":"{x} × 10¹²","sw.bigB":"{x} × 10⁹","sw.bigM":"{x} × 10⁶","sw.ex_plant":"ఒక అణు విద్యుత్ కేంద్రం {m} g (గ్రాములు) యురేనియం ఇంధనాన్ని వాడుతుంది.","sw.ex_sun":"సూర్యుని లోపల {m} g (గ్రాములు) హైడ్రోజన్ సంలీనమై (కలిసిపోయి) హీలియంగా మారుతుంది.","sw.ex_medical":"ఆసుపత్రిలోని మూసివేసిన కోబాల్ట్-60 మూలం ({m} g) క్యాన్సర్ చికిత్సకు నెమ్మదిగా గామా కిరణాలుగా శక్తిని ఇస్తుంది.","sw.ex_space":"ఒక అంతరిక్ష నౌక {m} g (గ్రాములు) ప్లూటోనియం \"అణు బ్యాటరీ\"ని మోసుకెళ్తుంది.","sw.only":"దాని ద్రవ్యరాశిలో {f} % మాత్రమే శక్తిగా మారుతుంది.","sw.idea":"అణు చర్యలో చివరి ముక్కల బరువు మొదటి కంటే కొంచెం <b>తక్కువ</b>. ఆ తప్పిపోయిన ద్రవ్యరాశి <b>శక్తి</b>గా మారుతుంది: కోల్పోయిన ప్రతి కిలోగ్రాము 90,000,000,000,000,000 J (జౌల్‌లు) ఇస్తుంది, ఎందుకంటే కాంతి చాలా వేగమైనది.","sw.lost":"కోల్పోయిన ద్రవ్యరాశి = {m} × {f} ÷ 100 = <b>{dm} g</b>: త్రాసుపై కనిపించనంత చాలా తక్కువ.","sw.lostMu":"కోల్పోయిన ద్రవ్యరాశి = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (µg: గ్రాములో పది లక్షల వంతు): త్రాసుపై కనిపించనంత చాలా తక్కువ.","sw.lostMg":"కోల్పోయిన ద్రవ్యరాశి = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (mg: గ్రాములో వెయ్యో వంతు): త్రాసుపై కనిపించనంత చాలా తక్కువ.","sw.energy":"శక్తి = kg లో కోల్పోయిన ద్రవ్యరాశి × 90,000,000,000,000,000 = సుమారు <b>{e} J</b>. బొగ్గు మండించి ఇంతే శక్తి పొందాలంటే సుమారు <b>{c} kg</b> కావాలి.","sw.safe":"అణు మూలాలను శిక్షణ పొందిన సిబ్బంది మాత్రమే మందపాటి కవచం వెనుక నుంచి నిర్వహిస్తారు.","sw.try":"ప్రయత్నించు: ఇంధన ద్రవ్యరాశి స్లైడర్‌ను రెట్టింపు చేసి, శక్తి పట్టీ రెట్టింపు అవడం చూడు.",
   "name":"కేంద్రక శక్తి (E = mc²)",
   "fsub":"విడుదలైన శక్తి = కోల్పోయిన ద్రవ్యరాశి × (కాంతి వేగం)²; c = 3 × 10⁸ m/s, కాబట్టి ప్రతి kg కు c² = 9 × 10¹⁶ J",
   "idea":"కేంద్రక విచ్ఛిత్తి (బరువైన కేంద్రకాలు విడిపోవడం), కేంద్రక సంలీనం (తేలికైనవి కలవడం)లో ఏర్పడిన వాటి ద్రవ్యరాశి మొదటిదానికంటే కొద్దిగా తక్కువ. ఆ తగ్గిన ద్రవ్యరాశి Δm శక్తిగా మారుతుంది: E = Δm c².",
@@ -197,6 +204,7 @@ i18n:{
   "c.before":"ముందు","c.after":"తర్వాత","c.dm":"Δm (పెద్దదిగా)","c.coal":"బొగ్గు","c.scale":"శక్తి (J)"
  },
  ta:{
+   "sw.bigQ":"{x} × 10¹⁵","sw.bigT":"{x} × 10¹²","sw.bigB":"{x} × 10⁹","sw.bigM":"{x} × 10⁶","sw.ex_plant":"ஓர் அணு மின் நிலையம் {m} g (கிராம்) யுரேனிய எரிபொருளைப் பயன்படுத்துகிறது.","sw.ex_sun":"சூரியனுக்குள் {m} g (கிராம்) ஹைட்ரஜன் இணைந்து ஹீலியமாக மாறுகிறது.","sw.ex_medical":"மருத்துவமனையின் மூடிய கோபால்ட்-60 மூலம் ({m} g) புற்றுநோய் சிகிச்சைக்கு மெதுவாகக் காமா கதிர்களாக ஆற்றலைத் தருகிறது.","sw.ex_space":"ஒரு விண்வெளி ஆய்வுக்கலம் {m} g (கிராம்) புளூட்டோனிய \"அணு மின்கலம்\" ஒன்றைச் சுமந்து செல்கிறது.","sw.only":"அதன் நிறையில் {f} % மட்டுமே ஆற்றலாக மாறுகிறது.","sw.idea":"அணுக்கரு வினையில் முடிவில் உள்ள துண்டுகளின் எடை தொடக்கத்தை விடச் சற்றுக் <b>குறைவு</b>. காணாமல் போன அந்த நிறை <b>ஆற்றலாக</b> மாறுகிறது: இழந்த ஒவ்வொரு கிலோகிராமும் 90,000,000,000,000,000 J (ஜூல்) தருகிறது, ஏனெனில் ஒளி மிக வேகமானது.","sw.lost":"இழந்த நிறை = {m} × {f} ÷ 100 = <b>{dm} g</b>: தராசில் தெரிய முடியாத அளவு மிகக் குறைவு.","sw.lostMu":"இழந்த நிறை = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (µg: கிராமின் பத்து லட்சத்தில் ஒரு பங்கு): தராசில் தெரிய முடியாத அளவு மிகக் குறைவு.","sw.lostMg":"இழந்த நிறை = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (mg: கிராமின் ஆயிரத்தில் ஒரு பங்கு): தராசில் தெரிய முடியாத அளவு மிகக் குறைவு.","sw.energy":"ஆற்றல் = kg இல் இழந்த நிறை × 90,000,000,000,000,000 = சுமார் <b>{e} J</b>. நிலக்கரியை எரித்து இதே ஆற்றல் பெற சுமார் <b>{c} kg</b> தேவை.","sw.safe":"அணு மூலங்களைப் பயிற்சி பெற்ற பணியாளர்கள் மட்டுமே தடிமனான காப்புக்குப் பின்னால் இருந்து கையாளுகின்றனர்.","sw.try":"செய்து பார்: எரிபொருள் நிறை நகர்த்தியை இரு மடங்காக்கி, ஆற்றல் பட்டை இரு மடங்காவதைப் பார்.",
   "name":"அணுக்கரு ஆற்றல் (E = mc²)",
   "fsub":"வெளிப்படும் ஆற்றல் = இழந்த நிறை × (ஒளியின் வேகம்)²; c = 3 × 10⁸ m/s, எனவே ஒவ்வொரு kg க்கும் c² = 9 × 10¹⁶ J",
   "idea":"அணுக்கரு பிளவு (கனமான உட்கருக்கள் உடைதல்), அணுக்கரு இணைவு (இலேசானவை இணைதல்) ஆகியவற்றில் கிடைக்கும் விளைபொருள்களின் நிறை தொடக்கத்தை விடச் சற்றுக் குறைவு. அந்தக் குறைந்த நிறை Δm ஆற்றலாக மாறுகிறது: E = Δm c².",
@@ -217,6 +225,7 @@ i18n:{
   "c.before":"முன்","c.after":"பின்","c.dm":"Δm (பெரிதாக்கியது)","c.coal":"நிலக்கரி","c.scale":"ஆற்றல் (J)"
  },
  kn:{
+   "sw.bigQ":"{x} × 10¹⁵","sw.bigT":"{x} × 10¹²","sw.bigB":"{x} × 10⁹","sw.bigM":"{x} × 10⁶","sw.ex_plant":"ಒಂದು ಪರಮಾಣು ವಿದ್ಯುತ್ ಸ್ಥಾವರ {m} g (ಗ್ರಾಂ) ಯುರೇನಿಯಂ ಇಂಧನವನ್ನು ಬಳಸುತ್ತದೆ.","sw.ex_sun":"ಸೂರ್ಯನ ಒಳಗೆ {m} g (ಗ್ರಾಂ) ಹೈಡ್ರೋಜನ್ ಸಂಲಯಿಸಿ (ಸೇರಿ) ಹೀಲಿಯಂ ಆಗುತ್ತದೆ.","sw.ex_medical":"ಆಸ್ಪತ್ರೆಯ ಮುಚ್ಚಿದ ಕೋಬಾಲ್ಟ್-60 ಮೂಲ ({m} g) ಕ್ಯಾನ್ಸರ್ ಚಿಕಿತ್ಸೆಗೆ ನಿಧಾನವಾಗಿ ಗಾಮಾ ಕಿರಣಗಳಾಗಿ ಶಕ್ತಿಯನ್ನು ಕೊಡುತ್ತದೆ.","sw.ex_space":"ಒಂದು ಬಾಹ್ಯಾಕಾಶ ನೌಕೆ {m} g (ಗ್ರಾಂ) ಪ್ಲುಟೋನಿಯಂ \"ಪರಮಾಣು ಬ್ಯಾಟರಿ\"ಯನ್ನು ಹೊತ್ತೊಯ್ಯುತ್ತದೆ.","sw.only":"ಅದರ ದ್ರವ್ಯರಾಶಿಯ {f} % ಮಾತ್ರ ಶಕ್ತಿಯಾಗುತ್ತದೆ.","sw.idea":"ಪರಮಾಣು ಕ್ರಿಯೆಯಲ್ಲಿ ಕೊನೆಯ ತುಣುಕುಗಳ ತೂಕ ಆರಂಭಕ್ಕಿಂತ ಸ್ವಲ್ಪ <b>ಕಡಿಮೆ</b>. ಕಾಣೆಯಾದ ಆ ದ್ರವ್ಯರಾಶಿ <b>ಶಕ್ತಿ</b>ಯಾಗುತ್ತದೆ: ಕಳೆದುಹೋದ ಪ್ರತಿ ಕಿಲೋಗ್ರಾಂ 90,000,000,000,000,000 J (ಜೂಲ್) ಕೊಡುತ್ತದೆ, ಏಕೆಂದರೆ ಬೆಳಕು ಅತಿ ವೇಗವಾಗಿದೆ.","sw.lost":"ಕಳೆದುಹೋದ ದ್ರವ್ಯರಾಶಿ = {m} × {f} ÷ 100 = <b>{dm} g</b>: ತಕ್ಕಡಿಯಲ್ಲಿ ಕಾಣದಷ್ಟು ತೀರಾ ಕಡಿಮೆ.","sw.lostMu":"ಕಳೆದುಹೋದ ದ್ರವ್ಯರಾಶಿ = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (µg: ಗ್ರಾಂನ ಹತ್ತು ಲಕ್ಷದ ಒಂದು ಭಾಗ): ತಕ್ಕಡಿಯಲ್ಲಿ ಕಾಣದಷ್ಟು ತೀರಾ ಕಡಿಮೆ.","sw.lostMg":"ಕಳೆದುಹೋದ ದ್ರವ್ಯರಾಶಿ = {m} × {f} ÷ 100 = <b>{dm} g</b> = {fm} (mg: ಗ್ರಾಂನ ಸಾವಿರದ ಒಂದು ಭಾಗ): ತಕ್ಕಡಿಯಲ್ಲಿ ಕಾಣದಷ್ಟು ತೀರಾ ಕಡಿಮೆ.","sw.energy":"ಶಕ್ತಿ = kg ಯಲ್ಲಿ ಕಳೆದುಹೋದ ದ್ರವ್ಯರಾಶಿ × 90,000,000,000,000,000 = ಸುಮಾರು <b>{e} J</b>. ಕಲ್ಲಿದ್ದಲು ಸುಟ್ಟು ಇಷ್ಟೇ ಶಕ್ತಿ ಪಡೆಯಲು ಸುಮಾರು <b>{c} kg</b> ಬೇಕು.","sw.safe":"ಪರಮಾಣು ಮೂಲಗಳನ್ನು ತರಬೇತಿ ಪಡೆದ ಸಿಬ್ಬಂದಿ ಮಾತ್ರ ದಪ್ಪ ರಕ್ಷಾಕವಚದ ಹಿಂದಿನಿಂದ ನಿರ್ವಹಿಸುತ್ತಾರೆ.","sw.try":"ಮಾಡಿ ನೋಡು: ಇಂಧನದ ದ್ರವ್ಯರಾಶಿ ಸ್ಲೈಡರ್ ಅನ್ನು ದುಪ್ಪಟ್ಟು ಮಾಡಿ, ಶಕ್ತಿಯ ಪಟ್ಟಿ ದುಪ್ಪಟ್ಟಾಗುವುದನ್ನು ನೋಡು.",
   "name":"ಪರಮಾಣು ಶಕ್ತಿ (E = mc²)",
   "fsub":"ಬಿಡುಗಡೆಯಾದ ಶಕ್ತಿ = ಕಳೆದುಹೋದ ದ್ರವ್ಯರಾಶಿ × (ಬೆಳಕಿನ ವೇಗ)²; c = 3 × 10⁸ m/s, ಆದ್ದರಿಂದ ಪ್ರತಿ kg ಗೆ c² = 9 × 10¹⁶ J",
   "idea":"ನ್ಯೂಕ್ಲಿಯರ್ ವಿದಳನ (ಭಾರವಾದ ನ್ಯೂಕ್ಲಿಯಸ್ ಒಡೆಯುವುದು) ಮತ್ತು ಸಂಲಯನ (ಹಗುರವಾದವು ಸೇರುವುದು) ಕ್ರಿಯೆಗಳಲ್ಲಿ ಉತ್ಪನ್ನಗಳ ದ್ರವ್ಯರಾಶಿ ಆರಂಭಕ್ಕಿಂತ ಸ್ವಲ್ಪ ಕಡಿಮೆ. ಆ ಕೊರತೆಯ ದ್ರವ್ಯರಾಶಿ Δm ಶಕ್ತಿಯಾಗುತ್ತದೆ: E = Δm c².",
