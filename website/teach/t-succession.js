@@ -28,13 +28,15 @@ calc(p){ const Y=N(p.Y,40,0,1e5), T=N(p.T,150,1,1e5), f=clamp(Y/T,0,1), k=Y>=T?4
 vals(p,r,ex){ const s=SERE[exId(ex)];
   return [[tx('v.ty'),tx('ty.'+TY[s])],[tx('v.st'),(r.k+1)+' / 5 · '+tx('sg.'+s+r.k)],[tx('v.f'),fmt(r.f*100,0)+' %'],
     [tx('c.num'),fmt(r.P)+' → '+fmt(r.H)+' → '+fmt(r.C)+' ('+tx(r.inv?'c.inv':'c.up')+')'],[tx('c.en'),fmt(r.E)+' → '+fmt(r.EH)+' → '+fmt(r.EC,1)]]; },
-simple(p,r,ex){ const out=[], id=exId(ex), s=SERE[id], st=tx('sg.'+s+r.k);
-  out.push(({rock:'After a landslide, bare rock is left on a mountain.',pond:'An old village pond is slowly filling up.',field:'A farm field has been left alone.',tree:'In a forest, one big tree is home to many insects and birds.'}[id])+` ${fmt(r.Y)} years have passed; reaching the stable final community (<b>climax</b>) takes about ${fmt(r.T)} years.`);
-  out.push('<b>Succession</b> is the slow, step-by-step change of the living things in one place: first settlers (pioneers) prepare it for the next, until the climax forms.');
-  out.push(r.Y===0?`0 years: nothing has changed yet. Stage 1 of 5: <b>${st}</b>.`:`${fmt(r.Y)} ÷ ${fmt(r.T)} ${r.f>=1?'is the whole way (100 %)':'≈ '+fmt(r.f*100,0)+' % of the way'}: stage ${r.k+1} of 5, <b>${st}</b>.`);
-  out.push(`On a 100 m² plot: ${fmt(r.P)} producers (plants) → ${fmt(r.H)} plant-eaters → ${fmt(r.C)} meat-eaters. `+(r.inv?'Fewer plants than plant-eaters (one big tree feeds many), so the pyramid of numbers is <b>upside down</b>.':'Each level has fewer living things, so the pyramid of numbers is <b>upright</b>.'));
-  out.push(`Energy shrinks about 10 times at every step: ${fmt(r.E)} → ${fmt(r.EH)} → ${fmt(r.EC,1)} kJ per m² a year. So the energy pyramid is <b>never</b> upside down.`);
-  out.push('Try it: drag the years slider and watch the stages and the pyramids change.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], id=exId(ex), s=SERE[id], st=tx('sg.'+s+r.k), S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  out.push(S('set_'+id)+' '+S('years',{Y:fmt(r.Y),T:fmt(r.T)}));
+  out.push(S('what'));
+  out.push(r.Y===0?S('zero',{st}):S(r.f>=1?'full':'part',{Y:fmt(r.Y),T:fmt(r.T),pc:fmt(r.f*100,0),n:r.k+1,st}));
+  out.push(S('plot',{P:fmt(r.P),H:fmt(r.H),C:fmt(r.C)})+' '+S(r.inv?'inv':'up'));
+  out.push(S('energy',{E:fmt(r.E),EH:fmt(r.EH),EC:fmt(r.EC,1)}));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const id=exId(ex), s=SERE[id];
   return [tx('t1',{y:fmt(r.Y),pc:fmt(r.f*100,0),T:fmt(r.T),n:r.k+1,st:tx('sg.'+s+r.k)}),tx('t2.'+s),tx('t3.'+id),tx('t4',{sh:tx(r.inv?'c.inv':'c.up')})]; },
@@ -120,6 +122,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.set_rock":"After a landslide, bare rock is left on a mountain.","sw.set_pond":"An old village pond is slowly filling up.","sw.set_field":"A farm field has been left alone.","sw.set_tree":"In a forest, one big tree is home to many insects and birds.","sw.years":"{Y} years have passed; reaching the stable final community (<b>climax</b>) takes about {T} years.","sw.what":"<b>Succession</b> is the slow, step-by-step change of the living things in one place: first settlers (pioneers) prepare it for the next, until the climax forms.","sw.zero":"0 years: nothing has changed yet. Stage 1 of 5: <b>{st}</b>.","sw.full":"{Y} ÷ {T} is the whole way (100 %): stage {n} of 5, <b>{st}</b>.","sw.part":"{Y} ÷ {T} ≈ {pc} % of the way: stage {n} of 5, <b>{st}</b>.","sw.plot":"On a 100 m² plot: {P} producers (plants) → {H} plant-eaters → {C} meat-eaters.","sw.inv":"Fewer plants than plant-eaters (one big tree feeds many), so the pyramid of numbers is <b>upside down</b>.","sw.up":"Each level has fewer living things, so the pyramid of numbers is <b>upright</b>.","sw.energy":"Energy shrinks about 10 times at every step: {E} → {EH} → {EC} kJ per m² a year. So the energy pyramid is <b>never</b> upside down.","sw.try":"Try it: drag the years slider and watch the stages and the pyramids change.",
   "short":"pioneer → climax",
   "name":"Ecological Succession & Ecological Pyramids",
   "fsub":"Y = years since succession began, T = years to reach the climax; each community prepares the place for the next. Energy passed up: about 10 % per level",
@@ -153,6 +156,7 @@ i18n:{
   "a4":"herbivores {h} kJ/m², carnivores {c} kJ/m²; the energy pyramid is upright"
  },
  es:{
+   "sw.set_rock":"Tras un deslizamiento, queda roca desnuda en una montaña.","sw.set_pond":"Un viejo estanque del pueblo se va llenando poco a poco.","sw.set_field":"Un campo de cultivo se ha dejado sin trabajar.","sw.set_tree":"En un bosque, un árbol grande es el hogar de muchos insectos y aves.","sw.years":"Han pasado {Y} años; llegar a la comunidad final estable (<b>clímax</b>) lleva unos {T} años.","sw.what":"La <b>sucesión</b> es el cambio lento, paso a paso, de los seres vivos de un lugar: los primeros colonizadores (pioneros) lo preparan para los siguientes, hasta que se forma el clímax.","sw.zero":"0 años: todavía no ha cambiado nada. Etapa 1 de 5: <b>{st}</b>.","sw.full":"{Y} ÷ {T} es todo el camino (100 %): etapa {n} de 5, <b>{st}</b>.","sw.part":"{Y} ÷ {T} ≈ {pc} % del camino: etapa {n} de 5, <b>{st}</b>.","sw.plot":"En una parcela de 100 m²: {P} productores (plantas) → {H} herbívoros → {C} carnívoros.","sw.inv":"Hay menos plantas que herbívoros (un árbol grande alimenta a muchos), así que la pirámide de números está <b>invertida</b>.","sw.up":"Cada nivel tiene menos seres vivos, así que la pirámide de números está <b>derecha</b>.","sw.energy":"La energía se reduce unas 10 veces en cada paso: {E} → {EH} → {EC} kJ por m² al año. Por eso la pirámide de energía <b>nunca</b> está invertida.","sw.try":"Pruébalo: mueve el control de los años y mira cómo cambian las etapas y las pirámides.",
   "short":"pionera → clímax",
   "name":"Sucesión ecológica y pirámides ecológicas",
   "fsub":"Y = años desde que empezó la sucesión, T = años hasta el clímax; cada comunidad prepara el lugar para la siguiente. Energía que sube: cerca del 10 % por nivel",
@@ -186,6 +190,7 @@ i18n:{
   "a4":"herbívoros {h} kJ/m², carnívoros {c} kJ/m²; la pirámide de energía está derecha"
  },
  hi:{
+   "sw.set_rock":"भूस्खलन के बाद पहाड़ पर नंगी चट्टान बची है।","sw.set_pond":"गाँव का एक पुराना तालाब धीरे-धीरे भर रहा है।","sw.set_field":"एक खेत को खाली छोड़ दिया गया है।","sw.set_tree":"एक वन में एक बड़ा पेड़ बहुत-से कीड़ों और पक्षियों का घर है।","sw.years":"{Y} वर्ष बीत चुके हैं; स्थिर अंतिम समुदाय (<b>चरम</b>) तक पहुँचने में लगभग {T} वर्ष लगते हैं।","sw.what":"<b>अनुक्रमण</b> एक जगह के जीवों का धीमा, कदम-दर-कदम बदलाव है: पहले बसने वाले (अग्रणी जीव) जगह को अगले जीवों के लिए तैयार करते हैं, जब तक चरम समुदाय न बन जाए।","sw.zero":"0 वर्ष: अभी कुछ नहीं बदला। 5 में से अवस्था 1: <b>{st}</b>।","sw.full":"{Y} ÷ {T} पूरा रास्ता है (100 %): 5 में से अवस्था {n}, <b>{st}</b>।","sw.part":"{Y} ÷ {T} ≈ रास्ते का {pc} %: 5 में से अवस्था {n}, <b>{st}</b>।","sw.plot":"100 m² के भूखंड पर: {P} उत्पादक (पौधे) → {H} शाकाहारी → {C} मांसाहारी।","sw.inv":"पौधे शाकाहारियों से कम हैं (एक बड़ा पेड़ बहुतों को खिलाता है), इसलिए संख्या का पिरामिड <b>उल्टा</b> है।","sw.up":"हर स्तर पर जीव कम होते जाते हैं, इसलिए संख्या का पिरामिड <b>सीधा</b> है।","sw.energy":"हर कदम पर ऊर्जा लगभग 10 गुना घटती है: {E} → {EH} → {EC} kJ प्रति m² प्रति वर्ष। इसलिए ऊर्जा का पिरामिड <b>कभी</b> उल्टा नहीं होता।","sw.try":"करके देखो: वर्षों का स्लाइडर खिसकाओ और अवस्थाओं और पिरामिडों को बदलते देखो।",
   "short":"अग्रणी → चरम",
   "name":"पारिस्थितिक अनुक्रमण और पारिस्थितिक पिरामिड",
   "fsub":"Y = अनुक्रमण शुरू होने के बाद के वर्ष, T = चरम समुदाय तक पहुँचने के वर्ष; हर समुदाय अगले के लिए स्थान तैयार करता है। ऊपर जाने वाली ऊर्जा: हर स्तर पर लगभग 10 %",
@@ -219,6 +224,7 @@ i18n:{
   "a4":"शाकाहारी {h} kJ/m², मांसाहारी {c} kJ/m²; ऊर्जा का पिरामिड सीधा है"
  },
  te:{
+   "sw.set_rock":"కొండచరియలు విరిగిపడిన తర్వాత, కొండపై బోడి రాయి మిగిలింది.","sw.set_pond":"ఒక పాత గ్రామ చెరువు నెమ్మదిగా నిండిపోతోంది.","sw.set_field":"ఒక పొలాన్ని సాగు చేయకుండా వదిలేశారు.","sw.set_tree":"ఒక అడవిలో, ఒక పెద్ద చెట్టు ఎన్నో కీటకాలకు, పక్షులకు నివాసం.","sw.years":"{Y} సంవత్సరాలు గడిచాయి; స్థిరమైన చివరి సమాజాన్ని (<b>శిఖర సమాజం</b>) చేరడానికి సుమారు {T} సంవత్సరాలు పడుతుంది.","sw.what":"<b>అనుక్రమం</b> అంటే ఒక ప్రదేశంలోని జీవుల్లో నెమ్మదిగా, దశలవారీగా వచ్చే మార్పు: మొదట వచ్చి స్థిరపడే జీవులు (మార్గదర్శక జీవులు) తర్వాతి వాటికి ఆ స్థలాన్ని సిద్ధం చేస్తాయి, శిఖర సమాజం ఏర్పడే వరకు.","sw.zero":"0 సంవత్సరాలు: ఇంకా ఏమీ మారలేదు. 5 లో దశ 1: <b>{st}</b>.","sw.full":"{Y} ÷ {T} అంటే పూర్తి దారి (100 %): 5 లో దశ {n}, <b>{st}</b>.","sw.part":"{Y} ÷ {T} ≈ దారిలో {pc} %: 5 లో దశ {n}, <b>{st}</b>.","sw.plot":"100 m² స్థలంలో: {P} ఉత్పత్తిదారులు (మొక్కలు) → {H} శాకాహారులు → {C} మాంసాహారులు.","sw.inv":"శాకాహారుల కంటే మొక్కలు తక్కువ (ఒక పెద్ద చెట్టు ఎన్నింటికో ఆహారం), కాబట్టి సంఖ్యా పిరమిడ్ <b>తలకిందులుగా</b> ఉంటుంది.","sw.up":"ప్రతి స్థాయిలో జీవులు తగ్గుతాయి, కాబట్టి సంఖ్యా పిరమిడ్ <b>నిటారుగా</b> ఉంటుంది.","sw.energy":"ప్రతి మెట్టులో శక్తి సుమారు 10 రెట్లు తగ్గుతుంది: {E} → {EH} → {EC} kJ ప్రతి m² కి సంవత్సరానికి. అందుకే శక్తి పిరమిడ్ <b>ఎప్పుడూ</b> తలకిందులు కాదు.","sw.try":"ప్రయత్నించండి: సంవత్సరాల స్లైడర్‌ను జరిపి, దశలు, పిరమిడ్‌లు మారడం చూడండి.",
   "short":"మార్గదర్శక → శిఖరం",
   "name":"ఆవరణ అనుక్రమం, ఆవరణ పిరమిడ్‌లు",
   "fsub":"Y = అనుక్రమం మొదలైనప్పటి నుండి సంవత్సరాలు, T = శిఖర సమాజం చేరడానికి పట్టే సంవత్సరాలు; ప్రతి సమాజం తర్వాతి దానికి స్థలాన్ని సిద్ధం చేస్తుంది. పైకి వెళ్ళే శక్తి: ప్రతి స్థాయికి సుమారు 10 %",
@@ -252,6 +258,7 @@ i18n:{
   "a4":"శాకాహారులు {h} kJ/m², మాంసాహారులు {c} kJ/m²; శక్తి పిరమిడ్ నిటారు"
  },
  ta:{
+   "sw.set_rock":"நிலச்சரிவுக்குப் பிறகு, மலையில் வெற்றுப் பாறை மட்டும் உள்ளது.","sw.set_pond":"ஒரு பழைய கிராமக் குளம் மெதுவாக நிரம்பி வருகிறது.","sw.set_field":"ஒரு வயல் பயிரிடப்படாமல் கைவிடப்பட்டுள்ளது.","sw.set_tree":"ஒரு காட்டில், ஒரு பெரிய மரம் பல பூச்சிகளுக்கும் பறவைகளுக்கும் வீடு.","sw.years":"{Y} ஆண்டுகள் கடந்துவிட்டன; நிலையான இறுதிச் சமுதாயத்தை (<b>உச்சநிலை</b>) அடைய சுமார் {T} ஆண்டுகள் ஆகும்.","sw.what":"<b>வழிமுறை மாற்றம்</b> என்பது ஓர் இடத்தில் உள்ள உயிரினங்களின் மெதுவான, படிப்படியான மாற்றம்: முதலில் குடியேறுபவை (முன்னோடி உயிரிகள்) அடுத்தவற்றுக்காக இடத்தைத் தயார் செய்கின்றன, உச்சநிலை உருவாகும் வரை.","sw.zero":"0 ஆண்டுகள்: இன்னும் எதுவும் மாறவில்லை. 5-இல் நிலை 1: <b>{st}</b>.","sw.full":"{Y} ÷ {T} என்பது முழு வழி (100 %): 5-இல் நிலை {n}, <b>{st}</b>.","sw.part":"{Y} ÷ {T} ≈ வழியில் {pc} %: 5-இல் நிலை {n}, <b>{st}</b>.","sw.plot":"100 m² நிலத்தில்: {P} உற்பத்தியாளர்கள் (தாவரங்கள்) → {H} தாவர உண்ணிகள் → {C} ஊன் உண்ணிகள்.","sw.inv":"தாவர உண்ணிகளைவிடத் தாவரங்கள் குறைவு (ஒரு பெரிய மரம் பலருக்கு உணவளிக்கிறது), எனவே எண்ணிக்கைப் பிரமிடு <b>தலைகீழாக</b> உள்ளது.","sw.up":"ஒவ்வொரு நிலையிலும் உயிரினங்கள் குறைகின்றன, எனவே எண்ணிக்கைப் பிரமிடு <b>நேராக</b> உள்ளது.","sw.energy":"ஒவ்வொரு படியிலும் ஆற்றல் சுமார் 10 மடங்கு குறைகிறது: {E} → {EH} → {EC} kJ ஒரு m² க்கு ஆண்டுக்கு. எனவே ஆற்றல் பிரமிடு <b>ஒருபோதும்</b> தலைகீழாக இருக்காது.","sw.try":"முயன்று பாருங்கள்: ஆண்டுகள் நகர்த்தியை இழுத்து, நிலைகளும் பிரமிடுகளும் மாறுவதைப் பாருங்கள்.",
   "short":"முன்னோடி → உச்சநிலை",
   "name":"சூழல் வழிமுறை மாற்றம் மற்றும் சூழியல் பிரமிடுகள்",
   "fsub":"Y = வழிமுறை மாற்றம் தொடங்கியதிலிருந்து ஆண்டுகள், T = உச்சநிலைச் சமுதாயத்தை அடைய ஆண்டுகள்; ஒவ்வொரு சமுதாயமும் அடுத்ததற்கு இடத்தைத் தயார் செய்கிறது. மேலே செல்லும் ஆற்றல்: ஒவ்வொரு நிலைக்கும் சுமார் 10 %",
@@ -285,6 +292,7 @@ i18n:{
   "a4":"தாவர உண்ணிகள் {h} kJ/m², ஊன் உண்ணிகள் {c} kJ/m²; ஆற்றல் பிரமிடு நேரானது"
  },
  kn:{
+   "sw.set_rock":"ಭೂಕುಸಿತದ ನಂತರ, ಬೆಟ್ಟದ ಮೇಲೆ ಬರಿ ಬಂಡೆ ಉಳಿದಿದೆ.","sw.set_pond":"ಒಂದು ಹಳೆಯ ಹಳ್ಳಿಯ ಕೊಳ ನಿಧಾನವಾಗಿ ತುಂಬುತ್ತಿದೆ.","sw.set_field":"ಒಂದು ಹೊಲವನ್ನು ಉಳುಮೆ ಮಾಡದೆ ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ.","sw.set_tree":"ಒಂದು ಕಾಡಿನಲ್ಲಿ, ಒಂದು ದೊಡ್ಡ ಮರ ಅನೇಕ ಕೀಟಗಳಿಗೆ ಮತ್ತು ಪಕ್ಷಿಗಳಿಗೆ ಮನೆ.","sw.years":"{Y} ವರ್ಷಗಳು ಕಳೆದಿವೆ; ಸ್ಥಿರವಾದ ಅಂತಿಮ ಸಮುದಾಯವನ್ನು (<b>ಪರಾಕಾಷ್ಠೆ</b>) ತಲುಪಲು ಸುಮಾರು {T} ವರ್ಷಗಳು ಬೇಕು.","sw.what":"<b>ಅನುಕ್ರಮ</b> ಎಂದರೆ ಒಂದು ಸ್ಥಳದ ಜೀವಿಗಳಲ್ಲಿ ನಿಧಾನವಾದ, ಹಂತ ಹಂತದ ಬದಲಾವಣೆ: ಮೊದಲು ನೆಲೆಸುವ ಜೀವಿಗಳು (ಪ್ರವರ್ತಕ ಜೀವಿಗಳು) ಮುಂದಿನವುಗಳಿಗಾಗಿ ಸ್ಥಳವನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತವೆ, ಪರಾಕಾಷ್ಠೆ ರೂಪುಗೊಳ್ಳುವವರೆಗೆ.","sw.zero":"0 ವರ್ಷಗಳು: ಇನ್ನೂ ಏನೂ ಬದಲಾಗಿಲ್ಲ. 5 ರಲ್ಲಿ ಹಂತ 1: <b>{st}</b>.","sw.full":"{Y} ÷ {T} ಎಂದರೆ ಪೂರ್ತಿ ದಾರಿ (100 %): 5 ರಲ್ಲಿ ಹಂತ {n}, <b>{st}</b>.","sw.part":"{Y} ÷ {T} ≈ ದಾರಿಯ {pc} %: 5 ರಲ್ಲಿ ಹಂತ {n}, <b>{st}</b>.","sw.plot":"100 m² ನೆಲದಲ್ಲಿ: {P} ಉತ್ಪಾದಕರು (ಸಸ್ಯಗಳು) → {H} ಸಸ್ಯಾಹಾರಿಗಳು → {C} ಮಾಂಸಾಹಾರಿಗಳು.","sw.inv":"ಸಸ್ಯಾಹಾರಿಗಳಿಗಿಂತ ಸಸ್ಯಗಳು ಕಡಿಮೆ (ಒಂದು ದೊಡ್ಡ ಮರ ಅನೇಕರಿಗೆ ಆಹಾರ ನೀಡುತ್ತದೆ), ಆದ್ದರಿಂದ ಸಂಖ್ಯೆಯ ಪಿರಮಿಡ್ <b>ತಲೆಕೆಳಗಾಗಿದೆ</b>.","sw.up":"ಪ್ರತಿ ಮಟ್ಟದಲ್ಲೂ ಜೀವಿಗಳು ಕಡಿಮೆಯಾಗುತ್ತವೆ, ಆದ್ದರಿಂದ ಸಂಖ್ಯೆಯ ಪಿರಮಿಡ್ <b>ನೇರವಾಗಿದೆ</b>.","sw.energy":"ಪ್ರತಿ ಹಂತದಲ್ಲೂ ಶಕ್ತಿ ಸುಮಾರು 10 ಪಟ್ಟು ಕುಗ್ಗುತ್ತದೆ: {E} → {EH} → {EC} kJ ಪ್ರತಿ m² ಗೆ ವರ್ಷಕ್ಕೆ. ಆದ್ದರಿಂದ ಶಕ್ತಿಯ ಪಿರಮಿಡ್ <b>ಎಂದಿಗೂ</b> ತಲೆಕೆಳಗಾಗುವುದಿಲ್ಲ.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ವರ್ಷಗಳ ಸ್ಲೈಡರ್ ಎಳೆದು, ಹಂತಗಳು ಮತ್ತು ಪಿರಮಿಡ್‌ಗಳು ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.",
   "short":"ಪ್ರವರ್ತಕ → ಪರಾಕಾಷ್ಠೆ",
   "name":"ಪರಿಸರ ಅನುಕ್ರಮ ಮತ್ತು ಪರಿಸರ ಪಿರಮಿಡ್‌ಗಳು",
   "fsub":"Y = ಅನುಕ್ರಮ ಆರಂಭವಾದಾಗಿನಿಂದ ವರ್ಷಗಳು, T = ಪರಾಕಾಷ್ಠ ಸಮುದಾಯ ತಲುಪಲು ವರ್ಷಗಳು; ಪ್ರತಿ ಸಮುದಾಯ ಮುಂದಿನದಕ್ಕೆ ಸ್ಥಳ ಸಿದ್ಧಪಡಿಸುತ್ತದೆ. ಮೇಲಕ್ಕೆ ಸಾಗುವ ಶಕ್ತಿ: ಪ್ರತಿ ಹಂತಕ್ಕೆ ಸುಮಾರು 10 %",
