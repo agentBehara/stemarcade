@@ -27,7 +27,7 @@ const bad=[]; const B=(...a)=>bad.push(a.join(' '));
         await new Promise(r=>setTimeout(r,120));
         const c=await pg.evaluate(()=>{ const txt=['#vals','#talk','#plist','#formula','#idea'].map(q=>(document.querySelector(q)||{}).innerText||'').join('\n');
           const cv=document.getElementById('cv'), d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data, H={}; let n=0; for(let i=0;i<d.length;i+=4*37){ const k=(d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4); H[k]=(H[k]||0)+1; n++; } const top=Math.max(...Object.values(H)), var1=Object.keys(H).length>12?n:n-top;
-          return {bad:(txt.match(/undefined|NaN|Infinity|\{[a-zA-Z0-9_.]+\}|\bp\.[a-z]+\b|\bex\.[a-z0-9]+\b|\bt\d\.[a-z0-9]+\b/g)||[]).slice(0,3), probs:document.querySelectorAll('#plist .prob').length, blank:var1<n*0.02}; });
+          return {bad:(txt.match(/undefined|NaN|Infinity|\{[a-zA-Z0-9_.]+\}|\bp\.[a-z]+\b|\bex\.[a-z0-9]+\b|\bt\d\.[a-z][a-z0-9]*\b/g)||[]).slice(0,3), probs:document.querySelectorAll('#plist .prob').length, blank:var1<n*0.02}; });
         const tag=lang+' ex'+(e+1)+(r?' slider'+(r[0]+1)+'='+r[1]:'');
         if(c.bad.length) B(tag,'shows',JSON.stringify(c.bad)); if(c.blank) B(tag,'canvas looks blank'); if(!r&&c.probs<4) B(tag,'only',c.probs,'problems');
       }
