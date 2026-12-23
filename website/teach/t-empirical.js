@@ -47,16 +47,18 @@ calc(p){ const L=[]; const add=(e,m)=>{ if(e&&e!==NONE&&m>0){ const f=L.find(q=>
 vals(p,r){ const mol=tx('u.mol');
   return [[tx('v.mass'),lst(r.parts,q=>q.e+' '+fmt(q.m)+' g')],[tx('v.mol'),lst(r.parts,q=>q.e+' '+fmt(q.n,3))+' '+tx('u.n')],
     [tx('v.ratio'),r.parts.map(q=>fmt(q.r,2)).join(' : ')],[tx('v.k'),'× '+r.k],[tx('v.emp'),r.f],[tx('v.E'),fmt(r.E)+' g/'+mol]]; },
-simple(p,r,ex){ const P=r.parts, el=e=>tx('el.'+e), out=[];
-  out.push({glucose:'Glucose is the sugar in energy drinks.',water:'Water: what is it made of?',rust:'Rust forms on an iron gate.',soda:'Baking soda makes cakes rise.'}[ex.id]
-    +` A lab measures what share of the mass each element makes: `+P.filter(q=>q.e!=='O'||r.O<=0.05).map(q=>`${el(q.e)} ${fmt(q.m)}%`).join(', ')+(r.O>0.05?`, and oxygen is the rest, ${fmt(r.O)}%.`:'.'));
-  out.push('The <b>empirical formula</b> is the simplest whole-number recipe of atoms, like "2 of these for every 1 of those". Trick: imagine 100 g of it, so each % becomes grams.');
-  out.push('Count the atoms in moles (a mole is a big, fixed pack of atoms): grams ÷ the mass of one mole. '+P.map(q=>`${q.e}: ${fmt(q.m)} ÷ ${AM[q.e]} = ${fmt(q.n,3)}`).join('; ')+'.');
-  out.push(P.length<2?`There is only one element, so the formula is just <b>${r.f}</b>.`
-    :`Divide each by the smallest (${fmt(r.mn,3)}): ${P.map(q=>fmt(q.r,2)).join(' : ')}.`+(r.exact?(r.k>1?` Not all whole, so multiply by ${r.k}: ${P.map(q=>q.k).join(' : ')}.`:'')+` The formula is <b>${r.f}</b>.`
-      :` These are not close to whole numbers, even times 6, so the closest the board can give is ${r.f}. Real data would not look like this: check the percentages.`));
-  if(r.over) out.push(`Careful: the percentages add up to ${fmt(r.sum)}%, more than 100%. That is impossible for a real sample.`);
-  out.push('Try it: change a percentage and watch the atom picture under "simplest whole-number ratio" change.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const P=r.parts, el=e=>tx('el.'+e), out=[], S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers and formulas are filled in with {placeholders}.
+  const list=P.filter(q=>q.e!=='O'||r.O<=0.05).map(q=>`${el(q.e)} ${fmt(q.m)}%`).join(', ');
+  out.push(S(ex.id)+' '+S(r.O>0.05?'labO':'lab',{list,o:fmt(r.O)}));
+  out.push(S('idea'));
+  out.push(S('moles',{calc:P.map(q=>`${q.e}: ${fmt(q.m)} ÷ ${AM[q.e]} = ${fmt(q.n,3)}`).join('; ')}));
+  out.push(P.length<2?S('one',{f:r.f})
+    :S('div',{mn:fmt(r.mn,3),ratio:P.map(q=>fmt(q.r,2)).join(' : ')})+(r.exact?(r.k>1?' '+S('mult',{k:r.k,ints:P.map(q=>q.k).join(' : ')}):'')+' '+S('formula',{f:r.f})
+      :' '+S('notclose',{f:r.f})));
+  if(r.over) out.push(S('over',{sum:fmt(r.sum)}));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return this._gbt0(p,r,ex).concat(GBT(p,r,ex)); },
 _gbt0(p,r,ex){ return [tx('t1',{m:lst(r.parts,q=>fmt(q.m)+' g '+tx('el.'+q.e)),n:lst(r.parts,q=>fmt(q.n,3)+' '+q.e)}),
@@ -143,6 +145,7 @@ tests:[
 ],
 i18n:{
  en:{
+  "sw.glucose":"Glucose is the sugar in energy drinks.","sw.water":"Water: what is it made of?","sw.rust":"Rust forms on an iron gate.","sw.soda":"Baking soda makes cakes rise.","sw.lab":"A lab measures what share of the mass each element makes: {list}.","sw.labO":"A lab measures what share of the mass each element makes: {list}, and oxygen is the rest, {o}%.","sw.idea":"The <b>empirical formula</b> is the simplest whole-number recipe of atoms, like \"2 of these for every 1 of those\". Trick: imagine 100 g of it, so each % becomes grams.","sw.moles":"Count the atoms in moles (a mole is a big, fixed pack of atoms): grams ÷ the mass of one mole. {calc}.","sw.one":"There is only one element, so the formula is just <b>{f}</b>.","sw.div":"Divide each by the smallest ({mn}): {ratio}.","sw.mult":"Not all whole, so multiply by {k}: {ints}.","sw.formula":"The formula is <b>{f}</b>.","sw.notclose":"These are not close to whole numbers, even times 6, so the closest the board can give is {f}. Real data would not look like this: check the percentages.","sw.over":"Careful: the percentages add up to {sum}%, more than 100%. That is impossible for a real sample.","sw.try":"Try it: change a percentage and watch the atom picture under \"simplest whole-number ratio\" change.",
   "gb.e1":"Purity of a mixture: % of a compound = its mass ÷ mass of the whole sample × 100. Find the compound's mass from a product only it forms (for example the CO₂ given off when limestone is heated).",
   "gb.eq":"Heating {m} g of impure limestone gives {c} g of CO₂ ({f}; the impurities give no gas). What percentage of the sample is calcium carbonate?",
   "gb.es1":"moles of CO₂ = {c} ÷ 44 = {n} mol",
@@ -177,6 +180,7 @@ i18n:{
   "s4c":"Molecular formula = ({e}) × {n} = {f}"
  },
  es:{
+  "sw.glucose":"La glucosa es el azúcar de las bebidas energéticas.","sw.water":"El agua: ¿de qué está hecha?","sw.rust":"Se forma óxido en una verja de hierro.","sw.soda":"El bicarbonato hace que los pasteles suban.","sw.lab":"Un laboratorio mide qué parte de la masa aporta cada elemento: {list}.","sw.labO":"Un laboratorio mide qué parte de la masa aporta cada elemento: {list}, y el oxígeno es el resto, {o}%.","sw.idea":"La <b>fórmula empírica</b> es la receta de átomos más simple en números enteros, como \"2 de estos por cada 1 de aquellos\". Truco: imagina 100 g de la sustancia, así cada % se convierte en gramos.","sw.moles":"Cuenta los átomos en moles (un mol es un paquete grande y fijo de átomos): gramos ÷ la masa de un mol. {calc}.","sw.one":"Solo hay un elemento, así que la fórmula es simplemente <b>{f}</b>.","sw.div":"Divide cada uno entre el menor ({mn}): {ratio}.","sw.mult":"No todos son enteros, así que multiplica por {k}: {ints}.","sw.formula":"La fórmula es <b>{f}</b>.","sw.notclose":"Estos números no se acercan a enteros, ni siquiera multiplicando por 6, así que lo más cercano que puede dar la pizarra es {f}. Unos datos reales no saldrían así: revisa los porcentajes.","sw.over":"Cuidado: los porcentajes suman {sum}%, más del 100%. Eso es imposible en una muestra real.","sw.try":"Pruébalo: cambia un porcentaje y mira cómo cambia el dibujo de átomos bajo \"razón entera más simple\".",
   "gb.e1":"Pureza de una mezcla: % de un compuesto = su masa ÷ masa de toda la muestra × 100. Su masa se halla a partir de un producto que solo él forma (por ejemplo, el CO₂ que libera la caliza al calentarla).",
   "gb.eq":"Al calentar {m} g de caliza impura se obtienen {c} g de CO₂ ({f}; las impurezas no dan gas). ¿Qué porcentaje de la muestra es carbonato de calcio?",
   "gb.es1":"moles de CO₂ = {c} ÷ 44 = {n} mol",
@@ -211,6 +215,7 @@ i18n:{
   "s4c":"Fórmula molecular = ({e}) × {n} = {f}"
  },
  hi:{
+  "sw.glucose":"ग्लूकोज़ एनर्जी ड्रिंक में मिलने वाली शक्कर है।","sw.water":"पानी: यह किससे बना है?","sw.rust":"लोहे के गेट पर जंग लगती है।","sw.soda":"खाने का सोडा केक को फुलाता है।","sw.lab":"एक प्रयोगशाला मापती है कि कुल द्रव्यमान में हर तत्व का कितना हिस्सा है: {list}।","sw.labO":"एक प्रयोगशाला मापती है कि कुल द्रव्यमान में हर तत्व का कितना हिस्सा है: {list}, और बाकी ऑक्सीजन है: {o}%।","sw.idea":"<b>मूलानुपाती सूत्र</b> परमाणुओं की सबसे सरल पूर्ण संख्या वाली विधि है, जैसे \"उसके हर 1 के लिए इसके 2\"। तरकीब: मान लीजिए आपके पास इसका 100 g है, तो हर % ग्राम बन जाता है।","sw.moles":"परमाणुओं को मोल में गिनिए (एक मोल परमाणुओं का एक बड़ा, तय पैकेट है): ग्राम ÷ एक मोल का द्रव्यमान। {calc}।","sw.one":"यहाँ केवल एक ही तत्व है, इसलिए सूत्र बस यह है: <b>{f}</b>।","sw.div":"हर एक को सबसे छोटे से भाग दीजिए ({mn}): {ratio}।","sw.mult":"सभी पूर्ण संख्याएँ नहीं हैं, इसलिए इस संख्या से गुणा कीजिए: {k}। मिलता है: {ints}।","sw.formula":"सूत्र है: <b>{f}</b>।","sw.notclose":"ये संख्याएँ 6 से गुणा करने पर भी पूर्ण संख्याओं के पास नहीं आतीं, इसलिए बोर्ड जो सबसे पास का सूत्र दे सकता है वह है: {f}। असली आँकड़े ऐसे नहीं दिखते: प्रतिशत जाँचिए।","sw.over":"ध्यान दीजिए: प्रतिशतों का जोड़ {sum}% है, जो 100% से ज़्यादा है। असली नमूने में ऐसा होना असंभव है।","sw.try":"करके देखिए: कोई प्रतिशत बदलिए और \"सरलतम पूर्ण अनुपात\" के नीचे परमाणुओं का चित्र बदलते देखिए।",
   "gb.e1":"मिश्रण की शुद्धता: किसी यौगिक का % = उसका द्रव्यमान ÷ पूरे नमूने का द्रव्यमान × 100। यौगिक का द्रव्यमान उस उत्पाद से निकालिए जो केवल वही बनाता है (जैसे चूना पत्थर गरम करने पर निकली CO₂)।",
   "gb.eq":"{m} g अशुद्ध चूना पत्थर गरम करने पर {c} g CO₂ मिलती है ({f}; अशुद्धियाँ गैस नहीं देतीं)। नमूने का कितना प्रतिशत कैल्शियम कार्बोनेट है?",
   "gb.es1":"CO₂ के मोल = {c} ÷ 44 = {n} मोल",
@@ -245,6 +250,7 @@ i18n:{
   "s4c":"आणविक सूत्र = ({e}) × {n} = {f}"
  },
  te:{
+  "sw.glucose":"గ్లూకోజ్ అంటే ఎనర్జీ డ్రింక్‌లలో ఉండే చక్కెర.","sw.water":"నీరు: ఇది దేనితో తయారైంది?","sw.rust":"ఇనుప గేటుపై తుప్పు పడుతుంది.","sw.soda":"వంట సోడా కేకులను పొంగేలా చేస్తుంది.","sw.lab":"ప్రతి మూలకం మొత్తం ద్రవ్యరాశిలో ఎంత భాగం ఉందో ఒక ప్రయోగశాల కొలుస్తుంది: {list}.","sw.labO":"ప్రతి మూలకం మొత్తం ద్రవ్యరాశిలో ఎంత భాగం ఉందో ఒక ప్రయోగశాల కొలుస్తుంది: {list}. మిగిలినది ఆక్సిజన్: {o}%.","sw.idea":"<b>అనుభావిక సూత్రం</b> అంటే పరమాణువుల అతి సరళమైన పూర్ణ సంఖ్యా వంటకం, \"ప్రతి 1 దానికి ఇవి 2\" లాగా. చిట్కా: దాని 100 g ఉందని ఊహించుకోండి, అప్పుడు ప్రతి % గ్రాములవుతుంది.","sw.moles":"పరమాణువులను మోల్‌లలో లెక్కించండి (ఒక మోల్ అంటే పరమాణువుల పెద్ద, స్థిరమైన ప్యాకెట్): గ్రాములు ÷ ఒక మోల్ ద్రవ్యరాశి. {calc}.","sw.one":"ఇక్కడ ఒకే ఒక మూలకం ఉంది, కాబట్టి సూత్రం ఇదే: <b>{f}</b>.","sw.div":"ప్రతిదాన్ని అతి చిన్న సంఖ్యతో భాగించండి ({mn}): {ratio}.","sw.mult":"అన్నీ పూర్ణ సంఖ్యలు కావు, కాబట్టి ఈ సంఖ్యతో గుణించండి: {k}. వచ్చేది: {ints}.","sw.formula":"సూత్రం: <b>{f}</b>.","sw.notclose":"ఈ సంఖ్యలు 6తో గుణించినా పూర్ణ సంఖ్యలకు దగ్గరగా రావు, కాబట్టి బోర్డు ఇవ్వగల దగ్గరి సూత్రం ఇది: {f}. నిజమైన కొలతలు ఇలా ఉండవు: శాతాలను సరిచూడండి.","sw.over":"జాగ్రత్త: శాతాల మొత్తం {sum}%, అంటే 100% కంటే ఎక్కువ. నిజమైన నమూనాలో ఇది అసాధ్యం.","sw.try":"ప్రయత్నించండి: ఒక శాతాన్ని మార్చి, \"సరళమైన పూర్ణ నిష్పత్తి\" కింద పరమాణువుల బొమ్మ మారడం చూడండి.",
   "gb.e1":"మిశ్రమ శుద్ధత: ఒక సమ్మేళనం % = దాని ద్రవ్యరాశి ÷ మొత్తం నమూనా ద్రవ్యరాశి × 100. అది మాత్రమే ఇచ్చే ఉత్పన్నం నుండి దాని ద్రవ్యరాశి కనుగొనండి (ఉదా. సున్నపురాయిని వేడి చేస్తే వచ్చే CO₂).",
   "gb.eq":"{m} g అశుద్ధ సున్నపురాయిని వేడి చేస్తే {c} g CO₂ వస్తుంది ({f}; మలినాలు వాయువు ఇవ్వవు). నమూనాలో కాల్షియం కార్బోనేట్ శాతం ఎంత?",
   "gb.es1":"CO₂ మోల్‌లు = {c} ÷ 44 = {n} మోల్",
@@ -279,6 +285,7 @@ i18n:{
   "s4c":"అణు సూత్రం = ({e}) × {n} = {f}"
  },
  ta:{
+  "sw.glucose":"குளுக்கோஸ் என்பது ஆற்றல் பானங்களில் உள்ள சர்க்கரை.","sw.water":"நீர்: இது எதனால் ஆனது?","sw.rust":"இரும்புக் கதவில் துரு உண்டாகிறது.","sw.soda":"சமையல் சோடா கேக்கை உப்பச் செய்கிறது.","sw.lab":"மொத்த நிறையில் ஒவ்வொரு தனிமமும் எவ்வளவு பங்கு என்று ஓர் ஆய்வகம் அளக்கிறது: {list}.","sw.labO":"மொத்த நிறையில் ஒவ்வொரு தனிமமும் எவ்வளவு பங்கு என்று ஓர் ஆய்வகம் அளக்கிறது: {list}. மீதி ஆக்சிஜன்: {o}%.","sw.idea":"<b>எளிய விகித வாய்பாடு</b> என்பது அணுக்களின் மிக எளிய முழு எண் செய்முறை, \"அதில் 1 க்கு இதில் 2\" என்பது போல. உத்தி: அதில் 100 g இருப்பதாகக் கற்பனை செய்யுங்கள், அப்போது ஒவ்வொரு % உம் கிராம் ஆகும்.","sw.moles":"அணுக்களை மோலில் எண்ணுங்கள் (ஒரு மோல் என்பது அணுக்களின் பெரிய, நிலையான பொட்டலம்): கிராம் ÷ ஒரு மோலின் நிறை. {calc}.","sw.one":"இங்கே ஒரே ஒரு தனிமம் தான், எனவே வாய்பாடு இதுவே: <b>{f}</b>.","sw.div":"ஒவ்வொன்றையும் மிகச் சிறிய எண்ணால் வகுங்கள் ({mn}): {ratio}.","sw.mult":"எல்லாம் முழு எண்கள் அல்ல, எனவே இந்த எண்ணால் பெருக்குங்கள்: {k}. கிடைப்பது: {ints}.","sw.formula":"வாய்பாடு: <b>{f}</b>.","sw.notclose":"இந்த எண்கள் 6 ஆல் பெருக்கினாலும் முழு எண்களுக்கு அருகில் வரவில்லை, எனவே பலகை தரக்கூடிய மிக அருகிலான வாய்பாடு இது: {f}. உண்மையான தரவு இப்படி இருக்காது: சதவீதங்களைச் சரிபாருங்கள்.","sw.over":"கவனம்: சதவீதங்களின் கூட்டுத்தொகை {sum}%, அதாவது 100% ஐ விட அதிகம். உண்மையான மாதிரியில் இது சாத்தியமில்லை.","sw.try":"முயன்று பாருங்கள்: ஒரு சதவீதத்தை மாற்றி, \"எளிய முழு எண் விகிதம்\" என்பதன் கீழ் அணுப் படம் மாறுவதைப் பாருங்கள்.",
   "gb.e1":"கலவையின் தூய்மை: ஒரு சேர்மத்தின் % = அதன் நிறை ÷ முழு மாதிரியின் நிறை × 100. அது மட்டுமே தரும் விளைபொருளிலிருந்து அதன் நிறையைக் காண்க (எ.கா. சுண்ணாம்புக்கல்லைச் சூடாக்கும்போது வெளிவரும் CO₂).",
   "gb.eq":"{m} g தூய்மையற்ற சுண்ணாம்புக்கல்லைச் சூடாக்கினால் {c} g CO₂ கிடைக்கிறது ({f}; மாசுகள் வாயு தராது). மாதிரியில் கால்சியம் கார்பனேட் எத்தனை சதவீதம்?",
   "gb.es1":"CO₂ மோல்கள் = {c} ÷ 44 = {n} மோல்",
@@ -313,6 +320,7 @@ i18n:{
   "s4c":"மூலக்கூறு வாய்பாடு = ({e}) × {n} = {f}"
  },
  kn:{
+  "sw.glucose":"ಗ್ಲೂಕೋಸ್ ಎಂದರೆ ಎನರ್ಜಿ ಡ್ರಿಂಕ್‌ಗಳಲ್ಲಿರುವ ಸಕ್ಕರೆ.","sw.water":"ನೀರು: ಇದು ಯಾವುದರಿಂದ ಆಗಿದೆ?","sw.rust":"ಕಬ್ಬಿಣದ ಗೇಟಿನ ಮೇಲೆ ತುಕ್ಕು ಹಿಡಿಯುತ್ತದೆ.","sw.soda":"ಅಡುಗೆ ಸೋಡಾ ಕೇಕನ್ನು ಉಬ್ಬುವಂತೆ ಮಾಡುತ್ತದೆ.","sw.lab":"ಒಟ್ಟು ರಾಶಿಯಲ್ಲಿ ಪ್ರತಿ ಧಾತುವಿನ ಪಾಲು ಎಷ್ಟು ಎಂದು ಒಂದು ಪ್ರಯೋಗಾಲಯ ಅಳೆಯುತ್ತದೆ: {list}.","sw.labO":"ಒಟ್ಟು ರಾಶಿಯಲ್ಲಿ ಪ್ರತಿ ಧಾತುವಿನ ಪಾಲು ಎಷ್ಟು ಎಂದು ಒಂದು ಪ್ರಯೋಗಾಲಯ ಅಳೆಯುತ್ತದೆ: {list}. ಉಳಿದದ್ದು ಆಮ್ಲಜನಕ: {o}%.","sw.idea":"<b>ಪ್ರಾಯೋಗಿಕ ಸೂತ್ರ</b> ಎಂದರೆ ಪರಮಾಣುಗಳ ಅತ್ಯಂತ ಸರಳ ಪೂರ್ಣಾಂಕ ಪಾಕವಿಧಾನ, \"ಅದರ ಪ್ರತಿ 1 ಕ್ಕೆ ಇವು 2\" ಎಂಬಂತೆ. ಉಪಾಯ: ಅದರ 100 g ಇದೆ ಎಂದು ಕಲ್ಪಿಸಿಕೊಳ್ಳಿ, ಆಗ ಪ್ರತಿ % ಗ್ರಾಂ ಆಗುತ್ತದೆ.","sw.moles":"ಪರಮಾಣುಗಳನ್ನು ಮೋಲ್‌ಗಳಲ್ಲಿ ಎಣಿಸಿ (ಒಂದು ಮೋಲ್ ಎಂದರೆ ಪರಮಾಣುಗಳ ದೊಡ್ಡ, ನಿಗದಿತ ಪೊಟ್ಟಣ): ಗ್ರಾಂ ÷ ಒಂದು ಮೋಲ್‌ನ ರಾಶಿ. {calc}.","sw.one":"ಇಲ್ಲಿ ಒಂದೇ ಒಂದು ಧಾತು ಇದೆ, ಆದ್ದರಿಂದ ಸೂತ್ರ ಇದೇ: <b>{f}</b>.","sw.div":"ಪ್ರತಿಯೊಂದನ್ನು ಅತಿ ಚಿಕ್ಕ ಸಂಖ್ಯೆಯಿಂದ ಭಾಗಿಸಿ ({mn}): {ratio}.","sw.mult":"ಎಲ್ಲವೂ ಪೂರ್ಣಾಂಕಗಳಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಸಂಖ್ಯೆಯಿಂದ ಗುಣಿಸಿ: {k}. ಸಿಗುವುದು: {ints}.","sw.formula":"ಸೂತ್ರ: <b>{f}</b>.","sw.notclose":"ಈ ಸಂಖ್ಯೆಗಳು 6 ರಿಂದ ಗುಣಿಸಿದರೂ ಪೂರ್ಣಾಂಕಗಳ ಹತ್ತಿರ ಬರುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಫಲಕ ಕೊಡಬಲ್ಲ ಅತಿ ಹತ್ತಿರದ ಸೂತ್ರ ಇದು: {f}. ನಿಜವಾದ ದತ್ತಾಂಶ ಹೀಗೆ ಇರುವುದಿಲ್ಲ: ಶೇಕಡಾಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.","sw.over":"ಎಚ್ಚರ: ಶೇಕಡಾಗಳ ಮೊತ್ತ {sum}%, ಅಂದರೆ 100% ಕ್ಕಿಂತ ಹೆಚ್ಚು. ನಿಜವಾದ ಮಾದರಿಯಲ್ಲಿ ಇದು ಅಸಾಧ್ಯ.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: ಒಂದು ಶೇಕಡಾವನ್ನು ಬದಲಾಯಿಸಿ, \"ಸರಳ ಪೂರ್ಣಾಂಕ ಅನುಪಾತ\" ಕೆಳಗಿನ ಪರಮಾಣು ಚಿತ್ರ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.",
   "gb.e1":"ಮಿಶ್ರಣದ ಶುದ್ಧತೆ: ಸಂಯುಕ್ತದ % = ಅದರ ದ್ರವ್ಯರಾಶಿ ÷ ಇಡೀ ಮಾದರಿಯ ದ್ರವ್ಯರಾಶಿ × 100. ಅದು ಮಾತ್ರ ನೀಡುವ ಉತ್ಪನ್ನದಿಂದ ಅದರ ದ್ರವ್ಯರಾಶಿ ಕಂಡುಹಿಡಿಯಿರಿ (ಉದಾ. ಸುಣ್ಣದಕಲ್ಲು ಕಾಯಿಸಿದಾಗ ಬರುವ CO₂).",
   "gb.eq":"{m} g ಅಶುದ್ಧ ಸುಣ್ಣದಕಲ್ಲು ಕಾಯಿಸಿದಾಗ {c} g CO₂ ಸಿಗುತ್ತದೆ ({f}; ಕಲ್ಮಶಗಳು ಅನಿಲ ನೀಡುವುದಿಲ್ಲ). ಮಾದರಿಯ ಎಷ್ಟು ಶೇಕಡಾ ಕ್ಯಾಲ್ಸಿಯಂ ಕಾರ್ಬೊನೇಟ್?",
   "gb.es1":"CO₂ ಮೋಲ್‌ಗಳು = {c} ÷ 44 = {n} ಮೋಲ್",
