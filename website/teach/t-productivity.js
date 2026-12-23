@@ -24,13 +24,15 @@ calc(p){ const S=Math.max(0,isFinite(+p.S)?+p.S:5000), e=clamp(isFinite(+p.e)?+p
   return {S,e,r,f,G,N,R,H:Hc,g:N*1000/KJG}; },
 vals(p,r,ex){ const u=' '+tx('u.e');
   return [[tx('p.S'),fmt(r.S)+u],[tx('p.e'),fmt(r.e,2)+' %'],[tx('v.G'),fmt(r.G,1)+u],[tx('v.R'),fmt(r.R,1)+u],[tx('v.N'),fmt(r.N,1)+u],[tx('v.g'),fmt(r.g,0)+' g/m²'],[tx('v.H'),fmt(r.H,2)+u]]; },
-simple(p,r,ex){ const out=[], S=fmt(r.S), G=fmt(r.G,1), N=fmt(r.N,1), Rr=fmt(r.R,1);
-  out.push(({forest:'In a warm, wet tropical rainforest,',crop:'In a crop field,',ocean:'In the ocean, where tiny floating plants (plankton) live,',grass:'On a grassland where cattle graze,'}[ex.id]||'Here,')+` each square metre gets ${S} MJ of sunlight a year (MJ, megajoule: a million joules of energy).`);
-  out.push('Plants catch a little sunlight and store it in sugar: <b>GPP</b> (all they catch). They burn some to stay alive (respiration). The rest becomes new plant matter: <b>NPP</b>.');
-  out.push(`Caught: ${S} × ${fmt(r.e,2)} % = <b>${G} MJ</b>.`+(r.e<5?' Only a tiny share of the sunlight!':''));
-  out.push(`Burned in respiration: ${fmt(r.r)} % = ${Rr} MJ. Left over: ${G} − ${Rr} ${Math.abs((+r.G.toFixed(1))-(+r.R.toFixed(1))-(+r.N.toFixed(1)))<0.05?'=':'≈'} <b>${N} MJ</b> of NPP, about ${fmt(r.g,0)} g of new plant matter per m².`);
-  out.push(`Animals eat ${fmt(r.f)} % of that: ${N} × ${fmt(r.f)} % ≈ <b>${fmt(r.H,2)} MJ</b> passes on to consumers.`);
-  out.push('Try it: drag the "share captured by plants" slider and watch the red "now" marker move along the desert-to-rainforest bars.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const out=[], Sv=fmt(r.S), G=fmt(r.G,1), N=fmt(r.N,1), Rr=fmt(r.R,1), S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  out.push(S({forest:'forest',crop:'crop',ocean:'ocean',grass:'grass'}[ex.id]||'here',{S:Sv}));
+  out.push(S('idea'));
+  out.push(S(r.e<5?'caughtTiny':'caught',{S:Sv,e:fmt(r.e,2),G}));
+  out.push(S('burn',{r:fmt(r.r),R:Rr,G,eq:Math.abs((+r.G.toFixed(1))-(+r.R.toFixed(1))-(+r.N.toFixed(1)))<0.05?'=':'≈',N,g:fmt(r.g,0)}));
+  out.push(S('eat',{f:fmt(r.f),N,H:fmt(r.H,2)}));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{S:fmt(r.S),e:fmt(r.e,2),G:fmt(r.G,1),r:fmt(r.r),N:fmt(r.N,1),g:fmt(r.g,0),f:fmt(r.f),H:fmt(r.H,2)}),tx('t2'),tx('t3.'+ex.id),tx('t4')]; },
 draw(c,W,H,p,r,t,ex){
@@ -106,6 +108,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.forest":"In a warm, wet tropical rainforest, each square metre gets {S} MJ of sunlight a year (MJ, megajoule: a million joules of energy).","sw.crop":"In a crop field, each square metre gets {S} MJ of sunlight a year (MJ, megajoule: a million joules of energy).","sw.ocean":"In the ocean, where tiny floating plants (plankton) live, each square metre gets {S} MJ of sunlight a year (MJ, megajoule: a million joules of energy).","sw.grass":"On a grassland where cattle graze, each square metre gets {S} MJ of sunlight a year (MJ, megajoule: a million joules of energy).","sw.here":"Here, each square metre gets {S} MJ of sunlight a year (MJ, megajoule: a million joules of energy).","sw.idea":"Plants catch a little sunlight and store it in sugar: <b>GPP</b> (all they catch). They burn some to stay alive (respiration). The rest becomes new plant matter: <b>NPP</b>.","sw.caught":"Caught: {S} × {e} % = <b>{G} MJ</b>.","sw.caughtTiny":"Caught: {S} × {e} % = <b>{G} MJ</b>. Only a tiny share of the sunlight!","sw.burn":"Burned in respiration: {r} % = {R} MJ. Left over: {G} − {R} {eq} <b>{N} MJ</b> of NPP, about {g} g of new plant matter per m².","sw.eat":"Animals eat {f} % of that: {N} × {f} % ≈ <b>{H} MJ</b> passes on to consumers.","sw.try":"Try it: drag the \"share captured by plants\" slider and watch the red \"now\" marker move along the desert-to-rainforest bars.",
   "short":"NPP = GPP − R",
   "name":"Ecosystem Productivity & Energy Flow (GPP, NPP)",
   "fsub":"GPP = gross primary productivity (energy plants capture), S = sunlight reaching the plants, e = share captured, R = energy plants use in respiration (share r), NPP = net primary productivity, left for growth and for consumers",
@@ -132,6 +135,7 @@ i18n:{
   "c.rule1":"NPP = GPP − respiration","c.rule2":"only NPP can feed consumers"
  },
  es:{
+   "sw.forest":"En una selva tropical cálida y húmeda, cada metro cuadrado recibe {S} MJ de luz solar al año (MJ, megajulio: un millón de julios de energía).","sw.crop":"En un campo de cultivo, cada metro cuadrado recibe {S} MJ de luz solar al año (MJ, megajulio: un millón de julios de energía).","sw.ocean":"En el océano, donde viven plantas diminutas que flotan (plancton), cada metro cuadrado recibe {S} MJ de luz solar al año (MJ, megajulio: un millón de julios de energía).","sw.grass":"En un pastizal donde pasta el ganado, cada metro cuadrado recibe {S} MJ de luz solar al año (MJ, megajulio: un millón de julios de energía).","sw.here":"Aquí, cada metro cuadrado recibe {S} MJ de luz solar al año (MJ, megajulio: un millón de julios de energía).","sw.idea":"Las plantas captan un poco de luz solar y la guardan en azúcar: <b>PPB</b> (todo lo que captan). Gastan una parte para seguir vivas (respiración). El resto se convierte en nueva materia vegetal: <b>PPN</b>.","sw.caught":"Captado: {S} × {e} % = <b>{G} MJ</b>.","sw.caughtTiny":"Captado: {S} × {e} % = <b>{G} MJ</b>. ¡Solo una parte diminuta de la luz solar!","sw.burn":"Gastado en la respiración: {r} % = {R} MJ. Sobra: {G} − {R} {eq} <b>{N} MJ</b> de PPN, unos {g} g de nueva materia vegetal por m².","sw.eat":"Los animales comen el {f} % de eso: {N} × {f} % ≈ <b>{H} MJ</b> pasan a los consumidores.","sw.try":"Pruébalo: arrastra el control \"parte captada por las plantas\" y mira cómo se mueve la marca roja a lo largo de las barras, del desierto a la selva.",
   "short":"PPN = PPB − R",
   "name":"Productividad de los ecosistemas y flujo de energía (PPB, PPN)",
   "fsub":"PPB = productividad primaria bruta (energía que captan las plantas), S = luz solar que llega a las plantas, e = parte captada, R = energía que las plantas usan al respirar (parte r), PPN = productividad primaria neta, la que queda para crecer y para los consumidores",
@@ -158,6 +162,7 @@ i18n:{
   "c.rule1":"PPN = PPB − respiración","c.rule2":"solo la PPN alimenta a los consumidores"
  },
  hi:{
+   "sw.forest":"गरम, नम उष्णकटिबंधीय वर्षावन में हर वर्ग मीटर को साल में {S} MJ धूप मिलती है (MJ, मेगाजूल: दस लाख जूल ऊर्जा)।","sw.crop":"फ़सल के खेत में हर वर्ग मीटर को साल में {S} MJ धूप मिलती है (MJ, मेगाजूल: दस लाख जूल ऊर्जा)।","sw.ocean":"समुद्र में, जहाँ नन्हे तैरते पौधे (प्लवक) रहते हैं, हर वर्ग मीटर को साल में {S} MJ धूप मिलती है (MJ, मेगाजूल: दस लाख जूल ऊर्जा)।","sw.grass":"घास के मैदान में, जहाँ मवेशी चरते हैं, हर वर्ग मीटर को साल में {S} MJ धूप मिलती है (MJ, मेगाजूल: दस लाख जूल ऊर्जा)।","sw.here":"यहाँ हर वर्ग मीटर को साल में {S} MJ धूप मिलती है (MJ, मेगाजूल: दस लाख जूल ऊर्जा)।","sw.idea":"पौधे थोड़ी धूप पकड़कर उसे शर्करा में जमा करते हैं: <b>सकल उत्पादकता</b> (जितना पकड़ते हैं)। ज़िंदा रहने के लिए कुछ खर्च करते हैं (श्वसन)। बाकी नया पादप पदार्थ बनता है: <b>शुद्ध उत्पादकता</b>।","sw.caught":"पकड़ा गया: {S} × {e} % = <b>{G} MJ</b>।","sw.caughtTiny":"पकड़ा गया: {S} × {e} % = <b>{G} MJ</b>। धूप का बस एक नन्हा हिस्सा!","sw.burn":"श्वसन में खर्च: {r} % = {R} MJ। बचा: {G} − {R} {eq} <b>{N} MJ</b> शुद्ध उत्पादकता, प्रति m² लगभग {g} g नया पादप पदार्थ।","sw.eat":"जानवर उसका {f} % खाते हैं: {N} × {f} % ≈ <b>{H} MJ</b> उपभोक्ताओं तक जाता है।","sw.try":"करके देखो: \"पौधों द्वारा पकड़ा भाग\" स्लाइडर खींचो और लाल निशान को रेगिस्तान से वर्षावन तक की पट्टियों पर चलता देखो।",
   "short":"शुद्ध = सकल − R",
   "name":"पारितंत्र उत्पादकता और ऊर्जा प्रवाह (सकल और शुद्ध)",
   "fsub":"सकल = सकल प्राथमिक उत्पादकता (पौधों द्वारा पकड़ी ऊर्जा), S = पौधों तक पहुँची धूप, e = पकड़ा गया भाग, R = पौधों के श्वसन में लगी ऊर्जा (भाग r), शुद्ध = शुद्ध प्राथमिक उत्पादकता, वृद्धि और उपभोक्ताओं के लिए बची",
@@ -184,6 +189,7 @@ i18n:{
   "c.rule1":"शुद्ध = सकल − श्वसन","c.rule2":"केवल शुद्ध ही उपभोक्ताओं का भोजन"
  },
  te:{
+   "sw.forest":"వెచ్చని, తేమ ఉన్న ఉష్ణమండల వర్షారణ్యంలో ప్రతి చదరపు మీటరుకు ఏడాదికి {S} MJ సూర్యకాంతి అందుతుంది (MJ, మెగాజౌల్: పది లక్షల జౌల్స్ శక్తి).","sw.crop":"పంట పొలంలో ప్రతి చదరపు మీటరుకు ఏడాదికి {S} MJ సూర్యకాంతి అందుతుంది (MJ, మెగాజౌల్: పది లక్షల జౌల్స్ శక్తి).","sw.ocean":"సముద్రంలో, చిన్న తేలే మొక్కలు (ప్లవకాలు) ఉండే చోట, ప్రతి చదరపు మీటరుకు ఏడాదికి {S} MJ సూర్యకాంతి అందుతుంది (MJ, మెగాజౌల్: పది లక్షల జౌల్స్ శక్తి).","sw.grass":"పశువులు మేసే గడ్డి మైదానంలో ప్రతి చదరపు మీటరుకు ఏడాదికి {S} MJ సూర్యకాంతి అందుతుంది (MJ, మెగాజౌల్: పది లక్షల జౌల్స్ శక్తి).","sw.here":"ఇక్కడ ప్రతి చదరపు మీటరుకు ఏడాదికి {S} MJ సూర్యకాంతి అందుతుంది (MJ, మెగాజౌల్: పది లక్షల జౌల్స్ శక్తి).","sw.idea":"మొక్కలు కొంచెం సూర్యకాంతిని పట్టుకుని చక్కెరలో దాచుకుంటాయి: <b>స్థూల ఉత్పాదకత</b> (పట్టుకున్నదంతా). బతకడానికి కొంత ఖర్చు చేస్తాయి (శ్వాసక్రియ). మిగిలినది కొత్త మొక్క పదార్థం అవుతుంది: <b>నికర ఉత్పాదకత</b>.","sw.caught":"పట్టుకున్నది: {S} × {e} % = <b>{G} MJ</b>.","sw.caughtTiny":"పట్టుకున్నది: {S} × {e} % = <b>{G} MJ</b>. సూర్యకాంతిలో చాలా చిన్న భాగం మాత్రమే!","sw.burn":"శ్వాసక్రియలో ఖర్చు: {r} % = {R} MJ. మిగిలింది: {G} − {R} {eq} <b>{N} MJ</b> నికర ఉత్పాదకత, m² కి సుమారు {g} g కొత్త మొక్క పదార్థం.","sw.eat":"జంతువులు అందులో {f} % తింటాయి: {N} × {f} % ≈ <b>{H} MJ</b> వినియోగదారులకు చేరుతుంది.","sw.try":"ప్రయత్నించు: \"మొక్కలు పట్టుకున్న భాగం\" స్లైడర్‌ను లాగు, ఎడారి నుంచి వర్షారణ్యం వరకు ఉన్న పట్టీలపై ఎర్ర గుర్తు కదలడం చూడు.",
   "short":"నికర = స్థూల − R",
   "name":"ఆవరణ వ్యవస్థ ఉత్పాదకత, శక్తి ప్రవాహం (స్థూల, నికర)",
   "fsub":"స్థూల = స్థూల ప్రాథమిక ఉత్పాదకత (మొక్కలు పట్టుకున్న శక్తి), S = మొక్కలకు చేరిన సూర్యకాంతి, e = పట్టుకున్న భాగం, R = మొక్కల శ్వాసక్రియకు వాడిన శక్తి (భాగం r), నికర = నికర ప్రాథమిక ఉత్పాదకత, పెరుగుదలకు, వినియోగదారులకు మిగిలినది",
@@ -210,6 +216,7 @@ i18n:{
   "c.rule1":"నికర = స్థూల − శ్వాసక్రియ","c.rule2":"నికర మాత్రమే వినియోగదారులకు ఆహారం"
  },
  ta:{
+   "sw.forest":"வெப்பமான, ஈரமான வெப்பமண்டல மழைக்காட்டில் ஒவ்வொரு சதுர மீட்டருக்கும் ஆண்டுக்கு {S} MJ சூரிய ஒளி கிடைக்கிறது (MJ, மெகாஜூல்: பத்து லட்சம் ஜூல் ஆற்றல்).","sw.crop":"பயிர் வயலில் ஒவ்வொரு சதுர மீட்டருக்கும் ஆண்டுக்கு {S} MJ சூரிய ஒளி கிடைக்கிறது (MJ, மெகாஜூல்: பத்து லட்சம் ஜூல் ஆற்றல்).","sw.ocean":"கடலில், சிறு மிதக்கும் தாவரங்கள் (மிதவை உயிரிகள்) வாழும் இடத்தில், ஒவ்வொரு சதுர மீட்டருக்கும் ஆண்டுக்கு {S} MJ சூரிய ஒளி கிடைக்கிறது (MJ, மெகாஜூல்: பத்து லட்சம் ஜூல் ஆற்றல்).","sw.grass":"கால்நடைகள் மேயும் புல்வெளியில் ஒவ்வொரு சதுர மீட்டருக்கும் ஆண்டுக்கு {S} MJ சூரிய ஒளி கிடைக்கிறது (MJ, மெகாஜூல்: பத்து லட்சம் ஜூல் ஆற்றல்).","sw.here":"இங்கே ஒவ்வொரு சதுர மீட்டருக்கும் ஆண்டுக்கு {S} MJ சூரிய ஒளி கிடைக்கிறது (MJ, மெகாஜூல்: பத்து லட்சம் ஜூல் ஆற்றல்).","sw.idea":"தாவரங்கள் சிறிது சூரிய ஒளியைப் பிடித்துச் சர்க்கரையில் சேமிக்கின்றன: <b>மொத்த உற்பத்தித்திறன்</b> (பிடிப்பது முழுவதும்). உயிர் வாழச் சிறிது செலவழிக்கின்றன (சுவாசம்). மீதி புதிய தாவரப் பொருளாகிறது: <b>நிகர உற்பத்தித்திறன்</b>.","sw.caught":"பிடித்தது: {S} × {e} % = <b>{G} MJ</b>.","sw.caughtTiny":"பிடித்தது: {S} × {e} % = <b>{G} MJ</b>. சூரிய ஒளியில் மிகச் சிறு பங்கு மட்டுமே!","sw.burn":"சுவாசத்தில் செலவு: {r} % = {R} MJ. மீதி: {G} − {R} {eq} <b>{N} MJ</b> நிகர உற்பத்தித்திறன், m² க்குச் சுமார் {g} g புதிய தாவரப் பொருள்.","sw.eat":"விலங்குகள் அதில் {f} % உண்கின்றன: {N} × {f} % ≈ <b>{H} MJ</b> நுகர்வோருக்குச் செல்கிறது.","sw.try":"செய்து பார்: \"தாவரங்கள் பிடிக்கும் பங்கு\" நகர்த்தியை இழுத்து, பாலைவனம் முதல் மழைக்காடு வரையிலான பட்டைகளில் சிவப்புக் குறி நகர்வதைப் பார்.",
   "short":"நிகர = மொத்த − R",
   "name":"சூழல் மண்டல உற்பத்தித்திறன், ஆற்றல் ஓட்டம் (மொத்த, நிகர)",
   "fsub":"மொத்த = மொத்த முதன்மை உற்பத்தித்திறன் (தாவரங்கள் பிடிக்கும் ஆற்றல்), S = தாவரங்களை அடையும் சூரிய ஒளி, e = பிடிக்கப்படும் பங்கு, R = தாவரச் சுவாசத்துக்குச் செலவாகும் ஆற்றல் (பங்கு r), நிகர = நிகர முதன்மை உற்பத்தித்திறன், வளர்ச்சிக்கும் நுகர்வோருக்கும் மீதம்",
@@ -236,6 +243,7 @@ i18n:{
   "c.rule1":"நிகர = மொத்த − சுவாசம்","c.rule2":"நிகர மட்டுமே நுகர்வோருக்கு உணவு"
  },
  kn:{
+   "sw.forest":"ಬೆಚ್ಚಗಿನ, ತೇವದ ಉಷ್ಣವಲಯದ ಮಳೆಕಾಡಿನಲ್ಲಿ ಪ್ರತಿ ಚದರ ಮೀಟರ್‌ಗೆ ವರ್ಷಕ್ಕೆ {S} MJ ಸೂರ್ಯನ ಬೆಳಕು ಸಿಗುತ್ತದೆ (MJ, ಮೆಗಾಜೂಲ್: ಹತ್ತು ಲಕ್ಷ ಜೂಲ್ ಶಕ್ತಿ).","sw.crop":"ಬೆಳೆಯ ಹೊಲದಲ್ಲಿ ಪ್ರತಿ ಚದರ ಮೀಟರ್‌ಗೆ ವರ್ಷಕ್ಕೆ {S} MJ ಸೂರ್ಯನ ಬೆಳಕು ಸಿಗುತ್ತದೆ (MJ, ಮೆಗಾಜೂಲ್: ಹತ್ತು ಲಕ್ಷ ಜೂಲ್ ಶಕ್ತಿ).","sw.ocean":"ಸಮುದ್ರದಲ್ಲಿ, ಚಿಕ್ಕ ತೇಲುವ ಸಸ್ಯಗಳು (ಪ್ಲವಕಗಳು) ವಾಸಿಸುವಲ್ಲಿ, ಪ್ರತಿ ಚದರ ಮೀಟರ್‌ಗೆ ವರ್ಷಕ್ಕೆ {S} MJ ಸೂರ್ಯನ ಬೆಳಕು ಸಿಗುತ್ತದೆ (MJ, ಮೆಗಾಜೂಲ್: ಹತ್ತು ಲಕ್ಷ ಜೂಲ್ ಶಕ್ತಿ).","sw.grass":"ದನಗಳು ಮೇಯುವ ಹುಲ್ಲುಗಾವಲಿನಲ್ಲಿ ಪ್ರತಿ ಚದರ ಮೀಟರ್‌ಗೆ ವರ್ಷಕ್ಕೆ {S} MJ ಸೂರ್ಯನ ಬೆಳಕು ಸಿಗುತ್ತದೆ (MJ, ಮೆಗಾಜೂಲ್: ಹತ್ತು ಲಕ್ಷ ಜೂಲ್ ಶಕ್ತಿ).","sw.here":"ಇಲ್ಲಿ ಪ್ರತಿ ಚದರ ಮೀಟರ್‌ಗೆ ವರ್ಷಕ್ಕೆ {S} MJ ಸೂರ್ಯನ ಬೆಳಕು ಸಿಗುತ್ತದೆ (MJ, ಮೆಗಾಜೂಲ್: ಹತ್ತು ಲಕ್ಷ ಜೂಲ್ ಶಕ್ತಿ).","sw.idea":"ಸಸ್ಯಗಳು ಸ್ವಲ್ಪ ಸೂರ್ಯನ ಬೆಳಕನ್ನು ಹಿಡಿದು ಸಕ್ಕರೆಯಲ್ಲಿ ಸಂಗ್ರಹಿಸುತ್ತವೆ: <b>ಒಟ್ಟು ಉತ್ಪಾದಕತೆ</b> (ಹಿಡಿದದ್ದೆಲ್ಲ). ಬದುಕಲು ಸ್ವಲ್ಪ ಖರ್ಚು ಮಾಡುತ್ತವೆ (ಉಸಿರಾಟ). ಉಳಿದದ್ದು ಹೊಸ ಸಸ್ಯ ದ್ರವ್ಯವಾಗುತ್ತದೆ: <b>ನಿವ್ವಳ ಉತ್ಪಾದಕತೆ</b>.","sw.caught":"ಹಿಡಿದದ್ದು: {S} × {e} % = <b>{G} MJ</b>.","sw.caughtTiny":"ಹಿಡಿದದ್ದು: {S} × {e} % = <b>{G} MJ</b>. ಸೂರ್ಯನ ಬೆಳಕಿನ ತುಂಬಾ ಚಿಕ್ಕ ಪಾಲು ಮಾತ್ರ!","sw.burn":"ಉಸಿರಾಟದಲ್ಲಿ ಖರ್ಚು: {r} % = {R} MJ. ಉಳಿದದ್ದು: {G} − {R} {eq} <b>{N} MJ</b> ನಿವ್ವಳ ಉತ್ಪಾದಕತೆ, ಪ್ರತಿ m² ಗೆ ಸುಮಾರು {g} g ಹೊಸ ಸಸ್ಯ ದ್ರವ್ಯ.","sw.eat":"ಪ್ರಾಣಿಗಳು ಅದರ {f} % ತಿನ್ನುತ್ತವೆ: {N} × {f} % ≈ <b>{H} MJ</b> ಗ್ರಾಹಕಗಳಿಗೆ ಹೋಗುತ್ತದೆ.","sw.try":"ಮಾಡಿ ನೋಡು: \"ಸಸ್ಯಗಳು ಹಿಡಿದ ಪಾಲು\" ಸ್ಲೈಡರ್ ಎಳೆ, ಮರುಭೂಮಿಯಿಂದ ಮಳೆಕಾಡಿನವರೆಗಿನ ಪಟ್ಟಿಗಳ ಮೇಲೆ ಕೆಂಪು ಗುರುತು ಚಲಿಸುವುದನ್ನು ನೋಡು.",
   "short":"ನಿವ್ವಳ = ಒಟ್ಟು − R",
   "name":"ಪರಿಸರ ವ್ಯವಸ್ಥೆಯ ಉತ್ಪಾದಕತೆ ಮತ್ತು ಶಕ್ತಿ ಹರಿವು (ಒಟ್ಟು, ನಿವ್ವಳ)",
   "fsub":"ಒಟ್ಟು = ಒಟ್ಟು ಪ್ರಾಥಮಿಕ ಉತ್ಪಾದಕತೆ (ಸಸ್ಯಗಳು ಹಿಡಿಯುವ ಶಕ್ತಿ), S = ಸಸ್ಯಗಳನ್ನು ತಲುಪುವ ಸೂರ್ಯನ ಬೆಳಕು, e = ಹಿಡಿದ ಪಾಲು, R = ಸಸ್ಯಗಳ ಉಸಿರಾಟಕ್ಕೆ ಬಳಸಿದ ಶಕ್ತಿ (ಪಾಲು r), ನಿವ್ವಳ = ನಿವ್ವಳ ಪ್ರಾಥಮಿಕ ಉತ್ಪಾದಕತೆ, ಬೆಳವಣಿಗೆ ಮತ್ತು ಭಕ್ಷಕಗಳಿಗೆ ಉಳಿದದ್ದು",

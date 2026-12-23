@@ -30,14 +30,15 @@ calc(p){ return {}; },
 vals(p,r,ex){ const d=dist(p,ex);
   return [[exT(this,ex,'lv'),fmt(p.v)],[tx('p.p'),fmt(p.p)+'%'],['x : P(x)',d.D.map(([x,q])=>fmt(x)+' : '+fmt(q,3)).join(' · ')],['E(X)',fmt(d.E)],['σ',fmt(d.sd)],
     [exT(this,ex,'ln')+' n',fmt(p.n)],['n × E(X)',fmt(d.tot)]]; },
-simple(p,r,ex){ const d=dist(p,ex), E=fmt(d.E), ln=exT(this,ex,'ln'), out=[], sh=d.D.filter(([x,q])=>q>0), sum=(sh.length>4?sh.slice(0,3).map(([x,q])=>fmt(x)+' × '+fmt(q,3)).join(' + ')+' + …':sh.map(([x,q])=>fmt(x)+' × '+fmt(q,3)).join(' + '));
-  out.push({dice:`In a dice game, a six is worth ${fmt(p.v)} points and other faces score their number.`,raffle:`At a school fair raffle, the top prize is worth ${fmt(p.v)} and the chance of winning it is ${fmt(p.p)} %.`,insurance:`A phone repair costs ${fmt(p.v)}, and there is a ${fmt(p.p)} % chance a phone needs one in a year.`,
-    cricket:`In cricket, a ball can give 0, 1, 2, 3, 4 or 6 runs; a six (${fmt(p.v)} runs) happens ${fmt(p.p)} % of the time.`,survey:`A class survey counts brothers and sisters; ${fmt(p.p)} % of students have ${fmt(p.v)}.`}[ex.id]
-    +` A <b>random variable</b> is a number decided by chance, like ${exT(this,ex,'lx')}.`);
-  out.push(`The <b>expected value</b> is the long-run average: multiply each possible value by its chance, then add.`);
-  out.push(`${sum} = ${E}. So, on average, the ${exT(this,ex,'lx')} is <b>${E}</b>.`);
-  out.push(`Over ${fmt(p.n)} ${p.n===1?ln.replace(/s$/,''):ln}, expect about ${fmt(p.n)} × ${fmt(d.E,2)} = <b>${fmt(d.tot)}</b> in total. Single results still jump around.`);
-  out.push(`Try it: change the chance of the special outcome and watch its bar and the gold E(X) line move.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const d=dist(p,ex), E=fmt(d.E), ln=exT(this,ex,'ln'), out=[], S=(k,v)=>tx('sw.'+k,v), sh=d.D.filter(([x,q])=>q>0), sum=(sh.length>4?sh.slice(0,3).map(([x,q])=>fmt(x)+' × '+fmt(q,3)).join(' + ')+' + …':sh.map(([x,q])=>fmt(x)+' × '+fmt(q,3)).join(' + '));
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers are filled in with {placeholders}.
+  const v={v:fmt(p.v),p:fmt(p.p),lx:exT(this,ex,'lx'),sum,E,n:fmt(p.n),ln:p.n===1?ln.replace(/s$/,''):ln,e2:fmt(d.E,2),tot:fmt(d.tot)};
+  out.push(S(ex.id,v)+' '+S('rv',v));
+  out.push(S('ev'));
+  out.push(S('calc',v));
+  out.push(S('over',v));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const d=dist(p,ex), v={E:fmt(d.E),sd:fmt(d.sd),tot:fmt(d.tot),n:fmt(p.n),ln:exT(this,ex,'ln'),v:fmt(p.v),sum:d.D.map(([x,q])=>fmt(x)+' × '+fmt(q,3)).join(' + ')};
   return [tx('t1',v),tx('t2',v),tx('t3.'+ex.id,v),tx('t4'),tx('t5'),tx('t6')]; },
@@ -121,6 +122,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.dice":"In a dice game, a six is worth {v} points and other faces score their number.","sw.raffle":"At a school fair raffle, the top prize is worth {v} and the chance of winning it is {p} %.","sw.insurance":"A phone repair costs {v}, and there is a {p} % chance a phone needs one in a year.","sw.cricket":"In cricket, a ball can give 0, 1, 2, 3, 4 or 6 runs; a six ({v} runs) happens {p} % of the time.","sw.survey":"A class survey counts brothers and sisters; {p} % of students have {v}.","sw.rv":"A <b>random variable</b> is a number decided by chance, like {lx}.","sw.ev":"The <b>expected value</b> is the long-run average: multiply each possible value by its chance, then add.","sw.calc":"{sum} = {E}. So, on average, the {lx} is <b>{E}</b>.","sw.over":"Over {n} {ln}, expect about {n} × {e2} = <b>{tot}</b> in total. Single results still jump around.","sw.try":"Try it: change the chance of the special outcome and watch its bar and the gold E(X) line move.",
   "name":"Random Variables & Expected Value","fsub":"X = a number decided by chance; each value x has a probability P(x), and the probabilities add up to 1",
   "idea":"The expected value is the long-run average: multiply each value by its probability and add. One trial can be anything, but the average of many trials settles near E(X).",
   "p.v":"value of the special outcome","p.p":"probability of the special outcome","p.n":"number of trials n",
@@ -160,6 +162,7 @@ i18n:{
   "a6u":"E = {e}: not fair"
  },
  es:{
+   "sw.dice":"En un juego de dados, un seis vale {v} puntos y las otras caras valen su número.","sw.raffle":"En la rifa de una feria escolar, el premio mayor vale {v} y la probabilidad de ganarlo es {p} %.","sw.insurance":"Reparar un teléfono cuesta {v}, y hay un {p} % de probabilidad de que un teléfono necesite una reparación en un año.","sw.cricket":"En el críquet, una bola puede dar 0, 1, 2, 3, 4 o 6 carreras; un seis ({v} carreras) ocurre el {p} % de las veces.","sw.survey":"Una encuesta de clase cuenta hermanos y hermanas; el {p} % de los alumnos tiene {v}.","sw.rv":"Una <b>variable aleatoria</b> es un número que decide el azar, como {lx}.","sw.ev":"El <b>valor esperado</b> es el promedio a la larga: multiplica cada valor posible por su probabilidad y luego suma.","sw.calc":"{sum} = {E}. Así que, en promedio, {lx}: <b>{E}</b>.","sw.over":"En {n} {ln}, espera unos {n} × {e2} = <b>{tot}</b> en total. Cada resultado suelto sigue saltando.","sw.try":"Pruébalo: cambia la probabilidad del resultado especial y mira cómo se mueven su barra y la línea dorada E(X).",
   "name":"Variables aleatorias y valor esperado","fsub":"X = un número decidido por el azar; cada valor x tiene una probabilidad P(x), y las probabilidades suman 1",
   "idea":"El valor esperado es el promedio a la larga: multiplica cada valor por su probabilidad y suma. Un intento puede dar cualquier cosa, pero el promedio de muchos intentos se acerca a E(X).",
   "p.v":"valor del resultado especial","p.p":"probabilidad del resultado especial","p.n":"número de intentos n",
@@ -199,6 +202,7 @@ i18n:{
   "a6u":"E = {e}: no es justo"
  },
  hi:{
+   "sw.dice":"पासे के खेल में छक्के के {v} अंक मिलते हैं और बाकी फलक अपनी संख्या जितने अंक देते हैं।","sw.raffle":"स्कूल मेले की लॉटरी में सबसे बड़े इनाम का मूल्य {v} है और उसे जीतने की संभावना {p} % है।","sw.insurance":"फ़ोन की मरम्मत में {v} लगते हैं, और साल में किसी फ़ोन को मरम्मत की ज़रूरत पड़ने की संभावना {p} % है।","sw.cricket":"क्रिकेट में एक गेंद पर 0, 1, 2, 3, 4 या 6 रन मिल सकते हैं; छक्का ({v} रन) {p} % बार लगता है।","sw.survey":"कक्षा का एक सर्वे भाई-बहनों को गिनता है; {p} % विद्यार्थियों के {v} हैं।","sw.rv":"<b>यादृच्छिक चर</b> एक संख्या है जो संयोग से तय होती है, जैसे {lx}।","sw.ev":"<b>प्रत्याशित मान</b> लंबे समय का औसत है: हर संभव मान को उसकी संभावना से गुणा करो, फिर जोड़ो।","sw.calc":"{sum} = {E}। तो औसतन {lx} <b>{E}</b> है।","sw.over":"{n} बार ({ln}) में कुल लगभग {n} × {e2} = <b>{tot}</b> की उम्मीद करो। अलग-अलग नतीजे फिर भी ऊपर-नीचे होते हैं।","sw.try":"करके देखो: खास नतीजे की संभावना बदलो और उसकी पट्टी और सुनहरी E(X) रेखा को हिलते देखो।",
   "name":"यादृच्छिक चर और प्रत्याशित मान","fsub":"X = संयोग से तय होने वाली संख्या; हर मान x की एक प्रायिकता P(x) होती है, और प्रायिकताओं का योग 1 है",
   "idea":"प्रत्याशित मान लंबे समय का औसत है: हर मान को उसकी प्रायिकता से गुणा करके जोड़िए। एक प्रयास में कुछ भी आ सकता है, पर बहुत से प्रयासों का औसत E(X) के पास आ जाता है।",
   "p.v":"विशेष परिणाम का मान","p.p":"विशेष परिणाम की प्रायिकता","p.n":"प्रयासों की संख्या n",
@@ -238,6 +242,7 @@ i18n:{
   "a6u":"E = {e}: निष्पक्ष नहीं"
  },
  te:{
+   "sw.dice":"పాచికల ఆటలో ఆరుకు {v} పాయింట్లు, మిగతా ముఖాలకు వాటి సంఖ్యంత పాయింట్లు.","sw.raffle":"పాఠశాల జాతర లాటరీలో పెద్ద బహుమతి విలువ {v}, దాన్ని గెలిచే అవకాశం {p} %.","sw.insurance":"ఫోన్ మరమ్మతుకు {v} ఖర్చవుతుంది, ఏడాదిలో ఒక ఫోన్‌కు మరమ్మతు అవసరమయ్యే అవకాశం {p} %.","sw.cricket":"క్రికెట్‌లో ఒక బంతికి 0, 1, 2, 3, 4 లేదా 6 పరుగులు రావచ్చు; సిక్సర్ ({v} పరుగులు) {p} % సార్లు వస్తుంది.","sw.survey":"తరగతి సర్వే అన్నదమ్ములు, అక్కచెల్లెళ్లను లెక్కిస్తుంది; {p} % విద్యార్థులకు {v} మంది ఉన్నారు.","sw.rv":"<b>యాదృచ్ఛిక చలరాశి</b> అంటే అదృష్టం నిర్ణయించే సంఖ్య, {lx} లాంటిది.","sw.ev":"<b>అంచనా విలువ</b> దీర్ఘకాల సగటు: సాధ్యమైన ప్రతి విలువను దాని అవకాశంతో గుణించి, తర్వాత కలుపు.","sw.calc":"{sum} = {E}. కాబట్టి సగటున {lx} <b>{E}</b>.","sw.over":"{n} సార్లు ({ln}) మొత్తం సుమారు {n} × {e2} = <b>{tot}</b> ఆశించు. విడి ఫలితాలు మాత్రం ఎగుడుదిగుడుగా ఉంటాయి.","sw.try":"ప్రయత్నించు: ప్రత్యేక ఫలితం అవకాశాన్ని మార్చు, దాని పట్టీ, బంగారు E(X) గీత కదలడం చూడు.",
   "name":"యాదృచ్ఛిక చలరాశులు, అంచనా విలువ","fsub":"X = యాదృచ్ఛికంగా నిర్ణయమయ్యే సంఖ్య; ప్రతి విలువ x కి సంభావ్యత P(x) ఉంటుంది, సంభావ్యతల మొత్తం 1",
   "idea":"అంచనా విలువ దీర్ఘకాల సగటు: ప్రతి విలువను దాని సంభావ్యతతో గుణించి కలపండి. ఒక ప్రయత్నంలో ఏదైనా రావచ్చు, కానీ చాలా ప్రయత్నాల సగటు E(X) దగ్గర స్థిరపడుతుంది.",
   "p.v":"ప్రత్యేక ఫలితం విలువ","p.p":"ప్రత్యేక ఫలితం సంభావ్యత","p.n":"ప్రయత్నాల సంఖ్య n",
@@ -277,6 +282,7 @@ i18n:{
   "a6u":"E = {e}: న్యాయం కాదు"
  },
  ta:{
+   "sw.dice":"பகடை விளையாட்டில் ஆறுக்கு {v} புள்ளிகள், மற்ற முகங்களுக்கு அவற்றின் எண் அளவு புள்ளிகள்.","sw.raffle":"பள்ளிக் கண்காட்சிக் குலுக்கலில் பெரிய பரிசின் மதிப்பு {v}, அதை வெல்லும் வாய்ப்பு {p} %.","sw.insurance":"கைபேசி பழுதுபார்க்க {v} ஆகிறது, ஓர் ஆண்டில் ஒரு கைபேசிக்குப் பழுதுபார்ப்பு தேவைப்படும் வாய்ப்பு {p} %.","sw.cricket":"கிரிக்கெட்டில் ஒரு பந்தில் 0, 1, 2, 3, 4 அல்லது 6 ஓட்டங்கள் வரலாம்; ஆறு ({v} ஓட்டங்கள்) {p} % முறை நிகழ்கிறது.","sw.survey":"ஒரு வகுப்புக் கணக்கெடுப்பு உடன்பிறந்தோரை எண்ணுகிறது; {p} % மாணவர்களுக்கு {v} பேர் உள்ளனர்.","sw.rv":"<b>சமவாய்ப்பு மாறி</b> என்பது வாய்ப்பால் முடிவாகும் ஓர் எண், {lx} போல.","sw.ev":"<b>எதிர்பார்ப்பு மதிப்பு</b> நீண்டகாலச் சராசரி: இயலும் ஒவ்வொரு மதிப்பையும் அதன் வாய்ப்பால் பெருக்கி, பிறகு கூட்டு.","sw.calc":"{sum} = {E}. எனவே சராசரியாக {lx} <b>{E}</b>.","sw.over":"{n} முறை ({ln}) மொத்தம் சுமார் {n} × {e2} = <b>{tot}</b> எதிர்பார். தனித்தனி முடிவுகள் இன்னும் ஏறி இறங்கும்.","sw.try":"செய்து பார்: சிறப்பு முடிவின் வாய்ப்பை மாற்றி, அதன் பட்டையும் தங்க நிற E(X) கோடும் நகர்வதைப் பார்.",
   "name":"சமவாய்ப்பு மாறிகளும் எதிர்பார்ப்பு மதிப்பும்","fsub":"X = வாய்ப்பால் தீர்மானிக்கப்படும் எண்; ஒவ்வொரு மதிப்பு x-க்கும் நிகழ்தகவு P(x) உண்டு, நிகழ்தகவுகளின் கூடுதல் 1",
   "idea":"எதிர்பார்ப்பு மதிப்பு நீண்டகாலச் சராசரி: ஒவ்வொரு மதிப்பையும் அதன் நிகழ்தகவால் பெருக்கிக் கூட்டுங்கள். ஒரு முயற்சியில் எதுவும் வரலாம், ஆனால் பல முயற்சிகளின் சராசரி E(X) அருகே நிலைபெறும்.",
   "p.v":"சிறப்பு விளைவின் மதிப்பு","p.p":"சிறப்பு விளைவின் நிகழ்தகவு","p.n":"முயற்சிகளின் எண்ணிக்கை n",
@@ -316,6 +322,7 @@ i18n:{
   "a6u":"E = {e}: நியாயமில்லை"
  },
  kn:{
+   "sw.dice":"ದಾಳದ ಆಟದಲ್ಲಿ ಆರಕ್ಕೆ {v} ಅಂಕಗಳು, ಉಳಿದ ಮುಖಗಳಿಗೆ ಅವುಗಳ ಸಂಖ್ಯೆಯಷ್ಟು ಅಂಕಗಳು.","sw.raffle":"ಶಾಲಾ ಜಾತ್ರೆಯ ಲಾಟರಿಯಲ್ಲಿ ದೊಡ್ಡ ಬಹುಮಾನದ ಮೌಲ್ಯ {v}, ಅದನ್ನು ಗೆಲ್ಲುವ ಸಾಧ್ಯತೆ {p} %.","sw.insurance":"ಫೋನ್ ದುರಸ್ತಿಗೆ {v} ಖರ್ಚಾಗುತ್ತದೆ, ಒಂದು ವರ್ಷದಲ್ಲಿ ಫೋನ್‌ಗೆ ದುರಸ್ತಿ ಬೇಕಾಗುವ ಸಾಧ್ಯತೆ {p} %.","sw.cricket":"ಕ್ರಿಕೆಟ್‌ನಲ್ಲಿ ಒಂದು ಚೆಂಡಿಗೆ 0, 1, 2, 3, 4 ಅಥವಾ 6 ರನ್ ಬರಬಹುದು; ಸಿಕ್ಸರ್ ({v} ರನ್) {p} % ಸಲ ಆಗುತ್ತದೆ.","sw.survey":"ತರಗತಿಯ ಸಮೀಕ್ಷೆ ಸಹೋದರ ಸಹೋದರಿಯರನ್ನು ಎಣಿಸುತ್ತದೆ; {p} % ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ {v} ಜನ ಇದ್ದಾರೆ.","sw.rv":"<b>ಯಾದೃಚ್ಛಿಕ ಚರ</b> ಎಂದರೆ ಅದೃಷ್ಟ ನಿರ್ಧರಿಸುವ ಸಂಖ್ಯೆ, {lx} ನಂತೆ.","sw.ev":"<b>ನಿರೀಕ್ಷಿತ ಮೌಲ್ಯ</b> ದೀರ್ಘಕಾಲದ ಸರಾಸರಿ: ಸಾಧ್ಯವಿರುವ ಪ್ರತಿ ಮೌಲ್ಯವನ್ನು ಅದರ ಸಾಧ್ಯತೆಯಿಂದ ಗುಣಿಸಿ, ನಂತರ ಕೂಡಿಸು.","sw.calc":"{sum} = {E}. ಆದ್ದರಿಂದ ಸರಾಸರಿಯಾಗಿ {lx} <b>{E}</b>.","sw.over":"{n} ಸಲ ({ln}) ಒಟ್ಟು ಸುಮಾರು {n} × {e2} = <b>{tot}</b> ನಿರೀಕ್ಷಿಸು. ಒಂದೊಂದು ಫಲಿತಾಂಶ ಮಾತ್ರ ಏರಿಳಿಯುತ್ತಲೇ ಇರುತ್ತದೆ.","sw.try":"ಮಾಡಿ ನೋಡು: ವಿಶೇಷ ಫಲಿತಾಂಶದ ಸಾಧ್ಯತೆ ಬದಲಿಸು, ಅದರ ಪಟ್ಟಿ ಮತ್ತು ಚಿನ್ನದ E(X) ಗೆರೆ ಚಲಿಸುವುದನ್ನು ನೋಡು.",
   "name":"ಯಾದೃಚ್ಛಿಕ ಚರಗಳು ಮತ್ತು ನಿರೀಕ್ಷಿತ ಮೌಲ್ಯ","fsub":"X = ಆಕಸ್ಮಿಕವಾಗಿ ನಿರ್ಧಾರವಾಗುವ ಸಂಖ್ಯೆ; ಪ್ರತಿ ಮೌಲ್ಯ x ಗೆ ಸಂಭವನೀಯತೆ P(x) ಇದೆ, ಸಂಭವನೀಯತೆಗಳ ಮೊತ್ತ 1",
   "idea":"ನಿರೀಕ್ಷಿತ ಮೌಲ್ಯ ದೀರ್ಘಕಾಲದ ಸರಾಸರಿ: ಪ್ರತಿ ಮೌಲ್ಯವನ್ನು ಅದರ ಸಂಭವನೀಯತೆಯಿಂದ ಗುಣಿಸಿ ಕೂಡಿಸಿ. ಒಂದು ಪ್ರಯತ್ನದಲ್ಲಿ ಏನು ಬೇಕಾದರೂ ಬರಬಹುದು, ಆದರೆ ಹಲವು ಪ್ರಯತ್ನಗಳ ಸರಾಸರಿ E(X) ಬಳಿ ನೆಲೆಗೊಳ್ಳುತ್ತದೆ.",
   "p.v":"ವಿಶೇಷ ಫಲಿತಾಂಶದ ಮೌಲ್ಯ","p.p":"ವಿಶೇಷ ಫಲಿತಾಂಶದ ಸಂಭವನೀಯತೆ","p.n":"ಪ್ರಯತ್ನಗಳ ಸಂಖ್ಯೆ n",
