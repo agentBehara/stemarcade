@@ -28,13 +28,16 @@ calc(p){ const i=fOf(p), x=clamp(isFinite(+p.x)?+p.x:0,-3,3), ok=i===2||Math.abs
 vals(p,r,ex){ return [[tx('p.fn'),r.f],['x',fmt(r.x,3)],[tx('v.th'),r.ok?fmt(r.th)+'°':tx('nodom')],[tx('v.rad'),r.ok?fmt(r.th/180,3)+'π':'—'],
   [tx('v.rg'),RG[r.i]],[tx('v.dom'),DOM[r.i]],[tx('v.chk'),r.ok?r.r+' '+fmt(r.th)+'° = '+fmt(r.x,3):'—'],[tx('v.oth'),r.ok?fmt(r.oth)+'°':'—'],
   [tx('v.id'),r.i<2?'sin⁻¹x + cos⁻¹x = 90°':'tan⁻¹(−x) = −tan⁻¹x']]; },
-simple(p,r,ex){ const M=v=>fmt(v).replace(/^-/,'−'), X=fmt(r.x,3).replace(/^-/,'−'), out=[], nm={sin:'opposite side ÷ slope side (hypotenuse)',cos:'side along the ground ÷ slope side (hypotenuse)',tan:'height ÷ length along the ground'}[r.r];
-  out.push({ramp:`A loading ramp rises ${X} m for every 1 m along the ground. How steep is it?`,ladder:`A ladder's foot stands out from the wall by ${X} of its length. What angle does it make with the ground?`,kite:`A kite string: the kite's height is ${X} of the string's length. What angle does the string make?`,calc:`A calculator is asked for ${r.f}(${X}).`}[ex.id]);
-  out.push(`Normal trig turns an angle into a ratio. The <b>inverse</b> (written ${r.f}) runs it <b>backwards</b>: ratio in, angle out. Here ${r.r} means ${nm}.`);
-  if(!r.ok){ out.push(`But ${r.r} of an angle is never bigger than 1 or smaller than −1, so ${r.f}(${X}) has <b>no answer</b>.`); out.push(`Try it: bring x between −1 and 1 and watch the angle appear.`); return out; }
-  out.push(`${r.f}(${X}) = <b>${M(r.th)}°</b>. Check: ${r.r} ${M(r.th)}° = ${X}.`);
-  out.push(`Other angles have the same ${r.r} (like ${M(r.oth)}°), so the calculator always picks one agreed answer, between ${RG[r.i].replace(' ≤ θ ≤ ',' and ').replace(' < θ < ',' and ')}.${ex.id==='ladder'?' Safety tip: a ladder is safest at about 75° to the ground.':''}`);
-  out.push(`Try it: switch between sin⁻¹, cos⁻¹ and tan⁻¹ and watch the gold angle in the triangle change.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const M=v=>fmt(v).replace(/^-/,'−'), X=fmt(r.x,3).replace(/^-/,'−'), out=[], S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers and symbols are filled in with {placeholders}.
+  const rg=RG[r.i].split(/ [≤<] θ [≤<] /), v={X,f:r.f,r:r.r,nm:['sin','cos','tan'].includes(r.r)?S('nm.'+r.r):undefined,th:M(r.th),oth:M(r.oth),lo:rg[0],hi:rg[1]};
+  out.push(['ramp','ladder','kite','calc'].includes(ex.id)?S('ex.'+ex.id,v):undefined);
+  out.push(S('idea',v));
+  if(!r.ok){ out.push(S('none',v)); out.push(S('tryNone')); return out; }
+  out.push(S('ans',v));
+  out.push(S('other',v)+(ex.id==='ladder'?' '+S('ladder'):''));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ const X=fmt(r.x,3);
   return [r.ok?tx('t1',{f:r.f,x:X,r:r.r,th:fmt(r.th)}):tx('t1n',{f:r.f,x:X,r:r.r}),
@@ -158,6 +161,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.nm.sin":"opposite side ÷ slope side (hypotenuse)","sw.nm.cos":"side along the ground ÷ slope side (hypotenuse)","sw.nm.tan":"height ÷ length along the ground","sw.ex.ramp":"A loading ramp rises {X} m for every 1 m along the ground. How steep is it?","sw.ex.ladder":"A ladder's foot stands out from the wall by {X} of its length. What angle does it make with the ground?","sw.ex.kite":"A kite string: the kite's height is {X} of the string's length. What angle does the string make?","sw.ex.calc":"A calculator is asked for {f}({X}).","sw.idea":"Normal trig turns an angle into a ratio. The <b>inverse</b> (written {f}) runs it <b>backwards</b>: ratio in, angle out. Here {r} means {nm}.","sw.none":"But {r} of an angle is never bigger than 1 or smaller than −1, so {f}({X}) has <b>no answer</b>.","sw.tryNone":"Try it: bring x between −1 and 1 and watch the angle appear.","sw.ans":"{f}({X}) = <b>{th}°</b>. Check: {r} {th}° = {X}.","sw.other":"Other angles have the same {r} (like {oth}°), so the calculator always picks one agreed answer, between {lo} and {hi}.","sw.ladder":"Safety tip: a ladder is safest at about 75° to the ground.","sw.try":"Try it: switch between sin⁻¹, cos⁻¹ and tan⁻¹ and watch the gold angle in the triangle change.",
   "v.id":"identity",
   "t5":"Property: sin⁻¹x + cos⁻¹x = 90° (π/2) for every x in [−1, 1]. Here sin⁻¹({x}) + cos⁻¹({x}) = {a}° + {b}° = 90°: the two acute angles of one right triangle.",
   "t5t":"Property: tan⁻¹x + tan⁻¹(1/x) = 90° when x > 0 (and −90° when x < 0). Here tan⁻¹({x}) + tan⁻¹({ix}) = {a}° + {b}° = {s}°.",
@@ -193,6 +197,7 @@ i18n:{
   "c.rise":"rise","c.run":"run","c.foot":"foot to wall","c.lad":"ladder","c.h":"height","c.str":"string","c.dom":"domain","c.rng":"range","c.nodom":"no angle: |x| > 1","c.pv":"principal value"
  },
  es:{
+   "sw.nm.sin":"cateto opuesto ÷ lado inclinado (hipotenusa)","sw.nm.cos":"lado sobre el suelo ÷ lado inclinado (hipotenusa)","sw.nm.tan":"altura ÷ longitud sobre el suelo","sw.ex.ramp":"Una rampa de carga sube {X} m por cada 1 m sobre el suelo. ¿Qué inclinación tiene?","sw.ex.ladder":"El pie de una escalera se separa de la pared {X} de su longitud. ¿Qué ángulo forma con el suelo?","sw.ex.kite":"El hilo de una cometa: la altura de la cometa es {X} de la longitud del hilo. ¿Qué ángulo forma el hilo?","sw.ex.calc":"A una calculadora se le pide {f}({X}).","sw.idea":"La trigonometría normal convierte un ángulo en una razón. La <b>inversa</b> (escrita {f}) lo hace <b>al revés</b>: entra una razón, sale un ángulo. Aquí {r} significa {nm}.","sw.none":"Pero el {r} de un ángulo nunca es mayor que 1 ni menor que −1, así que {f}({X}) <b>no tiene respuesta</b>.","sw.tryNone":"Pruébalo: lleva x entre −1 y 1 y mira cómo aparece el ángulo.","sw.ans":"{f}({X}) = <b>{th}°</b>. Comprobación: {r} {th}° = {X}.","sw.other":"Otros ángulos tienen el mismo {r} (como {oth}°), así que la calculadora siempre elige una respuesta acordada, entre {lo} y {hi}.","sw.ladder":"Consejo de seguridad: una escalera es más segura a unos 75° del suelo.","sw.try":"Pruébalo: cambia entre sin⁻¹, cos⁻¹ y tan⁻¹ y mira cómo cambia el ángulo dorado del triángulo.",
   "v.id":"identidad",
   "t5":"Propiedad: sin⁻¹x + cos⁻¹x = 90° (π/2) para todo x en [−1, 1]. Aquí sin⁻¹({x}) + cos⁻¹({x}) = {a}° + {b}° = 90°: los dos ángulos agudos de un mismo triángulo rectángulo.",
   "t5t":"Propiedad: tan⁻¹x + tan⁻¹(1/x) = 90° si x > 0 (y −90° si x < 0). Aquí tan⁻¹({x}) + tan⁻¹({ix}) = {a}° + {b}° = {s}°.",
@@ -228,6 +233,7 @@ i18n:{
   "c.rise":"subida","c.run":"avance","c.foot":"pie a la pared","c.lad":"escalera","c.h":"altura","c.str":"hilo","c.dom":"dominio","c.rng":"rango","c.nodom":"sin ángulo: |x| > 1","c.pv":"valor principal"
  },
  hi:{
+   "sw.nm.sin":"सामने की भुजा ÷ ढलान वाली भुजा (कर्ण)","sw.nm.cos":"ज़मीन के साथ की भुजा ÷ ढलान वाली भुजा (कर्ण)","sw.nm.tan":"ऊँचाई ÷ ज़मीन के साथ लंबाई","sw.ex.ramp":"एक लोडिंग रैंप ज़मीन के साथ हर 1 m पर {X} m ऊपर उठता है। यह कितना खड़ा है?","sw.ex.ladder":"एक सीढ़ी का पैर दीवार से उसकी लंबाई के {X} भाग जितना दूर है। यह ज़मीन से कितना कोण बनाती है?","sw.ex.kite":"पतंग की डोर: पतंग की ऊँचाई डोर की लंबाई का {X} भाग है। डोर कितना कोण बनाती है?","sw.ex.calc":"कैलकुलेटर से {f}({X}) पूछा जाता है।","sw.idea":"सामान्य त्रिकोणमिति एक कोण को अनुपात में बदलती है। <b>प्रतिलोम</b> ({f} लिखा जाता है) इसे <b>उलटा</b> चलाता है: अनुपात अंदर, कोण बाहर। यहाँ {r} का अर्थ है {nm}।","sw.none":"पर किसी कोण का {r} कभी 1 से बड़ा या −1 से छोटा नहीं होता, इसलिए {f}({X}) का <b>कोई उत्तर नहीं</b> है।","sw.tryNone":"करके देखो: x को −1 और 1 के बीच लाओ और देखो कोण दिखाई देता है।","sw.ans":"{f}({X}) = <b>{th}°</b>। जाँच: {r} {th}° = {X}।","sw.other":"दूसरे कोणों का भी वही {r} होता है (जैसे {oth}°), इसलिए कैलकुलेटर हमेशा एक तय उत्तर चुनता है, {lo} और {hi} के बीच।","sw.ladder":"सुरक्षा सुझाव: सीढ़ी ज़मीन से लगभग 75° पर सबसे सुरक्षित होती है।","sw.try":"करके देखो: sin⁻¹, cos⁻¹ और tan⁻¹ के बीच बदलो और देखो त्रिभुज में सुनहरा कोण बदलता है।",
   "v.id":"सर्वसमिका",
   "t5":"गुण: [−1, 1] के हर x के लिए sin⁻¹x + cos⁻¹x = 90° (π/2)। यहाँ sin⁻¹({x}) + cos⁻¹({x}) = {a}° + {b}° = 90°: एक ही समकोण त्रिभुज के दो न्यून कोण।",
   "t5t":"गुण: x > 0 पर tan⁻¹x + tan⁻¹(1/x) = 90° (और x < 0 पर −90°)। यहाँ tan⁻¹({x}) + tan⁻¹({ix}) = {a}° + {b}° = {s}°।",
@@ -263,6 +269,7 @@ i18n:{
   "c.rise":"ऊँचाई","c.run":"क्षैतिज दूरी","c.foot":"दीवार से दूरी","c.lad":"सीढ़ी","c.h":"ऊँचाई","c.str":"डोर","c.dom":"प्रांत","c.rng":"परिसर","c.nodom":"कोई कोण नहीं: |x| > 1","c.pv":"मुख्य मान"
  },
  te:{
+   "sw.nm.sin":"ఎదుటి భుజం ÷ వాలు భుజం (కర్ణం)","sw.nm.cos":"నేల వెంట భుజం ÷ వాలు భుజం (కర్ణం)","sw.nm.tan":"ఎత్తు ÷ నేల వెంట పొడవు","sw.ex.ramp":"ఒక లోడింగ్ ర్యాంప్ నేల వెంట ప్రతి 1 m కి {X} m పైకి లేస్తుంది. అది ఎంత ఏటవాలుగా ఉంది?","sw.ex.ladder":"ఒక నిచ్చెన అడుగు గోడ నుంచి దాని పొడవులో {X} భాగం దూరంలో ఉంది. అది నేలతో ఏ కోణం చేస్తుంది?","sw.ex.kite":"గాలిపటం దారం: గాలిపటం ఎత్తు దారం పొడవులో {X} భాగం. దారం ఏ కోణం చేస్తుంది?","sw.ex.calc":"కాలిక్యులేటర్‌ను {f}({X}) అడుగుతారు.","sw.idea":"సాధారణ త్రికోణమితి ఒక కోణాన్ని నిష్పత్తిగా మారుస్తుంది. <b>విలోమం</b> ({f} అని రాస్తారు) దాన్ని <b>వెనక్కి</b> నడుపుతుంది: నిష్పత్తి లోపలికి, కోణం బయటికి. ఇక్కడ {r} అంటే {nm}.","sw.none":"కానీ ఏ కోణం {r} అయినా ఎప్పుడూ 1 కంటే ఎక్కువ లేదా −1 కంటే తక్కువ కాదు, కాబట్టి {f}({X}) కి <b>సమాధానం లేదు</b>.","sw.tryNone":"ప్రయత్నించు: x ని −1, 1 మధ్యకు తెచ్చి కోణం కనిపించడం చూడు.","sw.ans":"{f}({X}) = <b>{th}°</b>. సరిచూడు: {r} {th}° = {X}.","sw.other":"వేరే కోణాలకూ అదే {r} ఉంటుంది (ఉదా. {oth}°), కాబట్టి కాలిక్యులేటర్ ఎప్పుడూ ఒప్పుకున్న ఒక సమాధానాన్ని {lo}, {hi} మధ్య ఎంచుకుంటుంది.","sw.ladder":"భద్రతా సూచన: నిచ్చెన నేలతో సుమారు 75° వద్ద అత్యంత సురక్షితం.","sw.try":"ప్రయత్నించు: sin⁻¹, cos⁻¹, tan⁻¹ మధ్య మార్చి త్రిభుజంలో బంగారు కోణం మారడం చూడు.",
   "v.id":"సర్వసమీకరణం",
   "t5":"ధర్మం: [−1, 1] లోని ప్రతి x కి sin⁻¹x + cos⁻¹x = 90° (π/2). ఇక్కడ sin⁻¹({x}) + cos⁻¹({x}) = {a}° + {b}° = 90°: ఒకే లంబకోణ త్రిభుజంలోని రెండు అల్పకోణాలు.",
   "t5t":"ధర్మం: x > 0 అయితే tan⁻¹x + tan⁻¹(1/x) = 90° (x < 0 అయితే −90°). ఇక్కడ tan⁻¹({x}) + tan⁻¹({ix}) = {a}° + {b}° = {s}°.",
@@ -298,6 +305,7 @@ i18n:{
   "c.rise":"ఎత్తు","c.run":"అడ్డదూరం","c.foot":"గోడ నుండి దూరం","c.lad":"నిచ్చెన","c.h":"ఎత్తు","c.str":"దారం","c.dom":"ప్రదేశం","c.rng":"వ్యాప్తి","c.nodom":"కోణం లేదు: |x| > 1","c.pv":"ప్రధాన విలువ"
  },
  ta:{
+   "sw.nm.sin":"எதிர்ப் பக்கம் ÷ சாய்வுப் பக்கம் (கர்ணம்)","sw.nm.cos":"தரை வழிப் பக்கம் ÷ சாய்வுப் பக்கம் (கர்ணம்)","sw.nm.tan":"உயரம் ÷ தரை வழி நீளம்","sw.ex.ramp":"ஒரு ஏற்றுச் சரிவு தரை வழியே ஒவ்வொரு 1 m க்கும் {X} m உயர்கிறது. அது எவ்வளவு செங்குத்தானது?","sw.ex.ladder":"ஒரு ஏணியின் அடி சுவரிலிருந்து அதன் நீளத்தில் {X} பங்கு தொலைவில் உள்ளது. அது தரையுடன் என்ன கோணம் அமைக்கிறது?","sw.ex.kite":"பட்டத்தின் நூல்: பட்டத்தின் உயரம் நூலின் நீளத்தில் {X} பங்கு. நூல் என்ன கோணம் அமைக்கிறது?","sw.ex.calc":"கணிப்பானிடம் {f}({X}) கேட்கப்படுகிறது.","sw.idea":"சாதாரண முக்கோணவியல் ஒரு கோணத்தை விகிதமாக மாற்றுகிறது. <b>நேர்மாறு</b> ({f} என எழுதப்படும்) அதை <b>பின்னோக்கி</b> இயக்குகிறது: விகிதம் உள்ளே, கோணம் வெளியே. இங்கு {r} என்றால் {nm}.","sw.none":"ஆனால் ஒரு கோணத்தின் {r} ஒருபோதும் 1 ஐ விடப் பெரியதோ −1 ஐ விடச் சிறியதோ அல்ல, எனவே {f}({X}) க்கு <b>விடை இல்லை</b>.","sw.tryNone":"முயன்று பார்: x ஐ −1 க்கும் 1 க்கும் இடையே கொண்டுவந்து கோணம் தோன்றுவதைப் பார்.","sw.ans":"{f}({X}) = <b>{th}°</b>. சரிபார்ப்பு: {r} {th}° = {X}.","sw.other":"மற்ற கோணங்களுக்கும் அதே {r} உண்டு (எ.கா. {oth}°), எனவே கணிப்பான் எப்போதும் ஒப்புக்கொண்ட ஒரு விடையை {lo} க்கும் {hi} க்கும் இடையே தேர்ந்தெடுக்கிறது.","sw.ladder":"பாதுகாப்புக் குறிப்பு: ஏணி தரையுடன் சுமார் 75° இல் மிகப் பாதுகாப்பானது.","sw.try":"முயன்று பார்: sin⁻¹, cos⁻¹, tan⁻¹ இடையே மாற்றி, முக்கோணத்தில் தங்கக் கோணம் மாறுவதைப் பார்.",
   "v.id":"முற்றொருமை",
   "t5":"பண்பு: [−1, 1] இல் உள்ள ஒவ்வொரு x க்கும் sin⁻¹x + cos⁻¹x = 90° (π/2). இங்கு sin⁻¹({x}) + cos⁻¹({x}) = {a}° + {b}° = 90°: ஒரே செங்கோண முக்கோணத்தின் இரு குறுங்கோணங்கள்.",
   "t5t":"பண்பு: x > 0 எனில் tan⁻¹x + tan⁻¹(1/x) = 90° (x < 0 எனில் −90°). இங்கு tan⁻¹({x}) + tan⁻¹({ix}) = {a}° + {b}° = {s}°.",
@@ -333,6 +341,7 @@ i18n:{
   "c.rise":"உயரம்","c.run":"கிடைமட்டத் தூரம்","c.foot":"சுவரிலிருந்து தூரம்","c.lad":"ஏணி","c.h":"உயரம்","c.str":"நூல்","c.dom":"சார்பகம்","c.rng":"வீச்சு","c.nodom":"கோணம் இல்லை: |x| > 1","c.pv":"முதன்மை மதிப்பு"
  },
  kn:{
+   "sw.nm.sin":"ಎದುರು ಬಾಹು ÷ ಇಳಿಜಾರು ಬಾಹು (ವಿಕರ್ಣ)","sw.nm.cos":"ನೆಲದ ಉದ್ದಕ್ಕಿನ ಬಾಹು ÷ ಇಳಿಜಾರು ಬಾಹು (ವಿಕರ್ಣ)","sw.nm.tan":"ಎತ್ತರ ÷ ನೆಲದ ಉದ್ದಕ್ಕಿನ ಉದ್ದ","sw.ex.ramp":"ಒಂದು ಲೋಡಿಂಗ್ ರ‍್ಯಾಂಪ್ ನೆಲದ ಉದ್ದಕ್ಕೂ ಪ್ರತಿ 1 m ಗೆ {X} m ಏರುತ್ತದೆ. ಅದು ಎಷ್ಟು ಕಡಿದಾಗಿದೆ?","sw.ex.ladder":"ಏಣಿಯ ಪಾದ ಗೋಡೆಯಿಂದ ಅದರ ಉದ್ದದ {X} ಭಾಗದಷ್ಟು ದೂರದಲ್ಲಿದೆ. ಅದು ನೆಲದೊಂದಿಗೆ ಯಾವ ಕೋನ ಮಾಡುತ್ತದೆ?","sw.ex.kite":"ಗಾಳಿಪಟದ ದಾರ: ಗಾಳಿಪಟದ ಎತ್ತರ ದಾರದ ಉದ್ದದ {X} ಭಾಗ. ದಾರ ಯಾವ ಕೋನ ಮಾಡುತ್ತದೆ?","sw.ex.calc":"ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ಗೆ {f}({X}) ಕೇಳಲಾಗುತ್ತದೆ.","sw.idea":"ಸಾಮಾನ್ಯ ತ್ರಿಕೋನಮಿತಿ ಒಂದು ಕೋನವನ್ನು ಅನುಪಾತವಾಗಿ ಬದಲಿಸುತ್ತದೆ. <b>ವಿಲೋಮ</b> ({f} ಎಂದು ಬರೆಯುತ್ತಾರೆ) ಅದನ್ನು <b>ಹಿಮ್ಮುಖವಾಗಿ</b> ನಡೆಸುತ್ತದೆ: ಅನುಪಾತ ಒಳಗೆ, ಕೋನ ಹೊರಗೆ. ಇಲ್ಲಿ {r} ಎಂದರೆ {nm}.","sw.none":"ಆದರೆ ಯಾವುದೇ ಕೋನದ {r} ಎಂದಿಗೂ 1 ಕ್ಕಿಂತ ದೊಡ್ಡದು ಅಥವಾ −1 ಕ್ಕಿಂತ ಚಿಕ್ಕದು ಆಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ {f}({X}) ಗೆ <b>ಉತ್ತರವಿಲ್ಲ</b>.","sw.tryNone":"ಪ್ರಯತ್ನಿಸಿ: x ಅನ್ನು −1 ಮತ್ತು 1 ರ ನಡುವೆ ತಂದು ಕೋನ ಕಾಣಿಸುವುದನ್ನು ನೋಡಿ.","sw.ans":"{f}({X}) = <b>{th}°</b>. ಪರಿಶೀಲನೆ: {r} {th}° = {X}.","sw.other":"ಬೇರೆ ಕೋನಗಳಿಗೂ ಅದೇ {r} ಇರುತ್ತದೆ (ಉದಾ. {oth}°), ಆದ್ದರಿಂದ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಯಾವಾಗಲೂ ಒಪ್ಪಿದ ಒಂದು ಉತ್ತರವನ್ನು {lo} ಮತ್ತು {hi} ನಡುವೆ ಆರಿಸುತ್ತದೆ.","sw.ladder":"ಸುರಕ್ಷತಾ ಸಲಹೆ: ಏಣಿ ನೆಲದೊಂದಿಗೆ ಸುಮಾರು 75° ನಲ್ಲಿ ಅತ್ಯಂತ ಸುರಕ್ಷಿತ.","sw.try":"ಪ್ರಯತ್ನಿಸಿ: sin⁻¹, cos⁻¹ ಮತ್ತು tan⁻¹ ನಡುವೆ ಬದಲಿಸಿ, ತ್ರಿಭುಜದ ಚಿನ್ನದ ಕೋನ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ.",
   "v.id":"ಸರ್ವಸಮತೆ",
   "t5":"ಗುಣ: [−1, 1] ರ ಪ್ರತಿ x ಗೆ sin⁻¹x + cos⁻¹x = 90° (π/2). ಇಲ್ಲಿ sin⁻¹({x}) + cos⁻¹({x}) = {a}° + {b}° = 90°: ಒಂದೇ ಲಂಬಕೋನ ತ್ರಿಭುಜದ ಎರಡು ಲಘುಕೋನಗಳು.",
   "t5t":"ಗುಣ: x > 0 ಆದರೆ tan⁻¹x + tan⁻¹(1/x) = 90° (x < 0 ಆದರೆ −90°). ಇಲ್ಲಿ tan⁻¹({x}) + tan⁻¹({ix}) = {a}° + {b}° = {s}°.",
