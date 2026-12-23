@@ -49,13 +49,15 @@ examples:[
 ],
 calc(p){ fix(p); return cross(p.p1,p.p2); },
 vals(p,r,ex){ fix(p); const M=this; return [[tx('p.p1'),p.p1],[tx('p.p2'),p.p2],[tx('v.r'),r.n.join(' : ')],...[0,1,2,3].map(k=>[cname(M,ex,k),r.n[k]+'/16'])]; },
-simple(p,r,ex){ fix(p); const M=this, out=[], N=k=>exT(M,ex,k), U=a=>uniq(a).join(', ');
-  const C=k=>N(k<2?'A':'a')+' + '+N(k%2?'b':'B'), key=`A = ${N('A')} (a = ${N('a')}), B = ${N('B')} (b = ${N('b')}).`;
-  out.push({pea:`Mendel crosses two pea plants: ${p.p1} × ${p.p2}. ${key}`,guinea:`A breeder crosses two guinea pigs: ${p.p1} × ${p.p2}. ${key}`,tomato:`A farmer crosses two tomato plants: ${p.p1} × ${p.p2}. ${key}`,maize:`A maize (corn) breeder crosses two plants: ${p.p1} × ${p.p2}. ${key}`}[ex.id]||`Cross ${p.p1} × ${p.p2}. ${key}`);
-  out.push('Each <b>gene</b> (an instruction for one trait) has 2 copies, one from each parent; a capital letter wins over a small one. The two genes are passed on <b>independently</b>, like two coin tosses.');
-  out.push(`Each sex cell gets one letter of each gene. Parent 1's carry ${U(r.G1)}; parent 2's carry ${U(r.G2)}. Mixing them gives 16 equally likely boxes.`);
-  out.push(`Out of 16: <b>${r.n[0]}</b> ${C(0)}; ${r.n[1]} ${C(1)}; ${r.n[2]} ${C(2)}; ${r.n[3]} ${C(3)}.`+(r.n.join()==='9,3,3,1'?' This is the famous <b>9 : 3 : 3 : 1</b>.':''));
-  out.push('Try it: change parent 2 (for example to aa bb) and watch the 16 coloured boxes and the gold ratio at the bottom change.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ fix(p); const M=this, out=[], N=k=>exT(M,ex,k), U=a=>uniq(a).join(', '), S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); trait names and genotypes are filled in with {placeholders}.
+  const C=k=>N(k<2?'A':'a')+' + '+N(k%2?'b':'B');
+  out.push(S(['pea','guinea','tomato','maize'].includes(ex.id)?'ex_'+ex.id:'cross',{p1:p.p1,p2:p.p2})+' '+S('key',{A:N('A'),a:N('a'),B:N('B'),b:N('b')}));
+  out.push(S('idea'));
+  out.push(S('gam',{g1:U(r.G1),g2:U(r.G2)}));
+  out.push(S('out16',{n0:r.n[0],c0:C(0),n1:r.n[1],c1:C(1),n2:r.n[2],c2:C(2),n3:r.n[3],c3:C(3)})+(r.n.join()==='9,3,3,1'?' '+S('famous'):''));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ fix(p); const M=this, c0=cname(M,ex,0);
   const k3=p.p1==='Aa Bb'&&p.p2==='Aa Bb'?'t3.9331':(p.p1==='Aa Bb'&&p.p2==='aa bb')||(p.p2==='Aa Bb'&&p.p1==='aa bb')?'t3.test':'t3.ind';
@@ -148,6 +150,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.ex_pea":"Mendel crosses two pea plants: {p1} × {p2}.","sw.ex_guinea":"A breeder crosses two guinea pigs: {p1} × {p2}.","sw.ex_tomato":"A farmer crosses two tomato plants: {p1} × {p2}.","sw.ex_maize":"A maize (corn) breeder crosses two plants: {p1} × {p2}.","sw.cross":"Cross {p1} × {p2}.","sw.key":"A = {A} (a = {a}), B = {B} (b = {b}).","sw.idea":"Each <b>gene</b> (an instruction for one trait) has 2 copies, one from each parent; a capital letter wins over a small one. The two genes are passed on <b>independently</b>, like two coin tosses.","sw.gam":"Each sex cell gets one letter of each gene. Parent 1's carry {g1}; parent 2's carry {g2}. Mixing them gives 16 equally likely boxes.","sw.out16":"Out of 16: <b>{n0}</b> {c0}; {n1} {c1}; {n2} {c2}; {n3} {c3}.","sw.famous":"This is the famous <b>9 : 3 : 3 : 1</b>.","sw.try":"Try it: change parent 2 (for example to aa bb) and watch the 16 coloured boxes and the gold ratio at the bottom change.",
   "name":"Dihybrid Cross (9 : 3 : 3 : 1)",
   "fsub":"two genes on different chromosomes sort into gametes independently",
   "idea":"Each parent makes 4 kinds of gametes (AB, Ab, aB, ab). A 4 × 4 Punnett square shows all 16 equally likely offspring.",
@@ -187,6 +190,7 @@ i18n:{
   "und.testcross":"test cross with {g}","und.pure":"pure lines {g1} × {g2}","und.f2":"hybrids {g} × {g}"
  },
  es:{
+   "sw.ex_pea":"Mendel cruza dos plantas de guisante: {p1} × {p2}.","sw.ex_guinea":"Un criador cruza dos cobayas: {p1} × {p2}.","sw.ex_tomato":"Un agricultor cruza dos tomateras: {p1} × {p2}.","sw.ex_maize":"Un criador de maíz cruza dos plantas: {p1} × {p2}.","sw.cross":"Cruce {p1} × {p2}.","sw.key":"A = {A} (a = {a}), B = {B} (b = {b}).","sw.idea":"Cada <b>gen</b> (una instrucción para un rasgo) tiene 2 copias, una de cada progenitor; la letra mayúscula gana a la minúscula. Los dos genes se heredan de forma <b>independiente</b>, como dos lanzamientos de moneda.","sw.gam":"Cada célula sexual recibe una letra de cada gen. Las del progenitor 1 llevan {g1}; las del progenitor 2 llevan {g2}. Al mezclarlas salen 16 casillas igual de probables.","sw.out16":"De 16: <b>{n0}</b> {c0}; {n1} {c1}; {n2} {c2}; {n3} {c3}.","sw.famous":"Es el famoso <b>9 : 3 : 3 : 1</b>.","sw.try":"Pruébalo: cambia el progenitor 2 (por ejemplo a aa bb) y mira cómo cambian las 16 casillas de colores y la proporción dorada de abajo.",
   "name":"Cruce dihíbrido (9 : 3 : 3 : 1)",
   "fsub":"dos genes en cromosomas distintos se reparten en los gametos de forma independiente",
   "idea":"Cada progenitor forma 4 tipos de gametos (AB, Ab, aB, ab). Un cuadro de Punnett de 4 × 4 muestra los 16 descendientes igual de probables.",
@@ -226,6 +230,7 @@ i18n:{
   "und.testcross":"cruza de prueba con {g}","und.pure":"líneas puras {g1} × {g2}","und.f2":"híbridos {g} × {g}"
  },
  hi:{
+   "sw.ex_pea":"मेंडल मटर के दो पौधों का संकरण करते हैं: {p1} × {p2}।","sw.ex_guinea":"एक प्रजनक दो गिनी पिग का संकरण करता है: {p1} × {p2}।","sw.ex_tomato":"एक किसान टमाटर के दो पौधों का संकरण करता है: {p1} × {p2}।","sw.ex_maize":"मक्का का एक प्रजनक दो पौधों का संकरण करता है: {p1} × {p2}।","sw.cross":"संकरण {p1} × {p2}।","sw.key":"A = {A} (a = {a}), B = {B} (b = {b})।","sw.idea":"हर <b>जीन</b> (एक लक्षण का निर्देश) की 2 प्रतियाँ होती हैं, हर माता-पिता से एक; बड़ा अक्षर छोटे अक्षर पर भारी पड़ता है। दोनों जीन <b>स्वतंत्र रूप से</b> आगे जाते हैं, जैसे दो बार सिक्का उछालना।","sw.gam":"हर युग्मक को हर जीन का एक अक्षर मिलता है। माता-पिता 1 के युग्मक {g1} ले जाते हैं; माता-पिता 2 के {g2}। इन्हें मिलाने से 16 बराबर संभावना वाले खाने बनते हैं।","sw.out16":"16 में से: <b>{n0}</b> {c0}; {n1} {c1}; {n2} {c2}; {n3} {c3}।","sw.famous":"यही प्रसिद्ध <b>9 : 3 : 3 : 1</b> है।","sw.try":"करके देखो: माता-पिता 2 को बदलो (जैसे aa bb) और 16 रंगीन खानों और नीचे के सुनहरे अनुपात को बदलते देखो।",
   "name":"द्विसंकर संकरण (9 : 3 : 3 : 1)",
   "fsub":"अलग-अलग गुणसूत्रों पर स्थित दो जीन युग्मकों में स्वतंत्र रूप से बँटते हैं",
   "idea":"हर जनक 4 प्रकार के युग्मक बनाता है (AB, Ab, aB, ab)। 4 × 4 पनेट वर्ग सभी 16 समान रूप से संभव संततियाँ दिखाता है।",
@@ -265,6 +270,7 @@ i18n:{
   "und.testcross":"{g} के साथ परीक्षार्थ संकरण","und.pure":"शुद्ध वंशक्रम {g1} × {g2}","und.f2":"संकर {g} × {g}"
  },
  te:{
+   "sw.ex_pea":"మెండెల్ రెండు బఠానీ మొక్కలను సంకరణం చేస్తాడు: {p1} × {p2}.","sw.ex_guinea":"ఒక పెంపకందారుడు రెండు గినియా పందులను సంకరణం చేస్తాడు: {p1} × {p2}.","sw.ex_tomato":"ఒక రైతు రెండు టమాటా మొక్కలను సంకరణం చేస్తాడు: {p1} × {p2}.","sw.ex_maize":"మొక్కజొన్న పెంపకందారుడు రెండు మొక్కలను సంకరణం చేస్తాడు: {p1} × {p2}.","sw.cross":"సంకరణం {p1} × {p2}.","sw.key":"A = {A} (a = {a}), B = {B} (b = {b}).","sw.idea":"ప్రతి <b>జన్యువుకు</b> (ఒక లక్షణానికి సూచన) 2 ప్రతులు ఉంటాయి, ఒక్కో తల్లిదండ్రి నుంచి ఒకటి; పెద్ద అక్షరం చిన్న అక్షరంపై గెలుస్తుంది. రెండు జన్యువులు <b>స్వతంత్రంగా</b> అందుతాయి, రెండు నాణేల ఎగరవేతల్లా.","sw.gam":"ప్రతి సంయోగబీజానికి ప్రతి జన్యువు నుంచి ఒక అక్షరం వస్తుంది. తల్లిదండ్రి 1 వాటిలో {g1}; తల్లిదండ్రి 2 వాటిలో {g2}. వీటిని కలిపితే సమాన అవకాశం ఉన్న 16 గదులు వస్తాయి.","sw.out16":"16 లో: <b>{n0}</b> {c0}; {n1} {c1}; {n2} {c2}; {n3} {c3}.","sw.famous":"ఇదే ప్రసిద్ధ <b>9 : 3 : 3 : 1</b>.","sw.try":"ప్రయత్నించు: తల్లిదండ్రి 2 ను మార్చు (ఉదాహరణకు aa bb) మరియు 16 రంగుల గదులు, కింద ఉన్న బంగారు నిష్పత్తి మారడం చూడు.",
   "name":"ద్విసంకరణం (9 : 3 : 3 : 1)",
   "fsub":"వేర్వేరు క్రోమోజోములపై ఉన్న రెండు జన్యువులు సంయోగబీజాలలోకి స్వతంత్రంగా చేరతాయి",
   "idea":"ప్రతి జనకం 4 రకాల సంయోగబీజాలను (AB, Ab, aB, ab) ఏర్పరుస్తుంది. 4 × 4 పన్నెట్ చతురస్రం సమాన సంభావ్యత గల 16 సంతతులను చూపిస్తుంది.",
@@ -304,6 +310,7 @@ i18n:{
   "und.testcross":"{g} తో పరీక్షా సంకరణం","und.pure":"శుద్ధ వంశాలు {g1} × {g2}","und.f2":"సంకరాలు {g} × {g}"
  },
  ta:{
+   "sw.ex_pea":"மெண்டல் இரண்டு பட்டாணிச் செடிகளைக் கலப்பு செய்கிறார்: {p1} × {p2}.","sw.ex_guinea":"ஒரு வளர்ப்பாளர் இரண்டு கினிப் பன்றிகளைக் கலப்பு செய்கிறார்: {p1} × {p2}.","sw.ex_tomato":"ஒரு விவசாயி இரண்டு தக்காளிச் செடிகளைக் கலப்பு செய்கிறார்: {p1} × {p2}.","sw.ex_maize":"ஒரு மக்காச்சோள வளர்ப்பாளர் இரண்டு செடிகளைக் கலப்பு செய்கிறார்: {p1} × {p2}.","sw.cross":"கலப்பு {p1} × {p2}.","sw.key":"A = {A} (a = {a}), B = {B} (b = {b}).","sw.idea":"ஒவ்வொரு <b>மரபணுவுக்கும்</b> (ஒரு பண்புக்கான அறிவுறுத்தல்) 2 படிகள் உண்டு, ஒவ்வொரு பெற்றோரிடமிருந்தும் ஒன்று; பெரிய எழுத்து சிறிய எழுத்தை வெல்லும். இரண்டு மரபணுக்களும் இரண்டு நாணயச் சுண்டல்கள் போல <b>சார்பின்றி</b> கடத்தப்படுகின்றன.","sw.gam":"ஒவ்வொரு இனச்செல்லும் ஒவ்வொரு மரபணுவின் ஒரு எழுத்தைப் பெறுகிறது. பெற்றோர் 1 இன் இனச்செல்கள் {g1}; பெற்றோர் 2 இனவை {g2}. இவற்றைக் கலந்தால் சம வாய்ப்புள்ள 16 கட்டங்கள் கிடைக்கின்றன.","sw.out16":"16 இல்: <b>{n0}</b> {c0}; {n1} {c1}; {n2} {c2}; {n3} {c3}.","sw.famous":"இதுவே புகழ்பெற்ற <b>9 : 3 : 3 : 1</b>.","sw.try":"செய்து பார்: பெற்றோர் 2 ஐ மாற்று (எடுத்துக்காட்டாக aa bb), 16 வண்ணக் கட்டங்களும் கீழே உள்ள தங்க விகிதமும் மாறுவதைப் பார்.",
   "name":"இருபண்புக் கலப்பு (9 : 3 : 3 : 1)",
   "fsub":"வெவ்வேறு குரோமோசோம்களில் உள்ள இரண்டு மரபணுக்கள் இனச்செல்களுக்குள் சார்பின்றிப் பிரிகின்றன",
   "idea":"ஒவ்வொரு பெற்றோரும் 4 வகை இனச்செல்களை (AB, Ab, aB, ab) உருவாக்குகிறது. 4 × 4 பன்னெட் கட்டம் சம வாய்ப்புள்ள 16 சந்ததிகளையும் காட்டுகிறது.",
@@ -343,6 +350,7 @@ i18n:{
   "und.testcross":"{g} உடன் சோதனைக் கலப்பு","und.pure":"தூய வழிகள் {g1} × {g2}","und.f2":"கலப்பினங்கள் {g} × {g}"
  },
  kn:{
+   "sw.ex_pea":"ಮೆಂಡೆಲ್ ಎರಡು ಬಟಾಣಿ ಸಸ್ಯಗಳನ್ನು ಸಂಕರಿಸುತ್ತಾನೆ: {p1} × {p2}.","sw.ex_guinea":"ಒಬ್ಬ ತಳಿಗಾರ ಎರಡು ಗಿನಿ ಹಂದಿಗಳನ್ನು ಸಂಕರಿಸುತ್ತಾನೆ: {p1} × {p2}.","sw.ex_tomato":"ಒಬ್ಬ ರೈತ ಎರಡು ಟೊಮೆಟೊ ಸಸ್ಯಗಳನ್ನು ಸಂಕರಿಸುತ್ತಾನೆ: {p1} × {p2}.","sw.ex_maize":"ಒಬ್ಬ ಮೆಕ್ಕೆಜೋಳ ತಳಿಗಾರ ಎರಡು ಸಸ್ಯಗಳನ್ನು ಸಂಕರಿಸುತ್ತಾನೆ: {p1} × {p2}.","sw.cross":"ಸಂಕರ {p1} × {p2}.","sw.key":"A = {A} (a = {a}), B = {B} (b = {b}).","sw.idea":"ಪ್ರತಿ <b>ಜೀನ್</b> (ಒಂದು ಲಕ್ಷಣದ ಸೂಚನೆ) 2 ಪ್ರತಿಗಳನ್ನು ಹೊಂದಿದೆ, ಪ್ರತಿ ಪೋಷಕರಿಂದ ಒಂದು; ದೊಡ್ಡ ಅಕ್ಷರ ಸಣ್ಣ ಅಕ್ಷರದ ಮೇಲೆ ಗೆಲ್ಲುತ್ತದೆ. ಎರಡು ಜೀನ್‌ಗಳು ಎರಡು ನಾಣ್ಯ ಚಿಮ್ಮುವಿಕೆಗಳಂತೆ <b>ಸ್ವತಂತ್ರವಾಗಿ</b> ಸಾಗುತ್ತವೆ.","sw.gam":"ಪ್ರತಿ ಲಿಂಗಾಣುವಿಗೆ ಪ್ರತಿ ಜೀನ್‌ನ ಒಂದು ಅಕ್ಷರ ಸಿಗುತ್ತದೆ. ಪೋಷಕ 1 ರವು {g1}; ಪೋಷಕ 2 ರವು {g2}. ಇವನ್ನು ಬೆರೆಸಿದರೆ ಸಮಾನ ಸಾಧ್ಯತೆಯ 16 ಚೌಕಗಳು ಸಿಗುತ್ತವೆ.","sw.out16":"16 ರಲ್ಲಿ: <b>{n0}</b> {c0}; {n1} {c1}; {n2} {c2}; {n3} {c3}.","sw.famous":"ಇದೇ ಪ್ರಸಿದ್ಧ <b>9 : 3 : 3 : 1</b>.","sw.try":"ಮಾಡಿ ನೋಡು: ಪೋಷಕ 2 ಅನ್ನು ಬದಲಿಸು (ಉದಾಹರಣೆಗೆ aa bb), 16 ಬಣ್ಣದ ಚೌಕಗಳು ಮತ್ತು ಕೆಳಗಿನ ಚಿನ್ನದ ಅನುಪಾತ ಬದಲಾಗುವುದನ್ನು ನೋಡು.",
   "name":"ದ್ವಿಸಂಕರಣ (9 : 3 : 3 : 1)",
   "fsub":"ಬೇರೆ ಬೇರೆ ವರ್ಣತಂತುಗಳ ಮೇಲಿನ ಎರಡು ಜೀನ್‌ಗಳು ಲಿಂಗಾಣುಗಳಲ್ಲಿ ಸ್ವತಂತ್ರವಾಗಿ ವಿಂಗಡಣೆಯಾಗುತ್ತವೆ",
   "idea":"ಪ್ರತಿ ಪೋಷಕವೂ 4 ಬಗೆಯ ಲಿಂಗಾಣುಗಳನ್ನು (AB, Ab, aB, ab) ರೂಪಿಸುತ್ತದೆ. 4 × 4 ಪನೆಟ್ ಚೌಕವು ಸಮಾನ ಸಂಭವನೀಯತೆಯ 16 ಸಂತತಿಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.",
