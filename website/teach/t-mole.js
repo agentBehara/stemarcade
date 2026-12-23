@@ -24,13 +24,15 @@ examples:[
 ],
 calc(p){ const i=Math.max(0,SUBS.indexOf(p.sub)), M=MM[i], n=p.m/M; return {i,M,n,N:n*NA,yrs:n*NA/3.156e7}; },
 vals(p,r){ const mol=tx('u.mol'); return [[tx('v.sub'),tx('sb.'+r.i)+' ('+p.sub+')'],['m',fmt(p.m)+' g'],[tx('v.M'),fmt(r.M)+' g/'+mol],['n = m ÷ M',num(r.n)+' '+tx('u.n')],['N = n × Nₐ',sci(r.N)+' '+tx('pk.'+r.i)],['Nₐ','6.022 × 10²³']]; },
-simple(p,r,ex){ const s=tx('sb.'+r.i), m=fmt(p.m), k=tx('pk.'+r.i), out=[];
-  out.push(({salt:`You scoop a spoon of salt.`,water:`You pour a glass of water.`,tea:`You stir a spoon of sugar into tea.`,ring:`A diamond ring is pure carbon.`}[ex.id]||'')+` On the board: ${m} g (grams) of ${s}.`);
-  out.push('Particles are too small to count one by one, so chemists count them in packs called <b>moles</b>, like eggs in dozens. One mole is 6.022 × 10²³ particles (6022 followed by 20 zeros).');
-  out.push(`One mole of ${s} has a mass of ${fmt(r.M)} g (its <b>molar mass</b>, found by adding up its atoms: ${MC[r.i]}).`);
-  out.push(`Number of moles = mass ÷ molar mass = ${m} ÷ ${fmt(r.M)} = <b>${num(r.n)} mol</b>`+(r.n<0.01?` (that is ${+r.n.toPrecision(3)} mol).`:'.'));
-  out.push(`Number of particles = ${num(r.n)} × 6.022 × 10²³ = <b>${sci(r.N)}</b> ${k}. Counting one every second would take about ${sci(r.yrs)} years!`);
-  out.push('Try it: pick another substance: heavier particles mean fewer moles in the same mass.');
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const s=tx('sb.'+r.i), m=fmt(p.m), k=tx('pk.'+r.i), out=[], S=(k,v)=>tx('sw.'+k,v);
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); numbers and substances are filled in with {placeholders}.
+  out.push(S('ex_'+(['salt','water','tea','ring'].includes(ex.id)?ex.id:'salt'))+' '+S('board',{m,s}));
+  out.push(S('idea'));
+  out.push(S('mm',{s,M:fmt(r.M),mc:MC[r.i]}));
+  out.push(S(r.n<0.01?'nSmall':'n',{m,M:fmt(r.M),n:num(r.n),p:+r.n.toPrecision(3)}));
+  out.push(S('N',{n:num(r.n),N:sci(r.N),k,yrs:sci(r.yrs)}));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(p.m),M:fmt(r.M),n:num(r.n),s:tx('sb.'+r.i)}),tx('t2',{n:num(r.n),N:sci(r.N),k:tx('pk.'+r.i)}),tx('t3',{y:sci(r.yrs)}),tx('t4.'+ex.id)]; },
 draw(c,W,H,p,r,t,ex){
@@ -114,6 +116,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.ex_salt":"You scoop a spoon of salt.","sw.ex_water":"You pour a glass of water.","sw.ex_tea":"You stir a spoon of sugar into tea.","sw.ex_ring":"A diamond ring is pure carbon.","sw.board":"On the board: {m} g (grams) of {s}.","sw.idea":"Particles are too small to count one by one, so chemists count them in packs called <b>moles</b>, like eggs in dozens. One mole is 6.022 × 10²³ particles (6022 followed by 20 zeros).","sw.mm":"One mole of {s} has a mass of {M} g (its <b>molar mass</b>, found by adding up its atoms: {mc}).","sw.n":"Number of moles = mass ÷ molar mass = {m} ÷ {M} = <b>{n} mol</b>.","sw.nSmall":"Number of moles = mass ÷ molar mass = {m} ÷ {M} = <b>{n} mol</b> (that is {p} mol).","sw.N":"Number of particles = {n} × 6.022 × 10²³ = <b>{N}</b> {k}. Counting one every second would take about {yrs} years!","sw.try":"Try it: pick another substance: heavier particles mean fewer moles in the same mass.",
   "name":"Mole Concept & Molar Mass",
   "fsub":"m = mass (g), M = molar mass (g/mol), Nₐ = 6.022 × 10²³ per mole",
   "idea":"A mole is a counting unit: 6.022 × 10²³ particles. Its mass in grams equals the formula mass, so dividing mass by molar mass counts particles.",
@@ -143,6 +146,7 @@ i18n:{
   "a4":"n = {n} mol, m = {m} g"
  },
  es:{
+   "sw.ex_salt":"Sacas una cucharada de sal.","sw.ex_water":"Sirves un vaso de agua.","sw.ex_tea":"Echas una cucharada de azúcar en el té.","sw.ex_ring":"Un anillo de diamante es carbono puro.","sw.board":"En la pizarra: {m} g (gramos) de {s}.","sw.idea":"Las partículas son demasiado pequeñas para contarlas una a una, así que los químicos las cuentan en paquetes llamados <b>moles</b>, como los huevos por docenas. Un mol son 6.022 × 10²³ partículas (6022 seguido de 20 ceros).","sw.mm":"Un mol de {s} tiene una masa de {M} g (su <b>masa molar</b>, que se halla sumando sus átomos: {mc}).","sw.n":"Número de moles = masa ÷ masa molar = {m} ÷ {M} = <b>{n} mol</b>.","sw.nSmall":"Número de moles = masa ÷ masa molar = {m} ÷ {M} = <b>{n} mol</b> (es decir, {p} mol).","sw.N":"Número de partículas = {n} × 6.022 × 10²³ = <b>{N}</b> {k}. ¡Contando una por segundo tardarías unos {yrs} años!","sw.try":"Pruébalo: elige otra sustancia: partículas más pesadas significan menos moles en la misma masa.",
   "name":"Concepto de mol y masa molar",
   "fsub":"m = masa (g), M = masa molar (g/mol), Nₐ = 6.022 × 10²³ por mol",
   "idea":"El mol es una unidad para contar: 6.022 × 10²³ partículas. Su masa en gramos es igual a la masa de la fórmula, así que masa ÷ masa molar cuenta partículas.",
@@ -172,6 +176,7 @@ i18n:{
   "a4":"n = {n} moles, m = {m} g"
  },
  hi:{
+   "sw.ex_salt":"तुम एक चम्मच नमक लेते हो।","sw.ex_water":"तुम एक गिलास पानी डालते हो।","sw.ex_tea":"तुम चाय में एक चम्मच चीनी घोलते हो।","sw.ex_ring":"हीरे की अंगूठी शुद्ध कार्बन है।","sw.board":"बोर्ड पर: {m} g (ग्राम) {s}।","sw.idea":"कण इतने छोटे हैं कि एक-एक करके गिने नहीं जा सकते, इसलिए रसायनज्ञ उन्हें <b>मोल</b> नाम के पैकेटों में गिनते हैं, जैसे अंडे दर्जन में। एक मोल = 6.022 × 10²³ कण (6022 के बाद 20 शून्य)।","sw.mm":"{s} के एक मोल का द्रव्यमान {M} g है (इसका <b>मोलर द्रव्यमान</b>, जो इसके परमाणुओं को जोड़कर मिलता है: {mc})।","sw.n":"मोलों की संख्या = द्रव्यमान ÷ मोलर द्रव्यमान = {m} ÷ {M} = <b>{n} मोल</b>।","sw.nSmall":"मोलों की संख्या = द्रव्यमान ÷ मोलर द्रव्यमान = {m} ÷ {M} = <b>{n} मोल</b> (यानी {p} मोल)।","sw.N":"कणों की संख्या = {n} × 6.022 × 10²³ = <b>{N}</b> {k}। हर सेकंड एक गिनो तो लगभग {yrs} साल लगेंगे!","sw.try":"करके देखो: दूसरा पदार्थ चुनो: भारी कणों का अर्थ है उसी द्रव्यमान में कम मोल।",
   "name":"मोल संकल्पना और मोलर द्रव्यमान",
   "fsub":"m = द्रव्यमान (g), M = मोलर द्रव्यमान (g/मोल), Nₐ = 6.022 × 10²³ प्रति मोल",
   "idea":"मोल गिनने की इकाई है: 6.022 × 10²³ कण। ग्राम में इसका द्रव्यमान सूत्र द्रव्यमान के बराबर होता है, इसलिए द्रव्यमान ÷ मोलर द्रव्यमान से कण गिने जाते हैं।",
@@ -201,6 +206,7 @@ i18n:{
   "a4":"n = {n} मोल, m = {m} g"
  },
  te:{
+   "sw.ex_salt":"నువ్వు ఒక చెంచా ఉప్పు తీసుకుంటావు.","sw.ex_water":"నువ్వు ఒక గ్లాసు నీరు పోస్తావు.","sw.ex_tea":"నువ్వు టీలో ఒక చెంచా చక్కెర కలుపుతావు.","sw.ex_ring":"వజ్రపు ఉంగరం శుద్ధమైన కార్బన్.","sw.board":"బోర్డుపై: {m} g (గ్రాములు) {s}.","sw.idea":"కణాలు ఒక్కొక్కటిగా లెక్కించలేనంత చిన్నవి, కాబట్టి రసాయన శాస్త్రవేత్తలు వాటిని <b>మోల్‌లు</b> అనే పొట్లాలుగా లెక్కిస్తారు, గుడ్లను డజన్లలో లెక్కించినట్టు. ఒక మోల్ = 6.022 × 10²³ కణాలు (6022 తర్వాత 20 సున్నాలు).","sw.mm":"ఒక మోల్ {s} ద్రవ్యరాశి {M} g (దాని <b>మోలార్ ద్రవ్యరాశి</b>, దాని పరమాణువులను కూడితే వస్తుంది: {mc}).","sw.n":"మోల్‌ల సంఖ్య = ద్రవ్యరాశి ÷ మోలార్ ద్రవ్యరాశి = {m} ÷ {M} = <b>{n} మోల్</b>.","sw.nSmall":"మోల్‌ల సంఖ్య = ద్రవ్యరాశి ÷ మోలార్ ద్రవ్యరాశి = {m} ÷ {M} = <b>{n} మోల్</b> (అంటే {p} మోల్).","sw.N":"కణాల సంఖ్య = {n} × 6.022 × 10²³ = <b>{N}</b> {k}. సెకనుకు ఒకటి లెక్కిస్తే సుమారు {yrs} సంవత్సరాలు పడుతుంది!","sw.try":"ప్రయత్నించు: వేరే పదార్థాన్ని ఎంచుకో: బరువైన కణాలు అంటే అదే ద్రవ్యరాశిలో తక్కువ మోల్‌లు.",
   "name":"మోల్ భావన, మోలార్ ద్రవ్యరాశి",
   "fsub":"m = ద్రవ్యరాశి (g), M = మోలార్ ద్రవ్యరాశి (g/మోల్), Nₐ = ఒక మోల్‌కు 6.022 × 10²³",
   "idea":"మోల్ లెక్కించే ప్రమాణం: 6.022 × 10²³ కణాలు. గ్రాములలో దాని ద్రవ్యరాశి సూత్ర ద్రవ్యరాశికి సమానం, కాబట్టి ద్రవ్యరాశి ÷ మోలార్ ద్రవ్యరాశి కణాలను లెక్కిస్తుంది.",
@@ -230,6 +236,7 @@ i18n:{
   "a4":"n = {n} మోల్, m = {m} g"
  },
  ta:{
+   "sw.ex_salt":"நீ ஒரு கரண்டி உப்பு எடுக்கிறாய்.","sw.ex_water":"நீ ஒரு குவளை நீர் ஊற்றுகிறாய்.","sw.ex_tea":"நீ தேநீரில் ஒரு கரண்டி சர்க்கரை கலக்கிறாய்.","sw.ex_ring":"வைர மோதிரம் தூய கார்பன்.","sw.board":"பலகையில்: {m} g (கிராம்) {s}.","sw.idea":"துகள்கள் ஒவ்வொன்றாக எண்ண முடியாத அளவு சிறியவை, எனவே வேதியியலாளர்கள் அவற்றை <b>மோல்கள்</b> எனப்படும் பொதிகளாக எண்ணுகிறார்கள், முட்டைகளை டஜன்களாக எண்ணுவது போல. ஒரு மோல் = 6.022 × 10²³ துகள்கள் (6022 க்குப் பின் 20 பூஜ்யங்கள்).","sw.mm":"ஒரு மோல் {s} இன் நிறை {M} g (அதன் <b>மோலார் நிறை</b>, அதன் அணுக்களைக் கூட்டினால் கிடைக்கும்: {mc}).","sw.n":"மோல்களின் எண்ணிக்கை = நிறை ÷ மோலார் நிறை = {m} ÷ {M} = <b>{n} மோல்</b>.","sw.nSmall":"மோல்களின் எண்ணிக்கை = நிறை ÷ மோலார் நிறை = {m} ÷ {M} = <b>{n} மோல்</b> (அதாவது {p} மோல்).","sw.N":"துகள்களின் எண்ணிக்கை = {n} × 6.022 × 10²³ = <b>{N}</b> {k}. வினாடிக்கு ஒன்று எண்ணினால் சுமார் {yrs} ஆண்டுகள் ஆகும்!","sw.try":"செய்து பார்: வேறு பொருளைத் தேர்ந்தெடு: கனமான துகள்கள் என்றால் அதே நிறையில் குறைவான மோல்கள்.",
   "name":"மோல் கருத்து மற்றும் மோலார் நிறை",
   "fsub":"m = நிறை (g), M = மோலார் நிறை (g/மோல்), Nₐ = ஒரு மோலுக்கு 6.022 × 10²³",
   "idea":"மோல் என்பது எண்ணும் அலகு: 6.022 × 10²³ துகள்கள். கிராமில் அதன் நிறை வாய்பாட்டு நிறைக்குச் சமம், எனவே நிறை ÷ மோலார் நிறை துகள்களை எண்ணுகிறது.",
@@ -259,6 +266,7 @@ i18n:{
   "a4":"n = {n} மோல், m = {m} g"
  },
  kn:{
+   "sw.ex_salt":"ನೀನು ಒಂದು ಚಮಚ ಉಪ್ಪು ತೆಗೆದುಕೊಳ್ಳುತ್ತೀಯ.","sw.ex_water":"ನೀನು ಒಂದು ಲೋಟ ನೀರು ಸುರಿಯುತ್ತೀಯ.","sw.ex_tea":"ನೀನು ಚಹಾದಲ್ಲಿ ಒಂದು ಚಮಚ ಸಕ್ಕರೆ ಬೆರೆಸುತ್ತೀಯ.","sw.ex_ring":"ವಜ್ರದ ಉಂಗುರ ಶುದ್ಧ ಇಂಗಾಲ.","sw.board":"ಫಲಕದಲ್ಲಿ: {m} g (ಗ್ರಾಂ) {s}.","sw.idea":"ಕಣಗಳು ಒಂದೊಂದಾಗಿ ಎಣಿಸಲಾಗದಷ್ಟು ಚಿಕ್ಕವು, ಆದ್ದರಿಂದ ರಸಾಯನಶಾಸ್ತ್ರಜ್ಞರು ಅವನ್ನು <b>ಮೋಲ್‌ಗಳು</b> ಎಂಬ ಪೊಟ್ಟಣಗಳಲ್ಲಿ ಎಣಿಸುತ್ತಾರೆ, ಮೊಟ್ಟೆಗಳನ್ನು ಡಜನ್‌ಗಳಲ್ಲಿ ಎಣಿಸಿದಂತೆ. ಒಂದು ಮೋಲ್ = 6.022 × 10²³ ಕಣಗಳು (6022 ರ ನಂತರ 20 ಸೊನ್ನೆಗಳು).","sw.mm":"ಒಂದು ಮೋಲ್ {s} ನ ದ್ರವ್ಯರಾಶಿ {M} g (ಅದರ <b>ಮೋಲಾರ್ ದ್ರವ್ಯರಾಶಿ</b>, ಅದರ ಪರಮಾಣುಗಳನ್ನು ಕೂಡಿಸಿದರೆ ಸಿಗುತ್ತದೆ: {mc}).","sw.n":"ಮೋಲ್‌ಗಳ ಸಂಖ್ಯೆ = ದ್ರವ್ಯರಾಶಿ ÷ ಮೋಲಾರ್ ದ್ರವ್ಯರಾಶಿ = {m} ÷ {M} = <b>{n} ಮೋಲ್</b>.","sw.nSmall":"ಮೋಲ್‌ಗಳ ಸಂಖ್ಯೆ = ದ್ರವ್ಯರಾಶಿ ÷ ಮೋಲಾರ್ ದ್ರವ್ಯರಾಶಿ = {m} ÷ {M} = <b>{n} ಮೋಲ್</b> (ಅಂದರೆ {p} ಮೋಲ್).","sw.N":"ಕಣಗಳ ಸಂಖ್ಯೆ = {n} × 6.022 × 10²³ = <b>{N}</b> {k}. ಸೆಕೆಂಡಿಗೆ ಒಂದರಂತೆ ಎಣಿಸಿದರೆ ಸುಮಾರು {yrs} ವರ್ಷಗಳು ಬೇಕು!","sw.try":"ಮಾಡಿ ನೋಡು: ಬೇರೆ ವಸ್ತುವನ್ನು ಆರಿಸು: ಭಾರವಾದ ಕಣಗಳು ಎಂದರೆ ಅದೇ ದ್ರವ್ಯರಾಶಿಯಲ್ಲಿ ಕಡಿಮೆ ಮೋಲ್‌ಗಳು.",
   "name":"ಮೋಲ್ ಪರಿಕಲ್ಪನೆ ಮತ್ತು ಮೋಲಾರ್ ರಾಶಿ",
   "fsub":"m = ರಾಶಿ (g), M = ಮೋಲಾರ್ ರಾಶಿ (g/ಮೋಲ್), Nₐ = ಪ್ರತಿ ಮೋಲ್‌ಗೆ 6.022 × 10²³",
   "idea":"ಮೋಲ್ ಎಣಿಸುವ ಏಕಮಾನ: 6.022 × 10²³ ಕಣಗಳು. ಗ್ರಾಂನಲ್ಲಿ ಅದರ ರಾಶಿ ಸೂತ್ರ ರಾಶಿಗೆ ಸಮ, ಆದ್ದರಿಂದ ರಾಶಿ ÷ ಮೋಲಾರ್ ರಾಶಿ ಕಣಗಳನ್ನು ಎಣಿಸುತ್ತದೆ.",
