@@ -23,3 +23,8 @@ the `simpleL` line above it, and the `"sw.*"` keys in each language block of its
    `node tools/simple-dump.js <id> --lang=<l>` for es hi te ta kn — read them: no `{…}` left, no English sentences, no "(no simple box)".
 Skip topics marked `enOnly:true` (English-only by the owner's choice). Only edit your listed files. Do not commit.
 Use your own scratch folder. Report: ids done, any topic where translation was hard or a term was unclear.
+
+## Save progress often (owner's rule, Dec 2026)
+After every 5 topics that pass ALL checks, commit and push only those topic files:
+`git add website/teach/t-<id>.js ... && git commit -m "Simple words translated: <ids>" && git -c push.negotiate=true push origin HEAD:main`
+Never commit kw-*/index.js or another builder's files, never a half-done topic. On index.lock or a rejected push: wait 20 s, `git pull --rebase origin main`, retry. Releases (release.sh) are done only by the coordinator at the end.
