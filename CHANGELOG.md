@@ -78,3 +78,8 @@ First complete release of STEM Arcade (Physics room).
 ## v2.0.5 — Grades 11-12 simple words complete in 6 languages
 - Grades 11–12 complete: "In simple words" is now in all 6 languages (English, Spanish, Hindi, Telugu, Tamil, Kannada) on every topic that starts in grades 11–12 — calculus, statistics, matrices, complex numbers, organic, physical and inorganic chemistry, electricity, magnetism, waves, modern physics, genetics, physiology, ecology and computer science.
 - Grades 6–8 were already complete; 18 grade 9–10 topics done so far, the rest in progress.
+
+## v2.1.0 — Simple words on every topic in 6 languages
+- "In simple words" is now in all 6 languages (English, Spanish, Hindi, Telugu, Tamil, Kannada) on all 440 translatable Teacher Board topics — every grade from 6 to 12 and every subject. The 14 newest Earth & Space topics stay English-only.
+- Last batch: the remaining grade 9–10 topics (momentum, molarity, transformers, trig equations and identities, titration, telescopes, Snell's law, nuclear physics, kidney, membranes and more).
+- Test tool: readout values like "t = 1.5" are no longer mistaken for missing translation keys.
