@@ -27,15 +27,16 @@ calc(p){ const i=Math.max(0,GAS.indexOf(p.gas)), M=MM[i], Vm=VM[Math.max(0,COND.
 vals(p,r){ const mol=tx('u.mol');
   return [[tx('v.gas'),tx('g.'+r.i)+' ('+p.gas+')'],['M',fmt(r.M)+' g/'+mol],['Vₘ',fmt(r.Vm)+' L/'+mol],['n = m ÷ M',num(r.n)+' '+tx('u.n')],
     ['V = n × Vₘ',num(r.V)+' L'+(r.V>=1000?' = '+num(r.V/1000)+' m³':'')],[tx('v.rho'),fmt(r.rho,2)+' g/L ('+tx('v.air',{a:fmt(r.air,2)})+')']]; },
-simple(p,r,ex){ const g=tx('g.'+r.i), m=fmt(p.m), T=r.Vm===22.4?'0 °C':'room temperature (20 °C)', out=[];
-  out.push(({lpg:'A home cooking-gas cylinder',balloon:'A party balloon',fire:'A fire extinguisher',oxygen:'A hospital oxygen cylinder'}[ex.id]||'A container')+` holds ${m} g (grams) of ${g}. How much space would it fill as a gas, at normal air pressure?`);
-  out.push(`One <b>mole</b> (a chemist's pack of particles) of <b>any</b> gas fills the same space: ${fmt(r.Vm)} L (litres) at ${T}, because gas particles are tiny and far apart.`);
-  out.push(`Moles: ${m} g ÷ ${fmt(r.M)} g (the mass of one mole of ${g}) = <b>${num(r.n)} mol</b>.`);
+simpleL:['en','es','hi','te','ta','kn'],
+simple(p,r,ex){ const g=tx('g.'+r.i), m=fmt(p.m), out=[], S=(k,v)=>tx('sw.'+k,v), T=r.Vm===22.4?S('t0'):S('tRoom');
+  // Every sentence is a translatable key "sw.*" in i18n (all 6 languages); gas names come from the topic's g.* keys.
+  out.push(S(['lpg','balloon','fire','oxygen'].includes(ex.id)?'in_'+ex.id:'in_def',{m,g}));
+  out.push(S('idea',{vm:fmt(r.Vm),t:T}));
+  out.push(S('moles',{m,mm:fmt(r.M),g,n:num(r.n)}));
   const nR=parseFloat(num(r.n).replace(/,/g,'')), eq=/×/.test(num(r.n))||Math.abs(nR*r.Vm-r.V)>r.V*0.0005?'≈':'=';
-  out.push(`Space: ${num(r.n)} × ${fmt(r.Vm)} L ${eq} <b>${num(r.V)} L</b>`+(r.V>=1000?` = ${num(r.V/1000)} m³ (a box 1 m on each side holds 1,000 L).`:'.'));
-  out.push(`Each litre of ${g} weighs ${fmt(r.rho,2)} g, and air weighs ${fmt(r.air,2)} g. `+(r.rho<r.air?'It is lighter than air, so it <b>rises</b>.':'It is heavier than air, so it <b>sinks</b> and spreads along the floor.')
-    +(ex.id==='lpg'&&r.rho>=r.air?' A leak collects low down: open the windows and never use a flame.':''));
-  out.push('Try it: pick a different gas and watch the volume change.');
+  out.push(S(r.V>=1000?'spaceBig':'space',{n:num(r.n),vm:fmt(r.Vm),eq,v:num(r.V),m3:num(r.V/1000)}));
+  out.push(S('dens',{g,rho:fmt(r.rho,2),air:fmt(r.air,2)})+' '+S(r.rho<r.air?'rise':'sink')+(ex.id==='lpg'&&r.rho>=r.air?' '+S('leak'):''));
+  out.push(S('try'));
   return out; },
 talk(p,r,ex){ return [tx('t1',{m:fmt(p.m),M:fmt(r.M),n:num(r.n),V:num(r.V),Vm:fmt(r.Vm),s:tx('g.'+r.i)}),
     tx(r.rho<r.air?'t2l':'t2h',{r:fmt(r.rho,2),a:fmt(r.air,2),s:tx('g.'+r.i)}),
@@ -119,6 +120,7 @@ tests:[
 ],
 i18n:{
  en:{
+   "sw.t0":"0 °C","sw.tRoom":"room temperature (20 °C)","sw.in_lpg":"A home cooking-gas cylinder holds {m} g (grams) of {g}. How much space would it fill as a gas, at normal air pressure?","sw.in_balloon":"A party balloon holds {m} g (grams) of {g}. How much space would it fill as a gas, at normal air pressure?","sw.in_fire":"A fire extinguisher holds {m} g (grams) of {g}. How much space would it fill as a gas, at normal air pressure?","sw.in_oxygen":"A hospital oxygen cylinder holds {m} g (grams) of {g}. How much space would it fill as a gas, at normal air pressure?","sw.in_def":"A container holds {m} g (grams) of {g}. How much space would it fill as a gas, at normal air pressure?","sw.idea":"One <b>mole</b> (a chemist's pack of particles) of <b>any</b> gas fills the same space: {vm} L (litres) at {t}, because gas particles are tiny and far apart.","sw.moles":"Moles: {m} g ÷ {mm} g (the mass of one mole of {g}) = <b>{n} mol</b>.","sw.space":"Space: {n} × {vm} L {eq} <b>{v} L</b>.","sw.spaceBig":"Space: {n} × {vm} L {eq} <b>{v} L</b> = {m3} m³ (a box 1 m on each side holds 1,000 L).","sw.dens":"Each litre of {g} weighs {rho} g, and air weighs {air} g.","sw.rise":"It is lighter than air, so it <b>rises</b>.","sw.sink":"It is heavier than air, so it <b>sinks</b> and spreads along the floor.","sw.leak":"A leak collects low down: open the windows and never use a flame.","sw.try":"Try it: pick a different gas and watch the volume change.",
   "name":"Molar Volume of Gases",
   "fsub":"one mole of any gas fills 22.4 L at 0 °C and 24 L at room temperature (20 °C), both at normal air pressure",
   "idea":"Equal volumes of gases at the same temperature and pressure hold equal numbers of particles (Avogadro). So one mole of any gas, light or heavy, takes up the same volume.",
@@ -144,6 +146,7 @@ i18n:{
   "a4":"Oxygen, by {d} g"
  },
  es:{
+   "sw.t0":"0 °C","sw.tRoom":"temperatura ambiente (20 °C)","sw.in_lpg":"Una bombona de gas de cocina contiene {m} g (gramos) de {g}. ¿Cuánto espacio ocuparía como gas, a la presión normal del aire?","sw.in_balloon":"Un globo de fiesta contiene {m} g (gramos) de {g}. ¿Cuánto espacio ocuparía como gas, a la presión normal del aire?","sw.in_fire":"Un extintor contiene {m} g (gramos) de {g}. ¿Cuánto espacio ocuparía como gas, a la presión normal del aire?","sw.in_oxygen":"Una bombona de oxígeno de hospital contiene {m} g (gramos) de {g}. ¿Cuánto espacio ocuparía como gas, a la presión normal del aire?","sw.in_def":"Un recipiente contiene {m} g (gramos) de {g}. ¿Cuánto espacio ocuparía como gas, a la presión normal del aire?","sw.idea":"Un <b>mol</b> (el paquete de partículas de los químicos) de <b>cualquier</b> gas ocupa el mismo espacio: {vm} L (litros) a {t}, porque las partículas de gas son diminutas y están muy separadas.","sw.moles":"Moles: {m} g ÷ {mm} g (la masa de un mol de {g}) = <b>{n} mol</b>.","sw.space":"Espacio: {n} × {vm} L {eq} <b>{v} L</b>.","sw.spaceBig":"Espacio: {n} × {vm} L {eq} <b>{v} L</b> = {m3} m³ (una caja de 1 m de lado cabe 1,000 L).","sw.dens":"Cada litro de {g} pesa {rho} g, y el aire pesa {air} g.","sw.rise":"Es más ligero que el aire, así que <b>sube</b>.","sw.sink":"Es más pesado que el aire, así que <b>baja</b> y se extiende por el suelo.","sw.leak":"Una fuga se acumula abajo: abre las ventanas y nunca uses una llama.","sw.try":"Pruébalo: elige otro gas y mira cómo cambia el volumen.",
   "name":"Volumen molar de los gases",
   "fsub":"un mol de cualquier gas ocupa 22.4 L a 0 °C y 24 L a temperatura ambiente (20 °C), ambos a la presión normal del aire",
   "idea":"Volúmenes iguales de gases a la misma temperatura y presión contienen el mismo número de partículas (Avogadro). Así, un mol de cualquier gas, ligero o pesado, ocupa el mismo volumen.",
@@ -169,6 +172,7 @@ i18n:{
   "a4":"El oxígeno, por {d} g"
  },
  hi:{
+   "sw.t0":"0 °C","sw.tRoom":"कमरे के ताप (20 °C)","sw.in_lpg":"घर का रसोई गैस सिलेंडर में {m} g (ग्राम) {g} है। सामान्य वायु दाब पर गैस के रूप में यह कितनी जगह घेरेगी?","sw.in_balloon":"पार्टी का गुब्बारा में {m} g (ग्राम) {g} है। सामान्य वायु दाब पर गैस के रूप में यह कितनी जगह घेरेगी?","sw.in_fire":"अग्निशामक में {m} g (ग्राम) {g} है। सामान्य वायु दाब पर गैस के रूप में यह कितनी जगह घेरेगी?","sw.in_oxygen":"अस्पताल का ऑक्सीजन सिलेंडर में {m} g (ग्राम) {g} है। सामान्य वायु दाब पर गैस के रूप में यह कितनी जगह घेरेगी?","sw.in_def":"एक बर्तन में {m} g (ग्राम) {g} है। सामान्य वायु दाब पर गैस के रूप में यह कितनी जगह घेरेगी?","sw.idea":"<b>किसी भी</b> गैस का एक <b>मोल</b> (रसायनज्ञ का कणों का पैकेट) उतनी ही जगह घेरता है: {t} पर {vm} L (लीटर), क्योंकि गैस के कण बहुत छोटे और दूर-दूर होते हैं।","sw.moles":"मोल: {m} g ÷ {mm} g ({g} के एक मोल का द्रव्यमान) = <b>{n} मोल</b>।","sw.space":"जगह: {n} × {vm} L {eq} <b>{v} L</b>।","sw.spaceBig":"जगह: {n} × {vm} L {eq} <b>{v} L</b> = {m3} m³ (हर ओर 1 m वाले डिब्बे में 1,000 L आता है)।","sw.dens":"{g} का हर लीटर {rho} g का है, और हवा का {air} g।","sw.rise":"यह हवा से हल्की है, इसलिए <b>ऊपर उठती</b> है।","sw.sink":"यह हवा से भारी है, इसलिए <b>नीचे बैठती</b> है और फ़र्श पर फैलती है।","sw.leak":"रिसाव नीचे जमा होता है: खिड़कियाँ खोलो और कभी लौ मत जलाओ।","sw.try":"करके देखो: दूसरी गैस चुनो और आयतन बदलते देखो।",
   "name":"गैसों का मोलर आयतन",
   "fsub":"किसी भी गैस का एक मोल 0 °C पर 22.4 L और कमरे के ताप (20 °C) पर 24 L घेरता है, दोनों सामान्य वायुदाब पर",
   "idea":"समान ताप और दाब पर गैसों के समान आयतन में कणों की संख्या समान होती है (आवोगाद्रो)। इसलिए किसी भी गैस का एक मोल, हल्की हो या भारी, उतना ही आयतन घेरता है।",
@@ -194,6 +198,7 @@ i18n:{
   "a4":"ऑक्सीजन, {d} g अधिक"
  },
  te:{
+   "sw.t0":"0 °C","sw.tRoom":"గది ఉష్ణోగ్రత (20 °C)","sw.in_lpg":"ఇంటి వంట గ్యాస్ సిలిండర్ లో {m} g (గ్రాములు) {g} ఉంది. సాధారణ గాలి పీడనం వద్ద వాయువుగా అది ఎంత స్థలం ఆక్రమిస్తుంది?","sw.in_balloon":"పార్టీ బెలూన్ లో {m} g (గ్రాములు) {g} ఉంది. సాధారణ గాలి పీడనం వద్ద వాయువుగా అది ఎంత స్థలం ఆక్రమిస్తుంది?","sw.in_fire":"అగ్నిమాపక యంత్రం లో {m} g (గ్రాములు) {g} ఉంది. సాధారణ గాలి పీడనం వద్ద వాయువుగా అది ఎంత స్థలం ఆక్రమిస్తుంది?","sw.in_oxygen":"ఆసుపత్రి ఆక్సిజన్ సిలిండర్ లో {m} g (గ్రాములు) {g} ఉంది. సాధారణ గాలి పీడనం వద్ద వాయువుగా అది ఎంత స్థలం ఆక్రమిస్తుంది?","sw.in_def":"ఒక పాత్ర లో {m} g (గ్రాములు) {g} ఉంది. సాధారణ గాలి పీడనం వద్ద వాయువుగా అది ఎంత స్థలం ఆక్రమిస్తుంది?","sw.idea":"<b>ఏ</b> వాయువు ఒక <b>మోల్</b> (రసాయన శాస్త్రవేత్తల కణాల పొట్లం) అయినా ఒకే స్థలం ఆక్రమిస్తుంది: {t} వద్ద {vm} L (లీటర్లు), ఎందుకంటే వాయు కణాలు చాలా చిన్నవి, దూరదూరంగా ఉంటాయి.","sw.moles":"మోల్‌లు: {m} g ÷ {mm} g ({g} ఒక మోల్ ద్రవ్యరాశి) = <b>{n} మోల్</b>.","sw.space":"స్థలం: {n} × {vm} L {eq} <b>{v} L</b>.","sw.spaceBig":"స్థలం: {n} × {vm} L {eq} <b>{v} L</b> = {m3} m³ (ప్రతి వైపు 1 m ఉన్న పెట్టెలో 1,000 L పడుతుంది).","sw.dens":"ప్రతి లీటరు {g} బరువు {rho} g, గాలి బరువు {air} g.","sw.rise":"ఇది గాలి కంటే తేలిక, కాబట్టి <b>పైకి లేస్తుంది</b>.","sw.sink":"ఇది గాలి కంటే బరువు, కాబట్టి <b>కిందికి దిగి</b> నేల వెంట వ్యాపిస్తుంది.","sw.leak":"లీకైన వాయువు కింద పోగవుతుంది: కిటికీలు తెరువు, ఎప్పుడూ మంట వెలిగించకు.","sw.try":"ప్రయత్నించు: వేరే వాయువు ఎంచుకుని, ఘనపరిమాణం మారడం చూడు.",
   "name":"వాయువుల మోలార్ ఘనపరిమాణం",
   "fsub":"ఏ వాయువు ఒక మోల్ అయినా 0 °C వద్ద 22.4 L, గది ఉష్ణోగ్రత (20 °C) వద్ద 24 L ఆక్రమిస్తుంది, రెండూ సాధారణ వాయు పీడనం వద్ద",
   "idea":"ఒకే ఉష్ణోగ్రత, పీడనం వద్ద వాయువుల సమాన ఘనపరిమాణాల్లో సమాన సంఖ్యలో కణాలు ఉంటాయి (అవగాడ్రో). కాబట్టి తేలికైనా బరువైనా ఏ వాయువు ఒక మోల్ అయినా అదే ఘనపరిమాణం ఆక్రమిస్తుంది.",
@@ -219,6 +224,7 @@ i18n:{
   "a4":"ఆక్సిజన్, {d} g ఎక్కువ"
  },
  ta:{
+   "sw.t0":"0 °C","sw.tRoom":"அறை வெப்பநிலை (20 °C)","sw.in_lpg":"வீட்டுச் சமையல் எரிவாயு உருளை {m} g (கிராம்) {g} கொண்டுள்ளது. சாதாரணக் காற்று அழுத்தத்தில் வாயுவாக அது எவ்வளவு இடத்தை நிரப்பும்?","sw.in_balloon":"விழா பலூன் {m} g (கிராம்) {g} கொண்டுள்ளது. சாதாரணக் காற்று அழுத்தத்தில் வாயுவாக அது எவ்வளவு இடத்தை நிரப்பும்?","sw.in_fire":"தீயணைப்புக் கருவி {m} g (கிராம்) {g} கொண்டுள்ளது. சாதாரணக் காற்று அழுத்தத்தில் வாயுவாக அது எவ்வளவு இடத்தை நிரப்பும்?","sw.in_oxygen":"மருத்துவமனை ஆக்சிஜன் உருளை {m} g (கிராம்) {g} கொண்டுள்ளது. சாதாரணக் காற்று அழுத்தத்தில் வாயுவாக அது எவ்வளவு இடத்தை நிரப்பும்?","sw.in_def":"ஒரு கொள்கலன் {m} g (கிராம்) {g} கொண்டுள்ளது. சாதாரணக் காற்று அழுத்தத்தில் வாயுவாக அது எவ்வளவு இடத்தை நிரப்பும்?","sw.idea":"<b>எந்த</b> வாயுவின் ஒரு <b>மோல்</b> (வேதியியலாளரின் துகள் பொதி) ஆனாலும் ஒரே இடத்தை நிரப்புகிறது: {t} நிலையில் {vm} L (லிட்டர்), ஏனெனில் வாயுத் துகள்கள் மிகச் சிறியவை, தொலைவில் உள்ளவை.","sw.moles":"மோல்கள்: {m} g ÷ {mm} g ({g} ஒரு மோலின் நிறை) = <b>{n} மோல்</b>.","sw.space":"இடம்: {n} × {vm} L {eq} <b>{v} L</b>.","sw.spaceBig":"இடம்: {n} × {vm} L {eq} <b>{v} L</b> = {m3} m³ (ஒவ்வொரு பக்கமும் 1 m உள்ள பெட்டியில் 1,000 L கொள்ளும்).","sw.dens":"ஒவ்வொரு லிட்டர் {g} எடையும் {rho} g, காற்றின் எடை {air} g.","sw.rise":"இது காற்றை விட லேசானது, எனவே <b>மேலே எழுகிறது</b>.","sw.sink":"இது காற்றை விடக் கனமானது, எனவே <b>கீழே இறங்கி</b> தரையில் பரவுகிறது.","sw.leak":"கசிவு கீழே தேங்குகிறது: ஜன்னல்களைத் திற, ஒருபோதும் தீயைப் பயன்படுத்தாதே.","sw.try":"செய்து பார்: வேறு வாயுவைத் தேர்ந்தெடுத்து, கனஅளவு மாறுவதைப் பார்.",
   "name":"வாயுக்களின் மோலார் கனஅளவு",
   "fsub":"எந்த வாயுவின் ஒரு மோலும் 0 °C இல் 22.4 L, அறை வெப்பநிலையில் (20 °C) 24 L இடம் பிடிக்கும், இரண்டும் இயல்பான காற்று அழுத்தத்தில்",
   "idea":"ஒரே வெப்பநிலை, அழுத்தத்தில் சம கனஅளவு வாயுக்களில் சம எண்ணிக்கை துகள்கள் இருக்கும் (அவகாட்ரோ). எனவே இலேசானதோ கனமானதோ, எந்த வாயுவின் ஒரு மோலும் அதே கனஅளவை எடுக்கும்.",
@@ -244,6 +250,7 @@ i18n:{
   "a4":"ஆக்சிஜன், {d} g அதிகம்"
  },
  kn:{
+   "sw.t0":"0 °C","sw.tRoom":"ಕೋಣೆಯ ತಾಪ (20 °C)","sw.in_lpg":"ಮನೆಯ ಅಡುಗೆ ಅನಿಲ ಸಿಲಿಂಡರ್ {m} g (ಗ್ರಾಂ) {g} ಹೊಂದಿದೆ. ಸಾಮಾನ್ಯ ಗಾಳಿಯ ಒತ್ತಡದಲ್ಲಿ ಅನಿಲವಾಗಿ ಅದು ಎಷ್ಟು ಜಾಗ ತುಂಬುತ್ತದೆ?","sw.in_balloon":"ಹಬ್ಬದ ಬಲೂನ್ {m} g (ಗ್ರಾಂ) {g} ಹೊಂದಿದೆ. ಸಾಮಾನ್ಯ ಗಾಳಿಯ ಒತ್ತಡದಲ್ಲಿ ಅನಿಲವಾಗಿ ಅದು ಎಷ್ಟು ಜಾಗ ತುಂಬುತ್ತದೆ?","sw.in_fire":"ಅಗ್ನಿಶಾಮಕ {m} g (ಗ್ರಾಂ) {g} ಹೊಂದಿದೆ. ಸಾಮಾನ್ಯ ಗಾಳಿಯ ಒತ್ತಡದಲ್ಲಿ ಅನಿಲವಾಗಿ ಅದು ಎಷ್ಟು ಜಾಗ ತುಂಬುತ್ತದೆ?","sw.in_oxygen":"ಆಸ್ಪತ್ರೆಯ ಆಕ್ಸಿಜನ್ ಸಿಲಿಂಡರ್ {m} g (ಗ್ರಾಂ) {g} ಹೊಂದಿದೆ. ಸಾಮಾನ್ಯ ಗಾಳಿಯ ಒತ್ತಡದಲ್ಲಿ ಅನಿಲವಾಗಿ ಅದು ಎಷ್ಟು ಜಾಗ ತುಂಬುತ್ತದೆ?","sw.in_def":"ಒಂದು ಪಾತ್ರೆ {m} g (ಗ್ರಾಂ) {g} ಹೊಂದಿದೆ. ಸಾಮಾನ್ಯ ಗಾಳಿಯ ಒತ್ತಡದಲ್ಲಿ ಅನಿಲವಾಗಿ ಅದು ಎಷ್ಟು ಜಾಗ ತುಂಬುತ್ತದೆ?","sw.idea":"<b>ಯಾವುದೇ</b> ಅನಿಲದ ಒಂದು <b>ಮೋಲ್</b> (ರಸಾಯನಶಾಸ್ತ್ರಜ್ಞರ ಕಣಗಳ ಪೊಟ್ಟಣ) ಒಂದೇ ಜಾಗ ತುಂಬುತ್ತದೆ: {t} ಸ್ಥಿತಿಯಲ್ಲಿ {vm} L (ಲೀಟರ್), ಏಕೆಂದರೆ ಅನಿಲ ಕಣಗಳು ತುಂಬಾ ಚಿಕ್ಕವು, ದೂರ ದೂರ ಇರುತ್ತವೆ.","sw.moles":"ಮೋಲ್‌ಗಳು: {m} g ÷ {mm} g ({g} ಒಂದು ಮೋಲ್‌ನ ರಾಶಿ) = <b>{n} ಮೋಲ್</b>.","sw.space":"ಜಾಗ: {n} × {vm} L {eq} <b>{v} L</b>.","sw.spaceBig":"ಜಾಗ: {n} × {vm} L {eq} <b>{v} L</b> = {m3} m³ (ಪ್ರತಿ ಬದಿ 1 m ಇರುವ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ 1,000 L ಹಿಡಿಸುತ್ತದೆ).","sw.dens":"ಪ್ರತಿ ಲೀಟರ್ {g} ತೂಕ {rho} g, ಗಾಳಿಯ ತೂಕ {air} g.","sw.rise":"ಇದು ಗಾಳಿಗಿಂತ ಹಗುರ, ಆದ್ದರಿಂದ <b>ಮೇಲೇರುತ್ತದೆ</b>.","sw.sink":"ಇದು ಗಾಳಿಗಿಂತ ಭಾರ, ಆದ್ದರಿಂದ <b>ಕೆಳಗಿಳಿದು</b> ನೆಲದ ಮೇಲೆ ಹರಡುತ್ತದೆ.","sw.leak":"ಸೋರಿಕೆ ಕೆಳಗೆ ಶೇಖರವಾಗುತ್ತದೆ: ಕಿಟಕಿಗಳನ್ನು ತೆರೆ, ಎಂದಿಗೂ ಬೆಂಕಿ ಬಳಸಬೇಡ.","sw.try":"ಮಾಡಿ ನೋಡು: ಬೇರೆ ಅನಿಲ ಆರಿಸಿ, ಘನಫಲ ಬದಲಾಗುವುದನ್ನು ನೋಡು.",
   "name":"ಅನಿಲಗಳ ಮೋಲಾರ್ ಗಾತ್ರ",
   "fsub":"ಯಾವುದೇ ಅನಿಲದ ಒಂದು ಮೋಲ್ 0 °C ನಲ್ಲಿ 22.4 L, ಕೊಠಡಿ ತಾಪದಲ್ಲಿ (20 °C) 24 L ಆಕ್ರಮಿಸುತ್ತದೆ, ಎರಡೂ ಸಾಮಾನ್ಯ ವಾಯು ಒತ್ತಡದಲ್ಲಿ",
   "idea":"ಒಂದೇ ತಾಪ ಮತ್ತು ಒತ್ತಡದಲ್ಲಿ ಸಮ ಗಾತ್ರದ ಅನಿಲಗಳಲ್ಲಿ ಸಮ ಸಂಖ್ಯೆಯ ಕಣಗಳಿರುತ್ತವೆ (ಅವೊಗಾಡ್ರೊ). ಆದ್ದರಿಂದ ಹಗುರವಾಗಲಿ ಭಾರವಾಗಲಿ, ಯಾವುದೇ ಅನಿಲದ ಒಂದು ಮೋಲ್ ಅದೇ ಗಾತ್ರ ಆಕ್ರಮಿಸುತ್ತದೆ.",
