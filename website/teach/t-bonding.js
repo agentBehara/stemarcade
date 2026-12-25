@@ -39,7 +39,7 @@ examples:[
   {id:'ice',set:{cmp:'H₂O'}},
   {id:'hcl',set:{cmp:'H'+WJ+'Cl'}}
 ],
-calc(p){ const i=Math.max(0,F.indexOf(p.cmp)), c=C[i], d=Math.abs(EN[c[2]]-EN[c[3]]); return {i,c,d,k:c[1]?'i':kind(d)}; },
+calc(p){ const i=Math.max(0,F.indexOf(p.cmp)), c=C[i], d=Math.abs(EN[c[2]]-EN[c[3]]); return {i,c,d,k:c[1]?'i':(d>=0.4?'p':'n')}; },
 vals(p,r){ const c=r.c, v=[[tx('v.cmp'),name(r.i)+' ('+c[0]+')'],[tx('v.type'),tx('ty.'+r.k)],[tx('v.den'),'|'+fmt(EN[c[2]],2)+' − '+fmt(EN[c[3]],2)+'| = '+fmt(r.d,2)]];
   if(c[1]) v.push([tx('v.tr'),c[4]+' e⁻ → '+IONS[r.i]]); else v.push([tx('v.sh'),String(c[4])],[tx('v.lp',{A:c[2]}),String(c[5])]);
   v.push([tx('v.mp'),c[6]+' °C'],[tx('v.cond'),tx(c[1]?'cd.i':'cd.c')]);
