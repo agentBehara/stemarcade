@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar las hormonas y la glucosa en sangre en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Hormonas y glucosa en sangre en la pestaña Biología.
+
+Empecemos con una pregunta. Después de un gran almuerzo, el azúcar entra a montones en la sangre. Horas más tarde, aunque no coman nada, todavía hay azúcar en la sangre. Entonces, ¿quién mantiene el nivel estable? La respuesta es un órgano pequeño detrás del estómago: el páncreas.
+
+La glucosa en sangre es el azúcar que las células usan como energía. La medimos en miligramos por decilitro, es decir, miligramos en cada décima parte de un litro de sangre. El páncreas funciona como un subibaja. Cuando la glucosa sube demasiado, sus células beta envían insulina, un mensajero químico. Las células absorben glucosa, y el hígado la guarda como glucógeno. Cuando la glucosa baja demasiado, sus células alfa envían glucagón, y el hígado libera glucosa. Actuar contra un cambio así se llama retroalimentación negativa. Una nota antes de empezar: este es un modelo sencillo de clase, solo para educación general. Los valores reales cambian de una persona a otra. Quien esté preocupado por su azúcar en sangre debe ir al médico, seguir siempre el consejo del médico, y nunca cambiar ningún medicamento por su cuenta.
+
+Miren la pizarra. Nuestro ejemplo es después de comer. La glucosa empieza en 90 miligramos por decilitro, y comen 75 gramos de carbohidratos, es decir, almidón y azúcar. La regla de la pizarra para la subida es: la subida es aproximadamente 0.8 por los carbohidratos por 100, dividido entre la respuesta a la insulina en por ciento. Así que 0.8 por 75 por 100, dividido entre 100, da una subida de unos 60. Eso predice unos 150. En la gráfica, el nivel sube hasta unos 146 a los 40 minutos, un poco menos, porque el cuerpo usa glucosa todo el tiempo. Luego la insulina lo baja, y a las 3 horas está en 88. Toda la curva queda dentro de la franja verde del rango habitual.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, glucosa inicial en sangre. Toda la curva empieza más arriba o más abajo, y el número de partículas amarillas de glucosa en el vaso sanguíneo cambia con ella. Empiecen en 130 y el pico llega a unos 186, por encima de la línea discontinua de 180. Empiecen en 60 y la pizarra dice que está bajo.
+
+Muevan el segundo deslizador, carbohidratos ingeridos. Más carbohidratos dan un pico más alto. Con 150 gramos, el pico es de unos 206 a los 45 minutos. Pónganlo en cero, y no hay subida, solo un descenso lento.
+
+Muevan el tercer deslizador, respuesta a la insulina. Este es el deslizador clave. Al 100 por ciento, la insulina funciona bien. Bájenlo, y la curva sube más, llega al pico más tarde y se queda alta más tiempo. Al 40 por ciento, el pico es de unos 234 a los 70 minutos, y a las 3 horas todavía está en 158. La pizarra dice alto, consulta a un médico si pasa a menudo. Una respuesta débil a la insulina es la idea detrás de la diabetes.
+
+Muevan el último deslizador, actividad física en minutos. Los músculos que trabajan gastan glucosa, así que la curva baja más rápido. Con 180 minutos de actividad después de nuestra comida, el nivel termina en unos 66, y la pizarra dice que está bajo.
+
+Miren el cuerpo a la izquierda mientras se dibuja la curva. Mientras el nivel está por encima del inicio, puntos azules de insulina bajan del páncreas a la sangre, y el hígado guarda glucosa. Cuando baja por debajo del inicio, aparecen puntos naranjas de glucagón, y el hígado libera glucosa. En nuestro ejemplo de la comida el nivel nunca baja lo suficiente para el glucagón, así que prueben sin desayunar o el ayuno nocturno para verlo. La lectura muestra el nivel más alto y el nivel a las 3 horas.
+
+Prueben también los otros ejemplos: durante un partido de críquet, sin desayunar y ayuno nocturno.
+
+¿Dónde se usa esto en la vida real? Bacterias que llevan el gen humano de la insulina fabrican insulina en grandes tanques para las personas con diabetes. Los glucómetros y los monitores continuos ayudan a pacientes y médicos a seguir los niveles. Los científicos de alimentos miden qué tan rápido los alimentos suben la glucosa, y los nutricionistas deportivos planean refrigerios para partidos largos.
+
+Aquí tienen un proyecto: hagan una gráfica con datos públicos que muestren cómo sube y baja la glucosa después de comer, o diseñen un póster sobre almuerzos escolares equilibrados.
+
+¿Cómo puede ayudar esto a su carrera? Este tema lleva a la medicina, la enfermería, la nutrición, la biotecnología y la ingeniería de sensores. Sobre todo, les enseña a pensar en ciclos de retroalimentación que mantienen estable un sistema.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

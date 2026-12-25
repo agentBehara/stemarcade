@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Hormones and Blood Glucose on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Hormones and Blood Glucose in the Biology tab.
+
+Let us start with a question. After a big lunch, sugar pours into your blood. Hours later, even if you eat nothing, there is still sugar in your blood. So who keeps the level steady? The answer is a small organ behind your stomach, the pancreas.
+
+Blood glucose is the sugar your cells use for energy. We measure it in milligrams per decilitre, that is, milligrams in each tenth of a litre of blood. The pancreas works like a see-saw. When glucose goes too high, its beta cells send out insulin, a chemical messenger. Cells take glucose in, and the liver stores it as glycogen. When glucose goes too low, its alpha cells send out glucagon, and the liver lets glucose out. Acting against a change like this is called negative feedback. One note before we start: this is a simple teaching model, for general education only. Real values differ between people. Anyone worried about their blood sugar should see a doctor, always follow a doctor's advice, and never change any medicine on your own.
+
+Look at the board. Our example is after a meal. Blood glucose starts at 90 milligrams per decilitre, and you eat 75 grams of carbohydrate, that is starch and sugar. The board's rule for the rise is: rise is about 0.8 times carbs times 100, divided by the insulin response in percent. So 0.8 times 75 times 100, divided by 100, gives a rise of about 60. That predicts about 150. On the graph, the level climbs to about 146 after 40 minutes, a little less, because the body keeps using glucose all the time. Then insulin brings it back down, and after 3 hours it is 88. The whole curve stays inside the green usual range band.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, starting blood glucose. The whole curve starts higher or lower, and the number of yellow glucose particles in the blood vessel changes with it. Start at 130 and the peak reaches about 186, above the dashed line at 180. Start at 60 and the board calls it low.
+
+Move the second slider, carbohydrate eaten. More carbohydrate means a taller peak. With 150 grams, the peak is about 206 after 45 minutes. Set it to zero, and there is no rise at all, only a slow drift down.
+
+Move the third slider, insulin response. This is the key slider. At 100 percent, insulin works well. Lower it, and the curve climbs higher, peaks later, and stays up longer. At 40 percent, the peak is about 234 after 70 minutes, and after 3 hours it is still 158. The board says high, see a doctor if this happens often. A weak insulin response is the idea behind diabetes.
+
+Move the last slider, physical activity in minutes. Working muscles use up glucose, so the curve sinks faster. With 180 minutes of activity after our meal, the level ends at about 66, and the board calls it low.
+
+Watch the body on the left as the curve is drawn. While the level is above the start, blue insulin dots flow from the pancreas into the blood, and the liver stores glucose. When it falls below the start, orange glucagon dots appear, and the liver releases glucose. In our meal example the level never falls far enough for glucagon, so try skipping breakfast or fasting overnight to see it. The readout shows the highest level and the level after 3 hours.
+
+Try the other examples too: during a cricket match, skipping breakfast, and fasting overnight.
+
+Where is this used in real life? Bacteria carrying the human insulin gene make insulin in large tanks for people with diabetes. Glucose meters and continuous monitors help patients and doctors track levels. Food scientists measure how quickly foods raise blood glucose, and sports nutritionists plan snacks for long matches.
+
+Here is a project you can try: graph a public data set that shows glucose rising and falling after meals, or design a poster about balanced school lunches.
+
+How can this help your career? This topic leads to medicine, nursing, nutrition, biotechnology and sensor engineering. Most importantly, it teaches you to think in feedback loops that keep a system steady.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
