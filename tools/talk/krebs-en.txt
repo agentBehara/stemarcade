@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Cellular Respiration: Glycolysis and the Krebs Cycle on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Cellular Respiration in the Biology tab.
+
+Let us start with a question. After a 100 metre sprint, why do runners breathe so hard, even though the race is already over? The answer is inside every muscle cell, in the way it turns sugar into energy.
+
+Cells do not use sugar directly. They turn it into ATP, small energy packets the cell can spend. First comes glycolysis, in the cytoplasm. One glucose splits into 2 pyruvate, and gives 2 ATP and 2 NADH. If there is no oxygen, the story stops there, and the cell gets only 2 ATP. If there is oxygen, pyruvate enters the mitochondria, the cell's power stations. The link reaction gives 2 more NADH. The Krebs cycle gives 2 ATP, 6 NADH and 2 FADH 2, and releases carbon dioxide. Finally, the electron transport chain uses oxygen to turn NADH and FADH 2 into lots of ATP, and the oxygen becomes water. The board counts it like this: ATP equals 4, plus 10 times the ATP per NADH, plus 2 times the ATP per FADH 2.
+
+Look at the board. Our example is a sprinter's muscle cells. We follow 10 glucose molecules, and only 40 percent of them get oxygen in time. With the textbook values, 3 ATP per NADH and 2 per FADH 2, each glucose with oxygen gives 4, plus 10 times 3, plus 2 times 2. That is 4 plus 30 plus 4, which is 38 ATP. So 4 glucose with oxygen give 4 times 38, which is 152 ATP. The other 6 glucose have no oxygen, so they give only 2 ATP each, which is 12 ATP. The total is 152 plus 12, which is 164 ATP. The no-oxygen part leaves 12 molecules of lactic acid. The Krebs cycle turns 8 times, 2 for each of the 4 glucose. Only about 17 percent of the glucose energy is captured as ATP here. The rest warms the body.
+
+On the board, the right side shows the pathway: glucose at the top, glycolysis, pyruvate, then a branch. One arrow goes down to lactic acid, marked no oxygen. The other arrow goes into the large mitochondrion, with the Krebs cycle spinning inside and the electron transport chain at the bottom. The readout shows the ATP count rising, and a row of bars at the bottom lights up as ATP is made. And the answer to our question: heavy breathing after the race brings in oxygen to clear the lactic acid.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, glucose molecules. All the counts grow together. At 20 glucose, the cell makes 328 ATP. The ATP per glucose does not change, so the row of bars stays the same.
+
+Move the second slider, share broken down with oxygen. This is the big one. Push it to 100 percent, and the arrow into the mitochondrion grows thick, the lactic acid arrow disappears, the Krebs cycle spins faster, and the ATP jumps to 380. Pull it down to 0 percent, and only 20 ATP are made, all from glycolysis.
+
+The last control is ATP per NADH and FADH 2. You can choose 3 and 2, the textbook count, or 2.5 and 1.5, closer to what is measured in real cells. With 2.5 and 1.5, each glucose with oxygen gives 32 ATP instead of 38, and our sprinter makes 140 ATP.
+
+The board has other examples too: yeast in bread dough, heart muscle, full of mitochondria, and the brain during an exam.
+
+Where is this used in real life? Bakers rely on yeast respiring sugar to make carbon dioxide that raises bread, and brewers and bioethanol plants use yeast fermentation. Biotech factories grow microbes in oxygen-controlled tanks to make medicines, enzymes and food ingredients. Sports scientists study ATP supply and lactate in muscles to design training, and wastewater plants use bacteria that respire organic waste.
+
+Here is a project you can try: build a spreadsheet that totals the ATP from each stage.
+
+How can this help your career? This topic leads to biochemistry, biotechnology, sports science and medicine. It teaches you to track energy and carbon through linked pathways.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

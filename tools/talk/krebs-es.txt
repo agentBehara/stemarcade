@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Respiración celular: la glucólisis y el ciclo de Krebs, en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Respiración celular en la pestaña Biología.
+
+Empecemos con una pregunta. Después de una carrera de 100 metros, ¿por qué los corredores respiran tan fuerte, si la carrera ya terminó? La respuesta está dentro de cada célula muscular, en la forma en que convierte el azúcar en energía.
+
+Las células no usan el azúcar directamente. Lo convierten en ATP, pequeños paquetes de energía que la célula puede gastar. Primero viene la glucólisis, en el citoplasma. Una glucosa se divide en 2 piruvatos, y da 2 ATP y 2 NADH. Si no hay oxígeno, la historia termina ahí, y la célula obtiene solo 2 ATP. Si hay oxígeno, el piruvato entra en las mitocondrias, las centrales de energía de la célula. La reacción de enlace da 2 NADH más. El ciclo de Krebs da 2 ATP, 6 NADH y 2 FADH 2, y libera dióxido de carbono. Por último, la cadena de transporte de electrones usa oxígeno para convertir el NADH y el FADH 2 en mucho ATP, y el oxígeno se convierte en agua. La pizarra lo cuenta así: ATP es igual a 4, más 10 por el ATP por NADH, más 2 por el ATP por FADH 2.
+
+Miren la pizarra. Nuestro ejemplo son las células musculares de un velocista. Seguimos 10 moléculas de glucosa, y solo el 40 por ciento recibe oxígeno a tiempo. Con los valores de los libros, 3 ATP por NADH y 2 por FADH 2, cada glucosa con oxígeno da 4, más 10 por 3, más 2 por 2. Eso es 4 más 30 más 4, que da 38 ATP. Así que 4 glucosas con oxígeno dan 4 por 38, que es 152 ATP. Las otras 6 glucosas no tienen oxígeno, así que dan solo 2 ATP cada una, es decir, 12 ATP. El total es 152 más 12, que da 164 ATP. La parte sin oxígeno deja 12 moléculas de ácido láctico. El ciclo de Krebs da 8 vueltas, 2 por cada una de las 4 glucosas. Aquí solo cerca del 17 por ciento de la energía de la glucosa se guarda como ATP. El resto calienta el cuerpo.
+
+En la pizarra, el lado derecho muestra la ruta: la glucosa arriba, la glucólisis, el piruvato, y luego una bifurcación. Una flecha baja hacia el ácido láctico, marcada sin oxígeno. La otra flecha entra en la gran mitocondria, con el ciclo de Krebs girando dentro y la cadena de transporte de electrones abajo. La lectura muestra cómo sube la cuenta de ATP, y una fila de barras se ilumina abajo a medida que se forma ATP. Y la respuesta a nuestra pregunta: respirar fuerte después de la carrera trae oxígeno para eliminar el ácido láctico.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, moléculas de glucosa. Todas las cuentas crecen juntas. Con 20 glucosas, la célula fabrica 328 ATP. El ATP por glucosa no cambia, así que la fila de barras sigue igual.
+
+Muevan el segundo deslizador, parte degradada con oxígeno. Este es el importante. Súbanlo al 100 por ciento, y la flecha hacia la mitocondria se hace gruesa, la flecha del ácido láctico desaparece, el ciclo de Krebs gira más rápido, y el ATP salta a 380. Bájenlo al 0 por ciento, y solo se fabrican 20 ATP, todos de la glucólisis.
+
+El último control es ATP por NADH y FADH 2. Pueden elegir 3 y 2, la cuenta de los libros, o 2,5 y 1,5, más cerca de lo que se mide en células reales. Con 2,5 y 1,5, cada glucosa con oxígeno da 32 ATP en lugar de 38, y nuestro velocista fabrica 140 ATP.
+
+La pizarra tiene otros ejemplos: la levadura en la masa de pan, el músculo del corazón, lleno de mitocondrias, y el cerebro durante un examen.
+
+¿Dónde se usa esto en la vida real? Los panaderos cuentan con que la levadura respire el azúcar y produzca el dióxido de carbono que hace subir el pan, y las cervecerías y las plantas de bioetanol usan la fermentación de la levadura. Las fábricas de biotecnología cultivan microbios en tanques con oxígeno controlado para fabricar medicamentos, enzimas e ingredientes de alimentos. Los científicos del deporte estudian el suministro de ATP y el lactato en los músculos para diseñar entrenamientos, y las depuradoras usan bacterias que respiran los residuos orgánicos.
+
+Aquí tienen un proyecto: hagan una hoja de cálculo que sume el ATP de cada etapa.
+
+¿Cómo puede ayudarles esto en su carrera? Este tema lleva a la bioquímica, la biotecnología, las ciencias del deporte y la medicina. Les enseña a seguir la energía y el carbono a través de rutas conectadas.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
