@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Conservation of Momentum on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Conservation of Momentum in the Physics tab.
+
+Let us start with a question. When two skaters stand still on the ice and push each other, why do they both glide away, in opposite directions? The answer is momentum. Momentum is mass times velocity. In a crash, a push or a coupling, the total momentum before equals the total momentum after, as long as no outside force acts.
+
+The board writes it like this: m one u one plus m two u two equals m one v one plus m two v two. Here u means the velocity before, and v means the velocity after. The board rearranges it to find v two. A minus sign on a velocity means moving to the left.
+
+Look at the board. Our example is railway wagons coupling. Wagon 1 has a mass of 30,000 kilograms and rolls at 2 metres per second. Wagon 2 has a mass of 10,000 kilograms and stands still. First, the momentum before: 30,000 times 2, plus 10,000 times 0, gives 60,000 kilogram metres per second. After they meet, wagon 1 moves at 1.5 metres per second, so it has 30,000 times 1.5, which is 45,000. Wagon 2 gets the rest: 60,000 minus 45,000 is 15,000. Its speed is 15,000 divided by 10,000, which is 1.5 metres per second. Both move at 1.5, so they move off together.
+
+What about energy? The kinetic energy drops from 60,000 joules to 45,000 joules. The rest becomes sound and heat. But momentum is still kept.
+
+On the board, wagon 1 rolls in, there is a yellow flash at the moment of contact, and then both move on. Below, the panel shows momentum bars. The top row is before, the bottom row is after. Each wagon has its own coloured bar, and a gold line marks the total. Watch: the gold line stays in the same place. That is conservation of momentum.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass m one. Wagon 1 grows a little bigger, and its momentum bar grows. Make it lighter, and wagon 2 moves off more slowly, because wagon 1 brings less momentum.
+
+Move the second slider, velocity before u one. A faster wagon brings more momentum, so the before bars get longer and wagon 2 shoots away faster.
+
+Move the third slider, mass m two, and the fourth slider, velocity before u two. These set the second wagon. Give it a negative velocity, and it rolls in from the other side.
+
+Move the last slider, velocity after v one. This is the one you choose, and the board works out v two so that the total stays the same. Lower v one, and wagon 2 must move faster. The kinetic energy values tell the energy story: if the energy stays the same, the collision is elastic, like hard balls; if energy goes up, the extra came from a push, a spring or an explosion.
+
+The board has other examples too: a carrom striker and coin, where the 15 gram striker keeps rolling at 1 metre per second while the 5 gram coin shoots off at 3 metres per second, an elastic hit; a toy cannon recoil, where the ball flies forward at 10 metres per second and the 2 kilogram cannon rolls back at 0.5; and skaters pushing apart, where the 40 kilogram skater glides at 1.5 metres per second and the 60 kilogram skater at 1 metre per second the other way.
+
+Where is this used in real life? Railway engineers design couplings and buffers for wagons that join at low speed. Rocket engineers launch spacecraft by pushing exhaust gases backward, so the rocket moves forward. Cannon makers must handle recoil. Accident investigators use the momentum before and after a crash to work out vehicle speeds.
+
+Here is a project you can try: build a balloon rocket on a string, and measure its speed.
+
+How can this help your career? Momentum supports mechanical and aerospace engineering, forensic science and sports science. It teaches you to track a total that stays the same while its parts change.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.

@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar la Conservación del momento lineal en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Conservación del momento lineal en la pestaña de Física.
+
+Empecemos con una pregunta. Cuando dos patinadores están quietos sobre el hielo y se empujan, ¿por qué los dos se deslizan, en direcciones opuestas? La respuesta es el momento lineal. El momento es la masa por la velocidad. En un choque, un empujón o un acople, el momento total antes es igual al momento total después, mientras no actúe ninguna fuerza externa.
+
+El tablero lo escribe así: m uno u uno más m dos u dos es igual a m uno v uno más m dos v dos. Aquí u es la velocidad antes, y v es la velocidad después. El tablero la reordena para hallar v dos. Un signo menos en una velocidad significa que se mueve hacia la izquierda.
+
+Miren el tablero. Nuestro ejemplo son vagones de tren que se acoplan. El vagón 1 tiene una masa de 30.000 kilogramos y rueda a 2 metros por segundo. El vagón 2 tiene una masa de 10.000 kilogramos y está quieto. Primero, el momento antes: 30.000 por 2, más 10.000 por 0, da 60.000 kilogramos metro por segundo. Después de encontrarse, el vagón 1 se mueve a 1,5 metros por segundo, así que tiene 30.000 por 1,5, que es 45.000. El vagón 2 recibe el resto: 60.000 menos 45.000 es 15.000. Su velocidad es 15.000 dividido entre 10.000, que es 1,5 metros por segundo. Los dos van a 1,5, así que se mueven juntos.
+
+¿Y la energía? La energía cinética baja de 60.000 julios a 45.000 julios. El resto se convierte en sonido y calor. Pero el momento se conserva igual.
+
+En el tablero, el vagón 1 llega rodando, hay un destello amarillo en el momento del contacto, y luego los dos siguen. Abajo, el panel muestra barras de momento. La fila de arriba es antes, la de abajo es después. Cada vagón tiene su propia barra de color, y una línea dorada marca el total. Fíjense: la línea dorada se queda en el mismo lugar. Eso es la conservación del momento.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, masa m uno. El vagón 1 se hace un poco más grande, y su barra de momento crece. Háganlo más ligero, y el vagón 2 sale más despacio, porque el vagón 1 trae menos momento.
+
+Muevan el segundo deslizador, velocidad antes u uno. Un vagón más rápido trae más momento, así que las barras de antes se alargan y el vagón 2 sale disparado más rápido.
+
+Muevan el tercer deslizador, masa m dos, y el cuarto, velocidad antes u dos. Estos ajustan el segundo vagón. Denle una velocidad negativa, y llega rodando desde el otro lado.
+
+Muevan el último deslizador, velocidad después v uno. Este lo eligen ustedes, y el tablero calcula v dos para que el total no cambie. Bajen v uno, y el vagón 2 debe moverse más rápido. Los valores de energía cinética cuentan la historia de la energía: si la energía queda igual, el choque es elástico, como entre bolas duras; si la energía sube, lo extra vino de un empujón, un resorte o una explosión.
+
+El tablero tiene otros ejemplos: ficha lanzadora y ficha de carrom, donde la lanzadora de 15 gramos sigue rodando a 1 metro por segundo mientras la ficha de 5 gramos sale a 3 metros por segundo, un golpe elástico; el retroceso de un cañón de juguete, donde la bala sale hacia adelante a 10 metros por segundo y el cañón de 2 kilogramos retrocede a 0,5; y patinadores que se empujan, donde el patinador de 40 kilogramos se desliza a 1,5 metros por segundo y el de 60 kilogramos a 1 metro por segundo hacia el otro lado.
+
+¿Dónde se usa esto en la vida real? Los ingenieros ferroviarios diseñan enganches y topes para vagones que se unen a baja velocidad. Los ingenieros de cohetes lanzan naves empujando los gases de escape hacia atrás, para que el cohete avance. Los fabricantes de cañones deben controlar el retroceso. Los investigadores de accidentes usan el momento antes y después de un choque para calcular la velocidad de los vehículos.
+
+Aquí tienen un proyecto: construyan un cohete de globo en un hilo y midan su velocidad.
+
+¿Cómo puede ayudar esto a su carrera? El momento sirve para la ingeniería mecánica y aeroespacial, la ciencia forense y la ciencia del deporte. Les enseña a seguir un total que se mantiene igual mientras sus partes cambian.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
