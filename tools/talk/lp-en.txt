@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Linear Programming on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Linear Programming in the Maths tab.
+
+Let us start with a question. A small workshop makes tables and chairs. It has only so many hours for carpentry, and only so many hours for finishing. How many of each should it make to earn the most? Linear programming gives us a clear method.
+
+We call the number of tables x, and the number of chairs y. The goal is a straight-line formula: Z equals p x plus q y. Here p is what one table earns, and q is what one chair earns. Each limit is a rule, a linear inequality. The points that obey every rule form the shaded feasible region: all the allowed plans. And here is the key fact: the best value of Z is always at one of the corners of that region.
+
+Look at the board. Our example is a factory making tables and chairs. A table earns 30, and a chair earns 20. So Z equals 30 x plus 20 y, and we want the maximum. The first rule is carpentry: 2 x plus y is at most 40 hours. The second rule is finishing: x plus 3 y is at most 45 hours. Also, x and y cannot be negative. The shaded region has four corners. Now check Z at each one. At 0 comma 0, Z is 0. At 20 comma 0, Z is 30 times 20, which is 600. At 15 comma 10, Z is 30 times 15 plus 20 times 10, which is 450 plus 200, so 650. At 0 comma 15, Z is 20 times 15, which is 300. The largest is 650, at 15 tables and 10 chairs. The board marks this best corner in gold, and the readout in the corner lists Z at every corner.
+
+Watch the dashed line on the graph. It is the line p x plus q y equals Z. It slides across the region, always keeping the same slope. The last corner it touches is the best plan. For a minimum problem, it is the first corner it touches.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, p, the value of Z per unit of x. Make a table earn more. The dashed line tilts more steeply. At about 40, the gold corner jumps from 15 comma 10 to 20 comma 0. Now it pays to make only tables. The region itself does not change, only the goal.
+
+Move the second slider, q, the value of Z per unit of y. Make a chair earn more, and the dashed line flattens. With p at 30, once q goes above 90, the gold corner jumps to 0 comma 15: only chairs.
+
+Move the last slider, L, the limit in the first rule. This one changes the region itself. The line for the first rule, 2 x plus y at most L, moves outwards or inwards, and the shaded region grows or shrinks. At L equals 50, the best corner moves to 21 comma 8, and Z rises to 790. Make L very large, like 100, and the first rule no longer matters at all. The corner 15 comma 10 disappears, and the best plan becomes 45 tables.
+
+The board has other examples too: a diet plan with two foods, transport with two truck sizes, and a farm with two crops. In the diet and transport examples, some rules say at least, and we look for the smallest cost.
+
+Where is this used in real life? Factories decide how much of each product to make within limits of machine time, materials and labour. Airlines schedule crews and aircraft. Delivery firms plan loads and routes to cut cost. Dieticians design low-cost menus that meet nutrition targets, and farmers choose how much land to give each crop.
+
+Here is a project you can try: plan a bake sale with limited flour and time, to make the most profit.
+
+How can this help your career? Linear programming leads to operations research, management, engineering and economics. It teaches you to turn a real problem into a goal, some rules, and a feasible region with corner points.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

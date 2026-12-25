@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Programación lineal en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Programación lineal en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. Un pequeño taller fabrica mesas y sillas. Tiene un número limitado de horas de carpintería, y un número limitado de horas de acabado. ¿Cuántas de cada una debe fabricar para ganar lo máximo? La programación lineal nos da un método claro.
+
+Llamamos x al número de mesas, e y al número de sillas. El objetivo es una fórmula de línea recta: Z es igual a p por x más q por y. Aquí p es lo que gana una mesa, y q es lo que gana una silla. Cada límite es una regla, una desigualdad lineal. Los puntos que cumplen todas las reglas forman la región factible sombreada: todos los planes permitidos. Y este es el dato clave: el mejor valor de Z siempre está en una de las esquinas de esa región.
+
+Miren la pizarra. Nuestro ejemplo es una fábrica de mesas y sillas. Una mesa gana 30, y una silla gana 20. Así que Z es igual a 30 x más 20 y, y buscamos el máximo. La primera regla es la carpintería: 2 x más y es como mucho 40 horas. La segunda regla es el acabado: x más 3 y es como mucho 45 horas. Además, x e y no pueden ser negativos. La región sombreada tiene cuatro esquinas. Ahora comprueben Z en cada una. En 0 coma 0, Z vale 0. En 20 coma 0, Z vale 30 por 20, que es 600. En 15 coma 10, Z vale 30 por 15 más 20 por 10, que es 450 más 200, o sea 650. En 0 coma 15, Z vale 20 por 15, que es 300. El mayor es 650, con 15 mesas y 10 sillas. La pizarra marca esta mejor esquina en dorado, y la lectura de la esquina muestra Z en cada esquina.
+
+Miren la línea discontinua del gráfico. Es la recta p x más q y igual a Z. Se desliza por la región, siempre con la misma pendiente. La última esquina que toca es el mejor plan. En un problema de mínimo, es la primera esquina que toca.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, p, el valor de Z por unidad de x. Hagan que una mesa gane más. La línea discontinua se inclina más. Hacia 40, la esquina dorada salta de 15 coma 10 a 20 coma 0. Ahora conviene fabricar solo mesas. La región no cambia, solo cambia el objetivo.
+
+Muevan el segundo deslizador, q, el valor de Z por unidad de y. Hagan que una silla gane más, y la línea discontinua se aplana. Con p en 30, cuando q pasa de 90, la esquina dorada salta a 0 coma 15: solo sillas.
+
+Muevan el último deslizador, L, el límite de la primera regla. Este cambia la propia región. La recta de la primera regla, 2 x más y como mucho L, se mueve hacia fuera o hacia dentro, y la región sombreada crece o se encoge. Con L igual a 50, la mejor esquina pasa a 21 coma 8, y Z sube a 790. Hagan L muy grande, por ejemplo 100, y la primera regla deja de importar. La esquina 15 coma 10 desaparece, y el mejor plan pasa a ser 45 mesas.
+
+La pizarra tiene otros ejemplos: una dieta con dos alimentos, transporte con dos tamaños de camión, y una granja con dos cultivos. En los ejemplos de la dieta y del transporte, algunas reglas dicen como mínimo, y buscamos el menor costo.
+
+¿Dónde se usa esto en la vida real? Las fábricas deciden cuánto hacer de cada producto dentro de los límites de tiempo de máquina, materiales y mano de obra. Las aerolíneas organizan tripulaciones y aviones. Las empresas de reparto planifican cargas y rutas para reducir costos. Los dietistas diseñan menús baratos que cumplen metas de nutrición, y los agricultores eligen cuánta tierra dar a cada cultivo.
+
+Aquí tienen un proyecto: planifiquen una venta de pasteles con harina y tiempo limitados, para obtener la mayor ganancia.
+
+¿Cómo puede ayudarles esto en su carrera? La programación lineal lleva a la investigación de operaciones, la administración, la ingeniería y la economía. Les enseña a convertir un problema real en un objetivo, unas reglas y una región factible con sus esquinas.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
