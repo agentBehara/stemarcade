@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore air pollution and the Air Quality Index on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Air Pollution and Air Quality Index in the Biology tab.
+
+Let us start with a question. On some winter mornings the sky looks grey and hazy, and the news says the air quality is very poor. What is actually in that air, and how do scientists turn it into one number?
+
+Smoke from vehicles, burning crop stubble, factories and wood stoves fills the air with PM2.5. These are particles so small, under 2.5 micrometres, that they reach deep into the lungs. We measure them in micrograms in each cubic metre of air. The Air Quality Index, or AQI, turns the PM2.5 level into one number from 0 to 500, with bands from Good, Satisfactory and Moderate, up to Poor, Very poor and Severe. The board uses India's AQI scale.
+
+Look at the board. Our example is a busy traffic junction. The PM2.5 level is 150 micrograms per cubic metre. That falls in the band from 120 to 250, which matches AQI 300 to 400. The board's formula finds where we are inside the band. AQI equals 300, plus 100 times, 150 minus 120, divided by 130. That is 300 plus about 23, so the AQI is 323. The category is Very poor. Now, a person breathes about 0.8 cubic metres of air per hour, and stays there for 2 hours. That is 1.6 cubic metres of air. Multiply by 150, and about 240 micrograms of PM2.5 are breathed in.
+
+Now let us play with the sliders and watch how the board changes.
+
+Move the first slider, PM2.5 level. The haze in the sky gets thicker and darker as the level rises, because there are more particles. On the right, the marker moves along the coloured AQI scale, and the category changes. Bring it down to 30 or less, and the air is Good.
+
+Move the second slider, time spent in this air. Stay longer, and you breathe in more particles. Watch the lungs on the board fill up as the dose grows. Double the time to 4 hours, and the dose doubles to 480 micrograms.
+
+Move the third slider, breathing rate. When we run or play sport, we breathe much more air each hour. A higher breathing rate means a bigger dose, even when the air stays the same. That is why sport is better moved indoors on very polluted days.
+
+On the worst days, the board gives simple advice: stay indoors as much as possible, and a well-fitting N95 mask outdoors helps. See a doctor if breathing is hard. This is general education only. Always ask a doctor about any health question.
+
+Try the other examples by their names on the board: Crop-stubble burning season, Factory chimney, and Indoor wood stove. Cooking on wood or dung fires indoors can give some of the highest PM2.5 levels anywhere. Cleaner fuels such as LPG or electric cooking, and a chimney or open window, protect the family.
+
+Where is this used in real life? City offices measure PM2.5 and post the Air Quality Index, so people know when to take care. Car makers fit filters to cut exhaust smoke. Factories use filters and scrubbers on chimneys. Farmers are helped to clear crop stubble without burning it. Builders spray water to keep dust down. Researchers are testing networks of cheap air sensors across a city, to make street-by-street air maps.
+
+Here is a project you can try: compare daily AQI readings for your town on a graph. Or make a poster on clean cooking and less smoke.
+
+How can this help your career? This topic can lead to work in environmental science, health, engineering and city planning. Most importantly, it teaches you to turn many numbers into one clear warning.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the stubble burning, the factory chimney and the indoor stove. Then try the practice problems, and test yourself. Well done, everyone.

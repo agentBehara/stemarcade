@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la contaminación del aire y el índice de calidad del aire en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Contaminación del aire e índice de calidad del aire en la pestaña de Biología.
+
+Empecemos con una pregunta. Algunas mañanas de invierno el cielo se ve gris y con neblina, y las noticias dicen que la calidad del aire es muy mala. ¿Qué hay realmente en ese aire, y cómo lo convierten los científicos en un solo número?
+
+El humo de los vehículos, la quema de rastrojos, las fábricas y las estufas de leña llenan el aire de PM2.5. Son partículas tan pequeñas, de menos de 2.5 micrómetros, que llegan hasta el fondo de los pulmones. Las medimos en microgramos en cada metro cúbico de aire. El índice de calidad del aire, o ICA, convierte el nivel de PM2.5 en un solo número de 0 a 500, con bandas que van de Buena, Satisfactoria y Moderada, hasta Mala, Muy mala y Grave. El tablero usa la escala del índice de la India.
+
+Miren el tablero. Nuestro ejemplo es un cruce con mucho tráfico. El nivel de PM2.5 es de 150 microgramos por metro cúbico. Eso cae en la banda de 120 a 250, que corresponde a un índice de 300 a 400. La fórmula del tablero calcula dónde estamos dentro de la banda. El índice es igual a 300, más 100 por, 150 menos 120, dividido entre 130. Eso es 300 más unos 23, así que el índice es 323. La categoría es Muy mala. Ahora, una persona respira unos 0.8 metros cúbicos de aire por hora, y se queda allí 2 horas. Eso es 1.6 metros cúbicos de aire. Multiplicado por 150, se respiran unos 240 microgramos de PM2.5.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, nivel de PM2.5. La neblina del cielo se hace más espesa y oscura cuando el nivel sube, porque hay más partículas. A la derecha, el marcador se mueve por la escala de colores del índice, y la categoría cambia. Bájenlo a 30 o menos, y el aire es Bueno.
+
+Muevan el segundo deslizador, tiempo en este aire. Si se quedan más tiempo, respiran más partículas. Miren cómo se llenan los pulmones del tablero cuando crece la dosis. Dupliquen el tiempo a 4 horas, y la dosis se duplica a 480 microgramos.
+
+Muevan el tercer deslizador, ritmo de respiración. Cuando corremos o hacemos deporte, respiramos mucho más aire cada hora. Un ritmo de respiración mayor significa una dosis mayor, aunque el aire sea el mismo. Por eso, en los días muy contaminados, es mejor hacer deporte bajo techo.
+
+En los peores días, el tablero da consejos sencillos: quédense en casa lo más posible, y afuera ayuda una mascarilla N95 bien ajustada. Vayan al médico si les cuesta respirar. Esto es solo educación general. Pregunten siempre a un médico cualquier duda de salud.
+
+Prueben los otros ejemplos por sus nombres en el tablero: Temporada de quema de rastrojos, Chimenea de fábrica, y Estufa de leña en casa. Cocinar con fuego de leña o de estiércol dentro de casa puede dar algunos de los niveles de PM2.5 más altos que existen. Combustibles más limpios, como el gas LP o la cocina eléctrica, y una chimenea o una ventana abierta, protegen a la familia.
+
+¿Dónde se usa esto en la vida real? Las oficinas de las ciudades miden el PM2.5 y publican el índice de calidad del aire, para que la gente sepa cuándo cuidarse. Los fabricantes de autos ponen filtros para reducir el humo del escape. Las fábricas usan filtros y depuradores en las chimeneas. Se ayuda a los agricultores a limpiar los rastrojos sin quemarlos. Los constructores rocían agua para que no se levante el polvo. Los investigadores están probando redes de sensores de aire baratos por toda una ciudad, para hacer mapas del aire calle por calle.
+
+Aquí tienen un proyecto para probar: comparen en una gráfica las lecturas diarias del índice de su ciudad. O hagan un cartel sobre cocinar limpio y con menos humo.
+
+¿Cómo puede ayudar esto a su futuro profesional? Este tema puede llevar a trabajos en ciencias ambientales, salud, ingeniería y planificación urbana. Y sobre todo, les enseña a convertir muchos números en un aviso claro.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la quema de rastrojos, la chimenea de fábrica y la estufa de casa. Luego prueben los Problemas de práctica, y pónganse a prueba. Muy bien hecho, todos.
