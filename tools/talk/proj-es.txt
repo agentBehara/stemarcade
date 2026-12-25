@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar el movimiento de proyectiles en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Movimiento de proyectiles en la pestaña Física.
+
+Empecemos con una pregunta. Un bateador golpea una pelota de críquet muy alto. ¿Pasará la cuerda del límite para un seis? La pelota vuela siguiendo una curva preciosa. ¿Podemos predecir exactamente dónde cae?
+
+Esta es la gran idea. Dividimos la velocidad de la pelota en dos partes. La parte horizontal, v por coseno de theta, se mantiene igual todo el tiempo, porque nada empuja la pelota hacia los lados, si no tenemos en cuenta el aire. La parte vertical, v por seno de theta, la frena la gravedad 9,8 metros por segundo cada segundo. Sube, se detiene arriba y luego baja. Juntos, estos dos movimientos sencillos forman una trayectoria curva llamada parábola. La pizarra halla el alcance con esta fórmula: R es igual a v al cuadrado por el seno de 2 theta, dividido entre g.
+
+Miren la pizarra. Nuestro ejemplo es un seis en críquet. La pelota sale del bate a 30 metros por segundo, con un ángulo de 35 grados sobre el suelo. La velocidad horizontal es 30 por el coseno de 35 grados, unos 24,6 metros por segundo. La velocidad vertical es 30 por el seno de 35 grados, unos 17,2 metros por segundo. El tiempo en el aire es 2 por 17,2, dividido entre 9,8, unos 3,51 segundos. La distancia es 24,6 por 3,51, unos 86,3 metros. El punto más alto es 17,2 por 17,2, dividido entre 2 por 9,8, unos 15,1 metros. La cuerda del límite está a 70 metros, así que la pasa. ¡Un seis! Las pelotas reales llegan un poco menos lejos, por el rozamiento del aire.
+
+En la pizarra, miren la pelota volar por la trayectoria prevista, dibujada suave. La flecha azul muestra la velocidad horizontal. Nunca cambia. La flecha rosa muestra la velocidad vertical. Se encoge mientras la pelota sube, desaparece arriba, y luego apunta hacia abajo cuando la pelota cae. El recuadro de lecturas muestra el tiempo, la velocidad horizontal, la vertical y la altura.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
+
+Muevan el primer deslizador, rapidez de lanzamiento. Golpeen más fuerte, y la curva se estira más alta y más lejos. Como la velocidad va al cuadrado en la fórmula, si duplican la velocidad a 60 metros por segundo, el alcance se hace cuatro veces mayor, unos 345 metros.
+
+Muevan el segundo deslizador, ángulo theta. Un ángulo bajo da un tiro plano y rápido que cae pronto. Un ángulo empinado da una trayectoria alta que cae cerca. Prueben 45 grados: con 30 metros por segundo, el alcance es de unos 91,8 metros, el mayor de todos los ángulos cuando no hay aire. Ahora prueben 55 grados. Cae a los mismos 86,3 metros que con 35 grados, porque 35 y 55 suman 90.
+
+Muevan el tercer deslizador, la gravedad g. Pónganla en 1,62, y la pizarra les dice que están en la Luna. Con una gravedad unas 6 veces más débil, la pelota se queda arriba mucho más tiempo y vuela unas 6 veces más lejos.
+
+¿Dónde se usa esto en la vida real? Los entrenadores de críquet y de fútbol estudian la rapidez y el ángulo de lanzamiento para ayudar a los jugadores a golpear o patear más lejos, y las repeticiones de televisión siguen la trayectoria curva de la pelota. Los diseñadores de fuentes eligen el ángulo de las boquillas para que el agua caiga justo donde quieren. Los rociadores agrícolas y los aspersores de jardín se ajustan para cubrir un campo de manera uniforme. Los bomberos apuntan sus mangueras a ventanas altas con las mismas ideas.
+
+Aquí tienen un proyecto: construyan un lanzador con una goma elástica, y encuentren el ángulo que manda una pelotita más lejos.
+
+¿Cómo les ayuda esto en su carrera? El movimiento de proyectiles es una base para la ingeniería mecánica y deportiva, la física de videojuegos y la robótica. Sobre todo, les enseña a dividir un problema difícil en dos más sencillos.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el saque de meta, la fuente de agua y el salto largo. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore projectile motion on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Projectile Motion in the Physics tab.
+
+Let us start with a question. A batter hits a cricket ball high into the air. Will it clear the boundary rope for a six? The ball flies along a beautiful curve. Can we predict exactly where it lands?
+
+Here is the big idea. We split the ball's speed into two parts. The across part, v times cos theta, stays the same all the way, because nothing pushes the ball sideways, if we ignore the air. The up part, v times sin theta, is slowed by gravity by 9.8 metres per second every second. It goes up, stops at the top, then comes back down. Together, these two simple motions make a curved path called a parabola. The board finds the range with this formula: R equals v squared times sin of 2 theta, divided by g.
+
+Look at the board. Our example is a cricket six. The ball leaves the bat at 30 metres per second, at an angle of 35 degrees above the ground. The across speed is 30 times cos 35 degrees, which is about 24.6 metres per second. The up speed is 30 times sin 35 degrees, which is about 17.2 metres per second. The time in the air is 2 times 17.2, divided by 9.8, which is about 3.51 seconds. The distance is 24.6 times 3.51, about 86.3 metres. The highest point is 17.2 times 17.2, divided by 2 times 9.8, about 15.1 metres. The boundary rope is 70 metres away, so this clears it. A six! Real balls go a little less far, because of air drag.
+
+On the board, watch the ball fly along the faint predicted path. The blue arrow shows the across speed. It never changes. The pink arrow shows the up speed. It shrinks as the ball rises, vanishes at the top, then points down as the ball falls. The readout shows the time, the across speed, the up speed and the height.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, launch speed. Hit harder, and the curve stretches higher and farther. Because the speed is squared in the formula, double the speed to 60 metres per second, and the range becomes four times as long, about 345 metres.
+
+Move the second slider, angle theta. A low angle gives a flat, fast shot that lands soon. A steep angle gives a tall path that comes down close by. Try 45 degrees: with 30 metres per second, the range is about 91.8 metres, the longest of any angle when there is no air. Now try 55 degrees. It lands at the same 86.3 metres as 35 degrees, because 35 and 55 add up to 90.
+
+Move the third slider, gravity g. Set it to 1.62, and the board tells you that you are on the Moon. With gravity about 6 times weaker, the ball stays up much longer and flies about 6 times as far.
+
+Where is this used in real life? Cricket and football coaches study launch speed and angle to help players hit or kick farther, and TV replays track the ball's curved path. Fountain designers choose nozzle angles so water lands exactly where planned. Farm sprayers and garden sprinklers are set to cover a field evenly. Fire crews aim hoses at high windows using the same ideas.
+
+Here is a project you can try: build a rubber band launcher, and find the angle that sends a small ball the farthest.
+
+How can this help your career? Projectile motion builds a base for mechanical and sports engineering, game physics and robotics. Most importantly, it teaches you to split a hard problem into two simpler ones.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the goal kick, the water fountain, and the long jump. Then open Play a game on this, and test yourself. Well done, everyone.
