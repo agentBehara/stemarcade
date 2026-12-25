@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar la Ley de segregación de Mendel en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Ley de segregación de Mendel en la pestaña Biología.
+
+Empecemos con un misterio. Se cruzan dos plantas de guisante altas, y algunas de sus crías salen bajas. ¿Cómo pueden unos padres altos tener un hijo bajo? Un monje llamado Gregor Mendel resolvió este enigma cultivando y contando miles de plantas de guisante en su jardín.
+
+Esta es su gran idea. Cada planta lleva dos copias de cada gen, una de cada progenitor. Estas copias se llaman alelos. Una versión puede ser dominante, y la escribimos con letra mayúscula. La otra es recesiva, y la escribimos con letra minúscula. Cuando una planta forma su polen o sus óvulos, los dos alelos se separan, y cada célula recibe solo uno, elegido al azar, como al lanzar una moneda. Esa separación es la ley de segregación.
+
+Miren la pizarra. Nuestro ejemplo es la altura del guisante. T mayúscula significa alta, y t minúscula significa baja. La T mayúscula es dominante, así que basta una T mayúscula para que la planta sea alta. Para ser baja, la planta necesita dos t minúsculas. Los dos progenitores son T mayúscula t minúscula. Así que cada progenitor da una T mayúscula o una t minúscula. El cuadro de Punnett muestra las cuatro casillas igual de probables: una T T, dos T t, y una t t. Es decir, 3 de cada 4, que es el 75 por ciento, son altas, y 1 de cada 4, que es el 25 por ciento, son bajas. Esta es la famosa proporción de 3 a 1 que Mendel contó en sus plantas de guisante.
+
+Ahora juguemos con los controles y miremos cómo cambia la pizarra.
+
+Cambien la primera opción, progenitor 1. Pueden elegir T T, T t, o t t. Miren cómo cambia la planta de arriba a la izquierda. Una planta con al menos una T mayúscula crece alta. Una planta con dos t minúsculas se queda baja. Las letras al costado del cuadro de Punnett, los gametos del progenitor 1, también cambian.
+
+Cambien la segunda opción, progenitor 2. Su planta de arriba a la derecha cambia, y también las letras de los gametos en la parte de arriba del cuadro. Prueben poner el progenitor 2 como t t. Ahora las casillas se llenan con dos T t y dos t t, y la proporción pasa a 50 por ciento altas y 50 por ciento bajas. Cruzar una planta con el tipo recesivo así se llama cruza de prueba. Revela un alelo recesivo oculto.
+
+Miren cómo se llena el cuadro de Punnett, casilla por casilla. Las casillas verdes muestran el aspecto dominante, y las naranjas el aspecto recesivo. A la derecha, las barras de proporción crecen para mostrar el porcentaje de cada tipo de descendiente. Recuerden, estas proporciones son probabilidades. En una familia real de 4, los números pueden ser diferentes.
+
+Los genes no lo son todo. Las flores de hortensia son azules en suelo ácido y rosadas en suelo alcalino. Las plantas de guisante bien alimentadas crecen más altas. El aspecto de un ser vivo depende de sus genes y de su ambiente.
+
+¿Dónde se usa esto en la vida real? Las leyes de Mendel son la base de la cría de plantas y animales. Las empresas de semillas y los agricultores cruzan plantas para combinar rasgos como la altura, la resistencia a enfermedades y la calidad del grano. Usan estas proporciones para planear cuántos descendientes tendrán cada rasgo. Los criadores de ganado eligen animales por su producción de leche o su resistencia, y los científicos de plantas siguen los rasgos de generación en generación en ensayos de campo.
+
+Aquí tienen un proyecto: usen monedas o cuentas para representar un cruce entre dos progenitores T t, anoten muchos descendientes, y comparen su cuenta con la proporción de 3 a 1.
+
+¿Cómo les ayuda esto en su carrera? La genética de Mendel lleva a la agricultura, la biotecnología, la genética y la medicina. Sobre todo, les enseña a predecir resultados con probabilidad en lugar de adivinar.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: color de la flor, color de la semilla y forma de la semilla. Luego prueben los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

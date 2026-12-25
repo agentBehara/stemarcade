@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Mendel's Law of Segregation on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Mendel's Law of Segregation in the Biology tab.
+
+Let us start with a mystery. Two tall pea plants are crossed, and some of their babies come out short. How can tall parents have a short child? A monk called Gregor Mendel solved this puzzle by growing and counting thousands of pea plants in his garden.
+
+Here is his big idea. Every plant carries two copies of each gene, one from each parent. These copies are called alleles. One version can be dominant, and we write it with a capital letter. The other is recessive, and we write it with a small letter. When a plant makes its pollen or egg cells, the two alleles separate, and each cell gets just one of them, picked at random, like a coin toss. That separation is the law of segregation.
+
+Look at the board. Our example is pea height. Capital T means tall, and small t means short. Capital T is dominant, so one capital T is enough to make a plant tall. To be short, a plant needs two small t's. Both parents are T small t. So each parent gives either a capital T or a small t. The Punnett square shows the four equally likely boxes: one T T, two T small t, and one small t small t. That means 3 out of 4, which is 75 percent, are tall, and 1 out of 4, which is 25 percent, are short. This is the famous 3 to 1 ratio that Mendel counted in his pea plants.
+
+Now let us play with the controls, and watch how the board changes.
+
+Change the first choice, parent 1. You can pick T T, T small t, or small t small t. Watch the plant at the top left change. A plant with at least one capital T stands tall. A plant with two small t's stays short. The letters along the side of the Punnett square, the gametes of parent 1, change too.
+
+Change the second choice, parent 2. Its plant on the top right changes, and so do the gamete letters across the top of the square. Try making parent 2 small t small t. Now the boxes fill in as two T small t and two small t small t, and the ratio becomes 50 percent tall and 50 percent short. Crossing a plant with the recessive type like this is called a test cross. It reveals a hidden recessive allele.
+
+Watch the Punnett square fill in, box by box. Green boxes show the dominant look, and orange boxes show the recessive look. On the right, the ratio bars grow to show the percentage of each kind of offspring. Remember, these ratios are chances. In a real family of 4, the numbers can be different.
+
+Genes are not the whole story. Hydrangea flowers are blue in acidic soil and pink in alkaline soil. Well fed pea plants grow taller. What a living thing looks like depends on its genes and its environment.
+
+Where is this used in real life? Mendel's laws are the foundation of plant and animal breeding. Seed companies and farmers cross plants to combine traits such as height, disease resistance and grain quality. They use these ratios to plan how many offspring will carry each trait. Livestock breeders select animals for milk yield or hardiness, and plant scientists track traits through generations in field trials.
+
+Here is a project you can try: use coins or beads to act out a cross between two T small t parents, record many offspring, and compare your count with the 3 to 1 ratio.
+
+How can this help your career? Mendelian genetics leads to agriculture, biotechnology, genetics and medicine. Most importantly, it teaches you to predict outcomes with probability rather than guesswork.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: flower colour, seed colour, and seed shape. Then try the practice problems, and test yourself. Well done, everyone.
