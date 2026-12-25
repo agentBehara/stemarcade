@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar la fotosíntesis y los factores limitantes en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Fotosíntesis y factores limitantes en la pestaña de Biología.
+
+Empecemos con una pregunta. Una planta necesita luz para fabricar su alimento. Entonces, si le damos cada vez más luz, ¿crecerá siempre más rápido?
+
+Las hojas verdes usan la energía de la luz para convertir dióxido de carbono y agua en glucosa y oxígeno. En palabras: 6 de dióxido de carbono más 6 de agua dan 1 de glucosa más 6 de oxígeno. Tres cosas controlan qué tan rápido ocurre esto: la luz, el dióxido de carbono y la temperatura. Esta es la idea clave. La velocidad la fija el factor que está en menor cantidad. Lo llamamos el factor limitante.
+
+Miren el tablero. Nuestro ejemplo son los tomates de invernadero. La intensidad de luz es 80 por ciento, el dióxido de carbono en el aire es 0.04 por ciento, que es el aire normal, y la temperatura es 26 grados Celsius. A la derecha, tres barras muestran lo que permite cada factor. La luz permite el 100 por ciento. La temperatura permite el 100 por ciento. Pero el dióxido de carbono permite solo unos 43 por ciento. La planta trabaja al nivel del menor, así que la velocidad es unos 43 por ciento de su máximo. El dióxido de carbono es el factor limitante. Las hojas sueltan unas 17 burbujas de oxígeno por minuto. Por eso algunos agricultores de invernadero añaden dióxido de carbono extra.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, intensidad de luz. Bájenla a 20 por ciento, y ahora la luz permite solo el 40 por ciento, así que la luz se vuelve el factor limitante. Súbanla de nuevo, y la velocidad deja de crecer cuando otro factor es menor. En la gráfica de abajo a la derecha, la velocidad sube con la luz, y luego se aplana en una meseta. La altura de la meseta la fijan el dióxido de carbono o la temperatura. En este modelo, la luz deja de limitar al 50 por ciento de la luz solar plena.
+
+Muevan el segundo deslizador, C O 2 en el aire, es decir, dióxido de carbono. Súbanlo a 0.08 por ciento. Ahora el dióxido de carbono permite el 100 por ciento. Con la luz y la temperatura también en su mejor punto, nada limita, y la velocidad llega al 100 por ciento. Miren cómo las burbujas de oxígeno y las flechas de dióxido de carbono se mueven más rápido cuando sube la velocidad.
+
+Muevan el tercer deslizador, temperatura. La fotosíntesis necesita enzimas, y las enzimas funcionan mejor entre unos 25 y 32 grados Celsius. Enfríen la planta a 8 grados, y la temperatura se vuelve el factor limitante. Caliéntenla por encima de 32 grados, y la velocidad vuelve a bajar. Cerca de 45 grados, las enzimas dejan de funcionar.
+
+Prueben los otros ejemplos por sus nombres en el tablero: Planta acuática y lámpara, donde una lámpara más cerca de la planta da más luz. Arrozal en monzón nublado. Planta junto a una ventana fría. Y para estudiantes mayores: Reacciones luminosas en un cloroplasto, Fotofosforilación cíclica en las lamelas del estroma, y Pigmentos de la hoja por cromatografía en papel.
+
+¿Dónde se usa esto en la vida real? Los agricultores de invernadero dan a las plantas luz, calor o dióxido de carbono extra, lo que esté en menor cantidad. Las granjas de interior cultivan lechuga bajo luces LED. Los satélites observan qué tan verdes están los campos para predecir las cosechas. Los investigadores están probando recetas de luz que mezclan colores LED para producir más alimento con menos electricidad.
+
+Aquí tienen un proyecto para probar: cuenten las burbujas de una planta acuática bajo lámparas de distintos colores. O midan la luz en el huerto escolar para elegir los mejores lugares para sembrar.
+
+¿Cómo puede ayudar esto a su futuro profesional? Este tema puede llevar a trabajos en agricultura, ciencia de los alimentos o biología vegetal. Y sobre todo, les enseña una forma inteligente de pensar: buscar la única cosa que frena todo lo demás.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la planta acuática, el arrozal, la planta de la ventana y el cloroplasto. Luego prueben los Problemas de práctica, y pónganse a prueba. Muy bien hecho, todos.

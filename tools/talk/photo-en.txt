@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore photosynthesis and limiting factors on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Photosynthesis and Limiting Factors in the Biology tab.
+
+Let us start with a question. A plant needs light to make its food. So if we give it more and more light, will it always grow faster?
+
+Green leaves use light energy to turn carbon dioxide and water into glucose and oxygen. In words: 6 carbon dioxide plus 6 water gives 1 glucose plus 6 oxygen. Three things control how fast this happens: light, carbon dioxide and temperature. Here is the key idea. The rate is set by the factor in shortest supply. We call it the limiting factor.
+
+Look at the board. Our example is greenhouse tomatoes. The light intensity is 80 percent, carbon dioxide in the air is 0.04 percent, which is normal air, and the temperature is 26 degrees Celsius. On the right, three bars show what each factor allows. Light allows 100 percent. Temperature allows 100 percent. But carbon dioxide allows only about 43 percent. The plant works at the smallest one, so the rate is about 43 percent of its maximum. Carbon dioxide is the limiting factor. The leaves give off about 17 oxygen bubbles per minute. That is why some greenhouse farmers pump in extra carbon dioxide.
+
+Now let us play with the sliders and watch how the board changes.
+
+Move the first slider, light intensity. Lower it to 20 percent, and now light allows only 40 percent, so light becomes the limiting factor. Raise it again, and the rate stops growing once another factor is smaller. On the graph at the bottom right, the rate climbs with light, and then flattens into a plateau. The height of the plateau is set by carbon dioxide or temperature. In this model, light stops limiting at 50 percent of full sunlight.
+
+Move the second slider, C O 2 in the air, which means carbon dioxide. Raise it to 0.08 percent. Now carbon dioxide allows 100 percent. With light and temperature also at their best, nothing is limiting, and the rate reaches 100 percent. Watch the oxygen bubbles and carbon dioxide arrows move faster as the rate rises.
+
+Move the third slider, temperature. Photosynthesis needs enzymes, and enzymes work best between about 25 and 32 degrees Celsius. Cool the plant to 8 degrees, and temperature becomes the limiting factor. Heat it above 32 degrees, and the rate falls again. Near 45 degrees, the enzymes stop working.
+
+Try the other examples by their names on the board: Pondweed and a lamp, where a lamp closer to the plant gives more light. Rice field, cloudy monsoon. Houseplant on a cold window. And for older students: Light reactions in a chloroplast, Cyclic photophosphorylation in the stroma lamellae, and Leaf pigments by paper chromatography in the lab.
+
+Where is this used in real life? Greenhouse growers give plants extra light, warmth or carbon dioxide, whichever is in shortest supply. Indoor farms grow lettuce under LED lights. Satellites look at how green fields are, to predict harvests. Researchers are testing light recipes that mix LED colours to grow more food with less electricity.
+
+Here is a project you can try: count the bubbles from pondweed under lamps of different colours. Or measure the light in the school garden to choose the best planting spots.
+
+How can this help your career? This topic could lead to work in agriculture, food science or plant biology. Most importantly, it teaches you a smart way of thinking: look for the one thing that slows everything down.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the pondweed, the rice field, the houseplant and the chloroplast. Then try the practice problems, and test yourself. Well done, everyone.
