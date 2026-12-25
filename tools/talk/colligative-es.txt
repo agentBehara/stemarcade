@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar el Aumento del punto de ebullición y descenso del punto de congelación en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Aumento del punto de ebullición y descenso del punto de congelación en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Por qué los equipos de carreteras echan sal en las carreteras heladas en invierno? Porque las partículas disueltas estorban a las moléculas de agua. El agua tiene que enfriarse más antes de congelarse, y calentarse más antes de hervir. Lo sorprendente es que solo cuenta el número de partículas disueltas, no qué son. Las propiedades así se llaman propiedades coligativas.
+
+El tablero usa dos fórmulas. La bajada del punto de congelación, delta T f, es igual a i por K f por m. La subida del punto de ebullición, delta T b, es igual a i por K b por m. Aquí m es la molalidad, los moles de soluto por kilogramo de agua. Para el agua, K f es 1,86 y K b es 0,512 grados Celsius kilogramo por mol. Y i es el número de partículas en que se divide cada unidad. La sal, el cloruro de sodio, se divide en dos iones, así que i es 2.
+
+Miren el tablero. Nuestro ejemplo es sal en una carretera helada: 100 gramos de sal en 1 kilogramo de agua. La masa molar de la sal es 58,5 gramos por mol, así que 100 dividido entre 58,5 da unos 1,71 moles, y una molalidad de 1,71 moles por kilogramo. Punto de congelación: 2 por 1,86 por 1,71 da unos 6,36 grados, así que el agua se congela a unos menos 6,36 grados Celsius. Punto de ebullición: 2 por 0,512 por 1,71 da unos 1,75 grados, así que hierve a unos 101,75 grados. El tablero nos recuerda que esta fórmula sencilla solo es exacta para disoluciones diluidas, así que con esta concentración el resultado real es algo distinto.
+
+Ahora juguemos con los controles deslizantes, y miremos cómo cambia el tablero.
+
+El primer control es el soluto. Elijan sal, cloruro de calcio, etilenglicol o azúcar. En el panel de partículas, cada unidad se divide en i partículas: dos para la sal, tres para el cloruro de calcio, y solo una para el glicol y el azúcar. Cambien de sal a azúcar y la bajada de congelación pasa de unos 6,36 grados a unos 0,54 grados, porque las moléculas de azúcar son pesadas y no se dividen.
+
+Muevan la masa de soluto. Más gramos son más moles, así que más partículas llenan el panel del agua. En el termómetro de congelación, la línea roja baja más por debajo de 0. En el termómetro de ebullición, la línea naranja sube más por encima de 100. Las tarjetas de abajo muestran la molalidad y los nuevos puntos de congelación y de ebullición.
+
+Muevan la masa de agua. La misma sal en más agua forma una disolución más débil. Dupliquen el agua a 2 kilogramos, y la molalidad se reduce a la mitad, así que la bajada de congelación también, a unos 3,18 grados.
+
+Prueben los otros ejemplos del tablero: anticongelante en un coche, agua salada para la pasta, que hierve solo un poquito más caliente, y la heladera con sal, donde la mezcla de hielo y sal baja bastante por debajo de 0 grados.
+
+¿Dónde se usa esto en la vida real? Los equipos de carreteras echan sal para que el hielo se derrita a menor temperatura. Los fabricantes de coches añaden anticongelante al refrigerante del motor para que no se congele en invierno ni hierva en verano. Los fabricantes de alimentos usan azúcar y sal para conservar los alimentos. Recuerden, nunca mezclen productos químicos en casa para hacer experimentos.
+
+Aquí tienen un proyecto para probar: hagan helado en una bolsa con hielo y sal, o comparen qué tan rápido se derrite el hielo con sal, con azúcar y con arena.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a la química, la ingeniería química y la ciencia de los alimentos. También enseña una idea poderosa: el número de partículas puede importar más que su tipo.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben el ejemplo del anticongelante y vean cuánto baja su punto de congelación. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

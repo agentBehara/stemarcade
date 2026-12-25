@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Boiling-point Elevation and Freezing-point Depression on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Boiling-point Elevation and Freezing-point Depression in the Chemistry tab.
+
+Let us start with a question. Why do road crews throw salt on icy roads in winter? Because dissolved particles get in the way of water molecules. The water must get colder before it can freeze, and hotter before it can boil. The surprising part is that only the number of dissolved particles counts, not what they are. Properties like this are called colligative properties.
+
+The board uses two formulas. The drop in freezing point, delta T f, equals i times K f times m. The rise in boiling point, delta T b, equals i times K b times m. Here m is the molality, the moles of solute per kilogram of water. For water, K f is 1.86 and K b is 0.512 degrees Celsius kilogram per mole. And i is the number of particles each unit splits into. Salt, sodium chloride, splits into two ions, so i is 2.
+
+Look at the board. Our example is salt on an icy road: 100 grams of salt in 1 kilogram of water. The molar mass of salt is 58.5 grams per mole, so 100 divided by 58.5 gives about 1.71 moles, and a molality of 1.71 moles per kilogram. Freezing point: 2 times 1.86 times 1.71 is about 6.36 degrees, so the water freezes at about minus 6.36 degrees Celsius. Boiling point: 2 times 0.512 times 1.71 is about 1.75 degrees, so it boils at about 101.75 degrees. The board reminds us that this simple formula is exact only for dilute solutions, so at this strength the real answer is a little different.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The first control is solute. Choose salt, calcium chloride, ethylene glycol or sugar. In the particles panel, each unit splits into i particles: two for salt, three for calcium chloride, and just one for glycol and sugar. Switch from salt to sugar and the freezing drop falls from about 6.36 degrees to about 0.54 degrees, because sugar molecules are heavy and do not split.
+
+Move the mass of solute slider. More grams mean more moles, so more particles crowd into the water panel. On the freezing point thermometer, the red line slides further below 0. On the boiling point thermometer, the orange line climbs further above 100. The cards at the bottom show the molality and the new freezing and boiling points.
+
+Move the mass of water slider. The same salt in more water makes a weaker solution. Double the water to 2 kilograms, and the molality halves, so the freezing drop halves to about 3.18 degrees.
+
+Try the other examples on the board: antifreeze in a car, salted pasta water, which boils only a tiny bit hotter, and the ice-cream maker with salt, where the ice and salt mix gets well below 0 degrees.
+
+Where is this used in real life? Road crews spread salt so ice melts at a lower temperature. Car makers add antifreeze to engine coolant so it neither freezes in winter nor boils in summer. Food makers use sugar and salt to preserve food. Remember, never mix chemicals at home for experiments.
+
+Here is a project you can try: make ice cream in a bag with ice and salt, or compare how fast ice melts with salt, sugar and sand.
+
+How can this help your career? This topic leads to chemistry, chemical engineering and food science. It also teaches a powerful idea: the number of particles can matter more than their type.
+
+So, keep exploring on stemarcade dot org slash teach. Try the antifreeze example and see how far its freezing point falls. Then open Play a game on this, and test yourself. Well done, everyone.
