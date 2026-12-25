@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Distribución normal en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach y elegir Distribución normal en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. Si midiéramos la estatura de todos los alumnos de una escuela grande, ¿cómo se verían los resultados? La mayoría estaría cerca del promedio. Unos pocos serían muy altos, y unos pocos muy bajos. Si dibujan cuántos alumnos tienen cada estatura, obtienen una curva con forma de campana. Esta es la distribución normal.
+
+Dos números describen la campana. La media, mu, es el promedio, el centro de la campana. La desviación típica, sigma, nos dice qué tan lejos del promedio suelen estar los valores. Cerca del 68 por ciento de los valores está a una sigma de la media, cerca del 95 por ciento a dos sigmas, y cerca del 99,7 por ciento a tres sigmas. Para ver qué tan raro es un valor, calculamos su puntuación z: z es igual a x menos mu, todo dividido entre sigma. La puntuación z cuenta a cuántas desviaciones típicas está un valor de la media.
+
+Miren la pizarra. Nuestro ejemplo son las estaturas de alumnos. La media es 150 centímetros y la desviación típica es 8 centímetros. Así que cerca del 68 por ciento de los alumnos mide entre 142 y 158 centímetros, y cerca del 95 por ciento entre 134 y 166 centímetros. Ahora preguntamos por un alumno que mide 165 centímetros. La distancia a la media es 165 menos 150, que es 15. Dividimos entre 8 y z es más o menos 1,88. Así que este alumno está 1,88 desviaciones típicas por encima de la media. La pizarra muestra que cerca del 96,96 por ciento de los alumnos son más bajos, y solo cerca del 3,04 por ciento son más altos.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan x, un valor. La línea roja se desliza por la base de la campana, y el área rosa se llena desde la izquierda hasta esa línea. El área rosa es la fracción por debajo de x, que aparece en la lectura. Lleven x a 150, justo en la media, y z se vuelve 0. Exactamente la mitad queda por debajo y la mitad por encima.
+
+Muevan sigma, la desviación típica. Miren los números bajo la campana. Marcan la media y una, dos y tres sigmas a cada lado, y se juntan o se separan. La campana se dibuja en desviaciones típicas, así que su forma no cambia. Lo que cambia es la puntuación z. Pongan sigma en 5, y 165 queda 3 desviaciones típicas por encima de la media. Solo cerca del 0,13 por ciento son más altos, así que el área rosa cubre casi todo. Pongan sigma en 10, y z baja a 1,5, con cerca del 6,7 por ciento por encima.
+
+Muevan mu, la media. La línea verde discontinua del centro siempre queda en el medio, pero su número cambia, y los números del eje se desplazan. Como x no cambia, la línea roja se mueve al lado contrario. Suban la media por encima de 165, y z se vuelve negativa: ahora el valor está por debajo del promedio.
+
+Bajo la curva ven las bandas sombreadas con sus partes: 34 por ciento a cada lado dentro de una sigma, 13,5 por ciento entre una y dos sigmas, y 2,35 por ciento entre dos y tres sigmas. Súmenlas: 34 más 34 es 68, sumen 13,5 dos veces y obtienen 95.
+
+Prueben los otros ejemplos de la pizarra: notas de un examen, volumen de botellas en una fábrica, y peso de pelotas de críquet. En el ejemplo de las botellas, la media es 500 mililitros con una desviación típica de 4, así que una botella con solo 492 mililitros está 2 desviaciones típicas por debajo.
+
+¿Dónde se usa esto en la vida real? Las fábricas ajustan las máquinas de llenado para que los volúmenes de las botellas se agrupen alrededor de un objetivo, y usan puntuaciones z para estimar cuántas quedarán fuera de los límites. Los fabricantes de ropa y de muebles usan la dispersión de las medidas del cuerpo para elegir tallas que le queden a la mayoría. Las juntas de exámenes y los psicólogos estandarizan puntuaciones. Los médicos usan tablas de crecimiento basadas en esta curva.
+
+Aquí tienen un proyecto: midan la estatura de sus compañeros y comprueben qué tan cerca están de una curva de campana. O pesen una por una las galletas de un paquete, y encuentren la media y la dispersión.
+
+¿Cómo les puede ayudar en su carrera? Este tema lleva a la estadística, la ingeniería de calidad, el diseño de productos y la ciencia de datos. También les enseña una habilidad poderosa: juzgar qué tan raro es un valor, usando z igual a x menos mu, dividido entre sigma.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

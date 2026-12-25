@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore the Normal Distribution on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Normal Distribution in the Maths tab.
+
+Let us start with a question. If we measured the height of every student in a big school, what would the results look like? Most students would be close to the average. A few would be very tall, and a few very short. If you draw how many students have each height, you get a curve shaped like a bell. This is the normal distribution.
+
+Two numbers describe the bell. The mean, mu, is the average, the centre of the bell. The standard deviation, sigma, tells us how far values usually are from the average. About 68 percent of values lie within one sigma of the mean, about 95 percent within two sigma, and about 99.7 percent within three sigma. To see how unusual a value is, we work out its z score: z equals x minus mu, all divided by sigma. The z score counts how many standard deviations a value is from the mean.
+
+Look at the board. Our example is heights of students. The mean is 150 centimetres, and the standard deviation is 8 centimetres. So about 68 percent of students are between 142 and 158 centimetres, and about 95 percent are between 134 and 166 centimetres. Now we ask about a student who is 165 centimetres tall. The distance from the mean is 165 minus 150, which is 15. Divide by 8, and z is about 1.88. So this student is 1.88 standard deviations above the mean. The board shows that about 96.96 percent of students are shorter, and only about 3.04 percent are taller.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move x, a value. The red line slides along the bottom of the bell, and the pink area fills in from the left up to that line. The pink area is the fraction below x, shown in the readout. Move x to 150, right on the mean, and z becomes 0. Exactly half is below and half is above.
+
+Move sigma, the standard deviation. Look at the numbers under the bell. They mark the mean and one, two and three sigma on each side, and they squeeze together or spread apart. The bell itself is drawn in standard deviations, so its shape stays the same. What changes is the z score. Make sigma 5, and 165 is now 3 standard deviations above the mean. Only about 0.13 percent are taller, so the pink area covers almost everything. Make sigma 10, and z drops to 1.5, with about 6.7 percent above.
+
+Move mu, the mean. The green dashed centre line always stays in the middle, but its number changes, and the numbers along the axis shift. Since x stays the same, the red line moves the other way. Raise the mean above 165, and z turns negative: now the value is below average.
+
+Under the curve you can see the shaded bands with their shares: 34 percent on each side within one sigma, 13.5 percent between one and two sigma, and 2.35 percent between two and three sigma. Add them up: 34 plus 34 is 68, add 13.5 twice and you get 95.
+
+Try the other examples on the board: exam marks, bottle volumes in a factory, and cricket ball weights. In the bottle example, the mean is 500 millilitres with a standard deviation of 4, so a bottle with only 492 millilitres is 2 standard deviations below.
+
+Where is this used in real life? Factories set filling machines so bottle volumes cluster around a target, and use z scores to estimate how many will fall outside the limits. Clothing and furniture makers use the spread of body measurements to choose sizes that fit most people. Exam boards and psychologists standardise scores. Doctors use growth charts built on this curve.
+
+Here is a project you can try: measure your classmates' heights and check how close they are to a bell curve. Or weigh the biscuits in a packet one by one, and find the mean and the spread.
+
+How can this help your career? This topic leads to statistics, quality engineering, product design and data science. It also teaches you a powerful skill: judging how unusual a value is, using z equals x minus mu, divided by sigma.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
