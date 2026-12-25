@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Reproducción asexual en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Reproducción asexual en la pestaña Biología.
+
+Empecemos con una pregunta. ¿Cómo puede una sola ameba llenar una gota de agua de estanque con miles de amebas en pocos días, sin ninguna pareja? La respuesta es la reproducción asexual. Un solo progenitor forma nuevos seres vivos por sí mismo. Las crías son copias del progenitor, con el mismo ADN. Las llamamos clones.
+
+La pizarra cuenta los nuevos con una sola regla: N es igual a k elevado a n. Aquí k es el número de nuevos que forma cada progenitor en una ronda, y n es el número de rondas.
+
+Miren la pizarra. Nuestro ejemplo es la ameba en el laboratorio. Se divide por fisión binaria: la célula copia su ADN y se estrangula en dos. Así que k es 2, y observamos 5 rondas. Ronda tras ronda, 1 se convierte en 2, luego en 4, luego en 8, luego en 16, y luego en 32. Eso es 2 por 2 por 2 por 2 por 2, que es 2 elevado a 5, y da 32. Las 32 tienen el mismo ADN que la primera ameba, salvo por raros y pequeños errores de copia.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+El primer deslizador es método. Cada opción cambia el dibujo de la izquierda: una célula que se estrangula en dos para la fisión binaria, una yema de levadura que crece y se suelta para la gemación, un filamento de Spirogyra que se rompe en trozos para la fragmentación, un esporangio de moho que revienta y lanza esporas para la formación de esporas, los ojos de la papa que brotan para la propagación vegetativa, y una planaria cortada en trozos que se regeneran para la regeneración.
+
+El segundo deslizador es nuevos por progenitor en cada ronda, k. Súbanlo, y cada fila del árbol familiar de la derecha se llena de muchos más puntos, y N en la lectura da un salto. Para la fragmentación, la propagación vegetativa y la regeneración, el dibujo también muestra k trozos, ojos o yemas. Para la fisión, la gemación y las esporas, el dibujo no cambia, y solo cambian el árbol y la lectura.
+
+El tercer deslizador es rondas, n. Cada ronda más multiplica otra vez el total por k, así que los números crecen muy rápido. El árbol dibuja hasta cuatro rondas, con la cuenta junto a cada fila. Una fila nunca muestra más de 40 puntos, pero su número siempre es la cuenta real, y la lectura da el total completo.
+
+El último deslizador es comparar. Cámbienlo al signo de variación, y los puntos del árbol y del panel de abajo se vuelven todos de colores distintos. La pizarra dice: sexual, dos progenitores, variación. Cada cría recibe la mitad de su ADN de cada progenitor, así que cada una es un poco diferente. Vuelvan atrás, y todos se ponen del mismo verde: clones.
+
+La pizarra tiene más ejemplos: la levadura gema en la masa, Spirogyra se rompe en trozos en un estanque, esporas de moho en pan viejo, brotan los ojos de la papa en la granja, yemas en la hoja de Bryophyllum en el jardín, y la planaria se regenera en el laboratorio.
+
+¿Dónde se usa esto en la vida real? Los agricultores siembran trozos de papa con ojos, y cada uno crece como una planta igual a la madre. Los viveros cultivan rosas, caña de azúcar y uvas a partir de esquejes. Los panaderos usan la levadura, que se multiplica por gemación, para que el pan suba. Los almacenes de alimentos luchan contra el moho, que se extiende por esporas. Pero los clones tienen un riesgo: una enfermedad que ataca a una planta puede atacarlas a todas. Hoy los investigadores estudian la apomixis sintética, que podría permitir que los cultivos formen semillas que sean copias exactas de la planta madre.
+
+Aquí tienen un proyecto: hagan un cartel que compare la fisión, la gemación y las esporas, o un modelo de plastilina de una levadura con yema. O pongan rebanadas de pan en bolsas transparentes cerradas a distintas temperaturas, y hagan una gráfica de lo rápido que se extiende el moho. Mantengan las bolsas cerradas, nunca huelan ni toquen el moho, lávense las manos, y tiren las bolsas al final.
+
+¿Cómo puede ayudarles esto en su carrera? Puede llevarles a trabajar en agricultura, jardinería y ciencia de los alimentos. También enseña una forma clave de pensar: las copias comparten las mismas fortalezas, y las mismas debilidades.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego prueben los problemas de práctica, y pónganse a prueba. Muy bien hecho, todos.

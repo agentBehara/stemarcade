@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Asexual Reproduction on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Asexual Reproduction in the Biology tab.
+
+Let us start with a question. How can a single Amoeba fill a drop of pond water with thousands of Amoebas in a few days, with no partner at all? The answer is asexual reproduction. One parent makes new living things on its own. The young are copies of the parent, with the same DNA. We call them clones.
+
+The board counts the new ones with one rule: N equals k to the power n. Here k is the number of new ones each parent makes in one round, and n is the number of rounds.
+
+Look at the board. Our example is the Amoeba in the lab. It splits by binary fission: the cell copies its DNA and pinches in two. So k is 2, and we watch 5 rounds. Round by round, 1 becomes 2, then 4, then 8, then 16, then 32. That is 2 times 2 times 2 times 2 times 2, which is 2 to the power 5, and it equals 32. All 32 carry the same DNA as the first Amoeba, apart from rare small copying errors.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The first slider is method. Each choice changes the picture on the left: a cell pinching in two for binary fission, a yeast bud growing and breaking off for budding, a Spirogyra thread breaking into pieces for fragmentation, a mould sporangium bursting and spores flying for spore formation, potato eyes sprouting for vegetative propagation, and a Planaria cut into pieces that each regrow for regeneration.
+
+The second slider is new ones from each parent per round, k. Raise it, and each row of the family tree on the right fills with many more dots, and N in the readout jumps. For fragmentation, vegetative propagation and regeneration, the picture also shows k pieces, eyes or buds. For fission, budding and spores, the picture stays the same, and only the tree and the readout change.
+
+The third slider is rounds, n. Each extra round multiplies the total by k again, so numbers grow very fast. The tree draws up to four rounds, with the count beside each row. A row never shows more than 40 dots, but its number is always the true count, and the readout gives the full total.
+
+The last slider is compare. Switch it to the variation sign, and the dots in the tree and in the bottom panel all turn different colours. The board says: sexual, two parents, variation. Each young one gets half its DNA from each parent, so each is a little different. Switch back, and they all turn the same green: clones.
+
+The board has more examples: yeast buds in dough, Spirogyra breaks into pieces in a pond, mould spores on old bread, potato eyes sprout on the farm, Bryophyllum leaf buds in the garden, and Planaria regrows in the lab.
+
+Where is this used in real life? Farmers plant potato pieces with eyes, and each grows into a plant just like the parent. Nurseries grow roses, sugar cane and grapes from cuttings. Bakers rely on yeast, which multiplies by budding, to make bread rise. Food stores fight mould, which spreads by spores. But clones carry a risk: a disease that attacks one plant can attack them all. Researchers are now studying synthetic apomixis, which could let crops make seeds that are exact copies of the parent plant.
+
+Here is a project you can try: make a poster comparing fission, budding and spores, or a clay model of budding yeast. Or put bread slices in closed clear bags at different temperatures, and graph how fast the mould spreads. Keep the bags closed, never smell or touch the mould, wash your hands, and throw the bags away at the end.
+
+How can this help your career? It can lead to work in farming, gardening and food science. It also teaches a key way of thinking: copies share the same strengths, and the same weaknesses.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
