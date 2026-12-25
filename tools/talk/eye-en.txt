@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore The Eye and Vision Defects on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose The Eye and Vision Defects in the Biology tab.
+
+Let us start with a question. Have you ever seen a grandparent hold a book far away, at arm's length, to read it? Why does that help? The answer is in the lens of the eye.
+
+The eye's lens bends light to make a sharp picture on the retina, the screen at the back of the eye. Muscles change the shape of the lens, so we can focus on things near and far. Every eye has a far point, the farthest place it sees clearly, and a near point, the closest place it sees clearly. When the focus is wrong, glasses add a lens to fix it. Lens strength is called power, and it is measured in dioptres. The board uses P equals 1 divided by f, with the focal length f in metres. A convex lens, thicker in the middle, has positive power. A concave lens, thinner in the middle, has negative power.
+
+Look at the board. Our example is reading glasses for a grandparent. This eye has a far point of 10 metres, and a near point of 100 centimetres. Far things are sharp, so no lens is needed for distance. But we want to read at 25 centimetres, which is 0.25 metres. The board uses the reading formula: P equals 1 divided by 0.25, minus 1 divided by the near point in metres. The near point is 1 metre, so that is 4 minus 1, which is plus 3 dioptres, a convex lens. Its focal length is 1 divided by 3, about 0.33 metres.
+
+Watch the scene. First the rays from the book enter the eye without glasses. They meet behind the retina, shown by the dashed lines, and the label says blurred. Then the board adds the glasses. A convex lens appears in front of the eye, the rays now meet right on the retina, and the label says sharp. After about 40, the eye's lens gets stiffer and the near point moves away. That is why many people need reading glasses.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, far point F. In the reading example, this changes only the numbers: the readout shows the lens for distance. Bring the far point closer than about 5 metres, and the readout asks for a concave lens. At 2 metres, it needs minus 0.5 dioptres. The rays change with this slider in the myopia example. There, a student has a far point of only 0.5 metres. Distant light focuses in front of the retina, and a concave lens of minus 2 dioptres spreads the rays a little, so the eye brings them onto the retina.
+
+Move the second slider, near point N. This slider moves the rays in the reading example. Push the near point farther away, and the meeting point slides farther behind the retina, and the reading lens in the readout gets stronger. Bring the near point down to about 26 centimetres or less, and the board says no lens is needed for reading. In the myopia and camera examples, this slider changes only the readout.
+
+The board has other examples too: myopia in a student, a cataract, where the cloudy lens is replaced by a clear one, and the eye compared with a camera, which has a lens and a sensor instead of a retina. For a cataract, and for any change in your vision, see an eye doctor. This board is for learning only.
+
+Where is this used in real life? Optometrists measure lens power so labs can make glasses and contact lenses that move the image back onto the retina. Eye hospitals replace a cloudy cataract lens with a clear artificial one. Camera and phone makers copy the eye's focusing to build autofocus lenses.
+
+Here is a project you can try: find a lens's focal length using light from a window.
+
+How can this help your career? This topic leads to optometry, medicine and optical engineering. It teaches you to use P equals 1 divided by f to fix a focusing problem.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

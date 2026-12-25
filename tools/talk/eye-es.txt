@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar El ojo y los defectos de la visión en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir El ojo y los defectos de la visión en la pestaña Biología.
+
+Empecemos con una pregunta. ¿Han visto alguna vez a un abuelo o una abuela sostener un libro lejos, con el brazo estirado, para poder leerlo? ¿Por qué eso ayuda? La respuesta está en el cristalino del ojo.
+
+El cristalino desvía la luz para formar una imagen nítida en la retina, la pantalla del fondo del ojo. Unos músculos cambian la forma del cristalino, y así podemos enfocar cosas cercanas y lejanas. Todo ojo tiene un punto remoto, el lugar más lejano que ve con claridad, y un punto próximo, el lugar más cercano que ve con claridad. Cuando el enfoque falla, las gafas añaden una lente para corregirlo. La fuerza de una lente se llama potencia, y se mide en dioptrías. La pizarra usa P es igual a 1 dividido entre f, con la distancia focal f en metros. Una lente convexa, más gruesa en el centro, tiene potencia positiva. Una lente cóncava, más delgada en el centro, tiene potencia negativa.
+
+Miren la pizarra. Nuestro ejemplo son unas gafas de lectura para la abuela. Este ojo tiene un punto remoto de 10 metros, y un punto próximo de 100 centímetros. Las cosas lejanas se ven nítidas, así que no hace falta lente para ver de lejos. Pero queremos leer a 25 centímetros, es decir, a 0,25 metros. La pizarra usa la fórmula de lectura: P es igual a 1 dividido entre 0,25, menos 1 dividido entre el punto próximo en metros. El punto próximo es 1 metro, así que queda 4 menos 1, que da más 3 dioptrías, una lente convexa. Su distancia focal es 1 dividido entre 3, unos 0,33 metros.
+
+Miren la escena. Primero los rayos del libro entran en el ojo sin gafas. Se juntan detrás de la retina, como muestran las líneas discontinuas, y la etiqueta dice borroso. Luego la pizarra añade las gafas. Aparece una lente convexa delante del ojo, ahora los rayos se juntan justo sobre la retina, y la etiqueta dice nítido. Después de los 40 años, más o menos, el cristalino se vuelve más rígido y el punto próximo se aleja. Por eso mucha gente necesita gafas para leer.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, punto remoto F. En el ejemplo de lectura, este solo cambia los números: la lectura muestra la lente para ver de lejos. Acerquen el punto remoto a menos de unos 5 metros, y la lectura pide una lente cóncava. A 2 metros, hace falta menos 0,5 dioptrías. Los rayos cambian con este deslizador en el ejemplo de la miopía. Allí, un alumno tiene un punto remoto de solo 0,5 metros. La luz lejana se enfoca delante de la retina, y una lente cóncava de menos 2 dioptrías separa un poco los rayos, para que el ojo los lleve hasta la retina.
+
+Muevan el segundo deslizador, punto próximo N. Este deslizador mueve los rayos en el ejemplo de lectura. Alejen el punto próximo, y el punto de encuentro se desliza más atrás de la retina, y la lente de lectura en la lectura se hace más potente. Bajen el punto próximo a unos 26 centímetros o menos, y la pizarra dice que no hace falta lente para leer. En los ejemplos de la miopía y de la cámara, este deslizador solo cambia la lectura.
+
+La pizarra tiene otros ejemplos: la miopía en un alumno, una catarata, donde el cristalino nublado se cambia por uno transparente, y el ojo comparado con una cámara, que tiene una lente y un sensor en lugar de una retina. Ante una catarata, o ante cualquier cambio en su visión, vayan al oculista. Esta pizarra es solo para aprender.
+
+¿Dónde se usa esto en la vida real? Los optometristas miden la potencia de la lente para que los laboratorios fabriquen gafas y lentes de contacto que vuelvan a llevar la imagen a la retina. Los hospitales de ojos cambian un cristalino nublado por catarata por uno artificial y transparente. Los fabricantes de cámaras y teléfonos copian el enfoque del ojo para construir lentes con enfoque automático.
+
+Aquí tienen un proyecto: encuentren la distancia focal de una lente usando la luz de una ventana.
+
+¿Cómo puede ayudarles esto en su carrera? Este tema lleva a la optometría, la medicina y la ingeniería óptica. Les enseña a usar P es igual a 1 dividido entre f para corregir un problema de enfoque.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
