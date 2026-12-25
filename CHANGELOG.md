@@ -83,3 +83,6 @@ First complete release of STEM Arcade (Physics room).
 - "In simple words" is now in all 6 languages (English, Spanish, Hindi, Telugu, Tamil, Kannada) on all 440 translatable Teacher Board topics — every grade from 6 to 12 and every subject. The 14 newest Earth & Space topics stay English-only.
 - Last batch: the remaining grade 9–10 topics (momentum, molarity, transformers, trig equations and identities, titration, telescopes, Snell's law, nuclear physics, kidney, membranes and more).
 - Test tool: readout values like "t = 1.5" are no longer mistaken for missing translation keys.
+
+## v2.2.0 — Teacher's talk audio button
+- Teacher Board: new 🔊 teacher's talk button next to "Examples". When a topic opens, its spoken lesson (audio-talk/<topic>-<lang>.mp3, English if the language has none) plays automatically; click 🔊 to mute, 🔇 to play again. The choice is remembered. If a browser blocks autoplay, it starts on the first click or key press. The button is hidden for topics without audio. Audio files are deployed separately (not in this zip).
