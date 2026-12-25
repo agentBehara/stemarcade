@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Fricción en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Fricción en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Por qué un auto necesita más distancia para frenar en una carretera mojada que en una seca? La respuesta es la fricción, el agarre entre dos superficies. La fricción mantiene las cosas quietas, pero solo hasta un límite. Si empujas más fuerte que ese límite, el objeto se desliza.
+
+El tablero usa una fórmula corta: F máxima es igual a mu por N. N es la fuerza normal, cuánto empuja el suelo hacia arriba. En suelo plano, N es igual a m por g, la masa por la gravedad, 9,8. Mu es el coeficiente de fricción, un número que dice qué tan agarradoras son las dos superficies. La goma sobre una carretera seca agarra mucho. El hielo es muy resbaloso.
+
+Miren el tablero. Nuestro ejemplo es un auto frenando en una carretera. El auto tiene una masa de 1.000 kilogramos. El coeficiente de fricción es 0,7, como una carretera seca. Los frenos piden a los neumáticos 5.000 newtons. Primero, la fuerza normal: 1.000 por 9,8 da 9.800 newtons. Luego, el límite: 0,7 por 9.800 da 6.860 newtons. El empuje de 5.000 newtons es menor que 6.860 newtons. Así que la fricción estática iguala exactamente al empuje, 5.000 newtons, y los neumáticos agarran sin derrapar. La etiqueta de arriba dice: quieto, fricción estática. El mejor frenado que da esta carretera es mu por g, que es 6,86 metros por segundo por segundo.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, masa. Un auto más pesado presiona más fuerte sobre la carretera, así que la flecha verde N crece, y el límite de fricción crece con ella. Si el auto es lo bastante ligero, el mismo empuje supera el límite, y el auto empieza a deslizarse.
+
+Muevan el segundo deslizador, coeficiente de fricción mu. En el ejemplo del auto, cuando mu baja de 0,5, la carretera se vuelve oscura y mojada, con charcos. Prueben mu igual a 0,4, una carretera mojada. Ahora el límite es solo 0,4 por 9.800, que es 3.920 newtons. El empuje de 5.000 newtons es mayor, así que la etiqueta cambia a: ¡desliza! Aparece una marca negra de derrape detrás del auto. La fuerza que sobra, 1.080 newtons, dividida entre 1.000 kilogramos, da una aceleración de 1,08 metros por segundo por segundo.
+
+Muevan el tercer deslizador, fuerza de empuje o de frenado P. La flecha roja de empuje crece desde cero cada vez que se reproduce la escena, y la flecha naranja de fricción f crece con ella, igualándola exactamente. Miren la gráfica de la derecha. Muestra la fricción frente al empuje. La línea verde es la fricción estática, que sube con tu empuje. En el límite, mu N, la línea se vuelve naranja y se queda plana. Esa es la fricción de deslizamiento. El punto dorado muestra dónde estás ahora. La lectura de la esquina muestra N, el límite F, el empuje P, y la aceleración o la fricción que iguala tu empuje.
+
+Hay una idea más que recordar. La fricción de rodadura es mucho menor. Sobre ruedas, el mismo auto necesita solo unos 147 newtons para rodar, en lugar de 6.860 newtons para deslizarse. Por eso usamos ruedas y rodamientos de bolas.
+
+El tablero tiene otros ejemplos: empujar un armario pesado, el agarre de la zapatilla en la cancha, y el patinaje sobre hielo, donde mu es solo 0,02 y hasta un pequeño empuje de 20 newtons hace que la patinadora se deslice.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de neumáticos diseñan dibujos que agarran en carreteras mojadas para que los autos frenen con seguridad. Los fabricantes de zapatos eligen suelas que agarran en las canchas. Las fábricas usan ruedas, aceite y rodamientos para que las máquinas gasten menos energía. Las pastillas de freno usan la fricción a propósito para frenar trenes, autos y bicicletas. Los investigadores también estudian cómo los neumáticos se desgastan en partículas diminutas, y prueban gomas que agarran bien pero sueltan menos.
+
+Aquí tienen un proyecto: comparen qué distancia rueda un auto de juguete sobre alfombra, madera y baldosas. O prueben qué suela de zapato agarra mejor en una pendiente.
+
+¿Cómo puede ayudar esto a su carrera? La fricción lleva a trabajos en ingeniería, transporte y diseño. Y sobre todo, les enseña a buscar la fuerza escondida que frena las cosas.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

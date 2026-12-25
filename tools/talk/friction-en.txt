@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Friction on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Friction in the Physics tab.
+
+Let us start with a question. Why does a car need a longer distance to stop on a wet road than on a dry one? The answer is friction, the grip between two surfaces. Friction holds things still, but only up to a limit. Push harder than that limit, and the object slides.
+
+The board uses one short formula: F max equals mu times N. N is the normal force, how hard the ground presses back up. On flat ground, N equals m times g, the mass times gravity, 9.8. Mu is the coefficient of friction, a number that tells us how grippy the two surfaces are. Rubber on a dry road is grippy. Ice is very slippery.
+
+Look at the board. Our example is a car braking on a road. The car has a mass of 1,000 kilograms. The coefficient of friction is 0.7, like a dry road. The brakes ask the tyres for 5,000 newtons. First, the normal force: 1,000 times 9.8 gives 9,800 newtons. Next, the limit: 0.7 times 9,800 gives 6,860 newtons. The push of 5,000 newtons is less than 6,860 newtons. So static friction matches the push exactly, 5,000 newtons, and the tyres grip without skidding. The label at the top says: holds, static friction. The best braking this road can give is mu times g, which is 6.86 metres per second per second.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass. A heavier car presses harder on the road, so the green N arrow grows, and the friction limit grows with it. Make the car light enough and the same push becomes bigger than the limit, and the car starts to slide.
+
+Move the second slider, coefficient of friction mu. In the car example, when mu drops below 0.5, the road turns dark and wet with puddles. Try mu equal to 0.4, a wet road. Now the limit is only 0.4 times 9,800, which is 3,920 newtons. The push of 5,000 newtons is bigger, so the label changes to: slides! A black skid mark appears behind the car. The leftover force, 1,080 newtons, divided by 1,000 kilograms gives an acceleration of 1.08 metres per second per second.
+
+Move the third slider, push or braking force P. The red push arrow grows from zero each time the scene plays, and the orange friction arrow f grows with it, matching it exactly. Watch the graph on the right. It shows friction against push. The green line is static friction, rising with your push. At the limit, mu N, the line turns orange and goes flat. That is sliding friction. The gold dot shows where you are right now. The readout in the corner shows N, the limit F, the push P, and either the acceleration or the friction that matches your push.
+
+There is one more idea to remember. Rolling friction is much smaller. On wheels, the same car needs only about 147 newtons to roll, instead of 6,860 newtons to slide. That is why we use wheels and ball bearings.
+
+The board has other examples too: pushing a heavy almirah, shoe grip on a court, and ice skating, where mu is only 0.02 and even a small push of 20 newtons makes the skater glide.
+
+Where is this used in real life? Tyre makers design treads that grip wet roads so cars can stop safely. Shoe makers choose soles that grip sports courts. Factories use wheels, oil and ball bearings so machines waste less energy. Brake pads use friction on purpose to slow trains, cars and bicycles. Researchers are also studying how tyres wear away into tiny particles, and testing rubber that grips well but sheds less.
+
+Here is a project you can try: compare how far a toy car rolls on carpet, wood and tiles. Or test which shoe sole grips best on a slope.
+
+How can this help your career? Friction leads to work in engineering, transport and design. Most importantly, it teaches you to look for the hidden force that slows things down.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
