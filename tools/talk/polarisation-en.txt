@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Polarisation of Light, Malus' Law, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Polarisation of Light in the Physics tab.
+
+Let us start with a question. Why do polarised sunglasses cut the glare from a wet road, but still let you see the cars? The answer is that light is a transverse wave. It vibrates across its path. Ordinary light vibrates in every direction at once. Polarised light vibrates in one direction only.
+
+A polarising filter is like a fence with slots. Only the part of the vibration that lies along the slots gets through. If the light meets the filter at an angle theta, the amplitude that passes is cos theta of the original. Intensity goes as amplitude squared, so we get Malus' law: I equals I nought times cos squared theta. Here I nought is the intensity coming in, and I is the intensity coming out, both in watts per square metre.
+
+Look at the board. Our example is sunglasses against road glare. The glare is already polarised, and it arrives with 600 watts per square metre. The lens is turned 90 degrees from the direction of the glare. Cos of 90 degrees is 0, and 0 squared is still 0. So I equals 600 times 0, which is 0 watts per square metre. Zero percent gets through. The lens blocks the glare completely.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the filter angle theta. Watch the gold filter turn. At 0 degrees the slots line up with the light, so all 600 watts per square metre pass, and the eye glows brightly. At 45 degrees, cos squared is one half, so 300 get through. At 60 degrees, cos squared is one quarter, so only 150 get through. At 90 degrees the light after the filter disappears and the eye goes dark. Keep going to 180 degrees and the light comes back, because the slots line up again.
+
+Move intensity in, I nought. The numbers in the readout change in proportion: double I nought and the light out doubles. The brightness bar and the eye show the fraction that gets through, so they stay the same.
+
+Now change light in. Choose ordinary light, the sun symbol. A first filter appears. It passes half of ordinary light, and Malus' law works on that half. So with two filters, I equals I nought divided by 2, times cos squared theta.
+
+Choose reflected light, and the scene changes to sunlight reflecting off a surface, as in the lake example. Now theta is the angle of incidence, measured from the normal. Dots and short lines on the rays show the two directions of vibration. At one special angle, the Brewster angle, the reflection is completely polarised. Its tan equals the refractive index n. The board uses n equals 1.33, the value for water, so the Brewster angle is about 53 degrees. Move theta to 53 and the board says Brewster angle, the short lines vanish, and the readout shows 100 percent polarised. In this mode, I nought does not change anything.
+
+The board has other examples too: 3D cinema glasses, phone screen through sunglasses, two filters on a camera lens, and glare off a lake, Brewster. In the camera example, 1000 watts per square metre of sunlight becomes 500 after the first filter, and with the filters 60 degrees apart only 125 get through.
+
+Where is this used in real life? Sunglasses cut glare from roads and water. Phone and computer screens use polarisers to control which pixels let light through. 3D cinemas send different polarised pictures to each eye. Photographers use polarising filters to darken skies and remove reflections. Engineers look at plastic parts between crossed polarisers to see hidden stress patterns.
+
+Here is a project you can try: rotate one polarising filter over another and measure the brightness with a phone light meter app, to test cos squared theta. Or view a plastic ruler between two filters to see stress.
+
+How can this help your career? Polarisation leads to optics, display technology, photography and materials engineering. It also teaches you that light is a transverse wave with a direction of vibration. Sound cannot be polarised, because it is a longitudinal wave. And one safety rule: never look straight at the Sun, even through sunglasses or filters.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

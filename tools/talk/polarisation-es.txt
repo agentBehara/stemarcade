@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Polarización de la luz, la ley de Malus, en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach y elegir Polarización de la luz en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Por qué las gafas de sol polarizadas cortan el reflejo de una carretera mojada, pero aun así dejan ver los autos? La respuesta es que la luz es una onda transversal. Vibra de lado respecto a su camino. La luz común vibra en todas direcciones a la vez. La luz polarizada vibra en una sola dirección.
+
+Un filtro polarizador es como una valla con ranuras. Solo pasa la parte de la vibración que va a lo largo de las ranuras. Si la luz llega al filtro con un ángulo theta, la amplitud que pasa es coseno de theta veces la original. La intensidad va como el cuadrado de la amplitud, y así obtenemos la ley de Malus: I es igual a I cero por coseno al cuadrado de theta. Aquí I cero es la intensidad de entrada, e I es la intensidad de salida, las dos en vatios por metro cuadrado.
+
+Miren la pizarra. Nuestro ejemplo son las gafas de sol contra el reflejo de la carretera. El reflejo ya está polarizado y llega con 600 vatios por metro cuadrado. La lente está girada 90 grados respecto a la dirección del reflejo. El coseno de 90 grados es 0, y 0 al cuadrado sigue siendo 0. Así que I es igual a 600 por 0, que da 0 vatios por metro cuadrado. Pasa el cero por ciento. La lente bloquea el reflejo por completo.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el ángulo del filtro theta. Miren cómo gira el filtro dorado. A 0 grados las ranuras están alineadas con la luz, así que pasan los 600 vatios por metro cuadrado y el ojo brilla mucho. A 45 grados, el coseno al cuadrado es un medio, así que pasan 300. A 60 grados, el coseno al cuadrado es un cuarto, así que pasan solo 150. A 90 grados la luz después del filtro desaparece y el ojo se oscurece. Sigan hasta 180 grados y la luz vuelve, porque las ranuras se alinean otra vez.
+
+Muevan la intensidad de entrada, I cero. Los números de la lectura cambian en proporción: si duplican I cero, la luz de salida también se duplica. La barra de brillo y el ojo muestran la fracción que pasa, así que no cambian.
+
+Ahora cambien la luz que entra. Elijan luz común, el símbolo del sol. Aparece un primer filtro. Deja pasar la mitad de la luz común, y la ley de Malus actúa sobre esa mitad. Así que con dos filtros, I es igual a I cero dividido entre 2, por coseno al cuadrado de theta.
+
+Elijan luz reflejada, y la escena cambia a luz del sol que se refleja en una superficie, como en el ejemplo del lago. Ahora theta es el ángulo de incidencia, medido desde la normal. Los puntos y las rayitas sobre los rayos muestran las dos direcciones de vibración. En un ángulo especial, el ángulo de Brewster, el reflejo queda totalmente polarizado. Su tangente es igual al índice de refracción n. La pizarra usa n igual a 1,33, el valor del agua, así que el ángulo de Brewster es de unos 53 grados. Lleven theta a 53 y la pizarra dice ángulo de Brewster, las rayitas desaparecen y la lectura muestra 100 por ciento polarizada. En este modo, I cero no cambia nada.
+
+La pizarra tiene otros ejemplos: gafas de cine 3D, pantalla del móvil con gafas de sol, dos filtros en una cámara y reflejo en un lago, Brewster. En el ejemplo de la cámara, 1000 vatios por metro cuadrado de luz del sol se vuelven 500 tras el primer filtro, y con los filtros a 60 grados entre sí pasan solo 125.
+
+¿Dónde se usa esto en la vida real? Las gafas de sol cortan el reflejo de carreteras y del agua. Las pantallas de teléfonos y computadoras usan polarizadores para controlar qué píxeles dejan pasar la luz. Los cines 3D envían imágenes polarizadas distintas a cada ojo. Los fotógrafos usan filtros polarizadores para oscurecer el cielo y quitar reflejos. Los ingenieros miran piezas de plástico entre polarizadores cruzados para ver patrones de tensión ocultos.
+
+Aquí tienen un proyecto: giren un filtro polarizador sobre otro y midan el brillo con una aplicación de medidor de luz en el teléfono, para comprobar el coseno al cuadrado de theta. O miren una regla de plástico entre dos filtros para ver la tensión.
+
+¿Cómo les puede ayudar en su carrera? La polarización lleva a la óptica, la tecnología de pantallas, la fotografía y la ingeniería de materiales. También les enseña que la luz es una onda transversal con una dirección de vibración. El sonido no se puede polarizar, porque es una onda longitudinal. Y una regla de seguridad: nunca miren directamente al Sol, ni siquiera con gafas de sol o filtros.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
