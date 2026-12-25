@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar Momentos y palancas en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Momentos y palancas en la pestaña Física.
+
+Empecemos con una pregunta. ¿Cómo puede un niño pequeño equilibrar a un adulto grande en un subibaja? Una fuerza puede hacer girar las cosas alrededor de un punto, llamado punto de apoyo. El poder de giro de una fuerza se llama su momento, y la regla es sencilla: el momento es igual a la fuerza por la distancia al punto de apoyo. Lo medimos en newton metros. Una fuerza hace girar más cuanto más lejos del punto de apoyo actúa.
+
+Cuando dos fuerzas intentan girar una barra en sentidos opuestos, gana el momento mayor. Si los dos momentos son iguales, la barra queda en equilibrio. Este es el principio de los momentos: F uno por d uno es igual a F dos por d dos.
+
+Miren la pizarra. Nuestro ejemplo es el subibaja en el parque. El niño A empuja hacia abajo con 300 newtons, sentado a 2 metros del centro. El niño B es más pesado y empuja hacia abajo con 500 newtons, pero se sienta a solo 1,2 metros del centro, al otro lado. El momento del niño A es 300 por 2, que da 600 newton metros. El momento del niño B es 500 por 1,2, que también da 600 newton metros. Los dos momentos son iguales, así que el subibaja está en equilibrio, y la etiqueta de la escena dice en equilibrio. El niño más ligero equilibra al más pesado simplemente sentándose más lejos.
+
+Para un equilibrio completo, la fuerza neta también debe ser cero. El punto de apoyo empuja hacia arriba con 800 newtons, la suma de las fuerzas de los dos niños, así que nada se mueve y nada gira.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, esfuerzo F uno. El niño A se hace más grande, y cambia el número de la flecha hacia abajo bajo el niño A. Súbanlo a 400 newtons, y el momento del esfuerzo pasa a 800 newton metros. Eso es más que 600, así que la barra se inclina, y la etiqueta dice baja el lado del niño A.
+
+Muevan el segundo deslizador, distancia del esfuerzo d uno. El niño A se desliza por la barra, y la etiqueta dorada d uno muestra la nueva distancia. Alejarse da un momento mayor con la misma fuerza. Miren la fila llamada esfuerzo que equilibra justo. Es el momento de la carga dividido por d uno. Lleven al niño A a 3 metros, y bastarían solo 200 newtons.
+
+Muevan el tercer deslizador, carga F dos. El niño B se hace más grande y el momento de la carga aumenta. Háganla mayor que 500 newtons, y baja el lado del niño B.
+
+Muevan el último deslizador, distancia de la carga d dos. El niño B se desliza por la barra al otro lado. Más cerca del punto de apoyo, la carga hace girar menos la barra.
+
+Miren el recuadro de lecturas en la esquina. Muestra M uno igual a F uno por d uno, M dos igual a F dos por d dos, y si M uno es mayor, menor o igual que M dos.
+
+La pizarra tiene otros ejemplos: Llave en una tuerca apretada, Carretilla con arena, y Dónde empujar una puerta. En la carretilla, la rueda es el punto de apoyo, así que levantar con 200 newtons en los mangos sostiene 600 newtons de arena.
+
+¿Dónde se usa esto en la vida real? Los albañiles usan carretillas y palancas para mover cargas con menos esfuerzo. Los mecánicos usan llaves largas para aflojar tuercas apretadas. Las grúas usan contrapesos para no volcarse. Los fabricantes de puertas ponen las manijas lejos de las bisagras para que las puertas se abran fácilmente. En las fábricas, los brazos robóticos deben ser fuertes, porque una carga sostenida lejos produce una gran fuerza de giro en las articulaciones.
+
+Aquí tienen un proyecto para probar: equilibren una regla con monedas sobre un lápiz, y comprueben la regla de la palanca.
+
+¿Cómo puede ayudar esto a su carrera? Los momentos llevan a trabajos en construcción, ingeniería y robótica. Y enseñan un hábito clave: dónde empujas importa tanto como cuánta fuerza haces.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

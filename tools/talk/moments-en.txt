@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Moments and Levers on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Moments and Levers in the Physics tab.
+
+Let us start with a question. How can a small child balance a big adult on a see-saw? A force can turn things around a point, called the pivot. The turning power of a force is called its moment, and the rule is simple: moment equals force times the distance from the pivot. We measure it in newton metres. A force turns things more when it acts farther from the pivot.
+
+When two forces try to turn a beam in opposite directions, the bigger moment wins. If the two moments are equal, the beam balances. This is the principle of moments: F one times d one equals F two times d two.
+
+Look at the board. Our example is a see-saw in the park. Child A pushes down with 300 newtons, sitting 2 metres from the middle. Child B is heavier and pushes down with 500 newtons, but sits only 1.2 metres from the middle on the other side. The moment of child A is 300 times 2, which is 600 newton metres. The moment of child B is 500 times 1.2, also 600 newton metres. The two moments are equal, so the see-saw balances, and the label in the scene says balanced. The lighter child balances the heavier one simply by sitting farther out.
+
+For full balance, the net force must also be zero. The pivot pushes up with 800 newtons, the sum of the two children's forces, so nothing moves and nothing turns.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, effort F one. Child A grows bigger, and the number on the downward arrow under child A changes. Raise it to 400 newtons, and the moment of the effort becomes 800 newton metres. That is more than 600, so the beam tips, and the label says child A's side goes down.
+
+Move the second slider, effort distance d one. Child A slides along the beam, and the gold d one label shows the new distance. Moving out makes a bigger moment from the same force. Watch the row called effort that just balances. It is the moment of the load divided by d one. Move child A out to 3 metres, and only 200 newtons would be needed.
+
+Move the third slider, load F two. Child B grows bigger and the moment of the load rises. Make it bigger than 500 newtons, and child B's side goes down.
+
+Move the last slider, load distance d two. Child B slides along the beam on the other side. Closer to the pivot, the load turns the beam less.
+
+Watch the readout in the corner. It shows M one equals F one times d one, M two equals F two times d two, and whether M one is bigger, smaller, or equal to M two.
+
+The board has other examples too: the spanner on a tight nut, the wheelbarrow of sand, and where to push a door. In the wheelbarrow, the wheel is the pivot, so a 200 newton lift at the handles holds up 600 newtons of sand.
+
+Where is this used in real life? Builders use wheelbarrows and crowbars to move loads with less effort. Mechanics use long spanners to loosen tight nuts. Cranes use counterweights so they do not tip over. Door makers place handles far from the hinges so doors open easily. In factories, robot arms must be strong, because a load held far out makes a big turning force on the joints.
+
+Here is a project you can try: balance a ruler with coins on a pencil, and test the lever rule.
+
+How can this help your career? Moments lead to work in building, engineering and robotics. And they teach a key habit: where you push matters as much as how hard you push.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
