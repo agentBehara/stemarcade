@@ -30,7 +30,7 @@ const EN={
 'ui.askAria':'Describe a law or an example','ui.ph':'Try: a 60 kg skater pushed with 120 N on ice','ui.go':'Show it','ui.canvas':'Animated scene',
 'ui.pause':'⏸ Pause','ui.play':'▶ Play','ui.slow':'🐢 Slow motion','ui.replay':'↺ Replay','ui.reset':'Reset numbers','ui.resetTip':"Back to this example's own numbers",
 'ui.bank':"Practice bank",'ui.lv1':"Warm-up",'ui.lv2':"Standard",'ui.lv3':"Challenge",'ui.check':"Check",'ui.hint':"Hint",'ui.sol':"Solution",'ui.next':"Next question",'ui.ans':"Your answer",'ui.ws':"Make a printable worksheet",'ui.ansIs':"Answer: {v}",'ui.right2':"Correct!",'ui.again':"Not yet. Try again, or open a hint.",'ui.streak':"Streak: {n}",'ui.best':"best {n}",'ui.concepts':"Check your understanding",'ui.bankNote':"New numbers every time. Answers are checked in this browser; your streaks stay on this device only.",'ui.near':"Close. Check your rounding: give {d} significant figures.",'ui.free':"STEM Arcade is free. We never ask for payments, card or bank details, passwords or one-time codes.",'ui.safety':"Free app & scam safety",'ui.law':'Law','ui.now':'On the board now','ui.explain':'Explain it','cur.all':'All countries','cur.in':'India (NCERT)','cur.us':'United States','ui.vCourses':'Courses','ui.exam':'Exam-style practice','ui.examEn':'Exam questions are in English.','ui.examNote':'Original questions written in the style of each exam; not official papers.','ui.marks':'{n} marks','ui.showMs':'Show mark scheme','ui.hideMs':'Hide mark scheme','ui.right':'Correct.','ui.wrong':'Not quite.','ui.exIn':'India','ui.exUs':'US','ui.exUk':'UK','ui.exIb':'IB','ui.prev':'Previous','ui.next':'Next','ui.pathPos':'{i} of {n}','ui.games':'Play a game on this','ui.gamesTab':'Games','ui.pathEnd':'End of this subject','ui.unitCount':'{n} units','ui.cpEn':'Course details are in English.','cur.uk':'UK (KS3, GCSE, A-level, Scottish)','cur.ib':'IB (MYP and Diploma)','cur.ukS':'UK','cur.ibS':'IB','ui.grUk':'Year {a}–{b}','ui.grUk1':'Year {g}','ui.allGradesUk':'All years','ui.curAria':'Curriculum','ui.taught':'Taught in','cur.inS':'India','cur.usS':'US','ui.gradeIn':'Class {g}','ui.grIn':'Class {a}–{b}','ui.allGradesIn':'All classes','ui.grUs':'Grades {a}–{b}','ui.grUs1':'Grade {g}','ui.ind':'In industry & projects','ui.indUse':'Where it is used','ui.indProj':'Project ideas','ui.indBetter':'Make it better','ui.indRes':'Research today','ui.indBrain':'Brainstorm','ui.indChecked':'Checked {d}','ui.practice':'Practice problems','ui.newNums':'🎲 New numbers','ui.showAll':'Show all solutions',
-'ui.showSol':'Show solution','ui.hideSol':'Hide solution','ui.from':'From the board','ui.examples':'Examples:','ui.allGrades':'All grades','ui.grade':'Grade {g}','ui.gr':'Gr {a}–{b}','ui.noTopics':'No topics for this grade yet.','ui.otherTopics':'All other topics','ui.simple':'💡 In simple words','ui.fullExpl':'Full explanation (more detail for teachers and older students)','ui.recent':'Your searches:','ui.clear':'Clear','ui.close':'Close','ui.gradeAria':'Filter by grade',
+'ui.showSol':'Show solution','ui.hideSol':'Hide solution','ui.from':'From the board','ui.examples':'Examples:','ui.talkOff':'Teacher\'s talk is playing — click to mute','ui.talkOn':'Teacher\'s talk is muted — click to play','ui.allGrades':'All grades','ui.grade':'Grade {g}','ui.gr':'Gr {a}–{b}','ui.noTopics':'No topics for this grade yet.','ui.otherTopics':'All other topics','ui.simple':'💡 In simple words','ui.fullExpl':'Full explanation (more detail for teachers and older students)','ui.recent':'Your searches:','ui.clear':'Clear','ui.close':'Close','ui.gradeAria':'Filter by grade',
 'ui.vTopics':'Topics','ui.vChapters':'Chapters','ui.viewAria':'Show topics as a list or by NCERT chapter','ui.chCount':'{n} chapters',
 'ui.chSoon':'Chapter view for this grade is coming soon. Use Topics for now.','ui.chLoading':'Loading chapters…',
 'ui.chFail':'The chapters could not be loaded. Check the connection and try again.','ui.chClass':'Class {g} · NCERT',
@@ -186,7 +186,7 @@ const FOLD=(()=>{ let st={}; try{ localStorage.removeItem('tb_fold'); }catch(e){
 })();
 window.addEventListener('DOMContentLoaded',()=>FOLD.init()); setTimeout(()=>FOLD.init(),0);
 // read-only test hook for tools/test-topic.js (state, prompt routing)
-window.__tb={state:()=>({id:S.law&&S.law.id,ex:S.ex&&S.ex.id,p:Object.assign({},S.p)}),ask:q=>ask(q)};
+window.__tb={talk:()=>TALK.state(),state:()=>({id:S.law&&S.law.id,ex:S.ex&&S.ex.id,p:Object.assign({},S.p)}),ask:q=>ask(q)};
 const cv=$('cv'), c=cv.getContext('2d');
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setTheme(light){ document.body.classList.toggle('light',light); Object.assign(THEME,themes[light?'light':'dark']); $('themeBtn').textContent=T(light?'ui.dark':'ui.light'); try{localStorage.setItem('pa_teach_light',light?'1':'');}catch(e){} }
@@ -322,6 +322,7 @@ function renderTabs(){
 }
 function renderExamples(){
   $('exs').innerHTML=''; const lb=document.createElement('span'); lb.className='lbl'; lb.textContent=T('ui.examples'); $('exs').appendChild(lb);
+  $('exs').appendChild(TALK.btn); TALK.sync();
   S.law.examples.forEach(ex=>{ const b=document.createElement('button'); b.className='ex'+(ex===S.ex?' on':''); b.textContent=exName(S.law,ex); b.onclick=()=>load(S.law,ex); $('exs').appendChild(b); });
 }
 function renderParams(){
@@ -489,6 +490,23 @@ function load(law,ex,preset){ // law = a loaded topic object
   navSeq++; S.law=law; S.ex=ex; S.p=Object.assign({},ex.set,preset||{}); S.t=0;
   renderTabs(); renderExamples(); renderParams(); renderSide(); renderProblems(); draw(); renderInd();
 }
+// ---------- Teacher's talk audio: audio-talk/<topic>-<lang>.mp3 (English if the language has none) ----------
+// Plays automatically when a topic opens (after the first tap/key if the browser blocks autoplay); 🔊/🔇 button next to "Examples" mutes and unmutes. Mute is remembered.
+const TALK=(()=>{ const a=new Audio(); a.preload='auto'; let key='', muted=false, pending=false; const known={};
+  try{ muted=localStorage.getItem('tb_talk_mute')==='1'; }catch(e){}
+  const btn=document.createElement('button'); btn.className='talkbtn'; btn.id='talkBtn'; btn.type='button'; btn.hidden=true;
+  const paint=()=>{ btn.textContent=muted?'🔇':'🔊'; btn.classList.toggle('muted',muted); const t=T(muted?'ui.talkOn':'ui.talkOff'); btn.title=t; btn.setAttribute('aria-label',t); btn.setAttribute('aria-pressed',muted?'true':'false'); };
+  const exists=url=>known[url]!==undefined?Promise.resolve(known[url]):fetch(url,{method:'HEAD',cache:'no-cache'}).then(r=>known[url]=r.ok,()=>known[url]=false);
+  const go=()=>{ if(muted||!a.src) return; const p=a.play(); if(p&&p.catch) p.catch(()=>{ pending=true; }); };
+  const kick=()=>{ if(pending){ pending=false; go(); } };
+  ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,e=>{ if(e.target!==btn) kick(); },true));
+  btn.onclick=()=>{ muted=!muted; try{ localStorage.setItem('tb_talk_mute',muted?'1':'0'); }catch(e){} paint(); if(muted){ a.pause(); pending=false; } else { if(a.ended) a.currentTime=0; go(); } };
+  function sync(){ paint(); if(!S.law) return; const id=S.law.id, k=id+'|'+LANG; if(k===key) return; key=k; a.pause(); pending=false; btn.hidden=true;
+    const own='audio-talk/'+id+'-'+LANG+'.mp3', en='audio-talk/'+id+'-en.mp3';
+    exists(own).then(ok=>ok?own:(LANG!=='en'?exists(en).then(o=>o?en:''):'')).then(url=>{ if(k!==key) return; if(!url){ a.removeAttribute('src'); return; }
+      btn.hidden=false; a.src=url; a.currentTime=0; go(); }); }
+  return {btn,sync,stop:()=>a.pause(),state:()=>({src:a.src.split('/').pop(),paused:a.paused,t:a.currentTime})};
+})();
 // ---------- canvas (960×540 logical) ----------
 function fit(){ const dpr=Math.min(window.devicePixelRatio||1,2), w=cv.clientWidth||960, h=w*9/16; cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); c.setTransform(cv.width/960,0,0,cv.height/540,0,0); draw(); }
 function draw(){ if(!S.law) return; c.save(); c.clearRect(0,0,960,540); const L=S.law; try{ L.draw(c,960,540,S.p,L.calc(S.p),reduce?999:S.t,S.ex); }catch(e){ console.error(e); } c.restore(); }
