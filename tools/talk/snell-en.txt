@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Refraction and Snell's Law on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Refraction and Snell's Law in the Physics tab.
+
+Let us start with a question. Put a pencil in a glass of water and look from the side. Why does the pencil look broken at the water's surface? The answer is refraction. Light bends when it goes from one material into another, because it changes speed. The refractive index n tells us how much a material slows light down. Light travels about 300,000 kilometres per second divided by n. In air n is 1, in water it is 1.33, so in water light goes only about 226,000 kilometres per second.
+
+The board uses Snell's law: n one times sine of theta one equals n two times sine of theta two. Theta is the angle measured from the normal, the dashed line straight across the surface. Light comes from medium 1 into medium 2.
+
+Look at the board. Our example is a pencil in a glass of water. Light from the pencil travels from water, where n one is 1.33, into air, where n two is 1. It hits the surface at 30 degrees. First, n one times sine 30 degrees: 1.33 times 0.5 gives 0.665. Then sine of theta two equals 0.665 divided by 1, which is 0.665. So theta two is about 41.7 degrees. The light speeds up as it leaves the water, so it bends away from the normal. Your eye thinks light travels in straight lines, so the part under water looks shifted, and the pencil looks broken.
+
+On the right, the light comes up from below. The gold ray is the incoming light, and the blue ray is the light that gets out. A faint gold ray shows the small part that reflects back.
+
+There is a limit. The board shows the critical angle as an orange dashed line. Here it is 48.8 degrees. If the light hits the surface at a bigger angle, it cannot get out at all.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, refractive index n one, where the light comes from. Raise it, and the lower medium gets a deeper colour, the critical angle gets smaller, and the blue ray bends further away from the normal. In the picture on the left, the pencil looks more broken.
+
+Move the second slider, refractive index n two, where the light goes into. Make n two bigger than n one, and the light slows down instead. Now it bends toward the normal. There is no critical angle any more, so the orange guide line disappears.
+
+Move the third slider, angle of incidence theta one. At 0 degrees nothing bends: the ray goes straight through along the normal. As you raise it, theta two grows faster than theta one. Go past 48.8 degrees, and the blue ray disappears. The board says: total internal reflection. Now the reflected gold ray is bright, because all the light bounces back inside. The readout shows sine of theta two bigger than 1, which is impossible.
+
+The board has other examples too: a pool that looks shallow, where a 2 metre deep pool looks only about 1.5 metres deep, so be careful when jumping in; an optical fibre, where light hits the wall above the critical angle and reflects again and again; and diamond sparkle, where the critical angle is only about 24 degrees, so light bounces around inside before it escapes.
+
+Where is this used in real life? Optical fibres carry internet and phone signals as light bouncing along thin glass threads. Eye doctors and spectacle makers use refraction to choose lenses that correct vision. Camera makers design lenses that bend light onto a sensor. Researchers are developing hollow-core fibres that guide light through air, so signals arrive sooner.
+
+Here is a project you can try: shine a laser pointer through a glass block, measure the angles and find n. Never shine a laser into anyone's eyes. Or measure how deep a coin looks under water.
+
+How can this help your career? Snell's law prepares you for physics, optical engineering, telecommunications and eye care. It also teaches you how a change of speed can change a direction.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.

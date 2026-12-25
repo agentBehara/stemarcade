@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar Refracción y ley de Snell en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Refracción y ley de Snell en la pestaña de Física.
+
+Empecemos con una pregunta. Pongan un lápiz en un vaso de agua y mírenlo de lado. ¿Por qué el lápiz parece roto en la superficie del agua? La respuesta es la refracción. La luz se dobla cuando pasa de un material a otro, porque cambia de velocidad. El índice de refracción n nos dice cuánto frena un material a la luz. La luz viaja a unos 300.000 kilómetros por segundo dividido entre n. En el aire n es 1, en el agua es 1,33, así que en el agua la luz va solo a unos 226.000 kilómetros por segundo.
+
+El tablero usa la ley de Snell: n uno por el seno de theta uno es igual a n dos por el seno de theta dos. Theta es el ángulo medido desde la normal, la línea punteada perpendicular a la superficie. La luz viene del medio 1 y entra en el medio 2.
+
+Miren el tablero. Nuestro ejemplo es un lápiz en un vaso de agua. La luz del lápiz viaja desde el agua, donde n uno es 1,33, hacia el aire, donde n dos es 1. Llega a la superficie a 30 grados. Primero, n uno por seno de 30 grados: 1,33 por 0,5 da 0,665. Luego, el seno de theta dos es 0,665 dividido entre 1, que es 0,665. Así que theta dos es unos 41,7 grados. La luz se acelera al salir del agua, así que se aleja de la normal. El ojo cree que la luz viaja en línea recta, así que la parte bajo el agua parece desplazada, y el lápiz parece roto.
+
+A la derecha, la luz sube desde abajo. El rayo dorado es la luz que llega, y el rayo azul es la luz que sale. Un rayo dorado tenue muestra la pequeña parte que se refleja.
+
+Hay un límite. El tablero muestra el ángulo crítico como una línea naranja punteada. Aquí es 48,8 grados. Si la luz llega a la superficie con un ángulo mayor, no puede salir en absoluto.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, índice de refracción n uno, de donde viene la luz. Súbanlo, y el medio de abajo toma un color más intenso, el ángulo crítico se hace más pequeño, y el rayo azul se aleja más de la normal. En el dibujo de la izquierda, el lápiz se ve más roto.
+
+Muevan el segundo deslizador, índice de refracción n dos, a donde entra la luz. Hagan n dos mayor que n uno, y la luz se frena en vez de acelerar. Ahora se dobla hacia la normal. Ya no hay ángulo crítico, así que la línea naranja desaparece.
+
+Muevan el tercer deslizador, ángulo de incidencia theta uno. A 0 grados nada se dobla: el rayo sigue recto por la normal. Al subirlo, theta dos crece más rápido que theta uno. Pasen de 48,8 grados, y el rayo azul desaparece. El tablero dice: reflexión total interna. Ahora el rayo dorado reflejado brilla, porque toda la luz rebota hacia adentro. La lectura muestra el seno de theta dos mayor que 1, lo cual es imposible.
+
+El tablero tiene otros ejemplos: la piscina parece menos honda, donde una piscina de 2 metros parece de solo 1,5 metros, así que tengan cuidado al saltar; la fibra óptica, donde la luz choca con la pared por encima del ángulo crítico y se refleja una y otra vez; y el brillo del diamante, donde el ángulo crítico es solo de unos 24 grados, así que la luz rebota adentro antes de escapar.
+
+¿Dónde se usa esto en la vida real? Las fibras ópticas llevan señales de internet y teléfono como luz que rebota por hilos finos de vidrio. Los oftalmólogos y los ópticos usan la refracción para elegir lentes que corrigen la vista. Los fabricantes de cámaras diseñan lentes que doblan la luz hacia un sensor. Los investigadores desarrollan fibras de núcleo hueco que guían la luz por aire, para que las señales lleguen antes.
+
+Aquí tienen un proyecto: pasen la luz de un puntero láser por un bloque de vidrio, midan los ángulos y encuentren n. Nunca apunten un láser a los ojos de nadie. O midan qué tan hondo parece una moneda bajo el agua.
+
+¿Cómo puede ayudar esto a su carrera? La ley de Snell los prepara para la física, la ingeniería óptica, las telecomunicaciones y el cuidado de los ojos. También les enseña cómo un cambio de velocidad puede cambiar una dirección.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
