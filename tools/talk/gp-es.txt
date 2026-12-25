@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar las progresiones geométricas en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Progresiones geométricas en la pestaña Matemáticas.
+
+Empecemos con una historia antigua. El inventor del ajedrez le pidió al rey una recompensa: 1 grano de arroz en la primera casilla, 2 en la segunda, 4 en la tercera, y así, duplicando cada vez. El rey se rio. Parecía muy poco. Pero para las 64 casillas necesitaría 2 elevado a 64, menos 1, granos. Eso es más arroz del que cultiva el mundo entero.
+
+Cuando multiplicamos por el mismo número en cada paso, obtenemos una progresión geométrica. El primer término se llama a. El número por el que multiplicamos se llama razón común, r. La regla para el término número n es: a sub n es igual a a por r elevado a n menos 1. Para sumar los primeros n términos usamos: S sub n es igual a a por, r elevado a n menos 1, todo dividido entre r menos 1.
+
+Miren la pizarra. Nuestro ejemplo son los granos de arroz en un tablero de ajedrez. El primer término a es 1, la razón común r es 2, y miramos 10 casillas. Los términos van 1, 2, 4, 8, 16, y así. Cada uno es el anterior por 2. El término número 10 es 1 por 2 elevado a 9, que da 512 granos. La suma de los 10 términos es 2 elevado a 10 menos 1, dividido entre 2 menos 1, que da 1023 granos.
+
+En la pizarra, miren cómo aparecen las barras una por una, cada una el doble de alta que la anterior. El pequeño tablero de ajedrez de arriba se llena casilla por casilla. El recuadro de lecturas muestra dos maneras de escribir la regla. La regla recursiva empieza en 1 y multiplica por 2 cada vez. La regla explícita, a por r elevado a n menos 1, salta directamente a cualquier término.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
+
+Muevan el primer deslizador, a, el primer término. Todas las barras se multiplican por la misma cantidad. Si duplican el primer término, se duplica cada término, y también la suma. La forma del crecimiento sigue igual.
+
+Muevan el segundo deslizador, r, la razón común. Este es el más poderoso. Pongan r igual a 3, y el término 10 salta a 19683. Pongan r igual a 1, y todos los términos son iguales, así que la suma es simplemente n por a, que da 10. Ahora pongan r menor que 1, por ejemplo 0,5. Las barras se encogen, cada una la mitad de la anterior. La suma de 10 términos queda justo por debajo de 2. Y el recuadro muestra la suma infinita: a dividido entre 1 menos r, que es 1 dividido entre 0,5, igual a 2. Aunque haya términos sin fin, el total nunca pasa de 2.
+
+Muevan el tercer deslizador, n, el número de términos. Cada término extra duplica la barra más nueva. Con 20 términos, el término 20 es 524288, y la suma supera el millón. Por eso duplicar crece de una forma tan asombrosamente rápida.
+
+¿Dónde se usan las progresiones geométricas en la vida real? Los bancos las usan para el interés compuesto y el pago de préstamos. Las empresas las usan para la depreciación con un porcentaje fijo. Los tamaños de papel reducen su área a la mitad de un tamaño al siguiente. Las frecuencias de las notas musicales suben con una razón fija de un semitono al siguiente. Los microbiólogos y los equipos de seguridad alimentaria modelan bacterias que se duplican. Y los ingenieros modelaron cómo creció durante décadas el número de transistores en los chips.
+
+Aquí tienen un proyecto: doblen una hoja de papel una y otra vez, y anoten cómo su grosor se duplica con cada doblez.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a las finanzas, la informática, la ingeniería, la biología y la tecnología musical. Sobre todo, les enseña a reconocer el crecimiento que multiplica, y a describirlo con a sub n igual a a por r elevado a n menos 1.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el sueldo con aumento fijo en porcentaje, las alturas de una pelota que rebota, el mensaje en cadena, doblar papel, y el estanque de peces. Luego prueben los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

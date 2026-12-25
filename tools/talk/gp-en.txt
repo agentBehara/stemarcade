@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore geometric progressions on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Geometric Progressions in the Maths tab.
+
+Let us start with an old story. The inventor of chess asked the king for a reward: 1 grain of rice on the first square, 2 on the second, 4 on the third, and so on, doubling every time. The king laughed. It sounded so small. But for all 64 squares he would need 2 to the power 64, minus 1, grains. That is more rice than the whole world grows.
+
+When we multiply by the same number at every step, we get a geometric progression. The first term is called a. The number we multiply by is called the common ratio, r. The rule for term number n is: a n equals a times r to the power n minus 1. To add up the first n terms, we use: S n equals a times, r to the power n minus 1, all divided by r minus 1.
+
+Look at the board. Our example is rice grains on a chessboard. The first term a is 1, the common ratio r is 2, and we look at 10 squares. The terms go 1, 2, 4, 8, 16, and so on. Each one is the one before times 2. Term number 10 is 1 times 2 to the power 9, which is 512 grains. The sum of all 10 terms is 2 to the power 10 minus 1, divided by 2 minus 1, which is 1023 grains.
+
+On the board, watch the bars appear one by one, each one twice as tall as the one before. The little chessboard at the top fills up square by square. The readout shows two ways to write the rule. The recursive rule starts at 1 and multiplies by 2 each time. The explicit rule, a times r to the power n minus 1, jumps straight to any term.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, a, the first term. Every bar is multiplied by the same amount. Double the first term, and every term doubles, and so does the sum. The pattern of growth stays the same.
+
+Move the second slider, r, the common ratio. This is the most powerful one. Make r equal to 3, and term 10 jumps to 19683. Make r equal to 1, and every term is the same, so the sum is simply n times a, which is 10. Now make r less than 1, say 0.5. The bars shrink away, each one half of the one before. The sum of 10 terms is just under 2. And the readout shows the sum to infinity: a divided by 1 minus r, which is 1 divided by 0.5, equals 2. Even with endless terms, the total never goes past 2.
+
+Move the third slider, n, the number of terms. Each extra term doubles the newest bar. With 20 terms, term 20 is 524288, and the sum is more than one million. This is why doubling grows so frighteningly fast.
+
+Where are geometric progressions used in real life? Banks use them for compound interest and loan repayments. Businesses use them for depreciation by a fixed percentage. Paper sizes halve in area from one size to the next. Musical note frequencies rise by a fixed ratio from one semitone to the next. Microbiologists and food safety teams model doubling bacteria. And engineers modelled how the number of transistors on chips grew for decades.
+
+Here is a project you can try: fold a sheet of paper again and again, and record how its thickness doubles with each fold.
+
+How can this help your career? This topic leads to finance, computer science, engineering, biology and music technology. Most importantly, it teaches you to recognise multiplying growth, and to describe it with a n equals a times r to the power n minus 1.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: salary with a fixed percentage rise, bouncing ball heights, the chain message, folding paper, and the fish pond. Then try the practice problems, and test yourself. Well done, everyone.
