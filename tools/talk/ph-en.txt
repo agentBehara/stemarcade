@@ -1,0 +1,23 @@
+Good morning, class. Today we are going to explore the pH scale and neutralisation on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose pH Scale and Neutralisation in the Chemistry tab.
+
+Let us start with a question. Why does a lemon taste sour, and soap feel slippery? And why does an antacid tablet help when there is too much acid in the stomach?
+
+The answer is pH. pH measures how many hydrogen ions, H plus, a solution has. The scale goes from 0 to 14. Below 7 is acidic. 7 is neutral, like pure water. Above 7 is basic. And here is the surprising part: each step of 1 on the scale means 10 times more or less H plus. The board's formula is pH equals minus log of the H plus concentration.
+
+Look at the board. Our example is stomach acid and an antacid. Stomach acid is at pH 1.5. That means the H plus concentration is 10 to the power minus 1.5, which is about 0.032 moles per litre. That is strongly acidic. An antacid, such as magnesium hydroxide, neutralises the extra acid and changes it to pH 4. The difference is 2.5 steps. So the H plus falls to 1 part in about 316. Watch the white marker slide along the coloured scale from 1.5 to 4. Acid plus base gives salt plus water. Remember: for real stomach pain, see a doctor.
+
+Now let us play with the sliders and watch how the board changes.
+
+Move the first slider, pH of solution 1. The first test tube changes colour, just like universal indicator: red for strong acids, green near 7, and blue and purple for strong bases. In the ions panel, the red plus signs are H plus ions. A lower pH shows more of them.
+
+Move the second slider, pH of solution 2. The second test tube changes colour, and the marker slides to the new value. When the pH goes above 7, blue minus signs appear. Those are OH minus ions, from a base. When H plus meets OH minus, they make water, H 2 O, shown as grey molecules. That is neutralisation. The values list shows the H plus ratio between the two solutions. Put both sliders at the same value, and the ratio is 1.
+
+Try the other examples by their names on the board: Lemon juice vs soap. Liming acidic soil. Swimming-pool pH. Salt solutions: hydrolysis. Natural indicators: litmus, turmeric, china rose. And Acids with metals and carbonates, which is a teacher demo, where zinc and acid make hydrogen gas that goes pop, and marble chips and acid make carbon dioxide that turns limewater milky. And remember: never taste anything to find its pH. Use indicator paper, which changes colour.
+
+Where is this used in real life? pH control matters in almost every industry that uses water. Water treatment plants adjust pH so water is safe and does not corrode pipes. Swimming pools are tested every day. Farmers add lime to acidic soil so crops grow well. Food makers control pH to keep products safe and tasty. Medicine makers design antacids to neutralise extra stomach acid. Researchers are testing smart control systems that read water sensors and predict how much chemical to add.
+
+Here is a project you can try: make a red cabbage indicator in class and test everyday liquids. Or test the pH of soil from different parts of the school garden.
+
+How can this help your career? This topic helps in chemistry, agriculture, food science, medicine and environmental work. Most importantly, it teaches you to measure before you decide.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the lemon, the soil, the pool, the salts, the indicators and the reactions. Then open Play a game on this, and test yourself. Well done, everyone.

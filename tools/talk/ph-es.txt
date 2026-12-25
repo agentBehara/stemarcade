@@ -1,0 +1,23 @@
+Buenos días, clase. Hoy vamos a explorar la escala de pH y la neutralización en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Escala de pH y neutralización en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Por qué un limón sabe ácido, y el jabón se siente resbaloso? ¿Y por qué un antiácido ayuda cuando hay demasiado ácido en el estómago?
+
+La respuesta es el pH. El pH mide cuántos iones de hidrógeno, H más, tiene una disolución. La escala va de 0 a 14. Por debajo de 7 es ácida. 7 es neutra, como el agua pura. Por encima de 7 es básica. Y aquí viene la sorpresa: cada paso de 1 en la escala significa 10 veces más o menos H más. La fórmula del tablero es: pH es igual a menos el logaritmo de la concentración de H más.
+
+Miren el tablero. Nuestro ejemplo es el ácido del estómago y un antiácido. El ácido del estómago está a pH 1.5. Eso significa que la concentración de H más es 10 elevado a menos 1.5, que es unos 0.032 moles por litro. Es muy ácido. Un antiácido, como el hidróxido de magnesio, neutraliza el ácido de más y lo cambia a pH 4. La diferencia es de 2.5 pasos. Así que el H más baja a 1 parte de unas 316. Miren cómo el marcador blanco se desliza por la escala de colores de 1.5 a 4. Ácido más base da sal más agua. Recuerden: si de verdad les duele el estómago, vayan al médico.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, pH de la disolución 1. El primer tubo de ensayo cambia de color, igual que el indicador universal: rojo para los ácidos fuertes, verde cerca de 7, y azul y morado para las bases fuertes. En el panel de iones, los signos más rojos son iones H más. Un pH más bajo muestra más de ellos.
+
+Muevan el segundo deslizador, pH de la disolución 2. El segundo tubo cambia de color, y el marcador se desliza al nuevo valor. Cuando el pH pasa de 7, aparecen signos menos azules. Son iones O H menos, de una base. Cuando H más se encuentra con O H menos, forman agua, H 2 O, que se ve como moléculas grises. Eso es la neutralización. La lista de valores muestra la razón de H más entre las dos disoluciones. Pongan los dos deslizadores en el mismo valor, y la razón es 1.
+
+Prueben los otros ejemplos por sus nombres en el tablero: Jugo de limón vs jabón. Encalado de suelo ácido. pH de la piscina. Disoluciones de sales: hidrólisis. Indicadores naturales: tornasol, cúrcuma, jamaica. Y Ácidos con metales y carbonatos, que es una demostración del profesor, donde el zinc y el ácido producen hidrógeno, que hace pop, y los trozos de mármol y el ácido producen dióxido de carbono, que pone lechosa el agua de cal. Y recuerden: nunca prueben nada con la lengua para saber su pH. Usen papel indicador, que cambia de color.
+
+¿Dónde se usa esto en la vida real? El control del pH importa en casi todas las industrias que usan agua. Las plantas de tratamiento ajustan el pH para que el agua sea segura y no corroa las tuberías. Las piscinas se revisan todos los días. Los agricultores añaden cal al suelo ácido para que los cultivos crezcan bien. Los fabricantes de alimentos controlan el pH para que los productos sean seguros y sabrosos. Los fabricantes de medicinas diseñan antiácidos para neutralizar el ácido de más del estómago. Los investigadores están probando sistemas de control inteligentes que leen sensores de agua y predicen cuánto químico añadir.
+
+Aquí tienen un proyecto para probar: hagan un indicador de col morada en clase y prueben líquidos de todos los días. O midan el pH del suelo de distintas partes del huerto escolar.
+
+¿Cómo puede ayudar esto a su futuro profesional? Este tema ayuda en química, agricultura, ciencia de los alimentos, medicina y trabajo ambiental. Y sobre todo, les enseña a medir antes de decidir.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el limón, el suelo, la piscina, las sales, los indicadores y las reacciones. Luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
