@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore free-body diagrams, with tension, normal force and connected bodies, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Free-Body Diagrams in the Physics tab.
+
+Let us start with a question. A block sits on a table. A string runs over a pulley to a mass hanging down. Is the pull in the string equal to the weight of the hanging mass? Most people say yes. But when things are moving, the answer is no. Let us find out why.
+
+A free-body diagram is a simple drawing of one object alone, with every force acting on it drawn as an arrow. The forces can be weight, the normal force from a surface, tension from a string, friction, and any applied push. We leave out the forces the object puts on other things. Then we use Newton's second law for that one body: the sum of the forces equals m times a.
+
+Look at the board. Our example is a block on a table pulled by a hanging mass. The block, m 1, is 4 kilograms. The hanging mass, m 2, is 2 kilograms. The friction coefficient is 0.2. The hanging weight pulls with 2 times 9.8, which is 19.6 newtons. The block's weight is 39.2 newtons, so the table pushes up with a normal force of 39.2 newtons. Friction can hold back 0.2 times 39.2, which is 7.84 newtons. The leftover force is 19.6 minus 7.84, about 11.8 newtons. It must speed up both masses together, 6 kilograms. So the acceleration is 11.8 divided by 6, about 1.96 metres per second squared. Now look at the hanging mass alone. Its weight minus the tension equals m 2 times a. So the tension is 2 times 9.8 minus 1.96, which is about 15.7 newtons. That is less than the hanging weight, because the mass is falling.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass m 1. The block gets heavier, so its weight, its normal force and its friction all grow. Make it 8 kilograms, and friction becomes 15.7 newtons, so the acceleration drops to about 0.39 metres per second squared. Watch the arrows in the top free-body diagram change.
+
+Move the second slider, mass m 2. A heavier hanging mass pulls harder. Make it 4 kilograms, and the acceleration doubles to 3.92 metres per second squared, and the tension rises to about 23.5 newtons. The arrows in the lower diagram change.
+
+Move the third slider, applied force F. In this example a hand pulls the block back, away from the pulley. A new arrow appears on the block. Pull with 10 newtons, and the acceleration falls to about 0.29 metres per second squared.
+
+Move the last slider, friction coefficient mu. Raise it, and the friction arrow grows. At mu equals 0.5, friction can hold back the full 19.6 newtons, so the board shows at rest, and the arrows balance. Then the tension equals the hanging weight. This is the school lab method for measuring friction: add masses to m 2 until the block just starts to slide.
+
+The readout at the top left shows the acceleration, and tells you when the bodies are at rest.
+
+Try the other examples on the board: two buckets over a pulley, a weighing scale in a lift, and pushing two boxes in contact. In the lift, notice that the normal force is not always m g. When the lift speeds up going up, the scale pushes harder, and you feel heavier.
+
+Where is this used in real life? Lift engineers work out the cable tension when a lift speeds up, slows down or stops, and they choose cables with a large safety margin. Crane operators, bridge designers and roofers draw the forces on each part before they build. Warehouses plan how stacked boxes push on each other, and sports scientists draw the forces on a runner's foot.
+
+Here is a project you can try: take a bathroom scale into a lift, and watch your apparent weight change as the lift starts and stops. Or build a pulley with two bottles, and predict the tension.
+
+How can this help your career? Free-body diagrams are the starting point for mechanical, civil and aerospace engineering. They also teach you a powerful way of thinking: break a complicated system into simple parts, one at a time.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

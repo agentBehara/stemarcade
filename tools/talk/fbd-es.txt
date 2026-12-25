@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar los diagramas de cuerpo libre, con tensión, fuerza normal y cuerpos unidos, en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Diagramas de cuerpo libre en la pestaña de Física.
+
+Empecemos con una pregunta. Un bloque está sobre una mesa. Una cuerda pasa por una polea hasta una masa que cuelga. ¿El tirón de la cuerda es igual al peso de la masa que cuelga? Casi todos dicen que sí. Pero cuando las cosas se mueven, la respuesta es no. Veamos por qué.
+
+Un diagrama de cuerpo libre es un dibujo sencillo de un solo objeto, con cada fuerza que actúa sobre él dibujada como una flecha. Las fuerzas pueden ser el peso, la fuerza normal de una superficie, la tensión de una cuerda, la fricción y cualquier empujón aplicado. Dejamos fuera las fuerzas que el objeto hace sobre otras cosas. Luego usamos la segunda ley de Newton para ese cuerpo: la suma de las fuerzas es igual a m por a.
+
+Miren el tablero. Nuestro ejemplo es un bloque en una mesa tirado por una masa colgante. El bloque, m 1, tiene 4 kilogramos. La masa colgante, m 2, tiene 2 kilogramos. El coeficiente de fricción es 0,2. El peso colgante tira con 2 por 9,8, que da 19,6 newtons. El peso del bloque es 39,2 newtons, así que la mesa empuja hacia arriba con una fuerza normal de 39,2 newtons. La fricción puede frenar 0,2 por 39,2, que da 7,84 newtons. La fuerza que sobra es 19,6 menos 7,84, unos 11,8 newtons. Esa fuerza debe acelerar las dos masas juntas, 6 kilogramos. Así que la aceleración es 11,8 dividido entre 6, unos 1,96 metros por segundo al cuadrado. Ahora miren solo la masa colgante. Su peso menos la tensión es igual a m 2 por a. Entonces la tensión es 2 por 9,8 menos 1,96, que da unos 15,7 newtons. Es menos que el peso colgante, porque la masa está cayendo.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Muevan el primer deslizador, la masa m 1. El bloque se vuelve más pesado, así que su peso, su fuerza normal y su fricción crecen. Pónganlo en 8 kilogramos, y la fricción llega a 15,7 newtons, así que la aceleración baja a unos 0,39 metros por segundo al cuadrado. Miren cómo cambian las flechas del diagrama de cuerpo libre de arriba.
+
+Muevan el segundo deslizador, la masa m 2. Una masa colgante más pesada tira más fuerte. Pónganla en 4 kilogramos, y la aceleración se duplica a 3,92 metros por segundo al cuadrado, y la tensión sube a unos 23,5 newtons. Cambian las flechas del diagrama de abajo.
+
+Muevan el tercer deslizador, la fuerza aplicada F. En este ejemplo una mano tira del bloque hacia atrás, lejos de la polea. Aparece una flecha nueva en el bloque. Tiren con 10 newtons, y la aceleración baja a unos 0,29 metros por segundo al cuadrado.
+
+Muevan el último deslizador, el coeficiente de fricción mu. Súbanlo, y la flecha de fricción crece. Con mu igual a 0,5, la fricción puede frenar los 19,6 newtons completos, así que el tablero muestra en reposo, y las flechas se equilibran. Entonces la tensión es igual al peso colgante. Este es el método del laboratorio escolar para medir la fricción: añadir masas a m 2 hasta que el bloque apenas empiece a deslizarse.
+
+La lectura de arriba a la izquierda muestra la aceleración, y les avisa cuando los cuerpos están en reposo.
+
+Prueben los otros ejemplos del tablero: dos cubos en una polea, una báscula en un ascensor, y empujar dos cajas juntas. En el ascensor, fíjense en que la fuerza normal no siempre es m por g. Cuando el ascensor acelera hacia arriba, la báscula empuja más fuerte, y se sienten más pesados.
+
+¿Dónde se usa esto en la vida real? Los ingenieros de ascensores calculan la tensión del cable cuando el ascensor acelera, frena o se detiene, y eligen cables con un gran margen de seguridad. Operadores de grúas, diseñadores de puentes y techadores dibujan las fuerzas sobre cada pieza antes de construir. Los almacenes planifican cómo se empujan entre sí las cajas apiladas, y los científicos del deporte dibujan las fuerzas sobre el pie de un corredor.
+
+Aquí tienen un proyecto: lleven una báscula de baño a un ascensor, y miren cómo cambia su peso aparente cuando el ascensor arranca y se detiene. O construyan una polea con dos botellas y predigan la tensión.
+
+¿Cómo les ayuda esto en su carrera? Los diagramas de cuerpo libre son el punto de partida de la ingeniería mecánica, civil y aeroespacial. Y les enseñan una forma de pensar muy útil: dividir un sistema complicado en partes sencillas, una a la vez.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
