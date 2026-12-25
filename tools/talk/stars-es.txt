@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar las estrellas, el Sol, los ciclos de vida de las estrellas y cómo las estrellas fabrican los elementos, en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Estrellas en la pestaña Física.
+
+Empecemos con una pregunta. El Sol parece mucho más grande y brillante que cualquier estrella de la noche. ¿Es algo especial? No. El Sol es una estrella amarilla común. Solo parece enorme porque está muy cerca de nosotros.
+
+Una estrella es una bola gigante de gas caliente. En su centro caliente, llamado núcleo, los núcleos de hidrógeno se unen para formar helio. Esto se llama fusión. Convierte un poco de masa en mucha energía, y esa energía hace brillar a la estrella. El número más importante de cualquier estrella es su masa. La masa decide cuánto brilla una estrella, de qué color es y cuánto tiempo vive.
+
+La pizarra usa dos reglas sencillas. La vida estable de una estrella, t, es de unos 10 mil millones de años por M elevado a menos 2,5. El brillo, L, es más o menos M elevado a 3,5. Aquí M es la masa de la estrella en soles.
+
+Miren la pizarra. Nuestro ejemplo es el Sol. Su masa es 1 sol y su edad es de 4,6 mil millones de años. 1 elevado a cualquier potencia sigue siendo 1. Así que la vida estable es 10 mil millones de años por 1, es decir, 10 mil millones de años. El brillo es 1 vez el del Sol. La temperatura de la superficie es de unos 5800 kelvin, de color blanco amarillento. El Sol tiene 4,6 mil millones de años, menos que su vida estable de 10 mil millones, así que todavía es una estrella de secuencia principal, más o menos a la mitad de su vida.
+
+En la pizarra pueden ver el interior del Sol. En el centro está el núcleo, donde ocurre la fusión. A su alrededor está la zona radiativa, y por fuera, la zona convectiva, donde el gas caliente sube y baja en burbujas. La línea blanca en zigzag muestra la energía rebotando hacia afuera. Ese viaje tarda muchos miles de años. Pero cuando la luz sale de la superficie, tarda solo 8,3 minutos en llegar a la Tierra.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
+
+Muevan el primer deslizador, masa. Pónganla en 2 soles. La vida estable baja a unos 1,8 mil millones de años, y la estrella se vuelve unas 11 veces más brillante que el Sol, con una superficie más caliente y más blanca. Las estrellas grandes queman su combustible mucho más rápido. Ahora pasen la masa de 8 soles, y vean cómo cambia cómo acabará, de enana blanca a estrella de neutrones. Por encima de 25 soles, se convierte en un agujero negro.
+
+Muevan el segundo deslizador, edad. Mientras la edad sea menor que la vida estable, la etapa actual muestra una estrella de secuencia principal. Lleven la edad del Sol más allá de 10 mil millones de años, y se hincha hasta ser una gigante roja. Un poco después, termina como enana blanca.
+
+Muevan el tercer deslizador, distancia en años luz. Un año luz es la distancia que recorre la luz en un año, unos 9,5 billones de kilómetros. Cuando vemos una estrella a 100 años luz, vemos luz que salió de ella hace 100 años.
+
+Miren el panel de la derecha. Muestra la vida estable, el brillo comparado con el Sol, la temperatura de la superficie y un punto del color de la estrella.
+
+¿Dónde se usa esto en la vida real? Los astrónomos usan los colores y el brillo de las estrellas para hallar su temperatura y su edad. Los investigadores de energía estudian cómo el Sol produce energía por fusión, para intentar copiarlo en la Tierra. Las empresas de satélites vigilan el Sol por las tormentas solares. Aditya L1 de la India y la sonda solar Parker de la NASA estudian las capas externas del Sol. Y recuerden: cada elemento pesado de nuestro cuerpo y de nuestros teléfonos se fabricó dentro de las estrellas. Una regla de seguridad: nunca miren directamente al Sol.
+
+Aquí tienen un proyecto: pongan los colores y el brillo de varias estrellas en un diagrama H-R, o hagan un póster del ciclo de vida de una estrella.
+
+¿Cómo les ayuda esto en su carrera? Las estrellas pueden llevar a trabajos en astronomía, física e ingeniería espacial. Sobre todo, les enseñan a leer la luz como un mensaje.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el ciclo de vida de una estrella, el diagrama H-R, las estrellas fabrican elementos, y años luz y brillo. Luego prueben los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

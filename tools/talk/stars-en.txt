@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore stars, the Sun, the life cycles of stars, and how stars make the elements, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Stars in the Physics tab.
+
+Let us start with a question. The Sun looks so much bigger and brighter than any star at night. Is it something special? No. The Sun is an ordinary yellow star. It only looks huge because it is so close to us.
+
+A star is a giant ball of hot gas. In its hot centre, called the core, hydrogen nuclei fuse together to make helium. This is called fusion. It turns a little mass into a lot of energy, and that energy makes the star shine. The most important number for any star is its mass. Mass decides how bright a star is, what colour it is, and how long it lives.
+
+The board uses two simple rules. The steady life of a star, t, is about 10 billion years times M to the power minus 2.5. The brightness, L, is about M to the power 3.5. Here M is the mass of the star in Suns.
+
+Look at the board. Our example is the Sun. Its mass is 1 Sun, and its age is 4.6 billion years. 1 to any power is still 1. So the steady life is 10 billion years times 1, which is 10 billion years. The brightness is 1 times the Sun. The surface temperature is about 5800 kelvin, a yellow white colour. The Sun is 4.6 billion years old, which is less than its 10 billion year steady life, so it is still a main-sequence star, about halfway through its life.
+
+On the board you can see inside the Sun. In the middle is the core, where fusion happens. Around it is the radiative zone, and outside that, the convective zone, where hot gas rolls up and down in bubbles. The white zigzag line shows energy bouncing its way out. That journey takes many thousands of years. But once light leaves the surface, it takes only 8.3 minutes to reach Earth.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass. Make it 2 Suns. The steady life drops to about 1.8 billion years, and the star becomes about 11 times as bright as the Sun, with a hotter, whiter surface. Big stars burn their fuel much faster. Now move the mass past 8 Suns, and watch how it will end change from white dwarf to neutron star. Past 25 Suns, it becomes a black hole.
+
+Move the second slider, age. While the age is less than the steady life, the stage shows a main-sequence star. Push the Sun's age past 10 billion years, and it swells into a red giant. A little later, it ends as a white dwarf.
+
+Move the third slider, distance in light-years. A light-year is the distance light travels in one year, about 9.5 million million kilometres. When we see a star 100 light-years away, we see light that left it 100 years ago.
+
+Watch the panel on the right. It shows the steady life, the brightness compared with the Sun, the surface temperature, and a dot in the star's colour.
+
+Where is this used in real life? Astronomers use the colours and brightness of stars to find their temperature and age. Energy researchers study how the Sun makes energy by fusion, to try to copy it on Earth. Satellite companies watch the Sun for solar storms. India's Aditya L1 and NASA's Parker Solar Probe study the Sun's outer layers. And remember: every heavy element in our bodies and in our phones was made inside stars. One safety rule: never look directly at the Sun.
+
+Here is a project you can try: plot star colours and brightness on an H-R chart, or make a poster of a star's life cycle.
+
+How can this help your career? Stars can lead to work in astronomy, physics and space engineering. Most importantly, they teach you to read light as a message.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the life cycle of a star, the H-R diagram, stars make the elements, and light-years and brightness. Then try the practice problems, and test yourself. Well done, everyone.
