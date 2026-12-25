@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore electrolysis and Faraday's laws on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Electrolysis and Faraday's Laws in the Chemistry tab.
+
+Let us start with a question. How does a factory put a thin, shiny coat of silver on a spoon? It uses electricity. Electrolysis means using an electric current to split a substance or to build up a metal. Electrons flow into the negative electrode, called the cathode. Positive metal ions in the liquid move to the cathode, grab electrons, and become solid metal.
+
+Michael Faraday found a simple rule. The mass of metal formed depends on the charge that flows. The board's formula is m equals M times I times t, divided by n times F. Here M is the molar mass, I is the current in amperes, t is the time in seconds, n is the number of electrons each ion needs, and F is 96,500 coulombs per mole of electrons.
+
+Look at the board. Our example is silver plating a spoon. A current of 2 amperes runs for half an hour, which is 1,800 seconds. The charge is 2 times 1,800, which is 3,600 coulombs. Divide by 96,500, and we get about 0.037 moles of electrons. Each silver ion needs just one electron, so we also get 0.037 moles of silver. One mole of silver weighs 108 grams, so the mass is about 4.03 grams. That makes a thin, shiny coat. The spoon is the cathode, and a silver bar is the anode. It slowly dissolves to replace the silver used.
+
+Now let us play with the sliders, and watch how the board changes.
+
+First, choose the ion at the cathode. You can pick silver, copper two plus, hydrogen, or aluminium three plus. The picture of the cell changes. Copper two plus needs 2 electrons for each atom, and aluminium three plus needs 3. So the same charge gives fewer atoms. With 3,600 coulombs, you get 4.03 grams of silver, but only about 1.18 grams of copper. With hydrogen, there is no metal coat. Instead, two tubes fill with gas: hydrogen at the cathode and oxygen at the anode.
+
+Move the next slider, current I. Watch the power supply label change, and the ions in the liquid move faster. Yellow positive ions drift to the cathode, and blue negative ions drift to the anode. Double the current, and the mass formed doubles too. That is Faraday's first law.
+
+Move the last slider, time t, in hours. The progress bar on the right fills up as time runs, and the mass counter grows. The coat on the cathode gets thicker. Double the time, and again the mass doubles, because the charge Q equals I times t.
+
+The readout on the right shows every step: the charge, the moles of electrons, and the final mass.
+
+Try the other examples on the board: refining copper, splitting water, which is a teacher demonstration, and aluminium smelting. Splitting water is for the teacher only. Never try it at home. The mixture of hydrogen and oxygen can explode, and salt water gives poisonous chlorine.
+
+Where is this used in real life? Aluminium plants pass huge currents through molten ore to make aluminium. Copper refineries use electrolysis to make very pure copper for wires. Jewellers and factories electroplate spoons, taps and car parts with silver, nickel or chrome, to stop rust and add shine. Chemical plants split salt water to make chlorine and caustic soda, and new plants split water to make hydrogen. Faraday's laws let engineers calculate exactly how much metal a current will deposit.
+
+Here is a project you can try: watch your teacher demonstrate copper plating, then calculate the mass deposited, and draw a graph of mass against charge.
+
+How can this help your career? Electrolysis leads to chemistry, metallurgy and chemical engineering. It also teaches you a powerful way of thinking: electric charge and mass are linked by a simple count of electrons.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

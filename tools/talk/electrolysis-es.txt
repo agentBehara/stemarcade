@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la electrólisis y las leyes de Faraday en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Electrólisis y leyes de Faraday en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Cómo pone una fábrica una capa fina y brillante de plata sobre una cuchara? Usa electricidad. La electrólisis es usar una corriente eléctrica para separar una sustancia o para depositar un metal. Los electrones entran por el electrodo negativo, llamado cátodo. Los iones metálicos positivos del líquido van hacia el cátodo, toman electrones y se convierten en metal sólido.
+
+Michael Faraday encontró una regla sencilla. La masa de metal que se forma depende de la carga que pasa. La fórmula del tablero es m igual a M por I por t, dividido entre n por F. Aquí M es la masa molar, I es la corriente en amperios, t es el tiempo en segundos, n es el número de electrones que necesita cada ion, y F es 96.500 culombios por mol de electrones.
+
+Miren el tablero. Nuestro ejemplo es el plateado de una cuchara. Una corriente de 2 amperios pasa durante media hora, es decir, 1.800 segundos. La carga es 2 por 1.800, que da 3.600 culombios. Dividimos entre 96.500 y obtenemos unos 0,037 moles de electrones. Cada ion de plata necesita un solo electrón, así que también obtenemos 0,037 moles de plata. Un mol de plata pesa 108 gramos, así que la masa es de unos 4,03 gramos. Eso forma una capa fina y brillante. La cuchara es el cátodo, y una barra de plata es el ánodo. Se disuelve poco a poco para reponer la plata usada.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Primero, elijan el ion en el cátodo. Pueden escoger plata, cobre dos más, hidrógeno o aluminio tres más. El dibujo de la celda cambia. El cobre dos más necesita 2 electrones por átomo, y el aluminio tres más necesita 3. Por eso la misma carga da menos átomos. Con 3.600 culombios se obtienen 4,03 gramos de plata, pero solo unos 1,18 gramos de cobre. Con hidrógeno no hay capa de metal. En su lugar, dos tubos se llenan de gas: hidrógeno en el cátodo y oxígeno en el ánodo.
+
+Muevan el siguiente deslizador, la corriente I. Miren cómo cambia la etiqueta de la fuente, y cómo los iones del líquido se mueven más rápido. Los iones positivos amarillos van hacia el cátodo, y los iones negativos azules van hacia el ánodo. Si duplican la corriente, la masa formada también se duplica. Esa es la primera ley de Faraday.
+
+Muevan el último deslizador, el tiempo t, en horas. La barra de progreso de la derecha se llena a medida que pasa el tiempo, y el contador de masa crece. La capa sobre el cátodo se vuelve más gruesa. Si duplican el tiempo, la masa vuelve a duplicarse, porque la carga Q es igual a I por t.
+
+La lectura de la derecha muestra cada paso: la carga, los moles de electrones y la masa final.
+
+Prueben los otros ejemplos del tablero: la refinación de cobre, la electrólisis del agua, que es una demostración del docente, y la producción de aluminio. La electrólisis del agua es solo para el docente. Nunca la intenten en casa. La mezcla de hidrógeno y oxígeno puede explotar, y el agua con sal produce cloro venenoso.
+
+¿Dónde se usa esto en la vida real? Las plantas de aluminio hacen pasar corrientes enormes por mineral fundido para obtener aluminio. Las refinerías de cobre usan la electrólisis para obtener cobre muy puro para cables. Joyeros y fábricas recubren cucharas, grifos y piezas de coches con plata, níquel o cromo, para evitar el óxido y dar brillo. Las plantas químicas separan el agua salada para obtener cloro y sosa cáustica, y las plantas nuevas separan el agua para obtener hidrógeno. Las leyes de Faraday permiten a los ingenieros calcular exactamente cuánto metal depositará una corriente.
+
+Aquí tienen un proyecto: observen cómo su docente hace una demostración de cobreado, calculen la masa depositada y dibujen un gráfico de la masa frente a la carga.
+
+¿Cómo les ayuda esto en su carrera? La electrólisis lleva a la química, la metalurgia y la ingeniería química. Y les enseña una forma de pensar muy útil: la carga eléctrica y la masa están unidas por un simple conteo de electrones.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
