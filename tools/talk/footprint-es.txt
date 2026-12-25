@@ -1,0 +1,33 @@
+Buenos días, clase. Hoy vamos a explorar Huella de carbono en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Huella de carbono en la pestaña de Biología.
+
+Empecemos con una pregunta. ¿Cómo llegan a la escuela: en autobús, en coche, en bicicleta o a pie? Cada opción echa al aire una cantidad distinta de dióxido de carbono. El dióxido de carbono es un gas que atrapa el calor alrededor de la Tierra. La cantidad total que sale de las actividades de una persona se llama su huella de carbono.
+
+La pizarra la calcula con una fórmula: F es igual a a por f por D, dividido entre n. Aquí a es la cantidad usada en un día, como los kilómetros recorridos. f es el factor de emisión, los kilogramos de dióxido de carbono por cada unidad. D es el número de días al año. Y n es el número de personas que comparten. F son los kilogramos de dióxido de carbono por persona y por año.
+
+Miren la pizarra. Nuestro ejemplo es el autobús escolar o los coches. El autobús recorre 20 kilómetros al día. Su factor de emisión es 1 kilogramo de dióxido de carbono por kilómetro. Funciona 200 días de clase al año, y lo comparten 40 alumnos. Primero, todo el autobús: 20 por 1 por 200 da 4000 kilogramos de dióxido de carbono al año. Ahora lo repartimos entre 40: 4000 dividido entre 40 son 100 kilogramos por alumno al año. Eso es solo 0,5 kilogramos por alumno cada día. Miren las nubecitas grises que salen del autobús. Más dióxido de carbono al año significa más nubecitas.
+
+Para absorber 4000 kilogramos necesitaríamos árboles. Un árbol adulto absorbe unos 21 kilogramos de dióxido de carbono al año, así que 4000 dividido entre 21 son unos 191 árboles creciendo durante un año entero.
+
+Ahora miren las barras de la derecha. Comparan cuatro formas de llegar a la escuela. El autobús da 100 kilogramos por alumno. Si cada alumno viniera solo en coche, con 0,17 kilogramos por kilómetro, serían unos 680 kilogramos cada uno. Un coche compartido por 4 da unos 170 kilogramos cada uno. Y a pie o en bici casi nada. Un autobús lleno gasta más combustible que un coche, pero compartido entre 40 alumnos es mucho menos por persona.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, cantidad al día a. Reduzcan el viaje a la mitad, 10 kilómetros, y todo se reduce a la mitad: 2000 kilogramos al año, 50 kilogramos por alumno, y unos 96 árboles. Salen menos nubecitas, y todas las barras se encogen juntas.
+
+Muevan el segundo deslizador, factor de emisión f. Es qué tan limpia es la fuente. Pónganlo en 0,5, como un autobús más limpio, y la huella por alumno también baja a 50 kilogramos.
+
+Muevan el tercer deslizador, días al año D. Hagan que el autobús funcione todos los días, 365 días, y el total crece a 7300 kilogramos, unos 182,5 kilogramos por alumno, y unos 348 árboles.
+
+Muevan el cuarto deslizador, personas que comparten n. Este solo cambia la parte de cada persona, no el total. Pongan n en 1, una persona sola, y la huella salta a 4000 kilogramos para esa única persona. La barra de la pizarra ahora se vuelve mucho más larga que las demás.
+
+Entonces, ¿qué reduce más la huella por persona: compartir, usar menos o una fuente más limpia? Muevan cada deslizador y comparen las barras.
+
+Prueben también los otros ejemplos: la electricidad en casa, los kilómetros de la comida en el mercado, y plantar árboles por el coche familiar.
+
+¿Dónde se usa esto en la vida real? Las empresas de autobuses y trenes comparan el dióxido de carbono por pasajero con el de los coches. Las compañías eléctricas informan las emisiones por cada unidad de electricidad. Las tiendas de alimentos miran los kilómetros de la comida y los métodos de cultivo. Las fábricas miden su uso de energía para ahorrar. Las ciudades planean ciclovías y árboles para bajar su huella.
+
+Aquí tienen un proyecto: calculen la huella de viaje de su clase durante una semana, en autobús y en coche. O revisen el consumo eléctrico de su casa con el medidor.
+
+¿Cómo les ayuda esto en su carrera? Este tema puede llevar a trabajos en ciencias ambientales, energía, transporte y planificación. Sobre todo, enseña un hábito clave: multiplicar la cantidad usada por un factor de emisión, y comparar las opciones con justicia.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.

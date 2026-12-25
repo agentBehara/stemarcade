@@ -1,0 +1,33 @@
+Good morning, class. Today we are going to explore Carbon Footprint on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Carbon Footprint in the Biology tab.
+
+Let us start with a question. How do you come to school: by bus, by car, on a bicycle, or on foot? Each choice puts a different amount of carbon dioxide into the air. Carbon dioxide is a gas that traps heat around the Earth. The total amount of it that comes from one person's activities is called their carbon footprint.
+
+The board works it out with one formula: F equals a times f times D, divided by n. Here a is the amount used in a day, like kilometres driven. f is the emission factor, the kilograms of carbon dioxide for each unit. D is the number of days in a year. And n is the number of people sharing. F is the kilograms of carbon dioxide per person per year.
+
+Look at the board. Our example is the school bus or cars. The bus drives 20 kilometres a day. Its emission factor is 1 kilogram of carbon dioxide per kilometre. It runs 200 school days a year, and 40 students share it. First, the whole bus: 20 times 1 times 200 makes 4000 kilograms of carbon dioxide a year. Now share it by 40: 4000 divided by 40 is 100 kilograms per student per year. That is only 0.5 kilograms per student each day. Watch the grey puffs rise from the bus. More carbon dioxide in a year means more puffs.
+
+To take up 4000 kilograms, we would need trees. A grown tree takes up about 21 kilograms of carbon dioxide a year, so 4000 divided by 21 is about 191 trees growing for a whole year.
+
+Now look at the bars on the right. They compare four ways to come to school. The bus gives 100 kilograms per student. If each student came alone by car, with 0.17 kilograms per kilometre, it would be about 680 kilograms each. A carpool of 4 gives about 170 kilograms each. And walking or cycling gives almost none. A full bus burns more fuel than one car, but shared by 40 students it is far lower per person.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, amount a day a. Halve the trip to 10 kilometres, and everything halves: 2000 kilograms a year, 50 kilograms per student, and about 96 trees. Fewer puffs rise, and all the bars shrink together.
+
+Move the second slider, emission factor f. This is how clean the source is. Set it to 0.5, like a cleaner bus, and the footprint per student also drops to 50 kilograms.
+
+Move the third slider, days a year D. Run the bus every day, 365 days, and the total grows to 7300 kilograms, about 182.5 kilograms per student, and about 348 trees.
+
+Move the fourth slider, people sharing n. This one changes only the share per person, not the total. Set n to 1, one person alone, and the footprint jumps to 4000 kilograms for that one person. The bar on the board now becomes much longer than the others.
+
+So which cuts the footprint per person most: sharing, using less, or a cleaner source? Move each slider and compare the bars.
+
+Try the other examples too: electricity at home, food miles at the market, and planting trees for a family car.
+
+Where is this used in real life? Bus and train companies compare carbon dioxide per passenger with cars. Power companies report emissions for each unit of electricity. Food shops look at food miles and farming methods. Factories measure energy use to find savings. Cities plan cycle lanes and trees to lower their footprint.
+
+Here is a project you can try: work out your class's travel footprint for a week, by bus and by car. Or check the electricity use at home with the meter.
+
+How can this help your career? This topic can lead to work in environmental science, energy, transport and planning. Most importantly, it teaches a key habit: multiply the amount used by an emission factor, and compare choices fairly.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
