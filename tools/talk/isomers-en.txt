@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Isomers: Same Formula, Different Structure, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Isomers in the Chemistry tab.
+
+Let us start with a question. Can two substances have exactly the same atoms, in exactly the same numbers, and still be different substances? Yes. Think of the same set of building bricks, built into two different models. Same bricks, different shapes.
+
+Molecules like this are called isomers. They have the same molecular formula, so they also have the same molar mass. But their atoms are joined in a different order, or arranged differently in space. And because the shape is different, the properties are different: boiling point, smell, taste, even how they act in the body. The board also uses the mole formula: n equals m divided by M. Here n is the amount in moles, m is the mass in grams, and M is the molar mass in grams per mole. Since both isomers have the same M, a mass of the mix always gives the same number of moles, whatever the mix.
+
+Look at the board. Our example is butane and isobutane in a lighter. Both are C 4 H 10: 4 carbon atoms and 10 hydrogen atoms. In butane, the 4 carbons sit in a straight chain. In isobutane, the chain is branched, with 3 carbons around a central one. At the top, the board says same formula, C 4 H 10, and between the two models it shows a not equal sign, because the shapes differ. Both have a molar mass of 58 grams per mole. Our sample is 5 grams, with 30 percent isobutane. So n equals 5 divided by 58, which is about 0.086 moles. The isobutane is 30 percent of 5 grams, which is 1.5 grams. The butane is the other 70 percent, which is 3.5 grams.
+
+Now look under each model. Butane boils at minus 0.5 degrees Celsius. Isobutane boils at minus 11.7 degrees Celsius. Why add isobutane to lighter gas? Branching makes the molecule more compact, so it boils at a lower temperature and still turns to gas on a cold day. Lighters and camping gas cans hold both isomers as a liquid under pressure. Keep them away from flames and heat.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass of the sample. The two models and the boiling points do not change. What changes are the grams of each isomer under the bar, and the line n equals m divided by 58 at the bottom. Set the mass to 58 grams, and you have exactly 1 mole.
+
+Move the second slider, share that is isomer B. The coloured bar at the bottom splits differently. The butane part shrinks, the isobutane part grows, and the grams of each change. But watch the moles: they stay at 0.086, because both isomers weigh the same per mole. At 0 percent the sample is pure butane. At 100 percent it is pure isobutane.
+
+The board has other examples too: ethanol, used in sanitiser, versus dimethyl ether, used as spray gas. Glucose versus fructose in honey. Cis versus trans fats in cooking fat. And mirror-image lactic acid, which shows optical isomers. Those are stereoisomers: same bonds, but a different 3 D arrangement.
+
+Where is this used in real life? Gas companies know that butane and isobutane boil at different temperatures, which affects lighters and fuel blends. Food makers tell glucose from fructose in syrups. Health agencies limit trans fats, because their shape affects the body differently from cis fats. Medicine makers must often produce only one mirror-image form of a drug, because the other form may not work, or may cause side effects. This is general education only. For any health question, ask a doctor.
+
+Here is a project you can try: build models of butane and isobutane, and compare their shapes. You can also make mirror-image models of lactic acid.
+
+How can this help your career? Isomers lead to chemistry, pharmacy and food science. They teach a big idea: shape changes properties.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

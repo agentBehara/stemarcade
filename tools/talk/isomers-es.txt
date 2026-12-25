@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar los Isómeros: misma fórmula, distinta estructura, en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Isómeros en la pestaña Química.
+
+Empecemos con una pregunta. ¿Pueden dos sustancias tener exactamente los mismos átomos, en exactamente el mismo número, y aun así ser sustancias distintas? Sí. Piensen en el mismo juego de bloques de construcción, armado en dos modelos diferentes. Mismos bloques, formas distintas.
+
+Las moléculas así se llaman isómeros. Tienen la misma fórmula molecular, así que también tienen la misma masa molar. Pero sus átomos están unidos en otro orden, o colocados de otra manera en el espacio. Y como la forma es distinta, las propiedades son distintas: el punto de ebullición, el olor, el sabor, e incluso cómo actúan en el cuerpo. La pizarra también usa la fórmula del mol: n es igual a m dividido entre M. Aquí n es la cantidad en moles, m es la masa en gramos, y M es la masa molar en gramos por mol. Como los dos isómeros tienen la misma M, una misma masa de la mezcla da siempre el mismo número de moles, sea cual sea la mezcla.
+
+Miren la pizarra. Nuestro ejemplo es el butano y el isobutano en un encendedor. Los dos son C 4 H 10: 4 átomos de carbono y 10 átomos de hidrógeno. En el butano, los 4 carbonos forman una cadena recta. En el isobutano, la cadena está ramificada, con 3 carbonos alrededor de uno central. Arriba, la pizarra dice misma fórmula, C 4 H 10, y entre los dos modelos muestra un signo de distinto, porque las formas son diferentes. Los dos tienen una masa molar de 58 gramos por mol. Nuestra muestra es de 5 gramos, con un 30 por ciento de isobutano. Así que n es igual a 5 dividido entre 58, unos 0,086 moles. El isobutano es el 30 por ciento de 5 gramos, es decir, 1,5 gramos. El butano es el otro 70 por ciento, es decir, 3,5 gramos.
+
+Ahora miren debajo de cada modelo. El butano hierve a menos 0,5 grados Celsius. El isobutano hierve a menos 11,7 grados Celsius. ¿Por qué se añade isobutano al gas de los encendedores? La ramificación hace la molécula más compacta, así que hierve a menor temperatura y sigue convirtiéndose en gas en un día frío. Los encendedores y los cartuchos de camping guardan los dos isómeros como líquido a presión. Manténganlos lejos de llamas y calor.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, masa de la muestra. Los dos modelos y los puntos de ebullición no cambian. Lo que cambia son los gramos de cada isómero bajo la barra, y la línea n es igual a m dividido entre 58, abajo del todo. Pongan la masa en 58 gramos, y tendrán exactamente 1 mol.
+
+Muevan el segundo deslizador, parte que es el isómero B. La barra de colores de abajo se reparte de otra forma. La parte del butano se encoge, la del isobutano crece, y cambian los gramos de cada uno. Pero miren los moles: se quedan en 0,086, porque los dos isómeros pesan lo mismo por mol. Con 0 por ciento, la muestra es butano puro. Con 100 por ciento, es isobutano puro.
+
+La pizarra tiene otros ejemplos: el etanol, usado en el gel desinfectante, frente al éter dimetílico, usado como gas de aerosol. La glucosa frente a la fructosa en la miel. Las grasas cis frente a las trans en la grasa de cocina. Y el ácido láctico especular, que muestra los isómeros ópticos. Esos son estereoisómeros: los mismos enlaces, pero una disposición distinta en 3 D.
+
+¿Dónde se usa esto en la vida real? Las empresas de gas saben que el butano y el isobutano hierven a temperaturas distintas, y eso influye en los encendedores y en las mezclas de combustible. Los fabricantes de alimentos distinguen la glucosa de la fructosa en los jarabes. Las autoridades de salud limitan las grasas trans, porque su forma afecta al cuerpo de manera distinta a las grasas cis. Los fabricantes de medicamentos a menudo deben producir solo una forma especular de un fármaco, porque la otra puede no funcionar, o puede causar efectos secundarios. Esto es solo educación general. Ante cualquier pregunta de salud, consulten a un médico.
+
+Aquí tienen un proyecto: construyan modelos del butano y del isobutano, y comparen sus formas. También pueden hacer modelos especulares del ácido láctico.
+
+¿Cómo puede ayudarles esto en su carrera? Los isómeros llevan a la química, la farmacia y la ciencia de los alimentos. Y enseñan una gran idea: la forma cambia las propiedades.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
