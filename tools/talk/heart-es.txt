@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar El corazón y la circulación en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir El corazón y la circulación en la pestaña de Biología.
+
+Empecemos con una pregunta. Pongan la mano en el pecho. Ese latido constante nunca se detiene, ni de día ni de noche. ¿Cuánta sangre bombea de verdad su corazón? La respuesta sorprende.
+
+El corazón es una bomba con cuatro cavidades. Las dos de arriba son las aurículas, y las dos de abajo son los ventrículos. Cada vez que el corazón late, los ventrículos se aprietan y empujan la sangre hacia fuera. La cantidad que sale en un latido se llama volumen sistólico. El número de latidos en un minuto es la frecuencia cardíaca. Si las multiplicamos, obtenemos el gasto cardíaco, la sangre bombeada cada minuto. La pizarra lo escribe así: CO es igual a HR por SV.
+
+Miren la pizarra. Nuestro ejemplo es en reposo en clase. La frecuencia cardíaca es 72 latidos por minuto, y el volumen sistólico es 70 mililitros por latido. Así que el gasto cardíaco es 72 por 70, que da 5040 mililitros, o 5,04 litros cada minuto. En un día entero, son unos 7258 litros. El cuerpo tiene unos 5 litros de sangre, así que toda da una vuelta en unos 5 divididos entre 5,04 minutos, que son unos 60 segundos. Un latido, un ciclo cardíaco, dura 60 divididos entre 72, unos 0,83 segundos.
+
+En el centro de la pizarra está la circulación doble. La sangre azul, con poco oxígeno, entra en la aurícula derecha y el ventrículo derecho, y se bombea hacia los pulmones. Vuelve roja, llena de oxígeno, a la aurícula izquierda y el ventrículo izquierdo, y se bombea hacia el cuerpo. Así la sangre pasa por el corazón dos veces en cada vuelta. Miren cómo los puntos de sangre cambian de color al pasar por los pulmones.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el deslizador de frecuencia cardíaca. El corazoncito de la izquierda late más rápido, el trazo del pulso a la derecha muestra los latidos más juntos, y cambia la etiqueta de latidos por minuto. Pónganlo en 120. El gasto cardíaco sube a 8,4 litros por minuto, una vuelta tarda ahora solo unos 36 segundos, y un ciclo dura apenas 0,5 segundos. Los puntos de sangre corren más rápido por el circuito.
+
+Muevan el deslizador de volumen sistólico. Es cuánta sangre empuja cada latido. Súbanlo a 100 mililitros, y el gasto cardíaco pasa a 7,2 litros por minuto, aun con 72 latidos. Los deportistas entrenados tienen corazones fuertes con un gran volumen sistólico, por eso en reposo pueden tener una frecuencia baja.
+
+Muevan el deslizador de volumen de sangre. Un cuerpo más pequeño tiene menos sangre. Pónganlo en 4 litros, y con el mismo bombeo una vuelta tarda solo unos 48 segundos. Los puntos de sangre se mueven más rápido, pero el gasto cardíaco no cambia.
+
+El último control es vista. La vista del corazón es la que hemos mirado. La segunda vista muestra el trazo eléctrico del corazón, el electrocardiograma, con su onda P, su pico QRS y su onda T. Debajo, una barra de colores divide un latido en sístole auricular, sístole ventricular y diástole general, el tiempo de descanso en que el corazón se vuelve a llenar. A 72 latidos por minuto, el ciclo completo dura unos 0,83 segundos.
+
+Prueben también los otros ejemplos: corriendo una carrera, donde 180 latidos por minuto y 110 mililitros por latido dan 19,8 litros por minuto, la revisión de un deportista, y el corazón de un niño.
+
+¿Dónde se usa esto en la vida real? Los médicos y enfermeros escuchan el corazón y miden la presión arterial. Los hospitales usan máquinas que registran las señales eléctricas del corazón. Los entrenadores planean el entrenamiento para que el corazón se fortalezca sin riesgo. Los fabricantes de equipos médicos construyen monitores cardíacos y bombas. Esto es solo para aprender. Para cualquier pregunta de salud, y de inmediato si hay dolor de pecho o falta de aire, consulten a un médico.
+
+Aquí tienen un proyecto: cuenten su pulso durante 15 segundos y multipliquen por 4. ¿Se acerca a 72? O construyan un modelo de bomba cardíaca con botellas y tubos.
+
+¿Cómo les ayuda esto en su carrera? La circulación puede llevar a trabajos en medicina, enfermería y ciencias del deporte. Sobre todo, les enseña a ver el cuerpo como un sistema de bombas y tuberías.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.

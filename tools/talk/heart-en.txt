@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore the Heart and Circulation on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Heart and Circulation in the Biology tab.
+
+Let us start with a question. Put your hand on your chest. That steady beat never stops, day or night. How much blood does your heart really pump? The answer is surprising.
+
+Your heart is a pump with four chambers. The two top chambers are the atria, and the two bottom chambers are the ventricles. Each time the heart beats, the ventricles squeeze and push blood out. The amount pushed out in one beat is called the stroke volume. The number of beats in a minute is the heart rate. Multiply them, and you get the cardiac output, the blood pumped every minute. The board writes it as CO equals HR times SV.
+
+Look at the board. Our example is resting in class. The heart rate is 72 beats per minute, and the stroke volume is 70 millilitres per beat. So the cardiac output is 72 times 70, which is 5040 millilitres, or 5.04 litres every minute. Over a whole day, that is about 7258 litres. Your body holds about 5 litres of blood, so all of it goes round once in about 5 divided by 5.04 minutes, which is about 60 seconds. One beat, one cardiac cycle, lasts 60 divided by 72, about 0.83 seconds.
+
+In the middle of the board is the double circulation. Blue blood, low in oxygen, enters the right atrium and right ventricle, and is pumped up to the lungs. It comes back red, full of oxygen, into the left atrium and left ventricle, and is pumped out to the body. So blood passes through the heart twice in every round. Watch the blood dots change colour as they pass the lungs.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the heart rate slider. The little heart on the left beats faster, the pulse trace on the right shows the beats closer together, and the beats per minute label changes. Set it to 120. The cardiac output rises to 8.4 litres a minute, one round now takes only about 36 seconds, and one cycle lasts just 0.5 seconds. The blood dots speed up around the loop.
+
+Move the stroke volume slider. This is how much blood each beat pushes out. Raise it to 100 millilitres, and the cardiac output becomes 7.2 litres a minute, even at 72 beats. Trained athletes have strong hearts with a big stroke volume, so they can rest at a low heart rate.
+
+Move the blood volume slider. A smaller body has less blood. Set it to 4 litres, and with the same pumping one round takes only about 48 seconds. The blood dots move faster, but the cardiac output does not change.
+
+The last control is view. The heart view is what we have been watching. The second view shows the electric trace of the heart, the ECG, with its P wave, QRS spike and T wave. Below it, a coloured bar splits one beat into atrial systole, ventricular systole and joint diastole, the resting time when the heart fills again. At 72 beats per minute, the whole cycle lasts about 0.83 seconds.
+
+Try the other examples too: sprinting a race, where 180 beats a minute and 110 millilitres a beat give 19.8 litres a minute, an athlete's check-up, and a child's heart.
+
+Where is this used in real life? Doctors and nurses listen to the heart and check blood pressure. Hospitals use machines that record the heart's electric signals. Sports coaches plan training so hearts grow stronger safely. Medical device makers build heart monitors and pumps. This is general learning only. For any health question, and at once for chest pain or breathlessness, see a doctor.
+
+Here is a project you can try: count your pulse for 15 seconds and multiply by 4. Is it near 72? Or build a heart pump model with bottles and tubes.
+
+How can this help your career? Circulation can lead to work in medicine, nursing and sports science. Most importantly, it teaches you to see the body as a system of pumps and pipes.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
