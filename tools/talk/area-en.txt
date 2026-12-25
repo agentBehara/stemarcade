@@ -1,0 +1,23 @@
+Good morning, class. Today we are going to explore area and perimeter on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Area and Perimeter in the Maths tab.
+
+Let us start with a question. Our classroom floor needs new tiles. How many tiles should we buy? Too few, and the floor is not finished. Too many, and we waste money.
+
+Area counts the unit squares that cover a shape. Perimeter is the length of its boundary, the edge all the way around. Look at the board. The floor is 8 metres long and 6 metres wide. For a rectangle, area A equals length times width, so A equals 8 times 6, which is 48 square metres. That means 48 squares of 1 metre by 1 metre fit on this floor. Each tile is 0.5 metres on each side, so one tile covers 0.5 times 0.5, which is 0.25 square metres. Now divide: 48 divided by 0.25 gives 192. We need 192 tiles. Watch the tiles fill the floor one by one, and the counter in the middle goes up to 192. The board also shows the perimeter: P equals 2 times, 8 plus 6, which is 28 metres.
+
+Now let us play with the sliders and watch how the board changes.
+
+Move the first slider, a: length or diameter. The floor gets longer or shorter. The area changes, the number of tiles changes, and the perimeter changes too.
+
+Move the second slider, b: width or second diameter. The floor gets wider or narrower. Notice that area is length times width, but perimeter is length plus width, doubled. They grow in different ways.
+
+Move the third slider, x: tile, gate, window or crust. In the floor example it is the side of one tile. Make the tile 1 metre, double the side, and you need only 48 tiles. That is a quarter of 192, because a tile twice as wide covers four times the area. If the tiles do not fit exactly, the board rounds up, because you cannot buy part of a tile.
+
+Try the other examples by their names on the board: Fencing a garden, where you walk round the edge and leave a space for the gate. Pizza sizes, which uses the circle formula, A equals pi r squared. A small pizza of 20 centimetres has about 314 square centimetres, but a large one of 30 centimetres has about 707. That is 2.25 times as much pizza. Then Painting a wall with windows, Leaf on squared paper: count squares, Parallelogram field: cut and slide, Canal section: trapezium, and House-shaped plot: split into pieces. Remember, a triangle is half of the rectangle around it, so its area is half times base times height.
+
+Where is this used in real life? Builders work out how many floor tiles fill a room. Painters find the area of walls without windows to buy enough paint. Farmers fence fields and work out land area for seeds. Carpet and curtain shops cut material by area. Pizza shops compare sizes by area, not width. Researchers are even testing cool roof paints, white coatings that reflect sunlight over the whole roof area to keep rooms cooler.
+
+Here is a project you can try: measure the classroom floor and plan how many tiles it needs. Or find the area of a leaf on squared paper.
+
+How can this help your career? This topic can lead to work in building, design, farming and architecture. Most importantly, it teaches you a clear way of thinking: know the difference between the space inside a shape and the edge around it.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the garden, the pizzas, the wall, the leaf and the field shapes. Then open Play a game on this, and test yourself. Well done, everyone.

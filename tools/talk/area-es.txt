@@ -1,0 +1,23 @@
+Buenos días, clase. Hoy vamos a explorar el área y el perímetro en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Área y perímetro en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. El piso de nuestra aula necesita baldosas nuevas. ¿Cuántas baldosas debemos comprar? Si son muy pocas, el piso queda sin terminar. Si son demasiadas, desperdiciamos dinero.
+
+El área cuenta los cuadrados unidad que cubren una figura. El perímetro es la longitud de su borde, todo alrededor. Miren el tablero. El piso mide 8 metros de largo y 6 metros de ancho. Para un rectángulo, el área A es igual a largo por ancho, así que A es igual a 8 por 6, que es 48 metros cuadrados. Eso significa que en este piso caben 48 cuadrados de 1 metro por 1 metro. Cada baldosa mide 0.5 metros de lado, así que una baldosa cubre 0.5 por 0.5, que es 0.25 metros cuadrados. Ahora dividimos: 48 entre 0.25 da 192. Necesitamos 192 baldosas. Miren cómo las baldosas llenan el piso una por una, y el contador del centro sube hasta 192. El tablero también muestra el perímetro: P es igual a 2 por, 8 más 6, que es 28 metros.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, a: largo o diámetro. El piso se hace más largo o más corto. El área cambia, el número de baldosas cambia, y el perímetro también cambia.
+
+Muevan el segundo deslizador, b: ancho o segundo diámetro. El piso se hace más ancho o más estrecho. Fíjense que el área es largo por ancho, pero el perímetro es largo más ancho, por dos. Crecen de maneras diferentes.
+
+Muevan el tercer deslizador, x: baldosa, puerta, ventana o borde. En el ejemplo del piso es el lado de una baldosa. Hagan la baldosa de 1 metro, el doble del lado, y solo necesitan 48 baldosas. Eso es la cuarta parte de 192, porque una baldosa el doble de ancha cubre cuatro veces el área. Si las baldosas no caben exactamente, el tablero redondea hacia arriba, porque no se puede comprar un pedazo de baldosa.
+
+Prueben los otros ejemplos por sus nombres en el tablero: Cercar un jardín, donde recorren el borde y dejan un espacio para la puerta. Tamaños de pizza, que usa la fórmula del círculo, A es igual a pi por r al cuadrado. Una pizza pequeña de 20 centímetros tiene unos 314 centímetros cuadrados, pero una grande de 30 centímetros tiene unos 707. Eso es 2.25 veces más pizza. Luego Pintar una pared con ventanas, Hoja en papel cuadriculado: contar cuadrados, Campo en paralelogramo: cortar y deslizar, Sección de un canal: trapecio, y Terreno con forma de casa: dividir en piezas. Recuerden que un triángulo es la mitad del rectángulo que lo rodea, así que su área es un medio por base por altura.
+
+¿Dónde se usa esto en la vida real? Los constructores calculan cuántas baldosas llenan una habitación. Los pintores calculan el área de las paredes sin las ventanas para comprar suficiente pintura. Los agricultores cercan campos y calculan el área del terreno para las semillas. Las tiendas de alfombras y cortinas cortan el material por área. Las pizzerías comparan tamaños por área, no por ancho. Los investigadores incluso están probando pinturas frescas para techos, recubrimientos blancos que reflejan la luz del sol sobre toda el área del techo para mantener las habitaciones más frescas.
+
+Aquí tienen un proyecto para probar: midan el piso del aula y planeen cuántas baldosas necesita. O hallen el área de una hoja en papel cuadriculado.
+
+¿Cómo puede ayudar esto a su futuro profesional? Este tema puede llevar a trabajos en construcción, diseño, agricultura y arquitectura. Y sobre todo, les enseña una forma clara de pensar: distinguir entre el espacio dentro de una figura y el borde que la rodea.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el jardín, las pizzas, la pared, la hoja y las figuras de campos. Luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
