@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar el Enlace iónico y covalente en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Enlace iónico y covalente en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Por qué la sal de mesa se funde solo a 801 grados Celsius, mientras que el metano, el gas de la estufa, se funde a menos 182 grados? La respuesta está en la forma en que sus átomos se mantienen unidos. Los átomos se unen, o se enlazan, para tener una capa exterior completa de electrones: 8 electrones, o 2 en el caso del hidrógeno. Hay dos formas principales. En un enlace iónico, un metal le da electrones a un no metal. En un enlace covalente, los no metales comparten pares de electrones.
+
+El tablero muestra las dos ideas. Para los enlaces iónicos: un átomo metálico M se convierte en M más y cede un electrón. Para los enlaces covalentes: un electrón de cada átomo, un punto y una cruz, forma un par compartido. Para decidir qué tipo de enlace se forma, usamos la diferencia de electronegatividad, delta E N. La electronegatividad dice con cuánta fuerza un átomo atrae a los electrones.
+
+Miren el tablero. Nuestro ejemplo es la sal de mesa, el cloruro de sodio, N a C l. El sodio es un metal. Su electronegatividad es 0,93. El cloro es un no metal, con una electronegatividad de 3,16. La diferencia es 3,16 menos 0,93, que es 2,23. Eso está por encima de 1,7, así que un átomo se queda con el electrón por completo. El enlace es iónico. El sodio le da 1 electrón al cloro. Los dos quedan con capas exteriores completas y se convierten en iones: N a más y C l menos.
+
+Miren el tablero. La cruz dorada, el electrón exterior del sodio, salta hasta la capa del cloro. Luego aparecen corchetes y cargas, y flechas rojas muestran la atracción entre los iones. Abajo, el tablero dice: 1 electrón transferido. En la sal real, cada ion atrae a todos sus vecinos en una red gigante. Por eso es tan difícil de fundir. La sal sólida no conduce la electricidad, pero el agua salada sí, porque los iones pueden moverse. Esto solo debe mostrarse como demostración del profesor, con una pila de bajo voltaje y un foco.
+
+Ahora juguemos con los controles y veamos cómo cambia el tablero. Este tablero tiene un solo control, el selector de compuesto.
+
+Elijan el óxido de magnesio. Ahora saltan 2 electrones, y obtienen M g dos más y O dos menos. Se funde a 2.852 grados. Elijan el cloruro de calcio, y el calcio le da un electrón a cada uno de dos átomos de cloro.
+
+Ahora elijan el metano. Los átomos son no metales, así que comparten. Cuatro átomos de hidrógeno se acercan al carbono, y cada pareja de punto y cruz queda entre dos átomos. Eso es un par compartido. La diferencia de electronegatividad es solo 0,35, así que el enlace es covalente no polar.
+
+Miren el panel de la derecha. Arriba se ve el tipo de enlace. La barra de colores muestra delta E N, con tres zonas: no polar por debajo de 0,4, covalente polar de 0,4 a 1,7, e iónico por encima de 1,7. Un indicador negro se desliza hasta su compuesto. Debajo, una línea muestra el punto de fusión, de menos 273 a 3.000 grados.
+
+Elijan el agua. El oxígeno atrae más fuerte, así que el tablero marca el oxígeno con delta menos y el hidrógeno con delta más. El agua también puede formar enlaces de hidrógeno, que se ven como líneas verdes punteadas hacia la molécula vecina. Elijan el dióxido de carbono: sus enlaces son polares, pero su forma recta hace que se anulen, así que su momento dipolar es 0.
+
+Los ejemplos del tablero son la sal de mesa, el agua, el metano del gas de cocina, el CO dos en refrescos con gas, el hielo flota por los enlaces de hidrógeno en el agua, y el cloruro de hidrógeno, un enlace polar que es solo un 17 por ciento iónico.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de sal dependen de enlaces iónicos fuertes que forman cristales duros. Las compañías de gas suministran metano, una molécula covalente que es gas a temperatura ambiente. Los fabricantes de bebidas disuelven dióxido de carbono en agua. Los fabricantes de plásticos construyen largas cadenas covalentes para productos fuertes y ligeros. Los enlaces de hidrógeno explican por qué flota el hielo. Los investigadores también crean cristales con poros diminutos que se enlazan al dióxido de carbono, para capturarlo de las chimeneas de las fábricas.
+
+Aquí tienen un proyecto: construyan modelos de bolas y varillas del agua, el metano y el dióxido de carbono. O prueben qué sólidos de la cocina se disuelven en agua.
+
+¿Cómo puede ayudar esto a su carrera? El enlace químico lleva a la química, la ciencia de materiales y la farmacia. Les enseña a explicar las propiedades de una sustancia a partir de la forma en que sus átomos se mantienen unidos.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

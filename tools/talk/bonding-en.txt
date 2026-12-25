@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Ionic and Covalent Bonding on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Ionic and Covalent Bonding in the Chemistry tab.
+
+Let us start with a question. Why does table salt melt only at 801 degrees Celsius, while methane, the gas in a cooking stove, melts at minus 182 degrees? The answer is in the way their atoms hold together. Atoms join, or bond, to get a full outer layer of electrons: 8 electrons, or 2 for hydrogen. There are two main ways. In an ionic bond, a metal gives electrons to a non-metal. In a covalent bond, non-metals share pairs of electrons.
+
+The board shows both ideas. For ionic bonds: a metal atom M becomes M plus, and gives away an electron. For covalent bonds: one electron from each atom, a dot and a cross, makes a shared pair. To decide which kind of bond forms, we use the electronegativity difference, delta E N. Electronegativity tells us how hard an atom pulls on electrons.
+
+Look at the board. Our example is table salt, sodium chloride, N a C l. Sodium is a metal. Its electronegativity is 0.93. Chlorine is a non-metal, with an electronegativity of 3.16. The difference is 3.16 minus 0.93, which is 2.23. That is above 1.7, so one atom takes the electron completely. The bond is ionic. Sodium gives 1 electron to chlorine. Both get full outer shells and become ions: N a plus and C l minus.
+
+Watch the board. The gold cross, sodium's outer electron, jumps across to the chlorine shell. Then brackets and charges appear, and red arrows show the attraction between the ions. Below, the board says: 1 electron transferred. In real salt, every ion pulls on all its neighbours in a giant lattice. That is why it is so hard to melt. Solid salt does not conduct electricity, but salt water does, because the ions can move. This should only be shown as a teacher demo with a low-voltage cell and a bulb.
+
+Now let us play with the controls, and watch how the board changes. This board has one control, the compound picker.
+
+Choose magnesium oxide. Now 2 electrons jump across, and you get M g two plus and O two minus. It melts at 2,852 degrees. Choose calcium chloride, and calcium gives one electron to each of two chlorine atoms.
+
+Now choose methane. The atoms are non-metals, so they share. Four hydrogen atoms move in towards the carbon, and each pair of a dot and a cross sits between two atoms. That is a shared pair. The difference in electronegativity is only 0.35, so the bond is non-polar covalent.
+
+Look at the panel on the right. The top shows the bond type. The coloured bar shows delta E N, with three zones: non-polar below 0.4, polar covalent from 0.4 to 1.7, and ionic above 1.7. A black pointer slides to your compound. Below it, a line shows the melting point, from minus 273 to 3,000 degrees.
+
+Choose water. Oxygen pulls harder, so the board marks oxygen delta minus and hydrogen delta plus. Water can also make hydrogen bonds, shown as green dashed lines to the next molecule. Choose carbon dioxide: its bonds are polar, but the straight shape makes them cancel, so its dipole moment is 0.
+
+The board's examples are table salt, water, methane in cooking gas, carbon dioxide in fizzy drinks, ice floats because of hydrogen bonds in water, and hydrogen chloride, a polar bond that is only about 17 percent ionic.
+
+Where is this used in real life? Salt makers rely on strong ionic bonds that form hard crystals. Gas companies supply methane, a covalent molecule that is a gas at room temperature. Drink makers dissolve carbon dioxide in water. Plastic makers build long covalent chains for strong, light products. Hydrogen bonds explain why ice floats. Researchers are also building crystals with tiny pores that bond to carbon dioxide, to capture it from factory chimneys.
+
+Here is a project you can try: build ball-and-stick models of water, methane and carbon dioxide. Or test which kitchen solids dissolve in water.
+
+How can this help your career? Bonding leads to chemistry, materials science and pharmacy. It teaches you to explain a substance's properties from the way its atoms hold together.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
