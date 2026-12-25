@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar el Esfuerzo, la deformación y el módulo de Young en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Esfuerzo, deformación y módulo de Young en la pestaña Física.
+
+Empecemos con una pregunta. ¿Por qué un ascensor baja un poquito cuando la gente entra? Cuelga de un cable de acero, y hasta el acero se estira un poco.
+
+Para comparar materiales de forma justa, no miramos la carga total. Miramos la carga por área. El esfuerzo, que se escribe sigma, es igual a F dividido entre A: la fuerza dividida entre el área de la sección. La deformación, que se escribe épsilon, es igual a delta L dividido entre L: el cambio de longitud dividido entre la longitud inicial. Por debajo del límite elástico, el esfuerzo dividido entre la deformación es una constante de cada material. Esa constante es el módulo de Young, Y. Así que el estiramiento es delta L igual a F por L, dividido entre A por Y.
+
+Miren la pizarra. Nuestro ejemplo es el cable de un ascensor. Mide 40 metros, tiene un diámetro de 10 milímetros, y soporta una carga de 9.800 newtons. El acero tiene un módulo de Young de 200 por 10 a la 9 newtons por metro cuadrado. Primero, el área: un círculo de 10 milímetros de diámetro tiene un área de unos 78,5 milímetros cuadrados. Después, el esfuerzo: 9.800 dividido entre 78,5 da unos 125 newtons por milímetro cuadrado, que son 125 millones de newtons por metro cuadrado. Luego, la deformación: 125 dividido entre 200.000 da unos 0,000624. Por último, el estiramiento: 0,000624 por 40 metros da unos 25 milímetros.
+
+El límite elástico de este cable es de 1.500 newtons por milímetro cuadrado. Nuestro esfuerzo es solo cerca del 8,3 por ciento de eso, así que el cable recupera del todo su forma cuando se quita la carga. Los cables de ascensor se fabrican con un gran factor de seguridad como este, de unas 12 veces. El cable podría aguantar hasta unos 118.000 newtons y seguir siendo elástico.
+
+En la pizarra, el estiramiento del cable se dibuja más grande de lo real, y la etiqueta lo indica, porque 25 milímetros en 40 metros es demasiado poco para verse. La lectura muestra el esfuerzo, la deformación y el estiramiento. A la derecha está la gráfica de esfuerzo y deformación. Es una línea recta hasta el límite elástico, luego se curva en la zona plástica, y al final se rompe. El punto rojo muestra dónde está nuestro cable: abajo, en la recta elástica.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, carga F. El cable se estira más, y el punto rojo sube por la recta. Suban la carga por encima de unos 118.000 newtons, y el punto pasa el límite elástico y entra en la zona plástica. La pizarra avisa: más allá del límite elástico. Empujen aún más, y la pizarra dice: se rompe.
+
+Muevan el segundo deslizador, longitud inicial L. Dupliquen hasta 80 metros, y el estiramiento se duplica, a unos 50 milímetros. Pero la deformación sigue igual, así que el punto rojo y el dibujo no se mueven. Solo cambia la etiqueta de delta L.
+
+Muevan el tercer deslizador, diámetro d. El cable se dibuja más grueso. Si duplican el diámetro, el área se hace 4 veces mayor. Así que el esfuerzo y el estiramiento bajan a la cuarta parte: unos 6,24 milímetros.
+
+Muevan el siguiente deslizador, el módulo. Un módulo menor significa un material más blando. Con 100 en lugar de 200, la deformación y el estiramiento se duplican. Después muevan el deslizador del límite elástico. Bájenlo, y el punto rojo queda más cerca del límite, hasta que el cable deja de ser seguro.
+
+El último control es el tipo de deformación. El módulo de Young es para estirar. El módulo de cizalla G es para empujar de lado, y el módulo de volumen B es para comprimir desde todos los lados. La cizalla corresponde al ejemplo del perno a cizalla, y el volumen al aceite comprimido en una prensa hidráulica. Prueben también las barras de acero de un puente, la goma elástica frente al alambre de acero, y el hueso bajo carga.
+
+¿Dónde se usa esto en la vida real? Quienes diseñan puentes comprueban que las barras de acero se mantengan por debajo de su límite elástico con el tráfico. Los fabricantes de ascensores eligen cables que se estiran muy poco a plena carga. Los constructores de aviones usan materiales ligeros y rígidos para que las alas se flexionen sin fallar.
+
+Aquí tienen un proyecto: estiren gomas elásticas con masas conocidas, y dibujen una gráfica de esfuerzo y deformación.
+
+¿Cómo puede ayudarles esto en su carrera? La elasticidad lleva a la ingeniería civil, mecánica y aeroespacial, y a la ciencia de materiales. Les enseña a comparar materiales de forma justa, por carga por área, no por carga total.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

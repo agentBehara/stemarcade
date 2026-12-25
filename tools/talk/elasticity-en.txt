@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Stress, Strain and Young's Modulus on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Stress, Strain and Young's Modulus in the Physics tab.
+
+Let us start with a question. Why does a lift dip a tiny bit when people step in? It hangs on a steel cable, and even steel stretches a little.
+
+To compare materials fairly, we do not look at the total load. We look at the load per area. Stress, written sigma, equals F divided by A: the force divided by the cross-section area. Strain, written epsilon, equals delta L divided by L: the change in length divided by the original length. Below the elastic limit, stress divided by strain is a constant for each material. That constant is Young's modulus, Y. So the stretch is delta L equals F times L, divided by A times Y.
+
+Look at the board. Our example is a lift cable. It is 40 metres long, with a diameter of 10 millimetres, and it carries a load of 9,800 newtons. The steel has a Young's modulus of 200 times 10 to the 9 newtons per square metre. First, the area: a circle 10 millimetres across has an area of about 78.5 square millimetres. Next, the stress: 9,800 divided by 78.5 is about 125 newtons per square millimetre, which is 125 million newtons per square metre. Then the strain: 125 divided by 200,000 is about 0.000624. Finally, the stretch: 0.000624 times 40 metres is about 25 millimetres.
+
+The elastic limit of this cable is 1,500 newtons per square millimetre. Our stress is only about 8.3 percent of that, so the cable springs back fully when the load is removed. Lift ropes are built with a large safety factor like this one, about 12. The cable could take up to about 118,000 newtons and still be elastic.
+
+On the board, the cable stretch is drawn larger than real, and the label says so, because 25 millimetres in 40 metres is too small to see. The readout shows stress, strain and the stretch. On the right is the stress strain graph. It is a straight line up to the elastic limit, then it bends over into the plastic part, and finally it breaks. The red dot shows where our cable sits: low on the straight, elastic line.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, load F. The cable stretches more, and the red dot climbs the straight line. Push the load above about 118,000 newtons, and the dot passes the elastic limit into the plastic part. The board warns: beyond the elastic limit. Push even harder, and the board says: breaks.
+
+Move the second slider, original length L. Double it to 80 metres, and the stretch doubles to about 50 millimetres. But the strain stays the same, so the red dot and the drawing do not move. Only the delta L label changes.
+
+Move the third slider, diameter d. The cable is drawn thicker. Double the diameter, and the area becomes 4 times bigger. So the stress and the stretch drop to a quarter: about 6.24 millimetres.
+
+Move the next slider, the modulus. A smaller modulus means a softer material. At 100 instead of 200, the strain and the stretch double. Then move the elastic limit slider. Lower it, and the red dot sits closer to the limit, until the cable is no longer safe.
+
+The last control is the kind of strain. Young's modulus is for stretching. Shear modulus G is for sideways pushing, and bulk modulus B is for squeezing from all sides. Shear belongs to the bolt in shear example, and bulk belongs to the oil in a hydraulic press. Also try bridge steel rods, a rubber band versus a steel wire, and bone under load.
+
+Where is this used in real life? Bridge designers check that steel rods stay below their elastic limit under traffic. Lift makers choose cables that stretch only a little under full load. Aircraft builders use light, stiff materials so wings flex without failing.
+
+Here is a project you can try: stretch rubber bands with known masses, and plot a stress strain graph.
+
+How can this help your career? Elasticity leads to civil, mechanical and aerospace engineering, and materials science. It teaches you to compare materials fairly, by load per area, not total load.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
