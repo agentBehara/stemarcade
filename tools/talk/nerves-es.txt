@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar el sistema nervioso y el arco reflejo en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Sistema nervioso y arco reflejo en la pestaña Biología.
+
+Empecemos con una pregunta. Si tocan una sartén caliente sin querer, la mano salta hacia atrás. ¿Decide el cerebro moverla? Sorprendentemente, no. La mano se aparta antes de que sientan el dolor.
+
+Nuestro cuerpo está cableado con células nerviosas, llamadas neuronas. Un receptor de la piel detecta el calor. Una neurona sensitiva lleva la señal hasta la médula espinal. Allí, en pequeños espacios llamados sinapsis, la señal pasa a otra neurona, y una neurona motora lleva la orden hasta un músculo. Este camino se llama arco reflejo. Solo pasa por la médula espinal, por eso es muy rápido. El cerebro se entera después. La pizarra lo cronometra con una regla sencilla: el tiempo es igual a la distancia dividida entre la velocidad, más el retraso en las sinapsis.
+
+Miren la pizarra. Nuestro ejemplo es tocar una sartén caliente. La señal recorre 1 metro por los nervios a 60 metros por segundo. 1 dividido entre 60 da unos 0,0167 segundos, es decir, 16,7 milisegundos. Un milisegundo es una milésima de segundo. Luego sumamos 20 milisegundos de retraso en las sinapsis de la médula espinal. 16,7 más 20 da 36,7 milisegundos. Ese es el tiempo total antes de que se mueva el músculo. En ese tiempo, una regla que se cae baja solo unos 0,7 centímetros, y un auto a 36 kilómetros por hora avanza unos 0,37 metros.
+
+En la pizarra pueden ver el arco reflejo. Una señal brillante entra por la neurona sensitiva, espera en las sinapsis, y luego sale por la neurona motora hasta el músculo del brazo. Abajo, una línea de tiempo muestra el tiempo en los nervios, el retraso y el total, mientras un cronómetro cuenta los milisegundos.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
+
+Muevan el primer deslizador, longitud del camino nervioso. Un camino más largo significa un viaje más largo. Pónganlo en 2 metros, y el tiempo en los nervios se duplica a 33,3 milisegundos.
+
+Muevan el segundo deslizador, velocidad del impulso. Háganla mayor, y la señal corre por los nervios. Háganla menor, como en un nervio delgado sin su capa grasa de mielina, y el tiempo en los nervios crece.
+
+Muevan el tercer deslizador, retraso en sinapsis o cerebro. Aquí ocurren los cambios más grandes. Cuando el cerebro tiene que pensar y decidir, el retraso puede ser de cientos de milisegundos. Pónganlo en 700, y el total pasa a 716,7 milisegundos. En ese tiempo un auto a 36 kilómetros por hora avanza unos 7,2 metros antes de que el pie del conductor se mueva.
+
+Ahora prueben la lista vista. La primera vista es el arco reflejo. La segunda muestra un impulso nervioso, el potencial de acción, como una gráfica del potencial de membrana contra el tiempo, con el potencial de reposo, el umbral, los iones de sodio entrando y los iones de potasio saliendo. La tercera vista muestra el encéfalo y las divisiones del sistema nervioso.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de autos diseñan los frenos, los avisos sonoros y el frenado automático de emergencia según el tiempo de reacción del conductor. Los planificadores de calles ponen velocidades más bajas cerca de las escuelas. Los médicos golpean la rodilla para revisar los nervios y la médula espinal. Los entrenadores enseñan a los atletas a reaccionar más rápido. Los ingenieros de robots copian el arco reflejo, para que una máquina se detenga en cuanto se toca un sensor. Esto es solo educación general. Consulten a un médico cualquier pregunta de salud. Y si tienen una quemadura pequeña, enfríenla con agua corriente y avisen a un adulto.
+
+Aquí tienen un proyecto: hagan la prueba de la regla que cae con un amigo, y hagan una gráfica para ver si la práctica los hace más rápidos.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a la medicina, las ciencias del deporte y la robótica. Sobre todo, les enseña a seguir una señal desde el sensor hasta la acción.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la prueba de la regla que cae, el reflejo de la rodilla en el médico, y un balón que rueda a la calle. Luego prueben los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

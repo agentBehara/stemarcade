@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore the nervous system and the reflex arc on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Nervous System and Reflex Arc in the Biology tab.
+
+Let us start with a question. If you touch a hot pan by mistake, your hand jerks away. Does your brain decide to move it? Surprisingly, no. Your hand pulls away before you even feel the pain.
+
+Your body is wired with nerve cells, called neurons. A receptor in your skin senses the heat. A sensory neuron carries the signal in to the spinal cord. There, at tiny gaps called synapses, the signal is passed on, and a motor neuron carries the order out to a muscle. This path is called a reflex arc. It goes only through the spinal cord, so it is very fast. The brain is told only afterwards. The board times it with a simple rule: time equals distance divided by speed, plus the delay at the synapses.
+
+Look at the board. Our example is touching a hot pan. The signal travels 1 metre along the nerves at 60 metres per second. 1 divided by 60 is about 0.0167 seconds, which is 16.7 milliseconds. A millisecond is one thousandth of a second. Then we add 20 milliseconds of delay at the synapses in the spinal cord. 16.7 plus 20 gives 36.7 milliseconds. That is the total time before the muscle moves. In that time, a dropped ruler falls only about 0.7 centimetres, and a car at 36 kilometres per hour moves about 0.37 metres.
+
+On the board you can see the reflex arc. A glowing signal runs in along the sensory neuron, waits at the synapses, then runs out along the motor neuron to the arm muscle. At the bottom, a time line shows the time on the nerves, the delay, and the total, while a timer counts the milliseconds.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, length of the nerve path. A longer path means a longer trip. Make it 2 metres, and the time on the nerves doubles to 33.3 milliseconds.
+
+Move the second slider, signal speed. Make it faster, and the signal dashes along the nerves. Make it slower, like a thin nerve without its fatty myelin coat, and the time on the nerves grows.
+
+Move the third slider, delay at synapses or brain. This is where the biggest changes happen. When the brain has to think and decide, the delay can be hundreds of milliseconds. Set it to 700, and the total becomes 716.7 milliseconds. In that time a car at 36 kilometres per hour moves about 7.2 metres before the driver's foot even moves.
+
+Now try the view list. The first view is the reflex arc. The second view shows a nerve impulse, the action potential, as a graph of membrane potential against time, with the resting potential, the threshold, sodium ions rushing in, and potassium ions moving out. The third view shows the brain and the divisions of the nervous system.
+
+Where is this used in real life? Car makers design brakes, warning sounds and automatic emergency braking around a driver's reaction time. Road planners set lower speeds near schools. Doctors tap the knee to check the nerves and spinal cord. Coaches train athletes to react faster. Robot engineers copy the reflex arc, so a machine stops at once when a sensor is touched. This is general education only. Ask a doctor about any health question. And for a small burn, cool it under running water and tell an adult.
+
+Here is a project you can try: run a ruler drop reaction test with a friend, and graph whether practice makes you faster.
+
+How can this help your career? This topic leads to medicine, sports science and robotics. Most importantly, it teaches you to follow a signal from sensor to action.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the ruler drop reaction test, the knee jerk test at the doctor, and a ball rolling onto the road. Then try the practice problems, and test yourself. Well done, everyone.
