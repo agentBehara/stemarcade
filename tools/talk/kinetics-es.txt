@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar las Leyes de velocidad y orden de reacción en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach y elegir Leyes de velocidad y orden de reacción en la pestaña de Química.
+
+Empecemos con una pregunta. Un médico dice que un medicamento se toma cada cierto número de horas. ¿Cómo sabe qué tan rápido sale del cuerpo? La respuesta viene de una ley de velocidad: la velocidad es igual a k por la concentración de A, elevada a la potencia n. Aquí k es la constante de velocidad, y n es el orden de reacción. Si duplican la concentración, en orden cero la velocidad no cambia, en primer orden se duplica, y en segundo orden se multiplica por cuatro.
+
+Cada orden tiene su propia regla de cómo baja la concentración con el tiempo. En primer orden, la concentración de A es igual a la concentración inicial por e elevado a menos k por t. Esto significa que en cada hora reacciona la misma fracción. Así que la vida media, el tiempo para perder la mitad, siempre es 0,693 dividido entre k, sea cual sea la concentración.
+
+Miren la pizarra. Nuestro ejemplo es un medicamento saliendo del cuerpo. Es de primer orden. La concentración inicial es 1 mol por litro, la constante de velocidad es 0,173 por hora, y miramos después de 12 horas. Primero la vida media: 0,693 dividido entre 0,173 da unas 4 horas. Así que 12 horas son unas 3 vidas medias. La mitad de la mitad de la mitad es un octavo, así que queda alrededor del 12,5 por ciento, que son 0,125 moles por litro. La velocidad en este momento es k por 0,125, unos 0,0217 moles por litro por hora. Esto es ciencia general. Tomen siempre los medicamentos exactamente como diga un médico o un farmacéutico.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el deslizador de tiempo. El punto rojo baja por la curva gruesa hasta el tiempo que eligieron, y la tarjeta muestra la concentración que queda. Una línea discontinua une el inicio con el punto. Esa es la velocidad media, unos 0,073 moles por litro por hora de 0 a 12 horas. La línea verde corta toca la curva en el punto. Esa es la velocidad instantánea, la pendiente en este momento. A la derecha, las moléculas rojas de A se vuelven verdes al reaccionar, y la etiqueta cuenta cuántas de las 32 quedan. A las 12 horas solo quedan 4.
+
+Muevan la constante de velocidad k. Una k mayor hace que la curva baje más rápido. La línea dorada discontinua marca la vida media, y se mueve a la izquierda, porque la vida media se acorta.
+
+Muevan la concentración inicial. En primer orden, la curva mantiene la misma forma, y la vida media no cambia. Solo cambian los números del eje y de las tarjetas. Cambien a orden 0 o 2, y ahora la concentración inicial sí cambia la vida media.
+
+Cambien el orden de reacción n. La curva gruesa salta a una nueva forma, y las otras dos quedan tenues para comparar. En orden 0, la concentración baja en línea recta. Con estos valores llega a cero en unas 5,8 horas. En orden 2, baja rápido al principio y luego despacio, y a las 12 horas todavía quedan 0,325 moles por litro. Miren la gráfica pequeña de abajo, en el lado derecho. Es la prueba de la recta. El orden cero da una recta para la concentración frente al tiempo, el primer orden para el logaritmo natural de la concentración, y el segundo orden para 1 dividido entre la concentración. Así encuentran los químicos el orden a partir de experimentos.
+
+Prueben los otros ejemplos de la pizarra: la leche que se agria, el agua oxigenada descomponiéndose en el laboratorio, la desintegración radiactiva como modelo, y el azúcar de caña que se divide en la mermelada, que es de pseudo primer orden, porque el agua está en enorme exceso.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de medicamentos usan las vidas medias para planear los horarios de las dosis. Las empresas de alimentos predicen la vida útil a partir de lo rápido que ocurren las reacciones de deterioro a distintas temperaturas. Las plantas químicas eligen temperaturas y catalizadores para acelerar la producción, y los convertidores catalíticos de los autos aceleran las reacciones que limpian los gases de escape.
+
+Aquí tienen un proyecto: midan cuánto tarda en disolverse una tableta efervescente en agua a distintas temperaturas. O fotografíen rodajas de manzana oscureciéndose dentro y fuera del refrigerador.
+
+¿Cómo les puede ayudar en su carrera? Las leyes de velocidad sirven en química, farmacia, ciencia de los alimentos e ingeniería química. También les enseñan un hábito poderoso: encontrar el patrón convirtiendo los datos en una gráfica de línea recta.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

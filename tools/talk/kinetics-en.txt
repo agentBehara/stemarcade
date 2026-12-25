@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Rate Laws and Order of Reaction on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Rate Laws and Order of Reaction in the Chemistry tab.
+
+Let us start with a question. A doctor says a medicine should be taken every few hours. How do they know how fast it leaves the body? The answer comes from a rate law: rate equals k times the concentration of A, raised to the power n. Here k is the rate constant, and n is the order of reaction. If you double the concentration, a zero order rate stays the same, a first order rate doubles, and a second order rate goes up four times.
+
+Each order has its own rule for how the concentration falls over time. For first order, the concentration of A equals the starting concentration times e to the power minus k t. This means the same fraction reacts in every hour. So the half-life, the time to lose half, is always 0.693 divided by k, whatever the concentration.
+
+Look at the board. Our example is medicine leaving the body. It is first order. The starting concentration is 1 mole per litre, the rate constant is 0.173 per hour, and we look after 12 hours. First the half-life: 0.693 divided by 0.173 is about 4 hours. So 12 hours is about 3 half-lives. Half of a half of a half is one eighth, so about 12.5 percent is left, which is 0.125 moles per litre. The rate right now is k times 0.125, about 0.0217 moles per litre per hour. This is general science. Always take medicine exactly as a doctor or pharmacist says.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the time slider. The red dot slides down the bold curve to the time you chose, and the card shows the concentration left. A dashed line joins the start to the dot. That is the average rate, about 0.073 moles per litre per hour from 0 to 12 hours. The short green line touches the curve at the dot. That is the instantaneous rate, the slope right now. On the right, red molecules of A turn green as they react, and the label counts how many of the 32 are left. At 12 hours, only 4 are left.
+
+Move the rate constant k. A bigger k makes the curve drop faster. The gold dashed line marks the half-life, and it slides to the left, because the half-life gets shorter.
+
+Move the starting concentration. In first order, the curve keeps the same shape, and the half-life does not change. Only the numbers on the axis and the cards change. Switch to order 0 or 2, and now the starting concentration does change the half-life.
+
+Change the order of reaction n. The bold curve jumps to a new shape, and the other two stay faint for comparison. In order 0, the concentration falls in a straight line. With these values it reaches zero after about 5.8 hours. In order 2, it falls fast at first and then slowly, and 0.325 moles per litre is still left at 12 hours. Look at the lower small graph on the right. It is the straight line test. Zero order gives a straight line for concentration against time, first order for the natural log of the concentration, and second order for 1 over the concentration. That is how chemists find the order from experiments.
+
+Try the other examples on the board: milk turning sour, hydrogen peroxide breaking down in the lab, radioactive decay as a model, and cane sugar splitting in jam, which is pseudo first order, because water is in huge excess.
+
+Where is this used in real life? Medicine makers use half-lives to plan dosing schedules. Food companies predict shelf life from how fast spoiling reactions run at different temperatures. Chemical plants choose temperatures and catalysts to speed up production, and car catalytic converters speed up the reactions that clean exhaust gases.
+
+Here is a project you can try: time how fast an effervescent tablet dissolves in water at different temperatures. Or photograph cut apple slices browning in and out of the fridge.
+
+How can this help your career? Rate laws help in chemistry, pharmacy, food science and chemical engineering. They also teach you a powerful habit: find the pattern by turning data into a straight-line graph.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
