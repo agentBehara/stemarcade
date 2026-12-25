@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Dalton's Law of Partial Pressures on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Dalton's Law of Partial Pressures in the Chemistry tab.
+
+Let us start with a question. The air you breathe is a mixture, mostly nitrogen and oxygen. How much of its push comes from the oxygen alone? John Dalton found a simple answer. In a mixture, each gas pushes on the walls as if it were alone. That push is called its partial pressure. And all the partial pressures add up to the total pressure.
+
+The board uses two short rules. First, P equals p1 plus p2, and so on: the total pressure is the sum of the partial pressures. Second, p1 equals x1 times P: the partial pressure of a gas is its share of the molecules times the total pressure.
+
+Look at the board. Our example is a scuba diver breathing air from a tank. The total pressure is 300 kilopascals. Normal air at the surface is about 101 kilopascals. Air is 21 percent oxygen. First, the oxygen: 21 percent of 300 is 0.21 times 300, which gives 63 kilopascals. Next, the nitrogen: 300 minus 63 leaves 237 kilopascals. Finally, add them back: 63 plus 237 gives 300 kilopascals, the total pressure again. That is Dalton's law. On the board, this pressure means the diver is about 20 metres under water.
+
+Above about 160 kilopascals, oxygen starts to harm divers. Our diver is at 63, so this is safe. That is why deep divers use special gas mixes. And remember, real diving and breathing gas mixes are only for people trained and supervised by qualified instructors.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, total pressure. In the scuba example, the diver sinks deeper as you raise it, and the depth label grows, roughly 1 metre for every 10 kilopascals above the surface. The box of molecules in the middle fills up with more dots, because a higher pressure means more molecules packed into the same space. The stacked bar on the right grows taller, and both parts grow together: the red oxygen part and the blue nitrogen part.
+
+Move the second slider, share of gas A. Gas A is oxygen here. Raise it, and more of the dots in the box turn red. The red part of the stacked bar grows and the blue part shrinks, but the total height stays the same, because the total pressure has not changed. The diver does not move: depth depends only on the total pressure.
+
+The readout under the box shows p of oxygen as the share times the total, and p of nitrogen as the total minus the oxygen.
+
+The board has more examples. Try thin air on a high mountain. The total pressure is only 34 kilopascals, about 8.7 kilometres up, so oxygen is just 7.14 kilopascals, much less than the 21 at sea level. Try the hospital oxygen mask, at 40 percent oxygen, giving about 1.9 times the oxygen of room air. Oxygen makes things burn fiercely, so no flames near it, and always ask a doctor about any health question. And try gas collected over water in the lab, where the gas shares the jar with water vapour.
+
+Where is this used in real life? Divers plan their gas mixtures so the oxygen partial pressure stays safe at depth. Mountaineers and airlines plan for lower oxygen at high altitude, so aeroplane cabins are pressurised. Hospitals deliver oxygen enriched air through masks. Food companies change the gas mixture inside packs to slow spoiling.
+
+Here is a project you can try: make a spreadsheet that calculates the oxygen partial pressure at different altitudes and depths, and draw a graph.
+
+How can this help your career? This topic leads to chemistry, medicine, aviation and food technology. Most importantly, it teaches a useful idea: in a mixture, each gas acts as if it were alone.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the high mountain, the hospital mask and the gas collected over water. Then try the practice problems, and test yourself. Well done, everyone.

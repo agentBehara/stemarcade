@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Ley de Dalton de las presiones parciales en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Ley de Dalton de las presiones parciales en la pestaña Química.
+
+Empecemos con una pregunta. El aire que respiran es una mezcla, sobre todo de nitrógeno y oxígeno. ¿Qué parte de su empuje viene solo del oxígeno? John Dalton encontró una respuesta sencilla. En una mezcla, cada gas empuja las paredes como si estuviera solo. Ese empuje se llama su presión parcial. Y todas las presiones parciales suman la presión total.
+
+La pizarra usa dos reglas cortas. Primera, P es igual a p1 más p2, y así sucesivamente: la presión total es la suma de las presiones parciales. Segunda, p1 es igual a x1 por P: la presión parcial de un gas es su fracción de las moléculas por la presión total.
+
+Miren la pizarra. Nuestro ejemplo es un buzo respirando aire de un tanque. La presión total es de 300 kilopascales. El aire normal en la superficie está a unos 101 kilopascales. El aire tiene 21 por ciento de oxígeno. Primero, el oxígeno: el 21 por ciento de 300 es 0.21 por 300, que da 63 kilopascales. Después, el nitrógeno: 300 menos 63 deja 237 kilopascales. Por último, súmenlos: 63 más 237 da 300 kilopascales, otra vez la presión total. Esa es la ley de Dalton. En la pizarra, esta presión significa que el buzo está a unos 20 metros bajo el agua.
+
+Por encima de unos 160 kilopascales, el oxígeno empieza a dañar a los buzos. Nuestro buzo está en 63, así que es seguro. Por eso los buzos que bajan mucho usan mezclas de gases especiales. Y recuerden: el buceo real y las mezclas de gases para respirar son solo para personas entrenadas y supervisadas por instructores cualificados.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, presión total. En el ejemplo del buzo, el buzo baja más al subirla, y la etiqueta de profundidad crece, más o menos 1 metro por cada 10 kilopascales por encima de la superficie. La caja de moléculas del centro se llena de más puntos, porque una presión mayor significa más moléculas en el mismo espacio. La barra apilada de la derecha se hace más alta, y sus dos partes crecen juntas: la parte roja del oxígeno y la parte azul del nitrógeno.
+
+Muevan el segundo deslizador, fracción del gas A. Aquí el gas A es el oxígeno. Súbanla, y más puntos de la caja se vuelven rojos. La parte roja de la barra crece y la parte azul se encoge, pero la altura total no cambia, porque la presión total no ha cambiado. El buzo no se mueve: la profundidad depende solo de la presión total.
+
+La lectura bajo la caja muestra p del oxígeno como la fracción por el total, y p del nitrógeno como el total menos el oxígeno.
+
+La pizarra tiene más ejemplos. Prueben el aire enrarecido en una montaña alta. La presión total es de solo 34 kilopascales, a unos 8.7 kilómetros de altura, así que el oxígeno está a solo 7.14 kilopascales, mucho menos que los 21 del nivel del mar. Prueben la mascarilla de oxígeno en el hospital, con 40 por ciento de oxígeno, que da unas 1.9 veces el oxígeno del aire normal. El oxígeno hace que las cosas ardan con fuerza, así que nada de llamas cerca, y pregunten siempre a un médico sobre cualquier tema de salud. Y prueben el gas recogido sobre agua en el laboratorio, donde el gas comparte el frasco con vapor de agua.
+
+¿Dónde se usa esto en la vida real? Los buzos planifican sus mezclas de gases para que la presión parcial del oxígeno sea segura en la profundidad. Los montañistas y las aerolíneas planifican para el oxígeno más bajo en la altura, por eso las cabinas de los aviones están presurizadas. Los hospitales dan aire enriquecido con oxígeno mediante mascarillas. Las empresas de alimentos cambian la mezcla de gases dentro de los envases para que la comida se estropee más despacio.
+
+Aquí tienen un proyecto: hagan una hoja de cálculo que calcule la presión parcial del oxígeno a distintas alturas y profundidades, y dibujen una gráfica.
+
+¿Cómo les puede ayudar en su carrera? Este tema lleva a la química, la medicina, la aviación y la tecnología de alimentos. Y sobre todo, les enseña una idea útil: en una mezcla, cada gas actúa como si estuviera solo.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la montaña alta, la mascarilla del hospital y el gas recogido sobre agua. Luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
