@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore complex numbers on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Complex Numbers in the Maths tab.
+
+Let us start with a puzzle. Which number, multiplied by itself, gives minus one? Two times two is four. Minus two times minus two is also four. No ordinary number works. So mathematicians invented a new number, called i, with one simple rule: i times i equals minus one.
+
+A complex number has two parts. We write it as z equals a plus i b. The part a is the real part, and the part b is the imaginary part. Here is the beautiful idea: a complex number is just a point on a plane. Look at the board. The flat line across is the real axis. The line going up is the imaginary axis. To draw z equals 3 plus 4 i, we take 3 steps along the real axis, and 4 steps up. That is our point.
+
+Now draw an arrow from the centre to that point. The length of the arrow is called the modulus. We find it with Pythagoras: the square root of 3 squared plus 4 squared, which is the square root of 25, which is 5. The angle the arrow makes with the real axis is called the argument. Here it is about 53 degrees.
+
+Now let us play with the sliders, and watch how the path changes.
+
+Move the first slider, the real part a. The point slides left and right. The arrow gets longer or shorter, and its angle changes. Make a negative, and the point moves to the left side of the board.
+
+Move the second slider, the imaginary part b. The point moves up and down. Make b negative, and the point drops below the real axis.
+
+Notice the grey dotted point below. That is the conjugate, a minus i b. It is a mirror image of our point, reflected in the real axis. Whatever you do to z, the conjugate copies it upside down.
+
+Now the most magical slider: turns n. Each time you add one, we multiply z by i. Watch carefully. The arrow keeps its length, but it turns a quarter turn, 90 degrees, anticlockwise. Multiply by i twice, and the arrow points the opposite way, because i times i is minus one. Four times, and it comes all the way back home. So multiplying by i is the same as turning by 90 degrees.
+
+On the right, you can see a circle with a spinning arrow, and a pink wave. As the arrow spins, its shadow draws a sine wave. This is exactly how engineers think about alternating current.
+
+Where are complex numbers used in real life? Power engineers describe the alternating voltage and current in our homes as spinning arrows called phasors. The length gives the size of the voltage, and the angle gives its timing. Radio, mobile phones and Wi-Fi send information using the size and the angle of signals. Control engineers use complex numbers to check that systems such as aircraft autopilots stay steady. Computer graphics and games use the same idea to rotate objects on screen.
+
+Here is a project you can try: plot a few complex numbers in a free graphing tool, multiply them by i, and show that each one turns by 90 degrees.
+
+How can this help your career? Complex numbers open the door to electrical engineering, telecommunications, signal processing, robotics and control, physics, and game and graphics programming. Most importantly, they teach you a powerful way of thinking: a turn can be written as a multiplication.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the AC circuit phasor, turning a point by 90 degrees, solving x squared plus 1 equals 0, and the Argand diagram. Then open Play a game on this, and test yourself. Well done, everyone.
