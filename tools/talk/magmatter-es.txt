@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar el Magnetismo terrestre y los materiales magnéticos en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach y elegir Magnetismo terrestre y materiales magnéticos en la pestaña de Física.
+
+Empecemos con una pregunta. La aguja de una brújula apunta al norte. Pero, ¿apunta exactamente al Polo Norte de su mapa? ¿Y queda perfectamente horizontal? La respuesta a las dos es no. La Tierra actúa como un imán de barra gigante. Su campo apunta más o menos al norte, pero también se inclina hacia el suelo. Esa inclinación bajo la horizontal se llama ángulo de inclinación, delta. El ángulo entre el norte magnético y el norte verdadero se llama declinación, D.
+
+Como el campo está inclinado, lo dividimos en dos partes. La componente horizontal, B H, es igual a B por coseno de delta. La componente vertical, B V, es igual a B por seno de delta. Y la tangente de delta es igual a B V dividido entre B H. Una brújula normal solo siente la parte horizontal.
+
+Miren la pizarra. Nuestro ejemplo es una brújula de excursión. El campo terrestre total aquí es de 52 microteslas, y se inclina 65 grados bajo la horizontal. El coseno de 65 grados es más o menos 0,423, así que B H es 52 por 0,423, unos 22 microteslas. El seno de 65 grados es más o menos 0,906, así que B V es de unos 47,1 microteslas. Así que la tangente de delta es de unos 2,14. La declinación es de 12 grados al este, así que esta brújula apunta 12 grados al este del norte verdadero. La declinación cambia de un lugar a otro, y poco a poco con los años, por eso los mapas imprimen el valor local.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el ángulo de inclinación. Tres cosas se mueven juntas. El punto dorado sobre la Tierra se desliza a un nuevo lugar: una inclinación pequeña los pone cerca del ecuador magnético, y una grande cerca de un polo magnético. La aguja roja de inclinación en el círculo gira y se queda en el nuevo ángulo. Y abajo, la flecha azul horizontal, B H, y la flecha naranja hacia abajo, B V, cambian de largo. Suban la inclinación y la flecha horizontal se acorta mientras la flecha hacia abajo crece. A 90 grados el campo apunta justo hacia abajo, y una brújula normal no tiene nada que seguir.
+
+Muevan el campo terrestre total B. Las flechas B H y B V crecen o se encogen juntas, y sus números cambian. El ángulo sigue igual, y también la tangente de delta. El campo de la Tierra es más débil cerca del ecuador y más fuerte cerca de los polos.
+
+Muevan la declinación D. Miren la rosa de los vientos a la derecha. La aguja roja se aparta de la línea discontinua del norte verdadero. Los valores positivos la giran al este, y los negativos al oeste. Quien lee un mapa debe sumar o restar este ángulo para encontrar el norte verdadero.
+
+Cambien el material en el campo. El panel de abajo a la derecha muestra líneas de campo que atraviesan una muestra. Nuestro ejemplo usa un material ferromagnético, como el hierro, con chi de unos 1000. Su permeabilidad relativa, mu r, es igual a 1 más chi, unos 1001. Las líneas de campo se amontonan dentro, y el campo interior es de unos 52,1 militeslas, mil veces más fuerte. El hierro es atraído con fuerza y se puede magnetizar. Un material paramagnético atrae las líneas solo un poquito. Uno diamagnético las empuja hacia fuera un poquito. Un superconductor, con chi igual a menos 1, expulsa el campo por completo, así que el campo interior es cero. Por eso un superconductor puede flotar sobre un imán.
+
+Prueben los otros ejemplos de la pizarra: inclinómetro del laboratorio escolar, imán de nevera, superconductor que flota, imán de barra y sus líneas de campo, y núcleo de transformador e imán permanente, que muestra los ciclos de histéresis del hierro dulce y del acero duro.
+
+¿Dónde se usa esto en la vida real? Barcos, aviones y excursionistas usan brújulas y magnetómetros, y los topógrafos corrigen la declinación al hacer mapas. Los geólogos miden cambios magnéticos en las rocas para encontrar mineral de hierro y estudiar cómo se movieron los continentes. Los fabricantes de transformadores y motores eligen núcleos de hierro dulce con ciclos de histéresis estrechos, para desperdiciar poca energía. Los fabricantes de imanes eligen materiales magnéticos duros que siguen magnetizados.
+
+Aquí tienen un proyecto: registren el campo magnético con una aplicación de magnetómetro en el teléfono mientras giran. O comprueben qué objetos son atraídos por un imán.
+
+¿Cómo les puede ayudar en su carrera? Este tema sirve en física, geología, ingeniería eléctrica y navegación. También les enseña que cada material responde a un campo a su manera.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Earth's Magnetism and Magnetic Materials on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Earth's Magnetism and Magnetic Materials in the Physics tab.
+
+Let us start with a question. A compass needle points north. But does it point exactly at the North Pole on your map? And does it lie perfectly flat? The answer to both is no. Earth acts like a giant bar magnet. Its field points roughly north, but it also tips down into the ground. That tilt below the horizontal is called the angle of dip, delta. The angle between magnetic north and true north is called the declination, D.
+
+Because the field is tilted, we split it into two parts. The horizontal component, B H, equals B times cos delta. The vertical component, B V, equals B times sin delta. And tan delta equals B V divided by B H. A normal compass only feels the horizontal part.
+
+Look at the board. Our example is a hiker's compass. Earth's total field here is 52 microtesla, and it dips 65 degrees below the horizontal. Cos 65 degrees is about 0.423, so B H is 52 times 0.423, about 22 microtesla. Sin 65 degrees is about 0.906, so B V is about 47.1 microtesla. So tan delta is about 2.14. The declination is 12 degrees east, so this compass points 12 degrees east of true north. Declination changes from place to place, and slowly over the years, so maps print the local value.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the angle of dip. Three things move together. The gold dot on the Earth slides to a new place: a small dip puts you near the magnetic equator, a large dip near a magnetic pole. The red dip needle in the circle swings and settles at the new angle. And at the bottom, the blue flat arrow, B H, and the orange downward arrow, B V, change length. Raise the dip and the flat arrow shrinks while the downward arrow grows. At 90 degrees the field points straight down, and a normal compass has nothing to follow.
+
+Move Earth's total field B. The B H and B V arrows grow or shrink together, and their numbers change. The angle stays the same, and so does tan delta. Earth's field is weaker near the equator and stronger near the poles.
+
+Move the declination D. Watch the compass rose on the right. The red needle turns away from the dashed line to true north. Positive values turn it east, negative values turn it west. A map reader must add or subtract this angle to find true north.
+
+Change the material in the field. The panel at the bottom right shows field lines passing through a sample. Our example uses a ferromagnet, like iron, with chi about 1000. Its relative permeability, mu r, equals 1 plus chi, so about 1001. The field lines crowd into it, and the field inside is about 52.1 millitesla, a thousand times stronger. Iron is strongly attracted and can be magnetised. A paramagnet pulls the lines in only very slightly. A diamagnet pushes them out very slightly. A superconductor, with chi equal to minus 1, pushes the field out completely, so the field inside is zero. That is why a superconductor can float above a magnet.
+
+Try the other examples on the board: dip circle in the school lab, fridge magnet, superconductor floating, bar magnet and its field lines, and transformer core versus permanent magnet, which shows hysteresis loops for soft iron and hard steel.
+
+Where is this used in real life? Ships, aircraft and hikers use compasses and magnetometers, and surveyors correct for declination when making maps. Geologists measure magnetic changes in rocks to find iron ore and to study how continents moved. Transformer and motor makers choose soft iron cores with narrow hysteresis loops, so they waste little energy. Magnet makers choose hard magnetic materials that stay magnetised.
+
+Here is a project you can try: record the magnetic field with a phone magnetometer app as you turn around. Or test which objects are attracted to a magnet.
+
+How can this help your career? This topic supports physics, geology, electrical engineering and navigation. It also teaches you that each material responds to a field in its own way.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
