@@ -15,7 +15,7 @@ hint:[],
 // "geometric / common ratio / times the previous / each bounce": multiply each time (G.P.), not add (A.P.) or a single power (exponents)
 route:[{kw:'gpw',s:8},{re:'recurrence relation|u\\s*\\(?\\s*n\\s*\\+\\s*1\\s*\\)?\\s*=|uₙ₊₁|relaci[oó]n de recurrencia|पुनरावृत्ति संबंध|పునరావృత సంబంధ|மறுநிகழ்வுத் தொடர்பு|ಪುನರಾವರ್ತನ ಸಂಬಂಧ',s:28}],
 formula:'aₙ = a × rⁿ⁻¹',
-params:{ a:{l:'p.a',u:'',min:0.5,max:100000,step:0.5}, r:{l:'p.r',u:'',min:0.1,max:4,step:0.05}, n:{l:'p.n',u:'',min:1,max:30,step:1} },
+params:{ a:{l:'p.a',u:'',min:0.05,max:100000,step:0.05}, r:{l:'p.r',u:'',min:0.1,max:4,step:0.05}, n:{l:'p.n',u:'',min:1,max:30,step:1} },
 examples:[
   {id:'chess',set:{a:1,r:2,n:10}},
   {id:'salary',set:{a:30000,r:1.1,n:5}},
