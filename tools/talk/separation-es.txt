@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar las Técnicas de separación en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Técnicas de separación en la pestaña de Química.
+
+Empecemos con una pregunta. El agua de mar sabe salada, así que la sal está ahí. ¿Podemos sacarla con papel de filtro? No. La sal disuelta pasa directamente a través del papel. Necesitamos otro método. El secreto de toda separación es encontrar una diferencia entre las partes de una mezcla. La filtración usa una diferencia de tamaño. La evaporación y la destilación usan una diferencia en el punto de ebullición. La cromatografía usa lo lejos que sube cada tinte por el papel.
+
+La pizarra también mide qué tan bien lo hicimos. Usa la recuperación: R es igual a C dividido entre P, por 100 por ciento. P es la masa de la parte deseada que está presente, y C es la masa que realmente recogemos.
+
+Miren la pizarra. Nuestro ejemplo es la sal del agua de mar, por evaporación. Tenemos 1.000 gramos de agua de mar, y solo el 3,5 por ciento es sal. Así que la sal presente es 1.000 por 3,5 dividido entre 100, que da 35 gramos. Calentamos el plato durante 60 minutos. El agua se va como vapor, pero la sal no, así que quedan cristales blancos de sal. Aquí 60 minutos bastan para terminar. Pero el 5 por ciento de la sal se pierde en el proceso, pegada al plato o derramada. Así que recogemos 35 por 0,95, que da 33,25 gramos. La pizarra lo redondea a 33,3 gramos. La recuperación es 33,25 dividido entre 35, por 100, que da 95 por ciento.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, masa de la mezcla. La sal presente y la sal recogida en el panel de números crecen o disminuyen juntas. Pero el porcentaje recuperado se queda en 95, y el plato del dibujo no cambia, porque la recuperación mide qué tan bien funciona el método, no cuánto tienen al empezar.
+
+Muevan el segundo deslizador, proporción de la parte deseada. También cambia los gramos presentes y recogidos, pero no el porcentaje recuperado.
+
+Muevan el tercer deslizador, tiempo en marcha. Este es el deslizador que cambia el dibujo. Bájenlo a 30 minutos. El trabajo está solo a la mitad. Aún queda agua en el plato, el vapor sigue subiendo y hay menos cristales. Ahora solo se recogen 16,6 gramos, y el indicador verde baja a 47,5 por ciento. Pasar de 60 minutos no cambia nada en este ejemplo, porque el agua ya se fue.
+
+Muevan el último deslizador, perdido en el proceso. Pónganlo en cero, y recogen los 35 gramos, un 100 por ciento perfecto. Súbanlo, y el indicador baja.
+
+Fíjense en el aviso de la pizarra: plato caliente, usa pinzas. Calentar con llama es solo una demostración del docente. No usen llamas en casa, y nunca mezclen productos químicos en casa.
+
+La pizarra tiene muchos más ejemplos. Agua potable limpia usa decantar y filtrar. Colores de la tinta usa cromatografía en papel. Fracciones del petróleo muestra la destilación fraccionada en la columna de una refinería. El petróleo y la gasolina nunca se calientan en clase, por el riesgo de incendio. También están Nitrógeno en leche en polvo por el método Kjeldahl, la granja, donde se trilla, se avienta y se tamiza el grano, y la lechería, con la centrífuga y el batido.
+
+¿Dónde se usa esto en la vida real? Los productores de sal secan el agua de mar al sol en las salinas. Las plantas de agua filtran el agua del río antes de que llegue a nuestros grifos. Las refinerías separan el petróleo en gasolina, diésel y otros combustibles. Las lecherías centrifugan la leche para quitarle la nata, y los agricultores tamizan y avientan el grano.
+
+Aquí tienen un proyecto para probar: separen los colores de los rotuladores con cromatografía en papel. O diseñen un filtro de arena y grava que aclare más rápido el agua turbia, solo para hacer pruebas, nunca para beber.
+
+¿Cómo puede ayudar esto a su carrera? Los métodos de separación son un primer paso hacia la química, la ciencia de los alimentos y el trabajo ambiental. Enseñan un hábito clave: elegir un método fijándose en cómo se diferencian las partes de una mezcla.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

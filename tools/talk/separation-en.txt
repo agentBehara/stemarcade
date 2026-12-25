@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Separation Techniques on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Separation Techniques in the Chemistry tab.
+
+Let us start with a question. Sea water tastes salty, so the salt is in there. Can we get it out with filter paper? No. Dissolved salt passes straight through the paper. We need a different method. The secret of every separation is to find a difference between the parts of a mixture. Filtration uses a difference in size. Evaporation and distillation use a difference in boiling point. Chromatography uses how far each dye travels up a paper.
+
+The board also measures how well we did. It uses the recovery: R equals C divided by P, times 100 percent. P is the mass of the wanted part that is present, and C is the mass we actually collect.
+
+Look at the board. Our example is salt from sea water, by evaporation. We have 1,000 grams of sea water, and only 3.5 percent of it is salt. So the salt present is 1,000 times 3.5 divided by 100, which is 35 grams. We heat the dish for 60 minutes. Water boils away as vapour, but salt does not, so white salt crystals are left behind. Here 60 minutes is enough to finish. But 5 percent of the salt is lost on the way, stuck to the dish or spilt. So we collect 35 times 0.95, which is 33.25 grams. The board rounds it to 33.3 grams. The recovery is 33.25 divided by 35, times 100, which is 95 percent.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass of the mixture. The salt present and the salt collected in the number panel grow or shrink together. But the percent recovered stays at 95, and the dish in the picture does not change, because recovery is about how well the method works, not how much you start with.
+
+Move the second slider, share of the wanted part. This also changes the grams present and collected, but not the percent recovered.
+
+Move the third slider, time running. This is the slider that changes the picture. Bring it down to 30 minutes. The job is only half done. Water is still in the dish, vapour keeps rising, and there are fewer crystals. Now only 16.6 grams is collected, and the green gauge drops to 47.5 percent. Going past 60 minutes changes nothing in this example, because the water has already gone.
+
+Move the last slider, lost on the way. Set it to zero, and you collect all 35 grams, a perfect 100 percent. Raise it, and the gauge falls.
+
+Notice the warning on the board: hot dish, use tongs. Heating with a flame is a teacher demonstration only. Do not use flames at home, and never mix chemicals at home.
+
+The board has many more examples. Clean drinking water uses decanting and filtering. Colours in ink uses paper chromatography. Crude oil fractions shows fractional distillation in a refinery column. Crude oil and petrol are never heated in class, because of the fire risk. There is also nitrogen in milk powder by the Kjeldahl method, the farm with threshing, winnowing and sieving grain, and the dairy with a centrifuge and churning.
+
+Where is this used in real life? Salt makers dry sea water in the sun in salt pans. Water plants filter river water before it reaches our taps. Oil refineries separate crude oil into petrol, diesel and other fuels. Dairies spin milk to remove cream, and farmers sieve and winnow grain.
+
+Here is a project you can try: separate the colours in felt tip pens with paper chromatography. Or design a sand and gravel filter that clears muddy water fastest, for testing only, never for drinking.
+
+How can this help your career? Separation methods are a first step toward chemistry, food science and environmental work. They teach a key habit: choose a method by noticing how the parts of a mixture are different.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
