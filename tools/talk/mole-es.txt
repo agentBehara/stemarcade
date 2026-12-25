@@ -1,0 +1,23 @@
+Buenos días, clase. Hoy vamos a explorar el concepto de mol y la masa molar en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Concepto de mol y masa molar en la pestaña Química.
+
+Empecemos con una pregunta. ¿Cuántas partículas diminutas hay en una cucharada de sal? Los átomos son demasiado pequeños para contarlos uno por uno. Entonces, ¿cómo puede un químico saber cuántos hay?
+
+El truco es contar las partículas en paquetes, como contamos los huevos por docenas. El paquete de los químicos se llama mol. Un mol son 6,022 por 10 elevado a 23 partículas. Es decir, 6022 seguido de 20 ceros. Este número enorme se llama número de Avogadro. La masa de un mol de una sustancia es su masa molar, M, en gramos por mol. La hallamos sumando las masas de sus átomos. Luego usamos dos reglas. n es igual a m dividido entre M, y da el número de moles. Y N es igual a n por el número de Avogadro, y da el número de partículas.
+
+Miren la pizarra. Nuestro ejemplo es una cucharada de sal. La sal de mesa es cloruro de sodio, N a C l. Su masa molar es 23 del sodio más 35,5 del cloro, es decir, 58,5 gramos por mol. La cuchara tiene 5,85 gramos. Así que n es igual a 5,85 dividido entre 58,5, que da 0,1 mol. Ahora las partículas: 0,1 por 6,022 por 10 elevado a 23 da unas 6,02 por 10 elevado a 22 unidades fórmula. Cada unidad fórmula es un ion de sodio y un ion de cloruro. Si contaran una cada segundo, tardarían unos 1,9 por 10 elevado a 15 años. El universo solo tiene unos 14 mil millones de años.
+
+Miren la lupa en la pizarra. Hace zoom sobre la sal y muestra los iones ordenados en una red. A la derecha, el recuadro de lecturas muestra los pasos: M, luego n igual a m entre M, y luego N.
+
+Ahora juguemos con los controles y miremos cómo cambia la pizarra.
+
+Muevan el deslizador de masa, masa m. Súbanla, y el montón de sal en la cuchara crece. El número de moles crece al mismo ritmo. Pongan la masa en 58,5 gramos, y tendrán exactamente 1 mol, que son 6,022 por 10 elevado a 23 partículas. Miren cómo se llenan las bolsas de moles, y miren la regla para contar. Cada paso en esa regla significa por 10.
+
+Ahora cambien la sustancia. Pueden elegir sal de mesa, agua, azúcar, carbono en forma de diamante, dióxido de carbono o hierro. La lupa cambia para mostrar las partículas de esa sustancia. Las moléculas de agua son mucho más ligeras que la sal, solo 18 gramos por mol. Así que los mismos 5,85 gramos de agua son unos 0,325 moles, más de tres veces más partículas. Las moléculas de azúcar son pesadas, 342 gramos por mol, así que la misma masa da muchos menos moles. Partículas más pesadas significan menos moles en la misma masa.
+
+¿Dónde se usa el mol en la vida real? Toda la industria química depende de él. Los fabricantes de medicamentos pesan cantidades exactas de ingredientes, para que cada pastilla tenga el número correcto de moléculas del fármaco. Las plantas de fertilizantes calculan cuántos moles de nitrógeno necesitan. Los laboratorios de alimentos calculan el contenido de azúcar y de sal. Las plantas de tratamiento de agua añaden la cantidad justa de cloro.
+
+Aquí tienen un proyecto: calculen los moles de sal en una cucharada y de agua en un vaso, y comparen las masas molares de productos químicos de la cocina.
+
+¿Cómo les ayuda esto en su carrera? El concepto de mol es la base de la química, la farmacia y la ingeniería química. Sobre todo, les enseña a pasar de gramos a partículas y a moles con seguridad.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el vaso de agua, el azúcar en el té y el anillo de diamante. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

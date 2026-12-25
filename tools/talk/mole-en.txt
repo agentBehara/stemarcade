@@ -1,0 +1,23 @@
+Good morning, class. Today we are going to explore the mole concept and molar mass on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Mole Concept and Molar Mass in the Chemistry tab.
+
+Let us start with a question. How many tiny particles are there in one spoon of salt? Atoms are far too small to count one by one. So how can a chemist ever know how many there are?
+
+The trick is to count particles in packs, the way we count eggs in dozens. A chemist's pack is called a mole. One mole is 6.022 times 10 to the power 23 particles. That is 6022 followed by 20 zeros. This huge number is called the Avogadro number. The mass of one mole of a substance is its molar mass, M, in grams per mole. We find it by adding up the masses of its atoms. Then we use two rules. n equals m divided by M gives the number of moles. And N equals n times the Avogadro number gives the number of particles.
+
+Look at the board. Our example is a spoon of salt. Table salt is sodium chloride, N a C l. Its molar mass is 23 for sodium plus 35.5 for chlorine, which is 58.5 grams per mole. The spoon holds 5.85 grams. So n equals 5.85 divided by 58.5, which is 0.1 mole. Now the particles: 0.1 times 6.022 times 10 to the power 23 gives about 6.02 times 10 to the power 22 formula units. Each formula unit is one sodium ion and one chloride ion. If you counted one every second, it would take about 1.9 times 10 to the power 15 years. The universe is only about 14 billion years old.
+
+Look at the magnifying glass on the board. It zooms into the salt and shows the ions packed in a neat grid. On the right, the readout shows the working: M, then n equals m divided by M, then N.
+
+Now let us play with the controls, and watch how the board changes.
+
+Move the mass slider, mass m. Make it bigger, and the pile of salt on the spoon grows. The number of moles grows in step. Set the mass to 58.5 grams, and you have exactly 1 mole, which is 6.022 times 10 to the power 23 particles. Watch the bags of moles fill up, and look at the counting ruler. Each step on that ruler means times 10.
+
+Now change the substance. You can choose table salt, water, sugar, carbon as diamond, carbon dioxide, or iron. The magnifying glass changes to show that substance's particles. Water molecules are much lighter than salt, only 18 grams per mole. So the same 5.85 grams of water is about 0.325 mole, more than three times as many particles. Sugar molecules are heavy, 342 grams per mole, so the same mass gives far fewer moles. Heavier particles mean fewer moles in the same mass.
+
+Where is the mole used in real life? Every chemical industry depends on it. Medicine makers weigh exact amounts of ingredients, so each tablet has the right number of molecules of the active drug. Fertiliser plants work out how many moles of nitrogen they need. Food labs calculate sugar and salt content. Water treatment plants add the right amount of chlorine.
+
+Here is a project you can try: work out the moles of salt in a spoonful and of water in a glass, and compare the molar masses of kitchen chemicals.
+
+How can this help your career? The mole concept is the foundation of chemistry, pharmacy and chemical engineering. Most importantly, it teaches you to switch between grams, particles and moles with confidence.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the glass of water, sugar in tea, and the diamond ring. Then open Play a game on this, and test yourself. Well done, everyone.
