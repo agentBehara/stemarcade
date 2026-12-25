@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Periodic Table Trends on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Periodic Table Trends in the Chemistry tab.
+
+Let us start with a question. There are more than a hundred elements. Do we have to learn each one by heart? No. The periodic table is a map with patterns. If you know where an element sits, you can predict how it behaves.
+
+The rows are called periods, and the columns are called groups. Here are the two big trends. Going across a period, from left to right, the atoms get smaller, it gets harder to pull an electron away, and the atom pulls harder on shared electrons. Going down a group, it is the opposite. Each new period adds a new shell of electrons, so the atom is bigger, and its outer electrons are held less tightly.
+
+The board measures three things. Atomic radius is the size of the atom, in picometres. First ionisation energy is the energy needed to pull off one outer electron, in kilojoules per mole. And electronegativity, on the Pauling scale, tells how strongly an atom attracts shared electrons.
+
+Look at the board. Our example is why sodium is kept in oil. Element A is sodium, in period 3, group 1. Element B is potassium, in period 4, group 1. They are in the same group, so we are going down a group. On the table at the top, sodium has a gold box and potassium a blue box. Below, you see both atoms drawn as shells of electrons. Sodium has 3 shells and potassium has 4.
+
+Now compare the numbers on the right. The atomic radius of sodium is 190 picometres, and of potassium 243 picometres. Potassium is bigger. The first ionisation energy of sodium is 496, and of potassium 419 kilojoules per mole. So it is easier to pull the outer electron off potassium. Electronegativity is 0.93 for sodium and 0.82 for potassium. On the metallic character scale, potassium sits further towards metallic. Both metals lose their single outer electron very easily, so they react fast with air and water. That is why they are stored under kerosene, and potassium is even more reactive than sodium. Only a teacher should ever handle them.
+
+Now let us play with the controls, and watch how the board changes.
+
+Change element A. You can pick from 20 elements, from hydrogen to iodine. The gold box jumps to the new place on the table, the gold atom is redrawn with its own shells and size, and its bars on the right grow to the new values.
+
+Change element B. The blue box, the blue atom and the blue bars change. Try sodium and chlorine. Both are in period 3, so now we go across a period. Chlorine is much smaller, 79 picometres, its ionisation energy is much higher, 1251, and its electronegativity is 3.16. On the scale it moves far towards non-metallic.
+
+Change trends shown. The second choice shows ions. A dashed red ring shows the size of the ion. A sodium atom of 190 picometres becomes a sodium ion of only 102 picometres, because it lost its outer shell. A chlorine ion grows to 181 picometres. The panel also shows electron gain enthalpy, how readily an atom takes an electron, and oxidation states. Sodium is plus 1, chlorine is minus 1, up to plus 7.
+
+Try the other examples too: halogens in disinfectants, noble gases in glowing signs, metals in electric wires, table salt ions, and the history of Döbereiner's triad of lithium, sodium and potassium.
+
+Where is this used in real life? Electricians use copper and aluminium because they conduct well. Lighting makers fill signs with noble gases that glow in bright colours. Water plants use chlorine, a halogen, to kill germs. Battery makers choose lithium, because it is light and gives up electrons easily.
+
+Here is a project you can try: make a periodic table that shows where the elements in everyday objects come from. Or draw a graph of atomic radius across a period.
+
+How can this help your career? Periodic trends lead to chemistry, materials science and engineering. Most importantly, they teach a key habit: predict how something behaves from its place in a pattern.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

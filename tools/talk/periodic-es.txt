@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar Tendencias de la tabla periódica en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Tendencias de la tabla periódica en la pestaña de Química.
+
+Empecemos con una pregunta. Hay más de cien elementos. ¿Tenemos que aprender cada uno de memoria? No. La tabla periódica es un mapa con patrones. Si saben dónde está un elemento, pueden predecir cómo se comporta.
+
+Las filas se llaman periodos, y las columnas se llaman grupos. Estas son las dos grandes tendencias. A lo largo de un periodo, de izquierda a derecha, los átomos se hacen más pequeños, cuesta más arrancarles un electrón, y el átomo atrae con más fuerza los electrones compartidos. Bajando en un grupo, pasa lo contrario. Cada periodo nuevo añade una capa nueva de electrones, así que el átomo es más grande, y sus electrones externos están menos sujetos.
+
+La pizarra mide tres cosas. El radio atómico es el tamaño del átomo, en picómetros. La primera energía de ionización es la energía necesaria para arrancar un electrón externo, en kilojulios por mol. Y la electronegatividad, en la escala de Pauling, dice con qué fuerza un átomo atrae los electrones compartidos.
+
+Miren la pizarra. Nuestro ejemplo es por qué el sodio se guarda en aceite. El elemento A es el sodio, en el periodo 3, grupo 1. El elemento B es el potasio, en el periodo 4, grupo 1. Están en el mismo grupo, así que estamos bajando en un grupo. En la tabla de arriba, el sodio tiene un recuadro dorado y el potasio uno azul. Abajo ven los dos átomos dibujados como capas de electrones. El sodio tiene 3 capas y el potasio tiene 4.
+
+Ahora comparen los números de la derecha. El radio atómico del sodio es 190 picómetros, y el del potasio 243 picómetros. El potasio es más grande. La primera energía de ionización del sodio es 496, y la del potasio 419 kilojulios por mol. Así que es más fácil arrancar el electrón externo del potasio. La electronegatividad es 0,93 para el sodio y 0,82 para el potasio. En la escala de carácter metálico, el potasio queda más hacia lo metálico. Los dos metales pierden muy fácilmente su único electrón externo, por eso reaccionan rápido con el aire y el agua. Por eso se guardan bajo queroseno, y el potasio es aún más reactivo que el sodio. Solo un docente debe manipularlos.
+
+Ahora juguemos con los controles, y veamos cómo cambia la pizarra.
+
+Cambien el elemento A. Pueden elegir entre 20 elementos, del hidrógeno al yodo. El recuadro dorado salta al nuevo lugar en la tabla, el átomo dorado se redibuja con sus propias capas y su tamaño, y sus barras de la derecha crecen hasta los nuevos valores.
+
+Cambien el elemento B. Cambian el recuadro azul, el átomo azul y las barras azules. Prueben sodio y cloro. Los dos están en el periodo 3, así que ahora vamos a lo largo de un periodo. El cloro es mucho más pequeño, 79 picómetros, su energía de ionización es mucho mayor, 1251, y su electronegatividad es 3,16. En la escala se va lejos, hacia lo no metálico.
+
+Cambien tendencias. La segunda opción muestra iones. Un anillo rojo punteado muestra el tamaño del ion. Un átomo de sodio de 190 picómetros se convierte en un ion de sodio de solo 102 picómetros, porque perdió su capa externa. Un ion de cloro crece hasta 181 picómetros. El panel también muestra la entalpía de ganancia electrónica, qué tan fácilmente un átomo toma un electrón, y los estados de oxidación. El sodio es más 1, el cloro es menos 1, hasta más 7.
+
+Prueben también los otros ejemplos: halógenos en desinfectantes, gases nobles en letreros luminosos, metales en cables eléctricos, los iones de la sal, y la historia de la tríada de Döbereiner con litio, sodio y potasio.
+
+¿Dónde se usa esto en la vida real? Los electricistas usan cobre y aluminio porque conducen bien. Los fabricantes de iluminación llenan letreros con gases nobles que brillan en colores vivos. Las plantas de agua usan cloro, un halógeno, para matar gérmenes. Los fabricantes de baterías eligen el litio, porque es ligero y cede electrones con facilidad.
+
+Aquí tienen un proyecto: hagan una tabla periódica que muestre de dónde vienen los elementos de los objetos de cada día. O dibujen una gráfica del radio atómico a lo largo de un periodo.
+
+¿Cómo les ayuda esto en su carrera? Las tendencias periódicas llevan a la química, la ciencia de materiales y la ingeniería. Sobre todo, enseñan un hábito clave: predecir cómo se comporta algo por su lugar en un patrón.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
