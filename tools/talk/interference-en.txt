@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Interference and Young's Double Slit on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Interference and Young's Double Slit in the Physics tab.
+
+Let us start with a question. Can light plus light ever make darkness? Thomas Young showed that it can. He sent light through two narrow slits close together. The light from the two slits spreads out and overlaps. Where the two waves arrive in step, they add up and we see a bright stripe. Where they arrive half a wave out of step, they cancel and we see a dark stripe. The result is a row of even stripes called fringes. Bright fringes appear where the path difference is 0, one wavelength, two wavelengths, and so on.
+
+The board uses this formula: beta equals lambda times D divided by d. Beta is the fringe width, the gap between bright fringes. Lambda is the wavelength, D is the distance from the slits to the screen, and d is the gap between the slits.
+
+Look at the board. Our example is a red laser double slit in the school lab. The wavelength is 650 nanometres, the screen is 2 metres away, and the slits are 0.5 millimetres apart. So beta equals 650 times 2 divided by 0.5, then divided by 1,000 to sort out the units. That gives 2.6 millimetres. About 3.85 bright fringes fit in 1 centimetre. A laser pointer can harm the eye. Never look into the beam or point it at anyone.
+
+Notice the label on the source: one source, coherent. Both slits are lit by the same source, so the two waves keep a steady phase difference and the pattern stays still. Two separate bulbs would not give steady fringes.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, wavelength lambda. The colour of the beam, the waves and the fringes changes, from violet to red. Longer waves give wider fringes. At 750 nanometres, beta grows to 3 millimetres.
+
+Move the second slider, slits to screen D. The screen slides further away, and the beta in the readout grows. Double D to 4 metres, and beta doubles to 5.2 millimetres.
+
+Move the third slider, slit gap d. The two slits move apart or closer together. Closer slits give a bigger beta, so the fringes spread out. Set d to 1 millimetre, and beta halves to 1.3 millimetres. To see the true size, look at the magnified view of the screen, its scale bar, and the beta number. The board rescales the magnified view, so always read the scale bar.
+
+The last slider, film thickness t, is used by the soap film example. There the board shows a thin film of water with refractive index 1.33. Light reflects from the top and the bottom of the film, and the two reflected rays interfere. A gold curve shows how much light is reflected at each wavelength. At 400 nanometres thick, two n t is 1,064 nanometres, and for green light of 550 nanometres about 83 percent of it is reflected. Change the thickness, and the film's colour changes.
+
+Try the other examples on the board: a green laser at a science museum, a sodium lamp through a glass slide at home, checking a laser-cut slit in a factory, and soap film colours at the kitchen sink.
+
+Where is this used in real life? Factories use interferometers to check that lenses, mirrors and machine parts are flat to within a fraction of a wavelength. Lens makers add thin anti-reflection coatings that cancel reflected light. Banknotes and ID cards use thin films that change colour with angle. Physicists use giant laser interferometers to detect gravitational waves.
+
+Here is a project you can try: photograph the colours in soap films, or look for fringes between two glass slides pressed together.
+
+How can this help your career? Interference leads to optics, precision engineering, materials science and physics. It teaches you that light behaves as a wave, and that waves can cancel as well as add.
+
+So, keep exploring on stemarcade dot org slash teach. Try the soap film example and change the thickness. Then open Play a game on this, and test yourself. Well done, everyone.

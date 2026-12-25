@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar la Interferencia y la doble rendija de Young en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Interferencia y doble rendija de Young en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Puede luz más luz dar oscuridad? Thomas Young demostró que sí. Hizo pasar luz por dos rendijas estrechas muy juntas. La luz de las dos rendijas se abre y se superpone. Donde las dos ondas llegan al paso, se suman y vemos una franja brillante. Donde llegan desfasadas media onda, se anulan y vemos una franja oscura. El resultado es una fila de franjas regulares llamadas franjas de interferencia. Las franjas brillantes aparecen donde la diferencia de camino es 0, una longitud de onda, dos longitudes de onda, y así sucesivamente.
+
+El tablero usa esta fórmula: beta es igual a lambda por D dividido entre d. Beta es el ancho de franja, la distancia entre franjas brillantes. Lambda es la longitud de onda, D es la distancia de las rendijas a la pantalla, y d es la separación entre las rendijas.
+
+Miren el tablero. Nuestro ejemplo es la doble rendija con láser rojo en el laboratorio escolar. La longitud de onda es 650 nanómetros, la pantalla está a 2 metros, y las rendijas están a 0,5 milímetros una de otra. Así que beta es 650 por 2 dividido entre 0,5, y luego entre 1.000 para ajustar las unidades. Eso da 2,6 milímetros. Caben unas 3,85 franjas brillantes en 1 centímetro. Un puntero láser puede dañar el ojo. Nunca miren al haz ni lo apunten a nadie.
+
+Fíjense en la etiqueta de la fuente: una sola fuente, coherente. Las dos rendijas reciben luz de la misma fuente, así que las dos ondas mantienen una diferencia de fase fija y el patrón se queda quieto. Dos bombillas separadas no darían franjas estables.
+
+Ahora juguemos con los controles deslizantes, y miremos cómo cambia el tablero.
+
+Muevan el primer control, la longitud de onda lambda. El color del haz, de las ondas y de las franjas cambia, del violeta al rojo. Las ondas más largas dan franjas más anchas. Con 750 nanómetros, beta sube a 3 milímetros.
+
+Muevan el segundo control, rendijas a pantalla D. La pantalla se aleja, y la beta de la lectura crece. Dupliquen D a 4 metros, y beta se duplica a 5,2 milímetros.
+
+Muevan el tercer control, separación d. Las dos rendijas se separan o se juntan. Rendijas más juntas dan una beta mayor, así que las franjas se abren. Pongan d en 1 milímetro, y beta se reduce a la mitad, a 1,3 milímetros. Para ver el tamaño real, miren la vista ampliada de la pantalla, su barra de escala y el número beta. El tablero cambia la escala de la vista ampliada, así que lean siempre la barra de escala.
+
+El último control, el espesor de la película t, lo usa el ejemplo de la película de jabón. Allí el tablero muestra una película fina de agua con índice de refracción 1,33. La luz se refleja en la cara de arriba y en la de abajo de la película, y los dos rayos reflejados interfieren. Una curva dorada muestra cuánta luz se refleja en cada longitud de onda. Con 400 nanómetros de espesor, dos n t es 1.064 nanómetros, y de la luz verde de 550 nanómetros se refleja alrededor del 83 por ciento. Cambien el espesor, y el color de la película cambia.
+
+Prueben los otros ejemplos del tablero: láser verde en un museo de ciencias, lámpara de sodio y portaobjetos en casa, control de una rendija cortada con láser en una fábrica, y colores de una película de jabón en el fregadero.
+
+¿Dónde se usa esto en la vida real? Las fábricas usan interferómetros para comprobar que lentes, espejos y piezas de máquinas son planos hasta una fracción de longitud de onda. Los fabricantes de lentes añaden capas antirreflejo finas que anulan la luz reflejada. Los billetes y las tarjetas de identidad usan películas finas que cambian de color con el ángulo. Los físicos usan enormes interferómetros láser para detectar ondas gravitacionales.
+
+Aquí tienen un proyecto para probar: fotografíen los colores de las películas de jabón, o busquen franjas entre dos portaobjetos de vidrio apretados.
+
+¿Cómo les ayuda esto en su carrera? La interferencia lleva a la óptica, la ingeniería de precisión, la ciencia de materiales y la física. Les enseña que la luz se comporta como una onda, y que las ondas pueden anularse además de sumarse.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben el ejemplo de la película de jabón y cambien el espesor. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
