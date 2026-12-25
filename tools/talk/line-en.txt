@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore straight-line graphs on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Straight-Line Graphs in the Maths tab.
+
+Let us start with a question. A taxi charges a fixed amount as soon as you sit down, and then the same amount for every kilometre. How can we predict the fare for any trip, without a long list? The answer is a straight line.
+
+When something grows by the same amount at each step, its graph is a straight line. We write it as y equals m x plus c. The number c is the starting value. It is where the line crosses the up and down axis, when x is 0. The number m is the rate, also called the slope. It tells us how far the line rises for each 1 step across.
+
+Look at the board. Our example is a taxi fare. The taxi charges 40 to start, so c is 40. It adds 12 for every kilometre, so m is 12. The trip is 10 kilometres, so x is 10. Now we calculate: y equals 12 times 10 plus 40. 12 times 10 is 120, plus 40 is 160. So the fare is 160. As a table: 0 kilometres costs 40, 1 kilometre costs 52, 2 kilometres cost 64. Each row adds the same 12, so the points line up in a straight line.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, rate m. Make it bigger, and the blue line tips up more steeply. Make it smaller, and the line flattens. Make it negative, and the line slopes downwards. Look at the slope triangle on the line. It shows how far the line goes across and how far it goes up. A second, bigger triangle shows rise divided by run, and it gives the same m. Similar triangles give the same slope anywhere on the line.
+
+Move the second slider, starting value c. The whole line slides up or down, but its steepness does not change. The point where it meets the up and down axis moves with c.
+
+Move the third slider, x, the number of steps. The point slides along the line, and the readout shows the new value of y. Try x equals 5: 12 times 5 plus 40 gives 100.
+
+Now try the list called form of the equation. You can pick point-slope form, intercept form, or normal form. The line stays exactly the same. Only the way we write it changes. In intercept form the board marks where the line crosses the x axis. In normal form it draws the shortest path from the origin to the line.
+
+Then try the list called partner line. Pick parallel, and a green line appears with the same slope, 12. Parallel lines never meet. Pick perpendicular, and the green line crosses ours at a right angle. Its slope is minus 1 over 12, and m 1 times m 2 equals minus 1. Pick the table option, and a second plan B appears as a table and as green dots. Ask yourself: where do the two plans cross, and what does that point mean?
+
+Where are straight-line graphs used in real life? Taxi companies charge a fixed starting fare plus a set amount per kilometre. Phone plans add a monthly fee to a rate per unit. Weather apps convert degrees Celsius to degrees Fahrenheit with a straight-line rule. Factories use straight lines to price orders and to check sensors. Electricity bills often charge a fixed amount plus a rate per unit used.
+
+Here is a project you can try: compare two phone plans, draw both lines on one graph, and find where they cross.
+
+How can this help your career? This topic can lead to work in business, engineering, science and computing. Most importantly, it teaches you to read a starting value and a rate from a graph.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the phone plan, the savings jar, and degrees Celsius to degrees Fahrenheit. Then open Play a game on this, and test yourself. Well done, everyone.

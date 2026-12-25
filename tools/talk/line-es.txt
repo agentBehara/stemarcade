@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar las gráficas de línea recta en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Gráficas de línea recta en la pestaña Matemáticas.
+
+Empecemos con una pregunta. Un taxi cobra una cantidad fija en cuanto te sientas, y luego la misma cantidad por cada kilómetro. ¿Cómo podemos predecir la tarifa de cualquier viaje sin una lista larga? La respuesta es una línea recta.
+
+Cuando algo crece la misma cantidad en cada paso, su gráfica es una línea recta. La escribimos así: y es igual a m por x más c. El número c es el valor inicial. Es donde la recta corta el eje vertical, cuando x vale 0. El número m es la tasa, también llamada pendiente. Nos dice cuánto sube la recta por cada paso de 1 hacia la derecha.
+
+Miren la pizarra. Nuestro ejemplo es la tarifa de un taxi. El taxi cobra 40 al empezar, así que c es 40. Suma 12 por cada kilómetro, así que m es 12. El viaje es de 10 kilómetros, así que x es 10. Ahora calculamos: y es igual a 12 por 10 más 40. 12 por 10 es 120, más 40 es 160. Así que la tarifa es 160. Como tabla: 0 kilómetros cuestan 40, 1 kilómetro cuesta 52, 2 kilómetros cuestan 64. Cada fila suma el mismo 12, por eso los puntos quedan alineados en una recta.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
+
+Muevan el primer deslizador, tasa m. Háganla más grande y la recta azul se inclina más. Háganla más pequeña y la recta se aplana. Háganla negativa y la recta baja. Miren el triángulo de pendiente sobre la recta. Muestra cuánto avanza la recta a la derecha y cuánto sube. Un segundo triángulo, más grande, muestra la subida dividida entre el avance, y da la misma m. Los triángulos semejantes dan la misma pendiente en cualquier lugar de la recta.
+
+Muevan el segundo deslizador, valor inicial c. Toda la recta se desliza hacia arriba o hacia abajo, pero su inclinación no cambia. El punto donde corta el eje vertical se mueve con c.
+
+Muevan el tercer deslizador, x, el número de pasos. El punto se desliza por la recta, y el recuadro de lecturas muestra el nuevo valor de y. Prueben x igual a 5: 12 por 5 más 40 da 100.
+
+Ahora prueben la lista llamada forma de la ecuación. Pueden elegir la forma punto pendiente, la forma de intersecciones o la forma normal. La recta sigue siendo exactamente la misma. Solo cambia la manera de escribirla. En la forma de intersecciones la pizarra marca dónde la recta corta el eje x. En la forma normal dibuja el camino más corto desde el origen hasta la recta.
+
+Luego prueben la lista llamada recta compañera. Elijan paralela, y aparece una recta verde con la misma pendiente, 12. Las rectas paralelas nunca se encuentran. Elijan perpendicular, y la recta verde corta la nuestra en ángulo recto. Su pendiente es menos 1 entre 12, y m 1 por m 2 es igual a menos 1. Elijan la opción de tabla, y aparece un segundo plan B como tabla y como puntos verdes. Pregúntense: ¿dónde se cruzan los dos planes, y qué significa ese punto?
+
+¿Dónde se usan las gráficas de línea recta en la vida real? Las empresas de taxis cobran una tarifa fija de inicio más una cantidad por kilómetro. Los planes de celular suman una cuota mensual a una tarifa por unidad. Las aplicaciones del tiempo convierten grados Celsius a grados Fahrenheit con una regla de línea recta. Las fábricas usan rectas para poner precio a los pedidos y para revisar sensores. Las facturas de electricidad suelen cobrar una cantidad fija más una tarifa por unidad usada.
+
+Aquí tienen un proyecto: comparen dos planes de celular, dibujen las dos rectas en una misma gráfica, y encuentren dónde se cruzan.
+
+¿Cómo les ayuda esto en su carrera? Este tema puede llevar a trabajos en negocios, ingeniería, ciencias e informática. Sobre todo, les enseña a leer un valor inicial y una tasa en una gráfica.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el plan de celular, la alcancía de ahorros, y de grados Celsius a grados Fahrenheit. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
