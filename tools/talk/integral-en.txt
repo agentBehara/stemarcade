@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Area Under a Curve, or Integration, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Area Under a Curve in the Mathematics tab.
+
+Let us start with a question. If a bike keeps speeding up, how can we find how far it travels? Rate times time gives an amount, but only when the rate stays steady. When the rate keeps changing, we cut the time into thin strips, find rate times width for each strip, and add them up. That total is the area under the rate graph, and finding it is called integration.
+
+The board uses this rule: the integral of f of t from a to b equals capital F of b minus capital F of a. Capital F is the antiderivative, the function whose slope is f. For f of t equals a t squared plus b t plus c, capital F of t equals a t cubed over 3, plus b t squared over 2, plus c t. Area below the t axis counts as negative.
+
+Look at the board. Our example is distance from a speed graph. The speed is 2 t plus 4 metres per second, from t equals 0 to t equals 10 seconds. The antiderivative is t squared plus 4 t. At 10 seconds that is 100 plus 40, which is 140. At 0 it is 0. So the area, the distance travelled, is 140 metres. The board also draws 8 thin strips, and their sum is 140 metres too. That is the same as riding at a steady 14 metres per second for the whole 10 seconds, and 14 is the average height of the graph.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move a, b and c, the t squared term, the t term and the constant. The blue curve changes shape: a bends it, b tilts it, and c lifts it up or down. Set c to minus 10. Now part of the curve dips below the axis, that part is shaded red, and it counts as negative. The total becomes 0.
+
+Move from t equals and to t equals. The gold dashed lines move, the shaded area grows or shrinks, and the bike in the right panel rides from the start towards the flag as the area fills in.
+
+Now change what to find. This menu gives eight views. You can split the integral at a middle point c and add the two parts. You can find the area between two curves, using the g sliders for the second curve. You can find the area of an ellipse, pi times a times b, using the semi-axis sliders. For our default 4 and 3 metres, that is about 37.7 square metres. You can see a Riemann sum, where the n strips slider sets the number of strips. With 8 strips the left sum is 127.5 and the right sum is 152.5. With 40 strips they close in, to 137.5 and 142.5, around the exact 140. There is also the accumulation function A of x, the average value, where the area levels out like water into a rectangle of height 14, and motion, which compares displacement with total distance.
+
+Try the other examples on the board: water from a tap, solar energy in a day, and total rainfall.
+
+Where is this used in real life? Power companies integrate a home's power use over time to bill energy in kilowatt hours. Solar farms add up power through the day to find the energy produced. Water boards integrate flow rate to find how much water a pipe or river carries. Engineers find distance from speed graphs, and work from force.
+
+Here is a project you can try: time how long a tap takes to fill a jug at different flows, and estimate the total water.
+
+How can this help your career? Integration leads to engineering, physics, economics and data science. It teaches you to add up many thin strips to turn a changing rate into a total.
+
+So, keep exploring on stemarcade dot org slash teach. Try the solar energy example and see a whole day of power add up. Then open Play a game on this, and test yourself. Well done, everyone.

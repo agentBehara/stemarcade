@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar el Área bajo una curva, o integración, en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Área bajo una curva en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. Si una bicicleta no deja de acelerar, ¿cómo podemos saber qué distancia recorre? Ritmo por tiempo da una cantidad, pero solo cuando el ritmo es constante. Cuando el ritmo cambia sin parar, cortamos el tiempo en franjas finas, calculamos ritmo por ancho en cada franja, y las sumamos. Ese total es el área bajo la gráfica del ritmo, y calcularla se llama integración.
+
+El tablero usa esta regla: la integral de f de t desde a hasta b es igual a F mayúscula de b menos F mayúscula de a. F mayúscula es la antiderivada, la función cuya pendiente es f. Para f de t igual a a t al cuadrado más b t más c, F mayúscula de t es a t al cubo entre 3, más b t al cuadrado entre 2, más c t. El área por debajo del eje t cuenta como negativa.
+
+Miren el tablero. Nuestro ejemplo es la distancia con una gráfica de rapidez. La rapidez es 2 t más 4 metros por segundo, desde t igual a 0 hasta t igual a 10 segundos. La antiderivada es t al cuadrado más 4 t. A los 10 segundos da 100 más 40, que es 140. En 0 da 0. Así que el área, la distancia recorrida, es 140 metros. El tablero también dibuja 8 franjas finas, y su suma es también 140 metros. Es lo mismo que ir a unos constantes 14 metros por segundo durante los 10 segundos, y 14 es la altura media de la gráfica.
+
+Ahora juguemos con los controles deslizantes, y miremos cómo cambia el tablero.
+
+Muevan a, b y c, el término en t al cuadrado, el término en t y la constante. La curva azul cambia de forma: a la dobla, b la inclina, y c la sube o la baja. Pongan c en menos 10. Ahora parte de la curva baja del eje, esa parte se sombrea en rojo, y cuenta como negativa. El total pasa a ser 0.
+
+Muevan desde t igual y hasta t igual. Las líneas doradas discontinuas se mueven, el área sombreada crece o se encoge, y la bicicleta del panel derecho avanza desde la salida hacia la bandera mientras el área se llena.
+
+Ahora cambien qué calcular. Este menú ofrece ocho vistas. Pueden dividir la integral en un punto intermedio c y sumar las dos partes. Pueden hallar el área entre dos curvas, usando los controles g para la segunda curva. Pueden hallar el área de una elipse, pi por a por b, usando los controles de los semiejes. Con los valores de 4 y 3 metros, da unos 37,7 metros cuadrados. Pueden ver una suma de Riemann, donde el control n franjas fija el número de franjas. Con 8 franjas la suma por la izquierda es 127,5 y por la derecha 152,5. Con 40 franjas se acercan, a 137,5 y 142,5, alrededor del valor exacto 140. También está la función de acumulación A de x, el valor medio, donde el área se nivela como el agua en un rectángulo de altura 14, y el movimiento, que compara el desplazamiento con la distancia total.
+
+Prueben los otros ejemplos del tablero: agua de una llave, energía solar en un día, y lluvia total.
+
+¿Dónde se usa esto en la vida real? Las compañías eléctricas integran el consumo de una casa a lo largo del tiempo para cobrar la energía en kilovatios hora. Los parques solares suman la potencia durante el día para hallar la energía producida. Los servicios de agua integran el caudal para saber cuánta agua lleva una tubería o un río. Los ingenieros hallan la distancia a partir de gráficas de rapidez, y el trabajo a partir de la fuerza.
+
+Aquí tienen un proyecto para probar: midan cuánto tarda una llave en llenar una jarra con distintos caudales, y estimen el agua total.
+
+¿Cómo les ayuda esto en su carrera? La integración lleva a la ingeniería, la física, la economía y la ciencia de datos. Les enseña a sumar muchas franjas finas para convertir un ritmo que cambia en un total.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben el ejemplo de la energía solar y vean cómo se suma la potencia de un día entero. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
