@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore impulse and force over time on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Impulse and Force-Time in the Physics tab.
+
+Let us start with a question. Why does an airbag save a life in a crash? The person still stops. The car still stops. So what does the airbag change? The answer is time. The airbag makes the stop take longer, and a longer stop needs a smaller force.
+
+Here is the core idea. A moving object has momentum, which is its mass times its speed. To stop it, you must take all of that momentum away. Impulse is force times time, and it equals the change in momentum. So the board's formula is F equals change in momentum divided by stopping time, or m times v divided by delta t. The same change in momentum over a longer time needs a smaller force.
+
+Look at the board. Our example is an airbag in a car. A person of 60 kilograms is moving at 15 metres per second. The momentum is 60 times 15, which is 900 kilogram metres per second. The airbag stops the person in 0.15 seconds. So the average force is 900 divided by 0.15, which is 6,000 newtons. That is about 10 times the person's own weight. Now imagine there is no airbag, and the person hits the dashboard. The stop takes only 0.01 seconds. Then the force is 900 divided by 0.01, which is 90,000 newtons, 15 times bigger. That is why airbags and seat belts save lives. Always wear your seat belt.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass m. A heavier object has more momentum, so the force needed to stop it grows in the same proportion. Double the mass to 120 kilograms, and the force doubles to 12,000 newtons. But the weight also doubles, so the force compared with the person's own weight stays at about 10 times.
+
+Move the second slider, speed before the stop v. Faster means more momentum, and again the force grows in the same proportion. Watch the speed label at the top of the picture count down to zero during the stop, and the force label on the graph grow.
+
+Move the third slider, stopping time delta t. This is the most important one. Watch the force and time graph. The solid blue curve is this stop. It gets wider and lower as the stop takes longer, and the gold dashed line marks the average force. The dashed curve is the hard stop, here the dashboard. It is so tall and thin that it shoots off the top of the graph. Both curves have the same area under them, because that area is the change in momentum, 900 newton seconds. Double the stopping time to 0.3 seconds, and the force halves to 3,000 newtons. In the picture, the person sinks further into the airbag before stopping.
+
+The readout at the top right shows the change in momentum, the force, and the impulse, F times delta t.
+
+Try the other examples on the board: catching a cricket ball, landing with bent knees, and the egg drop with padding. Each one compares a soft stop with a hard one: stiff hands, stiff legs, or a bare floor.
+
+Where is this used in real life? Car makers fit airbags, seat belts that stretch slightly, and crumple zones that fold, so passengers stop more slowly and feel a smaller force. Helmet makers use foam liners that crush on impact. Packaging engineers design padding so phones and eggs survive a drop. Sports coaches teach players to pull their hands back when catching, and to bend their knees when landing.
+
+Here is a project you can try: run an egg drop challenge, and compare different paddings. Or test which packing material best protects a falling biscuit.
+
+How can this help your career? Impulse leads to mechanical and safety engineering, product design and sports science. It also teaches you a powerful way of thinking: you can trade time for force.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

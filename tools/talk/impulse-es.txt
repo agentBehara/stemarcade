@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar el impulso y la fuerza en el tiempo en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Impulso y fuerza-tiempo en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Por qué una bolsa de aire salva una vida en un choque? La persona igual se detiene. El coche igual se detiene. Entonces, ¿qué cambia la bolsa de aire? La respuesta es el tiempo. La bolsa de aire hace que la parada dure más, y una parada más larga necesita una fuerza menor.
+
+Esta es la idea central. Un objeto en movimiento tiene cantidad de movimiento, que es su masa por su rapidez. Para detenerlo hay que quitarle toda esa cantidad de movimiento. El impulso es la fuerza por el tiempo, y es igual al cambio de la cantidad de movimiento. Así que la fórmula del tablero es F igual al cambio de cantidad de movimiento dividido entre el tiempo de frenado, o m por v dividido entre delta t. El mismo cambio en un tiempo más largo necesita una fuerza menor.
+
+Miren el tablero. Nuestro ejemplo es la bolsa de aire del coche. Una persona de 60 kilogramos se mueve a 15 metros por segundo. La cantidad de movimiento es 60 por 15, que da 900 kilogramos metro por segundo. La bolsa de aire detiene a la persona en 0,15 segundos. Entonces la fuerza media es 900 dividido entre 0,15, que da 6.000 newtons. Eso es unas 10 veces el peso de la persona. Ahora imaginen que no hay bolsa de aire y que la persona choca contra el tablero del coche. La parada dura solo 0,01 segundos. Entonces la fuerza es 900 dividido entre 0,01, que da 90.000 newtons, 15 veces más. Por eso las bolsas de aire y los cinturones salvan vidas. Usen siempre el cinturón de seguridad.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Muevan el primer deslizador, la masa m. Un objeto más pesado tiene más cantidad de movimiento, así que la fuerza para detenerlo crece en la misma proporción. Si duplican la masa a 120 kilogramos, la fuerza se duplica a 12.000 newtons. Pero el peso también se duplica, así que la fuerza comparada con el propio peso de la persona sigue siendo unas 10 veces.
+
+Muevan el segundo deslizador, la rapidez antes de parar v. Más rápido significa más cantidad de movimiento, y otra vez la fuerza crece en la misma proporción. Miren cómo la etiqueta de rapidez, arriba del dibujo, baja hasta cero durante la parada, y cómo crece la etiqueta de fuerza en el gráfico.
+
+Muevan el tercer deslizador, el tiempo de frenado delta t. Este es el más importante. Miren el gráfico de fuerza y tiempo. La curva azul continua es esta parada. Se vuelve más ancha y más baja cuando la parada dura más, y la línea dorada discontinua marca la fuerza media. La curva discontinua es la parada dura, aquí el tablero del coche. Es tan alta y delgada que se sale por arriba del gráfico. Las dos curvas tienen la misma área debajo, porque esa área es el cambio de la cantidad de movimiento, 900 newtons segundo. Si duplican el tiempo de frenado a 0,3 segundos, la fuerza se reduce a la mitad, a 3.000 newtons. En el dibujo, la persona se hunde más en la bolsa de aire antes de detenerse.
+
+La lectura de arriba a la derecha muestra el cambio de la cantidad de movimiento, la fuerza y el impulso, F por delta t.
+
+Prueben los otros ejemplos del tablero: atrapar una pelota de críquet, aterrizar con las rodillas dobladas y el huevo que cae sobre acolchado. Cada uno compara una parada suave con una dura: manos rígidas, piernas rígidas o el suelo desnudo.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de coches ponen bolsas de aire, cinturones que se estiran un poco y zonas de deformación que se pliegan, para que los pasajeros se detengan más despacio y sientan una fuerza menor. Los fabricantes de cascos usan espumas que se aplastan en el impacto. Los ingenieros de embalaje diseñan acolchados para que los teléfonos y los huevos sobrevivan a una caída. Los entrenadores enseñan a los jugadores a llevar las manos hacia atrás al atrapar, y a doblar las rodillas al aterrizar.
+
+Aquí tienen un proyecto: organicen un reto de dejar caer huevos y comparen distintos acolchados. O prueben qué material de embalaje protege mejor una galleta que cae.
+
+¿Cómo les ayuda esto en su carrera? El impulso lleva a la ingeniería mecánica y de seguridad, al diseño de productos y a la ciencia del deporte. Y les enseña una forma de pensar muy útil: se puede cambiar tiempo por fuerza.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
