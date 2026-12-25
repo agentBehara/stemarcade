@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar los números complejos en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Números complejos en la pestaña de Matemáticas.
+
+Empecemos con un acertijo. ¿Qué número, multiplicado por sí mismo, da menos uno? Dos por dos es cuatro. Menos dos por menos dos también es cuatro. Ningún número ordinario funciona. Así que los matemáticos inventaron un número nuevo, llamado i, con una regla sencilla: i por i es igual a menos uno.
+
+Un número complejo tiene dos partes. Lo escribimos como z es igual a a más i b. La parte a es la parte real, y la parte b es la parte imaginaria. Aquí está la idea bonita: un número complejo es simplemente un punto en un plano. Miren el tablero. La línea plana que lo cruza es el eje real. La línea que sube es el eje imaginario. Para dibujar z igual a 3 más 4 i, damos 3 pasos sobre el eje real, y 4 pasos hacia arriba. Ese es nuestro punto.
+
+Ahora dibujen una flecha desde el centro hasta ese punto. La longitud de la flecha se llama módulo. La encontramos con Pitágoras: la raíz cuadrada de 3 al cuadrado más 4 al cuadrado, que es la raíz cuadrada de 25, que es 5. El ángulo que forma la flecha con el eje real se llama argumento. Aquí es de unos 53 grados.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia el camino.
+
+Muevan el primer deslizador, la parte real a. El punto se desliza a la izquierda y a la derecha. La flecha se alarga o se acorta, y su ángulo cambia. Hagan a negativa, y el punto pasa al lado izquierdo del tablero.
+
+Muevan el segundo deslizador, la parte imaginaria b. El punto sube y baja. Hagan b negativa, y el punto cae por debajo del eje real.
+
+Fíjense en el punto gris punteado de abajo. Es el conjugado, a menos i b. Es una imagen en espejo de nuestro punto, reflejada en el eje real. Hagan lo que hagan con z, el conjugado lo copia al revés.
+
+Ahora el deslizador más mágico: giros n. Cada vez que suman uno, multiplicamos z por i. Miren con atención. La flecha mantiene su longitud, pero gira un cuarto de vuelta, 90 grados, en sentido contrario a las agujas del reloj. Multipliquen por i dos veces, y la flecha apunta al lado opuesto, porque i por i es menos uno. Cuatro veces, y vuelve hasta casa. Así que multiplicar por i es lo mismo que girar 90 grados.
+
+A la derecha pueden ver un círculo con una flecha que gira, y una onda rosa. Mientras la flecha gira, su sombra dibuja una onda seno. Así es exactamente como los ingenieros piensan en la corriente alterna.
+
+¿Dónde se usan los números complejos en la vida real? Los ingenieros eléctricos describen el voltaje y la corriente alterna de nuestras casas como flechas que giran, llamadas fasores. La longitud da el tamaño del voltaje, y el ángulo da su momento. La radio, los teléfonos móviles y el wifi envían información usando el tamaño y el ángulo de las señales. Los ingenieros de control usan números complejos para comprobar que sistemas como el piloto automático de un avión se mantengan estables. Los gráficos por computadora y los videojuegos usan la misma idea para girar objetos en la pantalla.
+
+Aquí tienen un proyecto para probar: dibujen algunos números complejos en una herramienta gratuita de gráficas, multiplíquenlos por i, y muestren que cada uno gira 90 grados.
+
+¿Cómo puede ayudar esto a su futuro profesional? Los números complejos abren la puerta a la ingeniería eléctrica, las telecomunicaciones, el procesamiento de señales, la robótica y el control, la física, y la programación de juegos y gráficos. Y sobre todo, les enseñan una forma poderosa de pensar: un giro se puede escribir como una multiplicación.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el fasor de un circuito de corriente alterna, girar un punto 90 grados, resolver x al cuadrado más 1 igual a 0, y el diagrama de Argand en la pizarra. Luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
