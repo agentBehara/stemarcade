@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar las unidades y el análisis dimensional en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Unidades y análisis dimensional en la pestaña de Física.
+
+Empecemos con un acertijo. Un libro antiguo dice que la aceleración de la gravedad es 980. Nuestro libro de texto dice 9,8. ¿Quién tiene razón? Los dos. El libro antiguo usa centímetros, gramos y segundos, y nuestro libro usa metros, kilogramos y segundos. Las unidades importan.
+
+Esta es la idea central. Toda magnitud de la mecánica se construye con solo tres bases: la masa, que se escribe M, la longitud, que se escribe L, y el tiempo, que se escribe T. Cada magnitud tiene una fórmula dimensional que nos dice el exponente de cada una. La rapidez es longitud entre tiempo, así que es M elevado a 0, L elevado a 1, T elevado a menos 1. La aceleración es longitud entre tiempo al cuadrado, así que es M a la 0, L a la 1, T a la menos 2. Una fórmula correcta debe tener las mismas dimensiones en los dos lados. Y los exponentes también nos dicen cómo convertir unidades.
+
+Miren el tablero. Nuestro ejemplo es comprobar la fórmula del péndulo. La fórmula es g igual a 4 pi al cuadrado por L, dividido entre T al cuadrado. 4 pi al cuadrado es solo un número, así que no tiene dimensiones. El lado derecho es una longitud dividida entre un tiempo al cuadrado. Eso es L a la 1, T a la menos 2, justo las dimensiones de la aceleración. Así que la fórmula es dimensionalmente correcta. Ahora la conversión. 1 centímetro es 0,01 metros, y el segundo no cambia. Entonces 1 centímetro por segundo al cuadrado es 0,01 metros por segundo al cuadrado. Y 980 por 0,01 da 9,8 metros por segundo al cuadrado.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+El tablero muestra una balanza. El platillo izquierdo lleva las dimensiones de la fórmula del ejemplo. El platillo derecho lleva la magnitud que marcan los deslizadores. Los bloques son rojos para la masa, azules para la longitud y verdes para el tiempo. Un bloque relleno es un exponente positivo, y un contorno vacío es un exponente negativo.
+
+Muevan el primer deslizador, el exponente de la masa a. Pónganlo en 1, y el platillo derecho recibe un bloque rojo de masa. Ahora la magnitud es M L T a la menos 2, que es una fuerza, medida en newtons. La balanza se inclina, y el tablero dice que las dimensiones no coinciden. La tarjeta de conversión también cambia: 1 gramo centímetro por segundo al cuadrado es 10 a la menos 5 newtons.
+
+Muevan el segundo deslizador, el exponente de la longitud b. Cada paso pone o quita un bloque azul de longitud, y el tablero nombra la nueva magnitud y su unidad del SI, cuando la conoce.
+
+Muevan el tercer deslizador, el exponente del tiempo c. Cambien menos 2 por menos 1, y la magnitud se vuelve rapidez. La balanza se inclina otra vez. Vuelvan a menos 2, y queda equilibrada: las dimensiones coinciden.
+
+Muevan el último deslizador, el valor en las unidades antiguas. La tarjeta de conversión multiplica su valor por el factor de conversión, y muestra la respuesta en unidades del SI.
+
+La lectura de arriba a la derecha muestra la fórmula del ejemplo y sus dimensiones.
+
+Prueben los otros ejemplos del tablero: pasar de kilómetros por hora a metros por segundo, la presión en una olla exprés y estimar la resistencia del aire en bici.
+
+¿Dónde se usa esto en la vida real? Quienes diseñan aviones, barcos y coches prueban modelos pequeños en túneles de viento y tanques de agua, y luego usan grupos adimensionales para llevar los resultados al tamaño real. Farmacéuticos y enfermeros convierten unidades con cuidado, para que una dosis nunca sea diez veces mayor o menor. Los ingenieros comprueban cada fórmula nueva viendo que los dos lados tengan las mismas dimensiones, y muchos programas científicos controlan las unidades automáticamente.
+
+Aquí tienen un proyecto: comprueben las dimensiones de cinco fórmulas de su libro de texto, o hagan una hoja de conversión de unidades para la cocina de la escuela.
+
+¿Cómo les ayuda esto en su carrera? El análisis dimensional sirve en la física, la ingeniería, la medicina y la ciencia de datos. Y crea un hábito muy útil: revisar si una respuesta tiene sentido antes de confiar en ella.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

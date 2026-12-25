@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore units and dimensional analysis on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Units and Dimensional Analysis in the Physics tab.
+
+Let us start with a puzzle. An old book says the acceleration due to gravity is 980. Our textbook says 9.8. Who is right? Both are. The old book uses centimetres, grams and seconds, and our textbook uses metres, kilograms and seconds. Units matter.
+
+Here is the core idea. Every quantity in mechanics is built from just three basics: mass, written M, length, written L, and time, written T. Each quantity has a dimensional formula that tells us the power of each one. Speed is length per time, so it is M to the power 0, L to the power 1, T to the power minus 1. Acceleration is length per time squared, so it is M to the 0, L to the 1, T to the minus 2. A correct formula must have the same dimensions on both sides. And the powers also tell us how to convert units.
+
+Look at the board. Our example is checking a pendulum formula. The formula is g equals 4 pi squared times L, divided by T squared. 4 pi squared is just a number, so it has no dimensions. The right side is a length divided by a time squared. That is L to the 1, T to the minus 2, exactly the dimensions of acceleration. So the formula is dimensionally correct. Now the conversion. 1 centimetre is 0.01 metres, and the second stays the same. So 1 centimetre per second squared is 0.01 metres per second squared. Then 980 times 0.01 is 9.8 metres per second squared.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The board shows a balance. The left pan holds the dimensions of the example's formula. The right pan holds the quantity set by the sliders. The blocks are red for mass, blue for length and green for time. A filled block means a positive power, and an empty outline means a negative power.
+
+Move the first slider, power of mass a. Set it to 1, and the right pan gets a red mass block. Now the quantity is M L T to the minus 2, which is a force, measured in newtons. The balance tips, and the board says the dimensions do not match. The conversion card changes too: 1 gram centimetre per second squared is 10 to the minus 5 newtons.
+
+Move the second slider, power of length b. Each step adds or removes a blue length block, and the board names the new quantity, and its SI unit, when it knows it.
+
+Move the third slider, power of time c. Change minus 2 to minus 1, and the quantity becomes speed. The balance tips again. Move it back to minus 2, and it balances: the dimensions match.
+
+Move the last slider, value in the old units. The conversion card multiplies your value by the conversion factor, and shows the answer in SI units.
+
+The readout at the top right shows the example's formula and its dimensions.
+
+Try the other examples on the board: converting kilometres per hour to metres per second, pressure in a pressure cooker, and estimating drag on a cyclist.
+
+Where is this used in real life? Aircraft, ship and car designers test small models in wind tunnels and water tanks, then use dimensionless groups to scale the results up to the real size. Pharmacists and nurses convert units carefully, so that a dose is never ten times too big or too small. Engineers check every new formula by making sure both sides have the same dimensions, and software for science often tracks units automatically.
+
+Here is a project you can try: check five formulas from your textbook for matching dimensions, or build a unit conversion sheet for a school kitchen.
+
+How can this help your career? Dimensional analysis supports physics, engineering, medicine and data science. It also builds a powerful habit: sanity-check an answer before you trust it.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
