@@ -1,0 +1,33 @@
+Good morning, class. Today we are going to explore Mean, Median and Mode on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Mean, Median and Mode in the Maths tab.
+
+Let us start with a question. Your class has just written a test. How can you describe the whole class with just one number? We call that number an average. But there are three kinds of average, and each one answers a slightly different question.
+
+The mean is the fair share. Add all the values, then divide by how many values there are. The board writes it as x bar equals the sum of x divided by n. The median is the middle value, once you put all the values in order. The mode is the value that appears most often.
+
+Look at the board. Our example is class test marks. There are 8 marks: 72, 85, 64, 85, 90, 58, 85 and 77. Each mark is a dot on the number line. This picture is called a dot plot, and dots with the same value stack on top of each other.
+
+First, the mean. Add all 8 marks: the sum is 616. Now share equally: 616 divided by 8 is 77. The gold dashed line shows x bar equals 77.
+
+Next, the median. Look at the sorted row below: 58, 64, 72, 77, 85, 85, 85, 90. With 8 values there are two middle ones, the 4th and the 5th, and the board colours them blue. They are 77 and 85. The median is halfway between them: 77 plus 85 is 162, divided by 2 is 81. The blue dashed line shows median equals 81.
+
+Finally, the mode. The mark 85 appears 3 times, more than any other, so the mode is 85. Its dots are circled in red. And the range, the largest minus the smallest, is 90 minus 58, which is 32.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move any value slider, from value 1 to value 8. That dot slides along the number line, and the sorted row reorders itself. Here is a good test. Imagine one student was absent and got 0. Drag value 6 down to 0. The mean drops from 77 to about 69.8, but the median stays at 81. One extreme value pulls the mean a lot, but hardly moves the median. That is why pay surveys often use the median.
+
+Move the slider n, how many values. It uses only the first n values. Set it to 7, and the 77 drops out. The mean is still 77, but now there is one middle value, the 4th, so the median jumps to 85.
+
+The display switch changes the picture. Dot plot is what we have been using. Frequency table turns the values into frequencies, how many times each number appears, and the mean becomes the sum of f times x, divided by the sum of f. The last choice shows grouped data in class intervals. Two sliders, first value and step, set where the table or the first class starts and how wide each step is. In the class marks example they do nothing visible. They belong to the hours of sleep, heights and juice prices examples.
+
+In hours of sleep, 30 students answered: 3 sleep 6 hours, 8 sleep 7 hours, 12 sleep 8 hours, 6 sleep 9 hours, and 1 sleeps 10 hours. The sum of f times x is 234, and 234 divided by 30 gives a mean of 7.8 hours.
+
+Try the other examples too: cricket batting scores, rainfall in a week, shoe sizes in a shop, heights in class intervals, and juice prices as a weighted average.
+
+Where is this used in real life? Teachers find the average mark of a class. Cricket coaches compare batting averages. Weather offices report average rainfall. Shoe shops stock the most common sizes, the mode. Pay surveys often use the median, so a few very high values do not mislead.
+
+Here is a project you can try: survey the hours of sleep in your class and find all three averages. Or find the most common shoe size in class.
+
+How can this help your career? This topic can lead to work in data science, sports, business and science. Most importantly, it teaches a key habit: choose the right average for the question.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

@@ -1,0 +1,33 @@
+Buenos días, clase. Hoy vamos a explorar Media, mediana y moda en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Media, mediana y moda en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. Su clase acaba de hacer un examen. ¿Cómo pueden describir a toda la clase con un solo número? A ese número lo llamamos promedio. Pero hay tres tipos de promedio, y cada uno responde a una pregunta un poco distinta.
+
+La media es el reparto justo. Se suman todos los datos y se divide entre cuántos datos hay. La pizarra lo escribe así: x barra es igual a la suma de x dividida entre n. La mediana es el valor del medio, una vez que ponemos todos los datos en orden. La moda es el valor que más se repite.
+
+Miren la pizarra. Nuestro ejemplo son las notas de un examen. Hay 8 notas: 72, 85, 64, 85, 90, 58, 85 y 77. Cada nota es un punto sobre la recta numérica. Este dibujo se llama diagrama de puntos, y los puntos con el mismo valor se apilan uno sobre otro.
+
+Primero, la media. Sumamos las 8 notas: la suma es 616. Ahora repartimos por igual: 616 dividido entre 8 es 77. La línea dorada punteada muestra x barra igual a 77.
+
+Luego, la mediana. Miren la fila ordenada de abajo: 58, 64, 72, 77, 85, 85, 85, 90. Con 8 datos hay dos en el medio, el cuarto y el quinto, y la pizarra los pinta de azul. Son 77 y 85. La mediana está justo entre ellos: 77 más 85 es 162, dividido entre 2 es 81. La línea azul punteada muestra mediana igual a 81.
+
+Por último, la moda. La nota 85 aparece 3 veces, más que cualquier otra, así que la moda es 85. Sus puntos están rodeados de rojo. Y el rango, el mayor menos el menor, es 90 menos 58, que da 32.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan cualquier deslizador de dato, del dato 1 al dato 8. Ese punto se desliza por la recta, y la fila ordenada se reacomoda. Hagamos una buena prueba. Imaginen que un estudiante faltó y sacó 0. Bajen el dato 6 hasta 0. La media baja de 77 a cerca de 69,8, pero la mediana se queda en 81. Un valor extremo jala mucho la media, pero casi no mueve la mediana. Por eso las encuestas de sueldos suelen usar la mediana.
+
+Muevan el deslizador n, cuántos datos. Usa solo los primeros n datos. Pónganlo en 7, y el 77 sale de la lista. La media sigue siendo 77, pero ahora hay un solo dato en el medio, el cuarto, así que la mediana salta a 85.
+
+El selector de representación cambia el dibujo. El diagrama de puntos es el que hemos usado. La tabla de frecuencias convierte los datos en frecuencias, cuántas veces aparece cada número, y la media pasa a ser la suma de f por x, dividida entre la suma de f. La última opción muestra datos agrupados en intervalos de clase. Dos deslizadores, primer valor y paso, fijan dónde empieza la tabla o la primera clase y qué tan ancho es cada paso. En el ejemplo de las notas no cambian nada visible. Son para los ejemplos de horas de sueño, estaturas y precios de jugo.
+
+En horas de sueño respondieron 30 estudiantes: 3 duermen 6 horas, 8 duermen 7 horas, 12 duermen 8 horas, 6 duermen 9 horas, y 1 duerme 10 horas. La suma de f por x es 234, y 234 dividido entre 30 da una media de 7,8 horas.
+
+Prueben también los otros ejemplos: las carreras de un bateador de críquet, la lluvia de una semana, las tallas de zapatos en una tienda, las estaturas en intervalos de clase, y los precios de jugo como media ponderada.
+
+¿Dónde se usa esto en la vida real? Los docentes calculan la nota media de una clase. Los entrenadores de críquet comparan promedios de bateo. Las oficinas del clima informan la lluvia media. Las zapaterías tienen más de las tallas más comunes, la moda. Las encuestas de sueldos suelen usar la mediana, para que unos pocos valores muy altos no engañen.
+
+Aquí tienen un proyecto: hagan una encuesta de horas de sueño en su clase y hallen los tres promedios. O encuentren la talla de zapato más común de la clase.
+
+¿Cómo les ayuda esto en su carrera? Este tema puede llevar a trabajos en ciencia de datos, deporte, negocios y ciencia. Sobre todo, enseña un hábito clave: elegir el promedio correcto para cada pregunta.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
