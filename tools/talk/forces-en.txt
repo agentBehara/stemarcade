@@ -1,0 +1,23 @@
+Good morning, class. Today we are going to explore forces, pushes and pulls, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Forces: Push, Pull and Their Effects in the Physics tab.
+
+Let us start with a question. Why is a full shopping cart harder to start moving than an empty one? To answer that, we need to understand forces.
+
+A force is simply a push or a pull. A force can start or stop motion. It can change speed, change direction, or change the shape of an object. We measure force in newtons. Look at the board. A person is pushing a shopping cart. The cart has a mass of 20 kilograms, and the push is 30 newtons. The board uses a simple rule: a equals F divided by m. Here a tells us how much the speed changes every second. So a equals 30 divided by 20, which is 1.5 metres per second, every second. That means after 1 second the cart is moving at 1.5 metres per second, and after 2 seconds it is moving at 3 metres per second.
+
+Now let us play with the sliders and watch how the board changes.
+
+Move the first slider, force F. The red arrow behind the cart grows longer when the force is bigger, because forces are drawn as arrows with a size and a direction. Push harder, and the cart rolls further across the board in the same time. The readout at the bottom shows the new value of a, and the speed gained in 1 second.
+
+Move the second slider, mass m. Keep the force the same and make the mass bigger. Now a gets smaller, and the cart moves less. A heavy cart is harder to speed up. Make the mass small, and the same push makes it speed up a lot. That answers our question about the full cart.
+
+On the right of the board there is a sorting panel with two columns: contact force and non-contact force. The example you are looking at lights up. Contact forces act only when objects touch, like a push, a pull, a kick or friction. Non-contact forces act from a distance: magnetic force, electrostatic force, and gravity.
+
+Try the other examples on the board: Kicking a moving football, where the kick changes the ball's direction. Pressing clay or dough, where the force changes the shape, and the clay gets flatter as you push harder. Magnet pulls a toy car, without touching it. Rubbed balloon lifts paper, an electrostatic force. And Apple falling from a tree, where the Earth pulls the apple down with gravity. For the apple, the board also shows its weight: 0.2 kilograms times 9.8 gives 1.96 newtons.
+
+Where are forces used in real life? Forces are at work in almost every job that moves or shapes things. Builders use cranes to lift heavy loads. Car makers test how pushes and pulls change a car's speed. Factories use machines that press metal and plastic into new shapes. Magnets lift scrap metal and help motors spin. Engineers are even testing smarter crane controls that use sensors to stop hanging loads from swinging.
+
+Here is a project you can try: test which shoe soles grip best on the school floor. Or build a model crane from card and string, and see what load it can lift.
+
+How can this help your career? Learning about forces is the first step toward engineering, sports science and design. Most importantly, it teaches you a useful way of thinking. Whenever something moves, stops or changes shape, ask: what is pushing, and what is pulling?
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the football, the clay, the magnet, the balloon and the apple. Then open Play a game on this, and test yourself. Well done, everyone.

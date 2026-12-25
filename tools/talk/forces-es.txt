@@ -1,0 +1,23 @@
+Buenos días, clase. Hoy vamos a explorar las fuerzas, los empujes y los tirones, en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Fuerzas: empujar, tirar y sus efectos en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Por qué cuesta más poner en marcha un carrito de compras lleno que uno vacío? Para responder, necesitamos entender las fuerzas.
+
+Una fuerza es simplemente un empuje o un tirón. Una fuerza puede iniciar o detener un movimiento. Puede cambiar la rapidez, cambiar la dirección o cambiar la forma de un objeto. Medimos la fuerza en newtons. Miren el tablero. Una persona empuja un carrito de compras. El carrito tiene una masa de 20 kilogramos, y el empuje es de 30 newtons. El tablero usa una regla sencilla: a es igual a F dividido entre m. Aquí a nos dice cuánto cambia la rapidez cada segundo. Entonces a es igual a 30 dividido entre 20, que es 1.5 metros por segundo, cada segundo. Eso significa que después de 1 segundo el carrito va a 1.5 metros por segundo, y después de 2 segundos va a 3 metros por segundo.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, fuerza F. La flecha roja detrás del carrito se hace más larga cuando la fuerza es mayor, porque las fuerzas se dibujan como flechas con un tamaño y una dirección. Empujen más fuerte, y el carrito avanza más lejos por el tablero en el mismo tiempo. La lectura de abajo muestra el nuevo valor de a, y la rapidez ganada en 1 segundo.
+
+Muevan el segundo deslizador, masa m. Dejen la fuerza igual y hagan la masa más grande. Ahora a se hace más pequeña, y el carrito se mueve menos. Un carrito pesado es más difícil de acelerar. Hagan la masa pequeña, y el mismo empuje lo acelera mucho. Eso responde nuestra pregunta sobre el carrito lleno.
+
+A la derecha del tablero hay un panel para clasificar, con dos columnas: fuerza de contacto y fuerza sin contacto. El ejemplo que están mirando se ilumina. Las fuerzas de contacto actúan solo cuando los objetos se tocan, como un empuje, un tirón, una patada o la fricción. Las fuerzas sin contacto actúan a distancia: la fuerza magnética, la fuerza electrostática y la gravedad.
+
+Prueben los otros ejemplos del tablero: Patear un balón en movimiento, donde la patada cambia la dirección del balón. Apretar arcilla o masa, donde la fuerza cambia la forma, y la arcilla se aplana más cuanto más fuerte empujan. Un imán atrae un carrito, sin tocarlo. Globo frotado levanta papel, una fuerza electrostática. Y Manzana que cae del árbol, donde la Tierra jala la manzana hacia abajo con la gravedad. Para la manzana, el tablero también muestra su peso: 0.2 kilogramos por 9.8 da 1.96 newtons.
+
+¿Dónde se usan las fuerzas en la vida real? Las fuerzas están presentes en casi todos los trabajos que mueven o dan forma a las cosas. Los constructores usan grúas para levantar cargas pesadas. Los fabricantes de autos prueban cómo los empujes y los tirones cambian la rapidez de un auto. Las fábricas usan máquinas que prensan metal y plástico para darles nuevas formas. Los imanes levantan chatarra y ayudan a girar a los motores. Los ingenieros incluso están probando controles de grúa más inteligentes, con sensores, para que las cargas colgadas no se balanceen.
+
+Aquí tienen un proyecto para probar: averigüen qué suelas de zapato se agarran mejor al piso de la escuela. O construyan una grúa de modelo con cartón e hilo, y vean qué carga puede levantar.
+
+¿Cómo puede ayudar esto a su futuro profesional? Aprender sobre las fuerzas es el primer paso hacia la ingeniería, la ciencia del deporte y el diseño. Y sobre todo, les enseña una forma útil de pensar. Cada vez que algo se mueve, se detiene o cambia de forma, pregúntense: ¿qué está empujando, y qué está tirando?
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el balón, la arcilla, el imán, el globo y la manzana. Luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
