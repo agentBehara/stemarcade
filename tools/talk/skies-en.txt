@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore the Earth, the Moon and the Sun on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Earth, Moon and Sun: Day and Night, Seasons, Phases, Eclipses in the Physics tab.
+
+Let us start with a question. Why do we have long days in June and short days in December? And why does the Moon change its shape every night?
+
+Here is the big idea. The Earth spins once a day, so half of it has day and half has night. It goes round the Sun once a year with its axis tilted 23.4 degrees, and that tilt gives us the seasons. The Moon goes round the Earth every 29.5 days, and we see different parts of its sunlit half. Those are the phases.
+
+Look at the board. It shows a map of the world. The dark part is night, and the bright part is day. The Sun moves across the map as the Earth spins, and the line between day and night sweeps round the globe. The red dot is your place. Our example is day 172 of the year, which is the 21st of June, at latitude 17 degrees north. On this day the noon Sun is overhead at 23.4 degrees north. The board's formula says: noon Sun height h equals 90 degrees minus the difference between your latitude and that latitude. So h equals 90 minus 6.4, which is about 83.6 degrees, almost straight overhead. Daylight lasts about 13 hours. The Sun rises at about half past five in the morning and sets at about half past six in the evening.
+
+Now let us play with the sliders and watch how the board changes.
+
+Move the first slider, day of the year. Go to day 355, in December. The Sun's path moves south, the yellow daylight bar gets shorter, and the noon Sun sits lower in the sky. Around the 20th of March and the 23rd of September, daylight is about 12 hours everywhere. Those are the equinoxes.
+
+Move the second slider, latitude. Move your place north to 66 degrees. In June the daylight becomes very long, and in December very short. Near the poles, summer days hardly end at all.
+
+Move the third slider, Moon's age in days. It goes from 0 to 29.5. Open Phases of the Moon to see it best. At 0 we have a new moon, at about 7 days a first quarter, at about 15 days a full moon, and then the Moon shrinks again. The Sun always lights half of the Moon. Phases are not caused by the Earth's shadow.
+
+Try the other examples by their names on the board: Why we have seasons, Phases of the Moon, Solar eclipse, Lunar eclipse, and Tides at the beach. In the tides example, near full moon and new moon the tides are biggest. These are spring tides. At the quarters they are smallest, called neap tides. One important safety rule: never look at the Sun directly, even during an eclipse. Use certified eclipse glasses or a pinhole projector. A lunar eclipse is safe to watch with bare eyes.
+
+Where is this used in real life? Farmers plan planting by the seasons. Ports and fishers use tide tables. Solar power companies tilt panels to match the Sun's path. Pilots and sailors use the Sun and stars to check direction. Calendars and festivals are set by the Moon's phases. Researchers are also testing underwater turbines that turn tidal currents into clean electricity.
+
+Here is a project you can try: draw the Moon's shape each night for a month. Or model an eclipse with a torch and two balls.
+
+How can this help your career? Learning about the sky can lead to work in astronomy, farming and navigation. Most importantly, it teaches you to find patterns that repeat, every day, every month and every year.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the seasons, the phases, the two eclipses and the tides. Then open Play a game on this, and test yourself. Well done, everyone.

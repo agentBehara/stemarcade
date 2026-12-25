@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar la Tierra, la Luna y el Sol en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Tierra, Luna y Sol: día y noche, estaciones, fases, eclipses en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Por qué en junio los días son largos y en diciembre son cortos? ¿Y por qué la Luna cambia de forma cada noche?
+
+Esta es la gran idea. La Tierra gira sobre sí misma una vez al día, así que una mitad tiene día y la otra mitad tiene noche. Da una vuelta alrededor del Sol cada año con su eje inclinado 23.4 grados, y esa inclinación nos da las estaciones. La Luna da una vuelta alrededor de la Tierra cada 29.5 días, y vemos distintas partes de su mitad iluminada. Esas son las fases.
+
+Miren el tablero. Muestra un mapa del mundo. La parte oscura es la noche, y la parte brillante es el día. El Sol se mueve por el mapa mientras la Tierra gira, y la línea entre el día y la noche recorre el globo. El punto rojo es su lugar. Nuestro ejemplo es el día 172 del año, el 21 de junio, en la latitud 17 grados norte. Ese día el Sol del mediodía está justo encima en los 23.4 grados norte. La fórmula del tablero dice: la altura del Sol al mediodía, h, es igual a 90 grados menos la diferencia entre su latitud y esa latitud. Entonces h es igual a 90 menos 6.4, que es unos 83.6 grados, casi justo encima. La luz del día dura unas 13 horas. El Sol sale hacia las cinco y media de la mañana y se pone hacia las seis y media de la tarde.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, día del año. Vayan al día 355, en diciembre. El camino del Sol se mueve hacia el sur, la barra amarilla de luz del día se acorta, y el Sol del mediodía queda más bajo en el cielo. Hacia el 20 de marzo y el 23 de septiembre, la luz del día dura unas 12 horas en todas partes. Esos son los equinoccios.
+
+Muevan el segundo deslizador, latitud. Lleven su lugar al norte, a 66 grados. En junio la luz del día se hace muy larga, y en diciembre muy corta. Cerca de los polos, los días de verano casi no terminan.
+
+Muevan el tercer deslizador, edad de la Luna en días. Va de 0 a 29.5. Abran Fases de la Luna para verlo mejor. En 0 tenemos luna nueva, hacia los 7 días un cuarto creciente, hacia los 15 días luna llena, y luego la Luna vuelve a menguar. El Sol siempre ilumina la mitad de la Luna. Las fases no las causa la sombra de la Tierra.
+
+Prueben los otros ejemplos por sus nombres en el tablero: Por qué hay estaciones, Fases de la Luna, Eclipse solar, Eclipse lunar, y Mareas en la playa. En el ejemplo de las mareas, cerca de la luna llena y la luna nueva las mareas son más grandes. Son las mareas vivas. En los cuartos son más pequeñas, y se llaman mareas muertas. Una regla de seguridad importante: nunca miren el Sol directamente, ni siquiera durante un eclipse. Usen gafas certificadas para eclipses o un proyector estenopeico. Un eclipse lunar es seguro de ver a simple vista.
+
+¿Dónde se usa esto en la vida real? Los agricultores planean la siembra según las estaciones. Los puertos y los pescadores usan tablas de mareas. Las empresas de energía solar inclinan los paneles para seguir el camino del Sol. Los pilotos y los marineros usan el Sol y las estrellas para comprobar la dirección. Los calendarios y las fiestas se fijan con las fases de la Luna. Los investigadores también están probando turbinas submarinas que convierten las corrientes de marea en electricidad limpia.
+
+Aquí tienen un proyecto para probar: dibujen la forma de la Luna cada noche durante un mes. O hagan un modelo de eclipse con una linterna y dos pelotas.
+
+¿Cómo puede ayudar esto a su futuro profesional? Aprender sobre el cielo puede llevar a trabajos en astronomía, agricultura y navegación. Y sobre todo, les enseña a encontrar patrones que se repiten, cada día, cada mes y cada año.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: las estaciones, las fases, los dos eclipses y las mareas. Luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
