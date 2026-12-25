@@ -1,0 +1,23 @@
+Good morning, class. Today we are going to explore C3, C4 and CAM photosynthesis on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose C3, C4 and CAM Photosynthesis in the Biology tab.
+
+Let us start with a question. On a hot farm, rice and maize grow side by side. They get the same sun, the same soil and the same rain. So why does the maize often grow faster and use less water? The answer is hidden inside their leaves.
+
+Plants build sugar from carbon dioxide using a helper protein called RuBisCO. But RuBisCO has a weakness. In hot weather, it often grabs oxygen by mistake, and wastes carbon. This mistake is called photorespiration. Plants have found three ways to deal with it. C3 plants, like rice and wheat, have no special trick. They fix carbon dioxide straight into a 3-carbon acid. C4 plants, like maize, sugarcane and millets, first make a 4-carbon acid, and pump carbon dioxide into special bundle-sheath cells, so RuBisCO rarely meets oxygen. CAM plants, like cactus and pineapple, open their stomata only at night, to save water.
+
+Look at the board. Our example is rice beside maize on a farm, at 30 degrees Celsius. The board shows a C3 plant. At 30 degrees, it loses about 32 percent of its carbon to photorespiration. So its net photosynthesis is only about 38 percent of the best C4 rate. It also uses about 720 grams of water for every gram of sugar. A C4 plant at the same temperature reaches about 85 percent, and uses only about 360 grams of water.
+
+Now let us play with the sliders, and watch how the board changes.
+
+First, choose the plant type. At the top right, the board draws the pathway. For a C3 plant, carbon dioxide goes into a mesophyll cell, RuBisCO fixes it into the Calvin cycle, and a red label shows the oxygen loss by photorespiration. For a C4 plant, you see two cells. PEP carboxylase catches the carbon dioxide in the mesophyll cell, and the carbon dioxide is pumped into the bundle-sheath cell, where the Calvin cycle runs. For a CAM plant, you see night and day. At night, the stomata are open, and malic acid is stored. By day, the stomata shut, and the stored carbon dioxide feeds the Calvin cycle.
+
+Now move the temperature slider. At the bottom right, three bars compare all three plant types at this temperature: net photosynthesis, and water used per gram of sugar. Make it hotter, and the C3 plant suffers most. At 38 degrees, it loses about 45 percent of its carbon, and its net rate falls to about 11 percent, while the C4 plant stays near 85 percent. Make it cooler, say 20 degrees, and the C3 plant actually does better than the C4 plant. Notice that the CAM plant always uses by far the least water.
+
+Try the other examples on the board: the sugarcane field near a sugar mill, a cactus in the desert at night, wheat in a hot summer, and Opuntia in a hot desert, a xerophyte. That last one shows how desert plants save water, with a thick cuticle, sunken stomata, spines and water-storing cells.
+
+Where is this used in real life? Sugar mills depend on sugarcane, a C4 plant that stays productive in hot, bright fields. Maize and millets are C4 crops valued in warm climates. Wheat and rice are C3 crops that lose carbon to photorespiration in hot weather. Desert farmers and gardeners grow CAM plants such as pineapple, agave and cactus.
+
+Here is a project you can try: grow a C3 plant and a C4 plant on a warm, sunny windowsill, and compare their growth.
+
+How can this help your career? This topic leads to agriculture, plant biology, food security and climate research. It also teaches you a powerful way of thinking: a biochemical pathway can be seen as an engineering solution to a problem.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

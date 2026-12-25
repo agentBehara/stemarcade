@@ -1,0 +1,23 @@
+Buenos días, clase. Hoy vamos a explorar la fotosíntesis C3, C4 y CAM en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Fotosíntesis C3, C4 y CAM en la pestaña de Biología.
+
+Empecemos con una pregunta. En una granja calurosa, el arroz y el maíz crecen uno al lado del otro. Reciben el mismo sol, el mismo suelo y la misma lluvia. Entonces, ¿por qué el maíz suele crecer más rápido y usar menos agua? La respuesta está escondida dentro de sus hojas.
+
+Las plantas fabrican azúcar a partir del dióxido de carbono con una proteína ayudante llamada RuBisCO. Pero la RuBisCO tiene un punto débil. Con calor, a menudo atrapa oxígeno por error, y desperdicia carbono. Este error se llama fotorrespiración. Las plantas han encontrado tres formas de manejarlo. Las plantas C3, como el arroz y el trigo, no tienen ningún truco especial. Fijan el dióxido de carbono directamente en un ácido de 3 carbonos. Las plantas C4, como el maíz, la caña de azúcar y el mijo, primero forman un ácido de 4 carbonos, y bombean el dióxido de carbono hacia unas células especiales de la vaina, así la RuBisCO casi nunca se encuentra con el oxígeno. Las plantas CAM, como el cactus y la piña, abren sus estomas solo de noche, para ahorrar agua.
+
+Miren el tablero. Nuestro ejemplo es arroz junto a maíz en una granja, a 30 grados Celsius. El tablero muestra una planta C3. A 30 grados, pierde cerca del 32 por ciento de su carbono por fotorrespiración. Así que su fotosíntesis neta es solo cerca del 38 por ciento de la mejor tasa C4. Además usa unos 720 gramos de agua por cada gramo de azúcar. Una planta C4 a la misma temperatura llega a cerca del 85 por ciento, y usa solo unos 360 gramos de agua.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Primero, elijan el tipo de planta. Arriba a la derecha, el tablero dibuja la vía. En una planta C3, el dióxido de carbono entra en una célula del mesófilo, la RuBisCO lo fija en el ciclo de Calvin, y una etiqueta roja muestra la pérdida por fotorrespiración. En una planta C4 se ven dos células. La PEP carboxilasa atrapa el dióxido de carbono en la célula del mesófilo, y el dióxido de carbono se bombea hacia la célula de la vaina, donde funciona el ciclo de Calvin. En una planta CAM se ven la noche y el día. De noche los estomas están abiertos y se guarda ácido málico. De día los estomas se cierran, y el dióxido de carbono guardado alimenta el ciclo de Calvin.
+
+Ahora muevan el deslizador de temperatura. Abajo a la derecha, tres barras comparan los tres tipos de planta a esa temperatura: la fotosíntesis neta y el agua usada por gramo de azúcar. Súbanla, y la planta C3 es la que más sufre. A 38 grados pierde cerca del 45 por ciento de su carbono, y su tasa neta baja a cerca del 11 por ciento, mientras la planta C4 sigue cerca del 85 por ciento. Bájenla, por ejemplo a 20 grados, y la planta C3 incluso supera a la C4. Fíjense en que la planta CAM siempre usa muchísima menos agua.
+
+Prueben los otros ejemplos del tablero: el campo de caña cerca de un ingenio, un cactus en el desierto de noche, trigo en un verano caluroso, y el nopal en un desierto caluroso, una xerófita. Este último muestra cómo ahorran agua las plantas del desierto: con una cutícula gruesa, estomas hundidos, espinas y células que almacenan agua.
+
+¿Dónde se usa esto en la vida real? Los ingenios dependen de la caña de azúcar, una planta C4 que sigue produciendo en campos calientes y soleados. El maíz y el mijo son cultivos C4 apreciados en climas cálidos. El trigo y el arroz son cultivos C3 que pierden carbono por fotorrespiración cuando hace calor. Los agricultores y jardineros del desierto cultivan plantas CAM como la piña, el agave y el cactus.
+
+Aquí tienen un proyecto: cultiven una planta C3 y una planta C4 en una ventana cálida y soleada, y comparen su crecimiento.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a la agricultura, la biología vegetal, la seguridad alimentaria y la investigación del clima. Y les enseña una forma de pensar muy útil: una vía bioquímica puede verse como una solución de ingeniería a un problema.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
