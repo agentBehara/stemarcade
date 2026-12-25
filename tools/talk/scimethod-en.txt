@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore how science works, with fair tests and variables, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose How Science Works: Fair Tests and Variables in the Biology tab.
+
+Let us start with a question. Does a plant grow taller if it gets more light? How could we find out for sure, and not just guess?
+
+Science starts with a question. Then we make a prediction, also called a hypothesis: if plants get more light, then they will grow taller. Next we test it fairly. A fair test changes only one thing, measures one thing, and keeps everything else the same. Then we collect data, and draw a conclusion from the evidence. Look at the board. At the top left you can see this cycle: question, prediction, fair test, data and conclusion. The steps light up one by one.
+
+Our example is the school garden. We give a plant 6 hours of light per day, and after 3 weeks we measure its height. The hours of light is the changed variable. The plant height is the measured variable. And we keep the same seeds, the same soil, the same pot and the same water. Those are the controlled variables. We do the trial 3 times and get 12.5, 11.6 and 12.2 centimetres. To find the mean, we add them, which gives 36.3, and divide by 3. The mean is 12.1 centimetres.
+
+Now let us play with the sliders and watch how the board changes.
+
+Move the first slider, the level of the changed variable, from 1 to 10. In the garden, the level is the hours of light. More light, and the lamp on the board shines brighter and the plant grows taller. On the graph at the right, the gold dot moves along the line, which shows the mean result at every level. The line goes up, so our data agrees with the prediction.
+
+Move the second slider, trials, from 1 to 5. The measured card shows each reading, and the mean below it. One reading can be a fluke. More trials give a result you can trust.
+
+Now the third control, test. Switch it from fair to unfair. Now the plants with more light also got more water, and a shower of water appears next to the plant. Two things changed, so we cannot tell which one caused the result. The card turns red and says: not a fair test. The lesson is simple: change only one thing.
+
+Try the other examples by their names on the board: Sports field: drop height and bounce. Kitchen: warm water and dissolving sugar. And Home: towel layers and a spill.
+
+The board also tells a true story. The Indian scientist J. C. Bose built the crescograph to measure very small amounts of plant growth. Careful measuring made his discoveries possible.
+
+Where is this used in real life? Fair testing is how scientists and many companies find out what really works. Farmers test new seeds in fields side by side. Medicine makers test new medicines with careful trials. Shoe makers test grip by changing one thing at a time. App makers try two designs to see which people prefer. Today, members of the public even help scientists collect data, such as bird counts or river health. This is called citizen science.
+
+Here is a project you can try: drop a ball from different heights and measure the bounce. Or test how many towel layers soak up a spill.
+
+How can this help your career? Fair testing can lead to work in science, medicine and engineering. Most importantly, it teaches you scientific temper: trust evidence over rumour, and always ask, how do you know? Change one variable, and keep the rest the same.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the bouncing ball, the dissolving sugar and the towel layers. Then try the practice problems, and test yourself. Well done, everyone.

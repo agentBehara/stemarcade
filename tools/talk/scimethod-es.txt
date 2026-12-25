@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar cómo funciona la ciencia, con pruebas justas y variables, en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Cómo funciona la ciencia: pruebas justas y variables en la pestaña de Biología.
+
+Empecemos con una pregunta. ¿Una planta crece más alta si recibe más luz? ¿Cómo podríamos saberlo con seguridad, y no solo adivinar?
+
+La ciencia empieza con una pregunta. Luego hacemos una predicción, también llamada hipótesis: si las plantas reciben más luz, entonces crecerán más altas. Después la ponemos a prueba de forma justa. Una prueba justa cambia una sola cosa, mide una sola cosa, y mantiene todo lo demás igual. Luego reunimos datos, y sacamos una conclusión a partir de la evidencia. Miren el tablero. Arriba a la izquierda pueden ver este ciclo: pregunta, predicción, prueba justa, datos y conclusión. Los pasos se iluminan uno por uno.
+
+Nuestro ejemplo es el huerto escolar. Le damos a una planta 6 horas de luz al día, y a las 3 semanas medimos su altura. Las horas de luz son la variable que cambia. La altura de la planta es la variable que se mide. Y mantenemos las mismas semillas, la misma tierra, la misma maceta y la misma agua. Esas son las variables controladas. Hacemos el ensayo 3 veces y obtenemos 12.5, 11.6 y 12.2 centímetros. Para hallar la media, los sumamos, lo que da 36.3, y dividimos entre 3. La media es 12.1 centímetros.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, nivel de la variable que cambia, de 1 a 10. En el huerto, el nivel son las horas de luz. Con más luz, la lámpara del tablero brilla más y la planta crece más alta. En la gráfica de la derecha, el punto dorado se mueve sobre la línea, que muestra la media en cada nivel. La línea sube, así que nuestros datos coinciden con la predicción.
+
+Muevan el segundo deslizador, ensayos, de 1 a 5. La tarjeta de lo que se mide muestra cada lectura, y la media debajo. Una sola lectura puede ser una casualidad. Más ensayos dan un resultado en el que se puede confiar.
+
+Ahora el tercer control, prueba. Cámbienlo de justa a injusta. Ahora las plantas con más luz también recibieron más agua, y aparece una ducha de agua junto a la planta. Cambiaron dos cosas, así que no podemos saber cuál causó el resultado. La tarjeta se pone roja y dice: prueba no justa. La lección es sencilla: cambien una sola cosa.
+
+Prueben los otros ejemplos por sus nombres en el tablero: Cancha: altura de caída y rebote. Cocina: agua tibia y azúcar que se disuelve. Y Casa: capas de toalla y un derrame.
+
+El tablero también cuenta una historia real. El científico indio J. C. Bose construyó el crescógrafo para medir cantidades muy pequeñas de crecimiento de las plantas. Medir con cuidado hizo posibles sus descubrimientos.
+
+¿Dónde se usa esto en la vida real? Las pruebas justas son la forma en que los científicos y muchas empresas descubren qué funciona de verdad. Los agricultores prueban semillas nuevas en campos uno al lado del otro. Los fabricantes de medicinas prueban medicinas nuevas con ensayos cuidadosos. Los fabricantes de zapatos prueban el agarre cambiando una cosa a la vez. Los creadores de aplicaciones prueban dos diseños para ver cuál prefiere la gente. Hoy, incluso el público ayuda a los científicos a reunir datos, como conteos de aves o la salud de los ríos. Esto se llama ciencia ciudadana.
+
+Aquí tienen un proyecto para probar: dejen caer una pelota desde distintas alturas y midan el rebote. O prueben cuántas capas de toalla absorben un derrame.
+
+¿Cómo puede ayudar esto a su futuro profesional? Las pruebas justas pueden llevar a trabajos en ciencia, medicina e ingeniería. Y sobre todo, les enseñan el espíritu científico: confiar en la evidencia más que en los rumores, y preguntar siempre, ¿cómo lo sabes? Cambien una variable, y mantengan el resto igual.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la pelota que rebota, el azúcar que se disuelve y las capas de toalla. Luego prueben los Problemas de práctica, y pónganse a prueba. Muy bien hecho, todos.
