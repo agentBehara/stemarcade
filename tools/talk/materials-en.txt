@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore materials around us on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Materials Around Us: Sorting by Properties in the Chemistry tab.
+
+Let us start with a question. Why are windows made of glass, and not of wood? And why is a cooking pan made of metal, and not of paper? The answer is properties.
+
+Every object is made of one or more materials. We sort materials by their properties. Is it shiny or dull? Hard or soft? Does it dissolve in water? Does it let light through? Does it float? These properties decide what each material is used for. Look at the board. We are in the kitchen, testing sugar. We put 20 grams of sugar into 100 millilitres of water and stir. All 20 grams dissolve. Sugar is soluble. In fact, about 200 grams of sugar can dissolve in 100 millilitres of water at room temperature, so 20 grams is easy.
+
+Now let us play with the sliders and watch how the board changes.
+
+The first control is material. You can choose wood, glass, iron, plastic, paper, salt, sugar, sand, cotton or stone. The board then shows that material in the test you have picked, and the list of values shows all its properties at once.
+
+The second control is test. There are six tests: shiny or dull, hard or soft, dissolves in water, lets light through, floats, and the full sorting table. For the light test, a torch shines at the material. Glass is transparent, so most of the light passes through. Plastic is translucent, so some light gets through and the view is blurred. Wood is opaque, so no light gets through. For the shiny test, iron sparkles because it is lustrous, while wood is dull.
+
+The third slider is the amount put in 100 millilitres of water, from 1 to 60 grams. It matters in the dissolve test. Choose sand, and nothing dissolves. The grains simply settle at the bottom, because sand is insoluble. Now choose salt. Only about 36 grams of salt dissolve in 100 millilitres of water. Put in 40 grams, and 36 grams dissolve, while 4 grams settle at the bottom. Only a limited amount of any soluble material can dissolve.
+
+The board also reminds us of two ideas. One material can make many objects: sugar is used for tea, sweets, jam and cakes. And one object can be made of many materials, like a pencil, made of wood and graphite.
+
+Try the other examples by their names on the board: Window: does light pass? Toolbox: shiny or dull? Playground: hard or soft? Pond: float or sink? And the Classroom sorting table.
+
+Where is this used in real life? Every product starts with choosing the right material. Window makers use glass because light passes through it. Cooks choose pans that are good conductors, and handles that are not. Toy makers pick materials that are safe and do not break easily. Packaging companies choose light materials that protect goods. Researchers are even testing packaging grown from mushroom roots and farm waste, which is light and can break down after use.
+
+Here is a project you can try: sort classroom objects as transparent, translucent or opaque. Or test which materials float or sink in a tub of water. Ask an adult before you use anything from the kitchen.
+
+How can this help your career? Knowing materials can lead to work in design, building and science. Most importantly, it teaches you a careful way of thinking: test before you decide.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the window, the toolbox, the playground, the pond and the sorting table. Then try the practice problems, and test yourself. Well done, everyone.
