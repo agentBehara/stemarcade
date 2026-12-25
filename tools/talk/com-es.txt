@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar el Centro de masas en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Centro de masas en la pestaña Física.
+
+Empecemos con una pregunta. ¿Por qué pueden equilibrar una regla sobre un dedo, pero solo en un punto especial? Ese punto es el centro de masas. Todo objeto se equilibra, se vuelca y se mueve como si toda su masa estuviera concentrada en ese único punto.
+
+El centro de masas es un promedio ponderado de las posiciones. La pizarra usa esta fórmula: x cm es igual a m1 por x1, más m2 por x2, más m3 por x3, todo dividido entre m1 más m2 más m3. Las partes más pesadas cuentan más, así que el centro de masas siempre queda más cerca de las partes más pesadas.
+
+Miren la pizarra. Nuestro ejemplo es una regla con monedas. La regla tiene una masa de 20 gramos, y su centro está en la marca de 15 centímetros. Una moneda de 10 gramos está en 5 centímetros, y una moneda de 5 gramos está en 28 centímetros. Primero, multiplicamos cada masa por su posición y sumamos: 10 por 5 es 50, 5 por 28 es 140, y 20 por 15 es 300. Eso da 490. Después, sumamos las masas: 10 más 5 más 20 es 35 gramos. Por último, dividimos: 490 entre 35 es 14 centímetros. Así que si ponen un lápiz bajo la marca de 14 centímetros, la regla se equilibra. La pizarra trabaja en kilogramos y metros, así que muestra 0.14 metros.
+
+Miren la animación. Las masas aparecen una por una, y el marcador blanco y negro del centro de masas se desliza desde la primera moneda hasta su punto final. El apoyo amarillo queda justo debajo.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan los deslizadores de masa, masa 1 y masa 2. Cada 5 gramos más añaden otra moneda a la pila sobre la regla. Hagan más pesada la masa 1, y el marcador del centro de masas se desliza hacia ella. La barra de colores de abajo muestra la parte de la masa total que tiene cada masa. Ahora mismo la regla tiene la parte mayor, cerca del 57 por ciento.
+
+Muevan los deslizadores de posición, posición de la masa 1 y posición de la masa 2. La moneda se desliza a lo largo de la regla, y el punto de equilibrio la sigue.
+
+Masa 3 y posición de la masa 3 corresponden a la propia regla. En la pizarra, la masa de la regla es el pequeño cuadrado marrón en su centro.
+
+La lectura de la esquina muestra la suma de masa por posición, dividida entre la masa total, y la respuesta en metros.
+
+La pizarra tiene más ejemplos. Prueben el balancín con dos niños, donde el apoyo está fijo en 2 metros. El centro de masas está en unos 1.79 metros, así que el balancín se inclina hacia el niño más pesado. Prueben el camión cargado que vuelca, donde el centro de masas está a unos 1.86 metros de altura y el camión vuelca si la carretera se inclina más de unos 28 grados. Y prueben el salto de altura, estilo Fosbury, donde el centro de masas del saltador pasa unos 12 centímetros por debajo del listón mientras el cuerpo se arquea sobre él.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de camiones y autobuses colocan las piezas pesadas abajo para que los vehículos no vuelquen en las curvas cerradas. Los cargadores apilan la carga con lo más pesado abajo. Los diseñadores de barcos ponen el lastre bajo en el casco, y los operadores de grúas comprueban que el centro de masas del conjunto quede sobre la base.
+
+Aquí tienen un proyecto: recorten una figura de cartulina, cuélguenla de dos esquinas distintas y tracen una línea recta hacia abajo desde cada una. Donde se cruzan las líneas está el centro de masas.
+
+¿Cómo les puede ayudar en su carrera? El centro de masas importa en la ingeniería mecánica y civil, la logística y la robótica. Y sobre todo, les enseña un hábito poderoso: reemplazar un objeto complicado por un solo punto sencillo.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el balancín, el camión y el salto Fosbury. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

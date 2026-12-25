@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore the Centre of Mass on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Centre of Mass in the Physics tab.
+
+Let us start with a question. Why can you balance a ruler on one finger, but only at one special spot? That spot is the centre of mass. Every object balances, tips and moves as if all its mass were squeezed into that one point.
+
+The centre of mass is a weighted average of the positions. The board uses this formula: x cm equals m1 times x1, plus m2 times x2, plus m3 times x3, all divided by m1 plus m2 plus m3. Heavier parts count more, so the centre of mass always sits closer to the heavier parts.
+
+Look at the board. Our example is a ruler with coins. The ruler itself has a mass of 20 grams, and its middle is at the 15 centimetre mark. A 10 gram coin sits at 5 centimetres, and a 5 gram coin sits at 28 centimetres. First, multiply each mass by its position and add: 10 times 5 is 50, 5 times 28 is 140, and 20 times 15 is 300. That makes 490. Next, add up the masses: 10 plus 5 plus 20 is 35 grams. Finally, divide: 490 divided by 35 is 14 centimetres. So if you put a pencil under the 14 centimetre mark, the ruler balances. The board works in kilograms and metres, so it shows 0.14 metres.
+
+Watch the animation. The masses appear one at a time, and the black and white centre of mass marker slides from the first coin to its final point. The yellow support sits right under it.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the mass sliders, mass 1 and mass 2. Each extra 5 grams adds one more coin to the stack on the ruler. Make mass 1 heavier, and the centre of mass marker slides towards it. The coloured bar at the bottom shows each mass's share of the total mass. Right now the ruler has the biggest share, about 57 percent.
+
+Move the position sliders, position of mass 1 and position of mass 2. The coin slides along the ruler, and the balance point follows it.
+
+Mass 3 and position of mass 3 belong to the ruler itself. On the board, the ruler's own mass is the small brown square at its middle.
+
+The readout in the corner shows the sum of mass times position, divided by the total mass, and the answer in metres.
+
+The board has more examples. Try the see-saw with two children, where the pivot is fixed at 2 metres. The centre of mass is at about 1.79 metres, so the see-saw tips towards the heavier child. Try the toppling truck load, where the centre of mass is about 1.86 metres high and the truck topples if the road tilts more than about 28 degrees. And try the high jump, the Fosbury flop, where the jumper's centre of mass passes about 12 centimetres below the bar while the body arches over it.
+
+Where is this used in real life? Truck and bus makers keep heavy parts low so the vehicles do not tip over on sharp bends. Loaders stack cargo with the heaviest items at the bottom. Ship designers place ballast low in the hull, and crane operators check that the combined centre of mass stays over the base.
+
+Here is a project you can try: cut a shape out of card, hang it from two different corners, and draw a straight line down from each. Where the lines cross is the centre of mass.
+
+How can this help your career? The centre of mass matters in mechanical and civil engineering, logistics and robotics. Most importantly, it teaches you a powerful habit: replace a complicated object with one simple point.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the see-saw, the truck and the Fosbury flop. Then open Play a game on this, and test yourself. Well done, everyone.
