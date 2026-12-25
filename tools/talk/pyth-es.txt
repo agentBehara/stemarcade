@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar el teorema de Pitágoras en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Teorema de Pitágoras en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. Una escalera está apoyada en una pared. Llega a 4 metros de altura en la pared, y su pie está a 3 metros de la pared. ¿Cuánto mide la escalera? No es fácil medirla mientras está apoyada. Pero podemos calcularla.
+
+La pared y el suelo forman un ángulo recto, de 90 grados. Así que la pared, el suelo y la escalera forman un triángulo rectángulo. En un triángulo rectángulo, c es el lado más largo, el lado opuesto al ángulo recto. El teorema de Pitágoras dice: el cuadrado sobre el lado más largo es igual a la suma de los dos cuadrados más pequeños. En palabras, c al cuadrado es igual a a al cuadrado más b al cuadrado.
+
+Miren el tablero. El lado a es la altura en la pared, 4 metros. El lado b es la distancia del pie a la pared, 3 metros. Miren cómo se llenan los cuadrados sobre los dos lados cortos. 4 al cuadrado es 16. 3 al cuadrado es 9. Los sumamos: 16 más 9 es 25. Ahora sacamos la raíz cuadrada de 25, y c es igual a 5. La escalera mide 5 metros. El tablero también muestra el ángulo con el suelo, unos 53 grados.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, lado a. La escalera llega más alto o más bajo en la pared. El cuadrado sobre el lado a crece o se encoge, y la escalera se alarga o se acorta. Fíjense que c siempre es más largo que a y más largo que b, pero más corto que a más b.
+
+Muevan el segundo deslizador, lado b. El pie de la escalera se aleja de la pared o se acerca. El ángulo con el suelo cambia. Prueben a igual a 8 y b igual a 6. Obtienen c igual a 10. Es la misma forma 3, 4, 5, solo que el doble de grande.
+
+El tercer deslizador, altura h, se usa solo en la caja 3D. En Caja en 3D: diagonal espacial, la caja tiene un piso de 4 metros por 3 metros y una altura de 12 metros. Primero, la diagonal del piso mide 5 metros. Luego usamos Pitágoras otra vez, con 5 y 12, y la diagonal espacial mide 13 metros. Así se comprueba si un palo largo cabe en una caja o en una habitación.
+
+Prueben los otros ejemplos por sus nombres en el tablero: Tamaño de pantalla de TV, Atajo por el parque, Rampa para silla de ruedas, y Demostración: cuatro triángulos en un cuadrado, donde cuatro triángulos iguales se colocan en un cuadrado grande de dos maneras distintas, para mostrar que c al cuadrado es igual a a al cuadrado más b al cuadrado. Hay cientos de demostraciones. El matemático indio Bhaskara también usó piezas reordenadas.
+
+¿Dónde se usa esto en la vida real? El teorema de Pitágoras se usa cada vez que se necesita una distancia que no se puede medir directamente. Los constructores y carpinteros usan la regla 3, 4, 5 para comprobar que las esquinas estén en escuadra. Los ingenieros lo usan para calcular la longitud de rampas, techos y vigas. Las pantallas se venden por la longitud de su diagonal. Los diseñadores de videojuegos lo usan para saber qué tan lejos están dos personajes. Los investigadores incluso están probando robots que imprimen los planos directamente sobre el terreno de las obras, con líneas y ángulos exactos.
+
+Aquí tienen un proyecto para probar: comprueben si las esquinas de su aula están en escuadra, con una cinta métrica y la regla 3, 4, 5. O diseñen una rampa segura para silla de ruedas para un escalón de la escuela.
+
+¿Cómo puede ayudar esto a su futuro profesional? Este tema ayuda en diseño, construcción, gráficos por computadora, y más adelante en matemáticas y física. Y sobre todo, les enseña que un dibujo con ángulos rectos puede revelar una longitud escondida.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la pantalla, el parque, la rampa, la demostración y la caja. Luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.

@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Pythagoras' theorem on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Pythagoras' Theorem in the Maths tab.
+
+Let us start with a question. A ladder leans on a wall. It reaches 4 metres up the wall, and its foot is 3 metres from the wall. How long is the ladder? We cannot easily measure it while it is leaning. But we can calculate it.
+
+The wall and the ground make a right angle, 90 degrees. So the wall, the ground and the ladder make a right-angled triangle. In a right-angled triangle, c is the longest side, the side opposite the right angle. Pythagoras' theorem says: the square on the longest side equals the two smaller squares added together. In words, c squared equals a squared plus b squared.
+
+Look at the board. Side a is the height up the wall, 4 metres. Side b is the foot from the wall, 3 metres. Watch the squares fill in on the two short sides. 4 squared is 16. 3 squared is 9. Add them: 16 plus 9 is 25. Now take the square root of 25, and c equals 5. The ladder is 5 metres long. The board also shows the angle at the ground, about 53 degrees.
+
+Now let us play with the sliders and watch how the board changes.
+
+Move the first slider, side a. The ladder reaches higher or lower up the wall. The square on side a grows or shrinks, and the ladder gets longer or shorter. Notice that c is always longer than a and longer than b, but shorter than a plus b.
+
+Move the second slider, side b. The foot of the ladder moves away from the wall or closer to it. The angle at the ground changes. Try a equals 8 and b equals 6. You get c equals 10. That is the same 3, 4, 5 shape, just twice as big.
+
+The third slider, height h, is used only in the 3D box. In Box in 3D: space diagonal, the box has a 4 metre by 3 metre floor and a height of 12 metres. First the floor diagonal is 5 metres. Then we use Pythagoras again, with 5 and 12, and the space diagonal is 13 metres. That is how to check whether a long pole fits in a box or a room.
+
+Try the other examples by their names on the board: TV screen size, Park shortcut, Wheelchair ramp, and Proof: four triangles in a square, where four equal triangles are arranged in a big square in two different ways, to show that c squared equals a squared plus b squared. There are hundreds of proofs. The Indian mathematician Bhaskara used rearranged pieces too.
+
+Where is this used in real life? Pythagoras' theorem is used whenever people need a distance they cannot measure directly. Builders and carpenters use the 3, 4, 5 rule to check that corners are square. Engineers use it to work out the length of ramps, roofs and support beams. Screens are sold by the length of their diagonal. Game designers use it to find how far apart two characters are. Researchers are even testing robots that print floor plans straight onto building sites, using exact lines and angles.
+
+Here is a project you can try: check whether the corners of your classroom are square, using a measuring tape and the 3, 4, 5 rule. Or design a safe wheelchair ramp for a school step.
+
+How can this help your career? This topic helps in design, construction, computer graphics, and later maths and physics. Most importantly, it teaches you that a picture of right angles can unlock a hidden length.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the TV, the park, the ramp, the proof and the box. Then open Play a game on this, and test yourself. Well done, everyone.
