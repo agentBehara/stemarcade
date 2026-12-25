@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar las Progresiones aritméticas en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Progresiones aritméticas en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. En un estadio, la primera fila tiene 20 asientos, y cada fila de atrás tiene 2 más. ¿Cuántos asientos hay en 15 filas? Podrían contar fila por fila. Pero hay una forma mucho más rápida. Cuando un patrón de números sube o baja con el mismo paso cada vez, lo llamamos progresión aritmética. El primer término es a. El paso es d, la diferencia común.
+
+El tablero usa dos fórmulas. Para cualquier término: a sub n es igual a a más, n menos 1, por d. Para la suma de los primeros n términos: S sub n es igual a n sobre 2, por el primer término más el último.
+
+Miren el tablero. Nuestro ejemplo son las filas de asientos de un estadio. La fila 1 tiene 20 asientos, d es 2, y hay 15 filas. Los términos son 20, 22, 24, 26, 28, y así sigue. Para llegar a la fila 15, dan 14 pasos de 2. Entonces 20 más 14 por 2 da 48 asientos en la última fila. Ahora el total. Emparejen la primera fila con la última: 20 más 48 son 68. Cada pareja suma 68. Quince filas forman 15 sobre 2 parejas, así que 15 dividido entre 2, por 68, da 510 asientos. Un reto: ¿cuántos asientos tendría la fila 25 si el patrón siguiera? a más 24 d, que es 20 más 48, da 68.
+
+Hay dos formas de escribir la regla. La regla recursiva dice: empieza en 20, y cada término es el anterior más 2. La regla explícita dice: a sub n es igual a 20 más, n menos 1, por 2, que es 2 n más 18. Salta directamente a cualquier término, incluso al término 100. Si dibujan el número de término contra el término, una progresión aritmética queda sobre una recta con pendiente d.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero. Cada vez que se reproduce la escena, las filas se construyen una por una, desde abajo.
+
+Muevan el primer deslizador, a, el primer término. La fila de abajo se hace más ancha o más angosta, y cada fila de arriba cambia en la misma cantidad. La etiqueta fila 1 muestra el nuevo valor.
+
+Muevan el segundo deslizador, d, la diferencia común. Cada fila crece en d, y el tablero muestra el paso, más 2, junto a la fila más nueva. Hagan d más grande, y la grada se ensancha rápido. Hagan d negativa, y las filas se encogen al subir. Si un término baja de cero, esa fila se pone roja, porque no puede haber un número negativo de asientos.
+
+Muevan el tercer deslizador, n, el número de términos. Aparecen más filas, y crecen tanto el último término como la suma. La lectura de la esquina muestra la regla recursiva, la regla explícita con sus números, y la suma.
+
+El tablero tiene otros ejemplos: ahorrar un poco más cada semana, donde 50 en la semana 1 y 10 más cada semana llegan a 160 en la semana 12, con 1.260 ahorrados en total; una pila de troncos, donde cada fila hacia arriba tiene un tronco menos; y un taxímetro, donde la tarifa crece lo mismo por cada kilómetro extra. Comparen el taxi con y igual a m x más c: d es la pendiente, y a menos d es la parte fija.
+
+¿Dónde se usa esto en la vida real? Los diseñadores de estadios y teatros agregan el mismo número de asientos en cada fila, y usan la fórmula de la suma para hallar la capacidad total. Los constructores cuentan ladrillos en muros escalonados y tubos o troncos apilados. Los contadores usan la depreciación lineal, que reduce el valor de un bien en la misma cantidad cada año. A veces se supone que la capacidad de una batería baja en una cantidad fija con cada carga, y los investigadores comprueban si eso es realmente cierto.
+
+Aquí tienen un proyecto: cuenten los asientos de cada fila del salón de actos de su escuela, y predigan el total. O planeen un plan de ahorro que crezca una cantidad fija cada semana.
+
+¿Cómo puede ayudar esto a su carrera? Este tema lleva a la contabilidad, la arquitectura, la ingeniería y la informática. Les enseña a reconocer una diferencia constante, y a usarla para saltar directo a la respuesta.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

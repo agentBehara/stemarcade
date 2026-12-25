@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Arithmetic Progressions on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Arithmetic Progressions in the Maths tab.
+
+Let us start with a question. In a stadium, the first row has 20 seats, and every row behind it has 2 more. How many seats are there in 15 rows? You could count row by row. But there is a much faster way. When a number pattern goes up or down by the same step every time, we call it an arithmetic progression, or A P for short. The first term is a. The step is d, the common difference.
+
+The board uses two formulas. For any term: a n equals a plus, n minus 1, times d. For the sum of the first n terms: S n equals n over 2, times the first term plus the last term.
+
+Look at the board. Our example is stadium seat rows. Row 1 has 20 seats, d is 2, and there are 15 rows. The terms go 20, 22, 24, 26, 28, and so on. To reach row 15, you take 14 steps of 2. So 20 plus 14 times 2 gives 48 seats in the last row. Now the total. Pair the first row with the last: 20 plus 48 is 68. Every pair makes 68. Fifteen rows make 15 over 2 pairs, so 15 divided by 2 times 68 gives 510 seats. Here is a challenge: how many seats would row 25 have if the pattern went on? a plus 24 d, which is 20 plus 48, gives 68.
+
+There are two ways to write the rule. The recursive rule says: start at 20, and each term is the one before plus 2. The explicit rule says: a n equals 20 plus, n minus 1, times 2, which is 2 n plus 18. It jumps straight to any term, even term 100. If you plot the term number against the term, an A P lies on a straight line with slope d.
+
+Now let us play with the sliders, and watch how the board changes. Each time the scene plays, the rows build up one by one, from the bottom.
+
+Move the first slider, a, the first term. The bottom row gets wider or narrower, and every row above it shifts by the same amount. The label row 1 shows the new value.
+
+Move the second slider, d, the common difference. Each row grows by d, and the board shows the step, plus 2, next to the newest row. Make d bigger, and the stand gets wide quickly. Make d negative, and the rows shrink as they go up. If a term goes below zero, that row turns red, because you cannot have a negative number of seats.
+
+Move the third slider, n, the number of terms. More rows appear, and the last term and the sum both grow. The readout in the corner shows the recursive rule, the explicit rule with your numbers, and the sum.
+
+The board has other examples too: saving more each week, where 50 in week 1 and 10 extra each week reaches 160 in week 12, with 1,260 saved in all; a stack of logs, where each row up has one log fewer; and a taxi meter, where the fare grows by the same amount for each extra kilometre. Compare the taxi with y equals m x plus c: d is the slope, and a minus d is the fixed part.
+
+Where is this used in real life? Stadium and theatre designers add the same number of seats to each row, and use the sum formula to find total capacity. Builders count bricks in stepped walls and stacked pipes or logs. Accountants use straight-line depreciation, which reduces an asset's value by the same amount each year. Planners sometimes assume battery capacity drops by a steady amount with each charge, and researchers test whether that is really true.
+
+Here is a project you can try: count the seats in each row of your school hall, and predict the total. Or plan a savings scheme that grows by a fixed amount each week.
+
+How can this help your career? This topic leads to accounting, architecture, engineering and computer science. It teaches you to spot a constant difference, and to use it to jump straight to the answer.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
