@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar la resistencia de un cable en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Resistencia de un cable en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Por qué un alargador largo y delgado se calienta cuando alimenta una estufa grande? La respuesta es la resistencia. La resistencia nos dice cuánto frena un cable el paso de la electricidad. La medimos en ohmios.
+
+La resistencia de un cable depende de tres cosas: de qué material está hecho, cuánto mide y qué tan grueso es. La regla es R igual a rho por L dividido entre A. Aquí rho es la resistividad del material, L es la longitud y A es la sección, el área del extremo cortado del cable. Un cable más largo resiste más. Un cable más grueso resiste menos.
+
+Miren el tablero. Nuestro ejemplo es un alargador. Su cable de cobre mide 20 metros, y su extremo cortado tiene un área de 0,75 milímetros cuadrados. El cobre tiene una resistividad de 1,7 por 10 elevado a menos 8 ohmios metro. Entonces R es igual a 1,7 por 10 a la menos 8, por 20, dividido entre 0,75 por 10 a la menos 6. Eso da unos 0,453 ohmios. Si pasan 10 amperios por este alargador, pierde 4,53 voltios y convierte unos 45 vatios en calor. Por eso se calienta.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Muevan el primer deslizador, la resistividad rho. El cable cambia de color según el material más cercano, como cobre, aluminio, hierro o nicromo. Miren los pequeños electrones azules. Con una resistividad alta se mueven más despacio y tiemblan más, y todos los números del gráfico de barras crecen, porque R sube al mismo ritmo que rho.
+
+Muevan el segundo deslizador, la longitud L. El cable del tablero se estira o se acorta. Si duplican la longitud, la resistencia se duplica, a 0,907 ohmios. Los electrones tienen un camino más largo que recorrer.
+
+Muevan el tercer deslizador, la sección A. El cable se vuelve más grueso o más delgado. Si duplican el área, la resistencia se reduce a la mitad, a 0,227 ohmios. Un cable grueso es como una carretera ancha con espacio para más tráfico.
+
+Ahora el último deslizador, la temperatura T. Miren la cuarta barra del gráfico. En los metales, la resistencia sube cuando se calientan. En el cobre sube unas 0,0039 veces su valor por cada grado. La lectura lo muestra así: R a la temperatura T es igual a R por 1 más alfa por T menos 20.
+
+El gráfico de barras de la derecha compara este cable, el mismo cable el doble de largo, el mismo cable el doble de grueso, y el cable a la temperatura que eligieron.
+
+Prueben los otros ejemplos del tablero: cable grueso o delgado en el laboratorio, la resistencia de un calefactor, el cable del tendido eléctrico y el filamento del faro del coche, caliente y frío.
+
+¿Dónde se usa esto en la vida real? Las compañías eléctricas usan cables gruesos de aluminio o cobre para que las líneas largas pierdan menos energía en forma de calor. Los electricistas eligen cables más gruesos para cargas grandes, como estufas y aires acondicionados, y los alargadores tienen una corriente segura indicada. Las resistencias de los calefactores y de las tostadoras usan aleaciones de alta resistividad a propósito, para que se calienten. Las resistencias de precisión usan materiales cuya resistencia casi no cambia con la temperatura. Los investigadores incluso prueban cables superconductores, que llevan corriente casi sin resistencia cuando se enfrían a temperaturas muy bajas. Recuerden: nunca sobrecarguen un alargador, y el trabajo con la red eléctrica es solo para electricistas con licencia.
+
+Aquí tienen un proyecto: dibujen líneas de lápiz de distintas longitudes y anchos en un papel, y midan su resistencia con un multímetro. Las líneas largas resisten más; las anchas resisten menos.
+
+¿Cómo les ayuda esto en su carrera? La resistividad lleva a la ingeniería eléctrica, la ciencia de materiales y la electrónica. Y les enseña una forma de pensar muy útil: la forma y el material importan los dos.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben todos los ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore the resistance of a wire on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Resistance of a Wire in the Physics tab.
+
+Let us start with a question. Why does a long, thin extension cord feel warm when it powers a big heater? The answer is resistance. Resistance tells us how much a wire holds back the flow of electricity. We measure it in ohms.
+
+A wire's resistance depends on three things: what it is made of, how long it is, and how thick it is. The rule is R equals rho times L divided by A. Here rho is the resistivity of the material, L is the length, and A is the cross-section area, the area of the cut end of the wire. A longer wire resists more. A thicker wire resists less.
+
+Look at the board. Our example is an extension cord. Its copper wire is 20 metres long, and its cut end has an area of 0.75 square millimetres. Copper has a resistivity of 1.7 times 10 to the power minus 8 ohm metres. So R equals 1.7 times 10 to the minus 8, times 20, divided by 0.75 times 10 to the minus 6. That gives about 0.453 ohms. If 10 amperes flow through this cord, it loses 4.53 volts and turns about 45 watts into heat. That is why the cord gets warm.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, resistivity rho. The wire changes colour to match the closest material, such as copper, aluminium, iron or nichrome. Watch the little blue electrons. With a high resistivity they move more slowly and jiggle more, and every number on the bar chart grows, because R goes up in step with rho.
+
+Move the second slider, length L. The wire on the board stretches longer or shrinks. Double the length, and the resistance doubles, to 0.907 ohms. The electrons have a longer road to travel.
+
+Move the third slider, cross-section A. The wire gets fatter or thinner. Double the area, and the resistance halves, to 0.227 ohms. A thick wire is like a wide road with room for more traffic.
+
+Now the last slider, temperature T. Watch the fourth bar in the chart. For metals, resistance rises as they get hotter. For copper it goes up by about 0.0039 of its value for every degree. The readout shows this as R at temperature T equals R times 1 plus alpha times T minus 20.
+
+The bar chart on the right compares this wire, the same wire twice as long, the same wire twice as thick, and the wire at your chosen temperature.
+
+Try the other examples on the board: thick versus thin wire in the lab, the heater coil, the power line cable, and the car headlamp filament, hot versus cold.
+
+Where is this used in real life? Power companies use thick aluminium or copper cables so long lines lose less energy as heat. Electricians choose thicker wires for heavy loads such as heaters and air conditioners, and extension cords are rated for a safe current. Heater coils and toaster elements use alloys with high resistivity on purpose, so they get hot. Precise resistors use materials whose resistance hardly changes with temperature. Researchers are even testing superconducting cables, which carry current with almost no resistance when they are cooled to very low temperatures. Remember, never overload a cord, and work on mains wiring is only for licensed electricians.
+
+Here is a project you can try: draw pencil lines of different lengths and widths on paper, and measure their resistance with a meter. Long lines resist more, wide lines resist less.
+
+How can this help your career? Resistivity leads to electrical engineering, materials science and electronics. It also teaches you a powerful way of thinking: shape and material both matter.
+
+So, keep exploring on stemarcade dot org slash teach. Try all the examples, then try the practice problems, and test yourself. Well done, everyone.
