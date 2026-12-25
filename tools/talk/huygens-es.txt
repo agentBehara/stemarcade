@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar el Principio de Huygens y frentes de onda en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Principio de Huygens y frentes de onda en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Por qué una piscina siempre parece menos profunda de lo que es? La respuesta es que la luz se desvía al entrar en el agua. Christiaan Huygens explicó por qué, con una idea preciosa y sencilla. Un frente de onda es una línea que une las partes de una onda que van al paso. Cada punto de un frente de onda actúa como una pequeña fuente nueva, y lanza ondas diminutas llamadas ondículas. El nuevo frente de onda es la línea que toca todas esas ondículas. Si la onda se frena en un material nuevo, las ondículas son más pequeñas allí, y por eso el frente gira.
+
+De esta idea sale la ley de Snell: seno de i dividido por seno de r es igual a v uno dividido por v dos, que es igual a n dos dividido por n uno. Aquí i es el ángulo de incidencia, r es el ángulo de refracción, v es la velocidad de la luz, y n es el índice de refracción, que nos dice cuánto frena un material a la luz.
+
+Miren el tablero. Nuestro ejemplo es la luz del sol entrando en una piscina. Viaja por el aire, con índice 1, y llega al agua, con índice 1,33, a 40 grados de la normal. El seno de 40 grados es aproximadamente 0,643. Dividimos entre 1,33 y obtenemos un seno de r de aproximadamente 0,483, así que r es aproximadamente 28,9 grados. La luz se acerca a la normal. Su velocidad baja de 3 por 10 elevado a 8 metros por segundo a unos 2,256 por 10 elevado a 8. La frecuencia, unos 5,45 por 10 elevado a 14 hercios, no cambia en la frontera, así que la longitud de onda tiene que encogerse, de 550 nanómetros a unos 413,5 nanómetros.
+
+Ahora juguemos con los controles deslizantes, y miremos cómo cambia el tablero.
+
+El primer control es el frente llega a. Elijan otro medio, y los frentes de onda azules siguen hacia el segundo material. Elijan un espejo, y la mitad de abajo se convierte en un espejo gris. Las ondículas ahora vuelven hacia arriba a la misma velocidad, los frentes reflejados verdes salen con el mismo ángulo, y la lectura dice r igual a i.
+
+Muevan el ángulo de incidencia i. Los frentes de onda dorados y el rayo se inclinan, y las etiquetas de los ángulos se actualizan. Miren la construcción: el frente A B, las ondículas que crecen desde puntos a lo largo de A C, y el nuevo frente C E. Con i igual a 0, el tablero dice que la luz sigue recto.
+
+Muevan el índice de refracción n uno. La zona de arriba se vuelve de un color más intenso. Si n uno es mayor que n dos, la luz se acelera y se aleja de la normal. Pasen el ángulo crítico y el seno de r sería mayor que 1. El tablero muestra reflexión total interna, y los frentes de onda rebotan.
+
+Muevan el índice de refracción n dos. Los frentes de onda azules bajo la frontera se juntan más, porque allí la onda es más lenta, y el rayo se acerca más a la normal.
+
+Muevan la longitud de onda. El dibujo sigue igual, pero en la lista de valores cambian la longitud de onda uno, la longitud de onda dos y la frecuencia.
+
+Prueben los otros ejemplos del tablero: luz reflejada en el espejo del baño, láser en un bloque de vidrio en el laboratorio escolar, y luz dentro de una fibra óptica. Nunca miren a un láser ni lo apunten a nadie.
+
+¿Dónde se usa esto en la vida real? Los ingenieros ópticos usan las ideas de frentes de onda para diseñar lentes, fibras y sistemas láser. Los ingenieros de antenas combinan muchas antenas pequeñas para que sus ondas se sumen en un haz dirigido en una sola dirección. Los ingenieros acústicos diseñan salas de conciertos y conjuntos de sonar de la misma manera, y los sismólogos siguen cómo se desvían los frentes de onda de un terremoto a través de las capas de roca.
+
+Aquí tienen un proyecto para probar: hagan ondas circulares y planas en una bandeja con agua y fotografíenlas, o dibujen ondículas con un compás para modelar la refracción.
+
+¿Cómo les ayuda esto en su carrera? Apoya la óptica, las telecomunicaciones, la acústica y la geofísica. También les enseña a explicar grandes patrones sumando muchas partes sencillas.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben el ejemplo de la fibra óptica, donde la luz queda atrapada por reflexión total interna. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

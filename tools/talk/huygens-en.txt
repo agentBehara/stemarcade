@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Huygens' Principle and Wavefronts on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Huygens' Principle and Wavefronts in the Physics tab.
+
+Let us start with a question. Why does a swimming pool always look shallower than it really is? The answer is that light bends when it enters water. Christiaan Huygens explained why, with a beautifully simple idea. A wavefront is a line joining the parts of a wave that are in step. Every point on a wavefront acts like a tiny new source, and sends out small ripples called wavelets. The new wavefront is the line that touches all of those wavelets. If the wave slows down in a new material, the wavelets are smaller there, and so the wavefront turns.
+
+From this idea we get Snell's law: sine of i divided by sine of r equals v one divided by v two, which equals n two divided by n one. Here i is the angle of incidence, r is the angle of refraction, v is the speed of light, and n is the refractive index, which tells us how much a material slows light down.
+
+Look at the board. Our example is sunlight entering a swimming pool. It travels in air, with index 1, and meets water, with index 1.33, at 40 degrees from the normal. The sine of 40 degrees is about 0.643. Divide by 1.33 and we get a sine of r of about 0.483, so r is about 28.9 degrees. The light bends towards the normal. Its speed falls from 3 times 10 to the power 8 metres per second to about 2.256 times 10 to the power 8. The frequency, about 5.45 times 10 to the power 14 hertz, does not change at the boundary, so the wavelength must shrink, from 550 nanometres to about 413.5 nanometres.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The first control is wavefront meets. Choose a new medium, and blue wavefronts carry on into the second material. Choose a mirror, and the lower half turns into a grey mirror. The wavelets now spread back up at the same speed, the green reflected wavefronts leave at the same angle, and the readout says r equals i.
+
+Move the angle of incidence i. The gold wavefronts and ray tilt, and the angle labels update. Watch the construction: wavefront A B, wavelets growing from points along A C, and the new wavefront C E. At i equals 0, the board says the light goes straight on.
+
+Move refractive index n one. The top area gets deeper in colour. If n one is bigger than n two, the light speeds up and bends away from the normal. Go past the critical angle and sine of r would be more than 1. The board shows total internal reflection, and the wavefronts bounce back.
+
+Move refractive index n two. The blue wavefronts below the boundary squeeze closer together, because the wave is slower there, and the ray bends more towards the normal.
+
+Move the wavelength slider. The picture stays the same, but in the list of values, wavelength one, wavelength two and the frequency all change.
+
+Try the other examples on the board: light reflected by a bathroom mirror, a laser into a glass block in the school lab, and light inside an optical fibre. Never look into a laser or point it at anyone.
+
+Where is this used in real life? Optical engineers use wavefront ideas to design lenses, fibres and laser systems. Antenna engineers combine many small antennas so that their waves add up into a beam aimed in one direction. Acoustic engineers design concert halls and sonar arrays the same way, and seismologists trace how earthquake wavefronts bend through rock layers.
+
+Here is a project you can try: make circular and plane ripples in a water tray and photograph them, or draw wavelets with a compass to model refraction.
+
+How can this help your career? It supports optics, telecommunications, acoustics and geophysics. It also teaches you to explain big patterns by adding up many simple parts.
+
+So, keep exploring on stemarcade dot org slash teach. Try the optical fibre example, where the light is trapped by total internal reflection. Then open Play a game on this, and test yourself. Well done, everyone.
