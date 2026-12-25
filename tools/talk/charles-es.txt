@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Ley de Charles en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Ley de Charles en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Por qué sube un globo aerostático cuando el piloto enciende el quemador? La respuesta está en una regla sencilla sobre los gases. Cuando un gas se calienta, se expande. Cuando se enfría, se encoge. Esta es la ley de Charles, y funciona para la misma cantidad de gas a la misma presión.
+
+El tablero la escribe así: V uno dividido entre T uno es igual a V dos dividido entre T dos. V es el volumen y T es la temperatura. Pero hay una regla importante. La temperatura debe estar en kelvin, no en grados Celsius. Para pasar a kelvin, sumen 273 al número en Celsius. Cero kelvin, que es menos 273 grados Celsius, es lo más frío que algo puede estar. Lo llamamos cero absoluto.
+
+Miren el tablero. Nuestro ejemplo es un globo aerostático. Contiene 1.000 litros de aire a 20 grados Celsius, y el quemador lo calienta a 100 grados Celsius. Primero, pasamos a kelvin: 20 más 273 son 293 kelvin, y 100 más 273 son 373 kelvin. Ahora el nuevo volumen: 1.000 por 373, dividido entre 293, da unos 1.273 litros. Así que el aire se expande a 1,273 veces su volumen inicial. Y fíjense: V dividido entre T sigue igual, unos 3,413 litros por kelvin, antes y después.
+
+Aquí va una pregunta trampa. Si duplicamos la temperatura en Celsius, ¿se duplica el volumen? No. Solo al duplicar la temperatura en kelvin se duplica el volumen.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero. La escena se repite en bucle. La temperatura sube del valor inicial al nuevo, se detiene y luego vuelve a enfriarse. Miren cómo cambian juntos el termómetro de la izquierda y la etiqueta V debajo del dibujo.
+
+Muevan el primer deslizador, volumen inicial V uno. En el globo, el círculo blanco punteado es la porción de aire de adentro, con sus moléculas en movimiento. Un volumen inicial mayor da también un volumen nuevo mayor, en la misma proporción. El cambio de volumen, por 1,273, no cambia, pero el número V dividido entre T arriba de la gráfica sí cambia.
+
+Muevan el segundo deslizador, temperatura inicial T uno. Esto mueve el punto 1 a lo largo de la recta de la gráfica. Si empiezan más fríos, el mismo calentamiento hasta 100 grados da un cambio mayor, porque la razón en kelvin es mayor.
+
+Muevan el tercer deslizador, temperatura nueva T dos. Súbanla, y la llama del quemador crece, las moléculas se mueven más rápido, y el punto rojo sube por la recta. Pónganla más baja que T uno, y el gas se encoge. Miren bien la gráfica. Si siguen hacia atrás la parte punteada de la recta, apunta a menos 273 grados Celsius, el punto verde del cero absoluto.
+
+El tablero tiene otros ejemplos: un globo en el congelador, que al sacarlo se ve blando y arrugado; una llanta de auto en un día caluroso, que casi no puede estirarse, así que su presión sube de unos 320 a unos 358 kilopascales; y el pan que sube en el horno, donde las burbujas de gas de la masa se expanden. Un buen hábito de seguridad: revisen la presión de las llantas cuando están frías.
+
+¿Dónde se usa esto en la vida real? Los pilotos de globos calientan el aire de adentro para que se expanda, sea menos denso y eleve el globo. Los fabricantes de llantas advierten que la presión sube en días calurosos. Los panaderos cuentan con que las burbujas de gas se expandan en el horno para que el pan suba. Los diseñadores de globos meteorológicos tienen en cuenta que el gas se encoge en el aire frío de las alturas. Los investigadores vuelan globos de gran altitud para la ciencia, el clima y la vigilancia de incendios forestales.
+
+Aquí tienen un proyecto: metan un globo en el congelador y comparen su tamaño. O anoten el volumen de una jeringa sellada en agua fría y en agua tibia del grifo, y grafiquen volumen frente a temperatura para encontrar el cero absoluto.
+
+¿Cómo puede ayudar esto a su carrera? La ley de Charles lleva a la física, la química, la meteorología y la ingeniería. También les enseña a usar la escala kelvin y a reconocer gráficas en línea recta.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

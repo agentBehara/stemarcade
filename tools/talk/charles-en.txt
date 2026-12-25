@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Charles's Law on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Charles's Law in the Chemistry tab.
+
+Let us start with a question. Why does a hot-air balloon rise when the pilot lights the burner? The answer is in a simple rule about gases. When a gas is warmed, it expands. When it is cooled, it shrinks. This is Charles's law, and it works for the same amount of gas at the same pressure.
+
+The board writes it like this: V one divided by T one equals V two divided by T two. V is the volume, and T is the temperature. But there is one important rule. The temperature must be in kelvin, not in degrees Celsius. To get kelvin, add 273 to the Celsius number. Zero kelvin, which is minus 273 degrees Celsius, is the coldest anything can ever be. We call it absolute zero.
+
+Look at the board. Our example is a hot-air balloon. It holds 1,000 litres of air at 20 degrees Celsius, and the burner warms it to 100 degrees Celsius. First, change to kelvin: 20 plus 273 is 293 kelvin, and 100 plus 273 is 373 kelvin. Now the new volume: 1,000 times 373, divided by 293, gives about 1,273 litres. So the air expands to 1.273 times its start. And notice: V divided by T stays the same, about 3.413 litres per kelvin, before and after.
+
+Here is a trick question. If you double the Celsius temperature, does the volume double? No. Only doubling the kelvin temperature doubles the volume.
+
+Now let us play with the sliders, and watch how the board changes. The scene plays in a loop. The temperature warms from the start value to the new value, rests, and then cools back. Watch the thermometer on the left, and the V label under the picture, change together.
+
+Move the first slider, start volume V one. In the balloon, the dashed white circle is the parcel of air inside, with its moving molecules. A bigger start volume gives a bigger new volume too, in the same proportion. The volume change, times 1.273, does not change, but the number V divided by T at the top of the graph does.
+
+Move the second slider, start temperature T one. This moves point 1 along the straight line on the graph. If you start colder, the same warming to 100 degrees gives a bigger change, because the kelvin ratio is bigger.
+
+Move the third slider, new temperature T two. Raise it, and the burner flame grows, the molecules move faster, and the red dot slides up the line. Set it lower than T one, and the gas shrinks instead. Look at the graph carefully. The straight line, if you follow the dashed part backwards, points to minus 273 degrees Celsius, the green dot at absolute zero.
+
+The board has other examples too: a balloon in a freezer, which looks soft and wrinkled when you take it out; a car tyre on a hot day, where the tyre can hardly stretch, so its pressure rises from about 320 to about 358 kilopascals; and bread rising in the oven, where gas bubbles in the dough expand. A good safety habit: check tyre pressure when the tyres are cold.
+
+Where is this used in real life? Hot-air balloon pilots heat the air inside so it expands, becomes less dense and lifts the balloon. Tyre makers warn drivers that pressure rises on hot days. Bakers rely on gas bubbles expanding in the oven so bread rises. Weather balloon designers allow for gas shrinking in the cold upper air. Researchers are flying high-altitude balloons for science, weather and wildfire watching.
+
+Here is a project you can try: put a balloon in a freezer and compare its size. Or record a sealed syringe's volume in cold and in warm tap water, and plot volume against temperature to find absolute zero.
+
+How can this help your career? Charles's law leads to physics, chemistry, meteorology and engineering. It also teaches you to use the kelvin scale, and to spot straight-line graphs.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
