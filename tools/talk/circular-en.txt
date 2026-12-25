@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Circular Motion on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Circular Motion in the Physics tab.
+
+Let us start with a question. Why do road signs ask drivers to slow down before a sharp bend?
+
+Here is the idea. To go round a circle, something must keep pulling the object towards the centre. Without that pull, it would fly off in a straight line. This pull is called the centripetal force. Even when the speed stays the same, the direction of the velocity keeps turning, so there is an acceleration, always pointing to the centre. The board uses this formula: F equals m times v squared, divided by r. Here F is the centripetal force in newtons, m is the mass in kilograms, v is the speed in metres per second, and r is the radius of the circle in metres.
+
+Look at the board. Our example is a car on a curved road. The car has a mass of 1,000 kilograms. It drives round the bend at 15 metres per second, on a circle of radius 50 metres. First, v squared: 15 times 15 is 225. Next, multiply by the mass: 1,000 times 225 is 225,000. Finally, divide by the radius: 225,000 divided by 50 gives 4,500 newtons. That is the force needed, always pointing to the centre. The acceleration is v squared divided by r, which is 225 divided by 50, or 4.5 metres per second per second. That is about 0.459 times the pull of gravity. One round of the circle takes about 20.9 seconds.
+
+On the board, one arrow points from the car to the centre. That is the force F. The other arrow points along the road, at a tangent to the circle. That is the velocity v. The readout in the corner shows the formula with your numbers. The label on the road tells us where the force comes from: friction from the road. On a wet or oily road there is less friction, so the car may skid straight on. Banked roads help.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass m. The car does not move any faster or slower, but the force in the readout grows in step with the mass. Double the mass, and the force doubles.
+
+Move the second slider, speed v. The car goes round the circle faster, and the velocity arrow grows. The force grows much faster, because the speed is squared. Double the speed to 30 metres per second, and the force becomes four times bigger: 18,000 newtons. The graph on the right shows this curve: at v the force is F, and at 2 v it is 4 F. Note that the arrows on the board use a squeezed scale, so the force arrow grows longer, but not four times longer. Read the numbers to see the full change.
+
+Move the last slider, radius r. The circle on the board grows, and the car takes longer to go round. A bigger radius means a gentler bend. Double the radius at the same speed, and the force halves, to 2,250 newtons. That is why sharp bends, with a small radius, are the most dangerous.
+
+The board has other examples too: a merry-go-round, a satellite in orbit, where gravity supplies the force, a spin dryer, a banked race track, and a roller-coaster loop.
+
+Where is this used in real life? Road and railway builders bank curves, so part of the normal force pushes vehicles towards the centre, and they set safe speed limits for each bend. Roller-coaster designers shape loops so riders feel safe forces. Washing machine makers use spin cycles to throw water out of clothes, and labs spin samples in centrifuges to separate them.
+
+Here is a project you can try: build a paper roller-coaster loop for marbles.
+
+How can this help your career? Circular motion supports civil and mechanical engineering, transport safety and space science. It teaches you a useful habit: whenever something moves in a curve, look for the force pointing to the centre.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar el Movimiento circular en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Movimiento circular en la pestaña Física.
+
+Empecemos con una pregunta. ¿Por qué las señales de tráfico piden a los conductores que frenen antes de una curva cerrada?
+
+Esta es la idea. Para dar vueltas en un círculo, algo tiene que tirar del objeto hacia el centro todo el tiempo. Sin ese tirón, saldría disparado en línea recta. Ese tirón se llama fuerza centrípeta. Aunque la rapidez no cambie, la dirección de la velocidad sigue girando, así que hay una aceleración, siempre hacia el centro. La pizarra usa esta fórmula: F es igual a m por v al cuadrado, dividido entre r. Aquí F es la fuerza centrípeta en newtons, m es la masa en kilogramos, v es la rapidez en metros por segundo, y r es el radio del círculo en metros.
+
+Miren la pizarra. Nuestro ejemplo es un coche en una curva. El coche tiene una masa de 1.000 kilogramos. Toma la curva a 15 metros por segundo, sobre un círculo de 50 metros de radio. Primero, v al cuadrado: 15 por 15 es 225. Después, multiplicamos por la masa: 1.000 por 225 es 225.000. Por último, dividimos entre el radio: 225.000 dividido entre 50 da 4.500 newtons. Esa es la fuerza necesaria, siempre hacia el centro. La aceleración es v al cuadrado dividido entre r, es decir, 225 dividido entre 50, o 4,5 metros por segundo al cuadrado. Eso es cerca de 0,459 veces la atracción de la gravedad. Una vuelta completa tarda unos 20,9 segundos.
+
+En la pizarra, una flecha va del coche hacia el centro. Esa es la fuerza F. La otra flecha apunta a lo largo de la carretera, tangente al círculo. Esa es la velocidad v. La lectura de la esquina muestra la fórmula con sus números. La etiqueta sobre la carretera nos dice de dónde sale la fuerza: del rozamiento de la carretera. En una carretera mojada o con aceite hay menos rozamiento, y el coche puede seguir recto y derrapar. Las curvas con peralte ayudan.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, masa m. El coche no va ni más rápido ni más lento, pero la fuerza en la lectura crece al mismo ritmo que la masa. Si duplican la masa, la fuerza se duplica.
+
+Muevan el segundo deslizador, rapidez v. El coche da la vuelta más deprisa, y la flecha de la velocidad crece. La fuerza crece mucho más rápido, porque la rapidez va al cuadrado. Dupliquen la rapidez hasta 30 metros por segundo, y la fuerza se hace cuatro veces mayor: 18.000 newtons. La gráfica de la derecha muestra esta curva: con v la fuerza es F, y con 2 v es 4 F. Fíjense en que las flechas de la pizarra usan una escala comprimida, así que la flecha de la fuerza se alarga, pero no cuatro veces. Lean los números para ver el cambio completo.
+
+Muevan el último deslizador, radio r. El círculo de la pizarra crece, y el coche tarda más en dar la vuelta. Un radio mayor significa una curva más suave. Si duplican el radio con la misma rapidez, la fuerza se reduce a la mitad, a 2.250 newtons. Por eso las curvas cerradas, de radio pequeño, son las más peligrosas.
+
+La pizarra tiene otros ejemplos: un tiovivo, un satélite en órbita, donde la gravedad pone la fuerza, el centrifugado de la lavadora, una pista con peralte, y el rizo de una montaña rusa.
+
+¿Dónde se usa esto en la vida real? Quienes construyen carreteras y vías de tren peraltan las curvas, para que parte de la fuerza normal empuje a los vehículos hacia el centro, y fijan límites de velocidad seguros para cada curva. Los diseñadores de montañas rusas dan forma a los rizos para que las fuerzas sean seguras. Los fabricantes de lavadoras usan el centrifugado para sacar el agua de la ropa, y los laboratorios hacen girar muestras en centrífugas para separarlas.
+
+Aquí tienen un proyecto: construyan con papel un rizo de montaña rusa para canicas.
+
+¿Cómo puede ayudarles esto en su carrera? El movimiento circular sirve de base para la ingeniería civil y mecánica, la seguridad del transporte y las ciencias del espacio. Les enseña un hábito útil: siempre que algo se mueva en una curva, busquen la fuerza que apunta al centro.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
