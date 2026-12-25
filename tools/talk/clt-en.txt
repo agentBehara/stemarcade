@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore sampling distributions and the central limit theorem on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Sampling Distributions and the Central Limit Theorem in the Maths tab.
+
+Let us start with a question. Roll one die. You can get any number from 1 to 6, each equally likely. Now roll 5 dice and work out their average. Do it again and again. What shape do all those averages make? Not flat at all. They pile up in the middle, in a bell shape.
+
+That is the central limit theorem. If you take many samples and work out the mean of each one, the sample means pile up around the true mean, mu, in a shape close to a normal curve. And bigger samples make the pile narrower. The spread of the sample means is called the standard error. For a mean, the standard error is sigma divided by the square root of n, where sigma is the spread of the population and n is the sample size. For a proportion, it is the square root of p times 1 minus p, divided by n.
+
+Look at the board. Our example is averages of dice in class. One die has a mean of 3.5, and a standard deviation, sigma, of about 1.71. Each sample is 5 dice. So the standard error is 1.71 divided by the square root of 5, which is 1.71 divided by about 2.24. That gives about 0.76. The board repeats this 200 times. Each sample mean drops into the lower graph as a blue bar grows, and after all 200 samples the bars centre close to 3.5, with a spread close to 0.76.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, sample size n. The row of dots shows the current sample. Make n bigger, and the blue bars get narrower and follow the smooth curve more closely. Make n 20, which is 4 times bigger, and the standard error halves, to about 0.38. So to halve the standard error, the sample must be 4 times bigger, because the square root of 4 is 2. With only 5 dice, the bars are not quite a smooth bell yet. For skewed populations, use 30 or more.
+
+Move the second slider, number of samples. This decides how many sample means are collected. With only a few, the graph looks rough. With 400, the bell shape is clear. But the standard error does not change. That depends only on n.
+
+Move the third slider, population proportion p. This one matters in the canteen poll. The population panel shows the yes and no bars, and the sample proportion, p hat, centres on p. With 50 students and p at 62 percent, the standard error is about 6.9 percent.
+
+Move the last slider, bias of the method. This one matters in the archery example, bias versus variability. A biased method shifts every shot away from the true centre. A bigger sample makes the shots tighter, but it does not fix the bias. The board labels each case as biased or unbiased, and high or low variability.
+
+The readout shows the standard error from the formula, and the mean and spread from the simulation, so you can compare them.
+
+Try the other examples on the board: clinic waiting times, the canteen poll, and bias versus variability.
+
+Where is this used in real life? Factories take small samples from production lines, and plot sample means on control charts, knowing the means are roughly normal even when single items are not. Online services run A B tests, comparing average results from two versions of a page. Pollsters and insurers use the standard error to judge how much sample averages vary.
+
+Here is a project you can try: each group rolls 5 dice, works out the mean, and adds a sticker to a shared dot plot. The bell shape appears within one lesson.
+
+How can this help your career? This topic leads to statistics, data science, quality engineering, finance and research. It also teaches you a powerful idea: bigger samples give steadier averages, but they cannot fix a biased method.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

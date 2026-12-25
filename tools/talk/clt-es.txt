@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar las distribuciones muestrales y el teorema del límite central en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Distribuciones muestrales y teorema del límite central en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. Lancen un dado. Puede salir cualquier número del 1 al 6, todos igual de probables. Ahora lancen 5 dados y calculen su promedio. Háganlo una y otra vez. ¿Qué forma tienen todos esos promedios? Nada plana. Se amontonan en el centro, con forma de campana.
+
+Eso es el teorema del límite central. Si toman muchas muestras y calculan la media de cada una, las medias muestrales se amontonan alrededor de la media verdadera, mu, con una forma parecida a la curva normal. Y las muestras más grandes hacen el montón más estrecho. La dispersión de las medias muestrales se llama error estándar. Para una media, el error estándar es sigma dividido entre la raíz cuadrada de n, donde sigma es la dispersión de la población y n es el tamaño de la muestra. Para una proporción, es la raíz cuadrada de p por 1 menos p, dividido entre n.
+
+Miren el tablero. Nuestro ejemplo son los promedios de dados en clase. Un dado tiene media 3,5 y una desviación estándar, sigma, de unos 1,71. Cada muestra son 5 dados. Así que el error estándar es 1,71 dividido entre la raíz cuadrada de 5, es decir, 1,71 entre unos 2,24. Eso da unos 0,76. El tablero repite esto 200 veces. Cada media muestral cae en el gráfico de abajo y una barra azul crece, y al terminar las 200 muestras las barras se centran cerca de 3,5, con una dispersión cercana a 0,76.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Muevan el primer deslizador, el tamaño de muestra n. La fila de puntos muestra la muestra actual. Hagan n más grande, y las barras azules se vuelven más estrechas y siguen mejor la curva suave. Pongan n en 20, que es 4 veces más, y el error estándar se reduce a la mitad, a unos 0,38. Así que para reducir el error estándar a la mitad, la muestra debe ser 4 veces mayor, porque la raíz cuadrada de 4 es 2. Con solo 5 dados, las barras todavía no forman una campana suave. Para poblaciones asimétricas, usen 30 o más.
+
+Muevan el segundo deslizador, el número de muestras. Decide cuántas medias muestrales se reúnen. Con pocas, el gráfico se ve irregular. Con 400, la forma de campana es clara. Pero el error estándar no cambia. Solo depende de n.
+
+Muevan el tercer deslizador, la proporción en la población p. Este importa en la encuesta del comedor. El panel de la población muestra las barras del sí y del no, y la proporción muestral, p sombrero, se centra en p. Con 50 estudiantes y p en 62 por ciento, el error estándar es de unos 6,9 por ciento.
+
+Muevan el último deslizador, el sesgo del método. Este importa en el ejemplo del tiro con arco, sesgo frente a variabilidad. Un método sesgado desplaza todos los tiros lejos del centro verdadero. Una muestra más grande junta más los tiros, pero no corrige el sesgo. El tablero marca cada caso como sesgado o no sesgado, y con variabilidad alta o baja.
+
+La lectura muestra el error estándar según la fórmula, y la media y la dispersión de la simulación, para que puedan compararlos.
+
+Prueben los otros ejemplos del tablero: tiempos de espera en la clínica, la encuesta del comedor, y sesgo frente a variabilidad.
+
+¿Dónde se usa esto en la vida real? Las fábricas toman muestras pequeñas de las líneas de producción y marcan las medias muestrales en gráficos de control, sabiendo que las medias son casi normales aunque las piezas sueltas no lo sean. Los servicios en línea hacen pruebas A B, comparando los resultados medios de dos versiones de una página. Las encuestadoras y las aseguradoras usan el error estándar para saber cuánto varían los promedios muestrales.
+
+Aquí tienen un proyecto: cada grupo lanza 5 dados, calcula la media y pega una etiqueta en un diagrama de puntos común. La forma de campana aparece en una sola clase.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a la estadística, la ciencia de datos, la ingeniería de calidad, las finanzas y la investigación. Y les enseña una idea muy útil: las muestras más grandes dan promedios más estables, pero no pueden corregir un método sesgado.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
