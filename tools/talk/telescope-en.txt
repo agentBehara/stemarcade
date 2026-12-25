@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Optical Instruments, the telescope, the microscope and the magnifier, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Optical Instruments in the Physics tab.
+
+Let us start with a question. How does a school microscope make a tiny cell look hundreds of times bigger? The secret is to use two lenses, one after the other. The first lens makes an enlarged image, and the second lens enlarges that image again.
+
+Every lens has a focal length, the distance at which it brings light to a point. A short focal length means a strong lens. The board uses three formulas. For a telescope, M equals f o divided by f e, the objective focal length divided by the eyepiece focal length. For a compound microscope, M equals L divided by f o, times D divided by f e. For a magnifier, M equals 1 plus D divided by f. Here D is 25 centimetres, the normal reading distance of the eye.
+
+Look at the board. Our example is a school compound microscope. The objective lens near the slide has a focal length of 0.5 centimetres. The eyepiece has a focal length of 2.5 centimetres. The tube length is 16 centimetres. First, the objective: 16 divided by 0.5 gives 32 times. Next, the eyepiece: 25 divided by 2.5 gives 10 times. Together: 32 times 10 gives a magnifying power of 320 times. On the board you can see the small object arrow, the light rays, and the enlarged image inside the tube, marked times 32. Notice that this image points downwards. The objective makes a real, inverted image, and the eyepiece only enlarges it. That is why things in a school microscope look upside down.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The first control is the instrument. Choose telescope, microscope or magnifier, and the whole ray diagram changes. The telescope takes in parallel light from far away, the microscope starts from a tiny object, and the magnifier is one lens near the eye.
+
+Move the second slider, objective focal length f o. In the microscope, make it shorter, and the image inside the tube grows, and the readout shows a bigger M o. In the telescope it works the other way: a longer objective gives more magnification, and the telescope tube, shown as f o plus f e, gets longer. For the magnifier, this slider does nothing, because a magnifier has only one lens.
+
+Move the third slider, eyepiece focal length f e. A shorter eyepiece is a stronger lens, so the magnification goes up in all three instruments. For the magnifier, this slider is the lens itself. Make f smaller, and the virtual image at 25 centimetres grows taller.
+
+Move the last slider, tube length L. This one matters only for the microscope. A longer tube makes the first image bigger, so M o and the total M go up. In the telescope and magnifier examples, this slider does nothing visible.
+
+The board has other examples too. The astronomer's telescope has an objective of 100 centimetres and an eyepiece of 2 centimetres, so it magnifies 50 times, in a tube 102 centimetres long. The binoculars at a cricket match use 15 and 1.5 centimetres, giving 10 times. The reading magnifier at home, with a 5 centimetre lens, gives 6 times. And one safety rule: never point a telescope or binoculars at the Sun. The focused sunlight can blind you in a moment.
+
+Where is this used in real life? Hospital and research labs use microscopes to study cells and check samples. Factories use them to inspect tiny electronic parts. Astronomers use large telescopes to study planets, stars and galaxies. Bird watchers use binoculars, and jewellers use magnifiers every day.
+
+Here is a project you can try: build a simple telescope with two lenses in a cardboard tube. In the lab, start with the weakest lens, and focus by moving the lens away from the slide, so it never hits the glass.
+
+How can this help your career? Optical instruments lead to careers in physics, astronomy, biology, medicine and optical engineering. They also teach a useful way of thinking: two simple parts, working together, can do much more than either one alone.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

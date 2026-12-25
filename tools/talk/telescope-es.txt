@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar los Instrumentos ópticos, el telescopio, el microscopio y la lupa, en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Instrumentos ópticos en la pestaña Física.
+
+Empecemos con una pregunta. ¿Cómo hace un microscopio escolar para que una célula diminuta se vea cientos de veces más grande? El secreto es usar dos lentes, una después de la otra. La primera lente forma una imagen ampliada, y la segunda lente amplía otra vez esa imagen.
+
+Cada lente tiene una distancia focal, la distancia a la que concentra la luz en un punto. Una distancia focal corta significa una lente potente. La pizarra usa tres fórmulas. Para un telescopio, M es igual a f o dividido entre f e, la focal del objetivo dividida entre la focal del ocular. Para un microscopio compuesto, M es igual a L dividido entre f o, por D dividido entre f e. Para una lupa, M es igual a 1 más D dividido entre f. Aquí D vale 25 centímetros, la distancia normal de lectura del ojo.
+
+Miren la pizarra. Nuestro ejemplo es un microscopio compuesto escolar. El objetivo, cerca del portaobjetos, tiene una focal de 0,5 centímetros. El ocular tiene una focal de 2,5 centímetros. La longitud del tubo es 16 centímetros. Primero, el objetivo: 16 dividido entre 0,5 da 32 veces. Después, el ocular: 25 dividido entre 2,5 da 10 veces. Juntos: 32 por 10 da un poder de aumento de 320 veces. En la pizarra ven la pequeña flecha del objeto, los rayos de luz y la imagen ampliada dentro del tubo, marcada por 32. Fíjense en que esta imagen apunta hacia abajo. El objetivo forma una imagen real e invertida, y el ocular solo la amplía. Por eso en un microscopio escolar las cosas se ven al revés.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+El primer control es el instrumento. Elijan telescopio, microscopio o lupa, y todo el diagrama de rayos cambia. El telescopio recibe luz paralela desde muy lejos, el microscopio parte de un objeto diminuto, y la lupa es una sola lente cerca del ojo.
+
+Muevan el segundo deslizador, la focal del objetivo f o. En el microscopio, háganla más corta, y la imagen dentro del tubo crece, y la lectura muestra un M o mayor. En el telescopio funciona al revés: un objetivo más largo da más aumento, y el tubo del telescopio, que se muestra como f o más f e, se alarga. Para la lupa, este deslizador no hace nada, porque una lupa tiene una sola lente.
+
+Muevan el tercer deslizador, la focal del ocular f e. Un ocular más corto es una lente más potente, así que el aumento sube en los tres instrumentos. Para la lupa, este deslizador es la propia lente. Hagan f más pequeña, y la imagen virtual a 25 centímetros se hace más alta.
+
+Muevan el último deslizador, la longitud del tubo L. Este solo importa en el microscopio. Un tubo más largo hace más grande la primera imagen, así que M o y el M total suben. En los ejemplos del telescopio y de la lupa, este deslizador no cambia nada visible.
+
+La pizarra tiene otros ejemplos. El telescopio de astrónomo tiene un objetivo de 100 centímetros y un ocular de 2 centímetros, así que aumenta 50 veces, con un tubo de 102 centímetros. Los prismáticos en un partido de críquet usan 15 y 1,5 centímetros, y dan 10 veces. La lupa de lectura en casa, con una lente de 5 centímetros, da 6 veces. Y una regla de seguridad: nunca apunten un telescopio o unos prismáticos al Sol. La luz del sol concentrada puede dejarlos ciegos en un instante.
+
+¿Dónde se usa esto en la vida real? Los laboratorios de hospitales y de investigación usan microscopios para estudiar células y revisar muestras. Las fábricas los usan para inspeccionar piezas electrónicas diminutas. Los astrónomos usan grandes telescopios para estudiar planetas, estrellas y galaxias. Los observadores de aves usan prismáticos, y los joyeros usan lupas todos los días.
+
+Aquí tienen un proyecto: construyan un telescopio sencillo con dos lentes dentro de un tubo de cartón. En el laboratorio, empiecen siempre con la lente más débil, y enfoquen alejando la lente del portaobjetos, para que nunca choque con el vidrio.
+
+¿Cómo puede ayudarles esto en su carrera? Los instrumentos ópticos llevan a carreras en física, astronomía, biología, medicina e ingeniería óptica. También enseñan una forma útil de pensar: dos piezas sencillas, trabajando juntas, pueden hacer mucho más que cada una sola.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
