@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Hardy–Weinberg Equilibrium on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Hardy–Weinberg Equilibrium in the Biology tab.
+
+Let us start with a question. If blue eyes are recessive, why have blue eyes not simply disappeared over many generations? Godfrey Hardy and Wilhelm Weinberg showed the answer. Every person has two copies of a gene. Imagine putting all the copies in a population into one big bag. A share p of them are allele A, and a share q are allele a, and p plus q equals 1. If mating is random, and there is no selection, migration or mutation, these shares stay the same from one generation to the next. That steady state is called Hardy–Weinberg equilibrium.
+
+From the shares we can predict the genotypes: p squared plus 2 p q plus q squared equals 1. Here p squared is the share of A A, 2 p q is the share of carriers, A a, and q squared is the share of a a.
+
+Look at the board. Our example is eye colour in a town of 5,000 people, with brown eyes over blue eyes as a simple practice case. The board reminds us that real eye colour depends on several genes. The frequency of allele a, q, is 0.4, so p is 1 minus 0.4, which is 0.6. A A is 0.6 times 0.6, which is 0.36. A a is 2 times 0.6 times 0.4, which is 0.48. And a a is 0.4 times 0.4, which is 0.16. Together they add up to 1. In 5,000 people that is about 1,800 A A, 2,400 carriers, and 800 people with blue eyes. So 84 percent have brown eyes and 16 percent have blue eyes. Notice that the carriers outnumber the a a people. Most copies of the recessive allele hide in carriers, and that is why it does not disappear.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, frequency of allele a, q. The red a bar grows and the green A bar shrinks. The stacked genotype bar and the three rows update, and more faces in the crowd get blue eyes. Carriers have a small gold dot. Make q very small, and watch how almost every copy of a is hidden in a carrier.
+
+Move the second slider, population size. The label on the crowd and the counts change, while the shares stay the same. The 80 icons stand for the whole population. Population size matters most when we turn on drift.
+
+Now change the third control, what disturbs it. With none, the board shows the sum that equals 1. Choose any factor, and a small graph shows q over the next 10 generations as a red line. With gene flow, migrants pull q from 0.4 to about 0.53. With mutation, q rises to about 0.51. With natural selection against a a, q falls to about 0.15. With genetic drift in 5,000 people, q barely moves. Lower the population size to 50, and the red line wanders up and down by chance. A change in allele frequencies over generations is evolution.
+
+Try the other examples on the board: sickle-cell trait region, cattle coat colour, tongue-rolling survey, small island with the founder effect, and banded snails in a garden.
+
+Where is this used in real life? Public health teams use p squared plus 2 p q plus q squared equals 1 to estimate how many people carry a recessive allele, such as the sickle-cell trait, which helps plan screening programmes. Breeders track allele frequencies to avoid inbreeding. Conservation biologists check whether small populations are losing variation, and forensic labs judge how rare a DNA profile is. This is general education only. For any health question, see a doctor.
+
+Here is a project you can try: simulate selection with coloured beads in a bag, or model random drift in a spreadsheet.
+
+How can this help your career? This topic leads to genetics, epidemiology, animal breeding and bioinformatics. It also teaches you to compare real data with a simple model of what should happen.
+
+So, keep exploring on stemarcade dot org slash teach. Try the small island example, and watch drift at work. Then try the practice problems. Well done, everyone.

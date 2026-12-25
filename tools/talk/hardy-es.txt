@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar el Equilibrio de Hardy-Weinberg en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Equilibrio de Hardy-Weinberg en la pestaña de Biología.
+
+Empecemos con una pregunta. Si los ojos azules son recesivos, ¿por qué no han desaparecido después de muchas generaciones? Godfrey Hardy y Wilhelm Weinberg mostraron la respuesta. Cada persona tiene dos copias de un gen. Imaginen poner todas las copias de una población en una gran bolsa. Una parte p son el alelo A mayúscula, y una parte q son el alelo a minúscula, y p más q es igual a 1. Si el apareamiento es al azar, y no hay selección, migración ni mutación, estas partes se mantienen iguales de una generación a la siguiente. Ese estado estable se llama equilibrio de Hardy-Weinberg.
+
+Con las partes podemos predecir los genotipos: p al cuadrado más 2 p q más q al cuadrado es igual a 1. Aquí p al cuadrado es la parte de A A, 2 p q es la parte de portadores, A a, y q al cuadrado es la parte de a a.
+
+Miren el tablero. Nuestro ejemplo es el color de ojos en un pueblo de 5.000 personas, con ojos marrones sobre ojos azules como caso sencillo de práctica. El tablero nos recuerda que el color real de los ojos depende de varios genes. La frecuencia del alelo a, q, es 0,4, así que p es 1 menos 0,4, que es 0,6. A A es 0,6 por 0,6, que es 0,36. A a es 2 por 0,6 por 0,4, que es 0,48. Y a a es 0,4 por 0,4, que es 0,16. Juntos suman 1. En 5.000 personas son unas 1.800 A A, 2.400 portadores y 800 personas de ojos azules. Así que el 84 por ciento tiene ojos marrones y el 16 por ciento ojos azules. Fíjense en que los portadores superan a los a a. La mayoría de las copias del alelo recesivo se esconden en portadores, y por eso no desaparece.
+
+Ahora juguemos con los controles deslizantes, y miremos cómo cambia el tablero.
+
+Muevan el primer control, la frecuencia del alelo a, q. La barra roja de a crece y la barra verde de A se encoge. La barra apilada de genotipos y las tres filas se actualizan, y más caras de la multitud tienen ojos azules. Los portadores llevan un pequeño punto dorado. Hagan q muy pequeña, y vean cómo casi todas las copias de a se esconden en un portador.
+
+Muevan el segundo control, el tamaño de la población. Cambian la etiqueta de la multitud y las cantidades, pero las partes siguen iguales. Los 80 iconos representan a toda la población. El tamaño de la población importa sobre todo cuando activamos la deriva.
+
+Ahora cambien el tercer control, qué la altera. Con ninguno, el tablero muestra la suma que da 1. Elijan cualquier factor, y un pequeño gráfico muestra q durante las siguientes 10 generaciones como una línea roja. Con flujo génico, los migrantes llevan q de 0,4 a unos 0,53. Con mutación, q sube a unos 0,51. Con selección natural contra a a, q baja a unos 0,15. Con deriva génica en 5.000 personas, q casi no se mueve. Bajen el tamaño de la población a 50, y la línea roja sube y baja por azar. Un cambio en las frecuencias alélicas a lo largo de las generaciones es evolución.
+
+Prueben los otros ejemplos del tablero: región con rasgo falciforme, color del pelaje del ganado, encuesta de enrollar la lengua, isla pequeña con efecto fundador, y caracoles con bandas en un jardín.
+
+¿Dónde se usa esto en la vida real? Los equipos de salud pública usan p al cuadrado más 2 p q más q al cuadrado igual a 1 para estimar cuántas personas portan un alelo recesivo, como el rasgo falciforme, lo que ayuda a planificar programas de detección. Los criadores siguen las frecuencias alélicas para evitar la consanguinidad. Los biólogos de conservación comprueban si las poblaciones pequeñas pierden variación, y los laboratorios forenses juzgan lo raro que es un perfil de ADN. Esto es solo educación general. Para cualquier pregunta de salud, consulten a un médico.
+
+Aquí tienen un proyecto para probar: simulen la selección con cuentas de colores en una bolsa, o modelen la deriva al azar en una hoja de cálculo.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a la genética, la epidemiología, la cría de animales y la bioinformática. También les enseña a comparar datos reales con un modelo sencillo de lo que debería pasar.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben el ejemplo de la isla pequeña, y vean la deriva en acción. Luego prueben los problemas de práctica. Muy bien hecho, todos.
