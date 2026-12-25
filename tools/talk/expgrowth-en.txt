@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Exponential Growth and Decay versus Linear Change on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Exponential Growth and Decay versus Linear Change in the Maths tab.
+
+Let us start with a question. Would you rather get 60 extra sweets every hour, or have your sweets double every hour? At first, adding 60 looks better. But wait a few hours, and doubling wins by a huge amount. This is the difference between linear and exponential change. Linear change adds the same amount every step. Exponential change multiplies by the same number every step.
+
+The board uses this formula: y equals a times b to the power x. Here a is the starting amount, x is the number of steps, and b is the growth factor. b equals 1 plus r, where r is the rate per step. If b is bigger than 1, the amount grows. If b is between 0 and 1, it decays, or shrinks.
+
+Look at the board. Our example is bacteria in a lab dish. The dish starts with 50 bacteria, and each hour the number grows by 100 percent. So r is 100 percent, and b is 1 plus 1, which is 2. The number doubles every hour. After 8 hours: 50 times 2 to the power 8. 2 to the power 8 is 256, and 50 times 256 is 12,800 bacteria. Now compare a linear plan that adds 60 bacteria each hour: 50 plus 60 times 8 gives only 530. The exponential curve is behind at first, passes the straight line at hour 2, and then races far ahead. Bacteria really do split in two. That is why hand washing matters!
+
+On the board, the dashed blue line is linear and the curve is exponential. Both are drawn step by step. A gold circle marks the step where the curve passes the line. The readout shows the formula, the value after x steps, and the doubling time, here 1 hour.
+
+Now let us play with the sliders, and watch how the board changes.
+
+First, the view picker. It has three views: the linear versus exponential race; a table of differences and ratios, which shows that linear has equal differences and exponential has equal ratios; and exponential and logarithm, which draws y equals b to the power x and its mirror image across y equals x.
+
+Move the slider starting amount a. Both models start higher. Double a, and the exponential result doubles too.
+
+Move the slider rate per step r. Raise it, and the curve bends up faster and passes the straight line sooner. Make r negative, and b drops below 1. Now the curve falls, and the readout shows the half-life instead of the doubling time.
+
+Move the slider linear model: add per step. This only changes the dashed straight line. A bigger step makes the line steeper, so the curve needs longer to pass it.
+
+Move the slider steps x. More steps stretch the race. With more steps, the gap between the two models gets bigger and bigger.
+
+The board has other examples too: savings with compound growth, where 1,000 grows by 8 percent a year to about 3,172 after 15 years, while simple growth reaches only 2,200; medicine in the blood, where 500 milligrams drops by 20 percent each hour, with a half-life of about 3.1 hours; and the value of a car, which loses the same percentage each year.
+
+Where is this used in real life? Banks use exponential growth to calculate compound interest on savings and loans. Health scientists use it to model how bacteria multiply, and how medicines leave the body. Engineers use exponential decay to describe how batteries discharge and how sound fades. Unpaid loan balances can also grow faster than people expect.
+
+Here is a project you can try: build a spreadsheet comparing simple and compound savings over 20 years. Or graph how a hot drink cools over time.
+
+How can this help your career? This topic prepares you for finance, biology, medicine, engineering and data science, and helps you make smarter money decisions. It also teaches an important habit: never judge a fast-growing trend by its slow start.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then try the practice problems, and test yourself. Well done, everyone.

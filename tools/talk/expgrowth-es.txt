@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar Crecimiento y decaimiento exponencial frente a cambio lineal en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Crecimiento y decaimiento exponencial frente a cambio lineal en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. ¿Qué prefieren: recibir 60 dulces más cada hora, o que sus dulces se dupliquen cada hora? Al principio, sumar 60 parece mejor. Pero esperen unas horas, y duplicar gana por muchísimo. Esta es la diferencia entre el cambio lineal y el exponencial. El cambio lineal suma la misma cantidad en cada paso. El cambio exponencial multiplica por el mismo número en cada paso.
+
+El tablero usa esta fórmula: y es igual a a por b elevado a x. Aquí a es la cantidad inicial, x es el número de pasos, y b es el factor de crecimiento. b es igual a 1 más r, donde r es la tasa por paso. Si b es mayor que 1, la cantidad crece. Si b está entre 0 y 1, decae, es decir, disminuye.
+
+Miren el tablero. Nuestro ejemplo son bacterias en una placa. La placa empieza con 50 bacterias, y cada hora el número crece un 100 por ciento. Entonces r es 100 por ciento, y b es 1 más 1, que es 2. El número se duplica cada hora. Después de 8 horas: 50 por 2 elevado a 8. 2 elevado a 8 es 256, y 50 por 256 son 12.800 bacterias. Ahora comparen con un plan lineal que suma 60 bacterias cada hora: 50 más 60 por 8 da solo 530. La curva exponencial va atrás al principio, pasa a la recta en la hora 2, y luego se adelanta muchísimo. Las bacterias de verdad se dividen en dos. ¡Por eso importa lavarse las manos!
+
+En el tablero, la línea azul punteada es la lineal y la curva es la exponencial. Las dos se dibujan paso a paso. Un círculo dorado marca el paso en que la curva pasa a la recta. La lectura muestra la fórmula, el valor después de x pasos, y el tiempo de duplicación, aquí 1 hora.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Primero, el selector de vista. Tiene tres vistas: la carrera entre lineal y exponencial; una tabla de diferencias y razones, que muestra que lo lineal tiene diferencias iguales y lo exponencial tiene razones iguales; y exponencial y logaritmo, que dibuja y igual a b elevado a x y su imagen en espejo respecto a y igual a x.
+
+Muevan el deslizador cantidad inicial a. Los dos modelos empiezan más alto. Si duplican a, el resultado exponencial también se duplica.
+
+Muevan el deslizador tasa por paso r. Súbanla, y la curva se dobla hacia arriba más rápido y pasa a la recta antes. Hagan r negativa, y b baja de 1. Ahora la curva cae, y la lectura muestra la vida media en lugar del tiempo de duplicación.
+
+Muevan el deslizador modelo lineal: suma por paso. Este solo cambia la recta punteada. Un paso mayor hace la recta más empinada, así que la curva tarda más en pasarla.
+
+Muevan el deslizador pasos x. Más pasos alargan la carrera. Con más pasos, la distancia entre los dos modelos se hace cada vez más grande.
+
+El tablero tiene otros ejemplos: ahorros con crecimiento compuesto, donde 1.000 crece un 8 por ciento al año hasta unos 3.172 después de 15 años, mientras que el crecimiento simple llega solo a 2.200; medicamento en la sangre, donde 500 miligramos bajan un 20 por ciento cada hora, con una vida media de unas 3,1 horas; y el valor de un auto, que pierde el mismo porcentaje cada año.
+
+¿Dónde se usa esto en la vida real? Los bancos usan el crecimiento exponencial para calcular el interés compuesto de ahorros y préstamos. Los científicos de la salud lo usan para modelar cómo se multiplican las bacterias y cómo salen los medicamentos del cuerpo. Los ingenieros usan el decaimiento exponencial para describir cómo se descargan las baterías y cómo se apaga el sonido. Las deudas sin pagar también pueden crecer más rápido de lo que la gente espera.
+
+Aquí tienen un proyecto: hagan una hoja de cálculo que compare ahorros simples y compuestos durante 20 años. O grafiquen cómo se enfría una bebida caliente con el tiempo.
+
+¿Cómo puede ayudar esto a su carrera? Este tema los prepara para las finanzas, la biología, la medicina, la ingeniería y la ciencia de datos, y les ayuda a tomar mejores decisiones con el dinero. También les enseña un hábito importante: nunca juzguen una tendencia que crece rápido por su comienzo lento.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
