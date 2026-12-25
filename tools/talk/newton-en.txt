@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Newton's Second Law on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Newton's Second Law in the Physics tab.
+
+Let us start with a question. Why is it so easy to push an empty shopping trolley, but so hard to push a car? Isaac Newton gave us the answer in one short rule: F equals m times a. The net force on an object equals its mass times its acceleration. The bigger the net force, the bigger the acceleration. The bigger the mass, the smaller the acceleration.
+
+But there is a catch. When you push, friction pushes back. Only the force that is left over, the net force, speeds the object up. So the board uses this formula: a equals F minus mu m g, all divided by m. Here mu is the friction number of the surface, how rough it is, and g is gravity.
+
+Look at the board. Our example is a shopping trolley with a mass of 30 kilograms. You push it with 60 newtons. The friction number is 0.05, and gravity is 9.8. First, friction: 0.05 times 30 times 9.8 gives 14.7 newtons. Next, the net force: 60 minus 14.7 leaves 45.3 newtons. Finally, the acceleration: 45.3 divided by 30 is about 1.51 metres per second per second. That means the trolley gains about 1.51 metres per second of speed every second. After 3 seconds it is moving at about 4.53 metres per second, and it has travelled about 6.8 metres.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass. Make the trolley heavier, and watch the a in the readout corner get smaller. The metre marks along the ground show that it covers less distance in the same time. A heavier object also presses harder on the floor, so the red friction arrow grows too. Double the mass, and the acceleration roughly halves.
+
+Move the second slider, push force. The push arrow grows longer, and the trolley races away faster. Now bring the push down below the friction. The board says: push is less than or equal to friction, it stays still. Friction simply matches your push, there is no net force, and nothing moves.
+
+Move the third slider, the friction coefficient mu. Set it near zero, like ice, and almost all of your push goes into speeding up. Raise it, like carpet, and the friction arrow eats up much of your push.
+
+Move the last slider, gravity g. Weaker gravity means less friction, so the same push gives more acceleration. Turn gravity low and the board even tells you that you are on the Moon or on a low gravity world.
+
+Watch the readout in the corner as the trolley moves. It shows the time, the speed v, the distance x, and the acceleration a, updating every moment.
+
+Where is this used in real life? Engineers use F equals m a every day. Car makers design crumple zones and airbags so that a crash stop takes longer, which lowers the force on passengers. Rocket and aircraft teams balance thrust against mass. Lift companies size their motors for a full cabin. Warehouse robots are tuned to speed up without tipping their loads.
+
+Here is a project you can try: put a phone with a motion sensor app on a trolley, and test how the acceleration changes when you change the mass and the push.
+
+How can this help your career? Newton's laws prepare you for mechanical, aerospace and automotive engineering, robotics, and sports science. Most importantly, they build a key habit: find every force, then predict the motion.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the ice skater, the car pulling away, where a heavy car needs thousands of newtons for a modest acceleration, and the crate on carpet. Then open Play a game on this, and test yourself. Well done, everyone.

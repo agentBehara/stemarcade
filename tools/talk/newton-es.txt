@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Segunda ley de Newton en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Segunda ley de Newton en la pestaña Física.
+
+Empecemos con una pregunta. ¿Por qué es tan fácil empujar un carrito de compras vacío, pero tan difícil empujar un auto? Isaac Newton nos dio la respuesta en una regla corta: F es igual a m por a. La fuerza neta sobre un objeto es igual a su masa por su aceleración. Cuanto mayor es la fuerza neta, mayor es la aceleración. Cuanto mayor es la masa, menor es la aceleración.
+
+Pero hay un detalle. Cuando empujas, la fricción empuja hacia atrás. Solo la fuerza que sobra, la fuerza neta, acelera el objeto. Por eso la pizarra usa esta fórmula: a es igual a F menos mu por m por g, todo dividido entre m. Aquí mu es el número de fricción de la superficie, qué tan áspera es, y g es la gravedad.
+
+Miren la pizarra. Nuestro ejemplo es un carrito de compras de 30 kilogramos. Lo empujas con 60 newtons. El coeficiente de fricción es 0,05 y la gravedad es 9,8. Primero, la fricción: 0,05 por 30 por 9,8 da 14,7 newtons. Después, la fuerza neta: 60 menos 14,7 deja 45,3 newtons. Por último, la aceleración: 45,3 dividido entre 30 da unos 1,51 metros por segundo cada segundo. Es decir, el carrito gana unos 1,51 metros por segundo de rapidez cada segundo. Después de 3 segundos va a unos 4,53 metros por segundo y ha recorrido unos 6,8 metros.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
+
+Muevan el primer deslizador, masa. Hagan el carrito más pesado y vean cómo la a del recuadro de lecturas se hace más pequeña. Las marcas de metros en el suelo muestran que recorre menos distancia en el mismo tiempo. Un objeto más pesado también aprieta más el suelo, así que la flecha roja de fricción también crece. Si duplican la masa, la aceleración queda más o menos a la mitad.
+
+Muevan el segundo deslizador, fuerza de empuje. La flecha de empuje se alarga y el carrito sale más rápido. Ahora bajen el empuje por debajo de la fricción. La pizarra dice que el empuje es menor o igual que la fricción y que el objeto se queda quieto. La fricción iguala el empuje, no hay fuerza neta y nada se mueve.
+
+Muevan el tercer deslizador, el coeficiente de fricción mu. Pónganlo cerca de cero, como el hielo, y casi todo el empuje sirve para acelerar. Súbanlo, como una alfombra, y la flecha de fricción se come gran parte del empuje.
+
+Muevan el último deslizador, la gravedad g. Con menos gravedad hay menos fricción, así que el mismo empuje da más aceleración. Bajen mucho la gravedad y la pizarra incluso les dice que están en la Luna o en un mundo de baja gravedad.
+
+Miren el recuadro de lecturas en la esquina mientras el carrito se mueve. Muestra el tiempo, la velocidad v, la distancia x y la aceleración a, y se actualiza a cada momento.
+
+¿Dónde se usa esto en la vida real? Los ingenieros usan F igual a m por a todos los días. Los fabricantes de autos diseñan zonas de deformación y bolsas de aire para que una frenada por choque dure más, y así la fuerza sobre los pasajeros es menor. Los equipos de cohetes y aviones equilibran el empuje con la masa. Las empresas de ascensores eligen motores para una cabina llena. Y los robots de almacén se ajustan para acelerar sin volcar su carga.
+
+Aquí tienen un proyecto: pongan un teléfono con una aplicación de sensor de movimiento sobre un carrito, y prueben cómo cambia la aceleración cuando cambian la masa y el empuje.
+
+¿Cómo les ayuda esto en su carrera? Las leyes de Newton preparan para la ingeniería mecánica, aeroespacial y automotriz, la robótica y las ciencias del deporte. Sobre todo, crean un hábito clave: encontrar todas las fuerzas y luego predecir el movimiento.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el patinador sobre hielo, el auto arrancando, donde un auto pesado necesita miles de newtons para una aceleración modesta, y la caja sobre alfombra. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
