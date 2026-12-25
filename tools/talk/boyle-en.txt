@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Boyle's Law on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Boyle's Law in the Chemistry tab.
+
+Let us start with a puzzle. Hold your finger over the tip of a syringe and push the plunger. Why does it get harder and harder the further you push? The air inside cannot escape, so it is squeezed into a smaller space, and it pushes back more strongly.
+
+Robert Boyle found the rule more than three hundred years ago. For the same gas at the same temperature, pressure times volume stays the same. We write it as P 1 times V 1 equals P 2 times V 2. P 1 and V 1 are the pressure and volume at the start. P 2 and V 2 are the new pressure and the new volume. Squeeze a gas into half the space, and it presses twice as hard.
+
+Look at the board. Our example is a sealed syringe. It holds 50 millilitres of air at a pressure of 100 kilopascals. A kilopascal tells us how hard the gas presses. We push the plunger until the pressure is 200 kilopascals. First, the start: 100 times 50 equals 5000. This number does not change. Now the new volume: V 2 equals 5000 divided by 200, which is 25 millilitres. The gas is squeezed to half of its starting size, because the pressure doubled.
+
+Why does this happen? Look at the little dots bouncing inside the syringe. They are gas particles. In a smaller space, they hit each square centimetre of the wall more often every second. More hits mean more pressure.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, start pressure P 1. This changes the pressure the gas has before we squeeze it. A bigger P 1 makes the constant number, P times V, bigger, so the gas ends up with a bigger new volume.
+
+Move the second slider, start volume V 1. Give the syringe more air to begin with. The new volume grows in step: double V 1, and V 2 doubles too.
+
+Move the third slider, new pressure P 2. This is the exciting one. Raise it, and watch the plunger push further in, the gas squeeze smaller, and the gauge needle swing higher. Lower it below the start pressure, and the gas grows bigger instead of smaller.
+
+On the right, look at the graph. Volume runs along the bottom, and pressure runs up the side. The curve shows every pair of pressure and volume with the same product, 5000. The pink dot slides along this curve as the plunger moves. When the volume goes down, the pressure goes up. This is called an inverse relationship.
+
+Where is Boyle's law used in real life? Divers know that air spaces shrink at depth and expand on the way up, so divers must breathe out as they rise. Bicycle and car tyre pumps squeeze air into a smaller space to raise its pressure. Engineers use Boyle's law to design pneumatic tools, brakes and air springs. Weather balloons swell bigger and bigger as they rise into thinner air.
+
+Here is a project you can try: seal a syringe, put weights on the plunger, measure the volume and the pressure, and plot pressure times volume to see if it stays the same.
+
+How can this help your career? This topic leads to physics, chemistry, engineering and diving safety. Most importantly, it teaches you to spot an inverse relationship in data: when one quantity goes up, the other goes down.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the diver's bubble, the bicycle pump, and the weather balloon. Then open Play a game on this, and test yourself. Well done, everyone.

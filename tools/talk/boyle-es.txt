@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Ley de Boyle en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Ley de Boyle en la pestaña Química.
+
+Empecemos con un acertijo. Tapen con el dedo la punta de una jeringa y empujen el émbolo. ¿Por qué cuesta cada vez más cuanto más empujan? El aire de dentro no puede escapar, así que se aprieta en un espacio más pequeño y empuja de vuelta con más fuerza.
+
+Robert Boyle encontró la regla hace más de trescientos años. Para el mismo gas a la misma temperatura, la presión por el volumen se mantiene igual. Lo escribimos así: P 1 por V 1 es igual a P 2 por V 2. P 1 y V 1 son la presión y el volumen al principio. P 2 y V 2 son la presión nueva y el volumen nuevo. Si aprietan un gas en la mitad del espacio, presiona el doble.
+
+Miren la pizarra. Nuestro ejemplo es una jeringa sellada. Contiene 50 mililitros de aire a una presión de 100 kilopascales. Un kilopascal nos dice con cuánta fuerza presiona el gas. Empujamos el émbolo hasta que la presión es de 200 kilopascales. Primero, el comienzo: 100 por 50 es igual a 5000. Este número no cambia. Ahora el volumen nuevo: V 2 es igual a 5000 dividido entre 200, que da 25 mililitros. El gas queda apretado a la mitad de su tamaño inicial, porque la presión se duplicó.
+
+¿Por qué pasa esto? Miren los puntitos que rebotan dentro de la jeringa. Son partículas de gas. En un espacio más pequeño, golpean cada centímetro cuadrado de la pared más veces por segundo. Más golpes significan más presión.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
+
+Muevan el primer deslizador, presión inicial P 1. Cambia la presión que tiene el gas antes de apretarlo. Una P 1 mayor hace más grande el número constante, P por V, así que el gas termina con un volumen nuevo mayor.
+
+Muevan el segundo deslizador, volumen inicial V 1. Pongan más aire en la jeringa al principio. El volumen nuevo crece al mismo ritmo: si duplican V 1, V 2 también se duplica.
+
+Muevan el tercer deslizador, presión nueva P 2. Este es el más emocionante. Súbanla y vean cómo el émbolo entra más, el gas se aprieta y la aguja del manómetro sube. Bájenla por debajo de la presión inicial, y el gas se hace más grande en lugar de más pequeño.
+
+A la derecha, miren la gráfica. El volumen va por abajo y la presión va hacia arriba por el lado. La curva muestra todos los pares de presión y volumen con el mismo producto, 5000. El punto rosa se desliza por la curva mientras se mueve el émbolo. Cuando el volumen baja, la presión sube. Esto se llama una relación inversa.
+
+¿Dónde se usa la ley de Boyle en la vida real? Los buzos saben que los espacios con aire se encogen en la profundidad y se expanden al subir, por eso los buzos deben soltar el aire al ascender. Las bombas de bicicleta y de neumáticos de auto aprietan el aire en un espacio menor para subir su presión. Los ingenieros usan la ley de Boyle para diseñar herramientas neumáticas, frenos y resortes de aire. Los globos meteorológicos se hinchan cada vez más al subir hacia un aire más fino.
+
+Aquí tienen un proyecto: sellen una jeringa, pongan pesas sobre el émbolo, midan el volumen y la presión, y hagan una gráfica de presión por volumen para ver si se mantiene igual.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a la física, la química, la ingeniería y la seguridad en el buceo. Sobre todo, les enseña a reconocer una relación inversa en los datos: cuando una cantidad sube, la otra baja.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la burbuja de un buzo, la bomba de bicicleta y el globo meteorológico. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
