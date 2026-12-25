@@ -8,7 +8,7 @@ Miren la pizarra. Nuestro ejemplo es un carrito de compras de 30 kilogramos. Lo 
 
 Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
 
-Muevan el primer deslizador, masa. Hagan el carrito más pesado y vean cómo la a del recuadro de lecturas se hace más pequeña. Las marcas de metros en el suelo muestran que recorre menos distancia en el mismo tiempo. Un objeto más pesado también aprieta más el suelo, así que la flecha roja de fricción también crece. Si duplican la masa, la aceleración queda más o menos a la mitad.
+Muevan el primer deslizador, masa. Hagan el carrito más pesado y vean cómo la a del recuadro de lecturas se hace más pequeña. Las marcas de metros en el suelo muestran que recorre menos distancia en el mismo tiempo. Un objeto más pesado también aprieta más el suelo, así que la flecha naranja de fricción también crece. Si duplican la masa, la aceleración queda más o menos a la mitad.
 
 Muevan el segundo deslizador, fuerza de empuje. La flecha de empuje se alarga y el carrito sale más rápido. Ahora bajen el empuje por debajo de la fricción. La pizarra dice que el empuje es menor o igual que la fricción y que el objeto se queda quieto. La fricción iguala el empuje, no hay fuerza neta y nada se mueve.
 

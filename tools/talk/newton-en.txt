@@ -8,7 +8,7 @@ Look at the board. Our example is a shopping trolley with a mass of 30 kilograms
 
 Now let us play with the sliders, and watch how the board changes.
 
-Move the first slider, mass. Make the trolley heavier, and watch the a in the readout corner get smaller. The metre marks along the ground show that it covers less distance in the same time. A heavier object also presses harder on the floor, so the red friction arrow grows too. Double the mass, and the acceleration roughly halves.
+Move the first slider, mass. Make the trolley heavier, and watch the a in the readout corner get smaller. The metre marks along the ground show that it covers less distance in the same time. A heavier object also presses harder on the floor, so the orange friction arrow grows too. Double the mass, and the acceleration roughly halves.
 
 Move the second slider, push force. The push arrow grows longer, and the trolley races away faster. Now bring the push down below the friction. The board says: push is less than or equal to friction, it stays still. Friction simply matches your push, there is no net force, and nothing moves.
 
