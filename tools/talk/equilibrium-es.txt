@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar el Equilibrio químico y el principio de Le Chatelier en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Equilibrio químico y Le Chatelier en la pestaña Química.
+
+Empecemos con una pregunta. Cuando abren una botella de refresco con gas, ¿por qué de repente se llena de burbujas? El gas estaba ahí desde el principio. Estaba disuelto en la bebida, retenido por la presión. Cambien la presión, y el equilibrio cambia.
+
+Muchas reacciones son reversibles. Ocurren hacia adelante y hacia atrás al mismo tiempo. En un sistema cerrado llegan al equilibrio: las dos reacciones siguen ocurriendo, a la misma velocidad, así que las cantidades se mantienen estables. Lo describimos con K es igual a productos dividido entre reactivos. El principio de Le Chatelier dice: si cambias la temperatura, la presión o las cantidades, el equilibrio se desplaza para oponerse al cambio.
+
+Miren la pizarra. Nuestro ejemplo es el proceso Haber, para obtener amoníaco. La reacción es N 2 más 3 H 2, en equilibrio con 2 N H 3. El nitrógeno y el hidrógeno forman amoníaco, y el amoníaco se descompone otra vez en nitrógeno e hidrógeno. La pizarra empieza a 450 grados Celsius y a una presión de 200 atmósferas, con la cantidad habitual de nitrógeno e hidrógeno. En el equilibrio, el 15 por ciento del gas es amoníaco, y el 85 por ciento sigue siendo nitrógeno e hidrógeno. En el modelo sencillo de la pizarra, K prima es 15 dividido entre 85, unos 0,176. La reacción directa desprende calor. Delta H es menos 92 kilojulios por mol. En la caja del centro, miren las partículas. Algunas se iluminan cuando cambian de reactivo a producto, o al revés. Eso es el equilibrio dinámico: el cambio nunca se detiene, pero los totales siguen iguales.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, temperatura. Las llamas bajo el reactor crecen. Como la reacción directa desprende calor, calentarla empuja el equilibrio hacia la izquierda, para absorber ese calor. A 550 grados la parte de amoníaco baja a cerca del 2,7 por ciento, y el letrero dice que se desplaza a la izquierda. Enfríenla a 350 grados, y el amoníaco sube a cerca del 67 por ciento. Entonces, ¿por qué las fábricas siguen usando 450 grados? A baja temperatura la reacción es demasiado lenta. 450 grados con un catalizador de hierro es un término medio.
+
+Muevan el segundo deslizador, presión. La aguja del manómetro gira. El lado izquierdo tiene 4 moléculas de gas, y el lado derecho solo 2. Comprimir el gas favorece el lado con menos moléculas, así que una presión mayor da más amoníaco. A 300 atmósferas sube a cerca del 28 por ciento. Bájenla a 100 atmósferas, y cae a cerca del 4 por ciento.
+
+Muevan el tercer deslizador, reactivo extra añadido. Añadan más nitrógeno e hidrógeno, y el equilibrio se desplaza a la derecha para gastarlos. Con 2 veces el reactivo, la parte de amoníaco sube a cerca del 26 por ciento.
+
+Mientras mueven los deslizadores, miren las dos barras de la derecha. La línea discontinua marca dónde empezó el ejemplo, y las barras suben o bajan desde ella. El vaso de amoníaco líquido también se llena o se vacía. El letrero de abajo les dice hacia qué lado se desplazó el equilibrio, y muestra el nuevo K prima.
+
+La pizarra tiene otros ejemplos: abrir una botella de refresco con gas, el N O 2 marrón en agua caliente y fría, el oxígeno en la sangre a gran altitud, y el agua y el vapor en un matraz cerrado. En todos funciona la misma regla: el sistema se resiste al cambio.
+
+¿Dónde se usa esto en la vida real? El amoníaco del proceso Haber sirve para fabricar urea y otros fertilizantes que alimentan a cerca de la mitad del mundo. Los ingenieros eligen su temperatura, su presión y el reciclaje del gas para lograr un buen rendimiento a una velocidad razonable. Los fabricantes de bebidas mantienen el dióxido de carbono disuelto embotellando a presión. Otras plantas químicas usan las mismas ideas para fabricar ácidos y plásticos, y los científicos las usan para entender cómo los océanos absorben dióxido de carbono.
+
+Aquí tienen un proyecto: hagan una hoja de cálculo que muestre cómo cambia el rendimiento con la temperatura y la presión.
+
+¿Cómo puede ayudarles esto en su carrera? El equilibrio sirve de base para la química, la ingeniería química, las ciencias ambientales y la medicina. Y crea un hábito clave: preguntarse cómo reacciona un sistema cuando cambia una condición.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Chemical Equilibrium and Le Chatelier's principle on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Chemical Equilibrium and Le Chatelier in the Chemistry tab.
+
+Let us start with a question. When you open a bottle of fizzy drink, why does it suddenly fill with bubbles? The gas was there all along. It was dissolved in the drink, held in by the pressure. Change the pressure, and the balance changes.
+
+Many reactions are reversible. They run forwards and backwards at the same time. In a closed system they reach equilibrium: both reactions keep running, at the same speed, so the amounts stay steady. We describe this with K equals products divided by reactants. Le Chatelier's principle says: if you change the temperature, the pressure or the amounts, the equilibrium shifts to oppose the change.
+
+Look at the board. Our example is the Haber process, making ammonia. The reaction is N 2 plus 3 H 2, in equilibrium with 2 N H 3. Nitrogen and hydrogen make ammonia, and ammonia breaks back into nitrogen and hydrogen. The board starts at 450 degrees Celsius and a pressure of 200 atmospheres, with the usual amount of nitrogen and hydrogen. At equilibrium, 15 percent of the gas is ammonia, and 85 percent is still nitrogen and hydrogen. In the board's simple model, K prime is 15 divided by 85, about 0.176. The forward reaction gives out heat. Delta H is minus 92 kilojoules per mole. In the middle box, watch the particles. Some flash as they change from reactant to product, or back again. That is dynamic equilibrium: change never stops, but the totals stay the same.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, temperature. The flames under the reactor grow. Because the forward reaction gives out heat, heating it pushes the equilibrium back to the left, to soak up the heat. At 550 degrees the ammonia share falls to about 2.7 percent, and the banner says shifts left. Cool it to 350 degrees, and ammonia rises to about 67 percent. So why do factories still use 450 degrees? At low temperature the reaction is far too slow. 450 degrees with an iron catalyst is a compromise.
+
+Move the second slider, pressure. The needle on the gauge turns. The left side has 4 molecules of gas, and the right side has only 2. Squeezing the gas favours the side with fewer molecules, so higher pressure gives more ammonia. At 300 atmospheres it rises to about 28 percent. Drop it to 100 atmospheres, and it falls to about 4 percent.
+
+Move the third slider, extra reactant added. Add more nitrogen and hydrogen, and the equilibrium shifts right to use them up. At 2 times the reactant, the ammonia share rises to about 26 percent.
+
+As you move the sliders, watch the two bars on the right. The dashed line marks where the example started, and the bars move up or down from it. The beaker of liquid ammonia fills or empties too. The banner at the bottom tells you which way the equilibrium has shifted, and shows the new K prime.
+
+The board has other examples too: opening a fizzy drink bottle, brown N O 2 in hot and cold water, blood oxygen at high altitude, and water and vapour in a closed flask. In each one the same rule works: the system pushes back against the change.
+
+Where is this used in real life? Ammonia from the Haber process makes urea and other fertilisers that feed about half the world. Engineers choose its temperature, pressure and gas recycling to get a good yield at a sensible speed. Drink makers keep carbon dioxide dissolved by bottling under pressure. Other chemical plants use the same ideas to make acids and plastics, and scientists use them to understand how oceans take up carbon dioxide.
+
+Here is a project you can try: build a spreadsheet that shows how the yield changes with temperature and pressure.
+
+How can this help your career? Equilibrium supports chemistry, chemical engineering, environmental science and medicine. It builds a key habit: ask how a system reacts when one condition changes.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
