@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore The Expanding Universe and the Big Bang on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose The Expanding Universe and the Big Bang in the Physics tab.
+
+Let us start with a question. How can we know that the universe had a beginning, when no one was there to watch it? The answer comes from the light of distant galaxies. Galaxies are moving away from us, and the farther they are, the faster they move away. Space itself is expanding. If we run the expansion backwards, everything comes together into a hot, dense beginning about 13.8 billion years ago. We call it the Big Bang.
+
+The board uses three short formulas. First, Hubble's law: v equals H times d. Here v is the speed at which a galaxy moves away, d is its distance in millions of light-years, and H is the Hubble constant, about 21.5 kilometres per second for every million light-years. Second, the redshift: the stretched wavelength equals the old wavelength times, 1 plus z. Third, z is about v divided by c, the speed of light, which is about 299,792 kilometres per second.
+
+Look at the board. Our example is the redshift of galaxies. A galaxy is 500 million light-years away. Its speed is 21.5 times 500, which is 10,750 kilometres per second, away from us. Now divide by the speed of light: 10,750 divided by 299,792 is about 0.0359. So its light is stretched by about 3.59 percent. Hydrogen gives a dark line at 656.3 nanometres in a lab. From this galaxy, 656.3 times 1.0359 gives about 679.8 nanometres. The line has moved toward the red end. Running the expansion backwards, 1 divided by H gives an age of about 13.9 billion years.
+
+On the board you see two rainbow strips. The top one shows hydrogen lines in a lab. The bottom one shows the same lines from the far galaxy. Watch the dark lines slide to the right, toward red, and the arrow shows 656.3 turning into 679.8 nanometres.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, distance. A farther galaxy moves away faster, so the lines slide further toward red. The panel on the right also tells you when the light left the galaxy. At 500 million light-years, the light left 500 million years ago. Looking far away means looking back in time.
+
+Move the second slider, the Hubble constant H. A bigger H means faster expansion, so the speed and the redshift grow. But look at the age in the panel. A bigger H gives a younger universe, and a smaller H gives an older one. Measurements give 13.8 billion years, so the real H is near 21.5.
+
+Move the third slider, time after the Big Bang. In this example, it only changes the stage written in the panel, such as first stars, Sun and Earth form, or today. It really belongs to the Big Bang timeline example, where a red marker moves along the timeline and lights up each stage.
+
+The board has other examples too. Hubble's law: space is expanding, with a graph of speed against distance, and rising raisin bread, where every raisin sees the others moving away, so there is no centre. The cosmic microwave background, the faint afterglow released about 380,000 years after the Big Bang, now only 2.7 kelvin. The Big Bang timeline. And galaxies near and far: spiral, elliptical and irregular.
+
+Where is this used in real life? Astronomers measure the redshift of galaxies with spectrometers. Radio telescope arrays map the faint microwave glow from the early universe. Building these telescopes pushes progress in sensitive detectors, cooling systems and fast electronics. Their huge data streams drive new methods in big data, supercomputers and AI. Space agencies launch satellites to map galaxies across the sky.
+
+Here is a project you can try: draw dots on a balloon and blow it up, to model expansion. Or plot galaxy distance against speed from given data, and find Hubble's law yourself.
+
+How can this help your career? Cosmology leads to astronomy, physics, engineering and data science. Most importantly, it teaches you to reason from evidence about events no one could watch.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then try the practice problems, and test yourself. Well done, everyone.

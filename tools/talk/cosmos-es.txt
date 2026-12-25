@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar El universo en expansión y el Big Bang en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir El universo en expansión y el Big Bang en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Cómo podemos saber que el universo tuvo un comienzo, si nadie estuvo ahí para verlo? La respuesta viene de la luz de las galaxias lejanas. Las galaxias se alejan de nosotros, y cuanto más lejos están, más rápido se alejan. El propio espacio se está expandiendo. Si pasamos la expansión hacia atrás, todo se junta en un comienzo caliente y denso hace unos 13.800 millones de años. Lo llamamos el Big Bang.
+
+El tablero usa tres fórmulas cortas. Primero, la ley de Hubble: v es igual a H por d. Aquí v es la velocidad con que se aleja una galaxia, d es su distancia en millones de años luz, y H es la constante de Hubble, unos 21,5 kilómetros por segundo por cada millón de años luz. Segundo, el corrimiento al rojo: la longitud de onda estirada es igual a la longitud de onda original por, 1 más z. Tercero, z es más o menos v dividido entre c, la velocidad de la luz, que es unos 299.792 kilómetros por segundo.
+
+Miren el tablero. Nuestro ejemplo es el corrimiento al rojo de las galaxias. Una galaxia está a 500 millones de años luz. Su velocidad es 21,5 por 500, que son 10.750 kilómetros por segundo, alejándose de nosotros. Ahora dividimos entre la velocidad de la luz: 10.750 entre 299.792 es más o menos 0,0359. Así que su luz se estira cerca de un 3,59 por ciento. El hidrógeno da una línea oscura en 656,3 nanómetros en un laboratorio. Desde esta galaxia, 656,3 por 1,0359 da unos 679,8 nanómetros. La línea se ha movido hacia el extremo rojo. Al pasar la expansión hacia atrás, 1 dividido entre H da una edad de unos 13.900 millones de años.
+
+En el tablero ven dos franjas de arcoíris. La de arriba muestra las líneas del hidrógeno en un laboratorio. La de abajo muestra las mismas líneas desde la galaxia lejana. Miren cómo las líneas oscuras se deslizan a la derecha, hacia el rojo, y la flecha muestra cómo 656,3 se convierte en 679,8 nanómetros.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, distancia. Una galaxia más lejana se aleja más rápido, así que las líneas se deslizan más hacia el rojo. El panel de la derecha también dice cuándo salió la luz de la galaxia. A 500 millones de años luz, la luz salió hace 500 millones de años. Mirar lejos es mirar hacia el pasado.
+
+Muevan el segundo deslizador, la constante de Hubble H. Una H mayor significa una expansión más rápida, así que crecen la velocidad y el corrimiento al rojo. Pero miren la edad en el panel. Una H mayor da un universo más joven, y una H menor da uno más viejo. Las mediciones dan 13.800 millones de años, así que la H real está cerca de 21,5.
+
+Muevan el tercer deslizador, tiempo tras el Big Bang. En este ejemplo, solo cambia la etapa escrita en el panel, como primeras estrellas, se forman el Sol y la Tierra, u hoy. En realidad pertenece al ejemplo La historia del Big Bang, donde un marcador rojo avanza por la línea del tiempo e ilumina cada etapa.
+
+El tablero tiene otros ejemplos. Ley de Hubble: el espacio se expande, con una gráfica de velocidad frente a distancia, y un pan con pasas que crece, donde cada pasa ve a las demás alejarse, así que no hay centro. El fondo cósmico de microondas, el débil resplandor liberado unos 380.000 años después del Big Bang, hoy a solo 2,7 kelvin. La historia del Big Bang. Y galaxias cercanas y lejanas: espirales, elípticas e irregulares.
+
+¿Dónde se usa esto en la vida real? Los astrónomos miden el corrimiento al rojo de las galaxias con espectrómetros. Los conjuntos de radiotelescopios cartografían el débil resplandor de microondas del universo primitivo. Construir estos telescopios impulsa avances en detectores sensibles, sistemas de enfriamiento y electrónica rápida. Sus enormes flujos de datos impulsan nuevos métodos de big data, supercomputadoras e inteligencia artificial. Las agencias espaciales lanzan satélites para cartografiar galaxias en todo el cielo.
+
+Aquí tienen un proyecto: dibujen puntos en un globo e ínflenlo, para modelar la expansión. O grafiquen la distancia de galaxias frente a su velocidad con datos dados, y encuentren ustedes mismos la ley de Hubble.
+
+¿Cómo puede ayudar esto a su carrera? La cosmología lleva a la astronomía, la física, la ingeniería y la ciencia de datos. Y sobre todo, les enseña a razonar con evidencias sobre sucesos que nadie pudo ver.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
