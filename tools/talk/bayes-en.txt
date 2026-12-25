@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore conditional probability and Bayes' theorem on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Conditional Probability and Bayes' Theorem in the Maths tab.
+
+Let us start with a puzzle. A screening test is right for 90 percent of the people who have a condition. Your friend Ravi tests positive. Is there a 90 percent chance that he has it? Most people say yes. The real answer is about 9 percent. Let us find out why.
+
+Conditional probability is the chance of something, given that something else has happened. We write P of A given B. Here A is the cause, having the condition, and B is the clue, a positive test. Bayes' theorem says P of A given B equals P of B given A, times P of A, divided by P of B. It turns how likely is the clue, given the cause, into how likely is the cause, given the clue.
+
+Look at the board. Our example is the screening test. Only 1 percent of people have the condition. The test is positive for 90 percent of people who have it, and, by mistake, for 9 percent of people who do not. Picture 1000 people. 10 have the condition, and 9 of those test positive. The other 990 do not have it, but 9 percent of them, about 89 people, test positive too. So 98 people test positive, and only 9 of them really have the condition. 9 out of 98 is about 9 percent. With the exact formula, the board gives 9.17 percent. The false alarms from the many healthy people add up. That is why a positive screening test is not a diagnosis. A doctor does more tests.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, P of A, how common A is. On the left, the tree diagram splits 1000 cases into A and not A, and the numbers on the branches change. On the right, the grid of 1000 small shapes changes. The red ones are cases with A. Make the condition more common, say 10 percent, and the chance after a positive test climbs fast, to about 53 percent.
+
+Move the second slider, P of B given A, B when A is true. This is how often the test catches the real cases. The branch for A and B grows, and more red shapes glow in the grid.
+
+Move the third slider, P of B given A prime, B when A is false. This is the false alarm rate. Watch the gold shapes in the grid. These are cases that show B but are not A. Lower it from 9 percent to 1 percent, and the answer jumps from about 9 percent to about 48 percent. Fewer false alarms make a positive result much more meaningful.
+
+Below the grid, the board shows the answer as a count: the true positives divided by all positives. The readout at the top left shows P of B and P of A given B, and reminds you that P of B given A is not the same as P of A given B.
+
+Try the other examples on the board: the rain forecast, the spam filter, and faulty items in a factory.
+
+Where is this used in real life? Email services use Bayesian filters that weigh words to judge whether a message is spam. Doctors and labs use it to understand screening results, because a positive test for a rare condition may still be more likely a false alarm. Factories estimate which machine probably made a faulty item. This lesson is general education only. For any health question, please ask a doctor.
+
+Here is a project you can try: build a tree diagram for a screening test in a spreadsheet, or write a simple spam filter that looks for certain words.
+
+How can this help your career? This topic leads to statistics, data science, medicine and engineering. It also teaches you a powerful way of thinking: update your beliefs carefully when new evidence arrives, and always remember the base rate.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

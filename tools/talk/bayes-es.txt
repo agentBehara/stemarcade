@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la probabilidad condicional y el teorema de Bayes en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Probabilidad condicional y teorema de Bayes en la pestaña de Matemáticas.
+
+Empecemos con un acertijo. Una prueba de detección acierta en el 90 por ciento de las personas que tienen una condición. Su amigo Ravi da positivo. ¿Hay un 90 por ciento de probabilidad de que la tenga? Casi todos dicen que sí. La respuesta real es de un 9 por ciento. Veamos por qué.
+
+La probabilidad condicional es la probabilidad de algo, sabiendo que otra cosa ya ocurrió. Escribimos P de A dado B. Aquí A es la causa, tener la condición, y B es la pista, una prueba positiva. El teorema de Bayes dice que P de A dado B es igual a P de B dado A, por P de A, dividido entre P de B. Convierte qué tan probable es la pista, dada la causa, en qué tan probable es la causa, dada la pista.
+
+Miren el tablero. Nuestro ejemplo es la prueba de detección. Solo el 1 por ciento de las personas tiene la condición. La prueba da positivo en el 90 por ciento de quienes la tienen y, por error, en el 9 por ciento de quienes no la tienen. Imaginen 1000 personas. 10 tienen la condición, y 9 de ellas dan positivo. Las otras 990 no la tienen, pero el 9 por ciento de ellas, unas 89 personas, también dan positivo. Así que 98 personas dan positivo, y solo 9 de ellas tienen de verdad la condición. 9 de 98 es más o menos el 9 por ciento. Con la fórmula exacta, el tablero da 9,17 por ciento. Las falsas alarmas de las muchas personas sanas se acumulan. Por eso una prueba de detección positiva no es un diagnóstico. Un médico hace más pruebas.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Muevan el primer deslizador, P de A, qué tan común es A. A la izquierda, el diagrama de árbol divide 1000 casos en A y no A, y los números de las ramas cambian. A la derecha cambia la cuadrícula de 1000 figuritas. Las rojas son casos con A. Hagan la condición más común, por ejemplo el 10 por ciento, y la probabilidad después de una prueba positiva sube rápido, a un 53 por ciento.
+
+Muevan el segundo deslizador, P de B dado A, B cuando A es cierto. Es la frecuencia con que la prueba detecta los casos reales. La rama de A y B crece, y más figuras rojas brillan en la cuadrícula.
+
+Muevan el tercer deslizador, P de B dado A prima, B cuando A es falso. Es la tasa de falsas alarmas. Miren las figuras doradas de la cuadrícula. Son casos que muestran B pero no son A. Bájenlo del 9 por ciento al 1 por ciento, y la respuesta salta de un 9 por ciento a un 48 por ciento. Menos falsas alarmas hacen que un resultado positivo signifique mucho más.
+
+Debajo de la cuadrícula, el tablero muestra la respuesta como un conteo: los positivos verdaderos divididos entre todos los positivos. La lectura de arriba a la izquierda muestra P de B y P de A dado B, y les recuerda que P de B dado A no es lo mismo que P de A dado B.
+
+Prueben los otros ejemplos del tablero: el pronóstico de lluvia, el filtro de correo basura y las piezas defectuosas en una fábrica.
+
+¿Dónde se usa esto en la vida real? Los servicios de correo usan filtros bayesianos que pesan las palabras para decidir si un mensaje es correo basura. Médicos y laboratorios lo usan para interpretar pruebas de detección, porque un positivo para una condición rara puede seguir siendo, lo más probable, una falsa alarma. Las fábricas estiman qué máquina hizo probablemente una pieza defectuosa. Esta lección es solo educación general. Para cualquier pregunta de salud, consulten a un médico.
+
+Aquí tienen un proyecto: construyan en una hoja de cálculo un diagrama de árbol para una prueba de detección, o escriban un filtro de correo basura sencillo que busque ciertas palabras.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a la estadística, la ciencia de datos, la medicina y la ingeniería. Y les enseña una forma de pensar muy útil: actualizar lo que creen con cuidado cuando llega nueva evidencia, y recordar siempre la tasa base.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
