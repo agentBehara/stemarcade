@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar Difusión y ósmosis en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Difusión y ósmosis en la pestaña de Biología.
+
+Empecemos con una pregunta. ¿Por qué las pasas secas se hinchan cuando las remojamos en agua sola, pero se encogen otra vez en un almíbar espeso? La respuesta es la ósmosis. En la difusión, las partículas se reparten desde donde hay muchas hacia donde hay pocas. La ósmosis es un caso especial para el agua. El agua pasa a través de una piel delgada, llamada membrana, desde la disolución más débil hacia la más concentrada. La membrana deja pasar las moléculas pequeñas de agua, pero detiene las partículas de soluto más grandes, como el azúcar y la sal.
+
+El tablero usa una regla sencilla de clase, del experimento con tiras de papa: el cambio de masa en porcentaje es más o menos 1,2 veces la diferencia, soluto dentro menos soluto fuera. Si el interior es más concentrado, el número es positivo y la célula gana agua. Si el exterior es más concentrado, es negativo y la célula pierde agua.
+
+Miren el tablero. Nuestro ejemplo es pasas en agua. Una pasa de 10 gramos tiene 60 por ciento de azúcar adentro, y el agua de afuera tiene 0 por ciento. La diferencia es 60 menos 0, que es 60. Luego, 1,2 por 60 da más 72 por ciento. Así que la pasa gana el 72 por ciento de su masa. 10 gramos por 1,72 da 17,2 gramos. El interior es más concentrado, así que el agua entra en la célula y la pasa se hincha. Miren las pasas en el vaso de la izquierda. Crecen, y sus arrugas se alisan.
+
+Hay tres nombres para la disolución de afuera. Hipotónica significa más débil: la célula gana agua y se hincha. Isotónica significa igual: no hay cambio neto. Hipertónica significa más concentrada: la célula pierde agua. Una célula vegetal en una disolución hipertónica se encoge y se separa de su pared celular. Esto se llama plasmólisis. Si la vuelven a poner en agua, se recupera.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, soluto dentro de la célula. A la derecha está la membrana, una línea punteada, con el interior a la izquierda y el exterior a la derecha. Los puntos dorados son partículas de soluto. Se quedan en su propio lado. Más soluto adentro significa más puntos dorados ahí, y una atracción de agua más fuerte.
+
+Muevan el segundo deslizador, soluto fuera. Súbanlo, y los puntos dorados llenan el exterior. Cuando es igual al interior, la flecha desaparece y el tablero dice: sin movimiento neto. Súbanlo más, y la flecha verde del agua se da la vuelta. Ahora el agua sale de la célula, y el círculo verde de la célula, abajo, se encoge dentro de su contorno punteado inicial. Cuanto mayor es la diferencia, más larga es la flecha. Si la pérdida pasara de menos 50 por ciento, el tablero la detiene ahí y muestra un signo de aviso, porque el modelo tiene límites.
+
+Muevan el tercer deslizador, masa inicial. Este solo cambia los gramos de la lectura. El cambio en porcentaje sigue igual, así que el dibujo no cambia.
+
+La lectura muestra la diferencia, la regla de 1,2 veces, y la masa antes y después.
+
+El tablero tiene otros ejemplos: pepinos en salmuera, donde 2 por ciento adentro y 10 por ciento afuera hacen que 100 gramos bajen a unos 90,4 gramos; una planta marchita en suelo salino, donde el tallo se dobla y, en un suelo más salado, las hojas se ponen amarillas; y el suero oral, llamado SRO. Recuerden, esto es solo educación general. Para cualquier pregunta de salud, consulten a un médico.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de encurtidos salan los pepinos para que salga agua y se mantengan crujientes y seguros. Los fabricantes de fruta seca le quitan el agua, y las pasas se vuelven a hinchar en agua. Los agricultores vigilan el suelo salino, porque saca agua de las raíces y los cultivos se marchitan. El personal de salud usa suero de rehidratación oral para reponer agua y sales perdidas. Los investigadores crían cultivos tolerantes a la sal que pueden guardar agua en sus raíces.
+
+Aquí tienen un proyecto: pongan tiras de papa en agua sola y en agua salada, y midan cómo cambia su masa. O remojen pasas y anoten su tamaño.
+
+¿Cómo puede ayudar esto a su carrera? Este tema ayuda en la agricultura, la alimentación y la salud. Les enseña a seguir el agua de donde hay más a donde hay menos.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

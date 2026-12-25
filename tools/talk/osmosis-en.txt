@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Diffusion and Osmosis on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Diffusion and Osmosis in the Biology tab.
+
+Let us start with a question. Why do dry raisins swell up when you soak them in plain water, but shrink back in thick sugar syrup? The answer is osmosis. In diffusion, particles spread from where there are many to where there are few. Osmosis is a special case for water. Water moves through a thin skin, called a membrane, from the weaker solution to the stronger one. The membrane lets small water molecules through, but it stops the bigger solute particles, like sugar and salt.
+
+The board uses a simple classroom rule, from the potato strip experiment: the mass change in percent is about 1.2 times the difference, solute inside minus solute outside. If the inside is stronger, the number is positive and the cell gains water. If the outside is stronger, it is negative and the cell loses water.
+
+Look at the board. Our example is raisins in water. A raisin of 10 grams has 60 percent sugar inside, and the water outside has 0 percent. The difference is 60 minus 0, which is 60. Then 1.2 times 60 gives plus 72 percent. So the raisin gains 72 percent of its mass. 10 grams times 1.72 gives 17.2 grams. The inside is stronger, so water moves into the cell, and the raisin swells. Watch the raisins in the glass on the left. They grow, and their wrinkles smooth out.
+
+There are three names for the outside solution. Hypotonic means weaker: the cell gains water and swells. Isotonic means equal: no net change. Hypertonic means stronger: the cell loses water. A plant cell in a hypertonic solution shrinks away from its cell wall. This is called plasmolysis. Put it back in water, and it recovers.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, solute inside the cell. On the right is the membrane, a dashed line, with the inside on the left and the outside on the right. The gold dots are solute particles. They stay on their own side. More solute inside means more gold dots there, and a stronger pull for water.
+
+Move the second slider, solute outside. Raise it, and gold dots fill the outside. When it equals the inside, the arrow disappears and the board says: no net movement. Raise it higher, and the green water arrow flips. Now water leaves the cell, and the green cell circle at the bottom shrinks inside its dashed starting outline. The bigger the difference, the longer the arrow. If the loss would go beyond minus 50 percent, the board stops it there and shows a warning sign, because the model has limits.
+
+Move the third slider, starting mass. This only changes the grams in the readout. The percent change stays the same, so the picture does not change.
+
+The readout shows the difference, the 1.2 times rule, and the mass before and after.
+
+The board has other examples too: salting cucumbers for pickles, where 2 percent inside and 10 percent outside makes 100 grams drop to about 90.4 grams; a plant wilting in salty soil, where the stem droops, and in saltier soil the leaves turn yellow; and oral rehydration, called ORS. Remember, this is general education only. For any health question, please see a doctor.
+
+Where is this used in real life? Pickle makers salt cucumbers so water moves out and they stay crisp and safe. Dried fruit makers remove water, and raisins swell again in water. Farmers watch for salty soil, because it pulls water out of plant roots and crops wilt. Health workers use oral rehydration solution to replace lost water and salts. Researchers are breeding salt-tolerant crops that can keep water in their roots.
+
+Here is a project you can try: place potato strips in plain and salty water, and measure how their mass changes. Or soak raisins and record their size.
+
+How can this help your career? This topic helps in farming, food and health. It teaches you to follow water from more to less.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then try the practice problems, and test yourself. Well done, everyone.
