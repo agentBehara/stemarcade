@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar las gráficas del movimiento y las ecuaciones del movimiento en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Gráficas del movimiento y ecuaciones del MRUA en la pestaña Física.
+
+Empecemos con una pregunta. Un autobús sale de una parada. ¿Podemos predecir qué tan rápido irá y cuánto habrá recorrido después de 10 segundos, sin perseguirlo con una cinta métrica? Sí, podemos, si acelera de manera constante.
+
+Cuando la aceleración es constante, la velocidad cambia lo mismo cada segundo. Usamos dos ecuaciones. La primera es v igual a u más a por t. Aquí u es la velocidad inicial, a es la aceleración, t es el tiempo, y v es la velocidad después de ese tiempo. La segunda es s igual a u por t más un medio de a por t al cuadrado, donde s es el desplazamiento, la distancia recorrida en una dirección. Un signo menos en la aceleración significa que frena.
+
+Miren la pizarra. Nuestro ejemplo es un autobús entre paradas. El autobús parte del reposo, así que u es 0 metros por segundo. Su aceleración es de 1 metro por segundo cada segundo, y lo observamos durante 10 segundos. Primero la velocidad: v es igual a 0 más 1 por 10, que da 10 metros por segundo. Eso son 36 kilómetros por hora. Después la distancia: s es igual a 0 por 10, más un medio por 1 por 10 al cuadrado. La mitad de 100 es 50, así que el autobús recorre 50 metros. Su rapidez media es 50 dividido entre 10, que da 5 metros por segundo. Pero el velocímetro a los 10 segundos marca 10 metros por segundo. Esa es la velocidad instantánea.
+
+Miren las dos gráficas en la parte de abajo de la pizarra. La gráfica velocidad–tiempo es una recta inclinada. Su pendiente es la aceleración, y el área bajo ella es la distancia recorrida. La gráfica distancia–tiempo es una curva, porque la velocidad sigue cambiando. Un punto avanza por cada gráfica mientras el autobús se mueve.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia la pizarra.
+
+Muevan el primer deslizador, velocidad inicial u. Ahora el autobús ya se mueve cuando empezamos a mirar. La recta velocidad–tiempo empieza más arriba. Pongan u en 5, y después de 10 segundos v es 15 metros por segundo, y el autobús recorre 100 metros.
+
+Muevan el segundo deslizador, aceleración a. Háganla más grande, y la recta velocidad–tiempo se inclina más, y la curva distancia–tiempo se dobla hacia arriba con más fuerza. Pónganla en 0, y la recta de velocidad queda plana. Eso es velocidad constante, y la gráfica distancia–tiempo se vuelve una recta. Con una velocidad inicial y una aceleración negativa, el vehículo frena, y cuando llega a cero, la pizarra dice se detiene.
+
+Muevan el tercer deslizador, tiempo t. Dupliquen el tiempo a 20 segundos, y la velocidad se duplica a 20 metros por segundo, pero la distancia pasa a 200 metros, cuatro veces más. Eso es por el t al cuadrado.
+
+Miren el recuadro de lecturas en la esquina. Muestra v igual a u más a t, s igual a u t más un medio a t al cuadrado, y la aceleración, todo con los números en vivo.
+
+¿Dónde se usa esto en la vida real? Los ingenieros de carreteras usan las distancias de frenado para fijar límites de velocidad y para colocar semáforos y cruces escolares. Las empresas de trenes y autobuses planean qué tan rápido aceleran y frenan los vehículos entre paradas, para que los viajes sean suaves y puntuales. Los fabricantes de ascensores limitan la aceleración para que los pasajeros vayan cómodos. Los entrenadores deportivos estudian la salida de un velocista con gráficas de velocidad y tiempo.
+
+Aquí tienen un proyecto: graben un carrito de juguete bajando por una rampa, y dibujen su gráfica de velocidad y tiempo.
+
+¿Cómo les ayuda esto en su carrera? La cinemática abre puertas a la ingeniería, la planificación del transporte, las ciencias del deporte y el diseño de videojuegos. Sobre todo, les enseña a leer una gráfica como la historia de un movimiento.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la salida de un velocista, la distancia de frenado de un auto, y el ascensor que sube. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

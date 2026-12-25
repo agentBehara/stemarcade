@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore motion graphs and the equations of motion on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Motion Graphs and Equations of Motion in the Physics tab.
+
+Let us start with a question. A bus pulls away from a stop. Can we predict how fast it will be going, and how far it will have travelled, after 10 seconds, without chasing it with a measuring tape? Yes, we can, if it speeds up steadily.
+
+When the acceleration is steady, the speed changes by the same amount every second. We use two equations. The first is v equals u plus a t. Here u is the start velocity, a is the acceleration, t is the time, and v is the velocity after that time. The second is s equals u t plus one half a t squared, where s is the displacement, the distance moved in one direction. A minus sign on the acceleration means slowing down.
+
+Look at the board. Our example is a bus between stops. The bus starts from rest, so u is 0 metres per second. Its acceleration is 1 metre per second per second, and we watch it for 10 seconds. First the velocity: v equals 0 plus 1 times 10, which is 10 metres per second. That is 36 kilometres per hour. Next the distance: s equals 0 times 10, plus one half times 1 times 10 squared. One half of 100 is 50, so the bus moves 50 metres. Its average speed is 50 divided by 10, which is 5 metres per second. But the speedometer at 10 seconds shows 10 metres per second. That is the instantaneous velocity.
+
+Look at the two graphs at the bottom of the board. The velocity time graph is a straight sloping line. Its slope is the acceleration, and the area under it is the distance moved. The distance time graph is a curve, because the speed keeps changing. A dot moves along each graph as the bus drives.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, start velocity u. Now the bus is already moving when we start watching. The velocity time line starts higher up. Set u to 5, and after 10 seconds v is 15 metres per second, and the bus moves 100 metres.
+
+Move the second slider, acceleration a. Make it bigger, and the velocity time line gets steeper, and the distance time curve bends up more sharply. Make it 0, and the velocity line goes flat. That is steady speed, and the distance time graph becomes a straight line. With a start velocity and a negative acceleration, the vehicle slows down, and when it reaches zero, the board says stops.
+
+Move the third slider, time t. Double the time to 20 seconds, and the velocity doubles to 20 metres per second, but the distance becomes 200 metres, four times as much. That is because of the t squared.
+
+Watch the readout in the corner. It shows v equals u plus a t, s equals u t plus one half a t squared, and the acceleration, all with the live numbers.
+
+Where is this used in real life? Road engineers use braking distances to set speed limits and to place traffic lights and school crossings. Train and bus companies plan how quickly vehicles speed up and slow down between stops, so rides are smooth and on time. Lift makers limit acceleration so passengers feel comfortable. Sports coaches study a sprinter's start with speed time graphs.
+
+Here is a project you can try: film a toy car rolling down a ramp, and plot its speed time graph.
+
+How can this help your career? Kinematics opens doors to engineering, transport planning, sports science and game design. Most importantly, it teaches you to read a graph as a story of motion.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the sprinter's start, the braking distance of a car, and the lift going up. Then open Play a game on this, and test yourself. Well done, everyone.
