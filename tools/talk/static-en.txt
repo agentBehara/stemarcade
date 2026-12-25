@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore static electricity on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Static Electricity: Charging by Friction, Forces, Field Lines, Sparks and Earthing in the Physics tab.
+
+Let us start with a question. Why does a balloon stick to your hair after you rub it? And why do you sometimes feel a tiny shock when you touch a door handle?
+
+Here is the key idea. When we rub two insulators together, electrons move from one to the other. Only electrons move, never positive charges. The object that gains electrons becomes negative. The object that loses them becomes equally positive. Look at the board. A balloon is rubbed on hair 10 times. Each rub moves about 5 billion electrons, so 10 rubs move about 50 billion electrons from the hair to the balloon. The balloon is now minus 80 nanocoulombs, and the hair is plus 80 nanocoulombs. Charge is not made, it is only moved, so the total charge stays zero. And because unlike charges attract, the balloon and the hair pull on each other.
+
+Now let us play with the sliders and watch how the board changes.
+
+The first control is what to show. It has five views: charging by friction, attraction and repulsion, field lines, build-up and sparks, and earthing and safety. Each view uses its own sliders.
+
+The rubs slider works in charging by friction. More rubs, more electrons moved, and more charge on both objects. Zero rubs, and nothing is charged.
+
+The next control is charges on the two objects: minus minus, plus plus, or plus minus. Like charges repel, and unlike charges attract.
+
+The distance d slider changes how far apart the charged objects are. The force gets weaker with distance. Halve the distance from 10 centimetres to 5, and the force is 4 times bigger. Double it to 20 centimetres, and the force is 4 times smaller. In the field lines view, lines start on plus and end on minus, and they are closest where the field is strongest.
+
+The steps on the carpet slider and the humidity of the air slider work in build-up and sparks. More steps on a nylon carpet build up more voltage on your body. Damp air lets charge leak away. Above about 3 kilovolts, you feel a spark when you touch the metal handle. Try 30 steps at 20 percent humidity: your body reaches about 21 kilovolts, and a spark jumps. The tiny charge makes this spark harmless.
+
+The last two controls are the bonding wire to earth and the refuelling time. With the wire, charge runs to the ground and the plane stays at about 0 kilovolts. Remove the wire, and in this model the plane gains about 2 kilovolts each minute. After 10 minutes it is at 20 kilovolts, and a spark near fuel vapour could start a fire.
+
+Try the other examples by their names on the board: Charged rods: attract or repel? Spray painting a bike part. Shock from a door handle. Refuelling a plane: earthing. And Photocopier drum and toner.
+
+Safety first: only small, safe static experiments with balloons, rods and cloths belong in class. Never experiment with mains electricity or high-voltage machines.
+
+Where is this used in real life? Car and bike factories charge paint drops, and the earthed metal part pulls them in, so less paint is wasted. Photocopiers and laser printers use a charged drum to pick up toner. Planes, fuel tankers and petrol pumps are earthed so no spark can light fuel vapour. People who handle computer chips wear earthed wrist straps. Researchers are even building thin layers into shoes and floor tiles that make small amounts of electricity from rubbing, to power tiny sensors.
+
+Here is a project you can try: test which cloth charges a balloon most, by counting the paper bits it lifts.
+
+How can this help your career? This topic leads to electrical engineering, materials science and safety work. Most importantly, it teaches you to ask: where does the charge come from, and where can it safely go?
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the rods, the spray paint, the door handle, the plane and the photocopier. Then try the practice problems, and test yourself. Well done, everyone.

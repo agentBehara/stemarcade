@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar la electricidad estática en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Electricidad estática: carga por frotamiento, fuerzas, líneas de campo, chispas y toma de tierra en la pestaña de Física.
+
+Empecemos con una pregunta. ¿Por qué un globo se pega al pelo después de frotarlo? ¿Y por qué a veces sienten una pequeña descarga al tocar una manija?
+
+Esta es la idea clave. Cuando frotamos dos aislantes, los electrones pasan de uno al otro. Solo se mueven los electrones, nunca las cargas positivas. El objeto que gana electrones queda negativo. El objeto que los pierde queda igual de positivo. Miren el tablero. Un globo se frota en el pelo 10 veces. Cada frote mueve unos 5 mil millones de electrones, así que 10 frotes mueven unos 50 mil millones de electrones del pelo al globo. Ahora el globo tiene menos 80 nanoculombios, y el pelo más 80 nanoculombios. La carga no se crea, solo se mueve, así que la carga total sigue siendo cero. Y como las cargas opuestas se atraen, el globo y el pelo se atraen.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+El primer control es qué mostrar. Tiene cinco vistas: carga por frotamiento, atracción y repulsión, líneas de campo, acumulación y chispas, y toma de tierra y seguridad. Cada vista usa sus propios deslizadores.
+
+El deslizador frotes funciona en carga por frotamiento. Más frotes, más electrones movidos, y más carga en los dos objetos. Con cero frotes, nada está cargado.
+
+El siguiente control es cargas de los dos objetos: menos menos, más más, o más menos. Las cargas iguales se repelen, y las cargas opuestas se atraen.
+
+El deslizador distancia d cambia cuánto se separan los objetos cargados. La fuerza se debilita con la distancia. Reduzcan la distancia a la mitad, de 10 centímetros a 5, y la fuerza es 4 veces mayor. Dupliquen a 20 centímetros, y la fuerza es 4 veces menor. En la vista de líneas de campo, las líneas empiezan en el más y terminan en el menos, y están más juntas donde el campo es más fuerte.
+
+Los deslizadores pasos sobre la alfombra y humedad del aire funcionan en acumulación y chispas. Más pasos sobre una alfombra de nailon acumulan más voltaje en el cuerpo. El aire húmedo deja escapar la carga. Por encima de unos 3 kilovoltios, sienten una chispa al tocar la manija de metal. Prueben 30 pasos con 20 por ciento de humedad: el cuerpo llega a unos 21 kilovoltios, y salta una chispa. La carga es tan pequeña que esta chispa es inofensiva.
+
+Los dos últimos controles son el cable a tierra y el tiempo de repostaje. Con el cable, la carga corre al suelo y el avión se queda en unos 0 kilovoltios. Quiten el cable, y en este modelo el avión gana unos 2 kilovoltios cada minuto. A los 10 minutos está en 20 kilovoltios, y una chispa cerca del vapor de combustible podría causar un incendio.
+
+Prueben los otros ejemplos por sus nombres en el tablero: Varillas cargadas: ¿se atraen o se repelen? Pintar con pistola una pieza de bici. Descarga al tocar una manija. Repostar un avión: toma de tierra. Y Tambor y tóner de una fotocopiadora.
+
+La seguridad primero: en clase solo caben experimentos pequeños y seguros de electricidad estática, con globos, varillas y paños. Nunca experimenten con la electricidad de la red ni con máquinas de alto voltaje.
+
+¿Dónde se usa esto en la vida real? Las fábricas de autos y bicicletas cargan las gotas de pintura, y la pieza de metal conectada a tierra las atrae, así se desperdicia menos pintura. Las fotocopiadoras y las impresoras láser usan un tambor cargado para recoger el tóner. Los aviones, los camiones cisterna y los surtidores de gasolina se conectan a tierra para que ninguna chispa encienda el vapor del combustible. Las personas que manejan chips de computadora usan pulseras conectadas a tierra. Los investigadores incluso están poniendo capas finas en zapatos y baldosas que producen un poco de electricidad al frotarse, para alimentar sensores diminutos.
+
+Aquí tienen un proyecto para probar: averigüen qué tela carga más un globo, contando los trocitos de papel que levanta.
+
+¿Cómo puede ayudar esto a su futuro profesional? Este tema lleva a la ingeniería eléctrica, la ciencia de materiales y el trabajo en seguridad. Y sobre todo, les enseña a preguntar: ¿de dónde viene la carga, y adónde puede ir sin peligro?
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: las varillas, la pintura en espray, la manija, el avión y la fotocopiadora. Luego prueben los Problemas de práctica, y pónganse a prueba. Muy bien hecho, todos.
