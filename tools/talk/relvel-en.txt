@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Relative Velocity on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Relative Velocity in the Physics tab.
+
+Let us start with a question. You are sitting in a train, and another train rushes past in the opposite direction. It seems to fly by. But when a train overtakes you slowly, going the same way, it seems to crawl. Why do they look so different?
+
+The answer is relative velocity. It is how fast something looks when you watch it from something that is itself moving. To find it, take away the watcher's own motion. The velocity of A as seen from B, written v A B, equals v A minus v B. But velocity is a vector, so we subtract B's velocity as a vector, with its direction. For two velocities with an angle theta between them, the board uses this formula: the size of v A B equals the square root of v A squared, plus v B squared, minus 2 times v A times v B times cos theta.
+
+Look at the board. Our example is two trains passing. Train A runs at 20 metres per second. Train B runs at 15 metres per second, in the opposite direction, so the angle theta is 180 degrees. Cos of 180 degrees is minus 1. So the minus sign turns into a plus. We get 20 squared, 400, plus 15 squared, 225, plus 2 times 20 times 15, 600. That is 1,225, and the square root of 1,225 is 35. So, seen from train B, train A moves at 35 metres per second. When things move in opposite directions, the speeds simply add: 20 plus 15 is 35. Each train is 200 metres long, so they need 400 metres divided by 35, about 11.4 seconds, to pass each other completely.
+
+On the right of the board is the velocity triangle. The blue arrow is v A, the red arrow is v B, and the green arrow is v A B, the velocity of A seen from B. On the left, the two trains run along their tracks, and the label shows A seen from B, 35 metres per second. The readout shows the formula, the answer, and the angles theta and phi. Phi is the direction of v A B, measured from v A.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, velocity of A. Train A runs faster, the blue arrow grows, and the green arrow grows with it. At 30 metres per second, A seen from B moves at 45 metres per second.
+
+Move the second slider, velocity of B. The red arrow grows. Set it to zero, and B stands still. Then A seen from B is just A's own speed, 20 metres per second.
+
+Move the last slider, the angle between them theta. This one changes the shape of the triangle. Set it to 0 degrees, and both trains move the same way. The green arrow shrinks to just 5 metres per second, and passing now takes 80 seconds. That is why an overtaking train seems to crawl. At 90 degrees, the triangle has a right angle, and v A B is 25 metres per second, at 36.9 degrees from v A. Trains on parallel tracks only make sense at 0 or 180 degrees. In the train scene, only the along-the-track part of B's velocity is drawn, so at 90 degrees train B stands still. The in-between angles really belong to the other examples.
+
+The board has other examples too: rain on a moving car, where the rain streaks look slanted, a boat crossing a river, and a plane in a crosswind.
+
+Where is this used in real life? Pilots correct for crosswinds so the plane's path over the ground points at the runway. Ship captains steer at an angle to cross a river or a current. Railway planners use the closing speed of trains to set safe signals, and air traffic controllers watch how fast planes approach each other. Self-driving cars and drones calculate the velocity of nearby vehicles relative to themselves, to avoid collisions.
+
+Here is a project you can try: program a boat crossing a river.
+
+How can this help your career? Relative velocity helps in aviation, navigation, robotics and game design. It also teaches a deep idea: a measurement depends on who is watching.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

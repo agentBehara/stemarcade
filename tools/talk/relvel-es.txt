@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Velocidad relativa en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Velocidad relativa en la pestaña Física.
+
+Empecemos con una pregunta. Están sentados en un tren, y otro tren pasa a toda velocidad en sentido contrario. Parece que vuela. Pero cuando un tren los adelanta despacio, en el mismo sentido, parece que se arrastra. ¿Por qué se ven tan distintos?
+
+La respuesta es la velocidad relativa. Es lo rápido que se ve algo cuando lo miras desde algo que también se mueve. Para encontrarla, quita el movimiento del propio observador. La velocidad de A vista desde B, que se escribe v A B, es igual a v A menos v B. Pero la velocidad es un vector, así que restamos la velocidad de B como vector, con su dirección. Para dos velocidades con un ángulo theta entre ellas, la pizarra usa esta fórmula: el tamaño de v A B es igual a la raíz cuadrada de v A al cuadrado, más v B al cuadrado, menos 2 por v A por v B por coseno de theta.
+
+Miren la pizarra. Nuestro ejemplo son dos trenes que se cruzan. El tren A va a 20 metros por segundo. El tren B va a 15 metros por segundo, en sentido contrario, así que el ángulo theta es de 180 grados. El coseno de 180 grados es menos 1. Así que el signo menos se convierte en más. Tenemos 20 al cuadrado, 400, más 15 al cuadrado, 225, más 2 por 20 por 15, 600. Eso da 1.225, y la raíz cuadrada de 1.225 es 35. Así que, visto desde el tren B, el tren A se mueve a 35 metros por segundo. Cuando dos cosas se mueven en sentidos opuestos, las rapideces simplemente se suman: 20 más 15 es 35. Cada tren mide 200 metros, así que necesitan 400 metros divididos entre 35, unos 11,4 segundos, para cruzarse por completo.
+
+A la derecha de la pizarra está el triángulo de velocidades. La flecha azul es v A, la flecha roja es v B, y la flecha verde es v A B, la velocidad de A vista desde B. A la izquierda, los dos trenes avanzan por sus vías, y la etiqueta muestra A visto desde B, 35 metros por segundo. La lectura muestra la fórmula, el resultado, y los ángulos theta y fi. Fi es la dirección de v A B, medida desde v A.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, velocidad de A. El tren A va más rápido, la flecha azul crece, y la flecha verde crece con ella. A 30 metros por segundo, A visto desde B se mueve a 45 metros por segundo.
+
+Muevan el segundo deslizador, velocidad de B. La flecha roja crece. Pónganlo en cero, y B se queda quieto. Entonces A visto desde B es solo la rapidez propia de A, 20 metros por segundo.
+
+Muevan el último deslizador, el ángulo entre ellas theta. Este cambia la forma del triángulo. Pónganlo en 0 grados, y los dos trenes van en el mismo sentido. La flecha verde se encoge a solo 5 metros por segundo, y cruzarse ahora tarda 80 segundos. Por eso un tren que adelanta parece arrastrarse. A 90 grados, el triángulo tiene un ángulo recto, y v A B vale 25 metros por segundo, a 36,9 grados de v A. Los trenes en vías paralelas solo tienen sentido a 0 o a 180 grados. En la escena de los trenes solo se dibuja la parte de la velocidad de B a lo largo de la vía, así que a 90 grados el tren B se queda quieto. Los ángulos intermedios corresponden en realidad a los otros ejemplos.
+
+La pizarra tiene otros ejemplos: lluvia sobre un coche en marcha, donde las gotas se ven inclinadas, una barca que cruza un río, y un avión con viento cruzado.
+
+¿Dónde se usa esto en la vida real? Los pilotos corrigen el viento cruzado para que la trayectoria del avión sobre el suelo apunte a la pista. Los capitanes de barco navegan en ángulo para cruzar un río o una corriente. Quienes planifican los ferrocarriles usan la rapidez con que se acercan los trenes para colocar señales seguras, y los controladores aéreos vigilan lo rápido que se acercan los aviones entre sí. Los coches autónomos y los drones calculan la velocidad de los vehículos cercanos respecto a ellos mismos, para evitar choques.
+
+Aquí tienen un proyecto: programen una barca que cruza un río.
+
+¿Cómo puede ayudarles esto en su carrera? La velocidad relativa sirve en la aviación, la navegación, la robótica y el diseño de videojuegos. Y enseña una idea profunda: una medida depende de quién la observa.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
