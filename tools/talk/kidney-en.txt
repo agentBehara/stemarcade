@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Kidneys and Excretion on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Kidneys and Excretion in the Biology tab.
+
+Let us start with a question. Your kidneys filter about 180 litres of liquid every day. So why do you make only about one and a half litres of urine? The answer is that the kidneys filter almost everything, and then take almost all of it back. Each kidney has about a million tiny filters called nephrons.
+
+The board uses a simple formula: U equals F minus R. U is the urine, F is the filtrate, everything that was filtered, and R is the water and useful substances taken back. The filtrate in a day equals the filtration rate times 1,440, the number of minutes in a day.
+
+Look at the board. Our example is a normal school day. The kidneys filter 125 millilitres a minute. 125 times 1,440 gives 180,000 millilitres, which is 180 litres of filtrate a day. You drink 2.5 litres and sweat 0.2 litres. About 0.8 litres more leaves in your breath and stool. So the urine is 2.5 minus 0.2 minus 0.8, which is 1.5 litres. Then 180 minus 1.5 leaves 178.5 litres that go back into the blood. That is about 99.17 percent. Filtering so much makes sure every waste is caught, while useful things are kept.
+
+In the middle of the board you see one nephron. Red blood enters the glomerulus at the top. Blue dots of filtrate travel along the yellow tube, and most of them leave sideways, back to the blood. Only a few gold dots go on to become urine, and the small bladder at the bottom slowly fills. On the right, bars compare the huge filtrate with the tiny urine, and the water in with the water out.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, filtration rate. Healthy kidneys filter about 90 to 125 millilitres a minute. Lower it, and the blue filtrate bar gets shorter. The urine stays about the same, so the kidneys take back a smaller share. Go below 15 millilitres a minute, and the label at the top turns red: very low filtration.
+
+Move the second slider, water drunk in a day. Drink more, and more gold dots become urine, the bladder fills higher, and the water in bar grows. When the body is balanced, water in equals water out.
+
+Move the third slider, sweat in a day. On a hot day you lose more water as sweat, so the kidneys make less urine. But the body must always make at least 0.4 litres of urine to remove wastes. Sweat too much without drinking, and the label turns red: losing too much water. The board tells you how much more to drink.
+
+There is also a view picker. Switch to the second view, and the board shows a detailed nephron: Bowman's capsule, the proximal tubule, the loop of Henle, the distal tubule and the collecting duct, in the cortex and the medulla. The kidney model in the biology lab example opens this view.
+
+Other examples: a hot day with lots of sweat, where you drink 3.5 litres, sweat 2 litres, and make only 0.7 litres of urine; drinking lots of water, where 5 litres in gives 4 litres of urine; and a dialysis machine, for kidneys that filter only 10 millilitres a minute. This is general education only. For any health question, please see a doctor.
+
+Where is this used in real life? When kidneys fail, dialysis machines filter the blood through a thin membrane, using the same idea of filtering and taking back. Medical labs test urine and blood to help doctors check kidney health. Medicine makers study how kidneys remove a drug, to set safe doses. Membrane engineers use similar filtering to purify water.
+
+Here is a project you can try: build a model nephron from tubes and a coffee-filter membrane.
+
+How can this help your career? This topic leads to medicine, nursing, biomedical engineering and lab science. It teaches you to see the body as a system that balances input and output. And remember: drink enough water, and eat less salt.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then try the practice problems, and test yourself. Well done, everyone.

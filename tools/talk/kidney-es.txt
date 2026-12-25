@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar Los riñones y la excreción en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Los riñones y la excreción en la pestaña de Biología.
+
+Empecemos con una pregunta. Sus riñones filtran unos 180 litros de líquido cada día. Entonces, ¿por qué solo producen alrededor de litro y medio de orina? La respuesta es que los riñones filtran casi todo, y luego recuperan casi todo. Cada riñón tiene alrededor de un millón de filtros diminutos llamados nefronas.
+
+El tablero usa una fórmula sencilla: U es igual a F menos R. U es la orina, F es el filtrado, todo lo que se filtró, y R es el agua y las sustancias útiles que se recuperan. El filtrado de un día es igual a la tasa de filtración por 1.440, el número de minutos de un día.
+
+Miren el tablero. Nuestro ejemplo es un día normal de clase. Los riñones filtran 125 mililitros por minuto. 125 por 1.440 da 180.000 mililitros, que son 180 litros de filtrado al día. Bebes 2,5 litros y sudas 0,2 litros. Unos 0,8 litros más salen con la respiración y las heces. Así que la orina es 2,5 menos 0,2 menos 0,8, que es 1,5 litros. Luego, 180 menos 1,5 deja 178,5 litros que vuelven a la sangre. Eso es alrededor del 99,17 por ciento. Filtrar tanto asegura que se atrape cada desecho, mientras se guardan las cosas útiles.
+
+En el centro del tablero ven una nefrona. La sangre roja entra al glomérulo, arriba. Puntos azules de filtrado avanzan por el tubo amarillo, y la mayoría sale de lado, de vuelta a la sangre. Solo unos pocos puntos dorados siguen hasta convertirse en orina, y la pequeña vejiga de abajo se llena despacio. A la derecha, unas barras comparan el enorme filtrado con la poca orina, y el agua que entra con el agua que sale.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, tasa de filtración. Los riñones sanos filtran unos 90 a 125 mililitros por minuto. Bájenla, y la barra azul del filtrado se acorta. La orina queda más o menos igual, así que los riñones recuperan una parte menor. Bajen de 15 mililitros por minuto, y la etiqueta de arriba se pone roja: filtración muy baja.
+
+Muevan el segundo deslizador, agua bebida en un día. Beban más, y más puntos dorados se vuelven orina, la vejiga se llena más, y la barra del agua que entra crece. Cuando el cuerpo está en equilibrio, el agua que entra es igual al agua que sale.
+
+Muevan el tercer deslizador, sudor en un día. En un día caluroso pierden más agua al sudar, así que los riñones hacen menos orina. Pero el cuerpo siempre debe producir al menos 0,4 litros de orina para eliminar los desechos. Suden demasiado sin beber, y la etiqueta se pone roja: pierde demasiada agua. El tablero les dice cuánto más deben beber.
+
+También hay un selector de vista. Pasen a la segunda vista, y el tablero muestra una nefrona en detalle: la cápsula de Bowman, el túbulo proximal, el asa de Henle, el túbulo distal y el conducto colector, en la corteza y la médula. El ejemplo Modelo de riñón en el laboratorio abre esta vista.
+
+Otros ejemplos: un día caluroso con mucho sudor, donde beben 3,5 litros, sudan 2 litros, y hacen solo 0,7 litros de orina; beber mucha agua, donde 5 litros que entran dan 4 litros de orina; y una máquina de diálisis, para riñones que filtran solo 10 mililitros por minuto. Esto es solo educación general. Para cualquier pregunta de salud, consulten a un médico.
+
+¿Dónde se usa esto en la vida real? Cuando los riñones fallan, las máquinas de diálisis filtran la sangre a través de una membrana delgada, con la misma idea de filtrar y recuperar. Los laboratorios médicos analizan orina y sangre para ayudar a los médicos a revisar la salud de los riñones. Los fabricantes de medicinas estudian cómo los riñones eliminan un fármaco, para fijar dosis seguras. Los ingenieros de membranas usan un filtrado parecido para purificar agua.
+
+Aquí tienen un proyecto: construyan una nefrona modelo con tubos y una membrana de filtro de café.
+
+¿Cómo puede ayudar esto a su carrera? Este tema lleva a la medicina, la enfermería, la ingeniería biomédica y la ciencia de laboratorio. Les enseña a ver el cuerpo como un sistema que equilibra entradas y salidas. Y recuerden: beban suficiente agua y coman menos sal.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
