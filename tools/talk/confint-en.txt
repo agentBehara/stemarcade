@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Confidence Intervals: Proportions and Means, on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Confidence Intervals in the Maths tab.
+
+Let us start with a question. A poll says a candidate has 54 percent of the vote. Does that mean the candidate is winning? A poll asks only some people, and a different sample would give a slightly different number. So how sure can we be?
+
+A confidence interval answers this. Instead of one number, we give a range: the estimate, plus or minus a margin of error. The margin of error equals a critical value times the standard error. The standard error is the usual wobble between samples. For a proportion, the board uses p hat, plus or minus z star times the square root of p hat times 1 minus p hat, divided by n. For a mean, it uses x bar, plus or minus t star times s, divided by the square root of n, with n minus 1 degrees of freedom.
+
+Look at the board. Our example is a school election poll. We ask 400 random students, and 54 percent say they will vote for our candidate. First, the standard error: 0.54 times 0.46 is about 0.248. Divide by 400, and take the square root. That gives about 0.0249, or 2.49 percent. For 95 percent confidence, z star is 1.96. So the margin of error is 1.96 times 2.49, which is about 4.88 percent. The interval runs from 54 minus 4.88 to 54 plus 4.88, that is, from 49.12 to 58.88 percent. We are 95 percent confident that the true share is in there.
+
+On the number line at the top, the gold dot is our estimate, 54 percent, and the blue bar is the interval. The dashed line marks the claim, 50 percent. It is inside the interval, so the board says: claim inside, still plausible. The poll does not show that the candidate is winning. More than half is plausible, but so is less.
+
+What does 95 percent confident really mean? Look at the panel below. It shows 25 samples, each with its own interval. The green ones caught the true value, and the red ones missed. If we repeated the sampling many times, about 95 percent of intervals made this way would contain the true value. The board says 95 of 100 intervals caught it. It is not the chance that this one interval is right.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The first control is the confidence level: 90, 95 or 99 percent. At 99 percent, z star becomes 2.576, and the margin of error grows to about 6.42 percent. Wanting to be more sure makes the interval wider. At 90 percent, the margin shrinks to about 4.1 percent, and more of the 25 practice intervals turn red.
+
+Move the next slider, sample size n. Make n 4 times bigger, 1,600 students, and the margin of error halves, to about 2.44 percent. The interval becomes 51.56 to 56.44 percent. Now 50 percent is outside, and the board says: claim outside, not plausible. Watch the end numbers and the scale on the line, because the line rescales itself as the interval changes.
+
+Move the slider for the sample proportion p hat. The whole interval moves with it. At 60 percent, it runs from 55.2 to 64.8 percent, and 50 percent is now outside.
+
+The other sliders, the second proportion, the sample mean and the sample standard deviation, do nothing in the poll example. The second proportion belongs to the two bus routes example. The mean and standard deviation belong to the phone battery, reaction time and fertiliser examples. The examples with means use t star instead of z star.
+
+Where is this used in real life? Polling firms report results with a margin of error. Medicine makers report treatment effects in clinical trials with intervals. Factories estimate the mean strength or weight of products to check standards.
+
+Here is a project you can try: estimate the proportion of left-handed students from a sample in your school, and give an interval.
+
+How can this help your career? This topic leads to statistics, data science, medicine, engineering and economics. It teaches you to say how sure you are, instead of giving just one number.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

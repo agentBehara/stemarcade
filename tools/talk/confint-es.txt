@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar los Intervalos de confianza: proporciones y medias, en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Intervalos de confianza en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. Una encuesta dice que una candidata tiene el 54 por ciento de los votos. ¿Significa eso que va ganando? Una encuesta pregunta solo a algunas personas, y otra muestra daría un número un poco distinto. Entonces, ¿qué tan seguros podemos estar?
+
+Un intervalo de confianza responde a esto. En lugar de un solo número, damos un rango: la estimación, más o menos un margen de error. El margen de error es igual a un valor crítico por el error estándar. El error estándar es la variación habitual entre muestras. Para una proporción, la pizarra usa p sombrero, más o menos z estrella por la raíz cuadrada de p sombrero por 1 menos p sombrero, dividido entre n. Para una media, usa x barra, más o menos t estrella por s, dividido entre la raíz cuadrada de n, con n menos 1 grados de libertad.
+
+Miren la pizarra. Nuestro ejemplo es una encuesta electoral escolar. Preguntamos a 400 estudiantes al azar, y el 54 por ciento dice que votará por nuestra candidata. Primero, el error estándar: 0,54 por 0,46 es unos 0,248. Lo dividimos entre 400 y sacamos la raíz cuadrada. Eso da unos 0,0249, o sea 2,49 por ciento. Para un 95 por ciento de confianza, z estrella vale 1,96. Así que el margen de error es 1,96 por 2,49, unos 4,88 por ciento. El intervalo va de 54 menos 4,88 a 54 más 4,88, es decir, de 49,12 a 58,88 por ciento. Tenemos un 95 por ciento de confianza en que la proporción verdadera está ahí.
+
+En la recta numérica de arriba, el punto dorado es nuestra estimación, 54 por ciento, y la barra azul es el intervalo. La línea discontinua marca la afirmación, 50 por ciento. Está dentro del intervalo, así que la pizarra dice: afirmación dentro, todavía plausible. La encuesta no demuestra que la candidata vaya ganando. Más de la mitad es plausible, pero menos también.
+
+¿Qué significa de verdad un 95 por ciento de confianza? Miren el panel de abajo. Muestra 25 muestras, cada una con su propio intervalo. Las verdes atraparon el valor verdadero, y las rojas fallaron. Si repitiéramos el muestreo muchas veces, cerca del 95 por ciento de los intervalos hechos así contendrían el valor verdadero. La pizarra dice que 95 de 100 intervalos lo atraparon. No es la probabilidad de que este intervalo concreto sea correcto.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+El primer control es el nivel de confianza: 90, 95 o 99 por ciento. Con 99 por ciento, z estrella pasa a 2,576, y el margen de error crece a unos 6,42 por ciento. Querer estar más seguros hace el intervalo más ancho. Con 90 por ciento, el margen baja a unos 4,1 por ciento, y más de los 25 intervalos de práctica se ponen rojos.
+
+Muevan el siguiente deslizador, tamaño de muestra n. Hagan n 4 veces mayor, 1.600 estudiantes, y el margen de error se reduce a la mitad, a unos 2,44 por ciento. El intervalo pasa a ser de 51,56 a 56,44 por ciento. Ahora el 50 por ciento queda fuera, y la pizarra dice: afirmación fuera, no plausible. Miren los números de los extremos y la escala de la recta, porque la recta cambia de escala sola cuando cambia el intervalo.
+
+Muevan el deslizador de la proporción muestral p sombrero. Todo el intervalo se mueve con ella. Con 60 por ciento, va de 55,2 a 64,8 por ciento, y el 50 por ciento queda fuera.
+
+Los otros deslizadores, la segunda proporción, la media muestral y la desviación típica, no hacen nada en el ejemplo de la encuesta. La segunda proporción corresponde al ejemplo de las dos rutas de autobús. La media y la desviación típica corresponden a los ejemplos de la batería del teléfono, del tiempo de reacción y de los dos abonos. Los ejemplos con medias usan t estrella en lugar de z estrella.
+
+¿Dónde se usa esto en la vida real? Las empresas de encuestas dan sus resultados con un margen de error. Los fabricantes de medicamentos informan los efectos de los tratamientos en ensayos clínicos con intervalos. Las fábricas estiman la resistencia o el peso medio de sus productos para comprobar las normas.
+
+Aquí tienen un proyecto: estimen la proporción de estudiantes zurdos a partir de una muestra de su escuela, y den un intervalo.
+
+¿Cómo puede ayudarles esto en su carrera? Este tema lleva a la estadística, la ciencia de datos, la medicina, la ingeniería y la economía. Les enseña a decir qué tan seguros están, en lugar de dar un solo número.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
