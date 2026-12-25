@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Measurement: Instruments, Errors and Significant Figures on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Measurement in the Physics tab.
+
+Let us start with a question. If five of you measure the same coin, will you all get exactly the same number? Almost never. Every instrument has a smallest step it can read, and every person makes small mistakes. Good scientists do not hide this. They measure several times, take the mean, and say how sure they are.
+
+The smallest step an instrument can read is called its least count. A normal ruler has a least count of 1 millimetre. A vernier caliper is cleverer. It has a main scale in millimetres, and a sliding vernier scale with 10 divisions that fit into 9 millimetres. So each vernier division is 0.9 millimetres. The least count is 1 millimetre minus 0.9 millimetres, which is 0.1 millimetres.
+
+Look at the board. Our example is the diameter of a coin, measured with a vernier caliper. The zero of the vernier sits just past 24 on the main scale, so the main scale reading is 24 millimetres. Then we look for the vernier mark that lines up exactly with a main scale mark. The board lights it up in gold. It is mark number 3. So the reading is 24 plus 3 times 0.1, which is 24.3 millimetres. With the jaws closed the two zeros line up, so there is no zero error and no correction.
+
+Now look at the five readings on the right: 24.4, 24.2, 24.5, 24.3 and 24.1 millimetres. Their mean is 24.30 millimetres. On average each reading is 0.12 millimetres away from the mean. That is the mean absolute error. So we write 24.30 plus or minus 0.12 millimetres. The relative error is 0.12 divided by 24.30, about 0.49 percent. And 24.3 has 3 significant figures. The last digit is the uncertain one, set by the least count.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, true size of the object. The jaws open or close around the coin, the zoomed scales slide, and a different vernier mark turns gold. The readings and the mean follow the new size.
+
+Move the second slider, zero error. This is what happens when the zeros do not line up with the jaws closed. Set it to 2 divisions. Now the caliper reads 24.5 millimetres, and the zero error is plus 0.2 millimetres. We subtract it, and the corrected reading is back to 24.3 millimetres. Watch the target in the corner: the blue dots move away from the centre, and the board says not accurate. Accuracy means how close you are to the true value.
+
+Move the third slider, spread of repeated readings. The five readings spread apart, and the dots on the target scatter. At 3 divisions the error grows to plus or minus 0.36 millimetres, and the relative error to about 1.48 percent. Above 1 division the board says not precise. Precision means how close the readings are to each other. You can be precise but not accurate, like dots bunched together far from the centre.
+
+In the ruler example the same two sliders mean something else. The zero error slider becomes the mark where a broken ruler starts, and the spread slider makes the eye lean sideways, to show parallax error. Always look straight down at the mark.
+
+Try the other examples too: the thickness of a copper wire and the thickness of a tablet with a screw gauge, the inside diameter of a bangle, the ruler with standard units, and a thread along a curved road on a map.
+
+Where is this used in real life? Careful measuring is part of almost every job that makes things. Factories check that bolts, wires and tablets are the right size, often with calipers and screw gauges. Jewellers measure bangles and rings. Builders measure rooms before they cut wood or tiles. Map makers use scales to find real road lengths. Shops weigh food on balances that are checked often.
+
+Here is a project you can try: measure a coin five times and compare the readings. Or test whether two classroom rulers agree.
+
+How can this help your career? Measuring well helps in science, engineering, medicine and many trades. Most importantly, it teaches a key habit: ask how sure you are of a number, not just what it is.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

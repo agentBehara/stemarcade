@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar Medición: instrumentos, errores y cifras significativas en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Medición en la pestaña Física.
+
+Empecemos con una pregunta. Si cinco de ustedes miden la misma moneda, ¿obtendrán todos exactamente el mismo número? Casi nunca. Cada instrumento tiene un paso más pequeño que puede leer, y cada persona comete pequeños errores. Los buenos científicos no esconden esto. Miden varias veces, sacan la media y dicen qué tan seguros están.
+
+El paso más pequeño que un instrumento puede leer se llama su mínima lectura. Una regla normal tiene una mínima lectura de 1 milímetro. Un calibre vernier es más ingenioso. Tiene una escala principal en milímetros y una escala deslizante, el nonio, con 10 divisiones que ocupan 9 milímetros. Así, cada división del nonio mide 0,9 milímetros. La mínima lectura es 1 milímetro menos 0,9 milímetros, es decir, 0,1 milímetros.
+
+Miren la pizarra. Nuestro ejemplo es el diámetro de una moneda, medido con un calibre vernier. El cero del nonio queda justo después del 24 en la escala principal, así que la lectura de la escala principal es 24 milímetros. Luego buscamos la marca del nonio que coincide exactamente con una marca de la escala principal. La pizarra la ilumina en dorado. Es la marca número 3. Entonces la lectura es 24 más 3 por 0,1, que da 24,3 milímetros. Con las mordazas cerradas los dos ceros coinciden, así que no hay error de cero ni corrección.
+
+Ahora miren las cinco lecturas a la derecha: 24,4, 24,2, 24,5, 24,3 y 24,1 milímetros. Su media es 24,30 milímetros. En promedio, cada lectura está a 0,12 milímetros de la media. Ese es el error absoluto medio. Así que escribimos 24,30 más o menos 0,12 milímetros. El error relativo es 0,12 dividido entre 24,30, cerca de 0,49 por ciento. Y 24,3 tiene 3 cifras significativas. La última cifra es la incierta, y la fija la mínima lectura.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, tamaño real del objeto. Las mordazas se abren o se cierran alrededor de la moneda, las escalas ampliadas se deslizan y otra marca del nonio se vuelve dorada. Las lecturas y la media siguen al nuevo tamaño.
+
+Muevan el segundo deslizador, error de cero. Esto pasa cuando los ceros no coinciden con las mordazas cerradas. Pónganlo en 2 divisiones. Ahora el calibre marca 24,5 milímetros, y el error de cero es más 0,2 milímetros. Lo restamos, y la lectura corregida vuelve a ser 24,3 milímetros. Miren la diana en la esquina: los puntos azules se alejan del centro, y la pizarra dice no exacto. La exactitud es qué tan cerca estamos del valor verdadero.
+
+Muevan el tercer deslizador, dispersión de las lecturas. Las cinco lecturas se separan, y los puntos de la diana se esparcen. Con 3 divisiones el error crece a más o menos 0,36 milímetros, y el error relativo a cerca de 1,48 por ciento. Por encima de 1 división la pizarra dice no preciso. La precisión es qué tan cerca están las lecturas entre sí. Se puede ser preciso pero no exacto, como puntos muy juntos pero lejos del centro.
+
+En el ejemplo de la regla, los mismos deslizadores significan otra cosa. El error de cero pasa a ser la marca donde empieza una regla rota, y la dispersión hace que el ojo se incline hacia un lado, para mostrar el error de paralaje. Miren siempre la marca desde justo arriba.
+
+Prueben también los otros ejemplos: el grosor de un alambre de cobre y el grosor de una pastilla con el tornillo micrométrico, el diámetro interior de un brazalete, la regla con unidades estándar, y un hilo sobre un camino curvo en un mapa.
+
+¿Dónde se usa esto en la vida real? Medir con cuidado es parte de casi todo trabajo que fabrica cosas. Las fábricas revisan que tornillos, alambres y pastillas tengan el tamaño correcto, a menudo con calibres y tornillos micrométricos. Los joyeros miden brazaletes y anillos. Los constructores miden las habitaciones antes de cortar madera o baldosas. Los cartógrafos usan escalas para hallar la longitud real de los caminos. Las tiendas pesan la comida en balanzas que se revisan a menudo.
+
+Aquí tienen un proyecto: midan una moneda cinco veces y comparen las lecturas. O comprueben si dos reglas del salón coinciden.
+
+¿Cómo les ayuda esto en su carrera? Medir bien sirve en la ciencia, la ingeniería, la medicina y muchos oficios. Sobre todo, enseña un hábito clave: preguntar qué tan seguro estás de un número, no solo cuál es.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
