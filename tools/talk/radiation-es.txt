@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar Transmisión del calor: conducción, convección y radiación en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Transmisión del calor en la pestaña Física.
+
+Empecemos con una pregunta. Dejen una cuchara de acero en una taza de té caliente. Después de un minuto, ¿por qué está caliente el mango, si nunca tocó el té? El calor viajó. El calor siempre fluye de un lugar más caliente a uno más frío, y tiene tres formas de viajar.
+
+La conducción pasa la energía de partícula en partícula a través de un sólido, como un mensaje que pasa por una fila de personas. La convección lleva el calor con un líquido o un gas en movimiento: el fluido caliente sube, el frío baja, y se forma un circuito. La radiación no necesita ningún material. Viaja como ondas, y así la luz del Sol cruza el espacio vacío hasta nosotros.
+
+La pizarra pone un número a cada camino, en vatios, es decir, julios de calor cada segundo. Para la conducción, P es igual a k por A por delta T, dividido entre d. Aquí k es qué tan bien conduce el material, A es el área, delta T es la diferencia de temperatura, y d es la longitud que debe recorrer el calor. Para la convección, P es igual a h por A por delta T. Para la radiación hay una fórmula más larga, con las temperaturas en kelvin elevadas a la cuarta potencia.
+
+Miren la pizarra. Nuestro ejemplo es una cuchara de acero en té caliente. El té está a 80 grados Celsius y el cuarto a 25 grados, así que delta T es 55 grados, y el calor sale. El área es 0,0001 metros cuadrados, es decir, 1 centímetro cuadrado. El acero tiene k igual a 16, y el calor recorre 15 centímetros por la cuchara. Entonces la conducción es 16 por 0,0001 por 55, dividido entre 0,15, que da unos 0,587 vatios. La convección, con h igual a 10, es 10 por 0,0001 por 55, que da 0,055 vatios. La radiación aquí es diminuta, unos 0,004 vatios, porque el acero brillante emite poca radiación. El panel de conducción recibe una estrella dorada: es el mayor flujo. Miren cómo el mango de la cuchara cambia poco a poco de color, de caliente a frío, a lo largo.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, temperatura del objeto T. Calienten más el té, y todos los números suben. A 140 grados, la conducción llega a unos 1,23 vatios. Las partículas del panel de conducción vibran más fuerte, y el circuito de convección gira más rápido. Ahora pongan T igual al cuarto, 25 grados. Los tres flujos quedan en 0 vatios, y la pizarra dice: sin flujo neto. Sin diferencia de temperatura, no hay flujo de calor.
+
+Muevan el segundo deslizador, entorno T cero. Hagan el entorno más caliente que el objeto, y la flecha de arriba cambia a: el calor entra. Pongan el objeto a 10 grados, como una bebida fría, y el calor entra en él, unos 0,16 vatios por conducción.
+
+Muevan el tercer deslizador, área A. Dupliquen el área a 0,0002 metros cuadrados, y los tres flujos se duplican: la conducción pasa a unos 1,17 vatios. Los dibujos se ven iguales, porque las tres barras crecen juntas, pero los números cuentan la historia. Una superficie más grande pierde calor más rápido. Por eso un radiador tiene aletas.
+
+También hay una regla sencilla llamada ley de enfriamiento de Newton. Para una diferencia de temperatura pequeña, la rapidez de enfriamiento es proporcional a ella. Reduzcan delta T a la mitad, 27,5 grados, y el objeto se enfría la mitad de rápido. El ejemplo de la plancha la dibuja como una curva de enfriamiento.
+
+Prueben también los otros ejemplos: la brisa marina en la playa, un coche aparcado al sol, una vasija de barro para enfriar agua en la escuela, una plancha de ropa que se enfría, y un termo que mantiene el té caliente.
+
+¿Dónde se usa esto en la vida real? Los constructores añaden aislamiento y doble acristalamiento, para que las casas estén cálidas en invierno y frescas en verano. Los cocineros eligen ollas de metal que conducen bien el calor, con mangos que no lo conducen. Los fabricantes de termos usan vacío y paredes brillantes para frenar los tres tipos de flujo de calor. Los fabricantes de coches ponen ventiladores y radiadores para sacar el calor del motor.
+
+Aquí tienen un proyecto: prueben qué envoltura mantiene tibia por más tiempo una taza de agua tibia del grifo. O comparen latas negras y blancas al sol.
+
+¿Cómo les ayuda esto en su carrera? La transmisión del calor puede llevar a trabajos en construcción, ingeniería y cocina. Sobre todo, enseña un hábito clave: seguir a dónde va el calor.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.

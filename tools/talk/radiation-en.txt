@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Heat Transfer: Conduction, Convection and Radiation on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Heat Transfer in the Physics tab.
+
+Let us start with a question. Leave a steel spoon in a cup of hot tea. After a minute, why is the handle hot, even though it never touched the tea? Heat has travelled. Heat always flows from a hotter place to a colder place, and it has three ways to travel.
+
+Conduction passes energy from particle to particle through a solid, like a message passed along a line of people. Convection carries heat with a moving liquid or gas: warm fluid rises, cool fluid sinks, and a loop forms. Radiation needs no material at all. It travels as waves, which is how sunlight crosses empty space to reach us.
+
+The board puts a number on each path, in watts, which means joules of heat every second. For conduction, P equals k times A times delta T, divided by d. Here k is how well the material conducts, A is the area, delta T is the temperature difference, and d is the length the heat must travel. For convection, P equals h times A times delta T. For radiation there is a longer formula with the temperatures in kelvin raised to the fourth power.
+
+Look at the board. Our example is a steel spoon in hot tea. The tea is at 80 degrees Celsius and the room is at 25 degrees, so delta T is 55 degrees, and heat flows out. The area is 0.0001 square metres, that is 1 square centimetre. Steel has k equal to 16, and the heat travels 15 centimetres along the spoon. So conduction is 16 times 0.0001 times 55, divided by 0.15, which is about 0.587 watts. Convection, with h equal to 10, is 10 times 0.0001 times 55, which is 0.055 watts. Radiation is tiny here, about 0.004 watts, because shiny steel gives off little radiation. The conduction panel gets a gold star: it is the biggest flow. Watch the spoon handle slowly change colour from hot to cool along its length.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, object temperature T. Make the tea hotter, and every number rises. At 140 degrees, conduction grows to about 1.23 watts. The particles in the conduction panel shake harder, and the convection loop spins faster. Now set T equal to the room, 25 degrees. All three flows become 0 watts, and the board says: no net flow. No temperature difference, no heat flow.
+
+Move the second slider, surroundings T zero. Make the surroundings warmer than the object, and the arrow at the top flips to: heat flows in. Set the object to 10 degrees, like a cold drink, and heat flows into it, about 0.16 watts by conduction.
+
+Move the third slider, area A. Double the area to 0.0002 square metres, and all three flows double: conduction becomes about 1.17 watts. The pictures look the same, because all three bars grow together, but the numbers tell the story. A bigger surface loses heat faster. That is why a radiator has fins.
+
+There is also a simple rule called Newton's law of cooling. For a small temperature difference, the rate of cooling is proportional to it. Halve delta T to 27.5 degrees, and the object cools half as fast. The clothes iron example draws this as a cooling curve.
+
+Try the other examples too: the sea breeze at the beach, a car parked in the sun, a clay pot water cooler at school, a clothes iron cooling down, and a vacuum flask keeping tea hot.
+
+Where is this used in real life? Builders add insulation and double glazing, so homes stay warm in winter and cool in summer. Cooks choose metal pans that conduct heat well, with handles that do not. Flask makers use a vacuum and shiny walls to stop all three kinds of heat flow. Car makers add fans and radiators to carry engine heat away.
+
+Here is a project you can try: test which wrap keeps a cup of warm tap water warm longest. Or compare black and white cans in the sun.
+
+How can this help your career? Heat transfer can lead to work in building, engineering and cooking. Most importantly, it teaches a key habit: follow where the heat goes.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
