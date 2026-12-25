@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar Estados de la materia y teoría de partículas en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Estados de la materia en la pestaña de Química.
+
+Empecemos con una pregunta. El hielo, el agua y el vapor se ven completamente distintos. ¿Entonces son sustancias distintas? No. Todos están hechos de las mismas partículas diminutas de agua. Solo cambian dos cosas: qué tan separadas están las partículas, y qué tan rápido se mueven.
+
+Esta es la teoría de partículas en tres líneas. En un sólido, las partículas están muy juntas y solo vibran en su sitio, por eso un sólido mantiene su forma. En un líquido, las partículas siguen juntas, pero se deslizan unas sobre otras, por eso un líquido fluye y toma la forma del recipiente. En un gas, las partículas están muy separadas y vuelan rápido, por eso un gas se extiende y llena cualquier espacio.
+
+El calor hace que las partículas se muevan más rápido. Los científicos lo miden con la escala kelvin. Para pasar de grados Celsius a kelvin, sumamos 273. Y la rapidez de las partículas crece con la raíz cuadrada de la temperatura en kelvin.
+
+Miren la pizarra. Nuestro ejemplo es del hielo al agua y al vapor. La sustancia es agua, y la temperatura es menos 10 grados Celsius. En kelvin, eso es menos 10 más 273, que da 263 kelvin. El agua se funde a 0 grados y hierve a 100 grados, así que a menos 10 es un sólido. A la izquierda ven cubos de hielo en una olla sobre una llama. En el recuadro del centro ven las partículas de cerca. Vibran en su sitio. ¿Qué tan rápido se mueven comparado con 0 grados? Sacamos la raíz cuadrada de 263 dividido entre 273, que es cerca de 0,982. Así que las partículas se mueven 0,982 veces tan rápido como a 0 grados, apenas un poco más lento.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el deslizador de temperatura. A la derecha, una flecha roja sube por la escala de temperatura. La escala está pintada de azul para sólido, verde para líquido y naranja para gas, con el punto de fusión y el punto de ebullición marcados. Pasen de 0 grados, y el hielo se vuelve agua en la olla, y las partículas empiezan a deslizarse. Llévenla a 50 grados, y la tarjeta marca 323 kelvin, y las partículas se mueven 1,09 veces tan rápido como a 0 grados. Ahora vayan a 100 grados. El agua hierve, suben burbujas, y las partículas vuelan muy separadas. Aparecen dos números nuevos. Las partículas del vapor se mueven a unos 719 metros por segundo. Y el gas ocupa unas 1700 veces el espacio del líquido del que salió.
+
+Ahora cambien la sustancia. Pueden elegir agua, etanol, que está en el perfume, butano, que es el gas de una bombona de gas LP, mantequilla y sal. Cada una tiene sus propios puntos de fusión y de ebullición, y las marcas de la escala saltan a lugares nuevos. El butano hierve a menos 1 grado, así que a temperatura ambiente es un gas. El etanol hierve a 78 grados. La mantequilla no tiene punto de ebullición en la pizarra. Se funde a 34 grados y se quema a 150 grados. La sal se funde recién a 801 grados, así que en toda esta escala sigue sólida. Su recuadro muestra una red gigante de iones positivos y negativos.
+
+¿Por qué son tan distintos estos puntos? Por las fuerzas entre las partículas. Las partículas de butano se atraen débilmente. El etanol y el agua forman puentes de hidrógeno. La sal se mantiene unida por enlaces iónicos en todo el cristal. Fuerzas más fuertes significan puntos de fusión y de ebullición más altos.
+
+Prueben también los otros ejemplos: el perfume que se extiende por un cuarto, la bombona de gas LP, la mantequilla que se derrite en una sartén, y los cristales de sal como una red gigante.
+
+¿Dónde se usa esto en la vida real? Las empresas de gas comprimen el gas de cocina en bombonas, donde se vuelve líquido. Las fábricas de hielo congelan agua, y las centrales eléctricas la hierven para que el vapor haga girar turbinas. Los fabricantes de alimentos derriten chocolate y mantequilla, y luego los enfrían en moldes. Las salinas dejan que el agua de mar se evapore hasta que se forman cristales. Los perfumistas usan líquidos que se evaporan y se extienden rápido.
+
+Aquí tienen un proyecto: midan cuánto tardan en derretirse cubos de hielo sobre distintas superficies. O hagan crecer cristales de sal a partir de agua salada.
+
+¿Cómo les ayuda esto en su carrera? Los estados de la materia pueden llevar a trabajos en química, ciencia de los alimentos e ingeniería. Sobre todo, enseñan un hábito clave: imaginar las partículas diminutas en movimiento detrás de lo que ven.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

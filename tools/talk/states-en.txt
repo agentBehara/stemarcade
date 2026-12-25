@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore States of Matter and Particle Theory on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose States of Matter in the Chemistry tab.
+
+Let us start with a question. Ice, water and steam look completely different. So are they different stuff? No. They are all made of the same tiny water particles. Only two things change: how far apart the particles are, and how fast they move.
+
+Here is the particle theory in three lines. In a solid, the particles are packed tightly and only vibrate about fixed places, so a solid keeps its own shape. In a liquid, the particles are still close, but they slide past each other, so a liquid flows and takes the shape of its container. In a gas, the particles are far apart and fly about fast, so a gas spreads out to fill any space.
+
+Heat makes particles move faster. Scientists measure this with the kelvin scale. To change degrees Celsius into kelvin, we add 273. And the speed of the particles grows with the square root of the kelvin temperature.
+
+Look at the board. Our example is ice to water to steam. The substance is water, and the temperature is minus 10 degrees Celsius. In kelvin, that is minus 10 plus 273, which is 263 kelvin. Water melts at 0 degrees and boils at 100 degrees, so at minus 10 it is a solid. On the left you see ice cubes in a pot on a flame. In the middle box you see the particles up close. They vibrate in place. How fast are they moving compared with 0 degrees? We take the square root of 263 divided by 273, which is about 0.982. So the particles move 0.982 times as fast as at 0 degrees, just a little slower.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the temperature slider. On the right, a red arrow climbs the temperature scale. The scale is coloured blue for solid, green for liquid and orange for gas, with the melting point and boiling point marked. Cross 0 degrees, and the ice turns to water in the pan, and the particles start to slide. Take it to 50 degrees, and the kelvin card reads 323 kelvin, and the particles move 1.09 times as fast as at 0 degrees. Now go to 100 degrees. The water boils, bubbles rise, and the particles fly far apart. Two new numbers appear. The particles of steam move at about 719 metres per second. And the gas takes about 1700 times the space of the liquid it came from.
+
+Now change the substance. You can choose water, ethanol, which is in perfume, butane, which is the gas in an LPG cylinder, butter, and salt. Each one has its own melting and boiling points, and the marks on the scale jump to new places. Butane boils at minus 1 degree, so at room temperature it is a gas. Ethanol boils at 78 degrees. Butter has no boiling point on the board. It melts at 34 degrees and burns at 150 degrees. Salt melts only at 801 degrees, so on this whole scale it stays a solid. Its box shows a giant lattice of plus and minus ions.
+
+Why are these points so different? The forces between the particles. Butane particles attract each other weakly. Ethanol and water form hydrogen bonds. Salt is held by ionic bonds through the whole crystal. Stronger forces mean higher melting and boiling points.
+
+Try the other examples too: perfume spreading in a room, the LPG gas cylinder, butter melting in a pan, and salt crystals as a giant lattice.
+
+Where is this used in real life? Gas companies squeeze cooking gas into cylinders, where it turns to liquid. Ice factories freeze water, and power plants boil it into steam to spin turbines. Food makers melt chocolate and butter, then cool them into shapes. Salt makers let sea water evaporate until crystals form. Perfume makers use liquids that evaporate and spread quickly.
+
+Here is a project you can try: time ice cubes melting on different surfaces. Or grow salt crystals from salty water.
+
+How can this help your career? States of matter can lead to work in chemistry, food science and engineering. Most importantly, they teach a key habit: picture the tiny moving particles behind what you see.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
