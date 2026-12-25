@@ -1,0 +1,23 @@
+Buenos días, clase. Hoy vamos a explorar los grupos sanguíneos y la transfusión en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Grupos sanguíneos y transfusión en la pestaña de Biología.
+
+Empecemos con una pregunta. Si un amigo se lastima y necesita sangre, ¿pueden darle la suya? No siempre. Depende de su grupo sanguíneo. Dar la sangre equivocada puede hacer que las células se aglutinen, y eso es peligroso.
+
+Esta es la idea central. Los glóbulos rojos llevan pequeñas marcas en su superficie, llamadas antígenos. Hay tres que debemos conocer: A, B y D. A la D también se le llama factor Rh. El grupo A tiene la marca A, el grupo B tiene la marca B, el grupo AB tiene las dos, y el grupo O no tiene ninguna. El signo más significa que la célula también tiene D. La parte líquida de la sangre, el plasma, tiene anticuerpos. Atacan cualquier marca que sus propias células no tengan. Así que la regla es sencilla: cada marca de las células del donante debe estar ya en las propias células del receptor.
+
+Miren el tablero. Nuestro ejemplo es una campaña de donación de sangre. El donante es B positivo, y el receptor es AB positivo. Las células del donante llevan B y D. El receptor es AB positivo, así que sus propias células ya tienen A, B y D, y su plasma no tiene anticuerpos contra ellas. Ninguna marca se encuentra con su anticuerpo, así que las células quedan sueltas. De B positivo a AB positivo es seguro. De hecho, AB positivo puede recibir de los 8 grupos. Aun así, el laboratorio hace una prueba cruzada antes de cada transfusión. Y una donación, de unos 350 a 450 mililitros, puede ayudar hasta a tres pacientes cuando se separa en glóbulos rojos, plasma y plaquetas.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Primero, elijan el donante. En la gran tabla de la derecha, las filas son donantes y las columnas son receptores. El grupo del donante se pone dorado al inicio de su fila, y un resaltado recorre esa fila, mostrando qué receptores son seguros. En el círculo ampliado aparecen los glóbulos rojos del donante con sus marcas: un triángulo para A, un cuadrado para B y un rombo para D.
+
+Ahora elijan el receptor. El grupo del receptor se pone dorado arriba de su columna, y los anticuerpos del plasma del receptor aparecen en el círculo. Cambien el receptor a O negativo y miren. O negativo tiene anti-A, anti-B y anti-D. Atrapan las marcas B y D de las células del donante, y las células se juntan en un grumo. El tablero muestra la palabra se aglutinan. O negativo solo puede recibir O negativo.
+
+Prueben los otros ejemplos del tablero: urgencias del hospital, padres e hijo, y donante universal. En padres e hijo, el tablero muestra una madre, un padre y los grupos sanguíneos que podrían tener sus hijos. Cada progenitor pasa un alelo: A, B u O. A y B son dominantes sobre O, y A y B juntos son codominantes, así que el hijo es AB. Es un gen con alelos múltiples: tres alelos, seis genotipos, pero solo cuatro grupos sanguíneos.
+
+¿Dónde se usa esto en la vida real? La tipificación de la sangre es la base de una transfusión segura, uno de los procedimientos más comunes de la medicina. Los bancos de sangre analizan cada donación para conocer su grupo ABO y Rh, la separan en glóbulos rojos, plasma y plaquetas, y guardan reservas de cada grupo. Los hospitales hacen pruebas cruzadas entre la sangre del donante y la del paciente, y guardan glóbulos rojos O negativo para emergencias. Los fabricantes de equipos de laboratorio construyen máquinas y tarjetas de prueba que identifican el grupo rápidamente. Esta lección es solo educación general. Para cualquier pregunta de salud, consulten a un médico.
+
+Aquí tienen un proyecto: representen la unión de antígenos y anticuerpos con tarjetas de colores, o hagan una hoja de cálculo que muestre qué grupos pueden donar a cuáles.
+
+¿Cómo les ayuda esto en su carrera? Este tema lleva a la medicina, la ciencia de laboratorio, la enfermería y la salud pública. Y les enseña una forma de pensar muy útil: combinar piezas compatibles siguiendo reglas claras.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.

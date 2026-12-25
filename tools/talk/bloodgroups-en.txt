@@ -1,0 +1,23 @@
+Good morning, class. Today we are going to explore blood groups and transfusion on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Blood Groups and Transfusion in the Biology tab.
+
+Let us start with a question. If your friend is hurt and needs blood, can you give yours? Not always. It depends on your blood group. Giving the wrong blood can make the cells clump together, and that is dangerous.
+
+Here is the core idea. Red blood cells carry small markers on their surface, called antigens. There are three to know: A, B and D. D is also called the Rh factor. Group A has the A marker, group B has the B marker, group AB has both, and group O has neither. A plus sign means the cell also has D. The liquid part of blood, the plasma, has antibodies. They attack any marker that your own cells do not have. So the rule is simple: every marker on the donor's cells must already be on the receiver's own cells.
+
+Look at the board. Our example is a blood donation camp. The donor is B positive, and the receiver is AB positive. The donor's cells carry B and D. The receiver is AB positive, so the receiver's own cells already have A, B and D, and the plasma has no antibodies against them. No marker meets its own antibody, so the cells flow freely. B positive to AB positive is safe. In fact, AB positive can receive from all 8 groups. The lab still cross-matches the blood before every transfusion. And one donation, about 350 to 450 millilitres, can help up to three patients once it is separated into red cells, plasma and platelets.
+
+Now let us play with the sliders, and watch how the board changes.
+
+First, choose the donor. In the big grid on the right, the rows are donors and the columns are receivers. The donor's group turns gold at the start of its row, and a highlight scans along that row, showing which receivers are safe. In the magnified circle, the donor's red cells appear with their markers: a triangle for A, a square for B, and a diamond for D.
+
+Now choose the receiver. The receiver's group turns gold at the top of its column, and any antibodies in the receiver's plasma appear in the circle. Change the receiver to O negative and watch. O negative has anti-A, anti-B and anti-D. They grab the B and D markers on the donor's cells, and the cells pull together into a clump. The board shows the word clumping. O negative can only receive O negative.
+
+Try the other examples on the board: the hospital emergency, parents and child, and the universal donor. In parents and child, the board shows a mother, a father, and the blood groups their children could have. Each parent passes on one allele, A, B or O. A and B are both dominant over O, and A and B together are co-dominant, so the child is AB. This is a gene with multiple alleles: three alleles, six genotypes, but only four blood groups.
+
+Where is this used in real life? Blood grouping is the basis of safe transfusion, one of the most common procedures in medicine. Blood banks test each donation for its ABO and Rh group, separate it into red cells, plasma and platelets, and keep a stock of every group. Hospitals cross-match donor and patient blood, and keep O negative red cells for emergencies. Lab equipment makers build machines and test cards that group blood quickly. This lesson is general education only. For any health question, please ask a doctor.
+
+Here is a project you can try: model antigen and antibody matching with coloured cards, or build a spreadsheet showing which groups can donate to which.
+
+How can this help your career? This topic leads to medicine, laboratory science, nursing and public health. It also teaches you a powerful way of thinking: matching compatible parts using clear rules.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
