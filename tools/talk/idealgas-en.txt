@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore the ideal gas law on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Ideal Gas Law in the Chemistry tab.
+
+Let us start with a question. Why does a car tyre's pressure go up after a long drive on a hot day? Nobody pumped in more air. The answer is inside the gas itself.
+
+A gas is made of tiny particles zooming around and hitting the walls of their container. All those hits together are the pressure. More particles, or hotter and faster particles, push harder. A bigger space spreads the hits out, so the pressure drops. The ideal gas law puts this in one equation: P times V equals n times R times T. Here P is the pressure in kilopascals, V is the volume in litres, n is the amount of gas in moles, and T is the temperature in kelvin. R is the gas constant, 8.314.
+
+Look at the board. Our example is a car tyre. It holds 3 moles of air in 25 litres, at 27 degrees Celsius. First, we change to kelvin, the scale that starts at the coldest possible point. 27 plus 273 is 300 kelvin. Now, P equals n R T divided by V, which is 3 times 8.314 times 300, divided by 25. That gives about 299 kilopascals. That is 2.95 times the air pressure at sea level, which is 101.3 kilopascals. A tyre gauge shows only the extra pressure above the outside air, so it reads about 198 kilopascals.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, amount of gas n. More moles means more particles in the tyre, and more hits on the walls. Watch the particles crowd in, and the pressure gauge needle climb. Double n to 6 moles, and the pressure doubles to about 599 kilopascals. This is what a pump does.
+
+Move the second slider, volume V. The tyre on the board grows or shrinks. Double the volume to 50 litres, and the same particles have twice the space, so the pressure halves, to about 150 kilopascals. This is Boyle's law hiding inside the ideal gas law.
+
+Move the third slider, temperature T. Watch the particles. They move faster as the gas gets hotter, and they turn orange when it is hot and blue when it is cold. Faster particles hit the walls harder and more often, so the pressure rises. Raise the temperature to 127 degrees, which is 400 kelvin, and the pressure goes up to about 399 kilopascals. Always use kelvin, never Celsius, in this formula.
+
+The readout shows each step of the calculation, and how many times the pressure is compared with the air around us. Here is a quick question: if n and T both double, what happens to P? It becomes 4 times bigger.
+
+Try the other examples on the board: the cooking gas cylinder, the scuba diving tank, and the weather balloon up high.
+
+Where is this used in real life? Tyre makers and drivers check pressure, because hot tyres hold higher pressure. Gas companies fill cooking gas and oxygen cylinders to safe pressures. Scuba diving teams calculate how long a tank of compressed air will last at depth. Weather scientists predict how balloons expand as they rise. Real gases follow this law best at high temperature and low pressure.
+
+Here is a project you can try: seal the tip of a syringe, and record its volume in cold and in warm tap water. Or calculate how many moles of air are in your classroom.
+
+How can this help your career? The gas laws lead to chemistry, mechanical and chemical engineering, and meteorology. They also teach you a powerful way of thinking: four quantities can be tied together by one simple equation.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

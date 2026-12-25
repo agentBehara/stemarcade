@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la ley de los gases ideales en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Ley de los gases ideales en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Por qué sube la presión de la llanta de un coche después de un viaje largo en un día caluroso? Nadie le metió más aire. La respuesta está dentro del propio gas.
+
+Un gas está hecho de partículas diminutas que se mueven muy rápido y chocan contra las paredes del recipiente. Todos esos choques juntos son la presión. Más partículas, o partículas más calientes y rápidas, empujan con más fuerza. Un espacio más grande reparte los choques, así que la presión baja. La ley de los gases ideales lo pone en una sola ecuación: P por V igual a n por R por T. Aquí P es la presión en kilopascales, V es el volumen en litros, n es la cantidad de gas en moles y T es la temperatura en kelvin. R es la constante de los gases, 8,314.
+
+Miren el tablero. Nuestro ejemplo es la llanta de un coche. Contiene 3 moles de aire en 25 litros, a 27 grados Celsius. Primero pasamos a kelvin, la escala que empieza en el punto más frío posible. 27 más 273 da 300 kelvin. Ahora, P es igual a n R T dividido entre V, o sea 3 por 8,314 por 300, dividido entre 25. Eso da unos 299 kilopascales. Es 2,95 veces la presión del aire al nivel del mar, que es 101,3 kilopascales. Un manómetro de llantas muestra solo la presión extra sobre el aire de afuera, así que marca unos 198 kilopascales.
+
+Ahora juguemos con los deslizadores y miremos cómo cambia el tablero.
+
+Muevan el primer deslizador, la cantidad de gas n. Más moles significa más partículas en la llanta y más choques contra las paredes. Miren cómo se amontonan las partículas y cómo sube la aguja del manómetro. Si duplican n a 6 moles, la presión se duplica a unos 599 kilopascales. Eso es lo que hace una bomba de aire.
+
+Muevan el segundo deslizador, el volumen V. La llanta del tablero crece o se encoge. Si duplican el volumen a 50 litros, las mismas partículas tienen el doble de espacio, así que la presión se reduce a la mitad, a unos 150 kilopascales. Es la ley de Boyle escondida dentro de la ley de los gases ideales.
+
+Muevan el tercer deslizador, la temperatura T. Miren las partículas. Se mueven más rápido cuando el gas se calienta, y se vuelven naranjas cuando hace calor y azules cuando hace frío. Las partículas más rápidas chocan contra las paredes con más fuerza y más a menudo, así que la presión sube. Suban la temperatura a 127 grados, que son 400 kelvin, y la presión llega a unos 399 kilopascales. En esta fórmula usen siempre kelvin, nunca Celsius.
+
+La lectura muestra cada paso del cálculo, y cuántas veces es la presión comparada con la del aire que nos rodea. Una pregunta rápida: si n y T se duplican a la vez, ¿qué pasa con P? Se vuelve 4 veces mayor.
+
+Prueben los otros ejemplos del tablero: el cilindro de gas LP de cocina, el tanque de buceo y el globo meteorológico en lo alto.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de llantas y los conductores revisan la presión, porque las llantas calientes tienen más presión. Las compañías de gas llenan cilindros de gas de cocina y de oxígeno a presiones seguras. Los equipos de buceo calculan cuánto durará un tanque de aire comprimido en la profundidad. Los meteorólogos predicen cuánto se expanden los globos al subir. Los gases reales siguen mejor esta ley a temperatura alta y presión baja.
+
+Aquí tienen un proyecto: tapen la punta de una jeringa y anoten su volumen en agua fría y en agua tibia del grifo. O calculen cuántos moles de aire hay en su salón de clase.
+
+¿Cómo les ayuda esto en su carrera? Las leyes de los gases llevan a la química, la ingeniería mecánica y química, y la meteorología. Y les enseñan una forma de pensar muy útil: cuatro magnitudes pueden quedar unidas por una sola ecuación sencilla.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
