@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Probability on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Probability in the Maths tab.
+
+Let us start with a question. You need a 6 to start a board game. Is a 6 harder to roll than a 3? It can feel that way, but no. Every face of a fair die has exactly the same chance. We just remember the times we waited for the 6.
+
+Probability is a number from 0 to 1 that says how likely something is. 0 means impossible, 1 means certain. When all the outcomes are equally likely, the board uses this formula: P of E equals f divided by n. Here f is the number of favourable outcomes, the ones we want, and n is the total number of outcomes.
+
+Look at the board. Our example is a dice game. A die has 6 faces, so n is 6. We want a 6, so f is 1. The favourable face has a green box around it. So P equals 1 divided by 6, which is about 0.167, or about 16.7 percent. The chance of not getting a 6 is 1 minus 0.167, which is about 0.833.
+
+Now, what is the chance of rolling a 6 twice in a row? The two rolls are independent. The die does not remember the last roll. For independent events we multiply: 1 sixth times 1 sixth is 1 thirty sixth, about 0.0278. So in 100 tries we expect only about 2.8 double sixes. On the right, the board runs 100 tries and fills in a tally. This time it got 4. Luck makes small samples wobble, but with more and more tries the share gets closer to the true probability.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the slider f, favourable outcomes. More faces get green boxes. Set f to 3, like rolling 4, 5 or 6. Now P is 3 sixths, which is one half, or 0.5. Two in a row is 0.5 times 0.5, which is 0.25, so we expect about 25 in 100 tries.
+
+Move the slider n, total outcomes. The board draws more or fewer outcomes. With more outcomes and the same f, the probability gets smaller.
+
+Move the slider k, times in a row. The label shows times k in a row, and the formula becomes P to the power k. Set k to 3. Three sixes in a row is 1 sixth times 1 sixth times 1 sixth, about 0.0046. We expect less than 1 in 100 tries.
+
+The events switch changes the question to P of A or B. Now a second event, B, is marked with gold dashed boxes. Two more sliders work only in this mode: g, the outcomes in B, and o, the outcomes in both A and B. In the default dice game they do nothing visible until you switch. With f equal to 1, g equal to 2 and o equal to 1, the board counts 1 plus 2 minus 1, which is 2 outcomes, so P of A or B is 2 sixths, about 0.333. We subtract the overlap so we do not count it twice.
+
+The picture switch shows the same idea in two more ways. The table of outcomes shows two stages as a grid: for two dice, 1 favourable square out of 36. The tree diagram shows each stage as branches, with yes and no, and we multiply along each branch. All the branches together add up to 1.
+
+Try the other examples too: coin tosses, coloured balls from a bag, a weather forecast with a chance of rain, and a thumbtack, where we build a model from data.
+
+Where is this used in real life? Weather services give a chance of rain, so that farmers and families can plan. Insurance companies use probability to set prices. Factories use it to estimate how many products might be faulty. Game designers use it to make games fair and fun.
+
+Here is a project you can try: toss a thumbtack 100 times and estimate how often it lands point up. Or check whether a class game with dice is fair.
+
+How can this help your career? Probability leads to careers in data science, finance, engineering and medicine. Most importantly, it teaches a key idea: one result can be luck, but many results show a pattern.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

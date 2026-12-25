@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar Probabilidad en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Probabilidad en la pestaña de Matemáticas.
+
+Empecemos con una pregunta. Necesitan un 6 para empezar un juego de mesa. ¿Es más difícil sacar un 6 que un 3? Puede parecerlo, pero no. Cada cara de un dado justo tiene exactamente la misma probabilidad. Solo recordamos las veces que esperamos el 6.
+
+La probabilidad es un número de 0 a 1 que dice qué tan posible es algo. 0 significa imposible, 1 significa seguro. Cuando todos los resultados son igual de posibles, la pizarra usa esta fórmula: P de E es igual a f dividido entre n. Aquí f es el número de casos favorables, los que queremos, y n es el número total de casos posibles.
+
+Miren la pizarra. Nuestro ejemplo es un juego de dados. Un dado tiene 6 caras, así que n es 6. Queremos un 6, así que f es 1. La cara favorable tiene un recuadro verde. Entonces P es 1 dividido entre 6, que es cerca de 0,167, o cerca del 16,7 por ciento. La probabilidad de no sacar un 6 es 1 menos 0,167, que es cerca de 0,833.
+
+Ahora, ¿cuál es la probabilidad de sacar un 6 dos veces seguidas? Las dos tiradas son independientes. El dado no recuerda la tirada anterior. Para sucesos independientes multiplicamos: un sexto por un sexto es un treintaiseisavo, cerca de 0,0278. Así que en 100 intentos esperamos solo unos 2,8 dobles seis. A la derecha, la pizarra hace 100 intentos y llena un conteo. Esta vez salieron 4. La suerte hace que las muestras pequeñas varíen, pero con más y más intentos la proporción se acerca a la probabilidad verdadera.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el deslizador f, casos favorables. Más caras reciben recuadros verdes. Pongan f en 3, como sacar 4, 5 o 6. Ahora P es tres sextos, que es un medio, o 0,5. Dos seguidas es 0,5 por 0,5, que da 0,25, así que esperamos unas 25 en 100 intentos.
+
+Muevan el deslizador n, casos posibles. La pizarra dibuja más o menos resultados. Con más resultados y el mismo f, la probabilidad se hace más pequeña.
+
+Muevan el deslizador k, veces seguidas. La etiqueta muestra por k seguidas, y la fórmula pasa a ser P elevado a k. Pongan k en 3. Tres seis seguidos es un sexto por un sexto por un sexto, cerca de 0,0046. Esperamos menos de 1 en 100 intentos.
+
+El selector de sucesos cambia la pregunta a P de A o B. Ahora un segundo suceso, B, se marca con recuadros dorados punteados. Dos deslizadores más funcionan solo en este modo: g, los resultados en B, y o, los resultados en A y en B. En el juego de dados por defecto no cambian nada visible hasta que cambian de modo. Con f igual a 1, g igual a 2 y o igual a 1, la pizarra cuenta 1 más 2 menos 1, que son 2 resultados, así que P de A o B es dos sextos, cerca de 0,333. Restamos la parte común para no contarla dos veces.
+
+El selector de dibujo muestra la misma idea de dos formas más. La tabla de resultados muestra dos etapas como una cuadrícula: con dos dados, 1 casilla favorable de 36. El diagrama de árbol muestra cada etapa como ramas, con sí y no, y multiplicamos a lo largo de cada rama. Todas las ramas juntas suman 1.
+
+Prueben también los otros ejemplos: lanzar una moneda, bolas de colores en una bolsa, un pronóstico con probabilidad de lluvia, y una chincheta, donde construimos un modelo a partir de datos.
+
+¿Dónde se usa esto en la vida real? Los servicios del clima dan una probabilidad de lluvia, para que agricultores y familias puedan planear. Las aseguradoras usan la probabilidad para fijar precios. Las fábricas la usan para estimar cuántos productos pueden salir defectuosos. Los diseñadores de juegos la usan para que los juegos sean justos y divertidos.
+
+Aquí tienen un proyecto: lancen una chincheta 100 veces y estimen cuántas veces cae con la punta hacia arriba. O comprueben si un juego de dados de la clase es justo.
+
+¿Cómo les ayuda esto en su carrera? La probabilidad lleva a carreras en ciencia de datos, finanzas, ingeniería y medicina. Sobre todo, enseña una idea clave: un resultado puede ser suerte, pero muchos resultados muestran un patrón.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
