@@ -86,3 +86,6 @@ First complete release of STEM Arcade (Physics room).
 
 ## v2.2.0 — Teacher's talk audio button
 - Teacher Board: new 🔊 teacher's talk button next to "Examples". When a topic opens, its spoken lesson (audio-talk/<topic>-<lang>.mp3, English if the language has none) plays automatically; click 🔊 to mute, 🔇 to play again. The choice is remembered. If a browser blocks autoplay, it starts on the first click or key press. The button is hidden for topics without audio. Audio files are deployed separately (not in this zip).
+
+## v2.2.1 — Board fixes from teacher-talk review
+- Fixes: bonding board now labels HF (and other H–halogen molecules) polar covalent, not ionic; cosmos board shows no Hubble recession speed for Local Group galaxies (Andromeda is approaching us) in all 6 languages; integral Riemann text shows the strip width; gp first-term slider fits the example values; Hindi Calvin cycle spelling.
