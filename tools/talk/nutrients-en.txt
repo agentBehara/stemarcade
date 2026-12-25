@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Nutrients, Food Tests and the Balanced Plate on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Nutrients in the Biology tab.
+
+Let us start with a question. Where does the energy come from to run, think and grow? It comes from food. But not all food gives the same amount of energy. Carbohydrates, like rice and roti, give about 4 kilocalories for every gram. Proteins, like dal, eggs and fish, also give about 4 kilocalories per gram. Fats, like oil and ghee, give about 9 kilocalories per gram, more than double. So the board uses this formula: E equals 4 C plus 4 P plus 9 F. Here C, P and F are the grams of carbohydrate, protein and fat.
+
+Look at the board. Our example is a home or school thali: rice, dal and sabzi. It has 85 grams of carbohydrate, 18 grams of protein and 12 grams of fat. Carbohydrate gives 4 times 85, which is 340 kilocalories. Protein gives 4 times 18, which is 72. Fat gives 9 times 12, which is 108. Add them up: 340 plus 72 plus 108 makes 520 kilocalories. One kilocalorie is about 4.2 kilojoules, so that is about 2184 kilojoules.
+
+Now look at the energy circle in the middle. Carbohydrate gives 340 out of 520, about 65 percent of the energy. Protein gives about 14 percent, and fat about 21 percent. The board says: mostly carbohydrate. The carbohydrate share is just over 65 percent, so we should add protein foods and vegetables.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, carbohydrate. The yellow bar grows, the energy number at the bottom of the plate goes up, and the yellow part of the energy circle gets bigger. Above 65 percent, the board warns: mostly carbohydrate.
+
+Move the second slider, protein. The pink bar grows. Raise it to 30 grams, and the energy becomes 568 kilocalories. Now carbohydrate is about 60 percent, protein about 21 percent, and the label turns green: balanced energy shares. Bring protein very low, and if it falls below 10 percent the board says: too little protein.
+
+Move the third slider, fat. The brown bar grows, and because each gram of fat gives 9 kilocalories, the energy jumps fast. Raise fat to 30 grams, and the energy is 682 kilocalories, with fat at about 40 percent. Above 35 percent the board says: too much fat.
+
+The last control is view. It changes the right panel. The balanced plate shows half vegetables and fruit, a quarter grains or millets, and a quarter dal, eggs, fish or meat, with milk or curd and plenty of water. Food tests shows three teacher demos: iodine turns blue-black with starch, copper sulphate turns violet with protein, and fat leaves an oily spot on paper. A tick appears when the meal has enough of that nutrient to show. These tests are for the teacher only, with safety goggles. Deficiency diseases shows what happens when a nutrient is missing: too little vitamin C causes scurvy, vitamin D or calcium rickets, iodine goitre, iron anaemia, and vitamin A night blindness. This is general learning only. For any health question, see a doctor.
+
+Try the other examples too: a millet meal of ragi, jowar or bajra, a school lunch with a sandwich, milk and an apple, junk food where you read the label, the food tests lab, and the school health check.
+
+Where is this used in real life? Nutrition science guides food companies, farmers and schools. Food makers print nutrition labels showing carbohydrates, fats and proteins. School meal planners design balanced plates with grains, pulses and vegetables. Farmers grow crops such as millets that are rich in minerals. Health workers teach families about balanced diets.
+
+Here is a project you can try: compare the nutrition labels of a few snacks. Or plan a balanced school lunch poster.
+
+How can this help your career? Learning about nutrients can lead to work in food science, nutrition and farming. Most importantly, it teaches a key idea: each nutrient has a job.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar Nutrientes, pruebas de alimentos y el plato equilibrado en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Nutrientes en la pestaña de Biología.
+
+Empecemos con una pregunta. ¿De dónde sale la energía para correr, pensar y crecer? Sale de la comida. Pero no todos los alimentos dan la misma energía. Los carbohidratos, como el arroz y el pan, dan unas 4 kilocalorías por cada gramo. Las proteínas, como las lentejas, los huevos y el pescado, también dan unas 4 kilocalorías por gramo. Las grasas, como el aceite y la mantequilla, dan unas 9 kilocalorías por gramo, más del doble. Por eso la pizarra usa esta fórmula: E es igual a 4 C más 4 P más 9 F. Aquí C, P y F son los gramos de carbohidrato, proteína y grasa.
+
+Miren la pizarra. Nuestro ejemplo es un thali de casa o de la escuela, un plato de la India con arroz, dal de lentejas y verduras. Tiene 85 gramos de carbohidrato, 18 gramos de proteína y 12 gramos de grasa. El carbohidrato da 4 por 85, que son 340 kilocalorías. La proteína da 4 por 18, que son 72. La grasa da 9 por 12, que son 108. Sumamos: 340 más 72 más 108 da 520 kilocalorías. Una kilocaloría es cerca de 4,2 kilojulios, así que son unos 2184 kilojulios.
+
+Ahora miren el círculo de energía en el centro. El carbohidrato da 340 de 520, cerca del 65 por ciento de la energía. La proteína da cerca del 14 por ciento, y la grasa cerca del 21 por ciento. La pizarra dice: casi todo carbohidrato. La parte de carbohidrato pasa apenas del 65 por ciento, así que conviene añadir proteínas y verduras.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, carbohidrato. La barra amarilla crece, el número de energía bajo el plato sube, y la parte amarilla del círculo se agranda. Por encima del 65 por ciento, la pizarra avisa: casi todo carbohidrato.
+
+Muevan el segundo deslizador, proteína. La barra rosa crece. Súbanla a 30 gramos, y la energía pasa a 568 kilocalorías. Ahora el carbohidrato es cerca del 60 por ciento, la proteína cerca del 21 por ciento, y la etiqueta se pone verde: reparto de energía equilibrado. Bajen mucho la proteína, y si queda por debajo del 10 por ciento la pizarra dice: muy poca proteína.
+
+Muevan el tercer deslizador, grasa. La barra marrón crece, y como cada gramo de grasa da 9 kilocalorías, la energía sube rápido. Súbanla a 30 gramos, y la energía es 682 kilocalorías, con la grasa cerca del 40 por ciento. Por encima del 35 por ciento la pizarra dice: demasiada grasa.
+
+El último control es vista. Cambia el panel de la derecha. El plato equilibrado muestra la mitad de verduras y frutas, un cuarto de cereales o mijo, y un cuarto de legumbres, huevos, pescado o carne, con leche o yogur y mucha agua. Pruebas de alimentos muestra tres demostraciones del docente: el yodo se vuelve azul negro con el almidón, el sulfato de cobre se vuelve violeta con la proteína, y la grasa deja una mancha aceitosa en el papel. Aparece una marca cuando la comida tiene suficiente de ese nutriente para notarse. Estas pruebas son solo para el docente, con gafas de seguridad. Enfermedades por carencia muestra qué pasa cuando falta un nutriente: poca vitamina C causa escorbuto, poca vitamina D o calcio raquitismo, poco yodo bocio, poco hierro anemia, y poca vitamina A ceguera nocturna. Esto es solo para aprender. Para cualquier pregunta de salud, consulten a un médico.
+
+Prueben también los otros ejemplos: una comida de mijo, un almuerzo escolar con sándwich, leche y manzana, la comida chatarra donde se lee la etiqueta, el laboratorio de pruebas de alimentos, y el control de salud escolar.
+
+¿Dónde se usa esto en la vida real? La ciencia de la nutrición guía a empresas de alimentos, agricultores y escuelas. Los fabricantes imprimen etiquetas nutricionales con carbohidratos, grasas y proteínas. Quienes planean comidas escolares diseñan platos equilibrados con cereales, legumbres y verduras. Los agricultores cultivan granos como el mijo, ricos en minerales. Los trabajadores de salud enseñan a las familias sobre dietas equilibradas.
+
+Aquí tienen un proyecto: comparen las etiquetas nutricionales de algunos bocadillos. O diseñen un cartel de un almuerzo escolar equilibrado.
+
+¿Cómo les ayuda esto en su carrera? Aprender sobre nutrientes puede llevar a trabajos en ciencia de los alimentos, nutrición y agricultura. Sobre todo, enseña una idea clave: cada nutriente tiene una tarea.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
