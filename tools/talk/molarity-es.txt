@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la molaridad y la dilución en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Molaridad y dilución en la pestaña Química.
+
+Empecemos con una pregunta. Cuando agregan agua a un jugo concentrado, la bebida se vuelve más pálida y más suave. Pero, ¿desapareció algo de azúcar? No. La misma cantidad de azúcar sigue ahí. Solo está repartida en más agua.
+
+Los químicos miden la concentración con la molaridad. M mayúscula es igual a n dividido entre V. Aquí n son los moles de la sustancia disuelta, el soluto, y V es el volumen de la disolución en litros. Así que la molaridad nos dice cuántos moles hay disueltos en cada litro. Al diluir, los moles no cambian, solo cambia el volumen. Eso nos da la regla de la dilución: M uno por V uno es igual a M dos por V dos. Solo usen la misma unidad de volumen en los dos lados.
+
+Miren la pizarra. Nuestro ejemplo es el suero oral para un niño enfermo. Empezamos con 200 mililitros de disolución de glucosa a 0.375 molar, y agregamos agua hasta 1,000 mililitros. Primero, los moles de glucosa: 0.375 por 0.2 litros da 0.075 moles. La glucosa tiene una masa molar de 180 gramos por mol, así que son 13.5 gramos. Después, la nueva concentración: 0.375 por 200, dividido entre 1,000, da 0.075 molar. Agregamos 800 mililitros de agua, así que el volumen es 5 veces mayor, y la disolución es 5 veces más diluida. La pizarra también muestra 13.5 gramos por litro, que es 1.35 por ciento. Una nota de seguridad: esto es solo educación general. Con suero oral de verdad, usen siempre el volumen de agua limpia impreso en el sobre, porque con poca agua queda demasiado concentrado. Y sigan siempre el consejo del médico.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, concentración inicial M uno. El vaso de la izquierda se oscurece, aparecen más puntos de color, y la barra dorada de M uno, a la derecha, crece. Como hay más moles, la concentración final M dos crece en la misma proporción. Si duplican M uno, M dos se duplica.
+
+Muevan el segundo deslizador, volumen inicial V uno. Ahora vierten más disolución inicial en el vaso grande, entran más moles, y la disolución final queda más concentrada. Miren los puntos: son las partículas, y viajan del primer vaso al vaso final.
+
+Muevan el tercer deslizador, volumen final V dos. El grifo agrega más agua, el nivel sube, y el color se vuelve más pálido, porque los mismos puntos se reparten en más líquido. La barra de M dos se encoge. Ahora bajen V dos por debajo de V uno. Agregar agua no puede hacerlo más pequeño, así que la pizarra enciende una llama y evapora agua, y la disolución se vuelve más concentrada.
+
+El último control es mostrar también como. Elijan molalidad, fracción molar, partes por millón o porcentaje masa sobre volumen, y aparece una nueva línea en la lectura. Para nuestro suero oral, la molalidad es de unos 0.076 moles por kilogramo de agua. La lectura de la esquina siempre muestra el cálculo, paso a paso.
+
+Prueben los otros ejemplos: diluir jugo concentrado, el suero salino al 0.9 por ciento, la dilución de ácido, que es una demostración del docente, y el flúor en el agua potable, en partes por millón. En el ejemplo del ácido, observen bien. Primero se pone el agua en el vaso, y luego se le agrega el ácido. Siempre el ácido en el agua, nunca el agua en el ácido, porque el calor puede hacerlo hervir y salpicar. Las diluciones de laboratorio solo las hace un docente, con gafas y guantes.
+
+¿Dónde se usa esto en la vida real? Los hospitales preparan sueros salinos y suero de rehidratación oral con concentraciones fijas. Las plantas de agua mantienen el flúor y el cloro del agua potable dentro de límites seguros. Los fabricantes de jugos y bebidas diluyen concentrados usando M uno V uno igual a M dos V dos. Los laboratorios diluyen disoluciones para sus pruebas, y los agricultores mezclan fertilizantes y pesticidas en la concentración correcta para evitar desperdicio y daño.
+
+Aquí tienen un proyecto: preparen una serie de diluciones de colorante alimentario, y comparen los colores a simple vista y con la cámara de un teléfono.
+
+¿Cómo puede ayudar esto a su carrera? La molaridad lleva a la química, la farmacia, la medicina y las ciencias ambientales. Sobre todo, les enseña a pensar en cantidad por volumen.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben todos los ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

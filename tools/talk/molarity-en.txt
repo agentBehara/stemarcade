@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Molarity and Dilution on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Molarity and Dilution in the Chemistry tab.
+
+Let us start with a question. When you add water to orange squash, the drink gets paler and weaker. But did any sugar disappear? No. The same amount of sugar is still there. It is only spread through more water.
+
+Chemists measure strength with molarity. Capital M equals n divided by V. Here n is the moles of the dissolved substance, the solute, and V is the volume of solution in litres. So molarity tells us how many moles are dissolved in each litre. When we dilute, the moles do not change, only the volume does. That gives us the dilution rule: M one times V one equals M two times V two. Just use the same volume unit on both sides.
+
+Look at the board. Our example is ORS for a sick child. We start with 200 millilitres of glucose solution at 0.375 molar, and add water up to 1,000 millilitres. First, the moles of glucose: 0.375 times 0.2 litres gives 0.075 moles. Glucose has a molar mass of 180 grams per mole, so that is 13.5 grams. Next, the new strength: 0.375 times 200, divided by 1,000, gives 0.075 molar. We added 800 millilitres of water, so the volume is 5 times bigger, and the solution is 5 times weaker. The board also shows 13.5 grams per litre, which is 1.35 percent. One safety note: this is general education only. With real ORS, always use the volume of clean water printed on the packet, because too little water makes it too strong. And always follow a doctor's advice.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, stock concentration M one. The stock beaker on the left gets darker, more coloured dots appear, and the gold M one bar on the right grows. Because there are more moles, the final concentration M two grows in the same proportion. Double M one, and M two doubles.
+
+Move the second slider, stock volume V one. Now you pour more stock into the big beaker, so more moles go in, and the final solution gets stronger. Watch the dots: they are the particles, and they travel from the stock beaker into the final beaker.
+
+Move the third slider, final volume V two. The tap adds more water, the level rises, and the colour gets paler, because the same dots are spread through more liquid. The M two bar on the right shrinks. Now bring V two below V one. Adding water cannot make it smaller, so the board lights a flame and boils water off, and the solution becomes stronger.
+
+The last control is also show as. Pick molality, mole fraction, parts per million, or mass by volume percent, and a new line appears in the readout. For our ORS, the molality is about 0.076 moles per kilogram of water. The readout in the corner always shows the working, step by step.
+
+Try the other examples: diluting juice concentrate, the saline drip at 0.9 percent, the lab acid dilution, which is a teacher demo, and fluoride in drinking water, shown in parts per million. In the acid example, watch carefully. The water goes into the beaker first, and the acid is added to it. Always add acid to water, never water to acid, because the heat can make it boil and spit. Lab dilutions are only done by a teacher, with goggles and gloves.
+
+Where is this used in real life? Hospitals prepare saline drips and oral rehydration solution at set strengths. Water plants keep fluoride and chlorine in drinking water within safe limits. Juice and drink makers dilute concentrates using M one V one equals M two V two. Labs dilute stock solutions for tests, and farmers mix fertiliser and pesticide sprays at the right strength to avoid waste and harm.
+
+Here is a project you can try: make a dilution series of food colouring, and compare the colours by eye and with a phone camera.
+
+How can this help your career? Molarity leads to chemistry, pharmacy, medicine and environmental science. Most importantly, it teaches you to think about amount per volume.
+
+So, keep exploring on stemarcade dot org slash teach. Try every example. Then open Play a game on this, and test yourself. Well done, everyone.
