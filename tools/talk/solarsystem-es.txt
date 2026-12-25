@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar El sistema solar y el cielo nocturno en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir El sistema solar en la pestaña Física.
+
+Empecemos con una pregunta. En los dibujos del sistema solar, los planetas aparecen muy juntos, como cuentas de un collar. ¿El espacio es realmente así? Para nada. El espacio está casi vacío. Los planetas son diminutos, y las distancias entre ellos son enormes. Hoy vamos a sentir qué tan enormes, con una maqueta a escala y con la luz.
+
+La luz es lo más rápido que existe. Recorre 300 mil kilómetros cada segundo. Por eso la pizarra usa esta regla: el tiempo de la luz es igual a la distancia dividida entre 300 mil kilómetros por segundo. La distancia del Sol a la Tierra se llama 1 unidad astronómica, o 1 UA. Son unos 150 millones de kilómetros. La luz tarda unos 499 segundos en recorrerla, que son unos 8,3 minutos. Así que la luz del Sol que sienten en la cara salió del Sol hace más de 8 minutos.
+
+Miren la pizarra. Nuestro ejemplo es una maqueta a escala en un campo de deporte. El número del planeta es 3, que es la Tierra, y el Sol de la maqueta es una pelota de 22 centímetros, más o menos del tamaño de un balón de fútbol. El Sol real mide unos 1,39 millones de kilómetros de ancho, y la Tierra mide 12742 kilómetros. Si encogemos todo en la misma proporción, la Tierra se vuelve una cuenta de solo unos 2 milímetros, como un grano de pimienta. Y queda a unos 23,7 metros del balón. En el mismo campo, Neptuno sería una canica pequeña a unos 710 metros. Y la estrella más cercana, Próxima Centauri, estaría a unos 6342 kilómetros, más o menos el ancho de la India.
+
+La franja de arriba muestra todo el sistema, con las distancias a escala. Un punto amarillo de luz corre del Sol al planeta elegido. La franja del medio amplía los cuatro planetas interiores, con sus distancias de maqueta en metros. La fila de abajo muestra los tamaños a escala, con el enorme Sol en el borde.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, número del planeta desde el Sol. Va de 1, Mercurio, a 8, Neptuno. El planeta elegido se agranda en el campo, el punto de luz corre hacia él, y un anillo dorado lo rodea en la fila de tamaños. Pónganlo en 8. Neptuno está a unas 30 UA, así que la luz del Sol tarda casi 250 minutos, más de 4 horas, en llegar. Un año en Neptuno dura unos 165 años terrestres.
+
+Muevan el segundo deslizador, tamaño del Sol en la maqueta. Los dibujos no cambian, pero cambian todos los números de la maqueta, porque toda la maqueta crece o se encoge junta. Hagan el Sol de 100 centímetros, y la Tierra pasa a medir unos 9,2 milímetros y a estar a unos 107,5 metros. La estrella más cercana se aleja a unos 28827 kilómetros. Si duplican el Sol, se duplican también todos los tamaños y distancias de la maqueta.
+
+Prueben también los otros ejemplos: los planetas en órbita, donde la gravedad jala cada planeta hacia el Sol, el cielo nocturno y la estrella Polar, nuestra Luna, asteroides, cometas y meteoros, satélites y misiones espaciales, y la Vía Láctea y los años luz. Un año luz es la distancia que recorre la luz en un año, unos 9,46 billones de kilómetros.
+
+Una regla de seguridad para mirar el cielo: nunca miren directamente al Sol, ni por un momento, y nunca con binoculares o telescopio. Puede dañar sus ojos para siempre.
+
+¿Dónde se usa esto en la vida real? Las agencias espaciales envían sondas a planetas y lunas para saber de qué están hechos. Las empresas de satélites ponen satélites en órbita para la televisión, el clima y los mapas. Los astrónomos vigilan los asteroides y cometas que pasan cerca de la Tierra. Los planetarios y museos ayudan al público a disfrutar del cielo nocturno.
+
+Aquí tienen un proyecto: construyan una maqueta a escala de los planetas en un campo de deporte. O busquen planetas con una aplicación gratuita del cielo.
+
+¿Cómo les ayuda esto en su carrera? El sistema solar puede llevar a trabajos en astronomía, ingeniería y enseñanza. Sobre todo, les enseña qué tan grandes son en verdad los espacios vacíos, y cómo usar una escala para entender algo demasiado grande para verlo.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

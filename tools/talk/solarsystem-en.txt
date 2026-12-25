@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore The Solar System and the Night Sky on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose The Solar System in the Physics tab.
+
+Let us start with a question. In pictures of the solar system, the planets sit close together like beads on a string. Is space really like that? Not at all. Space is mostly empty. The planets are tiny, and the gaps between them are huge. Today we will feel how huge, with a scale model and with light.
+
+Light is the fastest thing there is. It covers 300 thousand kilometres every second. So the board uses this rule: light time equals distance divided by 300 thousand kilometres per second. The distance from the Sun to the Earth is called 1 astronomical unit, or 1 AU. It is about 150 million kilometres. Light takes about 499 seconds to cross it, which is about 8.3 minutes. So the sunlight on your face left the Sun more than 8 minutes ago.
+
+Look at the board. Our example is a scale model on a sports field. The planet number is 3, which is Earth, and the model Sun is a ball 22 centimetres across, about the size of a football. The real Sun is about 1.39 million kilometres across, and the Earth is 12742 kilometres across. Shrink everything by the same amount, and the Earth becomes a bead only about 2 millimetres wide, like a peppercorn. And it sits about 23.7 metres away from the football. On the same field, Neptune would be a small marble about 710 metres away. And the nearest star, Proxima Centauri, would be about 6342 kilometres away, roughly the width of India.
+
+The top strip shows the whole system with distances to scale. A yellow dot of light runs from the Sun to the chosen planet. The middle strip zooms in on the four inner planets, with their model distances in metres. The bottom row shows the sizes to scale, with the giant Sun at the edge.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, planet number from the Sun. It goes from 1, Mercury, to 8, Neptune. The chosen planet grows bigger on the field, the light dot runs to it, and a gold ring circles it in the size row. Set it to 8. Neptune is about 30 AU away, so sunlight takes almost 250 minutes, more than 4 hours, to get there. One year on Neptune lasts about 165 Earth years.
+
+Move the second slider, model Sun ball size. The pictures stay the same, but every model number changes, because the whole model grows or shrinks together. Make the Sun a 100 centimetre ball, and the Earth becomes about 9.2 millimetres wide and about 107.5 metres away. The nearest star moves out to about 28827 kilometres. Double the Sun, and every model size and distance doubles too.
+
+Try the other examples too: planets in orbit, where gravity pulls each planet towards the Sun, the night sky and the Pole Star, our Moon, asteroids, comets and meteors, satellites and space missions, and the Milky Way and light-years. A light-year is the distance light travels in a year, about 9.46 million million kilometres.
+
+One safety rule for sky watching: never look straight at the Sun, not even for a moment, and never through binoculars or a telescope. It can harm your eyes for ever.
+
+Where is this used in real life? Space agencies send probes to planets and moons to learn what they are made of. Satellite companies place satellites in orbit for TV, weather and maps. Astronomers watch for asteroids and comets that come near Earth. Planetariums and museums help the public enjoy the night sky.
+
+Here is a project you can try: build a scale model of the planets on a sports field. Or spot planets with a free sky app.
+
+How can this help your career? The solar system can lead to work in astronomy, engineering and teaching. Most importantly, it teaches you how big the gaps in space really are, and how to use a scale to understand something too big to see.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
