@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar la PCR y la amplificación del ADN en el Teacher Board de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach y elegir PCR y amplificación del ADN en la pestaña de Biología.
+
+Empecemos con una pregunta. Un hisopo de la nariz puede tener solo unos miles de copias de los genes de un virus. Son demasiado pocas para verlas. Entonces, ¿cómo las encuentra un laboratorio? La respuesta es la PCR, la reacción en cadena de la polimerasa. Piensen en ella como una fotocopiadora de ADN.
+
+Cada ciclo de PCR tiene tres pasos. A 95 grados Celsius se separan las dos hebras del ADN. A 55 grados se unen unos pequeños iniciadores llamados cebadores. A 72 grados, una enzima construye hebras nuevas. Un ciclo perfecto duplica el ADN. En la vida real no es del todo perfecto, así que la pizarra usa esta fórmula: N es igual a N cero por 1 más E, elevado a la potencia n. Aquí N cero es el número de copias al inicio, n es el número de ciclos, y E es la eficiencia. Con 100 por ciento de eficiencia, N es igual a N cero por 2 elevado a n.
+
+Miren la pizarra. Nuestro ejemplo es una prueba de virus con hisopo. Empezamos con 1000 copias, la eficiencia es del 95 por ciento, y hacemos 35 ciclos. Con 95 por ciento de eficiencia, cada ciclo multiplica las copias por 1 más 0,95, que es 1,95. Después de 35 ciclos tenemos 1000 por 1,95 elevado a 35. Eso es más o menos 1,42 por 10 elevado a 13 copias, más de catorce billones. Cada ciclo tarda unos 2 minutos, así que 35 ciclos tardan 70 minutos.
+
+La máquina ve un brillo a unas 10 elevado a 10 copias, diez mil millones. El ciclo en que eso ocurre se llama Ct. Aquí Ct es de unos 24,1. Como hicimos 35 ciclos, la pizarra dice detectado. En una prueba de virus, primero el ARN se copia a ADN, y luego la PCR lo multiplica. Personal de laboratorio capacitado lee el resultado, y es solo una parte del diagnóstico de un médico. Ante cualquier enfermedad, sigan el consejo de un médico o de un trabajador de salud.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan los ciclos n. La curva verde de la gráfica sube más hacia la derecha, y el punto dorado viaja en su punta. La gráfica usa una escala logarítmica, así que multiplicar de forma constante se ve como una subida recta. Cuando la curva cruza la línea roja discontinua de detección, la lectura cambia de aún no detectado a detectado. A la izquierda, el árbol de duplicación muestra los primeros cinco ciclos: 1, 2, 4, 8, 16, 32 trozos, con las hebras viejas en azul y las nuevas en naranja.
+
+Muevan las copias al inicio, N cero. Toda la curva sube o baja, y la línea de Ct se desliza. Con más copias al inicio se necesitan menos duplicaciones para llegar a la línea de detección, así que Ct se hace más pequeño. Con 10000 copias, Ct es de unos 20,7. Con solo 10 copias, es de unos 31. Por eso una muestra con más virus da un Ct más pequeño.
+
+Muevan la eficiencia E. Una eficiencia mayor hace la curva más empinada. Al 100 por ciento, Ct baja a unos 23,3. Bájenla al 50 por ciento y cada ciclo multiplica solo por 1,5. Ahora Ct es de unos 39,8, más tarde que nuestros 35 ciclos, así que la pizarra dice aún no detectado.
+
+A la derecha, encima de la gráfica, la línea de temperatura muestra los tres pasos, 95, 55 y 72 grados, con un punto que los recorre, y la luz de la máquina cambia de color en cada paso.
+
+Prueben los otros ejemplos de la pizarra: muestra forense, prueba de paternidad, y detectar enfermedades de cultivos.
+
+¿Dónde se usa esto en la vida real? La PCR es hoy una herramienta común en muchos laboratorios. Los laboratorios médicos usan pruebas de PCR para detectar virus y bacterias. Los laboratorios forenses copian cantidades diminutas de ADN de escenas del crimen. Los laboratorios de seguridad alimentaria revisan productos en busca de gérmenes dañinos. Agricultores y científicos de plantas usan la PCR para detectar enfermedades de cultivos a tiempo. Los usos de salud aquí son solo educación general.
+
+Aquí tienen un proyecto: hagan una hoja de cálculo que muestre las copias creciendo como 2 elevado a n. O diseñen un póster que explique una prueba de PCR. El trabajo real con ADN en laboratorio solo debe hacerse bajo supervisión capacitada, en un laboratorio adecuado.
+
+¿Cómo les puede ayudar en su carrera? La PCR lleva a carreras en biotecnología, medicina, ciencias forenses, agricultura e investigación. También les enseña lo poderoso que es duplicar: solo 35 duplicaciones convierten mil en más de diez billones.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.

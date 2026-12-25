@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore PCR and DNA Amplification on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose PCR and DNA Amplification in the Biology tab.
+
+Let us start with a question. A swab from your nose may hold only a few thousand copies of a virus's genes. That is far too few to see. So how does a lab find them? The answer is PCR, the polymerase chain reaction. Think of it as a DNA photocopier.
+
+Each PCR cycle has three steps. At 95 degrees Celsius the two strands of DNA separate. At 55 degrees, short starter pieces called primers attach. At 72 degrees, an enzyme builds new strands. A perfect cycle doubles the DNA. In real life it is not quite perfect, so the board uses this formula: N equals N nought times 1 plus E, raised to the power n. Here N nought is the number of copies at the start, n is the number of cycles, and E is the efficiency. At 100 percent efficiency, N equals N nought times 2 to the power n.
+
+Look at the board. Our example is a virus swab test. We start with 1000 copies, the efficiency is 95 percent, and we run 35 cycles. With 95 percent efficiency, each cycle multiplies the copies by 1 plus 0.95, which is 1.95. After 35 cycles we have 1000 times 1.95 to the power 35. That is about 1.42 times 10 to the power 13 copies, more than fourteen million million. Each cycle takes about 2 minutes, so 35 cycles take 70 minutes.
+
+The machine sees a glow at about 10 to the power 10 copies, ten billion. The cycle where that happens is called Ct. Here Ct is about 24.1. Since we ran 35 cycles, the board says detected. In a virus test, the RNA is first copied into DNA, and then PCR multiplies it. Trained lab staff read the result, and it is only one part of a doctor's diagnosis. For any illness, follow a doctor's or health worker's advice.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move cycles n. The green curve on the graph climbs further to the right, and the gold dot rides along its tip. The graph uses a log scale, so steady multiplying shows up as a straight climb. When the curve crosses the red dashed detection line, the readout changes from not detected yet to detected. On the left, the doubling tree shows the first five cycles: 1, 2, 4, 8, 16, 32 pieces, with old strands in blue and new strands in orange.
+
+Move copies at the start, N nought. The whole curve moves up or down, and the Ct line slides. More starting copies need fewer doublings to reach the detection line, so Ct gets smaller. With 10000 copies Ct is about 20.7. With only 10 copies it is about 31. That is why a sample with more virus gives a smaller Ct.
+
+Move efficiency E. Higher efficiency makes the curve steeper. At 100 percent, Ct drops to about 23.3. Lower it to 50 percent and each cycle multiplies by only 1.5. Now Ct is about 39.8, later than our 35 cycles, so the board says not detected yet.
+
+On the right, above the graph, the temperature line shows the three steps, 95, 55 and 72 degrees, with a dot moving through them, and the machine's light changes colour with each step.
+
+Try the other examples on the board: forensic sample, paternity test, and detecting crop disease.
+
+Where is this used in real life? PCR is now a standard tool in many labs. Medical labs use PCR tests to detect viruses and bacteria. Forensic labs copy tiny amounts of DNA from crime scenes. Food safety labs check products for harmful germs. Farmers and plant scientists use PCR to detect crop diseases early. The health uses here are general education only.
+
+Here is a project you can try: build a spreadsheet that shows copies growing as 2 to the power n. Or design a poster that explains a PCR test. Real DNA lab work must only be done under trained supervision, in a proper lab.
+
+How can this help your career? PCR leads to careers in biotechnology, medicine, forensics, agriculture and research. It also teaches you how powerful doubling can be: just 35 doublings turn a thousand into more than ten million million.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
