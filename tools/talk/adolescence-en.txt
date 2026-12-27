@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Adolescence: Growing Up Healthy on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Adolescence in the Biology tab.
+
+Let us start with a question. Why can two friends of the same age, in the same class, have very different heights? The answer is the growth spurt. Adolescence is the growing up time, from about 10 to 19 years. During these years the body makes chemical messengers called hormones. The pituitary gland signals other glands to make them, and these hormones bring the changes of growing up. Girls usually have their growth spurt earlier, at about 10 to 13 years. Boys usually have it at about 12 to 15. Both end up growing to their full height.
+
+Look at the board. Our example is the school health check. A 12 year old stands at the measuring wall, 148 centimetres tall. The board uses averages. At 12, an average boy has reached 84 percent of his full height, and an average girl 91 percent. So the board makes a guess. Full height is about present height divided by the percent, times 100. For a boy: 148 divided by 84, times 100, is about 176 centimetres. For a girl: 148 divided by 91, times 100, is about 163 centimetres. Remember, this is only a guess from averages. Real people differ.
+
+Other common changes are: the voice changes, and in boys the Adam's apple grows. Sweat and oil glands become more active, which can cause pimples. New hair grows. In girls, periods begin. All of this is normal.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, age. The gold line on the height chart in the middle slides along the years. The chart shows average heights for boys and girls, with the spurt years shaded. In the health check panel on the right, the row for that age lights up, with its percent bars for boys and girls. The guessed full heights change too. Move to an older age, and the percent goes up, so the guess comes closer to the present height.
+
+Move the second slider, present height. The person on the measuring wall grows taller or shorter, and the gold mark moves with them. The two dashed lines, blue for a boy and pink for a girl, show the guessed full heights, and they move up or down together.
+
+The third slider is sleep per night. In the default example it only changes the sleep number in the readout. Its picture belongs to the sports field example. There, a sleep clock fills up in green when you choose 8 to 10 hours, which is right for teenagers. Below 8 or above 10 hours it turns red. For too little sleep, the board reminds us that turning screens off an hour before bed helps.
+
+The board has more examples. Home: personal hygiene, with a daily checklist: bath, brush twice, wash hands often, wear clean clothes, and during periods change pads every 4 to 6 hours. Canteen: food for growing bodies, with iron from green leaves and dal, calcium from milk and ragi, protein from eggs and beans, and vitamin C from amla and oranges. Sports field: sleep, exercise, saying no, with about one hour of active play a day. Drugs, tobacco and alcohol harm the growing brain. Say no, thanks, and tell a trusted adult. And Classroom: myths and facts. For example, eating less does not help you grow better. Growing bodies need more good food.
+
+Feeling shy, confused or moody is normal too. Talk to a parent, a teacher, a school counsellor or a doctor. If you are ever worried about your growth or your health, see a doctor. In India, adolescent friendly health clinics give free help.
+
+Where is this used in real life? Doctors and nurses run school health checks that track growth. Health departments run campaigns on hygiene, nutrition, and saying no to tobacco and drugs. School planners think about sleep, exercise and healthy canteen food. Counsellors help students handle stress and myths.
+
+Here is a project you can try: make a poster on balanced meals for teenagers, or design a myths and facts quiz board for your class.
+
+How can this help your career? It can lead to work in medicine, nursing, nutrition and counselling. It also teaches a key way of thinking: tell facts from myths, and check where an idea comes from.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
