@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar los Compuestos de coordinación en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Compuestos de coordinación en la pestaña Química.
+
+Empecemos con una pregunta. La sangre es roja y las hojas son verdes. ¿Qué tienen en común? Los dos colores vienen de un ion metálico sujeto en el centro de un anillo de otros átomos. Ese tipo de estructura se llama compuesto de coordinación, o complejo. Moléculas o iones llamados ligandos rodean a un ion metálico central, y cada uno le presta un par de electrones. Esto se llama enlace coordinado.
+
+La pizarra usa dos reglas cortas. Primera, x más la suma de las cargas de los ligandos es igual a Q. Aquí x es el estado de oxidación del metal, y Q es la carga del complejo entero. Segunda, el número de coordinación, CN, es igual a la suma de n por d: el número de cada ligando por los átomos donadores que da cada uno. El número de coordinación les dice la forma.
+
+Miren la pizarra. Nuestro ejemplo es la hemoglobina, el complejo de hierro de la sangre. El ion de hierro está en un anillo plano de porfirina, P, que tiene carga menos 2 y sujeta al hierro con 4 átomos de nitrógeno. Desde abajo, un nitrógeno de la proteína sujeta al hierro, y desde arriba, el hierro se une a una molécula de oxígeno. Primero, la comprobación de carga: x más menos 2 es igual a 0, porque el complejo en conjunto es neutro. Así que x es más 2. Después, contamos las manos donadoras: 1 por 4, más 1 por 1, más 1 por 1, da 6. Un número de coordinación de 6 da una forma octaédrica. El hierro 2 más tiene 6 electrones d, y el complejo se ve rojo.
+
+Aquí hay un dato de seguridad importante. El monóxido de carbono se agarra a este hierro con más fuerza que el oxígeno. Por eso el gas monóxido de carbono es tan peligroso. Esto es solo ciencia general, así que pregunten siempre a un médico sobre cualquier tema de salud.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, complejo. Pueden elegir entre once complejos, como el cobre azul pálido en agua, el cobre amoníaco azul intenso, complejos de plata, aminas de cobalto, el níquel carbonilo, la clorofila y el cisplatino. El modelo 3D del centro cambia al nuevo metal, los ligandos y la forma: lineal, tetraédrica, plana cuadrada u octaédrica. La tabla de la derecha actualiza el metal y su estado de oxidación, los ligandos, el número de coordinación y la forma, junto con la comprobación de carga y la muestra de color. El pequeño dibujo cotidiano de abajo sigue con el ejemplo que eligieron.
+
+Muevan el segundo deslizador, vista. La primera vista muestra el modelo 3D girando, con x y CN. La segunda vista muestra la idea de Werner: el ion complejo con sus iones de fuera, y cuántos precipitados de cloruro de plata se forman al añadir nitrato de plata. La tercera vista muestra el campo cristalino: los cinco orbitales d separados por los ligandos, con los electrones, los electrones desapareados y el momento magnético. La cuarta vista muestra isómeros: el complejo junto a su imagen en el espejo, y las formas cis y trans.
+
+La pizarra tiene más ejemplos. Prueben la clorofila, un complejo de magnesio que capta la luz, y el cobre amoníaco azul intenso del laboratorio, donde el azul pálido se vuelve azul intenso. Prueben el fijador fotográfico, las aminas de cobalto de Werner, el rociado azul de cobre en el campo, y el cisplatino, un medicamento contra el cáncer. Solo un profesor debe preparar la solución azul intenso de cobre, en un laboratorio adecuado. Nunca mezclen productos químicos en casa.
+
+¿Dónde se usa esto en la vida real? Los agricultores rocían complejos de cobre para proteger los cultivos de los hongos, y la fotografía usaba complejos de plata en los fijadores. Algunos medicamentos, como el cisplatino, son complejos metálicos. Las pantallas de los teléfonos usan complejos metálicos en sus capas que emiten luz.
+
+Aquí tienen un proyecto: construyan modelos de complejos octaédricos y planos cuadrados con plastilina y palillos, y marquen los átomos donadores.
+
+¿Cómo les puede ayudar en su carrera? La química de coordinación lleva a la química, la bioquímica, la ciencia de materiales y la medicina. Y sobre todo, les muestra cómo compartir pares de electrones construye estructuras estables y a menudo de colores.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: la clorofila, el cobre amoníaco, el fijador, las aminas de Werner, el rociado del campo y el cisplatino. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

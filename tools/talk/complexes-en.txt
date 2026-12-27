@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Coordination Compounds on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Coordination Compounds in the Chemistry tab.
+
+Let us start with a question. Your blood is red, and leaves are green. What do they have in common? Both colours come from a metal ion held in the middle of a ring of other atoms. That kind of structure is called a coordination compound, or a complex. Molecules or ions called ligands crowd around a central metal ion, and each one lends it a pair of electrons. This is called a coordinate bond.
+
+The board uses two short rules. First, x plus the sum of the ligand charges equals Q. Here x is the oxidation state of the metal, and Q is the charge of the whole complex. Second, the coordination number, CN, equals the sum of n times d: the number of each ligand times the donor atoms each one gives. The coordination number tells you the shape.
+
+Look at the board. Our example is haemoglobin, the iron complex in your blood. The iron ion sits in a flat porphyrin ring, P, which has a charge of minus 2 and grips the iron with 4 nitrogen atoms. From below, one nitrogen of the protein holds the iron, and from above, it binds an oxygen molecule. First, the charge check: x plus minus 2 equals 0, because the complex as a whole is neutral. So x is plus 2. Next, count the donor hands: 1 times 4, plus 1 times 1, plus 1 times 1, gives 6. A coordination number of 6 gives an octahedral shape. Iron 2 plus has 6 d electrons, and the complex looks red.
+
+There is an important safety fact here. Carbon monoxide grabs this iron even more strongly than oxygen does. That is why carbon monoxide gas is so dangerous. This is general science only, so always ask a doctor about any health question.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, complex. You can choose from eleven complexes, such as the pale blue copper in water, the deep blue copper ammonia, silver complexes, cobalt ammines, nickel carbonyl, chlorophyll and cisplatin. The 3D model in the middle changes to the new metal, ligands and shape: linear, tetrahedral, square planar or octahedral. The table on the right updates the metal and its oxidation state, the ligands, the coordination number and the shape, along with the charge check and the colour swatch. The small everyday picture below stays with the example you chose.
+
+Move the second slider, view. The first view shows the turning 3D model, with x and CN. The second view shows Werner's idea: the complex ion with its outer ions, and how many silver chloride precipitates form when you add silver nitrate. The third view shows the crystal field: the five d orbitals split by the ligands, with the electrons, the unpaired electrons and the magnetic moment. The fourth view shows isomers: the complex beside its mirror image, and the cis and trans forms.
+
+The board has more examples. Try chlorophyll, a magnesium complex that captures light, and the deep blue copper ammonia in the lab, where pale blue turns deep blue. Try the photographic fixer, Werner's cobalt ammines, the blue copper spray on the farm, and cisplatin, a cancer medicine. Only a teacher should make the deep blue copper solution, in a proper lab. Never mix chemicals at home.
+
+Where is this used in real life? Farmers spray copper complexes to protect crops from fungi, and photography once used silver complexes in fixers. Some medicines, such as cisplatin, are metal complexes. Phone screens use metal complexes in their light emitting layers.
+
+Here is a project you can try: build models of octahedral and square planar complexes with clay and sticks, and label the donor atoms.
+
+How can this help your career? Coordination chemistry leads to chemistry, biochemistry, materials science and medicine. Most importantly, it shows you how sharing lone pairs builds stable, often colourful, structures.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: chlorophyll, the copper ammonia, the fixer, Werner's ammines, the farm spray and cisplatin. Then open Play a game on this, and test yourself. Well done, everyone.
