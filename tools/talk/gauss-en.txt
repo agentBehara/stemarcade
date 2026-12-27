@@ -1,0 +1,21 @@
+Good morning, class. Today we are going to explore Electric Flux and Gauss's Law on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Electric Flux and Gauss's Law in the Physics tab.
+
+Let us start with a question. Why are people inside a car safe when lightning strikes it? Picture electric field lines coming out of a charge, like the spikes of a sea urchin. Now wrap the charge in a closed, imaginary bubble. We call it a Gaussian surface. The number of field lines poking out through the bubble is called the electric flux. Gauss's law says the flux depends only on the charge inside the bubble. In symbols: flux, phi, equals q inside divided by epsilon nought. Epsilon nought is a constant of nature, 8.85 times 10 to the power minus 12. It does not matter how big the bubble is, or what shape it has. Only the charge inside counts.
+
+Look at the board. Our example is a charged metal sphere from the school lab. It has a radius of 0.1 metres and holds 0.5 microcoulombs of positive charge. A microcoulomb is a millionth of a coulomb. We draw a gold Gaussian sphere 0.3 metres from the centre. First, the flux: 0.5 microcoulombs divided by epsilon nought gives about 56,497 newton square metres per coulomb. Next, the field. Outside the ball, it acts as if all the charge sat at the centre. So E equals k q divided by r squared. That is 8,990 times 0.5, divided by 0.3 times 0.3, which gives about 49,944 volts per metre. The field points outward, because the charge is positive. A tiny test charge of 1 nanocoulomb placed there would feel a force of about 5 times 10 to the power minus 5 newtons.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, charge q. Raise it, and the flux number written above the gold bubble grows in step. Double the charge, and the flux and the field both double. Now drag the charge below zero. The plus signs on the ball turn into minus signs, the gold dots on the field lines run inward instead of outward, and the red arrow on the bubble flips to point inward.
+
+Move the second slider, distance r from the centre. The gold dashed bubble grows or shrinks around the ball. Here is the surprise: the flux number does not change at all. A bigger bubble catches exactly the same field lines. But the field E does change. Watch the gold dot slide down the curve on the E against r graph. Double r to 0.6 metres, and E drops to a quarter, about 12,486 volts per metre, because the same lines are spread over four times the area. Now make r smaller than 0.1 metres, so the bubble is inside the metal ball. The flux and the field both drop to zero, and the board says E equals zero inside. A metal ball keeps all its charge on its outer surface, so a bubble inside encloses no charge.
+
+The board has other examples too. The long charged wire, where the field falls as 1 over r, so doubling r halves E. The large charged sheet, where the field lines are parallel and E stays the same at any distance. And the car in lightning, a hollow conductor. The lightning charge stays on the outside of the metal body, and E is zero inside. So in a thunderstorm, stay inside a car or a building, keep the windows shut, do not touch metal parts, and never shelter under a tree.
+
+Where is this used in real life? Car bodies and aircraft protect passengers during lightning because charge stays on the outside of a metal shell. Electronics makers put sensitive circuits inside metal cases so outside fields cannot disturb them. Cable makers use the field around a long charged wire to design insulation thickness, and engineers use sheet charge ideas for capacitors and touchscreens.
+
+Here is a project you can try: wrap a phone in kitchen foil and test whether it still receives calls. The foil acts as a closed metal shield.
+
+How can this help your career? Gauss's law supports electrical engineering, electronics and physics. Most importantly, it teaches you a key habit: use symmetry to turn a hard calculation into an easy one.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
