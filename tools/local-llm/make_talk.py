@@ -37,6 +37,21 @@ def ask(prompt, temp=0.6):
     txt = txt.replace("\r", "").strip().strip("`").strip()
     return re.sub(r"\n\s*\n+", "\n\n", txt)
 
+
+WORDS = {  # symbols the model still writes -> spoken words (applied before checking)
+ "en": {"=":" equals ","×":" times ","÷":" divided by ","²":" squared","³":" cubed","√":" the square root of ","→":" to ","≈":" about ","±":" plus or minus ","%":" percent","°":" degrees","<":" less than ",">":" more than "},
+ "es": {"=":" es igual a ","×":" por ","÷":" dividido entre ","²":" al cuadrado","³":" al cubo","√":" la raíz cuadrada de ","→":" a ","≈":" aproximadamente ","±":" más o menos ","%":" por ciento","°":" grados","<":" menor que ",">":" mayor que "},
+ "hi": {"=":" बराबर ","×":" गुणा ","÷":" भाग ","²":" का वर्ग","³":" का घन","√":" का वर्गमूल ","→":" से ","≈":" लगभग ","±":" धन या ऋण ","%":" प्रतिशत","°":" डिग्री","<":" से कम ",">":" से अधिक "},
+ "te": {"=":" సమానం ","×":" గుణకారం ","÷":" భాగహారం ","²":" వర్గం","³":" ఘనం","√":" వర్గమూలం ","→":" కి ","≈":" సుమారు ","±":" ధన లేదా ఋణ ","%":" శాతం","°":" డిగ్రీలు","<":" కంటే తక్కువ ",">":" కంటే ఎక్కువ "},
+ "ta": {"=":" சமம் ","×":" பெருக்கல் ","÷":" வகுத்தல் ","²":" வர்க்கம்","³":" கனம்","√":" வர்க்கமூலம் ","→":" க்கு ","≈":" சுமார் ","±":" கூட்டல் அல்லது கழித்தல் ","%":" சதவீதம்","°":" டிகிரி","<":" விடக் குறைவு ",">":" விட அதிகம் "}}
+
+def clean(text, lang):
+    text = re.sub(r"^\s*(#+|[-*•]|\d+[.)])\s+", "", text, flags=re.M)          # headings / bullets / numbered lists
+    text = re.sub(r"[*_`#{}\[\]|^]", "", text)                                 # markdown leftovers
+    for k, v in WORDS.get(lang, WORDS["en"]).items(): text = text.replace(k, v)
+    text = re.sub(r"[ \t]+", " ", text); text = re.sub(r" +([,.;:!?।])", r"\1", text)
+    return re.sub(r"\n\s*\n+", "\n\n", "\n".join(l.strip() for l in text.split("\n"))).strip()
+
 def nums(s): return set(re.findall(r"\d[\d,]*(?:\.\d+)?", s))
 
 def check(text, lang, facts, en=None):
@@ -62,7 +77,7 @@ def write_en(tid, facts):
     base = f"{RULES}\n\nHere is a finished lesson for another topic, to copy its tone, length and structure (not its content):\n<<<\n{ex}\n>>>\n\nFACT SHEET for today's topic:\n<<<\n{facts}\n>>>\n\nWrite the lesson for today's topic now. Output only the lesson text."
     fb = ""
     for k in range(3):
-        t = ask(base + fb, 0.6 if k == 0 else 0.4)
+        t = clean(ask(base + fb, 0.6 if k == 0 else 0.4), "en")
         e = check(t, "en", facts)
         if not e: return t
         fb = "\n\nYour previous draft had these problems, fix them: " + "; ".join(e)
@@ -85,7 +100,7 @@ def translate(tid, en, facts, lang):
     base = f"{rule}\n\nExample of an English lesson and its {NAMES[lang]} version, for style:\n<<<\n{ex_en[:2500]}\n>>>\n<<<\n{ex_l[:2500]}\n>>>\n\nNow translate this lesson:\n<<<\n{en}\n>>>"
     fb = ""
     for k in range(3):
-        t = ask(base + fb, 0.3)
+        t = clean(ask(base + fb, 0.3), lang)
         e = check(t, lang, facts, en)
         if not e: return t
         fb = "\n\nYour previous translation had these problems, fix them: " + "; ".join(e)
