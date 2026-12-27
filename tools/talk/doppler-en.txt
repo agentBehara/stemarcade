@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore the Doppler Effect on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Doppler Effect in the Physics tab.
+
+Let us start with a question. When an ambulance races past you, the siren goes neee, ooow. It sounds high as it comes, and then the note suddenly drops as it passes. But the siren itself never changed. So why did you hear two different notes?
+
+The answer is that the source is moving. Sound travels through air at about 340 metres per second. A siren sends out a crest of sound again and again. If the siren moves towards you, each new crest starts a little further forward. So the crests in front get squeezed together, and more of them reach your ear each second. More waves per second means a higher frequency, a higher note. Behind the siren, the crests are stretched apart, and the note is lower. The board uses this formula. In front, f dash equals f times v, divided by v minus v s. Behind, f dash equals f times v, divided by v plus v s. Here f is the frequency the source sends, v is the speed of sound, 340, and v s is the speed of the source.
+
+Look at the board. Our example is an ambulance siren passing. The siren sends 700 hertz, and the ambulance moves at 25 metres per second, which is 90 kilometres per hour. In front: 700 times 340, divided by 340 minus 25, which is 315. That gives about 755.6 hertz, a higher note. Behind: 700 times 340, divided by 340 plus 25, which is 365. That gives about 652.1 hertz, a lower note. So as the ambulance passes you, the note drops by about 103.5 hertz. The board also shows the wavelengths. In front, the waves are squeezed to 0.45 metres. Behind, they are stretched to about 0.521 metres. A still siren would give about 0.486 metres.
+
+Here is a puzzle. Does the driver hear the pitch change? No. The driver moves with the siren, so for the driver the waves are not squeezed at all.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, source frequency f. The numbers change: the note ahead, the note behind, and both wavelengths. A higher siren gives higher notes on both sides, but the ratio stays the same. The drawn wave rings do not change their spacing with this slider. They are a picture of the squeeze, not a scale drawing of every wave.
+
+Move the second slider, source speed v s. This is the one to watch. The vehicle moves faster across the screen, and the arrow above it grows longer. The rings bunch up tightly in front, on the side marked ahead, and spread out behind. The gap between the two notes grows. Now set the speed to zero. The rings become perfect circles, centred on the siren, and both people hear exactly 700 hertz. No motion, no Doppler shift.
+
+Watch the two people. The one ahead, on the right, hears the higher note. The one behind, on the left, hears the lower note. The readout in the corner shows both formulas with the numbers filled in.
+
+Try the other examples: the train horn at a crossing, the bat calling to a moth, where the bat uses 40,000 hertz, far above what we can hear, and the race car past the stands, moving at 80 metres per second, where the drop in pitch is huge.
+
+Where is this used in real life? The Doppler effect turns a change in frequency into a measurement of speed. Weather services use Doppler radar to see wind and rain moving inside storms. Traffic police use radar guns to measure car speeds. Hospitals use Doppler ultrasound to measure blood flow. And astronomers measure the red shift of galaxies to find how fast they are moving away.
+
+Here is a project you can try: record a passing car with a phone, and estimate its speed from the change in pitch. Or swing a buzzer on a string, and listen.
+
+How can this help your career? The Doppler effect supports physics, meteorology, medical technology and astronomy. Most importantly, it teaches you to read motion from a shift in a wave.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.

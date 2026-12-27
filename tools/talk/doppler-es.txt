@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar el efecto Doppler en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Efecto Doppler en la pestaña Física.
+
+Empecemos con una pregunta. Cuando una ambulancia pasa a toda velocidad, la sirena hace niii, uuuu. Suena aguda mientras se acerca, y de pronto la nota baja cuando pasa. Pero la sirena nunca cambió. Entonces, ¿por qué oyeron dos notas distintas?
+
+La respuesta es que la fuente se mueve. El sonido viaja por el aire a unos 340 metros por segundo. Una sirena envía una cresta de sonido una y otra vez. Si la sirena se mueve hacia ustedes, cada nueva cresta sale un poco más adelante. Así que las crestas de delante se aprietan, y llegan más crestas a su oído cada segundo. Más ondas por segundo significa una frecuencia mayor, una nota más aguda. Detrás de la sirena, las crestas se estiran, y la nota es más grave. La pizarra usa esta fórmula. Delante, f prima es igual a f por v, dividido entre v menos v s. Detrás, f prima es igual a f por v, dividido entre v más v s. Aquí f es la frecuencia que envía la fuente, v es la velocidad del sonido, 340, y v s es la velocidad de la fuente.
+
+Miren la pizarra. Nuestro ejemplo es la sirena de ambulancia que pasa. La sirena envía 700 hercios, y la ambulancia va a 25 metros por segundo, que son 90 kilómetros por hora. Delante: 700 por 340, dividido entre 340 menos 25, que es 315. Eso da unos 755.6 hercios, una nota más aguda. Detrás: 700 por 340, dividido entre 340 más 25, que es 365. Eso da unos 652.1 hercios, una nota más grave. Así que cuando la ambulancia pasa, la nota baja unos 103.5 hercios. La pizarra también muestra las longitudes de onda. Delante, las ondas se aprietan a 0.45 metros. Detrás, se estiran a unos 0.521 metros. Una sirena quieta daría unos 0.486 metros.
+
+Aquí tienen un acertijo. ¿El conductor oye el cambio de tono? No. El conductor se mueve con la sirena, así que para él las ondas no se aprietan.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, frecuencia de la fuente f. Cambian los números: la nota de delante, la nota de detrás y las dos longitudes de onda. Una sirena más aguda da notas más agudas a los dos lados, pero la proporción es la misma. Los anillos dibujados no cambian su separación con este deslizador. Son un dibujo del apretón, no un dibujo a escala de cada onda.
+
+Muevan el segundo deslizador, velocidad de la fuente v s. Este es el que hay que mirar. El vehículo cruza la pantalla más rápido, y la flecha encima de él se alarga. Los anillos se amontonan delante, en el lado marcado delante, y se separan detrás. La diferencia entre las dos notas crece. Ahora pongan la velocidad en cero. Los anillos se vuelven círculos perfectos, centrados en la sirena, y las dos personas oyen exactamente 700 hercios. Sin movimiento, no hay efecto Doppler.
+
+Miren a las dos personas. La de delante, a la derecha, oye la nota más aguda. La de detrás, a la izquierda, oye la nota más grave. La lectura de la esquina muestra las dos fórmulas con los números.
+
+Prueben los otros ejemplos: la bocina del tren en un paso a nivel, el murciélago llamando a una polilla, donde el murciélago usa 40,000 hercios, mucho más de lo que podemos oír, y el coche de carreras ante la grada, a 80 metros por segundo, donde la caída del tono es enorme.
+
+¿Dónde se usa esto en la vida real? El efecto Doppler convierte un cambio de frecuencia en una medida de velocidad. Los servicios meteorológicos usan radar Doppler para ver el viento y la lluvia moviéndose dentro de las tormentas. La policía de tráfico usa pistolas de radar para medir la velocidad de los autos. Los hospitales usan ecografía Doppler para medir el flujo de sangre. Y los astrónomos miden el corrimiento al rojo de las galaxias para saber qué tan rápido se alejan.
+
+Aquí tienen un proyecto: graben con un teléfono un auto que pasa, y estimen su velocidad a partir del cambio de tono. O hagan girar un zumbador atado a una cuerda, y escuchen.
+
+¿Cómo puede ayudar esto a su carrera? El efecto Doppler sirve para la física, la meteorología, la tecnología médica y la astronomía. Sobre todo, les enseña a leer el movimiento a partir del desplazamiento de una onda.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
