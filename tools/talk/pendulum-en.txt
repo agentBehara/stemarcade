@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore the Simple Pendulum on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Simple Pendulum in the Physics tab.
+
+Let us start with a question. If a heavy adult and a small child sit on the same playground swing, who goes back and forth faster? Most people guess the child. But the surprising answer is that they take the same time. A pendulum's swing time depends only on its length and on gravity, not on how heavy it is.
+
+The time for one full swing, there and back, is called the period, T. The board uses this formula: T equals 2 pi times the square root of L divided by g. Here L is the length from the pivot to the centre of the bob, in metres, and g is gravity, in metres per second per second. Pi is about 3.14, so 2 pi is about 6.28.
+
+Look at the board. Our example is a playground swing, hanging on ropes 2.5 metres long. Gravity is 9.8. First, 2.5 divided by 9.8 gives about 0.255. The square root of that is about 0.505. Multiply by 6.28, and we get about 3.17 seconds for one full swing. So the swing makes about 18.9 full swings every minute. The frequency, one divided by T, is about 0.315 swings per second, or 0.315 hertz.
+
+Here is a useful tip. To swing higher, push or pump in time with the swing's own period of 3.17 seconds. Push at the wrong moment, and you fight the swing instead of helping it.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, length L. The rope on the board gets longer, and the label beside it shows the new length. Watch the swing slow down. Under the swing there is a stopwatch that shows the time and counts the full swings. With a longer rope, it counts fewer swings in the same time. Here is the key pattern: four times the length, 10 metres, only doubles the period, to about 6.35 seconds. That is because of the square root.
+
+On the right is a graph of period T against length L. It is a curve that rises quickly at first, then more slowly. A gold dot slides along the curve to your length, and dashed lines show the period you can read off the side.
+
+Move the second slider, gravity g. In the playground the rope does not change, but the swing speeds up when gravity is stronger and slows down when gravity is weaker. On the graph, the curve moves. As soon as you change g away from 9.8, a dashed grey curve appears, marked Earth, so you can compare your planet with ours. Weaker gravity gives a longer period.
+
+Watch the readout in the corner. It shows the formula with your numbers put in, T equals 2 pi times the square root of L divided by g, and the answer in seconds.
+
+Now try the other examples on the board. In the Grandfather clock, the pendulum is 0.99 metres long, and its period is about 2 seconds. So each swing one way takes 1 second, and the clock ticks once every second. In Pendulum on the Moon, a 1 metre pendulum swings in a gravity of only 1.62. Its period is about 4.94 seconds, while on Earth the same length takes about 2.01 seconds. And in Temple bell on a rope, a rope of 1.5 metres gives about 2.46 seconds.
+
+A little history. Before pendulum clocks, people used sundials, water clocks like India's ghati, and sand glasses. Galileo saw that a swinging lamp always takes the same time, and pendulum clocks grew from this idea.
+
+Where is this used in real life? Clock makers once set the length of a pendulum so that it swung once every second. Engineers in some tall towers hang huge pendulum weights that swing against the wind to reduce sway. Playground designers choose chain lengths so swings feel safe and fun. Scientists once used pendulums to measure gravity in different places. Today, researchers are testing smart damping weights for tall buildings that change how they swing to match the wind.
+
+Here is a project you can try: tie a small weight to a string, time ten swings, and change only the length. Then test whether a heavier weight changes the time.
+
+How can this help your career? Pendulums lead to work in engineering, physics and design. Most importantly, they teach a great habit: change one thing at a time, to find what really matters.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

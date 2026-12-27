@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar el Péndulo simple en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Péndulo simple en la pestaña Física.
+
+Empecemos con una pregunta. Si un adulto pesado y un niño pequeño se sientan en el mismo columpio del parque, ¿quién va y vuelve más rápido? Casi todos dicen que el niño. Pero la respuesta sorprendente es que tardan lo mismo. El tiempo de oscilación de un péndulo depende solo de su longitud y de la gravedad, no de cuánto pesa.
+
+El tiempo de una oscilación completa, ida y vuelta, se llama periodo, T. La pizarra usa esta fórmula: T es igual a 2 pi por la raíz cuadrada de L dividido entre g. Aquí L es la longitud desde el punto de giro hasta el centro de la masa que cuelga, en metros, y g es la gravedad, en metros por segundo al cuadrado. Pi vale unos 3,14, así que 2 pi vale unos 6,28.
+
+Miren la pizarra. Nuestro ejemplo es un columpio del parque, colgado de cuerdas de 2,5 metros. La gravedad es 9,8. Primero, 2,5 dividido entre 9,8 da unos 0,255. Su raíz cuadrada es unos 0,505. Multiplicamos por 6,28, y obtenemos unos 3,17 segundos por oscilación completa. Así que el columpio hace unas 18,9 oscilaciones completas por minuto. La frecuencia, uno dividido entre T, es unos 0,315 por segundo, es decir, 0,315 hercios.
+
+Aquí va un consejo útil. Para subir más alto, empujen o impúlsense al ritmo del propio periodo del columpio, de 3,17 segundos. Si empujan en el momento equivocado, luchan contra el columpio en vez de ayudarlo.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, longitud L. La cuerda de la pizarra se hace más larga, y la etiqueta de al lado muestra la nueva longitud. Miren cómo el columpio se vuelve más lento. Debajo del columpio hay un cronómetro que muestra el tiempo y cuenta las oscilaciones completas. Con una cuerda más larga, cuenta menos oscilaciones en el mismo tiempo. Este es el patrón clave: cuatro veces la longitud, 10 metros, solo duplica el periodo, hasta unos 6,35 segundos. Eso se debe a la raíz cuadrada.
+
+A la derecha hay una gráfica del periodo T frente a la longitud L. Es una curva que sube rápido al principio y luego más despacio. Un punto dorado se desliza por la curva hasta su longitud, y unas líneas punteadas muestran el periodo, que pueden leer en el lateral.
+
+Muevan el segundo deslizador, gravedad g. En el parque la cuerda no cambia, pero el columpio va más rápido cuando la gravedad es más fuerte y más lento cuando es más débil. En la gráfica, la curva se mueve. En cuanto cambian g y deja de ser 9,8, aparece una curva gris punteada, marcada Tierra, para comparar su planeta con el nuestro. Una gravedad más débil da un periodo más largo.
+
+Miren el recuadro de lecturas en la esquina. Muestra la fórmula con sus números, T es igual a 2 pi por la raíz cuadrada de L dividido entre g, y la respuesta en segundos.
+
+Ahora prueben los otros ejemplos de la pizarra. En el Reloj de péndulo, el péndulo mide 0,99 metros, y su periodo es unos 2 segundos. Así que cada ida dura 1 segundo, y el reloj hace tic una vez por segundo. En Péndulo en la Luna, un péndulo de 1 metro oscila con una gravedad de solo 1,62. Su periodo es unos 4,94 segundos, mientras que en la Tierra la misma longitud tarda unos 2,01 segundos. Y en Campana de templo con cuerda, una cuerda de 1,5 metros da unos 2,46 segundos.
+
+Un poco de historia. Antes de los relojes de péndulo, la gente usaba relojes de sol, relojes de agua como el ghati de la India, y relojes de arena. Galileo vio que una lámpara que se balancea siempre tarda lo mismo, y de esa idea nacieron los relojes de péndulo.
+
+¿Dónde se usa esto en la vida real? Los relojeros ajustaban la longitud del péndulo para que oscilara una vez cada segundo. En algunas torres altas, los ingenieros cuelgan enormes pesos de péndulo que se balancean contra el viento para reducir el vaivén. Los diseñadores de parques eligen el largo de las cadenas para que los columpios sean seguros y divertidos. Los científicos usaron péndulos para medir la gravedad en distintos lugares. Hoy, los investigadores prueban pesos amortiguadores inteligentes para edificios altos, que cambian su forma de oscilar según el viento.
+
+Aquí tienen un proyecto para probar: aten un pequeño peso a un hilo, midan el tiempo de diez oscilaciones, y cambien solo la longitud. Luego comprueben si un peso más pesado cambia el tiempo.
+
+¿Cómo puede ayudar esto en su carrera? Los péndulos llevan a trabajos en ingeniería, física y diseño. Y sobre todo, enseñan un gran hábito: cambiar una sola cosa a la vez, para descubrir lo que de verdad importa.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
