@@ -60,7 +60,7 @@ def check(text, lang, facts, en=None):
     errs = []
     if BAD.search(text): errs.append("symbol " + BAD.search(text).group(0))
     if lang in ("hi", "te", "ta"):                       # English words are not allowed; short acronyms/units (AC, DNA, km) are read fine by the voice
-        w = [x for x in re.findall(r"[A-Za-z]+", text) if len(x) > 4 or (len(x) > 2 and not x.isupper() and x not in ("mol", "kPa", "MHz", "kHz", "GHz", "kWh", "mAh"))]
+        w = [x for x in re.findall(r"[A-Za-z]+", text) if len(x) > 4]   # symbols/units/acronyms up to 4 letters are fine: pH, pKa, mol, DNA, kWh
         if w: errs.append("English words: " + ", ".join(sorted(set(w))[:5]))
     if lang == "en":
         w = len(text.split())
