@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar el Principio de Bernoulli y flujo de fluidos en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Principio de Bernoulli y flujo de fluidos en la pestaña de Física.
+
+Empecemos con una pregunta. Cuando ponen el pulgar sobre la punta de una manguera, ¿por qué el agua de repente sale disparada mucho más lejos? La respuesta viene de dos ideas sencillas. Primero, el agua no puede amontonarse dentro de un tubo, así que la misma cantidad tiene que pasar por cada parte en cada segundo. Lo escribimos así: A uno por v uno es igual a A dos por v dos. A es el área de la abertura, y v es la rapidez. Entonces, donde el tubo se estrecha, el agua tiene que moverse más rápido.
+
+La segunda idea es el principio de Bernoulli. Para acelerar el agua, algo tiene que empujarla desde atrás. Por eso la presión en la parte rápida y estrecha es menor que en la parte lenta y ancha. El tablero usa esta fórmula: P uno menos P dos es igual a un medio por rho, por v dos al cuadrado menos v uno al cuadrado. Aquí rho es la densidad del fluido.
+
+Miren el tablero. Nuestro ejemplo es la boquilla de manguera. La manguera tiene una abertura de 2.8 centímetros cuadrados, y el agua fluye a 1.5 metros por segundo. Luego sale por una boquilla de solo 0.5 centímetros cuadrados. Primero, la rapidez en la boquilla: 1.5 por 2.8, dividido entre 0.5, da 8.4 metros por segundo. El caudal sigue siendo 0.42 litros por segundo en todas partes. Después, la caída de presión. El agua tiene una densidad de 1,000 kilogramos por metro cúbico. 8.4 al cuadrado menos 1.5 al cuadrado es 68.31. La mitad de 1,000 por 68.31 da unos 34.2 kilopascales. Así que la presión en la boquilla es menor en unos 34.2 kilopascales. Por último, si sostienen la manguera a 1 metro del suelo y la apuntan en horizontal, el chorro a 8.4 metros por segundo cae a unos 3.79 metros de distancia.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, área ancha A uno. En el tablero, la parte ancha del tubo crece comparada con la boquilla. Ahora más agua tiene que apretarse en la misma boquilla pequeña, así que v dos en la parte estrecha aumenta. En las barras de rapidez, v dos queda mucho más alta que v uno. La columna azul del tubo de presión sobre la boquilla, P dos, baja más, y el chorro de la boquilla llega más lejos.
+
+Muevan el segundo deslizador, área estrecha A dos. Hagan la boquilla más pequeña y el agua se acelera todavía más. Redúzcanla a la mitad, a 0.25 centímetros cuadrados, y la rapidez se duplica a 16.8 metros por segundo. Eso es su pulgar en la manguera. Ahora prueben algo sorprendente: hagan A dos más grande que A uno. La segunda parte se vuelve más ancha, el agua se frena, y la etiqueta cambia de rápido, presión baja, a lento, presión mayor. Ahora la columna P dos está más alta que P uno, y la lectura muestra que la presión sube en lugar de bajar.
+
+Muevan el tercer deslizador, rapidez en la parte ancha v uno. Las etiquetas v uno y v dos cambian juntas, porque la proporción entre las áreas sigue igual. Por eso las barras de rapidez y los tubos de presión conservan la misma forma. Pero miren la lectura en la esquina. La caída de presión crece con el cuadrado de la rapidez. Si duplican v uno, la caída de presión se hace cuatro veces mayor. El chorro también vuela más lejos.
+
+El tablero tiene otros ejemplos: la sustentación del ala de un avión, el atomizador de perfume, donde la presión baja hace subir el perfume por un tubo, y el río que se estrecha.
+
+¿Dónde se usa esto en la vida real? Los ingenieros aeronáuticos dan forma a las alas para que el aire fluya más rápido por arriba, con menor presión allí, y eso ayuda a crear sustentación. Los diseñadores de tuberías y fontanería usan el principio de Bernoulli para planear el suministro de agua, las boquillas de rociado y los inyectores de combustible. Los diseñadores de turbinas eólicas, los fabricantes de autos que reducen la resistencia del aire, y los médicos que estudian el flujo de sangre en arterias estrechadas usan las mismas ideas.
+
+Aquí tienen un proyecto para probar: midan qué tan lejos llega el agua de una manguera con boquilla y sin boquilla, o prueben formas de alas de papel frente a un ventilador y comparen la sustentación.
+
+¿Cómo puede ayudarles esto en su carrera? El flujo de fluidos lleva a la ingeniería aeroespacial, mecánica y civil, y a la medicina. Y sobre todo, les enseña un hábito clave: seguir a dónde va la energía cuando las cosas se mueven.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Bernoulli's Principle and Fluid Flow on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Bernoulli's Principle and Fluid Flow in the Physics tab.
+
+Let us start with a question. When you put your thumb over the end of a garden hose, why does the water suddenly shoot so much further? The answer comes from two simple ideas. First, water cannot pile up inside a pipe, so the same amount must pass every part each second. We write this as A one times v one equals A two times v two. A is the area of the opening, and v is the speed. So where the pipe gets narrower, the water must move faster.
+
+The second idea is Bernoulli's principle. To speed the water up, something must push it from behind. So the pressure in the fast, narrow part is lower than in the slow, wide part. The board uses this formula: P one minus P two equals one half times rho, times v two squared minus v one squared. Here rho is the density of the fluid.
+
+Look at the board. Our example is a garden hose nozzle. The hose has an opening of 2.8 square centimetres, and the water flows at 1.5 metres per second. Then it goes out through a nozzle of only 0.5 square centimetres. First, the speed in the nozzle: 1.5 times 2.8, divided by 0.5, gives 8.4 metres per second. The flow rate stays 0.42 litres per second everywhere. Next, the pressure drop. Water has a density of 1,000 kilograms per cubic metre. 8.4 squared minus 1.5 squared is 68.31. Half of 1,000 times 68.31 gives about 34.2 kilopascals. So the pressure in the nozzle is lower by about 34.2 kilopascals. Finally, if you hold the hose 1 metre above the ground and point it level, the jet at 8.4 metres per second lands about 3.79 metres away.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, wide area A one. On the board, the wide part of the pipe grows compared with the nozzle. More water now has to squeeze into the same small nozzle, so v two in the narrow part grows. In the speed bars, v two towers over v one. The blue column in the pressure tube above the nozzle, P two, sinks lower, and the jet from the nozzle reaches further.
+
+Move the second slider, narrow area A two. Make the nozzle smaller and the water speeds up even more. Halve it to 0.25 square centimetres, and the speed doubles to 16.8 metres per second. That is your thumb on the hose. Now try something surprising: make A two bigger than A one. The second part becomes wider, the water slows down, and the label flips from fast, low pressure to slow, higher pressure. The P two column now stands taller than P one, and the readout shows the pressure rising instead of dropping.
+
+Move the third slider, speed in the wide part v one. The labels v one and v two both change together, because the area ratio stays the same. So the speed bars and the pressure tubes keep the same shape. But look at the readout in the corner. The pressure drop grows with the square of the speed. Double v one, and the pressure drop becomes four times bigger. The jet also flies further.
+
+The board has other examples too: the aeroplane wing lift, the perfume atomiser, where low pressure pulls perfume up a tube, and the river narrowing.
+
+Where is this used in real life? Aircraft engineers shape wings so that air flows faster over the top, giving lower pressure there and helping to create lift. Pipe and plumbing designers use Bernoulli's principle to plan water supply, spray nozzles and fuel injectors. Wind turbine designers, car makers reducing air drag, and doctors studying blood flow in narrowed arteries all use the same ideas.
+
+Here is a project you can try: measure how far the water from a hose travels with and without a nozzle, or test paper wing shapes in front of a fan and compare the lift.
+
+How can this help your career? Fluid flow leads toward aerospace, mechanical and civil engineering, and medicine. Most importantly, it teaches you a key habit: follow where the energy goes as things move.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
