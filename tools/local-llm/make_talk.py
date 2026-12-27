@@ -3,6 +3,7 @@ r"""Teacher's talk texts with a LOCAL model (Ollama) — no usage limits.
   python make_talk.py                 all topics in facts\ that have no text yet
   python make_talk.py newton ohm      only these topics
   python make_talk.py --langs en,es   only these languages (default en,es,hi,te,ta)
+  python make_talk.py --no-audio      texts only (by default each finished text is also made into an mp3)
 
 Writes <topic>-<lang>.txt into the folder above (teacher-talk-audio), next to the texts made earlier,
 so make_audio.bat turns them into mp3s. Existing files are never overwritten.
@@ -107,6 +108,32 @@ def translate(tid, en, facts, lang):
         log(f"  {lang} try {k+1}: {e}")
     return t
 
+
+# ---------- audio: each finished text -> <topic>-<lang>.mp3 with Microsoft Edge neural voices (edge-tts) ----------
+VOICES = {"en": "en-IN-NeerjaNeural", "es": "es-MX-DaliaNeural", "hi": "hi-IN-SwaraNeural",
+          "te": "te-IN-ShrutiNeural", "ta": "ta-IN-PallaviNeural", "kn": "kn-IN-SapnaNeural"}
+RATE = "-8%"
+def speak(tid, langs):
+    try:
+        import edge_tts, asyncio
+    except ImportError:
+        cmd = [sys.executable, "-m", "pip", "install", "--user", "edge-tts"]
+        if subprocess.call(cmd) != 0: subprocess.call(cmd + ["--break-system-packages"])
+        import site, importlib; importlib.reload(site)
+        try: import edge_tts, asyncio
+        except ImportError: log("  audio skipped: could not install edge-tts (pip install edge-tts)"); return
+    async def go():
+        for l in langs:
+            txt, mp3 = os.path.join(OUT, f"{tid}-{l}.txt"), os.path.join(OUT, f"{tid}-{l}.mp3")
+            if not os.path.exists(txt) or os.path.exists(mp3) or l not in VOICES: continue
+            for k in range(3):
+                try:
+                    await edge_tts.Communicate(open(txt, encoding="utf-8").read(), VOICES[l], rate=RATE).save(mp3); break
+                except Exception as e:
+                    log(f"  audio {l} try {k+1}: {e}"); time.sleep(5)
+                    if os.path.exists(mp3) and os.path.getsize(mp3) == 0: os.remove(mp3)
+    asyncio.run(go())
+
 def log(s):
     print(s, flush=True)
     with open(LOG, "a", encoding="utf-8") as f: f.write(time.strftime("%H:%M ") + s + "\n")
@@ -128,6 +155,8 @@ def ensure_model():
                      f"Models installed now: {', '.join(have) or 'none'}")
 
 def main():
+    global AUDIO
+    AUDIO = "--no-audio" not in sys.argv
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     langs = LANGS
     for a in sys.argv[1:]:
@@ -141,7 +170,9 @@ def main():
         facts = open(os.path.join(FACTS, tid + ".txt"), encoding="utf-8").read()
         only_en = "ENGLISH ONLY: yes" in facts
         todo = [l for l in langs if not os.path.exists(os.path.join(OUT, f"{tid}-{l}.txt")) and (l == "en" or not only_en)]
-        if not todo: continue
+        if not todo:
+            if AUDIO: speak(tid, langs)
+            continue
         t0 = time.time(); log(f"[{n}/{len(ids)}] {tid}: {','.join(todo)}")
         enp = os.path.join(OUT, f"{tid}-en.txt")
         en = open(enp, encoding="utf-8").read() if os.path.exists(enp) else write_en(tid, facts)
@@ -151,7 +182,17 @@ def main():
             if l == "en": continue
             t = translate(tid, en, facts, l)
             open(os.path.join(OUT, f"{tid}-{l}.txt"), "w", encoding="utf-8").write(t + "\n")
+        if AUDIO: speak(tid, langs)
         log(f"  done in {int(time.time()-t0)} s")
+
+def speak_all():
+    """mp3 for every text in the folder that has none yet (also the texts made earlier by Claude)."""
+    seen = sorted({f.rsplit("-", 1)[0] for f in os.listdir(OUT) if re.match(r"^[a-z0-9]+-(en|es|hi|te|ta|kn)\.txt$", f)})
+    for tid in seen: speak(tid, LANGS)
 
 if __name__ == "__main__":
     main()
+    if AUDIO and not [a for a in sys.argv[1:] if not a.startswith("--")]:
+        log("making mp3 for all other texts in the folder ...")
+        speak_all()
+    log("all done")

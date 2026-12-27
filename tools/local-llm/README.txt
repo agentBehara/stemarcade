@@ -15,9 +15,9 @@ One-time setup
   2. Install Python 3 (python.org, tick "Add python.exe to PATH") if you don't have it.
   The first run pulls the model gemma3:12b (about 8 GB; fits the RTX 5070).
 
-Run
+Run  (one file does everything: texts + mp3s)
   make_talk_test.bat   2 topics (simplecircuit, ohm) in all 5 languages - compare with earlier texts first.
-  make_talk.bat        all remaining topics. Close the window to stop; run again to continue.
+  make_talk.bat        all remaining topics, then an mp3 for every text in teacher-talk-audio (old and new). Close the window to stop; run again to continue.
                        Existing files are never overwritten - delete one to redo it.
   Other model:         set TALK_MODEL=qwen3:14b   then run make_talk.bat
   Some topics only:    make_talk.bat newton ohm
