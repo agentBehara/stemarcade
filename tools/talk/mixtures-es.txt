@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar Elementos, compuestos y mezclas en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Elementos, compuestos y mezclas en la pestaña de Química.
+
+Empecemos con una pregunta. Si revuelven limaduras de hierro con polvo amarillo de azufre, ¿han hecho una sustancia nueva? Todo lo que nos rodea es materia, y la materia tiene dos familias. Una sustancia pura tiene una composición fija. Puede ser un elemento, hecho de un solo tipo de átomo, como el hierro o el oxígeno, o un compuesto, donde átomos distintos están unidos en números fijos, como el agua. Una mezcla son dos o más cosas puestas juntas pero no unidas, como el arroz y las lentejas en un plato. Pueden usar cualquier cantidad, y cada parte conserva sus propiedades. Para describir una mezcla, el tablero calcula el porcentaje en masa: la masa de la primera sustancia, dividida entre la masa total, por 100.
+
+Miren el tablero. Nuestro ejemplo es hierro más azufre: ¿mezcla o compuesto? Revuelven 14 gramos de limaduras grises de hierro con 6 gramos de azufre amarillo. El total es 20 gramos. Así que el porcentaje en masa del hierro es 14 dividido entre 20, por 100, que es 70 por ciento. El otro 30 por ciento es azufre. Es una mezcla heterogénea: todavía se ven los trocitos grises y amarillos, y un imán puede sacar el hierro.
+
+Ahora el profesor la calienta. Esto es solo una demostración del profesor, en el laboratorio, con gafas de seguridad y campana de extracción. Nunca lo intenten en casa, nunca mezclen productos químicos en casa, y nunca usen llamas en casa. Al calentarlo, el hierro y el azufre se unen en una sustancia nueva, el sulfuro de hierro, F e S. Un compuesto siempre sigue una receta fija: 7 gramos de hierro por cada 4 gramos de azufre. Nuestros 6 gramos de azufre necesitan 6 por 7 dividido entre 4, que son 10.5 gramos de hierro. Entonces 10.5 más 6 dan 16.5 gramos de sulfuro de hierro, y 14 menos 10.5 dejan 3.5 gramos de hierro sobrante. El sulfuro de hierro no es magnético ni amarillo. Tiene propiedades nuevas.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, primera sustancia. Es el hierro. Agreguen más, y aparecen más puntos grises en la caja de la mezcla. La barra de colores de abajo también cambia: la parte gris crece y el porcentaje en masa del hierro sube. Sigue siendo una mezcla, sea cual sea la cantidad. Ahora miren la caja que dice tras calentar. El hierro extra no puede unirse todo, así que quedan más puntos grises sobrantes junto a las parejas oscuras de sulfuro de hierro. Bajen el hierro a 10.5 gramos, y el tablero dice que no sobra nada. Bajen todavía más, y ahora lo que sobra son puntos amarillos de azufre.
+
+Muevan el segundo deslizador, segunda sustancia. Es el azufre. Más azufre significa más puntos amarillos en la mezcla, y la parte amarilla de la barra crece. Tras calentar, se puede formar más sulfuro de hierro, hasta que se acaba el hierro. Miren la línea dorada de abajo: Fe es a S como 7 es a 4, y los gramos de sulfuro de hierro que se forman.
+
+A la derecha se ilumina el árbol familiar de la materia. Materia, mezcla y heterogénea brillan en verde para la mezcla de hierro y azufre antes de calentar, y el camino hacia sustancia pura y compuesto brilla en dorado para después de calentar.
+
+El tablero tiene otros ejemplos: azúcar en agua, una limonada, que es una mezcla homogénea, una disolución, arena y agua en una obra, donde la arena se asienta, el aire, una mezcla de gases, y el latón, una mezcla de metales llamada aleación.
+
+¿Dónde se usa esto en la vida real? Los constructores mezclan arena, cemento y agua para hacer concreto. Los fabricantes de metales mezclan cobre y zinc para hacer latón. Las empresas de gases separan el aire en nitrógeno y oxígeno para hospitales y fábricas. Los fabricantes de bebidas mezclan azúcar con agua. Los recicladores tienen que separar los residuos mezclados antes de poder reutilizarlos.
+
+Aquí tienen un proyecto para probar: mezclen limaduras de hierro con arena, y luego sepárenlas con un imán. O preparen una mezcla de sal y arena y busquen una manera de separarla.
+
+¿Cómo puede ayudarles esto en su carrera? Las mezclas llevan a trabajos en química, construcción y reciclaje, y les ayudan a entender los materiales. Y sobre todo, les enseñan un hábito clave: preguntar siempre de qué está hecha cada cosa.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

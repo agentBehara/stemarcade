@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Elements, Compounds and Mixtures on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Elements, Compounds and Mixtures in the Chemistry tab.
+
+Let us start with a question. If you stir iron filings into yellow sulphur powder, have you made a new substance? Everything around us is matter, and matter comes in two families. A pure substance has a fixed make-up. It is either an element, made of one kind of atom, like iron or oxygen, or a compound, where different atoms are joined in fixed numbers, like water. A mixture is two or more things put together but not joined, like rice and dal on a plate. You can use any amounts, and each part keeps its own properties. To describe a mixture, the board works out the mass percent: the mass of the first substance, divided by the total mass, times 100.
+
+Look at the board. Our example is iron and sulphur: mixture or compound? You stir 14 grams of grey iron filings into 6 grams of yellow sulphur. The total is 20 grams. So the mass percent of iron is 14 divided by 20, times 100, which is 70 percent. The other 30 percent is sulphur. This is a heterogeneous mixture: you can still see the grey and the yellow bits, and a magnet can pull the iron out.
+
+Now the teacher heats it. This is a teacher demo only, in the lab, with safety goggles and a fume hood. Never try it at home, never mix chemicals at home, and never use flames at home. When it is heated, iron and sulphur join into a new substance, iron sulphide, F e S. A compound always follows a fixed recipe: 7 grams of iron for every 4 grams of sulphur. Our 6 grams of sulphur need 6 times 7 divided by 4, which is 10.5 grams of iron. So 10.5 plus 6 gives 16.5 grams of iron sulphide, and 14 minus 10.5 leaves 3.5 grams of iron left over. Iron sulphide is not magnetic and not yellow. It has new properties.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, first substance. This is the iron. Add more, and more grey dots appear in the mixture box. The coloured bar along the bottom changes too: the grey part grows and the mass percent of iron goes up. It is still a mixture, whatever the amount. Now look at the box marked after heating. The extra iron cannot all join, so more grey dots are left over beside the dark iron sulphide pairs. Bring the iron down to 10.5 grams, and the board says nothing is left over. Go lower still, and now yellow sulphur dots are left over instead.
+
+Move the second slider, second substance. This is the sulphur. More sulphur means more yellow dots in the mixture, and the yellow part of the bar grows. After heating, more iron sulphide can form, until the iron runs out. Watch the gold line at the bottom: Fe to S equals 7 to 4, and the grams of iron sulphide it makes.
+
+On the right, the family tree of matter lights up. Matter, mixture and heterogeneous glow green for the iron and sulphur mixture before heating, and the path to pure substance and compound glows gold for after heating.
+
+The board has other examples too: sugar in water, sharbat, which is a homogeneous mixture, a solution, sand and water at a building site, where the sand settles, air, a mixture of gases, and brass, a mixture of metals called an alloy.
+
+Where is this used in real life? Builders mix sand, cement and water to make concrete. Metal makers mix copper and zinc to make brass. Gas companies separate air into nitrogen and oxygen for hospitals and factories. Drink makers mix sugar into water. Recyclers must separate mixed waste before it can be reused.
+
+Here is a project you can try: mix iron filings with sand, then separate them with a magnet. Or make a salt and sand mixture and find a way to separate it.
+
+How can this help your career? Mixtures lead to work in chemistry, building and recycling, and they help you understand materials. Most importantly, they teach you a key habit: always ask what something is made of.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
