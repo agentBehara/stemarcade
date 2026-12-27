@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Diffraction and Gratings on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Diffraction and Gratings in the Physics tab.
+
+Let us start with a question. Why can you hear a friend talking around a corner, but you cannot see them? Both sound and light are waves. When waves pass through a gap or round an edge, they spread out. This spreading is called diffraction. Waves spread the most when the gap is about the same size as one wavelength. Sound waves from speech are about a metre long, like a doorway, but light waves are less than a micrometre long. So sound bends round the door and fills the corridor, while light goes straight and casts a sharp shadow.
+
+The board uses one formula: d times sine theta equals n times lambda. Lambda is the wavelength. For one gap, d is the width of the gap, and the formula gives the quiet, dark directions. For a grating, which is many slits side by side, d is the spacing between the slits, and the same formula gives the bright directions, called orders. Theta is the angle from the straight on line, and n is the order number.
+
+Look at the board. Our example is sound through a classroom door. The wavelength is 0.68 metres, and the door gap is 0.9 metres wide. For the first dark direction, n is 1. Sine theta equals 1 times 0.68 divided by 0.9, which is about 0.756. The angle with that sine is about 49.1 degrees. So the first quiet direction is 49.1 degrees on each side of the straight on line. The bright central band between the two dark directions spreads over 2 times 49.1, which is 98.1 degrees.
+
+Now let us play with the controls, and watch how the board changes.
+
+The first control is openings, 1 gap or N slits. On 1, the barrier has one gap. Switch it to N, and the barrier becomes a grating with many narrow slits. Now the board draws bright beams fanning out in sharp directions, and the gold line marks the bright order n instead of a dark direction.
+
+The second control is unit: metres, millimetres, micrometres or nanometres. The angle only depends on the ratio of d to lambda, so the pattern stays the same. But if you choose a unit that makes the wavelength visible light, between about 380 and 750 nanometres, the waves on the board turn the colour of that light. Try micrometres in this example: 0.68 micrometres is red light.
+
+Move the wavelength slider, lambda. Longer waves spread more. Watch the gold dashed line swing out to a bigger angle, and the shaded central band grow. Make the wavelength bigger than the gap, and the board says: spreads in every direction.
+
+Move the gap slider, d. A narrower gap makes the waves spread more. Make the gap about ten wavelengths or more, and the waves go almost straight through as a beam, just like light through a door.
+
+Move the order slider, n. For one gap, n picks which dark direction the gold line shows. In this example, n equals 2 would need a sine bigger than 1, which is impossible, so the board says: no such order.
+
+Watch the readout in the corner. It shows lambda, d, n, sine theta equals n lambda divided by d, and the angle theta.
+
+Now try the other examples on the board: Sea waves through a harbour gap, where 20 metre waves pass a 30 metre gap and the first dark direction is at about 41.8 degrees; Rainbow on a CD, a grating with tracks 1.6 micrometres apart, where green light of 0.53 micrometres makes its first order at about 19.3 degrees; and X-rays through a crystal, where rows of atoms 0.4 nanometres apart act like a grating.
+
+Where is this used in real life? Labs use gratings in spectrometers to split light and identify chemicals. X-ray diffraction reveals how atoms are arranged in crystals, medicines and battery materials. Chip makers fight diffraction, because light spreading through tiny mask openings limits how small circuit features can be. Holograms on cards use diffraction to stop forgery, and harbour designers study how sea waves spread through gaps.
+
+Here is a project you can try, with a teacher: shine a laser pointer on a CD and measure the spacing of its tracks from the rainbow spots. Never shine a laser into anyone's eyes. Or photograph water waves passing through gaps.
+
+How can this help your career? Diffraction leads to physics, chemistry, materials science and electronics. Most importantly, it teaches you that the size of a gap compared with the wavelength decides what happens.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

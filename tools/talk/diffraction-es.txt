@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar Difracción y redes de difracción en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Difracción y redes de difracción en la pestaña Física.
+
+Empecemos con una pregunta. ¿Por qué pueden oír a un amigo que habla al otro lado de una esquina, pero no pueden verlo? El sonido y la luz son ondas. Cuando las ondas pasan por un hueco o rodean un borde, se abren. Esta forma de abrirse se llama difracción. Las ondas se abren más cuando el hueco tiene más o menos el tamaño de una longitud de onda. Las ondas del sonido de la voz miden alrededor de un metro, como una puerta, pero las ondas de luz miden menos de un micrómetro. Por eso el sonido rodea la puerta y llena el pasillo, mientras que la luz va recta y deja una sombra nítida.
+
+La pizarra usa una fórmula: d por seno de theta es igual a n por lambda. Lambda es la longitud de onda. Para un solo hueco, d es el ancho del hueco, y la fórmula da las direcciones silenciosas, oscuras. Para una red de difracción, que son muchas rendijas una al lado de otra, d es la separación entre las rendijas, y la misma fórmula da las direcciones brillantes, llamadas órdenes. Theta es el ángulo medido desde la línea recta de frente, y n es el número de orden.
+
+Miren la pizarra. Nuestro ejemplo es el sonido por la puerta del aula. La longitud de onda es 0,68 metros, y el hueco de la puerta mide 0,9 metros de ancho. Para la primera dirección oscura, n vale 1. Seno de theta es igual a 1 por 0,68 dividido entre 0,9, que da unos 0,756. El ángulo con ese seno es de unos 49,1 grados. Así que la primera dirección silenciosa está a 49,1 grados a cada lado de la línea de frente. La banda brillante central, entre las dos direcciones oscuras, se abre sobre 2 por 49,1, es decir, 98,1 grados.
+
+Ahora juguemos con los controles, y veamos cómo cambia la pizarra.
+
+El primer control es aberturas, 1 hueco o N rendijas. En 1, la barrera tiene un solo hueco. Cámbienlo a N, y la barrera se convierte en una red con muchas rendijas estrechas. Ahora la pizarra dibuja haces brillantes que se abren en direcciones precisas, y la línea dorada marca el orden brillante n en lugar de una dirección oscura.
+
+El segundo control es unidad: metros, milímetros, micrómetros o nanómetros. El ángulo solo depende de la razón entre d y lambda, así que el patrón no cambia. Pero si eligen una unidad que convierte la longitud de onda en luz visible, entre unos 380 y 750 nanómetros, las ondas de la pizarra toman el color de esa luz. Prueben micrómetros en este ejemplo: 0,68 micrómetros es luz roja.
+
+Muevan el deslizador longitud de onda, lambda. Las ondas más largas se abren más. Miren cómo la línea dorada punteada gira hacia un ángulo mayor, y cómo crece la banda central sombreada. Hagan la longitud de onda mayor que el hueco, y la pizarra dice: se abre en todas direcciones.
+
+Muevan el deslizador ancho o separación, d. Un hueco más estrecho hace que las ondas se abran más. Hagan el hueco de unas diez longitudes de onda o más, y las ondas pasan casi rectas como un haz, igual que la luz por una puerta.
+
+Muevan el deslizador orden, n. Para un solo hueco, n elige qué dirección oscura muestra la línea dorada. En este ejemplo, n igual a 2 necesitaría un seno mayor que 1, lo cual es imposible, así que la pizarra dice: no existe ese orden.
+
+Miren el recuadro de lecturas en la esquina. Muestra lambda, d, n, seno de theta igual a n lambda dividido entre d, y el ángulo theta.
+
+Ahora prueben los otros ejemplos de la pizarra: Olas por la bocana de un puerto, donde olas de 20 metros pasan por un hueco de 30 metros y la primera dirección oscura está a unos 41,8 grados; Arcoíris en un CD, una red con pistas separadas 1,6 micrómetros, donde la luz verde de 0,53 micrómetros da su primer orden a unos 19,3 grados; y Rayos X en un cristal, donde filas de átomos separadas 0,4 nanómetros actúan como una red.
+
+¿Dónde se usa esto en la vida real? Los laboratorios usan redes de difracción en espectrómetros para separar la luz e identificar sustancias químicas. La difracción de rayos X revela cómo están ordenados los átomos en cristales, medicinas y materiales de baterías. Los fabricantes de chips luchan contra la difracción, porque la luz que se abre al pasar por aberturas diminutas de la máscara limita lo pequeños que pueden ser los circuitos. Los hologramas de las tarjetas usan la difracción para evitar falsificaciones, y los diseñadores de puertos estudian cómo se abren las olas al pasar por huecos.
+
+Aquí tienen un proyecto para probar, con su profesor: apunten un puntero láser a un CD y midan la separación de sus pistas a partir de los puntos de arcoíris. Nunca apunten un láser a los ojos de nadie. O fotografíen olas de agua pasando por huecos.
+
+¿Cómo puede ayudar esto en su carrera? La difracción lleva a la física, la química, la ciencia de materiales y la electrónica. Y sobre todo, les enseña que el tamaño de un hueco comparado con la longitud de onda decide lo que pasa.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
