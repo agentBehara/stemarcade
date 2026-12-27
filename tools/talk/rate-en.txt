@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Rate of Reaction on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Rate of Reaction in the Chemistry tab.
+
+Let us start with a question. Why do we keep milk in the fridge, and why does a crushed fizzy tablet fizz faster than a whole one? The answer is called collision theory. Particles react only when they bump into each other hard enough. More hard bumps every second means a faster reaction. The board uses a simple school model: the rate is proportional to the concentration, times the surface area, times 2 to the power of the temperature change divided by 10. In words, the rate roughly doubles for every 10 degrees warmer. And a catalyst speeds the reaction up without being used up.
+
+Look at the board. Our example is a fizzy tablet, whole versus crushed. One whole tablet goes into water at 20 degrees Celsius, at normal concentration, with no catalyst. This is the slow start, and every factor is times 1. So the rate is times 1, and the tablet finishes fizzing in about 60 seconds. Now let us change just one thing. Warm the water to 30 degrees. That is 10 degrees warmer, so 2 to the power 1 gives times 2. The rate doubles, and the time halves: 60 divided by 2 is 30 seconds. At 40 degrees, it is 2 squared, times 4, and the tablet finishes in about 15 seconds.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, temperature. Watch the box called particles colliding. Warmer particles move faster and hit harder, so the moving dots zoom around more quickly and more gold sparks flash where they hit the tablet. In the glass on the left, more bubbles rise, and faster. On the graph, the solid curve of amount reacted against time climbs ahead of the dashed line, which is the slow start. Cool the water to 0 degrees, and the temperature factor drops to times 0.25. Its bar changes colour, and the tablet now takes about 240 seconds.
+
+Move the second slider, concentration. This is how crowded the particles are. Raise it, and more moving dots fill the box. More particles mean more collisions every second. Double the concentration, and the rate doubles, so the time falls to 30 seconds.
+
+Move the third slider, number of pieces. The orange block at the bottom of the box breaks into smaller pieces, and in the glass the whole tablet becomes crushed bits. The mass is the same, but there is more surface for particles to hit. On the board, the surface factor is the cube root of the number of pieces. 8 pieces give times 2. 1,000 pieces give times 10, and the tablet finishes in about 6 seconds.
+
+Now the catalyst switch. In the fizzy tablet example, turning the catalyst on changes nothing: the factor stays times 1, because there is no catalyst for a tablet. The catalyst belongs to the other examples. Open the car catalytic converter, and the catalyst makes the reaction about 10,000 times faster, and a dashed line marked catalyst surface appears in the box. Open the enzyme detergent on a stain, and the enzyme speeds it up about 20 times. But make it too hot, and the enzyme stops working.
+
+The other example is milk souring, fridge versus table. In a cold fridge, the reactions that spoil milk slow right down.
+
+A safety note: test only with tap water, and leave real chemical experiments to your teacher. Never mix chemicals at home, and never use flames at home.
+
+Where is this used in real life? Food companies keep milk and fruit cold so the reactions that spoil them slow down. Car makers fit catalytic converters that speed up reactions turning harmful exhaust gases into safer ones. Detergent makers add enzymes that break down stains quickly at low temperatures. Medicine makers crush or coat tablets so they dissolve at the right speed.
+
+Here is a project you can try: time whole and crushed fizzy tablets dissolving in cool and warm tap water, and compare your results with the board.
+
+How can this help your career? Reaction rates lead to chemistry, food science and chemical engineering. Most importantly, they teach you a key habit: change one factor at a time to see what speeds things up.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.

@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Velocidad de reacción en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Velocidad de reacción en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Por qué guardamos la leche en el refrigerador, y por qué una pastilla efervescente triturada burbujea más rápido que una entera? La respuesta se llama teoría de colisiones. Las partículas reaccionan solo cuando chocan entre sí con suficiente fuerza. Más choques fuertes cada segundo significan una reacción más rápida. El tablero usa un modelo escolar sencillo: la velocidad es proporcional a la concentración, por el área de superficie, por 2 elevado al cambio de temperatura dividido entre 10. En palabras, la velocidad casi se duplica por cada 10 grados más. Y un catalizador acelera la reacción sin gastarse.
+
+Miren el tablero. Nuestro ejemplo es la pastilla efervescente, entera contra triturada. Una pastilla entera cae en agua a 20 grados Celsius, a concentración normal, sin catalizador. Este es el inicio lento, y cada factor vale por 1. Así que la velocidad es por 1, y la pastilla termina de burbujear en unos 60 segundos. Ahora cambiemos una sola cosa. Calienten el agua a 30 grados. Son 10 grados más, así que 2 elevado a 1 da por 2. La velocidad se duplica, y el tiempo se reduce a la mitad: 60 entre 2 son 30 segundos. A 40 grados es 2 al cuadrado, por 4, y la pastilla termina en unos 15 segundos.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, temperatura. Miren la caja llamada partículas que chocan. Las partículas más calientes se mueven más rápido y chocan más fuerte, así que los puntos se mueven más deprisa y aparecen más destellos dorados donde golpean la pastilla. En el vaso de la izquierda suben más burbujas, y más rápido. En la gráfica, la curva continua de cantidad que reaccionó frente al tiempo sube por delante de la línea punteada, que es el inicio lento. Enfríen el agua a 0 grados, y el factor de temperatura baja a por 0.25. Su barra cambia de color, y ahora la pastilla tarda unos 240 segundos.
+
+Muevan el segundo deslizador, concentración. Es qué tan apretadas están las partículas. Súbanla, y más puntos llenan la caja. Más partículas significan más choques cada segundo. Si duplican la concentración, la velocidad se duplica, y el tiempo baja a 30 segundos.
+
+Muevan el tercer deslizador, número de trozos. El bloque naranja del fondo de la caja se parte en trozos más pequeños, y en el vaso la pastilla entera se vuelve trocitos. La masa es la misma, pero hay más superficie para los choques. En el tablero, el factor de superficie es la raíz cúbica del número de trozos. 8 trozos dan por 2. 1,000 trozos dan por 10, y la pastilla termina en unos 6 segundos.
+
+Ahora el interruptor del catalizador. En el ejemplo de la pastilla efervescente, encender el catalizador no cambia nada: el factor sigue en por 1, porque una pastilla no tiene catalizador. El catalizador es para los otros ejemplos. Abran el convertidor catalítico del auto, y el catalizador hace la reacción unas 10,000 veces más rápida, y en la caja aparece una línea punteada marcada superficie del catalizador. Abran el detergente con enzimas en una mancha, y la enzima la acelera unas 20 veces. Pero si lo calientan demasiado, la enzima deja de funcionar.
+
+El otro ejemplo es la leche que se agria, refrigerador contra mesa. En un refrigerador frío, las reacciones que estropean la leche se vuelven muy lentas.
+
+Una nota de seguridad: hagan pruebas solo con agua del grifo, y dejen los experimentos químicos de verdad a su profesor. Nunca mezclen productos químicos en casa, y nunca usen llamas en casa.
+
+¿Dónde se usa esto en la vida real? Las empresas de alimentos guardan la leche y la fruta en frío para que las reacciones que las estropean vayan más lentas. Los fabricantes de autos ponen convertidores catalíticos que aceleran las reacciones que convierten los gases dañinos del escape en gases más seguros. Los fabricantes de detergentes añaden enzimas que deshacen las manchas rápido a baja temperatura. Los fabricantes de medicinas trituran o recubren las pastillas para que se disuelvan a la velocidad justa.
+
+Aquí tienen un proyecto para probar: midan el tiempo que tardan en disolverse pastillas efervescentes enteras y trituradas en agua del grifo fría y tibia, y comparen sus resultados con el tablero.
+
+¿Cómo puede ayudarles esto en su carrera? La velocidad de reacción lleva a la química, la ciencia de los alimentos y la ingeniería química. Y sobre todo, les enseña un hábito clave: cambiar un solo factor a la vez para ver qué acelera las cosas.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
