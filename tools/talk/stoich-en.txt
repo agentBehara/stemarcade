@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Balancing Equations and Stoichiometry on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Balancing Equations and Stoichiometry in the Chemistry tab.
+
+Let us start with a question. When gas burns on a stove, the flame seems to make the gas disappear. Does the mass really vanish? No. In a chemical reaction, atoms are only rearranged. They are never made and never destroyed. So the rule on this board is simple: mass in equals mass out. A balanced equation shows this. It has the same number of each kind of atom on both sides.
+
+Look at the board. Our example is the gas stove flame. Methane, C H 4, burns with oxygen, O 2. The balanced equation is: C H 4 plus 2 O 2 gives C O 2 plus 2 H 2 O. Count the atoms. Carbon: 1 on the left, 1 on the right. Hydrogen: 4 and 4. Oxygen: 4 and 4. The board shows a green tick for each one.
+
+The numbers in front, 1 and 2, are the mole ratio. One mole of methane needs two moles of oxygen. One mole of methane weighs 16 grams, and one mole of oxygen gas weighs 32 grams. On the board we have 16 grams of methane, which is 1 mole, and 64 grams of oxygen, which is 2 moles. That is exactly the right recipe, so both are used up and nothing is left over. The products are 1 mole of carbon dioxide, 44 grams, and 2 moles of water, 2 times 18, which is 36 grams. Mass in: 16 plus 64 is 80 grams. Mass out: 44 plus 36 is also 80 grams.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The first slider is reaction. Choose a new reaction, and the equation at the top changes, the coloured atoms change, and you can watch them fly from the reactant molecules on the left to the product molecules on the right. Same atoms, new partners.
+
+Move the second slider, first reactant mass. Raise the methane to 32 grams, which is 2 moles, but keep the oxygen at 64 grams. Now the oxygen runs out first. The board says: limiting, O 2, runs out first. Only 44 grams of carbon dioxide form, and 16 grams of methane are left over. In the mass bars, that leftover shows as a pale piece. The total is now 96 grams in and 96 grams out.
+
+Move the third slider, second reactant mass. Bring the oxygen down to 32 grams, which is just 1 mole. Oxygen is again the limiting reagent. Now only half a mole of methane can burn, so we get 22 grams of carbon dioxide, 18 grams of water, and 8 grams of methane left over. 48 grams in, 48 grams out. However you move the sliders, the before bar and the after bar always stay the same length. For a closed system, the board writes: the mass after equals the mass before.
+
+The board has more examples: rusting iron, where rust weighs more than the iron because oxygen from the air joins it; baking soda and vinegar, sealed versus open, where a third bar shows the carbon dioxide gas escaping from an open flask, so the balance reading drops; and a rocket, where hydrogen and oxygen make only water.
+
+A safety note from the board: with too little air, a gas flame burns yellow and makes soot and poisonous carbon monoxide. Kitchens need fresh air.
+
+Where is this used in real life? Gas stove and boiler makers set the air to fuel ratio so methane burns completely. Rocket engineers mix hydrogen and oxygen in the right ratio, and car engines adjust fuel and air all the time. Chemical plants find the limiting reagent so that expensive ingredients are not wasted. Even bakers balance baking soda and acid for the right rise.
+
+Here is a project you can try, in class with your teacher: react baking soda and vinegar in a sealed bag, weigh it before and after, and find the limiting reagent. You can also scale a cooking recipe using ratios, just like mole ratios.
+
+How can this help your career? Stoichiometry is central to chemistry, chemical engineering and environmental science. It teaches a key habit: plan your quantities before you start.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.

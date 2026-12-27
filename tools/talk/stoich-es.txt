@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar Ecuaciones balanceadas y estequiometría en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Ecuaciones balanceadas y estequiometría en la pestaña Química.
+
+Empecemos con una pregunta. Cuando el gas arde en la estufa, la llama parece hacer desaparecer el gas. ¿De verdad se pierde la masa? No. En una reacción química, los átomos solo se reorganizan. Nunca se crean y nunca se destruyen. Así que la regla de esta pizarra es sencilla: la masa que entra es igual a la masa que sale. Una ecuación balanceada lo muestra. Tiene el mismo número de cada tipo de átomo en los dos lados.
+
+Miren la pizarra. Nuestro ejemplo es la llama de la estufa. El metano, C H 4, arde con oxígeno, O 2. La ecuación balanceada es: C H 4 más 2 O 2 da C O 2 más 2 H 2 O. Cuenten los átomos. Carbono: 1 a la izquierda, 1 a la derecha. Hidrógeno: 4 y 4. Oxígeno: 4 y 4. La pizarra muestra una marca verde para cada uno.
+
+Los números de delante, 1 y 2, son la proporción en moles. Un mol de metano necesita dos moles de oxígeno. Un mol de metano pesa 16 gramos, y un mol de oxígeno gaseoso pesa 32 gramos. En la pizarra tenemos 16 gramos de metano, que es 1 mol, y 64 gramos de oxígeno, que son 2 moles. Es justo la receta correcta, así que los dos se gastan y no sobra nada. Los productos son 1 mol de dióxido de carbono, 44 gramos, y 2 moles de agua, 2 por 18, que son 36 gramos. Masa que entra: 16 más 64 son 80 gramos. Masa que sale: 44 más 36 también son 80 gramos.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+El primer deslizador es reacción. Elijan otra reacción, y cambia la ecuación de arriba, cambian los átomos de colores, y pueden verlos volar desde las moléculas de los reactivos a la izquierda hasta las moléculas de los productos a la derecha. Los mismos átomos, nuevas parejas.
+
+Muevan el segundo deslizador, masa del primer reactivo. Suban el metano a 32 gramos, que son 2 moles, pero dejen el oxígeno en 64 gramos. Ahora el oxígeno se acaba primero. La pizarra dice: limitante, O 2, se acaba primero. Solo se forman 44 gramos de dióxido de carbono, y sobran 16 gramos de metano. En las barras de masa, lo que sobra se ve como un trozo pálido. El total ahora es 96 gramos que entran y 96 gramos que salen.
+
+Muevan el tercer deslizador, masa del segundo reactivo. Bajen el oxígeno a 32 gramos, que es solo 1 mol. El oxígeno vuelve a ser el reactivo limitante. Ahora solo puede arder medio mol de metano, así que obtenemos 22 gramos de dióxido de carbono, 18 gramos de agua, y sobran 8 gramos de metano. 48 gramos entran, 48 gramos salen. Muevan los deslizadores como quieran: la barra de antes y la barra de después siempre tienen el mismo largo. Para un sistema cerrado, la pizarra escribe: la masa después es igual a la masa antes.
+
+La pizarra tiene más ejemplos: hierro que se oxida, donde el óxido pesa más que el hierro porque se le une oxígeno del aire; bicarbonato más vinagre, cerrado contra abierto, donde una tercera barra muestra el dióxido de carbono que escapa de un frasco abierto, así que la lectura de la balanza baja; y un cohete, donde el hidrógeno y el oxígeno solo forman agua.
+
+Una nota de seguridad de la pizarra: con poco aire, la llama del gas arde amarilla y produce hollín y monóxido de carbono, que es venenoso. Las cocinas necesitan aire fresco.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de estufas y calderas ajustan la proporción de aire y combustible para que el metano arda por completo. Los ingenieros de cohetes mezclan hidrógeno y oxígeno en la proporción correcta, y los motores de los autos ajustan el combustible y el aire todo el tiempo. Las plantas químicas buscan el reactivo limitante para no desperdiciar ingredientes caros. Hasta los panaderos equilibran el bicarbonato y el ácido para que la masa suba bien.
+
+Aquí tienen un proyecto, en clase con su profesor: hagan reaccionar bicarbonato y vinagre en una bolsa cerrada, pésenla antes y después, y encuentren el reactivo limitante. También pueden escalar una receta de cocina usando proporciones, igual que las proporciones en moles.
+
+¿Cómo puede ayudarles esto en su carrera? La estequiometría es central en la química, la ingeniería química y la ciencia ambiental. Enseña un hábito clave: planear las cantidades antes de empezar.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.
