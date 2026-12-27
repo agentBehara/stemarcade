@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore The Living World: Taxonomy and Binomial Nomenclature on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose The Living World in the Biology tab.
+
+Let us start with a question. In Hindi a mango is aam, in Telugu it is mamidi, and in Tamil it is maanga. So how can scientists all over the world be sure they are talking about the same plant? They give every species one scientific name with two parts. This is called binomial nomenclature. The first part is the genus, written with a capital letter. The second part is the specific epithet, written with a small letter.
+
+Scientists also sort living things into groups inside groups, a bit like an address: country, state, city, street, house. Biology uses seven levels, called ranks: kingdom, phylum, class, order, family, genus and species. As you go down the ladder, each group has fewer members, and those members share more characters.
+
+Look at the board. Our example is naming the mango in an orchard. On the right is the ladder, and the board shows about how many known species sit in each group. Kingdom Plantae has about 390,000 species. Division Angiospermae, the flowering plants, has about 300,000. Class Dicotyledonae has about 225,000. Order Sapindales has about 6,500. Family Anacardiaceae has about 800. Genus Mangifera has about 70. And at the last rank, species, there is just one kind of living thing: Mangifera indica. So the mango is only 1 in about 390,000 species of its kingdom.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, organism. You can choose the mango, a human, a housefly or wheat. The names and the species counts on every rung of the ladder change to that organism's groups, and the readout at the top shows its scientific name. The picture on the left stays the same, because it belongs to the example, not to the organism.
+
+Move the second slider, rank, from 1 for kingdom to 7 for species. Watch the organism walk down the ladder to the rank you chose. That row turns gold, and the rows below it turn grey. Each bar's length shows the number of known species in that group, so the bars get shorter as you go down. The readout tells you the group at this rank and about how many known species it holds.
+
+The board has more examples. Try humans: Homo sapiens in class. It stops at rank 5, family Hominidae, the great apes, with about 8 species. Try the wheat sheet in a school herbarium. A herbarium keeps dried, pressed plants on sheets, with labels for the name, family, place, date and collector. And try the housefly: kingdom to species. A housefly and a human share only the kingdom Animalia. The fewer ranks two organisms share, the less closely related they are.
+
+The board also asks a deep question: what is living? Growth and reproduction do not define life, because crystals grow, and a mule cannot reproduce. Metabolism, cells and the ability to sense and respond to the surroundings are found in every living thing, and in nothing non-living.
+
+Where is this used in real life? Seed companies, herbal medicine makers and food regulators use scientific names, so that everyone means the same species. Customs and wildlife officers check names against lists of protected species. Herbaria and museums keep labelled specimens that researchers use to track how plants change over many years. Farm and pest control teams must identify a pest exactly before choosing how to control it.
+
+Here is a project you can try: make a small school herbarium, with each plant's scientific name written correctly.
+
+How can this help your career? This topic leads to botany, zoology, agriculture, conservation and museum science. Most importantly, it teaches you to classify carefully and to name things without confusion.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: humans, the herbarium sheet and the housefly. Then try the practice problems, and test yourself. Well done, everyone.

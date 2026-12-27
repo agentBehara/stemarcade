@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar El mundo vivo: taxonomía y nomenclatura binomial en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir El mundo vivo en la pestaña Biología.
+
+Empecemos con una pregunta. En hindi el mango se llama aam, en telugu mamidi, y en tamil maanga. Entonces, ¿cómo pueden los científicos de todo el mundo estar seguros de que hablan de la misma planta? Le dan a cada especie un nombre científico con dos partes. Esto se llama nomenclatura binomial. La primera parte es el género, escrito con mayúscula. La segunda parte es el epíteto específico, escrito con minúscula.
+
+Los científicos también ordenan los seres vivos en grupos dentro de grupos, un poco como una dirección: país, estado, ciudad, calle, casa. La biología usa siete niveles, llamados categorías: reino, filo, clase, orden, familia, género y especie. Al bajar por la escalera, cada grupo tiene menos miembros, y esos miembros comparten más caracteres.
+
+Miren la pizarra. Nuestro ejemplo es nombrar el mango en un huerto. A la derecha está la escalera, y la pizarra muestra cuántas especies conocidas hay, más o menos, en cada grupo. El reino Plantae tiene unas 390,000 especies. La división Angiospermae, las plantas con flor, tiene unas 300,000. La clase Dicotyledonae tiene unas 225,000. El orden Sapindales tiene unas 6,500. La familia Anacardiaceae tiene unas 800. El género Mangifera tiene unas 70. Y en la última categoría, la especie, queda un solo tipo de ser vivo: Mangifera indica. Así que el mango es solo 1 entre unas 390,000 especies de su reino.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, organismo. Pueden elegir el mango, un ser humano, una mosca doméstica o el trigo. Los nombres y el número de especies de cada peldaño de la escalera cambian a los grupos de ese organismo, y la lectura de arriba muestra su nombre científico. El dibujo de la izquierda no cambia, porque pertenece al ejemplo, no al organismo.
+
+Muevan el segundo deslizador, categoría, desde 1 para el reino hasta 7 para la especie. Miren cómo el organismo baja por la escalera hasta la categoría que eligieron. Esa fila se vuelve dorada, y las filas de debajo se vuelven grises. La longitud de cada barra muestra el número de especies conocidas en ese grupo, así que las barras se acortan al bajar. La lectura les dice el grupo de esa categoría y cuántas especies conocidas tiene, más o menos.
+
+La pizarra tiene más ejemplos. Prueben humanos: Homo sapiens en clase. Se detiene en la categoría 5, la familia Hominidae, los grandes simios, con unas 8 especies. Prueben la hoja de trigo en un herbario escolar. Un herbario guarda plantas secas y prensadas en hojas, con etiquetas para el nombre, la familia, el lugar, la fecha y quién la recogió. Y prueben la mosca doméstica: del reino a la especie. Una mosca y un ser humano solo comparten el reino Animalia. Cuantas menos categorías comparten dos organismos, menos emparentados están.
+
+La pizarra también hace una pregunta profunda: ¿qué es estar vivo? El crecimiento y la reproducción no definen la vida, porque los cristales crecen, y una mula no puede reproducirse. El metabolismo, las células y la capacidad de percibir y responder al entorno están en todo ser vivo, y en nada que no esté vivo.
+
+¿Dónde se usa esto en la vida real? Las empresas de semillas, los fabricantes de medicinas herbales y los reguladores de alimentos usan nombres científicos, para que todos se refieran a la misma especie. Los agentes de aduanas y de vida silvestre comparan los nombres con listas de especies protegidas. Los herbarios y los museos guardan ejemplares etiquetados que los investigadores usan para seguir cómo cambian las plantas a lo largo de muchos años. Los equipos agrícolas y de control de plagas deben identificar una plaga con exactitud antes de elegir cómo controlarla.
+
+Aquí tienen un proyecto: hagan un pequeño herbario escolar, con el nombre científico de cada planta bien escrito.
+
+¿Cómo les puede ayudar en su carrera? Este tema lleva a la botánica, la zoología, la agricultura, la conservación y la ciencia de museos. Y sobre todo, les enseña a clasificar con cuidado y a nombrar las cosas sin confusión.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: los humanos, la hoja del herbario y la mosca doméstica. Luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
