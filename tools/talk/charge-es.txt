@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar Corriente y carga en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Corriente y carga en la pestaña Física.
+
+Empecemos con una pregunta. Cuando cargan el celular durante la noche, ¿qué entra exactamente en la batería? La respuesta es carga eléctrica, transportada por partículas diminutas llamadas electrones. La carga es la cantidad de electricidad que fluye, y la contamos en culombios. La corriente es lo rápido que fluye la carga, y la medimos en amperios. Un amperio significa un culombio que pasa por un punto cada segundo. Así que la regla es sencilla: Q es igual a I por t. La carga Q, en culombios, es igual a la corriente I, en amperios, por el tiempo t, en segundos.
+
+Miren la pizarra. Nuestro ejemplo es cargar un celular. El cargador empuja una corriente de 1,5 amperios durante 7.200 segundos, que son 2 horas. La carga es 1,5 por 7.200, que da 10.800 culombios. Esa cantidad de carga pasa por cada punto del cable.
+
+¿Cuántos electrones son? Un culombio son unos 6,24 por 10 elevado a 18 electrones. Así que 10.800 culombios son unos 6,74 por 10 elevado a 22 electrones. Es un número enorme, mucho más de lo que nadie podría contar jamás.
+
+Las baterías de los celulares no indican culombios en la caja. Usan miliamperios hora. Un miliamperio hora son 3,6 culombios. Así que 10.800 dividido entre 3,6 da 3.000 miliamperios hora, un tamaño de batería muy común.
+
+Una pregunta para ustedes. Si la corriente se duplica y el tiempo se reduce a la mitad, ¿qué pasa con la carga? Nada. Q es igual a I por t sigue siendo 10.800 culombios.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, corriente I. Miren el cable de cobre en la parte de abajo de la pizarra. Los puntitos azules son electrones, y con más corriente corren más rápido por el cable. Fíjense en que se mueven en sentido contrario a la flecha de la corriente, porque los electrones tienen carga negativa. La flecha roja sobre el cable muestra la etiqueta de la corriente, y el contador en la línea punteada dorada cuenta los electrones que pasan. Suban la corriente, y el contador llega a un número mayor. El número dorado sobre el celular, en miliamperios hora, también crece.
+
+Muevan el segundo deslizador, tiempo t. Los electrones mantienen la misma rapidez, porque la corriente no ha cambiado. Pero más tiempo significa más carga. A la derecha hay una gráfica de carga Q frente al tiempo t. Es una línea recta desde cero, porque la carga crece de forma constante con el tiempo. Un punto dorado sube por la línea a medida que pasa el tiempo, y las etiquetas en los extremos muestran el tiempo total y la carga total. Dupliquen el tiempo, y la carga se duplica.
+
+Miren el recuadro de lecturas en la esquina. Muestra la corriente, el tiempo, Q es igual a I por t en culombios, y la misma carga en miliamperios hora.
+
+Ahora prueben los otros ejemplos de la pizarra. La Pila de linterna da 0,3 amperios durante 3 horas, que son 3.240 culombios. Arrancar un coche necesita unos enormes 200 amperios, pero solo durante 3 segundos, que son apenas 600 culombios. Una Descarga de un rayo lleva 30.000 amperios, pero solo durante 0,0002 segundos, así que la carga es de solo unos 6 culombios. Una corriente enorme, durante un tiempo diminuto.
+
+El último ejemplo es Instalación eléctrica de casa: velocidad de deriva. En un cable de cobre de casa con 10 amperios, los electrones avanzan a solo medio milímetro por segundo, más o menos. Entonces, ¿por qué la lámpara se enciende en cuanto pulsan el interruptor? Porque el empuje viaja por el cable casi a la velocidad de la luz, y mueve todos los electrones a la vez. Y recuerden: solo un electricista con licencia debe trabajar en la instalación de una casa o con la red eléctrica. Nunca la toquen ustedes. Y durante una tormenta eléctrica, entren a un lugar cerrado.
+
+¿Dónde se usa esto en la vida real? Los electricistas eligen cables que puedan llevar una corriente de forma segura. Los fabricantes de celulares y portátiles diseñan cargadores que meten carga en la batería al ritmo adecuado. Los fabricantes de coches instalan baterías grandes que dan una gran corriente para arrancar el motor. Las compañías eléctricas miden cuánta carga entra en las casas. Los investigadores prueban cargas rápidas más inteligentes, donde programas de computadora cambian la corriente mientras la batería se llena, para cargar rápido sin dañarla.
+
+Aquí tienen un proyecto para probar: monten un circuito con una pila, una bombilla y un interruptor. O midan cuánto tarda un celular en cargarse, y calculen la carga con Q es igual a I por t.
+
+¿Cómo puede ayudar esto en su carrera? La corriente y la carga llevan a trabajos en electrónica, energía e ingeniería. Y sobre todo, les enseñan a pensar en cuánto fluye, y a qué ritmo.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

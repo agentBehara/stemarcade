@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Current and Charge on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Current and Charge in the Physics tab.
+
+Let us start with a question. When you charge your phone overnight, what exactly goes into the battery? The answer is electric charge, carried by tiny particles called electrons. Charge is the amount of electricity that flows, and we count it in coulombs. Current is how fast the charge flows, and we measure it in amperes, or amps. One amp means one coulomb passing a point every second. So the rule is simple: Q equals I times t. The charge Q, in coulombs, equals the current I, in amperes, times the time t, in seconds.
+
+Look at the board. Our example is charging a phone. The charger pushes a current of 1.5 amperes for 7,200 seconds, which is 2 hours. The charge is 1.5 times 7,200, which gives 10,800 coulombs. That much charge flows past every point of the wire.
+
+How many electrons is that? One coulomb is about 6.24 times 10 to the power 18 electrons. So 10,800 coulombs is about 6.74 times 10 to the power 22 electrons. That is a huge number, far more than anyone could ever count.
+
+Phone batteries do not print coulombs on the box. They use milliamp hours. One milliamp hour is 3.6 coulombs. So 10,800 divided by 3.6 gives 3,000 milliamp hours, a very common phone battery size.
+
+Here is a question for you. If the current doubles and the time halves, what happens to the charge? Nothing at all. Q equals I times t is still 10,800 coulombs.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, current I. Look at the copper wire along the bottom of the board. The small blue dots are electrons, and with more current they race along the wire faster. Notice that they move the opposite way to the current arrow, because electrons carry negative charge. The red arrow above the wire shows the current label, and the counter at the gold dashed line counts the electrons passing by. Raise the current, and the counter climbs to a bigger number. The gold number above the phone, in milliamp hours, grows too.
+
+Move the second slider, time t. The electrons keep the same speed, because the current has not changed. But more time means more charge. On the right is a graph of charge Q against time t. It is a straight line from zero, because charge grows steadily with time. A gold dot climbs the line as time runs, and the labels at the ends of the line show your total time and your total charge. Double the time, and the charge doubles.
+
+Watch the readout in the corner. It shows the current, the time, Q equals I times t in coulombs, and the same charge in milliamp hours.
+
+Now try the other examples on the board. The Torch battery gives 0.3 amperes for 3 hours, which is 3,240 coulombs. Starting a car needs a huge 200 amperes, but only for 3 seconds, which is just 600 coulombs. A Lightning stroke carries 30,000 amperes, but for only 0.0002 seconds, so the charge is only about 6 coulombs. A huge current, for a tiny time.
+
+The last example is House wiring: electron drift speed. In a copper house wire carrying 10 amperes, the electrons drift at only about half a millimetre per second. So why does a lamp light the moment you press the switch? Because the push travels along the wire almost at the speed of light, and moves every electron at once. And remember: only a licensed electrician should ever work on house wiring or mains electricity. Never touch it yourself. And in a thunderstorm, go indoors.
+
+Where is this used in real life? Electricians choose wires that can carry a current safely. Phone and laptop makers design chargers that push charge into a battery at the right rate. Car makers fit large batteries that give a big current to start the engine. Power companies measure how much charge flows into homes. Researchers are testing smarter fast charging, where computer programs change the current as the battery fills, so it charges quickly without harming the battery.
+
+Here is a project you can try: build a battery circuit with a bulb and a switch. Or time how long a phone takes to charge, and work out the charge with Q equals I times t.
+
+How can this help your career? Current and charge lead to work in electronics, energy and engineering. Most importantly, they teach you to think about how much flows, and how fast.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
