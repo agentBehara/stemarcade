@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Percentage Composition and Empirical Formula on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Percentage Composition and Empirical Formula in the Chemistry tab.
+
+Let us start with a question. A lab burns a white powder and tells you only this: it is 40 percent carbon, 6.7 percent hydrogen, and the rest is oxygen. Can you work out its formula from just those three numbers? Yes, you can, with four simple steps.
+
+The empirical formula is the simplest whole-number recipe of atoms, like two of these for every one of those. Here are the steps. One: imagine exactly 100 grams of the substance, so each percent becomes grams. Two: change grams into moles. n equals m divided by A r, the mass divided by the atomic mass. Three: divide every number of moles by the smallest one. Four: if the answers are not whole numbers, multiply them all by a small number until they are. On this board, oxygen is always the rest.
+
+Look at the board. Our example is glucose, the sugar in an energy drink. In 100 grams there are 40 grams of carbon, 6.7 grams of hydrogen, and 100 minus 46.7, which is 53.3 grams of oxygen. Now the moles. Carbon: 40 divided by 12 is about 3.333. Hydrogen: 6.7 divided by 1 is 6.7. Oxygen: 53.3 divided by 16 is about 3.331. The smallest is 3.331, so we divide by it. That gives 1 to 2.01 to 1, which is 1 to 2 to 1. So the empirical formula is C H 2 O, and its empirical formula mass is 30 grams per mole. But real glucose, the label on the left, is C 6 H 12 O 6, with a molar mass of 180. That is 180 divided by 30, which is 6 times C H 2 O. So the empirical formula gives the ratio, and the molar mass tells you how many times to multiply it.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The board has three rows. The top row is grams in 100 grams, one coloured bar split into pieces for each element. The middle row is moles, where each bar grows to show mass divided by atomic mass. The bottom row is the simplest whole-number ratio, drawn as coloured balls, one ball per atom. The empirical formula is written underneath, and the readout in the corner shows the working.
+
+Use the element 1 chooser to pick an element: carbon, hydrogen, nitrogen, sodium, iron, magnesium, calcium or sulfur. Then move element 1 by mass percent. Its piece of the top bar grows, and the oxygen piece shrinks, because oxygen is the rest. Raise carbon from 40 to 50 percent, and the ratio becomes about 1.54 to 2.48 to 1. Those are not whole numbers, so the board multiplies by 2, and the formula becomes C 3 H 5 O 2.
+
+Element 2 and element 2 by mass percent work the same way. Change hydrogen from 6.7 to 13.4 percent, and the hydrogen bar in the moles row shoots up, because hydrogen atoms are so light.
+
+Element 3 and element 3 by mass percent let you add a third element before oxygen. In our glucose example element 3 is set to none, so it does nothing. You can see it at work in the baking soda example. If your percentages add up to more than 100, a warning sign appears, because that is impossible.
+
+Try the other examples: water, which gives H 2 O; rust on an iron gate, 69.9 percent iron, where the ratio is 1 to 1.51, so we multiply by 2 to get Fe 2 O 3; and baking soda, which gives Na H C O 3.
+
+Where is this used in real life? Food labs check the protein, sugar and fat in products for nutrition labels. Fertiliser makers print the percentage of nitrogen, phosphorus and potassium on every bag. Mining companies measure the percentage of metal in ores to decide whether to dig, and medicine makers check purity.
+
+Here is a project you can try: calculate the percentage of nitrogen in different fertilisers from their formulas, or read food labels and compare their sugar percentages.
+
+How can this help your career? This topic leads to chemistry, food science, mining and pharmacy. Most importantly, it teaches you to turn percentages into simple whole-number ratios.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

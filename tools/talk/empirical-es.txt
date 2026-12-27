@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la composición porcentual y la fórmula empírica en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Composición porcentual y fórmula empírica en la pestaña Química.
+
+Empecemos con una pregunta. Un laboratorio quema un polvo blanco y solo les dice esto: tiene 40 por ciento de carbono, 6.7 por ciento de hidrógeno, y el resto es oxígeno. ¿Pueden averiguar su fórmula solo con esos tres números? Sí, pueden, con cuatro pasos sencillos.
+
+La fórmula empírica es la receta más simple de átomos en números enteros, como dos de estos por cada uno de aquellos. Estos son los pasos. Uno: imaginen exactamente 100 gramos de la sustancia, así cada por ciento se convierte en gramos. Dos: pasen los gramos a moles. n es igual a m dividido entre A r, la masa dividida entre la masa atómica. Tres: dividan cada número de moles entre el más pequeño. Cuatro: si los resultados no son enteros, multiplíquenlos todos por un número pequeño hasta que lo sean. En esta pizarra, el oxígeno siempre es el resto.
+
+Miren la pizarra. Nuestro ejemplo es la glucosa, el azúcar de una bebida energética. En 100 gramos hay 40 gramos de carbono, 6.7 gramos de hidrógeno, y 100 menos 46.7, que son 53.3 gramos de oxígeno. Ahora los moles. Carbono: 40 dividido entre 12 es unos 3.333. Hidrógeno: 6.7 dividido entre 1 es 6.7. Oxígeno: 53.3 dividido entre 16 es unos 3.331. El más pequeño es 3.331, así que dividimos entre él. Eso da 1 a 2.01 a 1, es decir, 1 a 2 a 1. Así que la fórmula empírica es C H 2 O, y su masa de fórmula empírica es 30 gramos por mol. Pero la glucosa real, la etiqueta de la izquierda, es C 6 H 12 O 6, con una masa molar de 180. Eso es 180 dividido entre 30, que es 6 veces C H 2 O. La fórmula empírica da la proporción, y la masa molar dice cuántas veces hay que multiplicarla.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+La pizarra tiene tres filas. La fila de arriba es gramos en 100 g, una barra de colores dividida en un trozo por cada elemento. La fila del medio es moles, donde cada barra crece para mostrar la masa dividida entre la masa atómica. La fila de abajo es la razón entera más simple, dibujada con bolitas de colores, una bolita por átomo. Debajo se escribe la fórmula empírica, y la lectura de la esquina muestra el cálculo.
+
+Usen el selector elemento 1 para elegir un elemento: carbono, hidrógeno, nitrógeno, sodio, hierro, magnesio, calcio o azufre. Luego muevan elemento 1 en masa. Su trozo de la barra de arriba crece, y el trozo del oxígeno se encoge, porque el oxígeno es el resto. Suban el carbono de 40 a 50 por ciento, y la proporción pasa a ser unos 1.54 a 2.48 a 1. No son números enteros, así que la pizarra multiplica por 2, y la fórmula se vuelve C 3 H 5 O 2.
+
+Elemento 2 y elemento 2 en masa funcionan igual. Cambien el hidrógeno de 6.7 a 13.4 por ciento, y la barra del hidrógeno en la fila de moles se dispara, porque los átomos de hidrógeno son muy ligeros.
+
+Elemento 3 y elemento 3 en masa les permiten añadir un tercer elemento antes del oxígeno. En nuestro ejemplo de la glucosa, el elemento 3 está en ninguno, así que no hace nada. Lo pueden ver funcionando en el ejemplo del bicarbonato de sodio. Si sus porcentajes suman más de 100, aparece una señal de aviso, porque eso es imposible.
+
+Prueben los otros ejemplos: el agua, que da H 2 O; el óxido en una reja de hierro, con 69.9 por ciento de hierro, donde la proporción es 1 a 1.51, así que multiplicamos por 2 y sale Fe 2 O 3; y el bicarbonato de sodio, que da Na H C O 3.
+
+¿Dónde se usa esto en la vida real? Los laboratorios de alimentos miden las proteínas, el azúcar y la grasa de los productos para las etiquetas nutricionales. Los fabricantes de fertilizantes imprimen el porcentaje de nitrógeno, fósforo y potasio en cada bolsa. Las empresas mineras miden el porcentaje de metal en los minerales para decidir si excavar, y los fabricantes de medicamentos comprueban la pureza.
+
+Aquí tienen un proyecto: calculen el porcentaje de nitrógeno de distintos fertilizantes a partir de sus fórmulas, o lean etiquetas de alimentos y comparen sus porcentajes de azúcar.
+
+¿Cómo puede ayudar esto a su carrera? Este tema lleva a la química, la ciencia de los alimentos, la minería y la farmacia. Sobre todo, les enseña a convertir porcentajes en proporciones sencillas de números enteros.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
