@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar Resistencia del aire y velocidad terminal en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Resistencia del aire y velocidad terminal en la pestaña Física.
+
+Empecemos con una pregunta. Un paracaidista salta de un avión. La gravedad sigue tirando. Entonces, ¿por qué el paracaidista no va cada vez más rápido para siempre? La respuesta es la resistencia del aire, también llamada arrastre. Al caer, empujas el aire para apartarlo, y el aire te empuja de vuelta. Cuanto más rápido caes, más fuerte empuja. El arrastre crece con la rapidez al cuadrado. A cierta rapidez, el arrastre se hace tan grande como tu peso. Entonces las fuerzas se equilibran, la aceleración es cero, y la rapidez se mantiene igual. Esa rapidez constante es la velocidad terminal.
+
+La pizarra usa esta fórmula: v t es igual a la raíz cuadrada de 2 m g, dividido entre rho C A. Aquí m es la masa, g es la gravedad, 9,8, rho es la densidad del aire, 1,2 kilogramos por metro cúbico, C es el coeficiente de arrastre, que depende de la forma, y A es el área frente al aire.
+
+Miren la pizarra. Nuestro ejemplo es el paracaidista. La masa es 80 kilogramos, así que el peso es 80 por 9,8, que son 784 newtons. El área frente al aire es 7000 centímetros cuadrados, que son 0,7 metros cuadrados, y C es 1. Primero, la constante de arrastre: un medio, por 1,2, por 1, por 0,7, da 0,42. Luego, 784 entre 0,42 es más o menos 1867. La raíz cuadrada de eso es unos 43,2 metros por segundo, unos 156 kilómetros por hora. El paracaidista llega al 95 por ciento de esta rapidez en unos 8 segundos, después de caer unos 222 metros.
+
+Miren la pizarra mientras cae el paracaidista. La flecha del peso no cambia. La flecha del arrastre empieza en cero y crece a medida que crece la rapidez. Cuando las dos son casi iguales, la pizarra dice: fuerzas en equilibrio, rapidez constante. En la gráfica, la curva de rapidez sube y luego se aplana en la línea de rayas marcada v t. La línea de rayas empinada muestra lo que pasaría sin aire: v es igual a g t, cada vez más rápido.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, masa m. Un cuerpo más pesado tiene más peso, así que el arrastre debe crecer más para equilibrarlo, y eso necesita más rapidez. El número del peso y la velocidad terminal suben los dos. Pero la rapidez crece solo con la raíz cuadrada de la masa, así que duplicar la masa hace v t solo unas 1,4 veces mayor.
+
+Muevan el segundo deslizador, área frente al aire A. Un área mayor aparta más aire cada segundo, así que el arrastre es mayor y la velocidad terminal es menor. Hagan el área 4 veces mayor, 28 000 centímetros cuadrados, y v t baja a la mitad, 21,6 metros por segundo. Sigan más allá de 50 000 centímetros cuadrados, y se abre el paracaídas en la pizarra. Con 300 000 centímetros cuadrados, que son 30 metros cuadrados, y C en 1,5, v t baja a unos 5,39 metros por segundo, una rapidez segura para aterrizar.
+
+Muevan el tercer deslizador, coeficiente de arrastre C. Es el número de la forma. Una forma lisa y puntiaguda tiene un C pequeño. Una forma plana, como un paracaídas, tiene un C grande. Suban C, y v t baja, igual que con un área mayor.
+
+La gráfica se estira cada vez para ajustarse, así que la curva mantiene su forma, pero sus etiquetas muestran la nueva velocidad terminal y el nuevo tiempo.
+
+La pizarra tiene más ejemplos: una gota de lluvia, que llega rápido a su velocidad terminal, unos 9 metros por segundo para las gotas grandes; una hoja que cae junto a una piedra, donde la piedra llega al suelo mucho antes que la hoja; y un volante de bádminton, cuyas plumas le dan mucho arrastre para su masa tan pequeña.
+
+¿Dónde se usa esto en la vida real? Los fabricantes de paracaídas eligen el tamaño de la tela para que los paracaidistas y la carga aterricen a una rapidez segura, y las agencias espaciales usan paracaídas para frenar a los módulos de aterrizaje. Los ciclistas, los corredores y los fabricantes de autos reducen el arrastre para ir más rápido con menos esfuerzo. Los científicos del clima estudian lo rápido que caen las gotas de lluvia y el granizo, y los pulverizadores agrícolas ajustan el tamaño de las gotas para que caigan donde deben.
+
+Aquí tienen un proyecto: dejen caer conos de papel de distintos tamaños y midan cuánto tardan, o construyan un paracaídas para un juguete y prueben distintos tamaños de tela. Suelten las cosas solo desde una altura segura, con un adulto, y nunca se asomen por ventanas o balcones.
+
+¿Cómo puede ayudarles esto en su carrera? Este tema lleva a la ingeniería aeroespacial y mecánica, a la ciencia del deporte y a la meteorología. También enseña una idea clave: las fuerzas pueden equilibrarse incluso mientras algo se mueve.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.

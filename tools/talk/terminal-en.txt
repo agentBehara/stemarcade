@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Air Resistance and Terminal Velocity on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Air Resistance and Terminal Velocity in the Physics tab.
+
+Let us start with a question. A skydiver jumps out of a plane. Gravity keeps pulling. So why does the skydiver not go faster and faster for ever? The answer is air resistance, also called drag. As you fall, you push air out of the way, and the air pushes back. The faster you fall, the harder it pushes. Drag grows with speed squared. At some speed, the drag becomes as big as your weight. Then the forces balance, the acceleration is zero, and the speed stays the same. That steady speed is the terminal velocity.
+
+The board uses this formula: v t equals the square root of 2 m g, divided by rho C A. Here m is the mass, g is gravity, 9.8, rho is the density of air, 1.2 kilograms per cubic metre, C is the drag coefficient, which depends on the shape, and A is the area facing the air.
+
+Look at the board. Our example is the skydiver. The mass is 80 kilograms, so the weight is 80 times 9.8, which is 784 newtons. The area facing the air is 7,000 square centimetres, which is 0.7 square metres, and C is 1. First, the drag constant: one half, times 1.2, times 1, times 0.7, gives 0.42. Next, 784 divided by 0.42 is about 1,867. The square root of that is about 43.2 metres per second, about 156 kilometres per hour. The skydiver reaches 95 percent of this speed in about 8 seconds, after falling about 222 metres.
+
+Watch the board as the skydiver falls. The weight arrow stays the same. The drag arrow starts at zero and grows as the speed grows. When the two are almost equal, the board says: forces balance, steady speed. On the graph, the speed curve rises and then levels off at the dashed line marked v t. The steep dashed line shows what would happen with no air: v equals g t, faster and faster.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass m. A heavier body has a bigger weight, so the drag must grow bigger to balance it, and that needs a higher speed. The weight number and the terminal velocity both go up. But the speed grows only with the square root of the mass, so doubling the mass makes v t only about 1.4 times bigger.
+
+Move the second slider, area facing the air A. A bigger area pushes aside more air every second, so the drag is bigger and the terminal velocity is lower. Make the area 4 times bigger, 28,000 square centimetres, and v t halves to 21.6 metres per second. Keep going past 50,000 square centimetres, and the skydiver's parachute opens on the board. At 300,000 square centimetres, which is 30 square metres, with C at 1.5, v t drops to about 5.39 metres per second, a safe landing speed.
+
+Move the third slider, drag coefficient C. This is the shape number. A smooth, pointed shape has a small C. A flat shape, like a parachute, has a big C. Raise C, and v t goes down, just as it does for a bigger area.
+
+The graph stretches to fit every time, so the curve keeps its shape, but its labels show the new terminal velocity and time.
+
+The board has more examples: a raindrop, which reaches its terminal velocity quickly, at about 9 metres per second for big drops; a falling leaf next to a stone, where the stone lands long before the leaf; and a shuttlecock, whose feathers give it a lot of drag for its tiny mass.
+
+Where is this used in real life? Parachute makers choose the canopy size so skydivers and cargo land at a safe speed, and space agencies use parachutes to slow landers. Cyclists, runners and car makers reduce drag to go faster with less effort. Weather scientists study how fast raindrops and hailstones fall, and farm sprayers set drop sizes so the spray lands where it should.
+
+Here is a project you can try: drop paper cones of different sizes and time their fall, or build a parachute for a toy and test different canopy sizes. Drop things only from a safe height, with an adult, and never lean out of windows or balconies.
+
+How can this help your career? This topic leads to aerospace and mechanical engineering, sports science and meteorology. It also teaches a key idea: forces can balance even while something is moving.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
