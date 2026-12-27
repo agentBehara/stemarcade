@@ -105,6 +105,12 @@ def ensure_model():
     if not any(h == MODEL or h.startswith(MODEL + ":") for h in have):
         log(f"pulling {MODEL} (one time, several GB) ...")
         subprocess.call(["ollama", "pull", MODEL])
+        with urllib.request.urlopen(OLLAMA + "/api/tags", timeout=10) as r:
+            have = [m["name"] for m in json.loads(r.read())["models"]]
+        if not any(h == MODEL or h.startswith(MODEL + ":") for h in have):
+            sys.exit(f"\nModel {MODEL} is not available. Update Ollama (https://ollama.com/download) and run again,\n"
+                     f"or use a model you already have, e.g.  TALK_MODEL={have[0] if have else 'llama3.1:8b'}\n"
+                     f"Models installed now: {', '.join(have) or 'none'}")
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
