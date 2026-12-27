@@ -11,7 +11,7 @@ Each facts\<topic>.txt was made from the board's own code: every number in it is
 import json, os, re, sys, time, urllib.request, subprocess, zipfile
 
 MODEL = os.environ.get("TALK_MODEL", "gemma3:12b")       # try also: qwen3:14b
-OLLAMA = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+OLLAMA = os.environ.get("TALK_OLLAMA", "http://127.0.0.1:11434")   # not OLLAMA_HOST: that one often holds a WSL address
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE)
 FACTS = os.path.join(HERE, "facts"); FZIP = os.path.join(HERE, "facts.zip"); LOG = os.path.join(HERE, "make_talk.log")
 LANGS = ["en", "es", "hi", "te", "ta"]
