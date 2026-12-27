@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Biot Savart and Ampere's Law on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Biot Savart and Ampere's Law in the Physics tab.
+
+Let us start with a question. Does a power cable over the street make a magnetic field? Yes. Every electric current makes a magnetic field: invisible rings that circle the wire. Use the right hand thumb rule. Point your right thumb along the current, and your fingers curl the way the field goes.
+
+The Biot Savart law adds up the field from every tiny piece of wire. Ampere's law gives quick answers for simple shapes. For a long straight wire, B equals mu nought times I, divided by 2 pi r. Here I is the current, r is the distance from the wire, and mu nought is a fixed number, 4 pi times 10 to the minus 7. A handy shortcut: mu nought divided by 2 pi is 2 times 10 to the minus 7. So in microteslas, the field is 0.2 times the current, divided by the distance.
+
+Look at the board. Our example is an overhead power cable carrying 200 amperes. We check the field 10 metres away. 0.2 times 200 is 40, and 40 divided by 10 gives 4 microteslas. Earth's own magnetic field is about 50 microteslas. So the cable's field is only 0.08 times Earth's field, too weak to swing a compass much. Twice as far away, it halves to 2 microteslas. And remember: power cables and switchboards carry deadly voltages. Keep away. Only licensed electricians work on them.
+
+On the board you see the wire end on, with the current coming out of the page. Arrowheads run round the field circles, anticlockwise, just as the right hand rule says.
+
+Now let us play with the sliders, and watch how the board changes.
+
+The first slider, shape, picks the formula: a straight wire, a circular coil, a long solenoid, a toroid ring, or two parallel wires that push or pull on each other.
+
+Move the current slider, I. Double the current and the field value at point P doubles. The arrowheads also move faster for a stronger field.
+
+Move the distance slider, r or radius R. For the wire, the gold point P moves further out along the dashed line, and the field falls as 1 divided by r. For a coil, this slider is the coil's radius instead.
+
+The number of turns N and the solenoid length L do nothing for a straight wire. N matters for the coil, the solenoid and the toroid, and L matters only for the solenoid, where n is N divided by L, the turns per metre.
+
+On the right, a bar compares the field with Earth's field. The gold mark shows Earth's field. The readout in the corner shows the formula and the answer.
+
+The board has more examples. The loudspeaker coil, with 50 turns of radius 2 centimetres and half an ampere, gives about 0.79 millitesla. The school electric bell, a solenoid with 10,000 turns per metre, gives about 6.3 millitesla. The hospital scanner coil, with 600 amperes, reaches about 1.5 tesla. And in the parallel bus bars in a factory switchboard, 1,000 amperes in bars 10 centimetres apart push or pull on each other with about 2 newtons per metre of bar. There is also the toroid choke in a charger.
+
+Where is this used in real life? Electric bells, relays and loudspeakers use coils whose fields push or pull on iron or magnets. Chargers use toroid chokes to keep the field inside a ring. Factory switchboards space their bus bars so the forces between large currents do not bend them. Hospital MRI scanners use large solenoid coils to make strong, even fields.
+
+Here is a project you can try: wind a coil on a battery circuit, under adult supervision, and map the field around it with a compass.
+
+How can this help your career? These laws lead to electrical engineering, electronics and medical physics. Most importantly, they teach you to add up many small contributions to find a total effect.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples: the loudspeaker, the bell, the scanner, the toroid and the bus bars. Then open Play a game on this, and test yourself. Well done, everyone.

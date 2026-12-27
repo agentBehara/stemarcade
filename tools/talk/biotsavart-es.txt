@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar la Ley de Biot Savart y ley de Ampère en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Ley de Biot Savart y ley de Ampère en la pestaña Física.
+
+Empecemos con una pregunta. ¿Un cable eléctrico sobre la calle crea un campo magnético? Sí. Toda corriente eléctrica crea un campo magnético: anillos invisibles que rodean el cable. Usen la regla del pulgar derecho. Apunten el pulgar derecho en el sentido de la corriente, y sus dedos se curvan en el sentido del campo.
+
+La ley de Biot Savart suma el campo de cada trocito de cable. La ley de Ampère da respuestas rápidas para formas sencillas. Para un cable largo y recto, B es igual a mu cero por I, dividido entre 2 pi r. Aquí I es la corriente, r es la distancia al cable, y mu cero es un número fijo, 4 pi por 10 a la menos 7. Un atajo útil: mu cero dividido entre 2 pi es 2 por 10 a la menos 7. Así que, en microteslas, el campo es 0.2 por la corriente, dividido entre la distancia.
+
+Miren la pizarra. Nuestro ejemplo es un cable eléctrico aéreo que lleva 200 amperios. Medimos el campo a 10 metros. 0.2 por 200 es 40, y 40 entre 10 da 4 microteslas. El propio campo magnético de la Tierra es de unos 50 microteslas. Así que el campo del cable es solo 0.08 veces el de la Tierra, demasiado débil para mover mucho una brújula. Al doble de distancia, se reduce a la mitad, 2 microteslas. Y recuerden: los cables eléctricos y los cuadros eléctricos tienen voltajes mortales. Manténganse lejos. Solo los electricistas con licencia trabajan en ellos.
+
+En la pizarra ven el cable de frente, con la corriente saliendo de la página. Unas puntas de flecha giran por los círculos del campo, en sentido contrario a las agujas del reloj, tal como dice la regla de la mano derecha.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+El primer deslizador, forma, elige la fórmula: un cable recto, una bobina circular, un solenoide largo, un anillo toroidal, o dos cables paralelos que se empujan o se atraen.
+
+Muevan el deslizador de corriente I. Dupliquen la corriente y el valor del campo en el punto P se duplica. Las puntas de flecha también se mueven más rápido cuando el campo es más fuerte.
+
+Muevan el deslizador de distancia r o radio R. Para el cable, el punto dorado P se aleja por la línea discontinua, y el campo baja como 1 dividido entre r. Para una bobina, este deslizador es en cambio el radio de la bobina.
+
+El número de vueltas N y la longitud del solenoide L no hacen nada para un cable recto. N importa para la bobina, el solenoide y el toroide, y L importa solo para el solenoide, donde n es N dividido entre L, las vueltas por metro.
+
+A la derecha, una barra compara el campo con el campo terrestre. La marca dorada muestra el campo de la Tierra. La lectura de la esquina muestra la fórmula y la respuesta.
+
+La pizarra tiene más ejemplos. La bobina de altavoz, con 50 vueltas de 2 centímetros de radio y medio amperio, da unos 0.79 militeslas. El timbre eléctrico de la escuela, un solenoide con 10,000 vueltas por metro, da unos 6.3 militeslas. La bobina de un escáner de hospital, con 600 amperios, llega a unos 1.5 teslas. Y en las barras colectoras paralelas de un cuadro eléctrico de fábrica, 1,000 amperios en barras separadas 10 centímetros se empujan o se atraen con unos 2 newtons por metro de barra. También está la bobina toroidal de un cargador.
+
+¿Dónde se usa esto en la vida real? Los timbres eléctricos, los relés y los altavoces usan bobinas cuyos campos empujan o atraen hierro o imanes. Los cargadores usan bobinas toroidales para mantener el campo dentro de un anillo. Los cuadros eléctricos de las fábricas separan sus barras para que las fuerzas entre corrientes grandes no las doblen. Los escáneres de resonancia magnética de los hospitales usan grandes bobinas en forma de solenoide para crear campos fuertes y uniformes.
+
+Aquí tienen un proyecto: enrollen una bobina en un circuito de pilas, con la supervisión de un adulto, y dibujen el campo a su alrededor con una brújula.
+
+¿Cómo les puede ayudar en su carrera? Estas leyes llevan a la ingeniería eléctrica, la electrónica y la física médica. Y sobre todo, les enseñan a sumar muchas contribuciones pequeñas para encontrar un efecto total.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos: el altavoz, el timbre, el escáner, el toroide y las barras colectoras. Luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.
