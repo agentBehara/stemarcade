@@ -1,0 +1,33 @@
+Buenos días, clase. Hoy vamos a explorar la Inducción electromagnética en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Inducción electromagnética en la pestaña Física.
+
+Empecemos con una pregunta. La lámpara de una bicicleta puede brillar sin ninguna pila. ¿De dónde sale su electricidad? Sale de un imán que gira junto a una bobina de alambre. Cuando cambia el campo magnético que atraviesa una bobina, aparece un voltaje en la bobina. Esto se llama inducción electromagnética, y es la forma en que se produce la mayor parte de la electricidad del mundo.
+
+La regla de Michael Faraday es: E es igual a N por delta fi dividido entre delta t. E es el voltaje inducido, llamado FEM, en voltios. N es el número de vueltas de la bobina. Fi es el flujo magnético, que es el campo B por el área de la bobina A. Delta fi dividido entre delta t es lo rápido que cambia el flujo. Así que más vueltas, un campo más fuerte, una bobina más grande, o un cambio más rápido dan un voltaje mayor.
+
+Miren la pizarra. Nuestro ejemplo es una dinamo de bicicleta. La bobina tiene 1.200 vueltas. El campo del imán es de 250 militeslas, es decir, 0,25 teslas, sobre un área de 5 centímetros cuadrados, que son 0,0005 metros cuadrados. El cambio de flujo es 0,25 por 0,0005, que da 0,000125 webers. Este cambio ocurre en 25 milisegundos, que son 0,025 segundos. Así que E es igual a 1.200 por 0,000125, dividido entre 0,025. Eso da 6 voltios.
+
+Y aquí está la segunda regla, la ley de Lenz. La corriente inducida circula de modo que su propio magnetismo se opone al cambio. Por eso cuesta más pedalear una dinamo cuando la lámpara está encendida.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Primero, solo observen. El imán gira junto a la bobina. Las flechas azules del campo dentro de la bobina crecen, se encogen y cambian de sentido. La flecha roja bajo la bobina es la corriente inducida, y también cambia de sentido, siempre oponiéndose al cambio. El medidor de la derecha mueve su aguja y muestra la FEM. Abajo hay una gráfica con dos ondas: fi en azul para el flujo, y E en rojo para el voltaje. Una línea dorada se mueve sobre ellas. Fíjense en que E es máxima justo donde fi cambia más rápido, y E vale cero donde fi está en su punto más alto o más bajo.
+
+Muevan el primer deslizador, vueltas de la bobina N. La pizarra dibuja más espiras en la bobina, y la etiqueta muestra el nuevo número. Dupliquen las vueltas, y la FEM se duplica.
+
+Muevan el segundo deslizador, campo magnético B. La etiqueta sobre el imán cambia, y la FEM crece con el campo. Muevan el tercer deslizador, área de la bobina A. La etiqueta de la bobina cambia, y un área mayor recoge más flujo, así que la FEM también crece.
+
+Muevan el cuarto deslizador, tiempo del cambio de flujo, delta t. Háganlo más corto, y el imán y la rueda giran más rápido en la pizarra. Un cambio más rápido da un voltaje mayor. Reduzcan el tiempo a la mitad, y la FEM se duplica hasta 12 voltios.
+
+Los tres últimos deslizadores, longitud de la barra o bobina, rapidez v, y corriente I, no hacen nada en este ejemplo. La longitud y la rapidez pertenecen al ejemplo del ala de avión, y la corriente I pertenece al ejemplo de la lámpara de neón.
+
+Miren el recuadro de lecturas en la esquina. Muestra la fórmula, el cambio de flujo B por A en webers, el tiempo delta t, y la FEM.
+
+Ahora prueben los otros ejemplos de la pizarra. El Generador de una central eléctrica, con bobinas enormes y un campo fuerte, da unos 11.000 voltios. La Cocina de inducción y el Cargador inalámbrico usan campos que cambian muy rápido, unos 30 voltios y 5 voltios aquí. En Ala de avión que corta el campo terrestre, un ala de 40 metros a 250 metros por segundo da unos 0,4 voltios, con B por longitud por rapidez. Y en Una bobina enciende una lámpara de neón, al abrir un interruptor la corriente se derrumba tan rápido que la bobina da unos 126 voltios y hace destellar la lámpara. Solo un electricista con licencia debe trabajar con la red eléctrica o con generadores reales.
+
+¿Dónde se usa esto en la vida real? Las centrales eléctricas hacen girar bobinas enormes dentro de campos magnéticos, y los aerogeneradores y las dinamos de bicicleta hacen lo mismo a menor escala. Las cocinas de inducción usan campos que cambian para calentar directamente las ollas de metal. Los cargadores inalámbricos pasan energía entre dos bobinas. Los investigadores prueban bobinas enterradas en carreteras que podrían cargar vehículos eléctricos mientras circulan.
+
+Aquí tienen un proyecto para probar: dejen caer un imán a través de una bobina conectada a un medidor, y comparen una caída lenta con una rápida.
+
+¿Cómo puede ayudar esto en su carrera? La inducción lleva a la ingeniería eléctrica, la generación de energía, la electrónica y el transporte. Y sobre todo, les enseña que lo que produce un voltaje es el cambio, no un campo constante.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

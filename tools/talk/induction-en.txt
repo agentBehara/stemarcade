@@ -1,0 +1,33 @@
+Good morning, class. Today we are going to explore Electromagnetic Induction on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Electromagnetic Induction in the Physics tab.
+
+Let us start with a question. A bicycle lamp can shine with no battery at all. Where does its electricity come from? It comes from a magnet spinning next to a coil of wire. When the magnetic field through a coil changes, a voltage appears in the coil. This is called electromagnetic induction, and it is how most of the world's electricity is made.
+
+Michael Faraday's rule is E equals N times delta phi divided by delta t. E is the induced voltage, called the EMF, in volts. N is the number of turns in the coil. Phi is the magnetic flux, which is the field B times the coil area A. Delta phi divided by delta t is how fast the flux changes. So more turns, a stronger field, a bigger coil, or a faster change all give a bigger voltage.
+
+Look at the board. Our example is a bicycle dynamo. The coil has 1,200 turns. The magnet's field is 250 millitesla, which is 0.25 tesla, over an area of 5 square centimetres, which is 0.0005 square metres. The flux change is 0.25 times 0.0005, which is 0.000125 webers. This change happens in 25 milliseconds, which is 0.025 seconds. So E equals 1,200 times 0.000125, divided by 0.025. That gives 6 volts.
+
+And here is the second rule, Lenz's law. The induced current flows so that its own magnetism opposes the change. That is why a dynamo is harder to pedal when the lamp is on.
+
+Now let us play with the sliders, and watch how the board changes.
+
+First, just watch. The magnet spins next to the coil. The blue field arrows inside the coil grow, shrink and flip direction. The red arrow under the coil is the induced current, and it flips too, always opposing the change. The meter on the right swings its needle and shows the EMF. At the bottom is a graph with two waves: blue phi for the flux and red E for the voltage. A gold line moves across them. Notice that E is biggest exactly where phi is changing fastest, and E is zero where phi is at its top or bottom.
+
+Move the first slider, turns in the coil N. The board draws more loops on the coil, and the label shows the new number. Double the turns, and the EMF doubles.
+
+Move the second slider, magnetic field B. The label above the magnet changes, and the EMF grows with the field. Move the third slider, coil area A. The label on the coil changes, and a bigger area catches more flux, so the EMF grows too.
+
+Move the fourth slider, time for the flux to change, delta t. Make it shorter, and the magnet and wheel spin faster on the board. A faster change gives a bigger voltage. Halve the time, and the EMF doubles to 12 volts.
+
+The last three sliders, rod or coil length, speed v, and current I, do nothing in this example. Length and speed belong to the aircraft wing example, and current I belongs to the neon lamp example.
+
+Watch the readout in the corner. It shows the formula, the flux change B times A in webers, the time delta t, and the EMF.
+
+Now try the other examples on the board. The Power station generator, with huge coils and a strong field, gives about 11,000 volts. The Induction cooktop and the Wireless phone charger use fast changing fields, about 30 volts and 5 volts here. In Aircraft wing cutting Earth's field, a 40 metre wing at 250 metres per second gives about 0.4 volts from B times length times speed. And in Coil flashes a neon lamp, opening a switch makes the current collapse so fast that the coil gives about 126 volts and flashes the lamp. Only a licensed electrician should ever work with mains electricity or real generators.
+
+Where is this used in real life? Power stations spin huge coils inside magnetic fields, and wind turbines and bicycle dynamos do the same on smaller scales. Induction cooktops use changing fields to heat metal pans directly. Wireless phone chargers pass energy between two coils. Researchers are testing coils buried in roads that could charge electric vehicles as they drive.
+
+Here is a project you can try: drop a magnet through a coil connected to a meter, and compare a slow drop with a fast one.
+
+How can this help your career? Induction leads to electrical engineering, power generation, electronics and transport. Most importantly, it teaches you that change, not a steady field, is what makes a voltage.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
