@@ -4,7 +4,7 @@
   const LANGS = ['en', 'te', 'ta', 'kn', 'ml'];
   const SUBJ = ['maths', 'physics', 'chemistry', '*'];
   let lang = 'en', scheme = 'eamcet', subj = 'maths';
-  try { const l = localStorage.getItem('pa_lang'); if (LANGS.includes(l)) lang = l; const s = localStorage.getItem('pa_drill_scheme'); if (s === 'jee' || s === 'eamcet') scheme = s; const j = localStorage.getItem('pa_drill_subj'); if (SUBJ.includes(j)) subj = j; } catch (e) {}
+  try { const u = new URLSearchParams(location.search).get('lang'); const l = LANGS.includes(u) ? u : localStorage.getItem('pa_lang'); if (LANGS.includes(l)) lang = l; if (u === l) localStorage.setItem('pa_lang', l); const s = localStorage.getItem('pa_drill_scheme'); if (s === 'jee' || s === 'eamcet') scheme = s; const j = localStorage.getItem('pa_drill_subj'); if (SUBJ.includes(j)) subj = j; } catch (e) {}
   const t = (k, v) => DR.fill((DR.L[lang] && DR.L[lang][k]) || DR.L.en[k] || k, v || {});
   const nm = (o) => (o && (o[lang] || o.en)) || '';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
