@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar Polímeros y plásticos en el Tablero del Profesor de STEM Arcade. Pueden abrirlo ustedes mismos en stemarcade punto org barra teach, y elegir Polímeros y plásticos en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Por qué una botella de plástico puede quedarse en el suelo cientos de años sin pudrirse? Un polímero es una cadena muy larga de piezas pequeñas unidas una tras otra, como cuentas en un hilo. Cada pieza pequeña se llama unidad repetitiva, o monómero. Si una unidad tiene una masa molar M, entonces una cadena de n unidades tiene una masa molar de n por M. Esa es la fórmula del tablero: M de la cadena es igual a n por M de la unidad.
+
+Miren el tablero. Nuestro ejemplo es una botella de plástico P E T con una masa de 25 gramos. Cada cadena tiene 130 unidades repetitivas, y una unidad de P E T tiene una masa molar de 192 gramos por mol. Así que una cadena tiene una masa molar de 130 por 192, que es 24,960 gramos por mol. Ahora, la botella. 25 gramos divididos entre 192 dan unos 0.13 moles de unidades repetitivas. Eso hace unas 6 por 10 elevado a 20 cadenas en una sola botella. Estirada, una cadena mediría unos 140 nanómetros. Un nanómetro es una milmillonésima de metro, así que la cadena sigue siendo demasiado fina para verla. Los seres vivos diminutos del suelo no tienen enzimas que puedan cortar estas cadenas largas. Por eso una botella puede durar cientos de años.
+
+Miren la animación. Llegan unidades nuevas volando y se unen al final de la cadena. El P E T es un polímero de condensación, así que cada vez que se unen dos unidades, se libera una pequeña molécula de agua, H 2 O, que sale flotando.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia el tablero.
+
+Muevan el primer deslizador, unidades por cadena, n. El número n de arriba cambia, y la cadena del tablero se alarga, con más cuentas. El tablero no puede dibujar miles de cuentas, así que les dice cuántas muestra, por ejemplo se ven 13 de 130 unidades. En la lectura, la masa molar de una cadena crece al mismo ritmo que n. Dupliquen n a 260, y cada cadena pesa el doble, 49,920 gramos por mol, y mide el doble, unos 281 nanómetros. Pero la botella sigue pesando 25 gramos, así que ahora hay solo la mitad de cadenas. Los moles de unidades repetitivas no cambian nada.
+
+Muevan el segundo deslizador, masa del objeto. El dibujo de la cadena no cambia, porque una cadena es igual sin importar el tamaño de la botella. Miren la lectura. Un objeto más pesado tiene más moles de unidades y más cadenas. Dupliquen la masa a 50 gramos, y obtienen unos 0.26 moles de unidades y el doble de cadenas.
+
+Abajo a la izquierda ven el objeto y su triángulo de reciclaje. El P E T tiene el código de reciclaje 1. Las botellas limpias se reciclan en fibra para ropa y en botellas nuevas.
+
+El tablero tiene otros ejemplos: la cuerda de nailon, otro polímero de condensación, el neumático de caucho, donde puentes de azufre unen las cadenas entre sí, los códigos de reciclaje en una garrafa de leche de polietileno, y la bolsa de plástico, del petróleo a la tienda. El polietileno es un polímero de adición: sus unidades se unen abriendo un doble enlace, así que no se libera nada.
+
+Una nota de seguridad: los experimentos de química son solo para demostraciones del profesor. Nunca mezclen productos químicos en casa, nunca usen llamas en casa, y nunca quemen plásticos.
+
+¿Dónde se usa esto en la vida real? Las empresas de envases hacen botellas y bolsas de P E T y polietileno. Los fabricantes de ropa usan fibras de nailon y poliéster, y las fábricas de neumáticos usan caucho. Los hospitales dependen de jeringas, tubos y guantes de plástico. Como los residuos plásticos duran mucho tiempo, muchas empresas trabajan ahora en el reciclaje y en polímeros biodegradables hechos de plantas.
+
+Aquí tienen un proyecto para probar: clasifiquen y cuenten los códigos de reciclaje de los plásticos que se usan en su escuela, y propongan cómo reciclar más. O prueben la resistencia de distintas bolsas de plástico con pesas.
+
+¿Cómo puede ayudarles esto en su carrera? Los polímeros llevan a carreras en ingeniería química y de materiales, envases, textiles y ciencias ambientales. Y sobre todo, les enseñan un hábito clave: relacionar la estructura de un material con su comportamiento.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego prueben los problemas de práctica, y pónganse a prueba. Muy bien hecho, todos.

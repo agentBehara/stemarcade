@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Polymers and Plastics on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Polymers and Plastics in the Chemistry tab.
+
+Let us start with a question. Why can a plastic bottle lie in the soil for hundreds of years without rotting? A polymer is a very long chain of small pieces joined end to end, like beads on a string. Each small piece is called a repeat unit, or monomer. If one unit has a molar mass M, then a chain of n units has a molar mass of n times M. That is the formula on the board: M of the chain equals n times M of the unit.
+
+Look at the board. Our example is a P E T plastic bottle with a mass of 25 grams. Each chain has 130 repeat units, and one repeat unit of P E T has a molar mass of 192 grams per mole. So one chain has a molar mass of 130 times 192, which is 24,960 grams per mole. Next, the bottle. 25 grams divided by 192 gives about 0.13 moles of repeat units. That makes about 6 times 10 to the power 20 chains in one bottle. Stretched out, one chain would be about 140 nanometres long. A nanometre is a billionth of a metre, so the chain is still far too thin to see. Tiny living things in the soil have no enzymes that can cut these long chains. That is why a bottle can last for hundreds of years.
+
+Watch the animation. New units fly in and join the end of the chain. P E T is a condensation polymer, so each time two units join, a small water molecule, H 2 O, is given off and floats away.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, repeat units per chain, n. The number n at the top changes, and the chain on the board grows longer, with more beads. The board cannot draw thousands of beads, so it tells you how many it is showing, for example 13 of 130 units. In the readout, the molar mass of one chain grows in step with n. Double n to 260, and each chain becomes twice as heavy, 49,920 grams per mole, and twice as long, about 281 nanometres. But the bottle still weighs 25 grams, so now there are only half as many chains. The moles of repeat units do not change at all.
+
+Move the second slider, mass of the item. The picture of the chain does not change, because one chain is the same however big the bottle is. Watch the readout instead. A heavier item holds more moles of repeat units and more chains. Double the mass to 50 grams, and you get about 0.26 moles of units and twice as many chains.
+
+At the bottom left you can see the item and its recycling triangle. P E T has the recycling code 1. Clean bottles are recycled into clothing fibre and new bottles.
+
+The board has other examples too: the nylon rope, another condensation polymer, the rubber tyre, where sulfur bridges link the chains together, the recycling codes on a polythene milk jug, and the plastic bag, from crude oil to the shop. Polythene is an addition polymer: its units join by opening a double bond, so nothing is given off.
+
+A safety note: chemistry experiments are for teacher demos only. Never mix chemicals at home, never use flames at home, and never burn plastics.
+
+Where is this used in real life? Packaging companies make bottles and bags from P E T and polythene. Clothing makers use nylon and polyester fibres, and tyre factories use rubber. Hospitals depend on plastic syringes, tubes and gloves. Because plastic waste lasts a long time, many companies now work on recycling and on biodegradable polymers made from plants.
+
+Here is a project you can try: sort and count the recycling codes on the plastics used at your school, and suggest how to recycle more. Or test the strength of different plastic bags with weights.
+
+How can this help your career? Polymers lead to careers in chemical and materials engineering, packaging, textiles and environmental science. Most importantly, they teach you a key habit: link a material's structure to how it behaves.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.
