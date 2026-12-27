@@ -1,0 +1,27 @@
+Buenos días, clase. Hoy vamos a explorar la Densidad en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Densidad en la pestaña Física.
+
+Empecemos con una pregunta. Un kilogramo de algodón y un kilogramo de hierro pesan lo mismo. Entonces, ¿por qué el hierro se siente mucho más pequeño en la mano? La respuesta es la densidad. La densidad nos dice qué tan apretada está la materia dentro de un espacio. La calculamos con una regla corta: rho es igual a m dividido entre V. Rho es la letra griega que usamos para la densidad, m es la masa, y V es el volumen, el espacio que ocupa el objeto. El agua tiene una densidad de 1 gramo por centímetro cúbico. Todo lo que es más denso que el agua se hunde, y todo lo que es menos denso flota.
+
+Miren la pizarra. Nuestro ejemplo es una pulsera. ¿Es de oro de verdad, o es falsa? La pulsera tiene una masa de 38,6 gramos en la balanza. La dejamos caer en un vaso medidor, y el nivel del agua sube 2 mililitros. Un mililitro es lo mismo que un centímetro cúbico, así que el volumen de la pulsera es 2 centímetros cúbicos. Ahora la densidad: 38,6 dividido entre 2 da 19,3 gramos por centímetro cúbico. En unidades del SI son 19.300 kilogramos por metro cúbico. El oro puro tiene exactamente 19,3, así que la pizarra muestra una marca verde: coincide con el oro. Y como 19,3 es mucho más que el 1 del agua, la pulsera se hunde.
+
+Aquí va una comprobación muy lista. Una pulsera falsa de latón tiene una densidad de solo 8,5. Con la misma masa de 38,6 gramos, empujaría hacia arriba 38,6 dividido entre 8,5, unos 4,54 centímetros cúbicos de agua. Eso es más del doble. Así que una falsa que pesa lo mismo es más grande, y el nivel del agua dice la verdad.
+
+Y otra pregunta para ustedes. Si cortamos la pulsera por la mitad, ¿cuál es la densidad de cada mitad? La masa se reduce a la mitad y el volumen también, así que la densidad sigue siendo 19,3. La densidad pertenece al material, no al tamaño del trozo.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, masa. Cambia el número en la balanza. A la derecha de la pizarra está la escalera de densidades, con corcho, madera, hielo, agua, aluminio, latón y oro marcados. Miren cómo la flecha dorada de la escalera sube cuando la masa aumenta y baja cuando disminuye. Alejen la masa de 38,6 gramos, y la marca verde se convierte en una cruz roja: no es oro puro.
+
+Muevan el segundo deslizador, volumen. El agua del vaso sube más, y la etiqueta muestra cuántos mililitros fueron empujados hacia arriba. Un volumen mayor con la misma masa significa una densidad menor, así que la flecha de la escalera baja. Pongan el volumen en unos 4,5, y la flecha cae cerca del latón. Sigan aumentando el volumen, y la flecha baja de la línea punteada del agua, hacia la parte de la escalera marcada flota en agua.
+
+Miren el recuadro de lecturas en la esquina. Muestra la masa, el volumen, la densidad en gramos por centímetro cúbico, y la densidad en kilogramos por metro cúbico, y se actualiza al mover los deslizadores.
+
+Ahora prueben los otros ejemplos de la pizarra: Aceite sobre agua, donde el aceite tiene 0,91 y flota como una capa amarilla encima; Hielo en una bebida, donde el hielo tiene unos 0,92, así que flota con cerca del 92 por ciento bajo la superficie; y Hacer la maleta, donde 23 kilogramos llenan 60 litros.
+
+¿Dónde se usa esto en la vida real? Los joyeros pueden comprobar si una pulsera es de oro de verdad comparando su masa con su volumen. Las plantas de reciclaje ponen plásticos mezclados en agua, para que unos floten y otros se hundan. Los derrames de petróleo flotan sobre el mar, y eso ayuda a los equipos de limpieza a retirar el petróleo de la superficie. Las empresas de transporte planifican la carga para que los productos pesados y densos vayan abajo. Los investigadores también prueban robots con cámaras que reconocen distintos plásticos sobre una cinta en movimiento, para un reciclaje más limpio.
+
+Aquí tienen un proyecto para probar: encuentren la densidad de una piedra con una balanza de cocina y una jarra medidora. O pongan miel, agua y aceite en capas dentro de un frasco, y vean cuál queda arriba.
+
+¿Cómo puede ayudar esto en su carrera? La densidad lleva a trabajos en ciencia, reciclaje e ingeniería. Y sobre todo, les enseña a comparar qué tan apretadas están las cosas, no solo cuánto pesan.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto y pónganse a prueba. Muy bien hecho, todos.

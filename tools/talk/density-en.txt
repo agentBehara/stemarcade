@@ -1,0 +1,27 @@
+Good morning, class. Today we are going to explore Density on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Density in the Physics tab.
+
+Let us start with a question. A kilogram of cotton and a kilogram of iron weigh the same. So why does the iron feel so much smaller in your hand? The answer is density. Density tells us how tightly stuff is packed into a space. We find it with one short rule: rho equals m divided by V. Rho is the Greek letter we use for density, m is the mass, and V is the volume, the space the object takes up. Water has a density of 1 gram per cubic centimetre. Anything denser than water sinks, and anything less dense floats.
+
+Look at the board. Our example is a bangle. Is it real gold, or a fake? The bangle has a mass of 38.6 grams on the scale. We drop it into a measuring glass, and the water level rises by 2 millilitres. One millilitre is the same as one cubic centimetre, so the volume of the bangle is 2 cubic centimetres. Now the density: 38.6 divided by 2 gives 19.3 grams per cubic centimetre. In SI units that is 19,300 kilograms per cubic metre. Pure gold is exactly 19.3, so the board shows a green tick: matches gold. And because 19.3 is far more than water's 1, the bangle sinks.
+
+Here is a clever check. A fake brass bangle has a density of only 8.5. With the same mass of 38.6 grams, it would push up 38.6 divided by 8.5, about 4.54 cubic centimetres of water. That is more than twice as much. So a fake that weighs the same is bigger, and the water level tells the truth.
+
+And one more question for you. If we cut the bangle in half, what is the density of each half? The mass halves and the volume halves, so the density stays 19.3. Density belongs to the material, not to the size of the piece.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, mass. The number on the scale changes. On the right of the board is the density ladder, with cork, wood, ice, water, aluminium, brass and gold marked on it. Watch the gold arrow on the ladder climb as the mass goes up and fall as it goes down. Move the mass away from 38.6 grams, and the green tick turns into a red cross: not pure gold.
+
+Move the second slider, volume. The water in the glass rises further, and the label shows how many millilitres were pushed up. A bigger volume for the same mass means a lower density, so the arrow on the ladder slides down. Set the volume to about 4.5, and the arrow lands near brass. Keep growing the volume, and the arrow drops below the dashed water line, into the part of the ladder marked floats.
+
+Watch the readout in the corner. It shows the mass, the volume, the density in grams per cubic centimetre, and the density in kilograms per cubic metre, updating as you move the sliders.
+
+Now try the other examples on the board: Oil on water, where the oil is 0.91 and floats as a yellow layer on top; Ice in a drink, where the ice is about 0.92, so it floats with about 92 percent of it under the surface; and Packing a suitcase, where 23 kilograms fill 60 litres.
+
+Where is this used in real life? Jewellers can test whether a bangle is real gold by comparing its mass with its volume. Recycling plants put mixed plastics in water, so some float and others sink. Oil spills float on the sea, which helps clean up crews skim the oil off. Shipping companies plan loads so that heavy, dense goods sit low. Researchers are also testing robots with cameras that recognise different plastics on a moving belt, for cleaner recycling.
+
+Here is a project you can try: find the density of a stone using a kitchen scale and a measuring jug. Or layer honey, water and oil in a jar, and see which one sits on top.
+
+How can this help your career? Density leads to work in science, recycling and engineering. Most importantly, it teaches you to compare how tightly things are packed, not just how heavy they are.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
