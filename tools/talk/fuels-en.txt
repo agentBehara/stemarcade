@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Combustion and Calorific Value on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Combustion and Calorific Value in the Chemistry tab.
+
+Let us start with a question. Why does a clean gas burner give a blue flame, but a blocked one gives a yellow, sooty flame? Burning, or combustion, means a fuel joins with oxygen from the air and gives out heat. With enough air, carbon in the fuel becomes carbon dioxide: C plus O 2 gives C O 2. With too little air, we get poisonous carbon monoxide instead: 2 C plus O 2 gives 2 C O, and also black soot.
+
+How much heat does a fuel give? Every fuel has a calorific value. It is the heat given by burning 1 kilogram of the fuel completely, measured in megajoules per kilogram. So the board uses this rule: heat released equals mass times calorific value.
+
+Look at the board. Our example is cooking, with LPG on a gas stove. LPG is mostly butane. Its calorific value is 50 megajoules per kilogram. We burn 1 kilogram, so the most heat possible is 1 times 50, which is 50 megajoules. The air supplied is 110 percent of what the fuel needs. That is enough oxygen, so combustion is complete. The flame is blue, the label at the top says complete combustion, and we get all 50 megajoules. You can see C O 2 and H 2 O, carbon dioxide and water, rising from the flame. It needs about 15.6 kilograms of air, and makes about 3.03 kilograms of carbon dioxide and no carbon monoxide.
+
+Now let us play with the controls, and watch how the board changes.
+
+The first control is called fuel. You can choose hydrogen, methane, LPG, petrol, kerosene, wood, charcoal or biogas. On the right is a bar chart of calorific values, and your chosen fuel lights up in gold. Hydrogen has the longest bar, 142. Choose wood, and its bar is only 17. So 1 kilogram of wood gives just 17 megajoules, about one third of LPG.
+
+The second control is the slider called mass of fuel. Double it to 2 kilograms. The heat doubles to 100 megajoules, and the carbon dioxide and air needed double too. In this example only the numbers and the readout change, not the picture. In the rocket example, more heat also makes the flame longer.
+
+The third slider is air supplied, as a percent of what is needed. Watch the gauge on the right: red below 100 percent, green above it, with a pointer that moves. Slide it down to 80 percent. Now the flame turns yellow, the label says incomplete combustion, and red C O signs rise with a warning: poisonous gas. The heat drops to about 37.3 megajoules, and about 1.26 kilograms of carbon monoxide forms. Go down to 60 percent, and black soot dots appear too, and the heat falls to about 28.2 megajoules.
+
+Carbon monoxide has no colour or smell, and it is poisonous. Stoves, heaters, generators and charcoal burners must never be used in a closed room. Any burning in class is a teacher demonstration only. Do not light flames at home for experiments, and never mix chemicals at home.
+
+The board has other examples too: petrol in a car engine, rocket fuel with liquid hydrogen, whose only product is water, and a biogas plant on a farm, where cow dung gives a gas that is about 60 percent methane.
+
+Remember the fire triangle: burning needs fuel, oxygen and heat. Take away any one side, and the fire goes out. Never use water on an electrical or oil fire.
+
+Where is this used in real life? Homes and restaurants cook with LPG, which burns cleanly and gives a lot of heat. Cars use petrol and diesel. Farmers make biogas from cow dung and waste. Fire services teach the fire triangle to put fires out safely.
+
+Here is a project you can try: make a bar chart of the calorific values of common fuels.
+
+How can this help your career? Fuels can lead to work in energy, engineering and safety. They teach a key habit: compare fuels by heat per kilogram.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

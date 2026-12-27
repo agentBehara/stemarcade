@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar la Combustión y poder calorífico en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Combustión y poder calorífico en la pestaña de Química.
+
+Empecemos con una pregunta. ¿Por qué un quemador de gas limpio da una llama azul, pero uno tapado da una llama amarilla y con hollín? Quemar, o combustión, significa que un combustible se une con el oxígeno del aire y desprende calor. Con suficiente aire, el carbono del combustible se convierte en dióxido de carbono: C más O 2 da C O 2. Con poco aire, obtenemos en cambio monóxido de carbono, que es venenoso: 2 C más O 2 da 2 C O, y también hollín negro.
+
+¿Cuánto calor da un combustible? Cada combustible tiene un poder calorífico. Es el calor que da al quemar por completo 1 kilogramo del combustible, medido en megajulios por kilogramo. Así que la pizarra usa esta regla: el calor liberado es igual a la masa por el poder calorífico.
+
+Miren la pizarra. Nuestro ejemplo es cocinar, con GLP en una estufa de gas. El GLP es sobre todo butano. Su poder calorífico es 50 megajulios por kilogramo. Quemamos 1 kilogramo, así que el calor máximo posible es 1 por 50, que da 50 megajulios. El aire aportado es el 110 por ciento del que necesita el combustible. Hay suficiente oxígeno, así que la combustión es completa. La llama es azul, la etiqueta de arriba dice combustión completa, y obtenemos los 50 megajulios. Pueden ver C O 2 y H 2 O, dióxido de carbono y agua, subiendo de la llama. Necesita unos 15,6 kilogramos de aire, y produce unos 3,03 kilogramos de dióxido de carbono y nada de monóxido de carbono.
+
+Ahora juguemos con los controles y veamos cómo cambia la pizarra.
+
+El primer control se llama combustible. Pueden elegir hidrógeno, metano, GLP, gasolina, queroseno, leña, carbón vegetal o biogás. A la derecha hay una gráfica de barras de poderes caloríficos, y el combustible elegido se ilumina en dorado. El hidrógeno tiene la barra más larga, 142. Elijan leña, y su barra es solo 17. Así que 1 kilogramo de leña da solo 17 megajulios, más o menos un tercio del GLP.
+
+El segundo control es el deslizador llamado masa de combustible. Dóblenla a 2 kilogramos. El calor se duplica a 100 megajulios, y el dióxido de carbono y el aire necesario también se duplican. En este ejemplo solo cambian los números y el recuadro de lecturas, no el dibujo. En el ejemplo del cohete, más calor también alarga la llama.
+
+El tercer deslizador es aire aportado, como porcentaje del necesario. Miren el indicador de la derecha: rojo por debajo del 100 por ciento, verde por encima, con una flecha que se mueve. Bájenlo al 80 por ciento. Ahora la llama se vuelve amarilla, la etiqueta dice combustión incompleta, y suben signos rojos de C O con un aviso: gas venenoso. El calor baja a unos 37,3 megajulios, y se forman unos 1,26 kilogramos de monóxido de carbono. Bajen al 60 por ciento, y aparecen también puntos negros de hollín, y el calor cae a unos 28,2 megajulios.
+
+El monóxido de carbono no tiene color ni olor, y es venenoso. Las estufas, calentadores, generadores y braseros de carbón nunca deben usarse en una habitación cerrada. Cualquier combustión en clase es solo una demostración del docente. No enciendan llamas en casa para hacer experimentos, y nunca mezclen productos químicos en casa.
+
+La pizarra tiene otros ejemplos: Gasolina en el motor de un coche, Combustible de cohete: hidrógeno líquido, cuyo único producto es agua, y Planta de biogás en una granja, donde el estiércol de vaca da un gas que es alrededor del 60 por ciento metano.
+
+Recuerden el triángulo del fuego: quemar necesita combustible, oxígeno y calor. Quiten cualquiera de los tres lados, y el fuego se apaga. Nunca usen agua en un fuego eléctrico o de aceite.
+
+¿Dónde se usa esto en la vida real? Los hogares y restaurantes cocinan con GLP, que arde limpio y da mucho calor. Los coches usan gasolina y diésel. Los agricultores hacen biogás con estiércol de vaca y desechos. Los bomberos enseñan el triángulo del fuego para apagar incendios con seguridad.
+
+Aquí tienen un proyecto para probar: hagan una gráfica de barras con los poderes caloríficos de combustibles comunes.
+
+¿Cómo puede ayudar esto a su carrera? Los combustibles pueden llevar a trabajos en energía, ingeniería y seguridad. Enseñan un hábito clave: comparar combustibles por el calor que dan por kilogramo.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
