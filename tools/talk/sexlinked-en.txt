@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Sex-linked Inheritance on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Sex-linked Inheritance in the Biology tab.
+
+Let us start with a question. Red-green colour blindness is far more common in boys than in girls. Why would a gene care whether you are a boy or a girl? The answer is hidden in one chromosome, the X chromosome.
+
+Girls have two X chromosomes, X X. Boys have one X and one Y, X Y. Some genes, like the one for red-green colour vision, sit only on the X. We write the normal version as X with a capital A, and the faulty version as X with a small a. The faulty version is recessive. So a girl needs two faulty copies to show it, but a boy needs only one, because his Y has no copy to cover it. Now the key rule. A son gets his only X from his mother, and his Y from his father. A daughter gets one X from each parent. A girl with one faulty copy usually has no signs, but she can pass it on. We call her a carrier.
+
+Look at the board. Our example is a colour-blind father. The mother is X capital A, X capital A: normal, not a carrier. The father is X small a, Y: he is colour-blind. Her eggs all carry X capital A. His sperm carry either X small a, which makes a daughter, or Y, which makes a son. The Punnett square has eggs down the side and sperm across the top. Every son is X capital A, Y, so 0 percent of the sons are colour-blind. A father never passes his X to a son. Every daughter is X capital A, X small a. So 0 percent of the daughters are colour-blind, but 100 percent are carriers. The trait can then appear in her sons.
+
+Now let us play with the choices, and watch how the board changes. This board has no number sliders. Instead it has two choosers, one for each parent.
+
+Change the mother. Pick X capital A, X small a, a carrier mother. Her eggs are now half X capital A and half X small a. The four boxes of the Punnett square fill in one by one. Pink means affected, gold means carrier, and green means normal. Pick X small a, X small a, a colour-blind mother, and all of her sons are affected.
+
+Change the father. Pick X capital A, Y, a father with normal vision. Now no daughter can be affected, because each daughter gets his healthy X. With a carrier mother and a normal father, 50 percent of the sons are affected, no daughters are affected, and 50 percent of the daughters are carriers. The readout under the square always shows the percentage of sons affected, and the percentage of daughters affected and carriers.
+
+Watch the parents at the top left, with their genotypes coloured by their state. Small gold dots, the eggs and sperm, travel from the parents into the square. Below them, the board shows the setting. In our example you see a traffic light, a pair of glasses, and a dot test card, where a number hides in red dots among green ones.
+
+Try the other examples: the family pedigree, where squares are males, circles are females, filled means affected and half filled means carrier; the red-green test cards, where a colour-blind mother and a normal father have all colour-blind sons; and haemophilia, where a cut clots slowly because a clotting factor is missing. One note: this is general education only. Only an eye doctor can test colour vision properly, and for any health question, ask a doctor.
+
+Where is this used in real life? Genetic counsellors draw family pedigrees to explain how conditions such as haemophilia pass through families, and labs run tests that help doctors confirm a diagnosis. Eye clinics use colour test cards to detect red-green colour blindness. Designers of maps, signals and apps choose colours that colour-blind people can tell apart. Poultry farmers even use sex-linked feather colours to sort chicks.
+
+Here is a project you can try: redesign a chart so that colour-blind readers can read it, and test your colours with a free colour-blindness simulator.
+
+How can this help your career? This topic leads to genetics, medicine, design and agriculture. Most importantly, it teaches you to reason from patterns in family data.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

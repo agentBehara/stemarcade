@@ -1,0 +1,25 @@
+Buenos días, clase. Hoy vamos a explorar la herencia ligada al sexo en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Herencia ligada al sexo en la pestaña Biología.
+
+Empecemos con una pregunta. El daltonismo rojo-verde es mucho más común en los chicos que en las chicas. ¿Por qué a un gen le importaría si eres chico o chica? La respuesta está escondida en un cromosoma, el cromosoma X.
+
+Las chicas tienen dos cromosomas X, X X. Los chicos tienen un X y un Y, X Y. Algunos genes, como el de la visión rojo-verde, están solo en el X. Escribimos la versión normal como X con A mayúscula, y la versión defectuosa como X con a minúscula. La versión defectuosa es recesiva. Así que una chica necesita dos copias defectuosas para mostrarlo, pero un chico solo necesita una, porque su Y no tiene ninguna copia que la cubra. Ahora la regla clave. Un hijo recibe su único X de la madre, y su Y del padre. Una hija recibe un X de cada progenitor. Una chica con una copia defectuosa normalmente no tiene síntomas, pero puede transmitirla. La llamamos portadora.
+
+Miren la pizarra. Nuestro ejemplo es el padre daltónico. La madre es X con A mayúscula, X con A mayúscula: sana, no es portadora. El padre es X con a minúscula, Y: es daltónico. Todos los óvulos de ella llevan X con A mayúscula. Los espermatozoides de él llevan X con a minúscula, que da una hija, o Y, que da un hijo. El cuadro de Punnett tiene los óvulos en el lado y los espermatozoides arriba. Todos los hijos son X con A mayúscula, Y, así que el 0 por ciento de los hijos son daltónicos. Un padre nunca pasa su X a un hijo. Todas las hijas son X con A mayúscula, X con a minúscula. Así que el 0 por ciento de las hijas son daltónicas, pero el 100 por ciento son portadoras. El rasgo puede aparecer después en los hijos de ellas.
+
+Ahora juguemos con las opciones y veamos cómo cambia la pizarra. Esta pizarra no tiene deslizadores de números. En su lugar tiene dos selectores, uno para cada progenitor.
+
+Cambien la madre. Elijan X con A mayúscula, X con a minúscula, una madre portadora. Ahora la mitad de sus óvulos llevan X con A mayúscula y la otra mitad X con a minúscula. Las cuatro casillas del cuadro de Punnett se llenan una por una. Rosa significa afectado, dorado significa portadora, y verde significa sano. Elijan X con a minúscula, X con a minúscula, una madre daltónica, y todos sus hijos varones quedan afectados.
+
+Cambien el padre. Elijan X con A mayúscula, Y, un padre con visión normal. Ahora ninguna hija puede quedar afectada, porque cada hija recibe su X sano. Con una madre portadora y un padre sano, el 50 por ciento de los hijos están afectados, ninguna hija está afectada, y el 50 por ciento de las hijas son portadoras. La lectura debajo del cuadro siempre muestra el porcentaje de hijos afectados, y el de hijas afectadas y portadoras.
+
+Miren a los padres arriba a la izquierda, con sus genotipos coloreados según su estado. Unos puntitos dorados, los óvulos y los espermatozoides, viajan de los padres al cuadro. Debajo, la pizarra muestra la escena. En nuestro ejemplo ven un semáforo, unas gafas y una lámina de puntos, donde un número se esconde en puntos rojos entre puntos verdes.
+
+Prueben los otros ejemplos: el árbol genealógico, donde los cuadrados son varones, los círculos son mujeres, relleno significa afectado y medio relleno significa portadora; las láminas de prueba rojo-verde, donde una madre daltónica y un padre sano tienen todos los hijos varones daltónicos; y la hemofilia, donde una herida coagula despacio porque falta un factor de coagulación. Una nota: esto es solo educación general. Solo un oftalmólogo puede examinar bien la visión de los colores, y ante cualquier duda de salud, pregunten a un médico.
+
+¿Dónde se usa esto en la vida real? Los consejeros genéticos dibujan árboles genealógicos para explicar cómo pasan por las familias enfermedades como la hemofilia, y los laboratorios hacen pruebas que ayudan a los médicos a confirmar un diagnóstico. Las clínicas de ojos usan láminas de colores para detectar el daltonismo rojo-verde. Los diseñadores de mapas, señales y aplicaciones eligen colores que las personas daltónicas pueden distinguir. Los avicultores incluso usan colores de plumas ligados al sexo para separar a los pollitos.
+
+Aquí tienen un proyecto: rediseñen una gráfica para que la puedan leer personas daltónicas, y prueben sus colores con un simulador gratuito de daltonismo.
+
+¿Cómo puede ayudar esto a su carrera? Este tema lleva a la genética, la medicina, el diseño y la agricultura. Sobre todo, les enseña a razonar a partir de patrones en los datos de una familia.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
