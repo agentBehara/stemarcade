@@ -1,0 +1,29 @@
+Good morning, class. Today we are going to explore Free Fall and Acceleration due to g on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Free Fall in the Physics tab.
+
+Let us start with a question. A heavy ball and a light ball are dropped together from the same height. Which one lands first? Without air, they land together. Gravity gives every object the same acceleration, whatever its mass. We call this acceleration g. On Earth, g is 9.8 metres per second per second. That means a falling object gains 9.8 metres per second of speed every second.
+
+The board uses two formulas, for an object dropped from rest with no air resistance. The time to land: t equals the square root of 2 h divided by g. And the landing speed: v equals g times t.
+
+Look at the board. Our example is a ball dropped from a balcony, 10 metres above the ground. First, the time: 2 times 10 is 20, and 20 divided by 9.8 is about 2.04. The square root of 2.04 is about 1.43 seconds. Next, the speed: 9.8 times 1.43 gives 14 metres per second. That is about 50.4 kilometres per hour.
+
+Watch the falling ball. The board leaves a mark every 0.1 seconds. The marks start close together at the top and spread further apart lower down, because the ball goes faster and faster. In the first second it falls 4.9 metres. After 2 seconds it would have fallen 19.6 metres. Distance grows with time squared. On the right, the speed and time graph is a straight line. Its slope is g, and the label says speed rises 9.8 metres per second each second.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, drop height h. The fall always fills the same space on the screen, but the height ruler changes its numbers, and the label h shows the new height. The fall takes longer and the ball leaves more marks. Try 40 metres, four times higher. The time becomes about 2.86 seconds, only twice as long, and the landing speed doubles to 28 metres per second. That is because of the square root in the formula.
+
+Move the second slider, g, the acceleration due to gravity. Make g smaller, and the fall is slower and gentler. Set it to 1.62, the value on the Moon. From 10 metres, the ball now takes about 3.51 seconds to land, and it hits the ground at only about 5.69 metres per second. The marks now come every 0.2 seconds, and the slope label on the graph shows the new g. Note that changing g does not change the scene to the Moon. For that, choose the Moon example.
+
+The readout in the corner shows both formulas with their answers, and the value of g.
+
+The board has other examples too: the coin and feather in a vacuum tube, where with no air the feather lands together with the coin; the skydiver before the chute opens, where real air slows the skydiver, so the numbers are right only for the first few seconds; and dropping a hammer on the Moon, where gravity is about one sixth of Earth's.
+
+A safety line from the board: never drop anything from a balcony. From 10 metres, even a small object hits the ground at 14 metres per second.
+
+Where is this used in real life? Engineers use g to design lifts, theme park drop rides and parachutes. Geologists measure tiny changes in g to find dense ores and underground caves. Astronauts in orbit are falling around Earth all the time. Drop towers let scientists create a few seconds of weightlessness on the ground.
+
+Here is a project you can try: time a ball dropped from different heights and work out g.
+
+How can this help your career? Free fall leads to physics, aerospace and civil engineering, and earth science. It teaches a key idea: heavy and light objects fall together when air is not in the way.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then try the practice problems, and test yourself. Well done, everyone.

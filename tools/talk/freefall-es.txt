@@ -1,0 +1,29 @@
+Buenos días, clase. Hoy vamos a explorar la Caída libre y aceleración de la gravedad en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Caída libre en la pestaña Física.
+
+Empecemos con una pregunta. Se dejan caer juntas una pelota pesada y una ligera desde la misma altura. ¿Cuál llega primero? Sin aire, llegan juntas. La gravedad da a todos los objetos la misma aceleración, sea cual sea su masa. A esta aceleración la llamamos g. En la Tierra, g vale 9,8 metros por segundo por segundo. Eso significa que un objeto que cae gana 9,8 metros por segundo de rapidez cada segundo.
+
+La pizarra usa dos fórmulas, para un objeto que se suelta desde el reposo sin resistencia del aire. El tiempo de caída: t es igual a la raíz cuadrada de 2 h dividido entre g. Y la rapidez al llegar: v es igual a g por t.
+
+Miren la pizarra. Nuestro ejemplo es una pelota que cae de un balcón, a 10 metros del suelo. Primero, el tiempo: 2 por 10 es 20, y 20 dividido entre 9,8 es aproximadamente 2,04. La raíz cuadrada de 2,04 es aproximadamente 1,43 segundos. Después, la rapidez: 9,8 por 1,43 da 14 metros por segundo. Eso es aproximadamente 50,4 kilómetros por hora.
+
+Miren la pelota que cae. La pizarra deja una marca cada 0,1 segundos. Las marcas empiezan juntas arriba y se separan más abajo, porque la pelota va cada vez más rápido. En el primer segundo cae 4,9 metros. Después de 2 segundos habría caído 19,6 metros. La distancia crece con el tiempo al cuadrado. A la derecha, la gráfica de rapidez y tiempo es una línea recta. Su pendiente es g, y la etiqueta dice la rapidez sube 9,8 metros por segundo cada segundo.
+
+Ahora juguemos con los deslizadores y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, altura de caída h. La caída siempre ocupa el mismo espacio en la pantalla, pero la regla de alturas cambia sus números, y la etiqueta h muestra la nueva altura. La caída dura más y la pelota deja más marcas. Prueben 40 metros, cuatro veces más alto. El tiempo pasa a unos 2,86 segundos, solo el doble, y la rapidez al llegar se duplica a 28 metros por segundo. Eso se debe a la raíz cuadrada de la fórmula.
+
+Muevan el segundo deslizador, g, la aceleración de la gravedad. Hagan g más pequeña, y la caída es más lenta y suave. Pónganla en 1,62, el valor de la Luna. Desde 10 metros, la pelota tarda ahora unos 3,51 segundos en llegar, y golpea el suelo a solo unos 5,69 metros por segundo. Ahora las marcas salen cada 0,2 segundos, y la etiqueta de la pendiente en la gráfica muestra la nueva g. Fíjense en que cambiar g no cambia la escena a la Luna. Para eso, elijan el ejemplo de la Luna.
+
+El recuadro de lecturas en la esquina muestra las dos fórmulas con sus resultados, y el valor de g.
+
+La pizarra tiene otros ejemplos: Moneda y pluma en un tubo de vacío, donde sin aire la pluma llega junto con la moneda; Paracaidista antes de abrir el paracaídas, donde el aire real frena al paracaidista, así que los números solo valen para los primeros segundos; y Soltar un martillo en la Luna, donde la gravedad es aproximadamente un sexto de la de la Tierra.
+
+Una advertencia de seguridad de la pizarra: nunca dejen caer nada desde un balcón. Desde 10 metros, incluso un objeto pequeño golpea el suelo a 14 metros por segundo.
+
+¿Dónde se usa esto en la vida real? Los ingenieros usan g para diseñar ascensores, atracciones de caída en parques temáticos y paracaídas. Los geólogos miden cambios diminutos de g para encontrar minerales densos y cuevas subterráneas. Los astronautas en órbita están cayendo alrededor de la Tierra todo el tiempo. Las torres de caída permiten a los científicos crear unos segundos de ingravidez en el suelo.
+
+Aquí tienen un proyecto para probar: midan el tiempo de caída de una pelota desde distintas alturas y calculen g.
+
+¿Cómo puede ayudar esto a su carrera? La caída libre lleva a la física, la ingeniería aeroespacial y civil, y las ciencias de la Tierra. Enseña una idea clave: los objetos pesados y ligeros caen juntos cuando el aire no estorba.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego hagan los problemas de práctica y pónganse a prueba. Muy bien hecho, todos.
