@@ -1,0 +1,31 @@
+Buenos días, clase. Hoy vamos a explorar la Ley de Coulomb en la Pizarra del Profesor de STEM Arcade. Pueden abrirla ustedes mismos en stemarcade punto org barra teach, y elegir Ley de Coulomb en la pestaña Física.
+
+Empecemos con una pregunta. Froten un globo en el pelo, y luego sosténganlo un poco lejos de la cabeza. ¿Por qué el pelo se levanta hacia el globo, sin siquiera tocarlo? La respuesta es la carga eléctrica. Frotar pasa electrones del pelo al globo. El globo queda negativo, el pelo queda positivo, y las cargas opuestas se atraen.
+
+La ley de Coulomb da el tamaño de esta fuerza. F es igual a k por q uno por q dos, dividido entre r al cuadrado. Aquí q uno y q dos son las cargas en culombios, r es la distancia entre ellas, y k es una constante, de unos 9 por 10 elevado a 9. Las cargas iguales se repelen. Las cargas opuestas se atraen. Y como r está al cuadrado, al doble de distancia la fuerza es solo la cuarta parte.
+
+Miren la pizarra. Nuestro ejemplo es el globo frotado en el pelo. El globo tiene menos 50 nanoculombios, y el pelo tiene más 20 nanoculombios. Están a 5 centímetros, que son 0,05 metros. Primero, multipliquen las cargas: 50 por 20 es 1000, así que el producto es 1 por 10 elevado a menos 15. Luego, eleven la distancia al cuadrado: 0,05 al cuadrado es 0,0025. Ahora, 8,99 por 10 elevado a 9, por 10 elevado a menos 15, dividido entre 0,0025, da unos 0,0036 newtons. Los signos son opuestos, así que las cargas se atraen, y cada una siente un tirón del mismo tamaño. Al doble de distancia, la fuerza bajaría a la cuarta parte, unos 0,0009 newtons.
+
+La pizarra también cuenta electrones: menos 50 nanoculombios significa que el globo ganó unos 3,13 por 10 elevado a 11 electrones.
+
+Ahora juguemos con los deslizadores, y veamos cómo cambia la pizarra.
+
+Muevan el primer deslizador, carga q uno. Una carga positiva pone la bola roja con un signo más, una carga negativa la pone azul con un signo menos. Una carga mayor hace la bola más grande, y el número de la fuerza crece. Pásenlo de cero al mismo signo que q dos, y las flechas se invierten: la pizarra ahora dice se repelen, y los puntitos de la línea corren hacia afuera en vez de hacia adentro. Pónganlo exactamente en cero, y la bola se vuelve gris, y la pizarra dice sin fuerza.
+
+El segundo deslizador, carga q dos, funciona igual para la segunda bola. Dupliquen cualquiera de las cargas, y la fuerza se duplica.
+
+El tercer deslizador es la unidad de carga: nanoculombios, microculombios o culombios. Cambien de nanoculombios a microculombios, y cada carga se hace 1000 veces mayor, así que la fuerza se hace un millón de veces mayor.
+
+Muevan el siguiente deslizador, distancia r. Las bolas se separan, el número de la fuerza baja rápido, y las flechas se acortan. Miren la pequeña gráfica de la esquina. Muestra la curva del inverso del cuadrado: la fuerza en r, y la fuerza dividida entre 4 en 2 r.
+
+El último deslizador es la unidad de distancia: centímetros, metros o kilómetros. Cambien de centímetros a metros, y la distancia es 100 veces mayor, así que la fuerza se hace 10 000 veces menor.
+
+La pizarra tiene más ejemplos: tóner en una fotocopiadora, cargas en una nube de tormenta, polvo atraído por la pantalla del televisor, y tres cuentas cargadas en un hilo, donde la cuenta del medio siente dos empujes en sentidos opuestos, y la pizarra calcula la fuerza neta. Si alguna vez hay una tormenta eléctrica, quédense bajo techo.
+
+¿Dónde se usa esto en la vida real? Las fotocopiadoras y las impresoras láser usan tambores cargados para atraer el polvo de tóner al papel. Las fábricas usan precipitadores electrostáticos para sacar el polvo del humo de las chimeneas. Los fabricantes de autos usan pintura en aerosol cargada, para que la pintura envuelva las piezas de metal y se desperdicie menos. Las fábricas de electrónica protegen los chips de las chispas de estática, y los científicos del clima estudian las cargas en las nubes de tormenta.
+
+Aquí tienen un proyecto: froten un globo en el pelo seco o en un paño de lana, y prueben desde qué distancia puede levantar trocitos de papel. Luego comparen qué materiales se cargan mejor al frotarlos. Funciona mejor en un día seco.
+
+¿Cómo puede ayudarles esto en su carrera? La ley de Coulomb los prepara para la física, la ingeniería eléctrica y la ciencia de materiales. También enseña una idea clave: una fuerza que baja con el cuadrado de la distancia puede ser muy fuerte de cerca.
+
+Así que sigan explorando en stemarcade punto org barra teach. Prueben los otros ejemplos, luego abran Juega un juego sobre esto, y pónganse a prueba. Muy bien hecho, todos.

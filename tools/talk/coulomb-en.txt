@@ -1,0 +1,31 @@
+Good morning, class. Today we are going to explore Coulomb's Law on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Coulomb's Law in the Physics tab.
+
+Let us start with a question. Rub a balloon on your hair, then hold it a little away from your head. Why does your hair rise up towards the balloon, without even touching it? The answer is electric charge. Rubbing moves electrons from the hair to the balloon. The balloon becomes negative, the hair becomes positive, and opposite charges pull on each other.
+
+Coulomb's law gives the size of this force. F equals k times q one times q two, divided by r squared. Here q one and q two are the charges in coulombs, r is the distance between them, and k is a constant, about 9 times 10 to the power 9. Like charges push apart. Unlike charges pull together. And because r is squared, twice as far apart gives only a quarter of the force.
+
+Look at the board. Our example is the balloon rubbed on hair. The balloon has minus 50 nanocoulombs, and the hair has plus 20 nanocoulombs. They are 5 centimetres apart, which is 0.05 metres. First, multiply the charges: 50 times 20 is 1000, so the product is 1 times 10 to the power minus 15. Next, square the distance: 0.05 squared is 0.0025. Now, 8.99 times 10 to the power 9, times 10 to the power minus 15, divided by 0.0025, gives about 0.0036 newtons. The signs are opposite, so the charges attract, and each one feels the same size of pull. At double the distance, the force would drop to a quarter, about 0.0009 newtons.
+
+The board also counts electrons: minus 50 nanocoulombs means the balloon gained about 3.13 times 10 to the power 11 electrons.
+
+Now let us play with the sliders, and watch how the board changes.
+
+Move the first slider, charge q one. A positive charge turns the ball red with a plus sign, a negative charge turns it blue with a minus sign. A bigger charge makes the ball bigger, and the force number grows. Push it past zero to the same sign as q two, and the arrows flip: the board now says repel, and the little dots on the line stream outwards instead of inwards. Set it to exactly zero, and the ball turns grey, and the board says no force.
+
+The second slider, charge q two, works the same way for the second ball. Double either charge, and the force doubles.
+
+The third slider is the unit of charge: nanocoulombs, microcoulombs or coulombs. Switch from nanocoulombs to microcoulombs, and each charge becomes 1000 times bigger, so the force becomes a million times bigger.
+
+Move the next slider, distance r. The balls slide apart, the force number drops fast, and the arrows get shorter. Watch the small graph in the corner. It shows the inverse square curve: the force at r, and the force divided by 4 at 2 r.
+
+The last slider is the unit of distance: centimetres, metres or kilometres. Switch from centimetres to metres, and the distance is 100 times bigger, so the force becomes 10,000 times smaller.
+
+The board has more examples: toner in a photocopier, charges in a thundercloud, dust pulled to a TV screen, and three charged beads on a thread, where the middle bead feels two pushes in opposite directions, and the board works out the net force. If you are ever in a thunderstorm, stay indoors.
+
+Where is this used in real life? Photocopiers and laser printers use charged drums to pull toner powder onto paper. Factories use electrostatic precipitators to pull dust out of chimney smoke. Car makers use charged paint sprays, so the paint wraps around metal parts and less is wasted. Electronics factories protect chips from static sparks, and weather scientists study charges in thunderclouds.
+
+Here is a project you can try: rub a balloon on dry hair or a wool cloth, and test how far away it can lift small paper bits. Then compare which materials charge best when rubbed. It works best on a dry day.
+
+How can this help your career? Coulomb's law prepares you for physics, electrical engineering and materials science. It also teaches a key idea: a force that falls with distance squared can still be very strong close up.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples, then open Play a game on this, and test yourself. Well done, everyone.
