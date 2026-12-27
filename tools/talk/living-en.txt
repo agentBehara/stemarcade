@@ -1,0 +1,25 @@
+Good morning, class. Today we are going to explore Living Things: Signs of Life, Life Cycles and Habitats on the STEM Arcade Teacher Board. You can open it yourself at stemarcade dot org, slash teach, and choose Living Things in the Biology tab.
+
+Let us start with a question. A car moves and takes in fuel. A sugar crystal gets bigger. So, are they alive? How do scientists decide?
+
+The answer is a checklist called the signs of life. A living thing needs food. It grows. It breathes. It responds to its surroundings, like touch, light or danger. It removes waste. It reproduces, which means it makes young. And it goes through a life cycle, a set of stages from birth to adult. Some non-living things show one or two of these signs, but never all.
+
+Look at the board. Our example is the pond, with a frog's life cycle. On the left is the checklist. The seven signs light up one by one. The frog gets a green tick for every one, 7 out of 7, so the board says living. On the right is the life cycle wheel. A frog goes through five stages: eggs, then tadpole, then tadpole with legs, then froglet, and finally adult frog. On the board, the tadpole stage starts on day 7, the legs on day 50, the froglet on day 75, and the adult frog on day 100. Our default day is day 30. Day 30 comes after day 7 but before day 50, so the frog is a tadpole. The gold circle on the wheel lights up the tadpole stage. The board also tells us what comes next: the tadpole with legs, in 50 minus 30, which is 20 days.
+
+This change of shape, from tadpole to frog, is called metamorphosis. And the pond is the frog's habitat. A habitat is the home of a living thing. Water, plants and insects give the frog food and shelter.
+
+Now let us play with the controls, and watch how the board changes.
+
+The first control is called thing. It lets you pick what we look at: a frog, a butterfly, a mosquito, a bean seed, a touch-me-not plant, a sugar crystal, a car or a candle flame. Pick the car, and watch the checklist. Some signs get an orange wavy mark, which means it only looks like it. Others get a red cross. The car cannot grow, respond on its own or reproduce, so the board says non-living, and the wheel is replaced by the words no life cycle.
+
+The second control is the slider called day of the life cycle. Drag it, and the gold circle moves around the wheel from stage to stage. Move the frog to day 60, and it becomes a tadpole with legs, with the froglet 15 days away. Move it to day 100 or more, and it is an adult frog, the end of the wheel. For the sugar crystal, the day slider makes the crystal grow bigger. But growing by adding layers on the outside is not the same as growing like a plant.
+
+Now try the other examples by their names on the board: school garden, a butterfly's life cycle; home, mosquitoes in still water; class lab, is a seed living; park, the touch-me-not plant, whose leaves fold when touched; kitchen, a growing sugar crystal; and street, is a moving car living. In the class lab, a dry seed looks dead, but it is only resting until it gets water.
+
+Where is this used in real life? Farmers plan planting and harvests around plant life cycles. Health workers stop mosquitoes breeding by removing still water, because young mosquitoes grow in water. Gardeners protect butterflies, which help pollinate flowers. Fish farmers raise fish through each stage of life. Park rangers protect habitats so animals can find food and shelter.
+
+Here is a project you can try: soak some bean seeds and keep some dry, then check which ones sprout, to show that seeds are living.
+
+How can this help your career? Learning about living things can lead to work in farming, health and wildlife. It teaches a key habit: look for patterns in growth and change.
+
+So, keep exploring on stemarcade dot org slash teach. Try the other examples. Then open Play a game on this, and test yourself. Well done, everyone.
