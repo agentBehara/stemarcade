@@ -9,7 +9,12 @@
       "firestore-rules.txt",
       "firestore.rules",
       "**/node_modules/**",
-      "tests/**"
+      "tests/**",
+      "**/*.mp4",
+      "**/*.wav",
+      "**/*.zip",
+      "**/*.part.*",
+      "**/_tmp_*/**"
     ],
     "cleanUrls": true,
     "headers": [
